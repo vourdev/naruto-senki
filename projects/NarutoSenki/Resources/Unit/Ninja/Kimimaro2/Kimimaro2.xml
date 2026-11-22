@@ -265,7 +265,6 @@
           <f>Jugo_Skill05_15</f>
           <f>Jugo_Skill05_16</f>
           <f>Jugo_Skill05_17</f>
-            <e type="setSound">Audio/Jugo/Jugo_skill11.ogg</e>
           <f>Jugo_Skill05_18</f>
           <e type="setDelay">20</e>   
           <f>Jugo_Skill05_14</f>

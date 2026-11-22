@@ -136,7 +136,7 @@
     </data>
     <frame>
       <e type="setBuff">1</e>
-      <e type="setSound">/ougis</e>
+      <e type="setSound">Audio/Effect/ougis.ogg</e>
       <f>MadaraMusou_Skill01_01</f>
       <e type="setDelay">20</e>
       <e type="setSound">Audio/MadaraMusou/MadaraMusou_skill1.ogg</e>
@@ -158,7 +158,7 @@
     </data>
     <frame>
       <e type="setBuff">2</e>
-      <e type="setSound">/ougis</e>
+      <e type="setSound">Audio/Effect/ougis.ogg</e>
       <f>MadaraMusou_Skill02_01</f>
       <e type="setDelay">20</e>
       <e type="setSound">Audio/MadaraMusou/MadaraMusou_skill2.ogg</e>
@@ -184,7 +184,7 @@
     </data>
     <frame>
       <e type="setBuff">3</e>
-      <e type="setSound">/ougis</e>
+      <e type="setSound">Audio/Effect/ougis.ogg</e>
       <f>MadaraMusou_Skill03_01</f>
       <e type="setDelay">10</e>
       <e type="setSound">Audio/MadaraMusou/MadaraMusou_skill3.ogg</e>

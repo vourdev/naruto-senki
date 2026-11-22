@@ -36,7 +36,6 @@
         <e type="setMove">32</e>
         <f>Fuu_Hurt_01</f>
         <f>Fuu_Hurt_02</f>
-        <e type="setSound">Audio/Fuu/Fuu_hurt.ogg</e>
       </frame>
     </action>
    
@@ -73,7 +72,6 @@
       <frame>
           <f>Fuu_KnockDown_01</f>
           <f>Fuu_KnockDown_02</f>
-          <e type="setSound">Audio/Fuu/Fuu_dead.ogg</e>
         
       </frame>
     </action>
@@ -197,7 +195,6 @@
         <frame>
          <e type="setSound">Audio/Fuu/Fuu_skill03_01.ogg</e>
             <f>Fuu_Skill03_01</f>
-            <e type="setSound">Audio/Fuu/Fuu_skill3.ogg</e>
             <e type="setDelay">10</e>
             <f>wakeout_02</f>
           <f>wakeout_03</f>
@@ -303,7 +300,6 @@
     <f>Fuu_Skill05_16</f>
     <f>Fuu_Skill05_17</f>
     <f>Fuu_Skill05_18</f>
-<e type="setSound">Audio/Fuu/Fuu_skill05_02.ogg</e>
     <f>Fuu_Skill05_19</f>
     <f>Fuu_Skill05_20</f>
   <e type="setAttackBox">ac_hit</e>
@@ -428,7 +424,6 @@
          <e type="setCharge">60</e>
             <f>Fuu_Skill03_02_02</f>
             <f>Fuu_Skill03_02_03</f>
-            <e type="setSound">Audio/Fuu/Fuu_skill10.ogg</e>
             <f>Fuu_Skill03_02_04</f>
             <e type="setAttackBox">o2_hit</e>
             <e type="setActionResume">20</e>

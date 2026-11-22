@@ -57,7 +57,6 @@
 		</data>
 		<frame>
 			<f>Yamato_Skill01_01</f>
-			<e type="setSound">Audio/Yamato/Yamato_Skill01.ogg</e>
 			<f>Yamato_Skill01_02</f>			
 			<f>Yamato_Skill01_03</f>
 			<e type="setCharge">200</e>

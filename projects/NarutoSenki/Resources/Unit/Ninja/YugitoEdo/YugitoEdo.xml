@@ -236,7 +236,7 @@
           <f>YugitoEdo_Skill03_11</f>
           <e type="setAttackBox">ac_hit</e>
           <f>YugitoEdo_Skill03_12</f>
-          <e type="setSound">Audio/YugitoEdo/Sokyoutos.ogg</e>
+          <e type="setSound">Audio/YugitoEdo/Sokyutos.ogg</e>
           <f>YugitoEdo_Skill03_13</f>          
         </frame>
     </action>

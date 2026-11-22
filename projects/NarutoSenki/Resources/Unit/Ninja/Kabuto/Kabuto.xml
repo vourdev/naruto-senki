@@ -41,7 +41,6 @@
         <e type="setMove">32</e>
         <f>Kabuto_Hurt_01</f>
         <f>Kabuto_Hurt_02</f>
-        <e type="setSound">Audio/Kabuto/Kabuto_hurt.ogg</e>        
       </frame>
     </action>
    
@@ -75,7 +74,6 @@
     <action name="Dead">
       <frame>
           <f>Kabuto_KnockDown_01</f>
-          <e type="setSound">Audio/Kabuto/Kabuto_dead.ogg</e>
       </frame>
     </action>
    
@@ -104,7 +102,6 @@
           <e type="setMove">16</e>
           <f>Kabuto_NAttack_09</f>
           <e type="setSound">Audio/Effect/combo3.ogg</e>                             
-          <e type="setSound">Audio/Kabuto/Kabuto_combo.ogg</e>         
           <e type="setAttackBox">l_hit</e>                 
           <f>Kabuto_NAttack_010</f>
           <f>Kabuto_NAttack_011</f>          
@@ -123,7 +120,6 @@
         <f>Kabuto_Skill01_01</f>                                 
         <f>Kabuto_Skill01_02</f>                                          
         <f>Kabuto_Skill01_03</f>
-        <e type="setSound">Audio/Kabuto/Kabuto_skill01.ogg</e>                                                        
         <f>Kabuto_Skill01_04</f>
         <f>Kabuto_Skill01_03</f>        
         <e type="setBuff">0</e>                                                                  
@@ -144,7 +140,6 @@
             <e type="setChargeB">64</e>                                        
             <f>Kabuto_Skill02_03</f>
             <e type="setSound">Audio/Effect/blade_damage2.ogg</e>                                         
-            <e type="setSound">Audio/Kabuto/Kabuto_skill02.ogg</e>       
             <e type="setAttackBox">o_hit</e>                                                                                       
             <f>Kabuto_Skill02_04</f>      
             <e type="setAttackBox">c_hit</e>                                                                                                   
@@ -164,9 +159,7 @@
         <f>Kabuto_Skill03_01</f>                                      	        
         <f>Kabuto_Skill03_02</f>
         <e type="setSound">Audio/Effect/ougis.ogg</e>       
-        <e type="setSound">Audio/Kabuto/Kabuto_skill03.ogg</e>                                            	    
         <f>Kabuto_Skill03_03</f>
-        <e type="setSound">Audio/Kabuto/Kabuto_skill03_1.ogg</e>    
         <e type="setAttackBox">c_hit</e>                                               	                                                                  
         <f>Kabuto_Skill03_04</f>
         <e type="setAttackBox">c_hit</e>                                             	                                                                            
@@ -195,10 +188,7 @@
       <e type="setSound">Audio/Effect/ougis.ogg</e>   
       <e type="setCommand">setInvincible</e>                                                        	                                                               	                                          	              
       <f>Kabuto_Skill04_03</f>
-      <e type="setSound">Audio/Kabuto/Kabuto_skill04.ogg</e>              
-      <e type="setSound">Audio/Kabuto/Kabuto_skill04_1.ogg</e>                                             	                    
       <f>Kabuto_Skill04_04</f>
-      <e type="setSound">Audio/Kabuto/Kabuto_skill04_2.ogg</e>   
       <e type="setCommand">addHP</e>                                          	                                
       <f>Kabuto_Skill04_05</f>                                        	              
       <f>Kabuto_Skill04_06</f>                                        	              
@@ -221,7 +211,6 @@
             <e type="setSound">Audio/Effect/ougis.ogg</e>       
             <e type="setCommand">setInvincible</e>                                                                                                      	                                                                                     
             <f>Kabuto_Skill05_03</f>           
-            <e type="setSound">Audio/Kabuto/Kabuto_skill05.ogg</e>    
             <e type="setOugis">10</e>                                         	                                     	                                                                                      	                                                       
             <f>Kabuto_Skill05_04</f>                                                                                                 
             <e type="setCommand">findTarget</e>    
@@ -303,14 +292,12 @@
             <f>Kabuto_Skill01_01</f>                                 
             <f>Kabuto_Skill01_02</f>                                          
             <f>Kabuto_Skill01_03</f>
-            <e type="setSound">Audio/Kabuto/Kabuto_skill05_1.ogg</e>                                                        
             <f>Kabuto_Skill01_04</f>       
             <f>Kabuto_Skill01_03</f>            
             <e type="setCommand">reInvincible</e>
             <!--
             <f>Kabuto_Skill05_013</f>     	                                                                                                                                                      	                                                                   
             <f>Kabuto_Skill05_014</f>   
-            <e type="setSound">Audio/Kabuto/Kabuto_skill05_2.ogg</e>                                               
             <f>Kabuto_Skill05_015</f> 
             <f>Kabuto_Skill05_014</f>  
             <e type="setCommand">reInvincible</e>                     	                                                                                          

@@ -94,7 +94,7 @@
 			<e type="setMove">8</e>
 			<e type="setDelay">10</e>
 			<f>Kisame_NAttack_07</f>
-			<!-- <e type="setSound">Audio/Effect/.ogg</e> -->
+			<!---->
 			<e type="setAttackBox">n_hit</e>
 			<e type="setDelay">10</e>
 			<f>Kisame_NAttack_08</f>

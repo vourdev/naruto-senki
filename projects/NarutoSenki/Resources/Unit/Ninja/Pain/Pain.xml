@@ -90,7 +90,7 @@
         <f>Pain_NAttack_01</f>
         <f>Pain_NAttack_02</f>
         <f>Pain_NAttack_03</f>
-        <e type="setSound">Audio/Effect/combo1.mp3</e>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
         <e type="setAttackBox">n_hit</e>
         <f>Pain_NAttack_04</f>
         <f>Pain_NAttack_05</f>
@@ -99,7 +99,7 @@
         <e type="setMove">8</e>
         <f>Pain_NAttack_08</f>
         <f>Pain_NAttack_09</f>
-        <e type="setSound">Audio/Effect/combo2.mp3</e>
+        <e type="setSound">Audio/Effect/combo2.ogg</e>
         <e type="setAttackBox">n_hit</e>
         <f>Pain_NAttack_10</f>
         <f>Pain_NAttack_11</f>
@@ -108,7 +108,7 @@
         <e type="setMove">16</e>
         <f>Pain_NAttack_13</f>
         <e type="setAttackBox">l_hit</e>
-        <e type="setSound">Audio/Effect/combo3.mp3</e>
+        <e type="setSound">Audio/Effect/combo3.ogg</e>
         <f>Pain_NAttack_14</f>
         <f>Pain_NAttack_15</f>
       </frame>
@@ -151,7 +151,6 @@
             <e type="setSound">Audio/Pain/Pain_skill2.ogg</e>
             <e type="setDelay">10</e>
             <f>Pain_Skill02_02</f>
-            <e type="setSound">Audio/Pain/pain_skill2_1.ogg</e>
             <f>Pain_Skill02_03</f>
             <e type="setAttackBox">ab_hit</e>
             <f>Pain_Skill02_04</f>
@@ -175,7 +174,6 @@
             <e type="setSound">Audio/Pain/Pain_skill3.ogg</e>
             <f>Pain_Skill03_02</f>
             <f>Pain_Skill03_03</f>
-            <e type="setSound">Audio/Pain/pain_skill3_1.mp3</e>
             <f>Pain_Skill03_04</f>
             <e type="setAttackBox">n_hit</e>
             <e type="setDelay">10</e>
@@ -201,7 +199,7 @@
          <p type="combatPoint">2600</p>  
      </data>
      <frame>
-        <e type="setSound">Audio/Effect/ougis.mp3</e>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
         <f>Pain_Skill04_01</f>
         <e type="setFont">dbtx</e>
         <e type="setDelay">20</e>
@@ -226,7 +224,7 @@
           <p type="combatPoint">10000</p> 
      </data>
      <frame>
-      <e type="setSound">Audio/Effect/ougis.mp3</e>
+      <e type="setSound">Audio/Effect/ougis.ogg</e>
       <f>Pain_Skill05_01</f>
       <e type="setCommand">setInvincible</e>
       <e type="setSkillEffect">Kujiyose</e>

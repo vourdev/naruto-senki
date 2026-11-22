@@ -33,7 +33,7 @@
 			<e type="setMove">32</e>
 			<f>Hidan_Hurt_01</f>
 			<f>Hidan_Hurt_02</f>
-			<!-- <e type="setSound">Audio/Hidan/Hidan_hurt.ogg</e> -->
+			<!---->
 		</frame>
 	</action>
 

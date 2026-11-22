@@ -208,7 +208,6 @@
 			<e type="setOugis">10</e>
 			<f>Kakashi_Skill05_003</f>
 			<f>Kakashi_Skill05_004</f>
-			<e type="setSound">Audio/Kakashi/kakashi_skill2_1.ogg</e>
 			<e type="setCharge">192</e>
 			<f>Kakashi_Skill05_005</f>
 			<e type="setSound">Audio/Kakashi/leiqie.ogg</e>

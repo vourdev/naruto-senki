@@ -34,7 +34,7 @@
 			<e type="setMove">32</e>
 			<f>Chiyo_Hurt_01</f>
 			<f>Chiyo_Hurt_02</f>
-			<!-- <e type="setSound">Audio/Chiyo/Chiyo_hurt.ogg</e> -->
+			<!---->
 		</frame>
 	</action>
 

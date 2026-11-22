@@ -124,13 +124,13 @@
       <f>Rin_NAttack_04</f>
       <f>Rin_NAttack_05</f>
       <e type="setAtk">n_hit</e>
-      <e type="setSound">/combo1</e>
+      <e type="setSound">Audio/Effect/combo1.ogg</e>
       <e type="setDelay">10</e>
       <f>Rin_NAttack_06</f>
       <f>Rin_NAttack_07</f>
       <f>Rin_NAttack_08</f>
       <e type="setAtk">n_hit</e>
-      <e type="setSound">/combo2</e>
+      <e type="setSound">Audio/Effect/combo2.ogg</e>
       <e type="setMove">8</e>
       <f>Rin_NAttack_09</f>
       <f>Rin_NAttack_10</f>
@@ -206,7 +206,7 @@
       <p type="cd">0</p>
     </data>
     <frame>
-      <e type="setSound">/ougis</e>
+      <e type="setSound">Audio/Effect/ougis.ogg</e>
       <f>Rin_Skill04_01</f>
       <f>Rin_Skill04_02</f>
       <f>Rin_Skill04_03</f>
@@ -227,7 +227,7 @@
       <p type="cd">0</p>
     </data>
     <frame>
-      <e type="setSound">/ougis</e>
+      <e type="setSound">Audio/Effect/ougis.ogg</e>
       <f>Rin_Skill05_01</f>
       <e type="setSound">Audio/Rin/Rin_skill5.ogg</e>
       <e type="setCmd">setInvincible</e>
@@ -240,7 +240,7 @@
       <f>Rin_Skill05_06</f>
       <e type="setAtk">ac_hit</e>
       <f>Rin_Skill05_07</f>
-      <e type="setSound">/bubble</e>
+      <e type="setSound">Audio/Effect/bubble.ogg</e>
       <f>Rin_Skill05_08</f>
       <e type="setAtk">ac_hit</e>
       <f>Rin_Skill05_09</f>

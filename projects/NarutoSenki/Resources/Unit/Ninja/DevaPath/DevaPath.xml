@@ -114,7 +114,7 @@
       <f>DevaPath_NAttack_01</f>
       <f>DevaPath_NAttack_02</f>
       <f>DevaPath_NAttack_03</f>
-      <e type="setSound">/combo1</e>
+      <e type="setSound">Audio/Effect/combo1.ogg</e>
       <e type="setAtk">n_hit</e>
       <f>DevaPath_NAttack_04</f>
       <f>DevaPath_NAttack_05</f>
@@ -122,7 +122,7 @@
       <f>DevaPath_NAttack_07</f>
       <e type="setMove">8</e>
       <f>DevaPath_NAttack_08</f>
-      <e type="setSound">/combo2</e>
+      <e type="setSound">Audio/Effect/combo2.ogg</e>
       <e type="setAtk">n_hit</e>
       <f>DevaPath_NAttack_09</f>
       <f>DevaPath_NAttack_10</f>
@@ -132,7 +132,7 @@
       <e type="setMove">16</e>
       <f>DevaPath_NAttack_13</f>
       <e type="setAtk">l_hit</e>
-      <e type="setSound">/combo3</e>
+      <e type="setSound">Audio/Effect/combo3.ogg</e>
       <f>DevaPath_NAttack_14</f>
     </frame>
   </action>
