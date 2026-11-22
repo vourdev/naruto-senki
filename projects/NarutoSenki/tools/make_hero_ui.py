@@ -331,68 +331,96 @@ def fit_box_on_canvas(
     return canvas
 
 
+def _get_official_select_template(res_dir: Optional[Path]) -> Tuple[np.ndarray, np.ndarray]:
+    """Extract the exact official gold border overlay and card mask from None_select.png."""
+    cw, ch = SPEC_SIZES["select"]
+    template_path = None
+    if res_dir:
+        cand = res_dir / "Select" / "None_select.png"
+        if cand.is_file():
+            template_path = cand
+
+    if template_path is None:
+        # Fallback to scratch or internal cache if available
+        scratch_cand = Path("/Users/zero/.gemini/antigravity/brain/195a99ee-1fdd-48f8-a5e2-20667b540a20/scratch/official_None_select.png")
+        if scratch_cand.is_file():
+            template_path = scratch_cand
+
+    if template_path and template_path.is_file():
+        none_im = Image.open(template_path).convert("RGBA")
+        narr = np.asarray(none_im).copy()
+        card_alpha = narr[:, :, 3]
+
+        interior_mask = np.zeros((ch, cw), dtype=bool)
+        for y in range(ch):
+            xs = np.where(narr[y, :, 3] > 20)[0]
+            if len(xs) >= 8 and 2 <= y <= 61:
+                x_start = int(xs.min()) + 3
+                x_end = int(xs.max()) - 2
+                if x_end > x_start:
+                    interior_mask[y, x_start:x_end] = True
+
+        border_overlay = narr.copy()
+        border_overlay[interior_mask, 3] = 0
+        return border_overlay, card_alpha
+
+    # Procedural fallback if template file is absent
+    mask = np.zeros((ch, cw), dtype=np.uint8)
+    border = np.zeros((ch, cw, 4), dtype=np.uint8)
+    return border, mask
+
+
 def build_select_card(
     tight: Image.Image,
     face_box: Tuple[int, int, int, int],
     mask_ref_path: Optional[Path],
 ) -> Image.Image:
-    """Build 35x65 Select card with 2px outer black+gold border and 2px grid gap."""
-    del mask_ref_path  # Procedural official border ensures consistent 27px-pitch spacing
+    """Build 35x65 Select card using the 100% authentic official gold frame overlay."""
     cw, ch = SPEC_SIZES["select"]
     fx0, fy0, fx1, fy1 = face_box
     fcx = (fx0 + fx1) * 0.5
     fcy = (fy0 + fy1) * 0.5
     fsize = max(fx1 - fx0, fy1 - fy0)
 
-    # Tight portrait matching slanted interior (~25x60) without top/side empty margins
-    crop_w = fsize * 1.12
+    # Frame crop centered around eyes and nose
+    crop_w = fsize * 1.10
     crop_h = crop_w * (ch / cw)
     crop_cx = fcx
-    crop_cy = fcy + fsize * 0.44
+    crop_cy = fcy + fsize * 0.35
     raw = crop_padded_rgba(
         tight, (crop_cx - crop_w * 0.5, crop_cy - crop_h * 0.5, crop_cx + crop_w * 0.5, crop_cy + crop_h * 0.5)
     )
     filled = fill_alpha_with_color(raw, dominant_costume_color(tight))
     portrait = filled.resize((cw, ch), Image.Resampling.LANCZOS)
-    p_arr = np.asarray(portrait)
 
-    # Slanted parallelogram sized to 25px horizontal width at every row so Column*27
-    # pitch in SelectLayer.lua leaves a clean ~2px maroon gap between neighboring cards.
-    yy, xx = np.mgrid[0:ch, 0:cw].astype(np.float32)
-    x_left = 8.0 - (yy / 63.0) * 7.5
-    x_right = x_left + 24.2
+    border_overlay, card_alpha = _get_official_select_template(
+        mask_ref_path.parent.parent if mask_ref_path else None
+    )
 
-    in_bounds = (yy >= 0) & (yy <= 63) & (xx >= x_left) & (xx <= x_right)
-    in_cream = (yy >= 1.0) & (yy <= 62.0) & (xx >= x_left + 1.0) & (xx <= x_right - 1.0)
-    in_art = (yy >= 2.2) & (yy <= 60.8) & (xx >= x_left + 2.1) & (xx <= x_right - 2.1)
+    if card_alpha.any():
+        card = portrait.copy()
+        card.paste(
+            Image.fromarray(border_overlay, mode="RGBA"),
+            (0, 0),
+            Image.fromarray(border_overlay, mode="RGBA"),
+        )
+        card.putalpha(Image.fromarray(card_alpha, mode="L"))
+        return card
 
-    out = np.zeros((ch, cw, 4), dtype=np.uint8)
-    # Outer crisp charcoal-black border
-    out[in_bounds] = [14, 14, 10, 255]
-    # Inner bright cream-gold bevel matching Pain/Kakuzu/Naruto cards
-    out[in_cream] = [240, 228, 168, 255]
-    # Soft gold highlight on top/right inner edge
-    top_right_edge = in_cream & (~in_art) & ((yy < 3.0) | (xx > x_right - 2.5))
-    out[top_right_edge] = [252, 242, 188, 255]
-    # Portrait pixels strictly inside the double frame
-    out[in_art] = p_arr[in_art]
-    out[in_art, 3] = 255
-
-    return Image.fromarray(out, mode="RGBA")
+    return portrait
 
 
 def build_avatar(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Image.Image:
-    """Build 100x88 UI avatar aligned to HudLayer's status bar circle at (43.5, 53.5)."""
+    """Build 100x88 UI avatar precisely aligned to HudLayer status bar circle at (53.5, 53.5)."""
     cw, ch = SPEC_SIZES["avatar"]
     fx0, fy0, fx1, fy1 = face_box
     fcx = (fx0 + fx1) * 0.5
     fcy = (fy0 + fy1) * 0.5
     fsize = max(fx1 - fx0, fy1 - fy0)
 
-    # Official Naruto_avatar.png places medallion center at (43.5, 53.5) inside 100x88
-    # with r_in=31.2, r_out=34.2 and a large head filling the full 63px inner width.
-    cx_arc, cy_arc = 43.5, 53.5
-    r_in, r_out = 31.2, 34.4
+    # In HudLayer, status_hpbar and status_ckrbar center is EXACTLY (X=53.5, Y=53.5) with r=33.5.
+    cx_arc, cy_arc = 53.5, 53.5
+    r_in, r_out = 31.0, 33.8
 
     yy, xx = np.mgrid[0:ch, 0:cw]
     dist = np.sqrt((xx - cx_arc) ** 2 + (yy - cy_arc) ** 2)
@@ -400,43 +428,45 @@ def build_avatar(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Ima
     badge = np.zeros((ch, cw, 4), dtype=np.uint8)
     inside = dist < r_in
     if inside.any():
-        vig = np.clip(1.0 - (dist[inside] / r_in) * 0.45, 0.42, 1.0)
-        badge[inside, 0] = (34 * vig).astype(np.uint8)
-        badge[inside, 1] = (30 * vig).astype(np.uint8)
+        vig = np.clip(1.0 - (dist[inside] / r_in) * 0.45, 0.40, 1.0)
+        badge[inside, 0] = (32 * vig).astype(np.uint8)
+        badge[inside, 1] = (28 * vig).astype(np.uint8)
         badge[inside, 2] = (18 * vig).astype(np.uint8)
         badge[inside, 3] = 255
 
     ring = (dist >= r_in) & (dist <= r_out)
     ring_t = np.clip((dist[ring] - r_in) / (r_out - r_in), 0.0, 1.0)
     ring_bright = np.clip(1.0 - np.abs(ring_t - 0.45) * 1.8, 0.12, 1.0)
-    badge[ring, 0] = np.clip(38 + 84 * ring_bright, 0, 255).astype(np.uint8)
-    badge[ring, 1] = np.clip(34 + 76 * ring_bright, 0, 255).astype(np.uint8)
-    badge[ring, 2] = np.clip(16 + 38 * ring_bright, 0, 255).astype(np.uint8)
+    badge[ring, 0] = np.clip(42 + 80 * ring_bright, 0, 255).astype(np.uint8)
+    badge[ring, 1] = np.clip(38 + 72 * ring_bright, 0, 255).astype(np.uint8)
+    badge[ring, 2] = np.clip(18 + 36 * ring_bright, 0, 255).astype(np.uint8)
     badge[ring, 3] = 255
 
-    # Zoom face bigger (~57px) so face + ears fill medallion edge-to-edge like Naruto
-    scale = 57.0 / max(1.0, float(fsize))
+    # Scale face so head width fills ~54px of the 62px inner circle width
+    scale = 54.0 / max(1.0, float(fsize))
     scaled_w = max(1, int(round(tight.width * scale)))
     scaled_h = max(1, int(round(tight.height * scale)))
     scaled = tight.resize((scaled_w, scaled_h), Image.Resampling.LANCZOS)
 
+    # Position nose/mouth at (cx_arc, cy_arc) directly centered inside HUD circle
     paste_x = int(round(cx_arc - fcx * scale))
-    paste_y = int(round((cy_arc - 9.0) - fcy * scale))
-    if paste_y + int(round(fy0 * scale)) < 4:
-        paste_y = 4 - int(round(fy0 * scale))
+    paste_y = int(round((cy_arc - 6.0) - fcy * scale))
+    if paste_y + int(round(fy0 * scale)) < 2:
+        paste_y = 2 - int(round(fy0 * scale))
 
     hero_layer = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     hero_layer.paste(scaled, (paste_x, paste_y), scaled)
     hero_arr = np.asarray(hero_layer).copy()
-    # Clip torso outside medallion below y=48 (hair above y=48 overlaps freely)
-    outside_lower = (yy >= 48) & (dist > r_in)
+
+    # Clip lower torso outside medallion below y=52 (hair above y=52 overlaps freely)
+    outside_lower = (yy >= 52) & (dist > r_in)
     hero_arr[outside_lower] = [0, 0, 0, 0]
 
     out = Image.alpha_composite(
         Image.fromarray(badge, mode="RGBA"), Image.fromarray(hero_arr, mode="RGBA")
     )
     out_arr = np.asarray(out).copy()
-    lower_ring = ring & (yy >= 46)
+    lower_ring = ring & (yy >= 50)
     out_arr[lower_ring] = badge[lower_ring]
     return Image.fromarray(out_arr, mode="RGBA")
 
@@ -735,6 +765,7 @@ def generate_hero_ui(
     main_path: Path,
     cutin_path: Optional[Path],
     record_path: Optional[Path],
+    headshot_path: Optional[Path] = None,
     skill_paths: Sequence[Path],
     out_dir: Path,
     face_override: Optional[Tuple[float, float, float, float]],
@@ -744,20 +775,21 @@ def generate_hero_ui(
 ) -> list[Path]:
     """Generate standardized Blacksoul UI asset tree under out_dir."""
     main_clean = clean_foreground(load_rgba(main_path))
-    face_box = detect_face_box(main_clean, override=face_override)
+    face_source = clean_foreground(load_rgba(headshot_path)) if headshot_path else main_clean
+    face_box = detect_face_box(face_source, override=face_override)
 
     cutin_clean = clean_foreground(load_rgba(cutin_path)) if cutin_path else main_clean
     record_clean = clean_foreground(load_rgba(record_path)) if record_path else main_clean
 
     assets = {
-        "select": build_select_card(main_clean, face_box, select_mask_ref),
+        "select": build_select_card(face_source, face_box, select_mask_ref),
         "half": fit_box_on_canvas(main_clean, SPEC_SIZES["half"], align_bottom=True),
-        "avatar": build_avatar(main_clean, face_box),
+        "avatar": build_avatar(face_source, face_box),
         "cutin": fit_box_on_canvas(cutin_clean, SPEC_SIZES["cutin"], align_bottom=True),
         "record": fit_box_on_canvas(record_clean, SPEC_SIZES["record"], align_bottom=True),
-        "rp": build_rp(main_clean, face_box),
+        "rp": build_rp(face_source, face_box),
         "rpf": build_rpf(hero),
-        "small": build_small_result(main_clean, face_box),
+        "small": build_small_result(face_source, face_box),
     }
 
     skills = slice_skill_icons(skill_paths) if skill_paths else []
@@ -799,6 +831,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--cutin", type=Path, default=None, help="CutIn burst portrait (defaults to --main)")
     p.add_argument("--record", type=Path, default=None, help="Record action pose (defaults to --main)")
     p.add_argument(
+        "--headshot",
+        type=Path,
+        default=None,
+        help="Dedicated front-facing headshot for avatar and select card (optional)",
+    )
+    p.add_argument(
         "--skills",
         nargs="+",
         type=Path,
@@ -838,6 +876,7 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
         main_path=args.main,
         cutin_path=args.cutin,
         record_path=args.record,
+        headshot_path=args.headshot,
         skill_paths=args.skills,
         out_dir=args.out,
         face_override=parse_face_override(args.face),

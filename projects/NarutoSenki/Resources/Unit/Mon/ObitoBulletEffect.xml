@@ -64,7 +64,7 @@
       <frame>
       	<e type="setCommand">findTarget</e>
         <e type="setCommand">setTransport</e>
-        <e type="setSound">Audio/ObitoUnmask/树枝起.wav</e>
+        <e type="setSound">Audio/ObitoUnmask/树枝起.ogg</e>
         <f>ObitoUnmask_scz_01</f>
              <e type="setDelay">4</e>
           <e type="setAttackBox">ct_hit</e>
@@ -85,7 +85,7 @@
 <e type="setAttackBox">ac_hit</e>
         <f>ObitoUnmask_scz_08</f>
              <e type="setDelay">2</e>
-        <e type="setSound">Audio/ObitoUnmask/树枝炸.wav</e>
+        <e type="setSound">Audio/ObitoUnmask/树枝炸.ogg</e>
         <f>ObitoUnmask_scz_09</f>
              <e type="setDelay">2</e>
         <f>ObitoUnmask_scz_10</f>

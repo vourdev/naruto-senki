@@ -33,7 +33,7 @@
         <e type="setMove">32</e>
         <f>ETMadara_Hurt_01</f>
         <f>ETMadara_Hurt_02</f>
-        <e type="setSound">Audio/ETMadara/hurtmada.wav</e>
+        <e type="setSound">Audio/ETMadara/hurtmada.ogg</e>
       </frame>
     </action>
    
@@ -72,7 +72,7 @@
           <f>ETMadara_KnockDown_02</f>
           <f>ETMadara_KnockDown_03</f>
           <f>ETMadara_KnockDown_04</f>
-          <e type="setSound">Audio/ETMadara/deadmadara.wav</e>
+          <e type="setSound">Audio/ETMadara/deadmadara.ogg</e>
       </frame>
     </action>
    
@@ -86,10 +86,10 @@
       </data>
       <frame>
         <f>ETMadara_NAttack_01</f>
-        <e type="setSound">Audio/ETMadara/hu!att.wav</e>
+        <e type="setSound">Audio/ETMadara/hu!att.ogg</e>
         <e type="setMove">5</e>
         <f>ETMadara_NAttack_02</f>
-        <e type="setSound">Audio/ETMadara/nattack01.wav</e>
+        <e type="setSound">Audio/ETMadara/nattack01.ogg</e>
         <e type="setAttackBox">n_hit</e>
         <f>ETMadara_NAttack_03</f>
         <e type="setDelay">10</e>
@@ -98,7 +98,7 @@
         <f>ETMadara_NAttack_06</f>
         <e type="setAttackBox">n_hit</e>
         <f>ETMadara_NAttack_07</f>
-        <e type="setSound">Audio/ETMadara/nattack04.wav</e>
+        <e type="setSound">Audio/ETMadara/nattack04.ogg</e>
         <e type="setAttackBox">l_hit</e>
         <f>ETMadara_NAttack_17</f>
         <e type="setDelay">10</e>
@@ -117,13 +117,13 @@
      <frame>
         <f>ETMadara_Walk_01</f>
         <f>ETMadara_NAttack_08</f>
-        <e type="setSound">Audio/ETMadara/ha!att.wav</e>
+        <e type="setSound">Audio/ETMadara/ha!att.ogg</e>
         <f>ETMadara_NAttack_08</f>
-        <e type="setSound">Audio/ETMadara/yeah!att.wav</e>
+        <e type="setSound">Audio/ETMadara/yeah!att.ogg</e>
         <f>ETMadara_NAttack_10</f>
         <e type="setAttackBox">o_hit</e>
         <f>ETMadara_NAttack_11</f>
-        <e type="setSound">Audio/ETMadara/nattack03.wav</e>
+        <e type="setSound">Audio/ETMadara/nattack03.ogg</e>
         <f>ETMadara_NAttack_12</f>
         <e type="setAttackBox">c_hit</e>
         <f>ETMadara_NAttack_13</f>
@@ -188,26 +188,26 @@
           <p type="combatPoint">3440</p> 
         </data>
         <frame> 
-      <e type="setSound">Audio/ETMadara/bhunshin.wav</e>
+      <e type="setSound">Audio/ETMadara/bhunshin.ogg</e>
         <f>ETMadara_Skill02_01</f>
         <f>ETMadara_Skill02_02</f>
         <f>ETMadara_Skill02_03</f>
-        <e type="setSound">Audio/ETMadara/Katon01.wav</e>
+        <e type="setSound">Audio/ETMadara/Katon01.ogg</e>
         <f>ETMadara_Skill02_04</f>
         <f>ETMadara_Skill02_04</f>
             <f>ETMadara_Skill02_04</f>
             <f>ETMadara_Skill02_04</f>
             <f>ETMadara2_Skill03_17</f>
-          <e type="setSound">Audio/ETMadara/katon02.wav</e>
+          <e type="setSound">Audio/ETMadara/katon02.ogg</e>
             <f>ETMadara2_Skill03_18</f>
         <e type="setAttackBox">o_hit</e>
             <f>ETMadara2_Skill03_19</f>
-            <e type="setSound">Audio/ETMadara/KatonEffek.wav</e>
+            <e type="setSound">Audio/ETMadara/KatonEffek.ogg</e>
             <f>ETMadara2_Skill03_20</f>
         <e type="setAttackBox">ac_hit</e>
             <f>ETMadara2_Skill03_21</f>
             <f>ETMadara2_Skill03_22</f>
-          <e type="setSound">Audio/ETMadara/KatonEffek2.wav</e>
+          <e type="setSound">Audio/ETMadara/KatonEffek2.ogg</e>
             <f>ETMadara2_Skill03_23</f>
         <e type="setAttackBox">ac_hit</e>
             <f>ETMadara2_Skill03_24</f>

@@ -46,7 +46,7 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/SasukeRinnegan/nnj_5-39.wav</e>
+			<e type="setSound">Audio/SasukeRinnegan/nnj_5-39.ogg</e>
 			<f>SasukeRinnegan_Skill05_024</f>
 			<e type="setAttackBox">s_hit</e>
 			<f>SasukeRinnegan_Skill05_025</f>

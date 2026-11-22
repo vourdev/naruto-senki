@@ -85,7 +85,7 @@
    <frame>
       <f>Yagura_KnockDown_01</f>
       <f>Yagura_KnockDown_02</f>
-      <e type="setSound">Audio/Yagura/Die3.wav</e>
+      <e type="setSound">Audio/Yagura/Die3.ogg</e>
    </frame>
    </action>
    
@@ -100,7 +100,7 @@
    <frame>
       <f>Yagura_NAttack_01</f>
       <f>Yagura_NAttack_02</f>
-      <e type="setSound">Audio/Yagura/Nn.wav</e>
+      <e type="setSound">Audio/Yagura/Nn.ogg</e>
       <e type="setAttackBox">n_hit</e>
       <e type="setSound">Audio/Effect/combo1.ogg</e>
       <e type="setDelay">5</e>
@@ -110,7 +110,7 @@
       <f>Yagura_NAttack_05</f>
       <e type="setMove">8</e>
       <f>Yagura_NAttack_06</f>
-      <e type="setSound">Audio/Yagura/Nn.wav</e>
+      <e type="setSound">Audio/Yagura/Nn.ogg</e>
       <e type="setAttackBox">n_hit</e>
       <e type="setSound">Audio/Effect/combo4.ogg</e>
       <f>Yagura_NAttack_07</f>
@@ -122,7 +122,7 @@
       <f>Yagura_NAttack_10</f>
       <e type="setSound">Audio/Effect/combo4.ogg</e>
       <e type="setAttackBox">l_hit</e>
-      <e type="setSound">Audio/Yagura/Nn0.wav</e>
+      <e type="setSound">Audio/Yagura/Nn0.ogg</e>
       <f>Yagura_NAttack_11</f>
       <f>Yagura_NAttack_12</f>
 
@@ -240,7 +240,7 @@
           <e type="setAttackBox">f_hit</e>
           <e type="setDelay">5</e>
           <f>HashiramaJump_03</f>
-          <e type="setSound">Audio/Effect/fly.wav</e>
+          <e type="setSound">Audio/Effect/fly.ogg</e>
           <e type="setDelay">5</e>
           <f>HashiramaJump_04</f>
           <e type="setMon">Suitons</e>
@@ -327,7 +327,7 @@
        
        
        <f>Yagura_BijuDama_01</f>
-       <e type="setSound">Audio/Effect/mase_charge.wav</e>
+       <e type="setSound">Audio/Effect/mase_charge.ogg</e>
        <e type="setDelay">3</e>
        <f>Yagura_BijuDama_02</f>
        <e type="setDelay">3</e>

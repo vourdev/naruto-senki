@@ -25,14 +25,14 @@
 		           <e type="setCommand">addHP</e>
         <f>MinatoEdoKcm_Walk_02</f><e type="setCommand">setCounter</e>
 		           <e type="setCommand">addHP</e>
-        <e type="setSound">Audio/MinatoEdoKcm/steps.wav</e>
+        <e type="setSound">Audio/MinatoEdoKcm/steps.ogg</e>
         <f>MinatoEdoKcm_Walk_03</f><e type="setCommand">setCounter</e>
 		           <e type="setCommand">addHP</e>
         <f>MinatoEdoKcm_Walk_04</f><e type="setCommand">setCounter</e>
 		           <e type="setCommand">addHP</e>
         <f>MinatoEdoKcm_Walk_05</f><e type="setCommand">setCounter</e>
 		           <e type="setCommand">addHP</e>
-        <e type="setSound">Audio/MinatoEdoKcm/steps.wav</e>
+        <e type="setSound">Audio/MinatoEdoKcm/steps.ogg</e>
         <f>MinatoEdoKcm_Walk_06</f><e type="setCommand">setCounter</e>
 		           <e type="setCommand">addHP</e>
       </frame>
@@ -98,7 +98,7 @@
         <f>MinatoEdoKcm_Nattack_01_02</f>
         <f>MinatoEdoKcm_Nattack_01_03</f>
         <f>MinatoEdoKcm_Nattack_01_04</f>
-        <e type="setSound">Audio/MinatoEdoKcm/N5.wav</e>
+        <e type="setSound">Audio/MinatoEdoKcm/N5.ogg</e>
         <e type="setAttackBox">l_hit</e>
         <f>MinatoEdoKcm_Nattack_01_05</f>
         <e type="setAttackBox">b_hit</e>
@@ -108,10 +108,10 @@
         <f>MinatoEdoKcm_Idle_01</f>
         <f>MinatoEdoKcm_Nattack_02_01</f>
         <f>MinatoEdoKcm_Nattack_02_02</f>
-        1<e type="setSound">Audio/MinatoEdoKcm/Base_01.wav</e>
+        1<e type="setSound">Audio/MinatoEdoKcm/Base_01.ogg</e>
         <e type="setAttackBox">o_hit</e>
         <f>MinatoEdoKcm_Nattack_02_03</f>
-        <e type="setSound">Audio/MinatoEdoKcm/Ciah.wav</e>
+        <e type="setSound">Audio/MinatoEdoKcm/Ciah.ogg</e>
         <f>MinatoEdoKcm_Nattack_02_04</f>
         <f>MinatoEdoKcm_Nattack_02_05</f>
         <f>MinatoEdoKcm_Nattack_02_06</f>
@@ -134,16 +134,16 @@
         <f>Blank</f>
        <e type="setMove">100</e>
         <f>MinatoEdoKcm_Nattack_03_01</f>
-        <e type="setSound">Audio/MinatoEdoKcm/N4.wav</e>
+        <e type="setSound">Audio/MinatoEdoKcm/N4.ogg</e>
         <e type="setMon">MinatoEdoNattack3</e>
-        <e type="setSound">Audio/MinatoEdoKcm/HS3.wav</e>
+        <e type="setSound">Audio/MinatoEdoKcm/HS3.ogg</e>
         <f>MinatoEdoKcm_Nattack_03_02</f>
         <e type="setSound">Audio/MinatoEdoKcm/Minato_combo.mp3</e>
         <f>MinatoEdoKcm_Nattack_03_03</f>
         <f>MinatoEdoKcm_Nattack_03_04</f>
         <f>MinatoEdoKcm_Nattack_03_05</f>
         <f>MinatoEdoKcm_Nattack_03_06</f>
-        <e type="setSound">Audio/MinatoEdoKcm/Dluag.wav</e>
+        <e type="setSound">Audio/MinatoEdoKcm/Dluag.ogg</e>
         <f>MinatoEdoKcm_Nattack_03_07</f>
         <f>MinatoEdoKcm_Nattack_03_08</f>
         <f>MinatoEdoKcm_Nattack_03_09</f>
@@ -174,7 +174,7 @@
         <f>Charge_07</f>
         <f>Charge_08</f>
         <f>MinatoEdoKcm_Skill1_01_01</f>
-        <e type="setSound">Audio/MinatoEdoKcm/EffSkill07.wav</e>
+        <e type="setSound">Audio/MinatoEdoKcm/EffSkill07.ogg</e>
         <e type="setAttackBox">o_hit</e>
         <f>MinatoEdoKcm_Skill1_01_02</f>
         <f>MinatoEdoKcm_Skill1_01_03</f>
@@ -226,7 +226,7 @@
         <e type="setSound">Audio/MinatoEdoKcm/Pwuwashh.mp3</e>
         <e type="setAttackBox">o_hit</e>
         <f>MinatoEdoKcm_Skill1_01_25</f>
-        <e type="setSound">Audio/MinatoEdoKcm/Ciah.wav</e>
+        <e type="setSound">Audio/MinatoEdoKcm/Ciah.ogg</e>
         <e type="setAttackBox">b_hit</e>
         <f>MinatoEdoKcm_Skill1_01_26</f>
         <e type="setAttackBox">b_hit</e>
@@ -260,7 +260,7 @@
         <f>Charge_07</f>
         <f>Charge_08</f>
         <f>MinatoEdoKcm_Skill1_01_01</f>
-        <e type="setSound">Audio/MinatoEdoKcm/EffSkill07.wav</e>
+        <e type="setSound">Audio/MinatoEdoKcm/EffSkill07.ogg</e>
         <e type="setAttackBox">o_hit</e>
         <f>MinatoEdoKcm_Skill1_01_02</f>
         <f>MinatoEdoKcm_Skill1_01_03</f>
@@ -325,7 +325,7 @@
         <e type="setSound">Audio/MinatoEdoKcm/Pwuwashh.mp3</e>
         <e type="setAttackBox">o_hit</e>
         <f>MinatoEdoKcm_Skill1_01_25</f>
-        <e type="setSound">Audio/MinatoEdoKcm/Ciah.wav</e>
+        <e type="setSound">Audio/MinatoEdoKcm/Ciah.ogg</e>
         <e type="setAttackBox">b_hit</e>
         <f>MinatoEdoKcm_Skill1_01_26</f>
         <e type="setAttackBox">b_hit</e>
@@ -363,15 +363,15 @@
           <e type="setSound">Audio/MinatoEdoKcm/Sasanayy.mp3</e>
           <f>MinatoEdoKcm_Skill3_01_02</f>
           <e type="setAttackBox">o_hit</e>
-          <e type="setSound">Audio/MinatoEdoKcm/k2.wav</e>
+          <e type="setSound">Audio/MinatoEdoKcm/k2.ogg</e>
           <f>MinatoEdoKcm_Skill3_01_03</f>
-          <e type="setSound">Audio/MinatoEdoKcm/k3.wav</e>
+          <e type="setSound">Audio/MinatoEdoKcm/k3.ogg</e>
           <f>MinatoEdoKcm_Skill3_01_04</f>
           <e type="setAttackBox">o_hit</e>
-          <e type="setSound">Audio/MinatoEdoKcm/k4.wav</e>
+          <e type="setSound">Audio/MinatoEdoKcm/k4.ogg</e>
           <f>MinatoEdoKcm_Skill3_01_05</f>
           <e type="setAttackBox">o_hit</e>
-          <e type="setSound">Audio/MinatoEdoKcm/k4.wav</e>
+          <e type="setSound">Audio/MinatoEdoKcm/k4.ogg</e>
           <f>MinatoEdoKcm_Skill3_01_06</f>
           <e type="setAttackBox">o_hit</e>
           <f>MinatoEdoKcm_Skill3_01_07</f>
@@ -563,7 +563,7 @@
       <f>Charge_07</f>
       <f>Charge_08</f>
       <f>MinatoEdoKcm_Skill5_01_01</f>
-      <e type="setSound">Audio/MinatoEdoKcm/Dluag.wav</e>
+      <e type="setSound">Audio/MinatoEdoKcm/Dluag.ogg</e>
       <f>MinatoEdoKcm_Skill5_01_02</f>
       <f>MinatoEdoKcm_Skill5_01_03</f>
       <f>MinatoEdoKcm_Skill5_01_04</f>
@@ -573,7 +573,7 @@
       <f>MinatoEdoKcm_Skill5_01_06</f>
       <f>MinatoEdoKcm_Skill5_01_07</f>
       <f>MinatoEdoKcm_Skill5_01_08</f>
-      <e type="setSound">Audio/MinatoEdoKcm/N5.wav</e>
+      <e type="setSound">Audio/MinatoEdoKcm/N5.ogg</e>
       <e type="setAttackBox">b_hit</e>
       <f>MinatoEdoKcm_Skill5_01_09</f>
       <f>MinatoEdoKcm_Skill5_01_10</f>
@@ -599,7 +599,7 @@
       <f>MinatoEdoKcm_Skill5_02_09</f>
       <e type="setAttackBox">b_hit</e>
       <f>MinatoEdoKcm_Skill5_02_10</f>
-      <e type="setSound">Audio/MinatoEdoKcm/EffSkill07.wav</e>
+      <e type="setSound">Audio/MinatoEdoKcm/EffSkill07.ogg</e>
       <e type="setAttackBox">a_hit</e>
       <f>MinatoEdoKcm_Skill5_02_11</f>
       <e type="setSound">Audio/MinatoEdoKcm/T1.ogg</e>
@@ -670,7 +670,7 @@
       <f>MinatoEdoKcm_Skill5_02_39</f>
       <e type="setAttackBox">o_hit</e>
       <f>MinatoEdoKcm_Skill5_02_41</f>
-      <e type="setSound">Audio/MinatoEdoKcm/1_1.wav</e>
+      <e type="setSound">Audio/MinatoEdoKcm/1_1.ogg</e>
       <e type="setAttackBox">ac_hit</e>
       <f>MinatoEdoKcm_Skill5_02_42</f>
       <e type="setAttackBox">ac_hit</e>
@@ -678,7 +678,7 @@
       <e type="setSound">Audio/MinatoEdoKcm/Poof_01.ogg</e>
       <e type="setAttackBox">ac_hit</e>
       <f>MinatoEdoKcm_Skill5_02_44</f>
-      <e type="setSound">Audio/MinatoEdoKcm/1_1.wav</e>
+      <e type="setSound">Audio/MinatoEdoKcm/1_1.ogg</e>
       <e type="setAttackBox">ac_hit</e>
       <f>MinatoEdoKcm_Skill5_02_45</f>
       <e type="setAttackBox">ac_hit</e>
@@ -687,7 +687,7 @@
       <f>MinatoEdoKcm_Skill5_02_47</f>
       <e type="setAttackBox">ac_hit</e>
       <f>MinatoEdoKcm_Skill5_02_48</f>
-      <e type="setSound">Audio/MinatoEdoKcm/1_1.wav</e>
+      <e type="setSound">Audio/MinatoEdoKcm/1_1.ogg</e>
       <e type="setAttackBox">ac_hit</e>
       <f>MinatoEdoKcm_Skill5_02_49</f>
       <e type="setAttackBox">ac_hit</e>
@@ -696,7 +696,7 @@
       <f>MinatoEdoKcm_Skill5_02_51</f>
       <e type="setAttackBox">ac_hit</e>
       <f>MinatoEdoKcm_Skill5_02_52</f>
-      <e type="setSound">Audio/MinatoEdoKcm/1_1.wav</e>
+      <e type="setSound">Audio/MinatoEdoKcm/1_1.ogg</e>
       <e type="setAttackBox">ac_hit</e>
       <f>MinatoEdoKcm_Skill5_02_53</f>
       <e type="setAttackBox">ac_hit</e>
@@ -705,7 +705,7 @@
       <f>MinatoEdoKcm_Skill5_02_55</f>
       <e type="setAttackBox">ac_hit</e>
       <f>MinatoEdoKcm_Skill5_02_52</f>
-      <e type="setSound">Audio/MinatoEdoKcm/1_1.wav</e>
+      <e type="setSound">Audio/MinatoEdoKcm/1_1.ogg</e>
       <e type="setAttackBox">ac_hit</e>
       <f>MinatoEdoKcm_Skill5_02_53</f>
       <e type="setAttackBox">ac_hit</e>
@@ -732,7 +732,7 @@
       <f>MinatoEdoKcm_Skill5_02_63</f>
       <e type="setAttackBox">b_hit</e>
       <f>MinatoEdoKcm_Skill5_02_64</f>
-      <e type="setSound">Audio/MinatoEdoKcm/Explosive01.wav</e>
+      <e type="setSound">Audio/MinatoEdoKcm/Explosive01.ogg</e>
       <e type="setAttackBox">ab_hit</e>
       <f>MinatoEdoKcm_Skill5_02_65</f>
       <e type="setAttackBox">a_hit</e>

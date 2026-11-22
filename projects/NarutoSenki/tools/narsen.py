@@ -73,7 +73,27 @@ def cmd_sync(args) -> int:
     for stale in ASSETS_DIR.rglob(".DS_Store"):
         stale.unlink(missing_ok=True)
 
-    print(f"[NARSEN] Sync complete: {copied_files} files updated ({total_bytes / (1024*1024):.2f} MB).")
+    # Mirror deletions: assets/ is a copy of Resources/ (+ lua/ under assets/lua). Files removed or
+    # renamed in the source must disappear here too, otherwise LoadLayer still finds them by name
+    # (it probes {Hero}_2..N.plist / {Hero}_Skill2.plist) and loads outdated sheets into the APK.
+    removed_files = 0
+    for dst_path in ASSETS_DIR.rglob("*"):
+        if not dst_path.is_file():
+            continue
+        rel = dst_path.relative_to(ASSETS_DIR)
+        if rel.parts and rel.parts[0] == "lua":
+            src_path = LUA_DIR / Path(*rel.parts[1:])
+        else:
+            src_path = RESOURCES_DIR / rel
+        if not src_path.exists():
+            dst_path.unlink()
+            removed_files += 1
+    for d in sorted((p for p in ASSETS_DIR.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
+        if not any(d.iterdir()):
+            d.rmdir()
+
+    print(f"[NARSEN] Sync complete: {copied_files} files updated ({total_bytes / (1024*1024):.2f} MB), "
+          f"{removed_files} stale files removed.")
     return 0
 
 
@@ -463,6 +483,8 @@ def cmd_make_hero_ui(args) -> int:
         cmd.extend(["--cutin", args.cutin])
     if args.record:
         cmd.extend(["--record", args.record])
+    if args.headshot:
+        cmd.extend(["--headshot", args.headshot])
     if args.skills:
         cmd.extend(["--skills", *args.skills])
     if args.face:
@@ -523,6 +545,7 @@ def main():
     ui_parser.add_argument("--main", required=True, help="Main portrait image path (PNG/JPG)")
     ui_parser.add_argument("--cutin", default=None, help="CutIn portrait path (optional)")
     ui_parser.add_argument("--record", default=None, help="Record pose path (optional)")
+    ui_parser.add_argument("--headshot", default=None, help="Front-facing headshot for avatar/card (optional)")
     ui_parser.add_argument("--skills", nargs="+", default=[], help="1 skill strip or 5 individual icon paths")
     ui_parser.add_argument("--face", default=None, help="Optional face override x,y,w,h")
     ui_parser.add_argument(
