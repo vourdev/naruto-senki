@@ -221,6 +221,25 @@ class BackgroundRemovalTest(unittest.TestCase):
             self.assertLessEqual(residual, MAX_RESIDUAL, f"background left: {residual:.2%}")
             self.assertLessEqual(loss, MAX_HERO_LOSS, f"hero eaten: {loss:.2%}")
 
+    def test_glowing_white_core_is_kept(self):
+        """A white-hot core inside a bright glow (rasengan) is part of the hero, not a trapped
+        background pocket: pockets are bounded by line art, glow cores by bright light."""
+        hero = load_hero(HEROES[0])
+        size = (hero.width + 2 * MARGIN, hero.height + 2 * MARGIN)
+        scene, truth = compose(hero, solid(size, (255, 255, 255)))
+        cx, cy, r_core, r_out = size[0] // 2, size[1] // 2, 9, 22
+        yy, xx = np.mgrid[0:size[1], 0:size[0]]
+        d = np.hypot(xx - cx, yy - cy)
+        t = np.clip((d - r_core) / (r_out - r_core), 0, 1)[..., None]
+        glow = (np.array([255, 255, 255]) * (1 - t) + np.array([60, 150, 255]) * t).astype(np.uint8)
+        disk = d <= r_out
+        arr = np.asarray(scene).copy()
+        arr[disk] = glow[disk]
+        truth = np.where(disk, 255, truth)
+        out = np.asarray(ui.strip_solid_background(Image.fromarray(arr).convert("RGBA")))
+        core = d <= r_core
+        self.assertGreater(float(np.mean(out[..., 3][core] > 200)), 0.98, "glow core was removed")
+
     def test_alpha_input_with_leftover_box(self):
         """Already-transparent PNG that still has a white box behind the hero."""
         for rel in HEROES:

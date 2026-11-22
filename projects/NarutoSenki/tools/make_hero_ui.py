@@ -83,8 +83,14 @@ def _remove_enclosed_white_pockets(
     is_bg: np.ndarray,
     cmin: np.ndarray,
     sat: np.ndarray,
+    lum: Optional[np.ndarray] = None,
 ) -> np.ndarray:
-    """Clear trapped pure-white background gaps (e.g. under arms/ponytail) while keeping eyes/highlights."""
+    """Clear trapped pure-white background gaps (e.g. under arms/ponytail) while keeping eyes/highlights.
+
+    A trapped background gap is bounded by line art; a white-hot core inside a glow (rasengan,
+    chakra light) is bounded by bright light. With lum given, pockets whose 2 px surround is
+    bright all round (20th percentile above GLOW_RING_LUM) are kept as hero.
+    """
     h, w = bg_mask.shape
     interior = is_bg & (~bg_mask)
     visited = np.zeros((h, w), dtype=bool)
@@ -112,9 +118,28 @@ def _remove_enclosed_white_pockets(
             vals = cmin[cys, cxs]
             svals = sat[cys, cxs]
             if np.percentile(vals, 90) >= 254 and float(np.mean(vals >= 253)) >= 0.20 and np.percentile(svals, 90) <= 10:
+                if lum is not None and _is_glow_core(np.array(cys), np.array(cxs), interior, lum):
+                    continue
                 for py, px in comp:
                     bg_mask[py, px] = True
     return bg_mask
+
+
+def _is_glow_core(ys: np.ndarray, xs: np.ndarray, interior: np.ndarray, lum: np.ndarray) -> bool:
+    """True when the pocket (ys, xs) is surrounded by bright light rather than line art."""
+    h, w = interior.shape
+    y0, y1 = max(0, int(ys.min()) - 3), min(h, int(ys.max()) + 4)
+    x0, x1 = max(0, int(xs.min()) - 3), min(w, int(xs.max()) + 4)
+    comp = np.zeros((y1 - y0, x1 - x0), dtype=bool)
+    comp[ys - y0, xs - x0] = True
+    grown = comp
+    for _ in range(2):
+        p = np.pad(grown, 1, mode="constant", constant_values=False)
+        grown = grown | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
+    ring = grown & ~comp & ~interior[y0:y1, x0:x1]
+    if not ring.any():
+        return False
+    return float(np.percentile(lum[y0:y1, x0:x1][ring], 20)) > GLOW_RING_LUM
 
 
 CLEAR_ALPHA = 15          # alpha below this counts as already transparent
@@ -131,6 +156,7 @@ HALO_DEPTH = 16           # hero colours are sampled at least this far from the 
 HALO_MIN_SAMPLE = 200     # fewer deep hero pixels than this: hero too thin, halo pass stays strict
 HALO_FRAC = 0.6           # halo tolerance = this share of the hero/background colour gap ...
 HALO_CAP = 24             # ... capped here
+GLOW_RING_LUM = 180       # pocket surround brighter than this (20th pct) = glow core, not background
 HALO_POCKET_MIN = 24      # enclosed background patches at least this big are removed (generic mode)
 AMBIGUOUS_GAP = 12        # gap below this: hero and background colours overlap, warn the user
 NOISE_RADIUS = 2          # JPEG-noise test: local mean over a 5x5 window ...
@@ -229,7 +255,8 @@ def _strip_light(rgba: np.ndarray, clear: np.ndarray) -> np.ndarray:
 
     bg_mask = _flood_fill_mask(is_bg | clear)
     if not has_gray_checker:
-        bg_mask = _remove_enclosed_white_pockets(bg_mask, is_bg, cmin, sat)
+        lum = rgb[:, :, 0] * 0.299 + rgb[:, :, 1] * 0.587 + rgb[:, :, 2] * 0.114
+        bg_mask = _remove_enclosed_white_pockets(bg_mask, is_bg, cmin, sat, lum)
 
     rgba[bg_mask, 3] = 0
 
@@ -906,6 +933,18 @@ def build_select_card(
     return portrait
 
 
+def _dilate_touches(ys: np.ndarray, xs: np.ndarray, target: np.ndarray) -> bool:
+    """True when any 8-neighbour of the pixels (ys, xs) is set in target."""
+    h, w = target.shape
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            ny, nx = ys + dy, xs + dx
+            ok = (ny >= 0) & (ny < h) & (nx >= 0) & (nx < w)
+            if target[ny[ok], nx[ok]].any():
+                return True
+    return False
+
+
 def build_avatar(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Image.Image:
     """Build 100x88 UI avatar precisely aligned to HudLayer status bar circle at (53.5, 53.5)."""
     cw, ch = SPEC_SIZES["avatar"]
@@ -955,6 +994,12 @@ def build_avatar(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Ima
     # Clip lower torso outside medallion below y=52 (hair above y=52 overlaps freely)
     outside_lower = (yy >= 52) & (dist > r_in)
     hero_arr[outside_lower] = [0, 0, 0, 0]
+
+    # Outside the medallion keep only what grows out of the inside (hair), not loose bits (flames)
+    visible = hero_arr[:, :, 3] > 20
+    for ys, xs in _components(visible & (dist > r_in)):
+        if not _dilate_touches(ys, xs, visible & (dist <= r_in)):
+            hero_arr[ys, xs] = [0, 0, 0, 0]
 
     out = Image.alpha_composite(
         Image.fromarray(badge, mode="RGBA"), Image.fromarray(hero_arr, mode="RGBA")
