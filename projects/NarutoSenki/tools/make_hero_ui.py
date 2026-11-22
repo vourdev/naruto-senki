@@ -143,6 +143,7 @@ def _is_glow_core(ys: np.ndarray, xs: np.ndarray, interior: np.ndarray, lum: np.
 
 
 CLEAR_ALPHA = 15          # alpha below this counts as already transparent
+SOLID_ALPHA = 200         # a leftover background box is fully opaque; faded edges are not
 LEFTOVER_BOX_FRAC = 0.5   # opaque share of the content-bbox edge that means "a background box is still there"
 LEFTOVER_BOX_UNIFORM = 0.6  # ... and that share of those edge pixels is one or two colours (a box, not a cropped hero)
 PALETTE_STEP = 8          # colour bucket size used to learn the background palette from the border
@@ -516,7 +517,7 @@ def _has_leftover_box(content: np.ndarray) -> bool:
     still surrounds the hero: the bbox edge is mostly opaque AND mostly one or two colours.
     A clean bust cut by the canvas also has an opaque bbox edge, but in many hero colours."""
     edge = np.concatenate([content[0, :], content[-1, :], content[:, 0], content[:, -1]])
-    opaque = edge[edge[:, 3] >= CLEAR_ALPHA][:, :3].astype(np.int16)
+    opaque = edge[edge[:, 3] >= SOLID_ALPHA][:, :3].astype(np.int16)
     if len(opaque) < LEFTOVER_BOX_FRAC * len(edge):
         return False
     _, counts = np.unique(opaque // PALETTE_STEP, axis=0, return_counts=True)
@@ -854,6 +855,118 @@ def fit_box_on_canvas(
     return canvas
 
 
+def _face_metrics(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Tuple[float, float, float]:
+    """(centre x, eye row, face width) of the face inside face_box.
+
+    detect_face_box() sizes the box by the head, which long hair (Hashirama) makes far wider
+    than the face, so portraits are scaled by the skin width measured at the cheeks instead."""
+    fx0, fy0, fx1, fy1 = face_box
+    fcx = (fx0 + fx1) * 0.5
+    fsize = float(max(fx1 - fx0, fy1 - fy0))
+    eye_y = (fy0 + fy1) * 0.5 - fsize * 0.16
+    face_w = fsize / 1.15
+
+    arr = np.asarray(tight.convert("RGBA"))
+    h, w = arr.shape[:2]
+    ya, yb = int(max(0, eye_y)), int(min(h, eye_y + fsize * 0.30))
+    xa, xb = int(max(0, fx0 - fsize * 0.1)), int(min(w, fx1 + fsize * 0.1))
+    if yb > ya and xb > xa:
+        skin = _skin_mask(arr[ya:yb, xa:xb])
+        widths, centres = [], []
+        for row in skin:
+            xs = np.where(row)[0]
+            if len(xs) >= 3:
+                widths.append(xs.max() - xs.min() + 1)
+                centres.append(xa + (xs.max() + xs.min()) * 0.5)
+        if len(widths) >= 3 and np.median(widths) >= fsize * 0.25:
+            face_w = float(np.median(widths))
+            fcx = float(np.median(centres))
+    return fcx, eye_y, face_w
+
+
+def build_half(tight: Image.Image) -> Image.Image:
+    """Select/GameOver half: hero fills the canvas from the top edge down to the bottom edge.
+
+    Scaled to cover the canvas (excess width cropped around the head), never fitted by width:
+    GameOver anchors the half at the bottom, so empty rows on top push the face down."""
+    cw, ch = SPEC_SIZES["half"]
+    tight = trim_alpha(tight)
+    scale = max(cw / tight.width, ch / tight.height)
+    tw, th = max(1, int(round(tight.width * scale))), max(1, int(round(tight.height * scale)))
+    resized = tight.resize((tw, th), Image.Resampling.LANCZOS)
+    alpha = np.asarray(resized)[:, :, 3] > 32
+    head_rows = alpha[: max(1, int(th * 0.25))]
+    xs = np.where(head_rows.any(axis=0))[0]
+    head_cx = float(np.average(np.arange(tw), weights=head_rows.sum(axis=0))) if len(xs) else tw * 0.5
+    x0 = int(round(min(max(0.0, head_cx - cw * 0.5), tw - cw)))
+    return resized.crop((x0, 0, x0 + cw, ch))
+
+
+RECORD_FACE_FRAC = 0.28      # stock close-ups: face ~28% of the preview width
+RECORD_FACE_MIN_FRAC = 0.18  # zoom out to keep hair inside the frame, but not past this
+RECORD_EYE_FRAC = 0.30       # eyes at ~30% of the height
+RECORD_EYE_MAX_FRAC = 0.38   # may sit lower when tall hair needs room on top
+RECORD_FADE_FRAC = 0.06      # side fade where the source itself cuts the hero
+RECORD_CUT_MIN_FRAC = 0.08   # opaque run down an edge column this long = a straight cut
+
+
+def _fade_sides(img: Image.Image, px: int) -> Image.Image:
+    """Ramp alpha to 0 over px columns on each side where the hero ends in a straight cut.
+
+    A trimmed hero always touches its bounds; only a long opaque run down the edge column
+    (armour sliced by the image border) is a cut, a hand or hair tip touches briefly."""
+    arr = np.asarray(img).copy()
+    px = max(1, min(px, arr.shape[1] // 2))
+    ramp = (np.arange(px, dtype=np.float32) + 0.5) / px
+    a = arr[:, :, 3].astype(np.float32)
+    min_run = max(3, int(arr.shape[0] * RECORD_CUT_MIN_FRAC))
+    if int((a[:, 0] > 200).sum()) >= min_run:
+        a[:, :px] *= ramp[None, :]
+    if int((a[:, -1] > 200).sum()) >= min_run:
+        a[:, -px:] *= ramp[None, ::-1]
+    arr[:, :, 3] = np.clip(a, 0, 255).astype(np.uint8)
+    return Image.fromarray(arr, mode="RGBA")
+
+
+def build_record_preview(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Image.Image:
+    """Record (skill screen) preview: stock-style head + upper-body close-up, body off the bottom.
+
+    The skill panel is wider than the preview, so hair or armour cut by the frame shows as a
+    straight line: zoom out until the hero's width and top fit (down to a minimum face size),
+    and fade the sides where the source image itself cuts the hero."""
+    cw, ch = SPEC_SIZES["record"]
+    fcx, eye_y, face_w = _face_metrics(tight, face_box)
+    face_w = max(1.0, face_w)
+    alpha = np.asarray(tight.convert("RGBA"))[:, :, 3] > 32
+    rows_any = np.where(alpha.any(axis=1))[0]
+    top = float(rows_any[0]) if len(rows_any) else 0.0
+
+    crop_w = face_w / RECORD_FACE_FRAC
+    max_w = face_w / RECORD_FACE_MIN_FRAC
+    cx0, cx1 = fcx, fcx
+    for _ in range(3):  # widening the crop lowers its bottom, which can bring in wider rows
+        crop_h = crop_w * ch / cw
+        bottom = int(min(alpha.shape[0], eye_y + crop_h * (1 - RECORD_EYE_FRAC)))
+        cols = np.where(alpha[: max(1, bottom)].any(axis=0))[0]
+        if len(cols):
+            cx0, cx1 = float(cols[0]), float(cols[-1] + 1)
+        need_w = (cx1 - cx0) * 1.04
+        need_h = (eye_y - top) / RECORD_EYE_MAX_FRAC * 1.02
+        crop_w = min(max_w, max(crop_w, need_w, need_h * cw / ch))
+    crop_h = crop_w * ch / cw
+
+    fits = cx1 - cx0 <= crop_w
+    x0 = (cx0 + cx1 - crop_w) * 0.5 if fits else fcx - crop_w * 0.5
+    y0 = eye_y - crop_h * RECORD_EYE_FRAC
+    if top < y0:
+        y0 = max(top - crop_h * 0.01, eye_y - crop_h * RECORD_EYE_MAX_FRAC)
+
+    src = _fade_sides(tight.convert("RGBA"), int(round(crop_w * RECORD_FADE_FRAC)))
+    raw = crop_padded_rgba(src, (x0, y0, x0 + crop_w, y0 + crop_h))
+    out = raw.resize((cw, ch), Image.Resampling.LANCZOS)
+    return _fade_sides(out, int(round(cw * RECORD_FADE_FRAC)))
+
+
 def _get_official_select_template(res_dir: Optional[Path]) -> Tuple[np.ndarray, np.ndarray]:
     """Extract the exact official gold border overlay and card mask from None_select.png."""
     cw, ch = SPEC_SIZES["select"]
@@ -900,19 +1013,13 @@ def build_select_card(
 ) -> Image.Image:
     """Build 35x65 Select card using the 100% authentic official gold frame overlay."""
     cw, ch = SPEC_SIZES["select"]
-    fx0, fy0, fx1, fy1 = face_box
-    fcx = (fx0 + fx1) * 0.5
-    fcy = (fy0 + fy1) * 0.5
-    fsize = max(fx1 - fx0, fy1 - fy0)
+    fcx, eye_y, face_w = _face_metrics(tight, face_box)
 
-    # Frame crop centered around nose/mid-face so eyes, mouth/chin, and crown/collar fit naturally
-    crop_w = fsize * 1.15
+    # Stock cards: the face fills the card width, eyes at ~40% of the height
+    crop_w = face_w * 1.02
     crop_h = crop_w * (ch / cw)
-    crop_cx = fcx
-    crop_cy = fcy + fsize * 0.08
-    raw = crop_padded_rgba(
-        tight, (crop_cx - crop_w * 0.5, crop_cy - crop_h * 0.5, crop_cx + crop_w * 0.5, crop_cy + crop_h * 0.5)
-    )
+    crop_y0 = eye_y - crop_h * 0.40
+    raw = crop_padded_rgba(tight, (fcx - crop_w * 0.5, crop_y0, fcx + crop_w * 0.5, crop_y0 + crop_h))
     filled = fill_alpha_with_color(raw, dominant_costume_color(tight))
     portrait = filled.resize((cw, ch), Image.Resampling.LANCZOS)
 
@@ -948,10 +1055,7 @@ def _dilate_touches(ys: np.ndarray, xs: np.ndarray, target: np.ndarray) -> bool:
 def build_avatar(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Image.Image:
     """Build 100x88 UI avatar precisely aligned to HudLayer status bar circle at (53.5, 53.5)."""
     cw, ch = SPEC_SIZES["avatar"]
-    fx0, fy0, fx1, fy1 = face_box
-    fcx = (fx0 + fx1) * 0.5
-    fcy = (fy0 + fy1) * 0.5
-    fsize = max(fx1 - fx0, fy1 - fy0)
+    fcx, eye_y, face_w = _face_metrics(tight, face_box)
 
     # In HudLayer, status_hpbar and status_ckrbar center is EXACTLY (X=53.5, Y=53.5) with r=33.5.
     cx_arc, cy_arc = 53.5, 53.5
@@ -977,15 +1081,14 @@ def build_avatar(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Ima
     badge[ring, 2] = np.clip(18 + 36 * ring_bright, 0, 255).astype(np.uint8)
     badge[ring, 3] = 255
 
-    # Match official HUD bust scale (~43px face box inside 62px inner circle) so head + chin + collar fit
-    scale = 43.0 / max(1.0, float(fsize))
+    # Stock HUD avatars: face ~45px wide, eyes at y~40; the head breaks out of the medallion top
+    scale = 45.0 / max(1.0, face_w)
     scaled_w = max(1, int(round(tight.width * scale)))
     scaled_h = max(1, int(round(tight.height * scale)))
     scaled = tight.resize((scaled_w, scaled_h), Image.Resampling.LANCZOS)
 
-    # Center nose/mid-face cleanly above lower (+) button zone while hair/topknot sits cleanly at top
     paste_x = int(round(cx_arc - fcx * scale))
-    paste_y = int(round((cy_arc - 3.5) - fcy * scale))
+    paste_y = int(round(40.0 - eye_y * scale))
 
     hero_layer = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     hero_layer.paste(scaled, (paste_x, paste_y), scaled)
@@ -1311,6 +1414,7 @@ def generate_hero_ui(
     out_dir: Path,
     face_override: Optional[Tuple[float, float, float, float]],
     emit_font: bool,
+    record_face_override: Optional[Tuple[float, float, float, float]] = None,
     preview_path: Optional[Path],
     select_mask_ref: Optional[Path],
 ) -> list[Path]:
@@ -1321,13 +1425,14 @@ def generate_hero_ui(
 
     cutin_clean = clean_foreground(load_rgba(cutin_path), "--cutin") if cutin_path else main_clean
     record_clean = clean_foreground(load_rgba(record_path), "--record") if record_path else main_clean
+    record_face = detect_face_box(record_clean, override=record_face_override)
 
     assets = {
         "select": build_select_card(face_source, face_box, select_mask_ref),
-        "half": fit_box_on_canvas(main_clean, SPEC_SIZES["half"], align_bottom=True),
+        "half": build_half(main_clean),
         "avatar": build_avatar(face_source, face_box),
         "cutin": fit_box_on_canvas(cutin_clean, SPEC_SIZES["cutin"], align_bottom=True),
-        "record": fit_box_on_canvas(record_clean, SPEC_SIZES["record"], align_bottom=True),
+        "record": build_record_preview(record_clean, record_face),
         "rp": build_rp(face_source, face_box),
         "rpf": build_rpf(hero),
         "small": build_small_result(face_source, face_box),
@@ -1395,6 +1500,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=REPO_RESOURCES_DEFAULT,
         help=f"Target Resources directory (default: {REPO_RESOURCES_DEFAULT})",
     )
+    p.add_argument(
+        "--record-face",
+        default=None,
+        help="Face box override x,y,w,h for the --record image (same format as --face)",
+    )
     p.add_argument("--no-font", action="store_true", help="Skip generating Select/<Hero>_font.png")
     p.add_argument(
         "--preview",
@@ -1421,6 +1531,7 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
         skill_paths=args.skills,
         out_dir=args.out,
         face_override=parse_face_override(args.face),
+        record_face_override=parse_face_override(args.record_face),
         emit_font=not args.no_font,
         preview_path=args.preview,
         select_mask_ref=mask_ref,
