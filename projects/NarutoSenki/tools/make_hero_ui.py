@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 from collections import deque
+from dataclasses import dataclass
 from pathlib import Path
 import sys
 from typing import Iterable, Optional, Sequence, Tuple
@@ -51,54 +52,503 @@ def has_meaningful_alpha(img: Image.Image) -> bool:
     return transparent_ratio > 0.03
 
 
-def strip_solid_background(img: Image.Image) -> Image.Image:
-    """Flood-fill remove outer white or checkerboard backgrounds from non-alpha art."""
-    rgba = np.asarray(img.convert("RGBA")).copy()
-    h, w = rgba.shape[:2]
-
-    if has_meaningful_alpha(img):
-        return img.convert("RGBA")
-
-    rgb = rgba[:, :, :3].astype(np.int16)
-    cmax = rgb.max(axis=2)
-    cmin = rgb.min(axis=2)
-    sat = cmax - cmin
-
-    # Match pure/near-white and light neutral checkerboard squares near borders
-    is_bg = ((cmin >= 228) & (sat <= 26)) | ((cmin >= 188) & (sat <= 12))
-
+def _flood_fill_mask(seed_mask: np.ndarray) -> np.ndarray:
+    """BFS flood-fill from image borders across True pixels of seed_mask."""
+    h, w = seed_mask.shape
     visited = np.zeros((h, w), dtype=bool)
     q: deque[Tuple[int, int]] = deque()
 
     for x in range(w):
         for y in (0, h - 1):
-            if is_bg[y, x] and not visited[y, x]:
+            if seed_mask[y, x] and not visited[y, x]:
                 visited[y, x] = True
                 q.append((y, x))
     for y in range(h):
         for x in (0, w - 1):
-            if is_bg[y, x] and not visited[y, x]:
+            if seed_mask[y, x] and not visited[y, x]:
                 visited[y, x] = True
                 q.append((y, x))
 
     while q:
         cy, cx = q.popleft()
         for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
-            if 0 <= ny < h and 0 <= nx < w and not visited[ny, nx] and is_bg[ny, nx]:
+            if 0 <= ny < h and 0 <= nx < w and not visited[ny, nx] and seed_mask[ny, nx]:
                 visited[ny, nx] = True
                 q.append((ny, nx))
+    return visited
 
-    rgba[visited, 3] = 0
 
-    # Soften 1px white fringe immediately bordering cleared background
-    bg_float = visited.astype(np.float32)
-    padded = np.pad(bg_float, 1, mode="constant", constant_values=0.0)
-    neighbor_bg = (
-        padded[:-2, 1:-1] + padded[2:, 1:-1] + padded[1:-1, :-2] + padded[1:-1, 2:]
+def _remove_enclosed_white_pockets(
+    bg_mask: np.ndarray,
+    is_bg: np.ndarray,
+    cmin: np.ndarray,
+    sat: np.ndarray,
+) -> np.ndarray:
+    """Clear trapped pure-white background gaps (e.g. under arms/ponytail) while keeping eyes/highlights."""
+    h, w = bg_mask.shape
+    interior = is_bg & (~bg_mask)
+    visited = np.zeros((h, w), dtype=bool)
+    ys, xs = np.where(interior)
+
+    for y0, x0 in zip(ys, xs):
+        iy, ix = int(y0), int(x0)
+        if visited[iy, ix]:
+            continue
+        comp: list[Tuple[int, int]] = []
+        q: deque[Tuple[int, int]] = deque([(iy, ix)])
+        visited[iy, ix] = True
+        while q:
+            cy, cx = q.popleft()
+            comp.append((cy, cx))
+            for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+                if 0 <= ny < h and 0 <= nx < w and not visited[ny, nx] and interior[ny, nx]:
+                    visited[ny, nx] = True
+                    q.append((ny, nx))
+
+        # Background pockets have solid white core (~253-255), unlike eye whites / metallic highlights (~248-252)
+        if len(comp) >= 140:
+            cys = [c[0] for c in comp]
+            cxs = [c[1] for c in comp]
+            vals = cmin[cys, cxs]
+            svals = sat[cys, cxs]
+            if np.percentile(vals, 90) >= 254 and float(np.mean(vals >= 253)) >= 0.20 and np.percentile(svals, 90) <= 10:
+                for py, px in comp:
+                    bg_mask[py, px] = True
+    return bg_mask
+
+
+CLEAR_ALPHA = 15          # alpha below this counts as already transparent
+LEFTOVER_BOX_FRAC = 0.5   # opaque share of the content-bbox edge that means "a background box is still there"
+LEFTOVER_BOX_UNIFORM = 0.6  # ... and that share of those edge pixels is one or two colours (a box, not a cropped hero)
+PALETTE_STEP = 8          # colour bucket size used to learn the background palette from the border
+PALETTE_CORE = 0.5        # the most common border buckets covering this share seed the palette
+PALETTE_MAJOR = 0.15      # ... plus every bucket holding at least this share on its own
+GENERIC_TOL_MIN = 4       # background tolerance = border noise (95th pct) + 3, clamped to this range,
+GENERIC_TOL_MAX = 16      # so a clean background does not eat hero shades that are close to it
+GENERIC_FRINGE = 24       # boundary pixels within tol + this get partial alpha
+HALO_BAND = 8             # JPEG ringing reaches about one 8x8 block past the hero edge
+HALO_DEPTH = 16           # hero colours are sampled at least this far from the background
+HALO_MIN_SAMPLE = 200     # fewer deep hero pixels than this: hero too thin, halo pass stays strict
+HALO_FRAC = 0.6           # halo tolerance = this share of the hero/background colour gap ...
+HALO_CAP = 24             # ... capped here
+HALO_POCKET_MIN = 24      # enclosed background patches at least this big are removed (generic mode)
+AMBIGUOUS_GAP = 12        # gap below this: hero and background colours overlap, warn the user
+NOISE_RADIUS = 2          # JPEG-noise test: local mean over a 5x5 window ...
+NOISE_MEAN_MAX = 3        # ... within this of the background colour = background, just noisy
+NOISE_MAX_STEPS = 64      # how far (px) noisy background may be followed from removed background
+LOCAL_BG_RADIUS = 4       # despill compares a pixel with the removed background within this radius
+DESPILL_BAND = 3          # edge pixels this close to the removed background get the spill taken out
+DESPILL_KEY_SPREAD = 40   # background channels within this of its strongest channel are "key" channels
+DESPILL_MIN_STRENGTH = 40 # key channels must beat the others by this much (grey/white: no despill)
+DESPILL_ALPHA_FROM = 0.3  # pixels more than this share background start fading out
+SPILL_REACH = 8           # local background colour is averaged up to this far (px) from removed background
+GAP_MIN_SHARE = 0.6       # pixels at least this share background are leftover gaps ...
+GAP_LOW_SHARE = 0.4       # ... together with touching pixels at least this share background
+HUE_OVERLAP_FRAC = 0.002  # hero pixels that look this much like background: hero uses the bg colour
+
+
+def _border_pixels(rgb: np.ndarray, clear: np.ndarray) -> np.ndarray:
+    """Opaque pixels on the four image edges, as an (N, 3) int16 array."""
+    rows = [(rgb[0, :], clear[0, :]), (rgb[-1, :], clear[-1, :]), (rgb[:, 0], clear[:, 0]), (rgb[:, -1], clear[:, -1])]
+    return np.concatenate([px[~cl] for px, cl in rows]).astype(np.int16)
+
+
+def _learn_bg_palette(border: np.ndarray) -> np.ndarray:
+    """Background colours seen on the border, as (K, 3) means.
+
+    The most common border colour buckets (covering PALETTE_CORE of the border) seed the
+    palette; any other border bucket that is a colour-space neighbour of a palette bucket joins
+    it. That follows smooth gradients and JPEG noise but not a hero touching the edge, which is
+    separated from the background by its outline.
+    """
+    if len(border) == 0:
+        return np.zeros((0, 3), np.int16)
+    keys = border // PALETTE_STEP
+    uniq, inverse, counts = np.unique(keys, axis=0, return_inverse=True, return_counts=True)
+    inverse = inverse.reshape(-1)
+    order = np.argsort(-counts)
+    picked = set()
+    covered = 0
+    for i in order:
+        # checkerboards: every square colour holds a big share of the border on its own
+        if covered >= PALETTE_CORE * len(border) and counts[i] < PALETTE_MAJOR * len(border):
+            break
+        picked.add(int(i))
+        covered += int(counts[i])
+    frontier = list(picked)
+    while frontier:
+        i = frontier.pop()
+        near = np.where(np.max(np.abs(uniq - uniq[i]), axis=1) <= 1)[0]
+        for j in near:
+            j = int(j)
+            if j not in picked and counts[j] >= 2:
+                picked.add(j)
+                frontier.append(j)
+    return np.array([border[inverse == i].mean(axis=0) for i in sorted(picked)], np.int16)
+
+
+def _palette_distance(rgb: np.ndarray, palette: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    """Per-pixel max-channel distance to the closest palette colour, and that colour's index."""
+    dist = np.full(rgb.shape[:2], 32767, np.int16)
+    nearest = np.zeros(rgb.shape[:2], np.int32)
+    for i, colour in enumerate(palette):
+        d = np.abs(rgb - colour).max(axis=2)
+        closer = d < dist
+        dist[closer] = d[closer]
+        nearest[closer] = i
+    return dist, nearest
+
+
+def _is_light_palette(palette: np.ndarray) -> bool:
+    """White / light-gray checker backgrounds use the tuned legacy rules."""
+    if len(palette) == 0:
+        return True
+    cmin = palette.min(axis=1)
+    sat = palette.max(axis=1) - cmin
+    return bool(np.all((cmin >= 188) & (sat <= 26)))
+
+
+def _strip_light(rgba: np.ndarray, clear: np.ndarray) -> np.ndarray:
+    """White/checkerboard removal with trapped-hole & halo cleanup."""
+    rgb = rgba[:, :, :3].astype(np.int16)
+    cmin = rgb.min(axis=2)
+    sat = rgb.max(axis=2) - cmin
+
+    # Only enable neutral-gray rule if the border itself contains checkerboard gray squares,
+    # otherwise solid-white JPGs with light-gray sleeves touching edges would get eroded.
+    border = _border_pixels(rgb, clear)
+    border_cmin = border.min(axis=1) if len(border) else np.zeros(0, np.int16)
+    border_sat = (border.max(axis=1) - border_cmin) if len(border) else np.zeros(0, np.int16)
+    has_gray_checker = bool(len(border)) and float(
+        np.mean((border_cmin >= 188) & (border_cmin <= 228) & (border_sat <= 10))) > 0.15
+
+    if has_gray_checker:
+        is_bg = ((cmin >= 228) & (sat <= 26)) | ((cmin >= 188) & (sat <= 12))
+    else:
+        is_bg = (cmin >= 240) & (sat <= 16)
+
+    bg_mask = _flood_fill_mask(is_bg | clear)
+    if not has_gray_checker:
+        bg_mask = _remove_enclosed_white_pockets(bg_mask, is_bg, cmin, sat)
+
+    rgba[bg_mask, 3] = 0
+
+    # Two-pass anti-aliased fringe un-premultiplication along cleared background boundary
+    bg_f = bg_mask.astype(np.float32)
+    pad = np.pad(bg_f, 1, mode="constant", constant_values=0.0)
+    nbr1_8 = (
+        pad[:-2, 1:-1] + pad[2:, 1:-1] + pad[1:-1, :-2] + pad[1:-1, 2:]
+        + pad[:-2, :-2] + pad[:-2, 2:] + pad[2:, :-2] + pad[2:, 2:]
     ) > 0
-    fringe = (~visited) & neighbor_bg & (cmin >= 205) & (sat <= 24)
-    rgba[fringe, 3] = np.minimum(rgba[fringe, 3], 70)
-    return Image.fromarray(rgba, mode="RGBA")
+    fringe1 = (~bg_mask) & nbr1_8 & (cmin >= 100) & (sat <= 32)
+    if fringe1.any():
+        lum = cmin[fringe1].astype(np.float32)
+        cov = np.clip((242.0 - lum) / (242.0 - 55.0), 0.0, 1.0)
+        rgba[fringe1, 3] = np.minimum(rgba[fringe1, 3], np.clip(cov * 255.0, 0, 255).astype(np.uint8))
+        a_safe = np.maximum(cov, 0.20)[:, None]
+        fg_est = (rgb[fringe1].astype(np.float32) - (1.0 - cov[:, None]) * 255.0) / a_safe
+        rgba[fringe1, :3] = np.clip(fg_est, 0, 255).astype(np.uint8)
+
+    halo_base = (bg_mask | (fringe1 & (rgba[:, :, 3] < 90))).astype(np.float32)
+    pad2 = np.pad(halo_base, 1, mode="constant", constant_values=0.0)
+    nbr2 = (pad2[:-2, 1:-1] + pad2[2:, 1:-1] + pad2[1:-1, :-2] + pad2[1:-1, 2:]) > 0
+    fringe2 = (~bg_mask) & (~fringe1) & nbr2 & (cmin >= 185) & (sat <= 24)
+    if fringe2.any():
+        lum2 = cmin[fringe2].astype(np.float32)
+        cov2 = np.clip((242.0 - lum2) / (242.0 - 110.0), 0.15, 1.0)
+        rgba[fringe2, 3] = np.minimum(rgba[fringe2, 3], np.clip(cov2 * 255.0, 0, 255).astype(np.uint8))
+    return rgba
+
+
+def _noise_tolerance(dist: np.ndarray, clear: np.ndarray) -> int:
+    """Background tolerance from how noisy the background itself is along the border."""
+    border_dist = _border_pixels(dist[:, :, None], clear)[:, 0]
+    border_dist = border_dist[border_dist <= GENERIC_TOL_MAX]  # ignore hero pixels touching the edge
+    noise = float(np.percentile(border_dist, 95)) if len(border_dist) else 0.0
+    return int(np.clip(noise + 3, GENERIC_TOL_MIN, GENERIC_TOL_MAX))
+
+
+def _dilate(mask: np.ndarray, steps: int = 1) -> np.ndarray:
+    """8-neighbour binary dilation."""
+    for _ in range(steps):
+        p = np.pad(mask, 1, mode="constant", constant_values=False)
+        mask = (mask | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
+                | p[:-2, :-2] | p[:-2, 2:] | p[2:, :-2] | p[2:, 2:])
+    return mask
+
+
+def _components(mask: np.ndarray):
+    """Yield the 4-connected components of mask as (ys, xs) index arrays."""
+    h, w = mask.shape
+    seen = np.zeros_like(mask, dtype=bool)
+    for y0, x0 in zip(*np.where(mask)):
+        if seen[y0, x0]:
+            continue
+        comp = []
+        q = deque([(int(y0), int(x0))])
+        seen[y0, x0] = True
+        while q:
+            cy, cx = q.popleft()
+            comp.append((cy, cx))
+            for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+                if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not seen[ny, nx]:
+                    seen[ny, nx] = True
+                    q.append((ny, nx))
+        ys, xs = zip(*comp)
+        yield np.array(ys), np.array(xs)
+
+
+def _clear_halo(rgba: np.ndarray, rgb: np.ndarray, near_bg: np.ndarray, dist: np.ndarray, tol: int,
+                clear: np.ndarray, generic: bool) -> Tuple[int, Optional[float]]:
+    """Remove the JPEG-noise halo left just outside the hero.
+
+    Compression ringing makes background pixels within a few pixels of the hero drift away from
+    the background colour, so the strict pass stops short and leaves a ring. Grow the removed
+    area up to HALO_BAND px into pixels that are still close to the background. How close is
+    allowed depends on the hero: HALO_FRAC of the distance between the background and the hero
+    colours closest to it (sampled deep inside the hero, out of reach of the ringing).
+
+    generic=True (coloured backgrounds) adds two steps that would hit eye whites/highlights on a
+    white background:
+      * noise patches: JPEG noise on a saturated colour spreads over whole 8x8/16x16 blocks, so
+        gaps between arm and body never match strictly. Their colour still averages out to the
+        background (a hero colour is offset consistently), so pixels whose local mean is within
+        NOISE_MEAN_MAX of the background are removed when they touch removed background, and are
+        never counted as hero colour;
+      * enclosed pockets that match within the halo tolerance.
+    Returns (halo tolerance, hero/background colour gap or None if the hero is too thin to tell).
+    """
+    removed = rgba[:, :, 3] == 0
+    bg_noise = np.zeros_like(removed)
+    if generic:
+        off = rgb.astype(np.float64) - near_bg
+        ones = np.ones(removed.shape, dtype=bool)
+        local = np.stack([_masked_box_mean(off[:, :, ch], ones, NOISE_RADIUS)[0] for ch in range(3)], axis=2)
+        bg_noise = (dist <= HALO_CAP) & (np.abs(local).max(axis=2) <= NOISE_MEAN_MAX) & ~clear
+        for _ in range(NOISE_MAX_STEPS):
+            grow = ~removed & bg_noise & _dilate(removed)
+            if not grow.any():
+                break
+            removed |= grow
+    deep = ~_dilate(removed, HALO_DEPTH) & ~clear & ~bg_noise
+    gap = float(np.percentile(dist[deep], 1)) if int(deep.sum()) >= HALO_MIN_SAMPLE else None
+    halo_tol = int(np.clip(HALO_FRAC * gap, tol, HALO_CAP)) if gap is not None else tol
+    if generic and gap is not None:
+        for ys, xs in _components(~removed & ~clear & (dist <= halo_tol)):
+            if len(ys) >= HALO_POCKET_MIN:
+                removed[ys, xs] = True
+    for _ in range(HALO_BAND):
+        grow = ~removed & _dilate(removed) & (dist <= halo_tol)
+        if not grow.any():
+            break
+        removed |= grow
+    rgba[removed, 3] = 0
+    return halo_tol, gap
+
+
+def _masked_box_mean(values: np.ndarray, mask: np.ndarray, r: int) -> Tuple[np.ndarray, np.ndarray]:
+    """Mean of values over mask in a (2r+1)^2 window, and how many masked pixels it used."""
+    def box(a: np.ndarray) -> np.ndarray:
+        p = np.pad(a, ((r + 1, r), (r + 1, r)), mode="constant").cumsum(0).cumsum(1)
+        k = 2 * r + 1
+        return p[k:, k:] - p[:-k, k:] - p[k:, :-k] + p[:-k, :-k]
+    m = mask.astype(np.float64)
+    n = box(m)
+    return box(values * m) / np.maximum(n, 1.0), n
+
+
+def _local_background(rgb: np.ndarray, removed: np.ndarray, near_bg: np.ndarray) -> np.ndarray:
+    """Background colour around each pixel: mean of the removed background nearby (gradients and
+    checkers vary across the image), falling back to the closest palette colour."""
+    pf = rgb.astype(np.float64)
+    bg = near_bg.copy()
+    for radius in (SPILL_REACH + 2, LOCAL_BG_RADIUS):  # wide first, then refine where possible
+        for ch in range(3):
+            mean, n = _masked_box_mean(pf[:, :, ch], removed, radius)
+            bg[:, :, ch] = np.where(n > 0, mean, bg[:, :, ch])
+    return bg
+
+
+def _despill_edges(rgba: np.ndarray, rgb: np.ndarray, near_bg: np.ndarray, clear: np.ndarray) -> bool:
+    """Take the background colour out of the hero's edge (thin green line after a green screen).
+
+    Classic key-colour despill, for any coloured background: the key channels are the ones the
+    local background is strong in (green for a green screen, red+blue for magenta). Spill = how
+    far a pixel's key channels rise above its other channels, at most the background's own
+    margin S. Spill is subtracted from the key channels; a pixel that is mostly background
+    (spill / S above DESPILL_ALPHA_FROM) also loses alpha, so it fades instead of showing a line.
+      * Edge band: visible pixels within DESPILL_BAND px of removed background.
+      * Leftover gaps (between hair strands, inside a belt): JPEG smears them so they never match
+        the background colour. Pixels at least GAP_MIN_SHARE background, plus touching pixels at
+        least GAP_LOW_SHARE, are removed anywhere: safe because this only runs when (almost) no
+        real hero pixel looks like that (see the return value).
+    Grey/white backgrounds have no key channel and are skipped. Returns True, changing nothing,
+    when the hero itself is drawn in the background's colour (blue clothes on a blue screen,
+    green eyes on a green screen): hero and spill cannot be told apart.
+    """
+    removed = (rgba[:, :, 3] == 0) & ~clear
+    visible = rgba[:, :, 3] > 0
+    if not removed.any():
+        return False
+    pf = rgb.astype(np.float64)
+    bg = _local_background(rgb, removed, near_bg)
+    key = bg >= bg.max(axis=2, keepdims=True) - DESPILL_KEY_SPREAD
+    has_other = ~key.all(axis=2)
+    strength = (np.where(key, bg, np.inf).min(axis=2) - np.where(key, -np.inf, bg).max(axis=2))
+    valid = has_other & (strength >= DESPILL_MIN_STRENGTH)
+    strength = np.where(valid, strength, 1.0)
+    spill = np.where(key, pf, np.inf).min(axis=2) - np.where(key, -np.inf, pf).max(axis=2)
+    spill = np.where(valid, np.clip(spill, 0.0, strength), 0.0)
+    share = spill / strength
+
+    deep = visible & valid & ~_dilate(removed, HALO_DEPTH)
+    enough = int(deep.sum()) >= HALO_MIN_SAMPLE
+    if enough and float(np.mean(share[deep] >= GAP_MIN_SHARE)) > HUE_OVERLAP_FRAC:
+        return True  # hero drawn in the background colour: spill and hero can't be told apart
+    # following gaps into weaker pixels is only safe if the hero has no such pixels either
+    follow = enough and float(np.mean(share[deep] >= GAP_LOW_SHARE)) <= HUE_OVERLAP_FRAC
+
+    band = visible & _dilate(removed, DESPILL_BAND)
+    fix = band & (spill > 0)
+    if fix.any():
+        rgba[fix, :3] = np.clip(pf[fix] - spill[fix][:, None] * key[fix], 0, 255).astype(np.uint8)
+        fade = np.clip((share[fix] - DESPILL_ALPHA_FROM) / (1.0 - DESPILL_ALPHA_FROM), 0.0, 1.0)
+        rgba[fix, 3] = np.minimum(rgba[fix, 3], ((1.0 - fade) * 255).astype(np.uint8))
+
+    # leftover gaps: start from clearly-background pixels, follow their smeared JPEG edges
+    gaps = visible & (share >= GAP_MIN_SHARE)
+    loose = visible & (share >= GAP_LOW_SHARE)
+    for _ in range(NOISE_MAX_STEPS if follow else 0):
+        grow = loose & ~gaps & _dilate(gaps)
+        if not grow.any():
+            break
+        gaps |= grow
+    rgba[gaps, 3] = 0
+    return False
+    rgba[fix, :3] = np.clip(pf[fix] - spill[fix][:, None] * key[fix], 0, 255).astype(np.uint8)
+    fade = np.clip((share[fix] - DESPILL_ALPHA_FROM) / (1.0 - DESPILL_ALPHA_FROM), 0.0, 1.0)
+    rgba[fix, 3] = np.minimum(rgba[fix, 3], ((1.0 - fade) * 255).astype(np.uint8))
+    return False
+
+
+def _strip_generic(rgba: np.ndarray, clear: np.ndarray, near_bg: np.ndarray,
+                   dist: np.ndarray, tol: int) -> np.ndarray:
+    """Any solid colour, dark checkerboard or gradient background, learned from the border."""
+    rgb = rgba[:, :, :3].astype(np.int16)
+    is_bg = (dist <= tol) | clear
+    bg_mask = _flood_fill_mask(is_bg)
+
+    # trapped pockets (between arm and body ...): only when they match the palette almost exactly
+    for ys, xs in _components(is_bg & ~bg_mask & ~clear):
+        if len(ys) >= 140 and float(np.mean(dist[ys, xs] <= 4)) >= 0.6:
+            bg_mask[ys, xs] = True
+
+    rgba[bg_mask, 3] = 0
+
+    # anti-aliased edge: partial alpha by distance to the background, then remove the colour spill
+    pad = np.pad(bg_mask, 1, mode="constant", constant_values=False)
+    nbr = (pad[:-2, 1:-1] | pad[2:, 1:-1] | pad[1:-1, :-2] | pad[1:-1, 2:]
+           | pad[:-2, :-2] | pad[:-2, 2:] | pad[2:, :-2] | pad[2:, 2:])
+    fringe = ~bg_mask & nbr & (dist < tol + GENERIC_FRINGE)
+    if fringe.any():
+        cov = np.clip((dist[fringe] - tol) / GENERIC_FRINGE, 0.15, 1.0).astype(np.float32)
+        px = rgb[fringe].astype(np.float32)
+        fg = (px - (1.0 - cov[:, None]) * near_bg[fringe]) / cov[:, None]
+        rgba[fringe, :3] = np.clip(fg, 0, 255).astype(np.uint8)
+        rgba[fringe, 3] = np.minimum(rgba[fringe, 3], (cov * 255).astype(np.uint8))
+    return rgba
+
+
+@dataclass
+class BgReport:
+    """What remove_background() found. ambiguous = some hero colours are so close to the
+    background that edges may keep a little background or lose a little hero: check the
+    preview, or use a PNG / cleaner source."""
+    mode: str                     # "cutout" (already transparent), "light" or "generic"
+    tol: int = 0                  # strict background tolerance
+    halo_tol: int = 0             # tolerance used for the halo pass
+    gap: Optional[float] = None   # distance from the background to the closest hero colours
+    ambiguous: bool = False
+    hue_overlap: bool = False     # hero drawn in the background's colour: edge tint left as is
+
+    def __str__(self) -> str:
+        gap = "n/a" if self.gap is None else f"{self.gap:.0f}"
+        return (f"mode={self.mode} tol={self.tol} halo_tol={self.halo_tol} gap={gap} "
+                f"hue_overlap={self.hue_overlap} ambiguous={self.ambiguous}")
+
+    def warning(self) -> str:
+        if self.hue_overlap:
+            return ("parts of the hero use the background's colour (e.g. blue clothes on a blue "
+                    "background), so its tint is left on the edges")
+        return (f"hero colours are very close to the background (gap {self.gap:.0f}); edges may "
+                "keep some background or lose some hero detail")
+
+
+def _has_leftover_box(content: np.ndarray) -> bool:
+    """content = RGBA cropped to its visible bounding box. True when an opaque background box
+    still surrounds the hero: the bbox edge is mostly opaque AND mostly one or two colours.
+    A clean bust cut by the canvas also has an opaque bbox edge, but in many hero colours."""
+    edge = np.concatenate([content[0, :], content[-1, :], content[:, 0], content[:, -1]])
+    opaque = edge[edge[:, 3] >= CLEAR_ALPHA][:, :3].astype(np.int16)
+    if len(opaque) < LEFTOVER_BOX_FRAC * len(edge):
+        return False
+    _, counts = np.unique(opaque // PALETTE_STEP, axis=0, return_counts=True)
+    return float(np.sort(counts)[::-1][:2].sum()) >= LEFTOVER_BOX_UNIFORM * len(opaque)
+
+
+def _strip_opaque_region(rgba: np.ndarray) -> Tuple[np.ndarray, BgReport]:
+    clear = rgba[:, :, 3] < CLEAR_ALPHA
+    rgb = rgba[:, :, :3].astype(np.int16)
+    palette = _learn_bg_palette(_border_pixels(rgb, clear))
+    if len(palette) == 0:
+        palette = np.array([[255, 255, 255]], np.int16)  # whole border transparent: nothing to learn
+
+    top_px = rgb[0, ~clear[0, :]]
+    top_is_light = bool(len(top_px)) and float(
+        np.mean((top_px.min(axis=1) >= 225) & ((top_px.max(axis=1) - top_px.min(axis=1)) <= 24))
+    ) >= 0.45
+
+    if top_is_light or _is_light_palette(palette):
+        light_pal = palette[palette.min(axis=1) >= 188]
+        use_pal = light_pal if len(light_pal) else _learn_bg_palette(top_px)
+        if len(use_pal) == 0:
+            use_pal = np.array([[255, 255, 255]], np.int16)
+        dist, _ = _palette_distance(rgb, use_pal)
+        tol = _noise_tolerance(dist, clear)
+        rgba = _strip_light(rgba, clear)
+        return rgba, BgReport("light", tol, tol, None, False)
+
+    dist, nearest = _palette_distance(rgb, palette)
+    near_bg = palette.astype(np.float64)[nearest]
+    tol = _noise_tolerance(dist, clear)
+    rgba = _strip_generic(rgba, clear, near_bg, dist, tol)
+    halo_tol, gap = _clear_halo(rgba, rgb, near_bg, dist, tol, clear, True)
+    hue_overlap = _despill_edges(rgba, rgb, near_bg, clear)
+    ambiguous = (gap is not None and gap < AMBIGUOUS_GAP) or hue_overlap
+    return rgba, BgReport("generic", tol, halo_tol, gap, ambiguous, hue_overlap)
+
+
+def remove_background(img: Image.Image) -> Tuple[Image.Image, BgReport]:
+    """Remove the background around a hero: white, checkerboard (light or dark), any solid
+    colour or gradient, including JPEG noise around the hero. Inputs that are already cut out
+    are returned unchanged unless a leftover opaque background box still surrounds the hero."""
+    rgba = np.asarray(img.convert("RGBA")).copy()
+    if has_meaningful_alpha(img):
+        ys, xs = np.where(rgba[:, :, 3] >= CLEAR_ALPHA)
+        if len(xs) == 0:
+            return img.convert("RGBA"), BgReport("cutout")
+        y0, y1, x0, x1 = int(ys.min()), int(ys.max()) + 1, int(xs.min()), int(xs.max()) + 1
+        if not _has_leftover_box(rgba[y0:y1, x0:x1]):
+            return img.convert("RGBA"), BgReport("cutout")  # clean cut-out: nothing to do
+        rgba[y0:y1, x0:x1], report = _strip_opaque_region(rgba[y0:y1, x0:x1].copy())
+        return Image.fromarray(rgba, mode="RGBA"), report
+    out, report = _strip_opaque_region(rgba)
+    return Image.fromarray(out, mode="RGBA"), report
+
+
+def strip_solid_background(img: Image.Image) -> Image.Image:
+    """remove_background() without the report."""
+    return remove_background(img)[0]
 
 
 def remove_small_components(img: Image.Image, min_frac: float = 0.015) -> Image.Image:
@@ -147,9 +597,13 @@ def trim_alpha(img: Image.Image, threshold: int = 12) -> Image.Image:
     return img.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
 
 
-def clean_foreground(img: Image.Image) -> Image.Image:
+def clean_foreground(img: Image.Image, label: str = "") -> Image.Image:
     """Strip background, drop stray specks, and trim tightly to hero bounds."""
-    return trim_alpha(remove_small_components(strip_solid_background(img)))
+    stripped, report = remove_background(img)
+    if report.ambiguous:
+        print(f"[HERO_UI][WARN] {label or 'image'}: {report.warning()}. Check the --preview "
+              "sheet, or use a PNG / a source on a contrasting background.", file=sys.stderr)
+    return trim_alpha(remove_small_components(stripped))
 
 
 def dominant_costume_color(img: Image.Image) -> Tuple[int, int, int, int]:
@@ -179,10 +633,43 @@ def _skin_mask(arr: np.ndarray) -> np.ndarray:
     g = arr[:, :, 1].astype(np.float32)
     b = arr[:, :, 2].astype(np.float32)
     a = arr[:, :, 3] > 180
-    # YCbCr bounds tuned for warm anime skin tones across shaded/lit regions
+    # YCbCr bounds tuned for warm anime skin tones while rejecting yellow/gold ribbons
     cb = 128.0 - 0.168736 * r - 0.331264 * g + 0.5 * b
     cr = 128.0 + 0.5 * r - 0.418688 * g - 0.081312 * b
-    return a & (r > g + 8) & (r > b + 16) & (cb >= 74) & (cb <= 132) & (cr >= 134) & (cr <= 182)
+    return a & (r > g + 8) & (r > b + 16) & (cb >= 88) & (cb <= 132) & (cr >= 134) & (cr <= 182)
+
+
+def _detect_eye_line(
+    arr: np.ndarray, skin: np.ndarray, skull_y: int, cx: float, head_w: float
+) -> Optional[float]:
+    """Find vertical eye row inside upper head using bilateral sclera + pupil ink contrast."""
+    h, w = arr.shape[:2]
+    rgb = arr[:, :, :3].astype(np.float32)
+    lum = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+    sat = rgb.max(axis=2) - rgb.min(axis=2)
+
+    x_min = max(0, int(cx - head_w * 0.40))
+    x_max = min(w, int(cx + head_w * 0.40))
+    search_w = max(1, x_max - x_min)
+    y_min = max(0, int(skull_y + head_w * 0.16))
+    y_max = min(skin.shape[0], int(h * 0.65), int(skull_y + head_w * 1.45))
+
+    scored: list[Tuple[int, int]] = []
+    for y in range(y_min, y_max):
+        row_lum = lum[y, x_min:x_max]
+        row_sat = sat[y, x_min:x_max]
+        n_skin = int(skin[y, x_min:x_max].sum())
+        n_white = int(((row_lum >= 218) & (row_sat <= 20)).sum())
+        n_dark = int((row_lum <= 65).sum())
+        # Eye row combines surrounding skin, bounded sclera whites (<35% width), and dark pupils
+        if n_skin >= max(4, int(search_w * 0.20)) and 2 <= n_white <= int(search_w * 0.35):
+            scored.append((n_white * min(n_dark, 45), y))
+
+    if not scored:
+        return None
+    scored.sort(key=lambda item: -item[0])
+    top_ys = [y for sc, y in scored[:12] if sc > 0]
+    return float(np.median(top_ys)) if top_ys else None
 
 
 def detect_face_box(
@@ -190,8 +677,8 @@ def detect_face_box(
 ) -> Tuple[int, int, int, int]:
     """Detect or resolve the tight face square (x0, y0, x1, y1) inside trimmed portrait.
 
-    Isolates the character's head/face near the top crown (before shoulder flare
-    or exposed chest skin) so tilted poses and wide cloaks stay face-centered.
+    Anchors vertically on the eye line when present so bald foreheads, tall headbands,
+    and white beards/masks remain centered on the nose bridge rather than the forehead.
     """
     w, h = tight.size
     if override is not None:
@@ -219,43 +706,39 @@ def detect_face_box(
             crown_y = y
             break
 
-    # Walk down to find where actual skull/forehead starts (>= 38% of peak upper width)
     skull_y = crown_y
     for y in range(crown_y, top_probe_h):
         if row_widths[y] >= max(16.0, 0.36 * peak_probe_w):
             skull_y = y
             break
 
-    # 2. Measure head width ONLY inside a shallow upper band above shoulder flare
+    # 2. Measure head width inside upper skull band above shoulder flare
     head_band_h = min(max(24, int(h * 0.13)), max(24, int(w * 0.36)))
     band_y1 = min(h, skull_y + head_band_h)
     band_ys, band_xs = np.where(alpha[skull_y:band_y1])
     if len(band_xs) > 0:
         band_cx = float(np.median(band_xs))
-        # Per-row median width inside shallow skull band avoids shoulder edge outliers
         band_row_w = np.percentile(alpha[skull_y:band_y1].sum(axis=1), 70)
         est_head_w = max(24.0, min(float(band_row_w), float(w * 0.55)))
     else:
         band_cx = w * 0.5
         est_head_w = w * 0.30
 
-    # 3. Constrain face skin search vertically to skull_y + 1.18 * est_head_w so bare chest/arms never leak in
-    skin_limit_y = min(int(h * 0.48), int(round(skull_y + max(36.0, est_head_w * 1.18))))
+    # 3. Detect face skin & eye line to center accurately on nose/mid-face
+    skin_limit_y = min(int(h * 0.58), int(round(skull_y + max(44.0, est_head_w * 1.45))))
     skin = _skin_mask(arr[:skin_limit_y])
     skin_ys, skin_xs = np.where(skin)
 
-    # Reject pixels outside horizontal vicinity of top skull center
     if len(skin_xs) >= 25:
-        near = (np.abs(skin_xs - band_cx) <= est_head_w * 0.65) & (skin_ys >= max(0, skull_y - 4))
+        near = (np.abs(skin_xs - band_cx) <= est_head_w * 0.72) & (skin_ys >= max(0, skull_y - 4))
         sxs = skin_xs[near] if near.sum() >= 25 else skin_xs
         sys_ = skin_ys[near] if near.sum() >= 25 else skin_ys
 
-        # Keep first contiguous skin-row run (stops at chin/neck gap if shirtless)
         has_skin_row = np.bincount(sys_, minlength=skin_limit_y) >= 3
         first_on = int(np.argmax(has_skin_row)) if has_skin_row.any() else skull_y
         gap = 0
         last_on = first_on
-        max_face_span = max(30, int(round(est_head_w * 1.12)))
+        max_face_span = max(30, int(round(est_head_w * 1.35)))
         for ry in range(first_on, min(skin_limit_y, first_on + max_face_span)):
             if has_skin_row[ry]:
                 last_on = ry
@@ -275,9 +758,22 @@ def detect_face_box(
         face_bot = float(np.percentile(sys_, 96))
         skin_w = float(np.percentile(sxs, 95) - np.percentile(sxs, 5))
         skin_h = face_bot - face_top
-        fsize = max(skin_w * 1.05, skin_h * 1.15, est_head_w * 0.78)
-        fsize = min(fsize, est_head_w * 1.15, min(w, h) * 0.50)
-        fcy = face_top + skin_h * 0.50
+
+        eye_y = _detect_eye_line(arr, skin, skull_y, fcx, est_head_w)
+        if eye_y is not None:
+            cheek_band = (sys_ >= eye_y - est_head_w * 0.05) & (sys_ <= eye_y + est_head_w * 0.45)
+            cheek_w = (
+                float(np.percentile(sxs[cheek_band], 95) - np.percentile(sxs[cheek_band], 5))
+                if cheek_band.sum() >= 20
+                else skin_w
+            )
+            fsize = max(cheek_w * 1.15, est_head_w * 0.90)
+            fsize = min(fsize, est_head_w * 1.38, min(w, h) * 0.55)
+            fcy = eye_y + fsize * 0.16
+        else:
+            fsize = max(skin_w * 1.05, skin_h * 1.15, est_head_w * 0.82)
+            fsize = min(fsize, est_head_w * 1.25, min(w, h) * 0.55)
+            fcy = face_top + skin_h * 0.50
     else:
         fcx = band_cx
         fsize = est_head_w * 0.92
@@ -382,11 +878,11 @@ def build_select_card(
     fcy = (fy0 + fy1) * 0.5
     fsize = max(fx1 - fx0, fy1 - fy0)
 
-    # Frame crop centered around eyes and nose
-    crop_w = fsize * 1.10
+    # Frame crop centered around nose/mid-face so eyes, mouth/chin, and crown/collar fit naturally
+    crop_w = fsize * 1.15
     crop_h = crop_w * (ch / cw)
     crop_cx = fcx
-    crop_cy = fcy + fsize * 0.35
+    crop_cy = fcy + fsize * 0.08
     raw = crop_padded_rgba(
         tight, (crop_cx - crop_w * 0.5, crop_cy - crop_h * 0.5, crop_cx + crop_w * 0.5, crop_cy + crop_h * 0.5)
     )
@@ -442,17 +938,15 @@ def build_avatar(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Ima
     badge[ring, 2] = np.clip(18 + 36 * ring_bright, 0, 255).astype(np.uint8)
     badge[ring, 3] = 255
 
-    # Scale face so head width fills ~54px of the 62px inner circle width
-    scale = 54.0 / max(1.0, float(fsize))
+    # Match official HUD bust scale (~43px face box inside 62px inner circle) so head + chin + collar fit
+    scale = 43.0 / max(1.0, float(fsize))
     scaled_w = max(1, int(round(tight.width * scale)))
     scaled_h = max(1, int(round(tight.height * scale)))
     scaled = tight.resize((scaled_w, scaled_h), Image.Resampling.LANCZOS)
 
-    # Position nose/mouth at (cx_arc, cy_arc) directly centered inside HUD circle
+    # Center nose/mid-face cleanly above lower (+) button zone while hair/topknot sits cleanly at top
     paste_x = int(round(cx_arc - fcx * scale))
-    paste_y = int(round((cy_arc - 6.0) - fcy * scale))
-    if paste_y + int(round(fy0 * scale)) < 2:
-        paste_y = 2 - int(round(fy0 * scale))
+    paste_y = int(round((cy_arc - 3.5) - fcy * scale))
 
     hero_layer = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     hero_layer.paste(scaled, (paste_x, paste_y), scaled)
@@ -479,8 +973,8 @@ def build_rp(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Image.I
     fcy = (fy0 + fy1) * 0.5
     fsize = max(fx1 - fx0, fy1 - fy0)
 
-    side = fsize * 0.96
-    raw = crop_padded_rgba(tight, (fcx - side * 0.5, fcy - side * 0.45, fcx + side * 0.5, fcy + side * 0.55))
+    side = fsize * 1.15
+    raw = crop_padded_rgba(tight, (fcx - side * 0.5, fcy - side * 0.48, fcx + side * 0.5, fcy + side * 0.52))
     filled = fill_alpha_with_color(raw, dominant_costume_color(tight))
     face_30 = filled.resize((30, 30), Image.Resampling.LANCZOS)
 
@@ -496,17 +990,19 @@ def build_rp(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Image.I
 
 
 def build_small_result(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Image.Image:
-    """Build 32x26 rectangular eye/face close-up with crisp 1px black border."""
+    """Build 32x26 rectangular face portrait showing >=75% of the face (eyes to chin) with 1px black border."""
     cw, ch = SPEC_SIZES["small"]
     fx0, fy0, fx1, fy1 = face_box
     fcx = (fx0 + fx1) * 0.5
     fcy = (fy0 + fy1) * 0.5
     fsize = max(fx1 - fx0, fy1 - fy0)
 
-    crop_w = fsize * 0.98
-    crop_h = crop_w * (ch / cw)
+    # Size vertically from face height rather than landscape width so mouth/chin/beard aren't cut off
+    crop_h = fsize * 1.18
+    crop_w = crop_h * (cw / ch)
+    crop_cy = fcy + fsize * 0.02
     raw = crop_padded_rgba(
-        tight, (fcx - crop_w * 0.5, fcy - crop_h * 0.48, fcx + crop_w * 0.5, fcy + crop_h * 0.52)
+        tight, (fcx - crop_w * 0.5, crop_cy - crop_h * 0.5, fcx + crop_w * 0.5, crop_cy + crop_h * 0.5)
     )
     filled = fill_alpha_with_color(raw, dominant_costume_color(tight))
     small = filled.resize((cw, ch), Image.Resampling.LANCZOS)
@@ -774,12 +1270,12 @@ def generate_hero_ui(
     select_mask_ref: Optional[Path],
 ) -> list[Path]:
     """Generate standardized Blacksoul UI asset tree under out_dir."""
-    main_clean = clean_foreground(load_rgba(main_path))
-    face_source = clean_foreground(load_rgba(headshot_path)) if headshot_path else main_clean
+    main_clean = clean_foreground(load_rgba(main_path), "--main")
+    face_source = clean_foreground(load_rgba(headshot_path), "--headshot") if headshot_path else main_clean
     face_box = detect_face_box(face_source, override=face_override)
 
-    cutin_clean = clean_foreground(load_rgba(cutin_path)) if cutin_path else main_clean
-    record_clean = clean_foreground(load_rgba(record_path)) if record_path else main_clean
+    cutin_clean = clean_foreground(load_rgba(cutin_path), "--cutin") if cutin_path else main_clean
+    record_clean = clean_foreground(load_rgba(record_path), "--record") if record_path else main_clean
 
     assets = {
         "select": build_select_card(face_source, face_box, select_mask_ref),
@@ -818,7 +1314,7 @@ def generate_hero_ui(
 
     if preview_path:
         preview_path.parent.mkdir(parents=True, exist_ok=True)
-        build_preview_sheet(hero, assets, skills, face_box, main_clean).save(preview_path, format="PNG")
+        build_preview_sheet(hero, assets, skills, face_box, face_source).save(preview_path, format="PNG")
 
     return written
 
