@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+   <action name="Idle">
+	 <data>
+      <p type="attackType">Yagura</p>
+      <p type="attackValue">5000</p>
+      <p type="attackRangeX">55</p>
+      <p type="attackRangeY">100</p>
+      <p type="cd">224</p>
+   </data>
+   <frame>
+      <f>Yagura_Idlle_01</f>
+      <f>Yagura_Idlle_02</f>
+      <f>Yagura_Idlle_03</f>
+      <f>Yagura_Idlle_01</f>
+      <f>Yagura_Idlle_02</f>
+      <f>Yagura_Idlle_03</f>
+      
+      <f>Yagura_Idlle01_01</f>
+      <f>Yagura_Idlle01_02</f>
+      <f>Yagura_Idlle01_02</f>
+      <f>Yagura_Idlle01_02</f>
+      <f>Yagura_Idlle01_02</f>
+      <f>Yagura_Idlle01_03</f>
+      <f>Yagura_Idlle01_03</f>
+      <f>Yagura_Idlle01_01</f>
+   </frame>
+   </action>
+   
+   <action name="Walk">
+   <frame>
+      <f>Yagura_Walk_01</f>
+      <f>Yagura_Walk_02</f>
+      <f>Yagura_Walk_03</f>
+      <e type="setSound">Audio/Effect/step1.mp3</e>
+      <f>Yagura_Walk_04</f>
+      <f>Yagura_Walk_05</f>
+      <f>Yagura_Walk_06</f>
+      <e type="setSound">Audio/Effect/step1.mp3</e>
+   </frame>
+   </action>
+   
+   <action name="Hurt">
+   <frame>
+      <e type="setMove">32</e>
+      <f>Yagura_Hurt_01</f>
+      <f>Yagura_Hurt_02</f>
+      <e type="setSound">Audio/Yagura/Y hurt2.mp3</e>
+   </frame>
+   </action>
+   
+   <action name="AirHurt">
+   <frame>
+       <f>Yagura_AirHurt_01</f>
+   </frame>
+   </action>
+   
+   <action name="KnockDown">
+   <frame>
+      <f>Yagura_KnockDown_01</f>
+      <e type="setDelay">10</e>
+      <f>Yagura_KnockDown_02</f>
+      <e type="setDelay">50</e>
+      <f>Yagura_KnockDown_03</f>
+      <e type="setDelay">5</e>
+      <f>Yagura_KnockDown_04</f>
+      <e type="setDelay">5</e>
+      <f>Yagura_KnockDown_05</f>
+      <e type="setDelay">5</e>
+   </frame>
+   </action>
+   
+   <action name="Float">
+   <frame>
+      <f>Yagura_Float_01</f>
+      <e type="setDelay">10</e>
+      <f>Yagura_Float_02</f>
+      <e type="setDelay">10</e>
+      <f>Yagura_Float_03</f>
+   </frame>
+   </action>
+   
+   <action name="Dead">
+   <frame>
+      <f>Yagura_KnockDown_01</f>
+      <f>Yagura_KnockDown_02</f>
+      <e type="setSound">Audio/Yagura/Die3.wav</e>
+   </frame>
+   </action>
+   
+   <action name="nAttack">
+   <data>
+	    <p type="attackType">nAttack</p>
+      <p type="attackValue">80</p>
+      <p type="attackRangeX">0</p>
+      <p type="attackRangeY">48</p>
+      <p type="cd">10</p>
+   </data>
+   <frame>
+      <f>Yagura_NAttack_01</f>
+      <f>Yagura_NAttack_02</f>
+      <e type="setSound">Audio/Yagura/Nn.wav</e>
+      <e type="setAttackBox">n_hit</e>
+      <e type="setSound">Audio/Effect/combo1.ogg</e>
+      <e type="setDelay">5</e>
+      <f>Yagura_NAttack_03</f>
+
+      <f>Yagura_NAttack_04</f>
+      <f>Yagura_NAttack_05</f>
+      <e type="setMove">8</e>
+      <f>Yagura_NAttack_06</f>
+      <e type="setSound">Audio/Yagura/Nn.wav</e>
+      <e type="setAttackBox">n_hit</e>
+      <e type="setSound">Audio/Effect/combo4.ogg</e>
+      <f>Yagura_NAttack_07</f>
+      
+      
+      
+      <f>Yagura_NAttack_08</f>    
+      <f>Yagura_NAttack_09</f>
+      <f>Yagura_NAttack_10</f>
+      <e type="setSound">Audio/Effect/combo4.ogg</e>
+      <e type="setAttackBox">l_hit</e>
+      <e type="setSound">Audio/Yagura/Nn0.wav</e>
+      <f>Yagura_NAttack_11</f>
+      <f>Yagura_NAttack_12</f>
+
+   </frame>
+   </action>
+
+   <action name="skill01">
+   <data>
+        <p type="attackType">cAttack</p>
+        <p type="attackValue">200</p>
+        <p type="attackRangeX">40</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">15</p>
+   </data>
+   <frame>
+        <f>HashiramaSegel_01</f>
+        <e type="setSound">Audio/Yagura/Y suiton.mp3</e>
+        <f>HashiramaSegel_02</f>
+        <e type="setSound">Audio/Effect/damage_c.ogg</e>
+        <f>HashiramaSegel_01</f>
+        <f>HashiramaSegel_03</f>
+        <e type="setSound">Audio/Effect/damage_c.ogg</e>
+        <f>HashiramaSegel_01</f>
+        <f>HashiramaSegel_04</f>
+        <e type="setSound">Audio/Effect/damage_c.ogg</e>
+        
+        
+        <f>Yagura_Skill02_01</f>
+        <e type="setSound">Audio/Effect/Water.mp3</e>
+        <e type="setAttackBox">s_hit</e>
+        <f>Yagura_Skill02_02</f>
+        <f>Yagura_Skill02_03</f>
+        <e type="setAttackBox">s_hit</e>
+        <f>Yagura_Skill02_04</f>
+        <f>Yagura_Skill02_05</f>
+        <e type="setAttackBox">s_hit</e>
+        <e type="setDelay">10</e>
+        
+        <f>Yagura_Skill02_06</f>
+        <e type="setSound">Audio/Effect/water.ogg</e>
+        <e type="setAttackBox">o_hit</e>
+        <f>Yagura_Skill02_07</f>
+        <e type="setAttackBox">o_hit</e>
+        <f>Yagura_Skill02_08</f>
+        <e type="setAttackBox">o_hit</e>
+        <f>Yagura_Skill02_09</f>
+        <e type="setAttackBox">o_hit</e>
+        <f>Yagura_Skill02_10</f>
+        <e type="setAttackBox">o_hit</e>
+        <f>Yagura_Skill02_11</f>
+        <f>Yagura_Skill02_12</f>
+    
+        <f>HashiramaSegel_04</f>
+  
+   </frame>
+   </action>
+
+   <action name="skill02">
+   <data>
+	   <p type="attackType">cAttack</p>
+       <p type="attackValue">0</p>
+       <p type="attackRangeX">16</p>
+       <p type="attackRangeY">48</p>
+       <p type="cd">10</p>
+   </data>
+   <frame>
+       <e type="setSound">Audio/Yagura/Y02.mp3</e>
+       <f>Yagura_Skill01_06</f>
+       <e type="setDelay">10</e>
+       <f>Yagura_Skill01_01</f>
+       <e type="setCommand">setInvincible</e>
+       <e type="setSound">Audio/Effect/wind3.ogg</e>
+       <e type="setAttackBox">s_hit</e>
+       <e type="setDelay">3</e>
+       <f>Yagura_Skill01_02</f>
+       <e type="setAttackBox">s_hit</e>
+       <e type="setDelay">3</e>
+       <f>Yagura_Skill01_03</f>
+       <e type="setAttackBox">s_hit</e>
+       <e type="setDelay">3</e>
+       <f>Yagura_Skill01_04</f>
+       <e type="setAttackBox">s_hit</e>
+       <e type="setDelay">3</e>
+       <f>Yagura_Skill01_05</f>
+       <e type="setCommand">reInvincible</e>
+       <e type="setDelay">3</e>
+       <f>Yagura_Skill01_06</f>
+       <e type="setSound">Audio/Effect/Water.mp3</e>
+       <e type="setMon">Suiton</e>
+       <e type="setDelay">40</e>
+   
+     
+   
+   </frame>
+   </action>
+
+   <action name="skill03">
+   <data>
+	      	<p type="attackType">cAttack</p>
+          <p type="attackValue">325</p>
+          <p type="attackRangeX">30</p>
+          <p type="attackRangeY">48</p>
+          <p type="cd">25</p>
+        	<p type="combatPoint">2600</p>
+   </data>
+   <frame>
+          <e type="setSound">Audio/Yagura/Y woria.mp3</e>
+          <f>HashiramaJump_01</f>
+          <e type="setDelay">10</e>
+          <e type="setCharge">120</e>
+          <f>HashiramaJump_02</f>
+          <e type="setJump">true</e>
+          <f>HashiramaJump_02</f>
+          <e type="setMon">Suitons</e>
+          <e type="setAttackBox">f_hit</e>
+          <e type="setDelay">5</e>
+          <f>HashiramaJump_03</f>
+          <e type="setSound">Audio/Effect/fly.wav</e>
+          <e type="setDelay">5</e>
+          <f>HashiramaJump_04</f>
+          <e type="setMon">Suitons</e>
+          <e type="setDelay">5</e>
+          <f>HashiramaJump_05</f>         
+          <e type="setDelay">5</e>
+          <f>HashiramaJump_06</f>
+          <e type="setMon">Suitons</e>
+          <e type="setDelay">5</e>
+          <f>HashiramaJump_07</f>
+          <e type="setDelay">5</e>
+          
+          <f>Yagura_Skill03_01</f>
+          <e type="setSound">Audio/Yagura/Y sangureto.mp3</e>
+          <e type="setAttackBox">ac_hit</e>
+          <e type="setDelay">5</e>
+          <f>Yagura_Skill03_02</f>
+          <e type="setSound">Audio/Effect/Kayu.ogg</e>
+          <e type="setAttackBox">ac_hit</e>
+          <e type="setDelay">5</e>
+          <f>Yagura_Skill03_03</f>
+          <e type="setAttackBox">ac_hit</e>
+          <e type="setDelay">5</e>
+          <f>Yagura_Skill03_04</f>
+          <e type="setAttackBox">ac_hit</e>
+          <e type="setDelay">5</e>
+          <f>Yagura_Skill03_05</f>
+          <e type="setAttackBox">ac_hit</e>
+          <e type="setDelay">5</e>
+          <f>Yagura_Skill03_06</f>
+          <e type="setAttackBox">ac_hit</e>
+          <e type="setDelay">5</e>
+          <f>Yagura_Skill03_07</f>
+          <e type="setAttackBox">ac_hit</e>
+          <e type="setDelay">5</e>
+          <f>Yagura_Skill03_08</f>
+          <e type="setDelay">5</e>
+   </frame>
+   </action>
+
+   <action name="skill04">
+   <data>
+       <p type="attackType">cAttack</p>
+       <p type="attackValue">360</p>
+       <p type="attackRangeX">40</p>
+       <p type="attackRangeY">48</p>
+       <p type="cd">1</p>
+   </data>
+   <frame>
+       <e type="setSound">Audio/Effect/ougis.ogg</e>
+       <e type="setSound">Audio/Yagura/Y hea.mp3</e>
+       <f>Yagura_BijuTrans_01</f>
+       <e type="setDelay">10</e>
+       <f>Yagura_BijuTrans_02</f>
+       <e type="setDelay">5</e>
+       <f>Yagura_BijuTrans_03</f>
+       <e type="setAttackBox">b_hit</e>
+       <e type="setDelay">5</e>
+       <f>Yagura_BijuTrans_04</f>
+       <e type="setSound">Audio/Effect/kiplosion.ogg</e>
+       <e type="setDelay">5</e>
+       <f>Yagura_BijuTrans_05</f>
+       <e type="setDelay">5</e>
+       <f>Yagura_BijuTrans_06</f>       
+       <e type="setSound">Audio/Effect/Biju mode.mp3</e>
+       <e type="setDelay">5</e>
+       <f>Yagura_BijuTrans_07</f>
+       <e type="setDelay">20</e>
+
+
+       <f>Yagura_Skill04_01</f>
+       <e type="setDelay">10</e>
+       <e type="setCharge">230</e>
+       <f>Yagura_Skill04_02</f>
+       <e type="setSound">Audio/Effect/blade_damage.ogg</e>
+       <e type="setAttackBox">f_hit</e>
+       <e type="setDelay">5</e>
+       <f>Yagura_Skill04_03</f>
+       <e type="setDelay">5</e>
+       <f>Yagura_Skill04_04</f>
+       <e type="setDelay">5</e>  
+       <f>Yagura_Skill04_05</f>
+       <e type="setDelay">10</e>
+       
+       
+       <f>Yagura_BijuDama_01</f>
+       <e type="setSound">Audio/Effect/mase_charge.wav</e>
+       <e type="setDelay">3</e>
+       <f>Yagura_BijuDama_02</f>
+       <e type="setDelay">3</e>
+       <f>Yagura_BijuDama_03</f>
+       <e type="setDelay">3</e>
+
+    
+       <f>Yagura_BijuDama_04</f>
+       <e type="setSound">Audio/Effect/BEAM.ogg</e>
+       <e type="setAttackBox">f_hit</e>
+       <e type="setDelay">2</e>
+       <f>Yagura_BijuDama_05</f>
+       <e type="setAttackBox">c_hit</e>    
+       <e type="setDelay">2</e>
+       <f>Yagura_BijuDama_06</f>
+       <e type="setAttackBox">ac_hit</e>
+       <e type="setDelay">2</e>
+       <f>Yagura_BijuDama_05</f>
+       <e type="setAttackBox">ac_hit</e>    
+       <e type="setDelay">2</e>
+       <f>Yagura_BijuDama_06</f>
+       <e type="setAttackBox">ac_hit</e>
+       <e type="setDelay">2</e>
+       <f>Yagura_BijuDama_05</f>
+       <e type="setAttackBox">ac_hit</e>    
+       <e type="setDelay">2</e>
+       <f>Yagura_BijuDama_06</f>
+       <e type="setAttackBox">ac_hit</e>
+       <e type="setDelay">2</e>
+       <f>Yagura_BijuDama_05</f>
+       <e type="setAttackBox">ac_hit</e>    
+       <e type="setDelay">2</e>
+       <f>Yagura_BijuDama_06</f>
+       <e type="setDelay">2</e>
+       <f>Yagura_BijuDama_04</f>
+       <e type="setDelay">2</e>
+       
+       <f>Yagura_BijuDama_07</f>
+       <e type="setDelay">2</e>
+
+       <e type="setSound">Audio/Effect/kiplosion.ogg</e>
+       <f>HashiramaTrans2_01</f>
+       <e type="setDelay">5</e>
+       <f>HashiramaTrans2_02</f>
+       <e type="setDelay">5</e>
+       <f>HashiramaTrans2_03</f>
+       <e type="setDelay">10</e>
+   </frame>
+   </action>
+
+   <action name="skill05">
+   <data>
+        <p type="attackType">aAttack</p>
+        <p type="attackValue">375</p>
+        <p type="attackRangeX">30</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">1</p>
+   </data>
+   <frame>
+       <e type="setSound">Audio/Effect/ougis.ogg</e>        
+       <f>HashiramaTrans2_03</f>
+       
+       <e type="setOugis">10</e>
+       
+       
+       <e type="setDelay">10</e>
+       <f>HashiramaTrans2_02</f>
+       <e type="setSound">Audio/Effect/kiplosion.ogg</e>
+       <e type="setDelay">5</e>           
+       <e type="setCommand">setInvincible</e>
+       <f>HashiramaTrans2_01</f>
+       <e type="setDelay">5</e>
+       
+
+       <f>Isobu_Trans_01</f>
+       <e type="setDelay">3</e>
+       <f>Isobu_Trans_02</f>
+       <e type="setDelay">3</e>
+       <f>Isobu_Trans_03</f>
+       <e type="setDelay">3</e>
+       <f>Isobu_Trans_04</f>
+       <e type="setDelay">3</e>
+       <e type="setSound">Audio/Effect/MonZombi.ogg</e>  
+       <f>Isobu_Trans_05</f>
+       <e type="setDelay">3</e>
+       
+
+       <e type="setSound">Audio/Yagura/Sanbi.mp3</e>  
+       <f>Isobu_Idle_01</f>
+       <e type="setDelay">30</e>
+       
+                  
+       <e type="setChargeB">60</e>
+       <f>Isobu_Jump_01</f>
+       <e type="setSound">Audio/Effect/hao_dash.ogg</e>
+       <e type="setAttackBox">o_hit</e>
+       <e type="setChargeB">60</e>
+       <f>Isobu_Jump_02</f>
+       <e type="setAttackBox">o_hit</e>
+       <e type="setChargeB">60</e>
+       <f>Isobu_Jump_03</f>
+       <e type="setAttackBox">o_hit</e>
+       <e type="setChargeB">60</e>
+       <f>Isobu_Jump_04</f>
+       <e type="setAttackBox">o_hit</e>
+       <e type="setChargeB">60</e>
+       
+       
+
+       <f>Isobu_Roll_01</f>    
+       <e type="setSound">Audio/Effect/break_sound2.ogg</e>  
+       <e type="setAttackBox">o_hit</e>
+       <e type="setChargeB">60</e>
+       <f>Isobu_Roll_02</f>
+       <e type="setAttackBox">o_hit</e>
+       <e type="setChargeB">60</e>
+       <f>Isobu_Roll_01</f>
+       <e type="setSound">Audio/Effect/break_sound2.ogg</e>  
+       <e type="setAttackBox">o_hit</e>
+       <e type="setChargeB">60</e>
+       <f>Isobu_Roll_02</f>
+       <e type="setAttackBox">o_hit</e>
+       <e type="setChargeB">60</e>
+       <e type="setSound">Audio/Effect/log_roll.ogg</e>  
+       <f>Isobu_Roll_01</f>
+       <e type="setSound">Audio/Effect/break_sound2.ogg</e>  
+       <e type="setAttackBox">o_hit</e>
+       <e type="setChargeB">60</e>
+       <f>Isobu_Roll_02</f>
+       <e type="setAttackBox">o_hit</e>
+       <e type="setChargeB">60</e>
+       <f>Isobu_Roll_01</f>
+       <e type="setSound">Audio/Effect/break_sound2.ogg</e>  
+       <e type="setAttackBox">o_hit</e>
+       <e type="setChargeB">60</e>
+       <f>Isobu_Roll_02</f>
+       <e type="setAttackBox">o_hit</e>
+       <e type="setChargeB">60</e>
+       
+       
+
+       <f>Isobu_Roll_01</f>    
+       <e type="setSound">Audio/Effect/break_sound2.ogg</e>  
+       <e type="setAttackBox">b_hit</e>
+       <e type="setChargeB">30</e>
+       <f>Isobu_Roll_02</f>
+       <e type="setAttackBox">b_hit</e>
+       <e type="setChargeB">30</e>
+       <f>Isobu_Roll_01</f>
+       <e type="setSound">Audio/Effect/break_sound2.ogg</e>  
+       <e type="setAttackBox">b_hit</e>
+       <e type="setChargeB">30</e>
+       <f>Isobu_Roll_02</f>
+       <e type="setAttackBox">b_hit</e>
+       <e type="setChargeB">80</e>
+       
+       
+
+
+       <f>Isobu_Trans_04</f>
+       <e type="setDelay">3</e>
+       <e type="setSound">Audio/Effect/MonZombi.ogg</e>  
+       <f>Isobu_Trans_05</f>
+       <e type="setDelay">3</e>       
+       <e type="setFlipped">10</e>
+       <f>Isobu_Idle_01</f>
+       <e type="setDelay">30</e>
+       
+       
+       
+      <f>Isobu_BijuDama_01</f>
+      <e type="setSound">Audio/Effect/charge2.ogg</e>  
+      <e type="setDelay">5</e>
+      <f>Isobu_BijuDama_02</f>
+      <e type="setDelay">5</e>
+      <f>Isobu_BijuDama_03</f>
+      <e type="setDelay">5</e>
+      <f>Isobu_BijuDama_04</f>
+      <e type="setDelay">5</e>
+      
+      
+      
+      <f>Isobu_BijuDama_05</f>
+      <e type="setSound">Audio/Effect/fire.ogg</e>
+      <e type="setMon">BijuTembak</e>
+      <e type="setDelay">40</e>
+      
+       <f>Isobu_Trans_05</f>
+       <e type="setSound">Audio/Effect/kiplosion.ogg</e>
+       <f>Isobu_Trans_04</f>
+       <f>Isobu_Trans_03</f>
+       <f>Isobu_Trans_02</f>
+       <f>Isobu_Trans_01</f>
+       <e type="setCommand">reInvincible</e>
+      
+   </frame>
+   </action>
+
+   <action name="skill06">
+        <frame></frame>
+   </action>
+   <action name="skill07">
+        <frame></frame>
+   </action>
+   <action name="skill08">
+        <frame></frame>
+   </action>
+   <action name="skill09">
+        <frame></frame>
+   </action>
+   <action name="skill10">
+        <data>
+            <p type="attackType">idle</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+       <f>Yagura_BijuTrans_07</f>
+       <f>Yagura_BijuTrans_07</f>
+   </frame>
+   </action>
+   <action name="skill11">
+        <data>
+            <p type="attackType">walk</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>Biju_Walk_01</f>
+            <f>Biju_Walk_02</f>
+            <f>Biju_Walk_03</f>
+            <f>Biju_Walk_04</f>
+            <f>Biju_Walk_05</f>
+            <f>Biju_Walk_06</f>
+        </frame>
+   </action>
+   <action name="skill12">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            
+       <f>Yagura_Skill04_01</f>
+       <e type="setDelay">10</e>
+       <e type="setCharge">230</e>
+       <f>Yagura_Skill04_02</f>
+       <e type="setSound">Audio/Effect/damage_h.ogg</e>
+       <e type="setAttackBox">f_hit</e>
+       <e type="setDelay">5</e>
+       <f>Yagura_Skill04_03</f>
+       <e type="setDelay">5</e>
+       <f>Yagura_Skill04_04</f>
+       <e type="setDelay">5</e>  
+       <f>Yagura_Skill04_05</f>
+       <e type="setDelay">10</e>
+        <e type="setActionResume">20</e>
+   </frame>
+   </action>
+
+</unit>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+   <data>
+      <p type="attackType">FakeDeidara</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">11</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Slash_01</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+          <f>Slash_01</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Slash_01</f>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+      <p type="attackType">aAttack</p>
+        <p type="attackValue">400</p>
+        <p type="attackRangeX">32</p>
+        <p type="attackRangeY">32</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+          <f>Slash_01</f>
+          <e type="setSound">Audio/Effect/blade_damage2.ogg</e>
+          <e type="setAttackBox">f_hit</e>
+          <f>Slash_02</f>
+          <f>Slash_03</f>
+          <e type="setSound">Audio/Effect/blade_damage2.ogg</e>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Slash_04</f>
+          <f>Slash_05</f>
+          <e type="setSound">Audio/Effect/blade_damage2.ogg</e>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Slash_06</f>
+          <f>Slash_07</f>
+          <e type="setSound">Audio/Effect/blade_damage2.ogg</e>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Slash_08</f>
+          <f>Slash_09</f>
+          <e type="setSound">Audio/Effect/blade_damage2.ogg</e>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Slash_10</f>
+          <f>Slash_11</f>
+          <e type="setSound">Audio/Effect/blade_damage2.ogg</e>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Slash_12</f>
+          <f>Slash_13</f>
+          <e type="setSound">Audio/Effect/blade_damage2.ogg</e>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Slash_14</f>
+          <f>Slash_15</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Slash_16</f>
+          <f>Slash_17</f>
+          <f>Slash_18</f>
+        <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

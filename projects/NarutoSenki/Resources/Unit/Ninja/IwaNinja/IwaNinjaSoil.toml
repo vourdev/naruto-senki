@@ -1,0 +1,29 @@
+#
+# https://game.naruto.re
+#
+
+name = 'IwaNinjaSoil'
+
+[Idle]
+frame = [
+	'IwaNinja_Soil_01',
+]
+
+[NAttack]
+type = 'aAttack'
+value = 60
+rangeX = 0
+rangeY = 48
+frame = [
+	'setCmd = findTarget',
+	'setCmd = setTransport',
+	'IwaNinja_Soil_01',
+	'IwaNinja_Soil_02',
+	'setAtk = b_hit',
+	'IwaNinja_Soil_03',
+	'IwaNinja_Soil_04',
+	'IwaNinja_Soil_03',
+	'IwaNinja_Soil_02',
+	'IwaNinja_Soil_01',
+	'setDestroy = 0',
+]

@@ -1,0 +1,148 @@
+#
+# https://game.naruto.re
+#
+
+name = 'DevaPath'
+sex = 1
+hp = 20000
+hpBar.y = 83
+speed = 224
+isArmored = true
+
+[Idle]
+frame = [
+	'DevaPath_Idle_01',
+]
+
+[Walk]
+frame = [
+	'DevaPath_Walk_01',
+	'DevaPath_Walk_02',
+	'DevaPath_Walk_03',
+	'DevaPath_Walk_04',
+	'DevaPath_Walk_05',
+	'DevaPath_Walk_06',
+]
+
+[Hurt]
+frame = [
+	'DevaPath_Hurt_01',
+	'setDelay = 10',
+	'DevaPath_Hurt_02',
+]
+
+[AirHurt]
+frame = [
+	'DevaPath_AirHurt_01',
+]
+
+[Knockdown]
+frame = [
+	'DevaPath_Knockdown_01',
+	'setDelay = 10',
+	'DevaPath_Knockdown_02',
+	'setDelay = 60',
+	'DevaPath_Knockdown_03',
+	'DevaPath_Knockdown_04',
+	'DevaPath_Knockdown_05',
+]
+
+[Float]
+frame = [
+	'DevaPath_Float_01',
+	'setDelay = 10',
+	'DevaPath_Float_02',
+	'setDelay = 10',
+	'DevaPath_Float_03',
+]
+
+[Dead]
+frame = [
+	'DevaPath_Knockdown_01',
+	'DevaPath_Knockdown_02',
+]
+
+[NAttack]
+type = 'nAttack'
+value = 260
+rangeX = 0
+rangeY = 16
+frame = [
+	'DevaPath_NAttack_01',
+	'DevaPath_NAttack_02',
+	'DevaPath_NAttack_03',
+	'setSound = /combo1',
+	'setAtk = n_hit',
+	'DevaPath_NAttack_04',
+	'DevaPath_NAttack_05',
+	'DevaPath_NAttack_06',
+	'DevaPath_NAttack_07',
+	'setMove = 8',
+	'DevaPath_NAttack_08',
+	'setSound = /combo2',
+	'setAtk = n_hit',
+	'DevaPath_NAttack_09',
+	'DevaPath_NAttack_10',
+	'DevaPath_NAttack_11',
+	'DevaPath_NAttack_12',
+	'setSound = Sound/Pain/DevaPath_combo.ogg',
+	'setMove = 16',
+	'DevaPath_NAttack_13',
+	'setAtk = l_hit',
+	'setSound = /combo3',
+	'DevaPath_NAttack_14',
+]
+
+[Skill01]
+type = 'sBuff'
+rangeX = 0
+rangeY = 15
+cd = 1
+frame = [
+	'setSound = Sound/Pain/DevaPath_skill1.ogg',
+	'DevaPath_Skill01_01',
+	'setDelay = 10',
+	'DevaPath_Skill01_02',
+	'setSkillEffect = Kujiyose',
+	'setClone = 0',
+	'setDelay = 50',
+]
+
+[Skill02]
+type = 'abAttack'
+value = 900
+rangeX = 192
+rangeY = 64
+cd = 1
+frame = [
+	'setSound = Sound/Pain/DevaPath_skill2.ogg',
+	'DevaPath_Skill01_01',
+	'setDelay = 10',
+	'DevaPath_Skill01_02',
+	'setSkillEffect = Kujiyose',
+	'setClone = -1',
+	'setDelay = 50',
+]
+
+[Skill03]
+type = 'aAttack'
+value = 320
+rangeX = 160
+rangeY = 64
+cd = 25
+frame = [
+	'DevaPath_Skill01_01',
+]
+
+[Spc01]
+type = 'aAttack'
+value = 260
+rangeX = 32
+rangeY = 48
+frame = [
+	'DevaPath_Hurt_01',
+	'setAtk = c_hit',
+	'setDelay = 10',
+	'DevaPath_Hurt_02',
+	'setAtk = c_hit',
+]

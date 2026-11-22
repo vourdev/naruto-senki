@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+   
+    <action name="Idle">
+        <data>
+            <p type="attackType">StoneBolt</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">51</p>
+            <p type="attackRangeY">11</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>rockball01</f>
+        </frame>
+    </action>
+   
+    <action name="Walk">
+        <frame>
+            <f>rockball01</f>
+        </frame>
+    </action>
+   
+    <action name="Hurt">
+        <frame>
+        </frame>
+    </action>
+   
+    <action name="AirHurt">
+        <frame>
+        </frame>
+    </action>
+   
+    <action name="KnockDown">
+        <frame>
+        </frame>
+    </action>
+   
+    <action name="Float">
+        <frame>
+        </frame>
+    </action>
+   
+    <action name="Dead">
+        <frame>
+            <f>rockball01</f>
+        </frame>
+    </action>
+   
+    <action name="nAttack">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">760</p>
+            <p type="attackRangeX">50</p>
+            <p type="attackRangeY">42</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <e type="setJump">true</e>
+            <e type="setChargeB">50</e>
+            <f>rockball00</f>
+            <e type="setChargeB">40</e>
+            <f>rockball01</f>
+            <e type="setCharge">40</e>
+            <f>rockball01</f>
+            <e type="setCharge">30</e>
+            <f>rockball01</f>
+            <e type="setCharge">30</e>
+            <f>rockball01</f>
+            <e type="setCharge">30</e>
+            <f>rockball01</f>
+            <e type="setCharge">30</e>
+            <f>rockball01</f>
+            <e type="setCharge">30</e>
+            <f>rockball01</f>
+            <e type="setAttackBox">f_hit</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>rockball05</f>
+
+            <f>rockball06</f>
+
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+
+</unit>

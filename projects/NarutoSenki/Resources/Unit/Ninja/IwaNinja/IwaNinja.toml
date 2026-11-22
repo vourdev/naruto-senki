@@ -1,0 +1,95 @@
+#
+# https://game.naruto.re
+#
+
+name = 'IwaNinja'
+sex = 1
+hp = 1500
+hpBar.y = 80
+speed = 224
+
+[Idle]
+frame = [
+	'IwaNinja_Idle_01',
+]
+
+[Walk]
+frame = [
+	'IwaNinja_Walk_01',
+	'IwaNinja_Walk_02',
+	'IwaNinja_Walk_03',
+	'IwaNinja_Walk_04',
+	'IwaNinja_Walk_05',
+	'IwaNinja_Walk_06',
+]
+
+[Hurt]
+frame = [
+	'setMove = 32',
+	'IwaNinja_Hurt_01',
+	'IwaNinja_Hurt_02',
+]
+
+[AirHurt]
+frame = [
+	'IwaNinja_AirHurt_01',
+]
+
+[Knockdown]
+frame = [
+	'IwaNinja_Knockdown_01',
+	'setDelay = 10',
+	'IwaNinja_Knockdown_02',
+	'setDelay = 60',
+]
+
+[Float]
+frame = [
+	'IwaNinja_Float_01',
+	'setDelay = 10',
+]
+
+[Dead]
+frame = [
+	'IwaNinja_Knockdown_01',
+	'IwaNinja_Knockdown_02',
+]
+
+[NAttack]
+type = 'nAttack'
+value = 60
+rangeX = 0
+rangeY = 16
+frame = [
+	'IwaNinja_NAttack_01',
+	'IwaNinja_NAttack_02',
+	'setMove = 8',
+	'IwaNinja_NAttack_03',
+	# 'setSound = /a',
+	'setAtk = n_hit',
+	'setDelay = 10',
+]
+
+[Skill01]
+type = 'cAttack'
+value = 60
+rangeX = 64
+rangeY = 32
+cd = 5
+frame = [
+	'IwaNinja_NAttack_03',
+	'setAtk = l_hit',
+	'IwaNinja_NAttack_04',
+]
+
+[Skill02]
+type = 'Projectile'
+value = 60
+rangeX = 64
+rangeY = 32
+cd = 10
+frame = [
+	'IwaNinja_Skill01_01',
+	'setSkill = IwaNinjaSoil',
+	'setDelay = 30',
+]

@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">MadaraUchiha</p>
+            <p type="attackValue">6500</p>
+            <p type="attackRangeX">70</p>
+            <p type="attackRangeY">80</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>MadaraUchiha_Idle_01</f>
+            <f>MadaraUchiha_Idle_01</f>
+            <f>MadaraUchiha_Idle_01</f>
+            <f>MadaraUchiha_Idle_01</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>MadaraUchiha_Walk_01</f>
+            <f>MadaraUchiha_Walk_02</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/Run.ogg</e>
+            <f>MadaraUchiha_Walk_03</f>
+            <f>MadaraUchiha_Walk_04</f>
+            <f>MadaraUchiha_Walk_05</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/Run.ogg</e>
+            <f>MadaraUchiha_Walk_06</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame>
+            <e type="setMove">32</e>
+            <f>MadaraUchiha_Hurt_01</f>
+            <f>MadaraUchiha_Hurt_02</f>
+            <e type="setSound">Audio/MadaraUchiha/Madara_Hurt.wav</e>
+        </frame>
+    </action>
+    <action name="AirHurt">
+        <frame>
+            <f>MadaraUchiha_AirHurt_01</f>
+        </frame>
+    </action>
+    <action name="KnockDown">
+        <frame>
+            <f>MadaraUchiha_KnockDown_01</f>
+            <f>MadaraUchiha_KnockDown_02</f>
+            <e type="setDelay">10</e>
+            <f>MadaraUchiha_KnockDown_03</f>
+            <e type="setDelay">60</e>
+            <f>MadaraUchiha_KnockDown_04</f>
+            <f>MadaraUchiha_KnockDown_05</f>
+        </frame>
+    </action>
+    <action name="Float">
+        <frame>
+            <f>MadaraUchiha_Float_01</f>
+            <e type="setDelay">10</e>
+            <f>MadaraUchiha_Float_02</f>
+            <e type="setDelay">10</e>
+            <f>MadaraUchiha_Float_03</f>
+        </frame>
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>MadaraUchiha_KnockDown_01</f>
+            <f>MadaraUchiha_KnockDown_02</f>
+            <f>MadaraUchiha_KnockDown_03</f>
+            <e type="setSound">Audio/MadaraUchiha/Madara_dead.wav</e>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">nAttack</p>
+            <p type="attackValue">100</p>
+            <p type="attackRangeX">20</p>
+            <p type="attackRangeY">16</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>MadaraUchiha_NAttack_01</f>
+            <e type="setDelay">5</e>
+            <f>MadaraUchiha_NAttack_02</f>
+            <f>MadaraUchiha_NAttack_03</f>
+            <e type="setSound">Audio/MadaraUchiha/Madara_NAttack_01.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_NAttack_01.wav</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>MadaraUchiha_NAttack_04</f>
+            <f>MadaraUchiha_NAttack_05</f>
+            <f>MadaraUchiha_NAttack_06</f>
+            <f>MadaraUchiha_NAttack_07</f>
+            <f>MadaraUchiha_NAttack_08</f>
+            <f>MadaraUchiha_NAttack_09</f>
+            <f>MadaraUchiha_NAttack_10</f>
+            <f>MadaraUchiha_NAttack_11</f>
+            <e type="setSound">Audio/MadaraUchiha/Madara_NAttack_02.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_NAttack_02.wav</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>MadaraUchiha_NAttack_12</f>
+            <f>MadaraUchiha_NAttack_13</f>
+            <f>MadaraUchiha_NAttack_14</f>
+            <f>MadaraUchiha_NAttack_15</f>
+            <f>MadaraUchiha_NAttack_16</f>
+            <f>MadaraUchiha_NAttack_17</f>
+            <f>MadaraUchiha_NAttack_18</f>
+            <e type="setMove">10</e>
+            <f>MadaraUchiha_NAttack_19</f>
+            <e type="setSound">Audio/MadaraUchiha/Madara_NAttack_03.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_NAttack_03.mp3</e>
+            <e type="setAttackBox">l_hit</e>
+            <f>MadaraUchiha_NAttack_20</f>
+            <f>MadaraUchiha_NAttack_21</f>
+            <f>MadaraUchiha_NAttack_22</f>
+            <f>MadaraUchiha_NAttack_23</f>
+            <f>MadaraUchiha_NAttack_24</f>
+            <f>MadaraUchiha_NAttack_25</f>
+            <f>MadaraUchiha_NAttack_26</f>
+        </frame>
+    </action>
+    <action name="skill01">
+        <data>
+            <p type="attackType">cAttack</p>
+            <p type="attackValue">500</p>
+            <p type="attackRangeX">33</p>
+            <p type="attackRangeY">35</p>
+            <p type="cd">10</p>
+            <p type="combatPoint">1040</p>
+        </data>
+        <frame>
+            <f>MadaraUchiha_Skill01_01</f>
+            <e type="setDelay">2</e>
+            <f>MadaraUchiha_Skill01_02</f>
+            <e type="setDelay">3</e>
+            <f>MadaraUchiha_Skill01_03</f>
+            <f>MadaraUchiha_Skill01_04</f>
+            <e type="setSound">Audio/MadaraUchiha/Madara_NAttack_02.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill01_01.wav</e>
+            <e type="setAttackBox">o2_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_05</f>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_06</f>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_07</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_08</f>
+            <e type="setDelay">1</e>
+            <e type="setSound">Audio/MadaraUchiha/Madara_Skill01_01.wav</e>
+            <f>MadaraUchiha_Skill01_09</f>
+            <e type="setMon">MadaraYataikuzu</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_10</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_11</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_12</f>
+            <e type="setDelay">5</e>
+            <f>MadaraUchiha_Skill01_13</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_14</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_15</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_16</f>
+            <e type="setSound">Audio/MadaraUchiha/Madara_Skill01_02.wav</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_17</f>
+            <f>MadaraUchiha_Skill01_18</f>
+            <f>MadaraUchiha_Skill01_19</f>
+            <f>MadaraUchiha_Skill01_20</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill01_02.mp3</e>
+            <e type="setAttackBox">f_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_21</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_22</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_23</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_24</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_25</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill01_26</f>
+            <e type="setDelay">1</e>
+        </frame>
+    </action>
+    <action name="skill02">
+        <data>
+            <p type="attackType">cAttack</p>
+            <p type="attackValue">500</p>
+            <p type="attackRangeX">30</p>
+            <p type="attackRangeY">35</p>
+            <p type="cd">15</p>
+            <p type="combatPoint">1840</p>
+        </data>
+        <frame>
+            <f>MadaraUchiha_Skill03_01</f>
+            <e type="setSound">Audio/MadaraUchiha/Madara_Skill02_01.mp3</e>
+            <e type="setDelay">15</e>
+            <f>MadaraUchiha_Skill02_01</f>
+            <e type="setSound">Audio/MadaraUchiha/Madara_Skill02_02.mp3</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill02.wav</e>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill02_02</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill02_03</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill02_04</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill02_05</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill02_06</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill02_07</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill02.wav</e>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill02_08</f>
+            <e type="setAttackBox">f_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill02_09</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill02_10</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill02_11</f>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill02_12</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill02_13</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill02_14</f>
+            <e type="setDelay">1</e>
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">500</p>
+            <p type="attackRangeX">68</p>
+            <p type="attackRangeY">78</p>
+            <p type="cd">25</p>
+            <p type="combatPoint">3440</p>
+        </data>
+        <frame>
+            <f>MadaraUchiha_Skill03_01</f>
+            <e type="setSound">Audio/MadaraUchiha/Madara_Skill03.wav</e>
+            <e type="setDelay">10</e>
+            <f>MadaraUchiha_Skill03_02</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill03_01.wav</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_03</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_04</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_05</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_06</f>
+            <e type="setAttackBox">o_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_07</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill03_01.wav</e>
+            <e type="setAttackBox">o_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_08</f>
+            <e type="setAttackBox">o_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_09</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_10</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_11</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_12</f>
+            <e type="setDelay">10</e>
+            <f>MadaraUchiha_Skill03_13</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill03_02.wav</e>
+            <e type="setAttackBox">f_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_14</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill03_02.wav</e>
+            <e type="setAttackBox">f_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_15</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill03_02.wav</e>
+            <e type="setAttackBox">f_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_16</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill03_01.wav</e>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_17</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_18</f>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_19</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_20</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_21</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_22</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill03_23</f>
+            <e type="setDelay">1</e>
+        </frame>
+    </action>
+    <action name="skill04">
+        <data>
+            <p type="attackType">oAttack</p>
+            <p type="attackValue">660</p>
+            <p type="attackRangeX">360</p>
+            <p type="attackRangeY">360</p>
+            <p type="cd">1</p>
+            <p type="combatPoint">3440</p>
+        </data>
+        <frame>
+            <e type="setCommand">setInvincible</e>
+            <e type="setSound">Audio/Effect/ougis.ogg</e>
+            <f>MadaraUchiha_Skill04_01</f>
+            <f>MadaraUchiha_Skill04_02</f>
+            <f>MadaraUchiha_Skill04_03</f>
+            <f>MadaraUchiha_Skill04_04</f>
+            <e type="setSound">Audio/MadaraUchiha/Madara_Skill04_01.wav</e>
+            <f>MadaraUchiha_Skill04_05</f>
+            <f>MadaraUchiha_Skill04_06</f>
+            <f>MadaraUchiha_Skill04_07</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill04_01.mp3</e>
+            <e type="setAttackBox">f_hit</e>
+            <f>MadaraUchiha_Skill04_08</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill04_09</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraUchiha_Skill04_10</f>
+            <f>MadaraUchiha_Skill04_11</f>
+            <f>MadaraUchiha_Skill04_12</f>
+            <f>MadaraUchiha_Skill04_13</f>
+            <f>MadaraUchiha_Skill04_14</f>
+            <f>MadaraUchiha_Skill04_15</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill04_02.mp3</e>
+            <e type="setAttackBox">f_hit</e>
+            <f>MadaraUchiha_Skill04_16</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill04_17</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraUchiha_Skill04_18</f>
+            <f>MadaraUchiha_Skill04_19</f>
+            <e type="setSound">Audio/MadaraUchiha/Madara_Skill04_02.ogg</e>
+            <f>MadaraUchiha_Skill04_20</f>
+            <f>MadaraUchiha_Skill04_21</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill04_03.wav</e>
+            <f>MadaraUchiha_Skill04_22</f>
+            <f>MadaraUchiha_Skill04_23</f>
+            <f>MadaraUchiha_Skill04_24</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill04_04.mp3</e>
+            <f>MadaraUchiha_Skill04_25</f>
+            <f>MadaraUchiha_Skill04_26</f>
+            <f>MadaraUchiha_Skill04_27</f>
+            <f>MadaraUchiha_Skill04_28</f>
+            <f>MadaraUchiha_Skill04_29</f>
+            <f>MadaraUchiha_Skill04_30</f>
+            <f>MadaraUchiha_Skill04_31</f>
+            <f>MadaraUchiha_Skill04_32</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill04_05.mp3</e>
+            <e type="setAttackBox">f_hit</e>
+            <f>MadaraUchiha_Skill04_33</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill04_34</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill04_35</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill04_36</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill04_02.mp3</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill04_37</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraUchiha_Skill04_38</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraUchiha_Skill04_39</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill04_03.wav</e>
+            <f>MadaraUchiha_Skill04_40</f>
+            <f>MadaraUchiha_Skill04_41</f>
+            <f>MadaraUchiha_Skill04_42</f>
+            <f>MadaraUchiha_Skill04_43</f>
+            <f>MadaraUchiha_Skill04_44</f>
+            <f>MadaraUchiha_Skill04_45</f>
+            <f>MadaraUchiha_Skill04_46</f>
+            <f>MadaraUchiha_Skill04_47</f>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill05">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">950</p>
+            <p type="attackRangeX">500</p>
+            <p type="attackRangeY">500</p>
+            <p type="cd">1</p>
+            <p type="combatPoint">3440</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Effect/ougis.ogg</e>
+            <f>MadaraUchiha_Skill05_01</f>
+            <e type="setCommand">setInvincible</e>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill05_02</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill05_03</f>
+            <e type="setDelay">1</e>
+            <f>MadaraUchiha_Skill05_04</f>
+            <e type="setSound">Audio/MadaraUchiha/Madara_Skill05.wav</e>
+            <f>MadaraUchiha_Skill05_05</f>
+            <f>MadaraUchiha_Skill05_06</f>
+            <f>MadaraUchiha_Skill05_07</f>
+            <f>MadaraUchiha_Skill05_08</f>
+            <f>MadaraUchiha_Skill05_09</f>
+            <f>MadaraUchiha_Skill05_10</f>
+            <f>MadaraUchiha_Skill05_11</f>
+            <f>MadaraUchiha_Skill05_12</f>
+            <f>MadaraUchiha_Skill05_13</f>
+            <f>MadaraUchiha_Skill05_14</f>
+            <f>MadaraUchiha_Skill05_15</f>
+            <e type="setOugis">10</e>
+            <f>MadaraUchiha_Skill05_16</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_01.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_02.wav</e>
+            <f>MadaraUchiha_Skill05_17</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_02.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_03.wav</e>
+            <f>MadaraUchiha_Skill05_18</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_02.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_03.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_04.wav</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_19</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_02.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_03.wav</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_20</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_02.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_03.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_04.wav</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_21</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_03.wav</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_22</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_03.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_04.wav</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_23</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_03.wav</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_24</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_03.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_04.wav</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_25</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_03.wav</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_26</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_03.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_04.wav</e>
+            <f>MadaraUchiha_Skill05_27</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_03.wav</e>
+            <f>MadaraUchiha_Skill05_28</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_03.wav</e>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_04.wav</e>
+            <f>MadaraUchiha_Skill05_29</f>
+            <e type="setSound">Audio/Jiraiya/jiraiya_skill5_2.ogg</e>
+            <f>MadaraUchiha_Skill05_30</f>
+            <f>MadaraUchiha_Skill05_31</f>
+            <f>MadaraUchiha_Skill05_32</f>
+            <f>MadaraUchiha_Skill05_33</f>
+            <f>MadaraUchiha_Skill05_34</f>
+            <f>MadaraUchiha_Skill05_35</f>
+            <f>MadaraUchiha_Skill05_36</f>
+            <f>MadaraUchiha_Skill05_37</f>
+            <f>MadaraUchiha_Skill05_38</f>
+            <f>MadaraUchiha_Skill05_39</f>
+            <f>MadaraUchiha_Skill05_40</f>
+            <f>MadaraUchiha_Skill05_41</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_05.ogg</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_42</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraUchiha_Skill05_43</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_44</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraUchiha_Skill05_45</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_46</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraUchiha_Skill05_47</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_48</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraUchiha_Skill05_49</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_50</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_05.ogg</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraUchiha_Skill05_51</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraUchiha_Skill05_52</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraUchiha_Skill05_53</f>
+            <e type="setAttackBox">f_hit</e>
+            <f>MadaraUchiha_Skill05_54</f>
+            <e type="setSound">Audio/MadaraUchiha/SFX_Skill05_07.wav</e>
+            <f>MadaraUchiha_Skill05_55</f>
+            <f>MadaraUchiha_Skill05_56</f>
+            <f>MadaraUchiha_Skill05_57</f>
+            <f>MadaraUchiha_Skill05_58</f>
+            <f>MadaraUchiha_Skill05_59</f>
+            <f>MadaraUchiha_Skill05_60</f>
+            <f>MadaraUchiha_Skill05_61</f>
+            <f>MadaraUchiha_Skill05_62</f>
+            <e type="setTransform">40</e>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+</unit>

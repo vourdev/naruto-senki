@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Hashirama</p>
+        <p type="attackValue">5500</p>
+        <p type="attackRangeX">70</p>
+        <p type="attackRangeY">80</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Hashirama_Idle_01</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Hashirama_Walk_01</f>
+        <f>Hashirama_Walk_02</f>
+        <f>Hashirama_Walk_03</f>
+        <f>Hashirama_Walk_04</f>
+        <f>Hashirama_Walk_05</f>
+        <f>Hashirama_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Hashirama_Hurt_01</f>
+        <f>Hashirama_Hurt_02</f>
+        <e type="setSound">Audio/柱间/受击.ogg</e>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>Hashirama_AirHurt_01</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>Hashirama_KnockDown_01</f>
+          <e type="setDelay">10</e>
+          <f>Hashirama_KnockDown_02</f>
+          <e type="setDelay">60</e>
+          <f>Hashirama_KnockDown_03</f>
+          <f>Hashirama_KnockDown_04</f>
+          <f>Hashirama_KnockDown_05</f>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>Hashirama_Float_01</f>
+          <e type="setDelay">10</e>
+          <f>Hashirama_Float_02</f>
+          <e type="setDelay">10</e>
+          <f>Hashirama_Float_03</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Hashirama_KnockDown_01</f>
+          <f>Hashirama_KnockDown_02</f>
+          <e type="setSound">Audio/柱间/阵亡.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">80</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">16</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+          <f>Hashirama_NAttack_01</f>
+          <f>Hashirama_NAttack_02</f>
+          <f>Hashirama_NAttack_03</f>
+          <e type="setAttackBox">n_hit</e>
+          <e type="setSound">Audio/Effect/combo1.ogg</e>
+          <e type="setDelay">10</e>
+          <f>Hashirama_NAttack_04</f>
+          <f>Hashirama_NAttack_05</f>
+          <f>Hashirama_NAttack_06</f>
+          <f>Hashirama_NAttack_07</f>
+          <e type="setMove">8</e>
+          <f>Hashirama_NAttack_08</f>
+          <e type="setAttackBox">l_hit</e>
+          <e type="setSound">Audio/Effect/combo2.ogg</e>
+          <e type="setDelay">10</e>
+          <f>Hashirama_NAttack_09</f>
+          <f>Hashirama_NAttack_10</f>
+          <e type="setMove">16</e>
+          <f>Hashirama_NAttack_11</f>
+          <e type="setSound">Audio/柱间/普攻.ogg</e>
+          <e type="setAttackBox">bl_hit</e>
+          <f>Hashirama_NAttack_12</f>
+          <f>Hashirama_NAttack_13</f>
+          <e type="setAttackBox">bl_hit</e>
+          <f>Hashirama_NAttack_14</f>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+	   <p type="attackType">cAttack</p>
+       <p type="attackValue">280</p>
+       <p type="attackRangeX">190</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">10</p>
+     </data>
+     <frame>
+     	 <e type="setSound">Audio/柱间/常态1.ogg</e>
+          <f>Hashirama_Skill01_01</f>
+          <e type="setDelay">-2</e>
+          <f>Hashirama_Skill01_02</f>
+          <e type="setDelay">-2</e>
+          <f>Hashirama_Skill01_03</f>
+          <e type="setDelay">-2</e>
+          <f>Hashirama_Skill01_04</f>
+          <e type="setDelay">-2</e>
+          <f>Hashirama_Skill01_05</f>
+          <e type="setDelay">-2</e>
+          <f>Hashirama_Skill01_06</f>
+          <e type="setDelay">-2</e>
+          <e type="setSound">Audio/Effect/blade_damage5.ogg</e>
+          <f>Hashirama_Skill01_07</f>
+          <e type="setDelay">-2</e>
+          <e type="setAttackBox">b_hit</e>
+          <f>Hashirama_Skill01_08</f>
+          <e type="setDelay">-2</e>
+          <f>Hashirama_Skill01_09</f>
+          <e type="setAttackBox">a_hit</e>
+          <f>Hashirama_Skill01_10</f>
+          <e type="setDelay">-2</e>
+          <f>Hashirama_Skill01_11</f>
+          <e type="setDelay">-2</e>
+          <f>Hashirama_Skill01_12</f>
+          <e type="setDelay">-2</e>
+          <e type="setSound">Audio/Effect/blade_damage11.ogg</e>
+          <f>Hashirama_Skill01_13</f>
+          <e type="setDelay">-2</e>
+          <e type="setAttackBox">fb_hit</e>
+          <f>Hashirama_Skill01_14</f>
+          <e type="setDelay">-2</e>
+          <f>Hashirama_Skill01_15</f>
+          <e type="setDelay">-2</e>
+          <e type="setAttackBox">a_hit</e>
+          <f>Hashirama_Skill01_16</f>
+          <e type="setDelay">-2</e>
+          <f>Hashirama_Skill01_17</f>
+          <e type="setDelay">-2</e>
+          <f>Hashirama_Skill01_18</f>
+          <e type="setDelay">-2</e>
+          <f>Hashirama_Skill01_19</f>
+          <e type="setDelay">-2</e>
+     </frame>
+   </action>
+
+    <action name="skill02">
+        <data>
+		    <p type="attackType">aAttack</p>
+            <p type="attackValue">360</p>
+            <p type="attackRangeX">216</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">15</p>
+        </data>
+        <frame>
+          <e type="setSound">Audio/柱间/常态2.ogg</e>
+          <f>Hashirama_Skill02_01</f>
+          <f>Hashirama_Skill02_02</f>
+          <f>Hashirama_Skill02_03</f>
+          <e type="setAttackBox">ac_hit</e>
+          <e type="setAttackBox">a_hit</e>
+          <f>Hashirama_Skill02_04</f>
+          <f>Hashirama_Skill02_05</f>
+          <e type="setAttackBox">ac_hit</e>
+          <e type="setAttackBox">a_hit</e>
+          <f>Hashirama_Skill02_06</f>
+          <f>Hashirama_Skill02_07</f>
+          <e type="setAttackBox">ac_hit</e>
+          <e type="setAttackBox">a_hit</e>
+          <f>Hashirama_Skill02_08</f>
+          <f>Hashirama_Skill02_09</f>
+          <f>Hashirama_Skill02_10</f>
+        </frame>
+    </action>
+
+    <action name="skill03">
+        <data>
+		    <p type="attackType">spBuff</p>
+            <p type="attackValue">100</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">25</p>
+            <p type="cd">25</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/柱间/常态3.ogg</e>
+            <f>Hashirama_Skill03_01</f>
+            <e type="setBuff">17</e>
+            <e type="setDelay">10</e>
+            <e type="setAttackBox">o_hit</e>
+            <f>Hashirama_Skill03_02</f>
+            <e type="setDelay">10</e>
+            <f>Hashirama_Skill03_03</f>
+            <e type="setDelay">20</e>
+        </frame>
+    </action>
+
+   <action name="skill04">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">660</p>
+       <p type="attackRangeX">216</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>
+        <e type="setSound">Audio/柱间/常态4.ogg</e>
+        <e type="setCommand">setInvincible</e>
+        <f>Hashirama_Skill05_01</f>
+        <f>Hashirama_Skill05_02</f>
+        <f>Hashirama_Skill04_01</f>
+        <f>Hashirama_Skill04_02</f>
+        <f>Hashirama_Skill04_03</f>
+        <e type="setAttackBox">o_hit</e>
+        <e type="setSkillEffect">Kujiyose</e>
+        <e type="setSound">Audio/柱间/常态4_1.ogg</e>
+        <f>Hashirama_Skill04_04</f>
+        <f>Hashirama_Skill04_05</f>
+        <e type="setAttackBox">c_hit</e>
+        <e type="setSound">Audio/柱间/常态4_1.ogg</e>
+        <f>Hashirama_Skill04_06</f>
+        <f>Hashirama_Skill04_07</f>
+        <e type="setAttackBox">o_hit</e>
+        <e type="setSound">Audio/柱间/常态4_1.ogg</e>
+        <f>Hashirama_Skill04_08</f>
+        <f>Hashirama_Skill04_09</f>
+        <e type="setAttackBox">c_hit</e>
+        <e type="setSound">Audio/柱间/常态4_1.ogg</e>
+        <f>Hashirama_Skill04_10</f>
+        <f>Hashirama_Skill04_11</f>
+        <e type="setAttackBox">o_hit</e>
+        <e type="setSound">Audio/柱间/常态4_1.ogg</e>
+        <f>Hashirama_Skill04_12</f>
+        <f>Hashirama_Skill04_13</f>
+        <e type="setAttackBox">o_hit</e>
+        <f>Hashirama_Skill04_14</f>
+        <e type="setCommand">reInvincible</e>
+        <f>Hashirama_Skill04_15</f>
+        <f>Hashirama_Skill04_16</f>
+        <f>Hashirama_Skill04_17</f>
+        <f>Hashirama_Skill04_18</f>
+        <f>Hashirama_Skill04_19</f>
+        <f>Hashirama_Skill04_20</f>
+        <f>Hashirama_Skill04_21</f>
+     </frame>
+   </action>
+   
+       <action name="skill05">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">600</p>
+            <p type="attackRangeX">232</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">1</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Effect/树1.ogg</e>
+            <e type="setCommand">setInvincible</e>
+            <f>Hashirama_Skill05_01</f>
+            <e type="setOugis">10</e>
+            <f>Hashirama_Skill05_02</f>
+            <e type="setDelay">10</e>
+            <e type="setSound">Audio/Effect/树1.ogg</e>
+            <f>Hashirama_Skill05_03</f>
+            <f>Hashirama_Skill05_04</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>Hashirama_Skill05_05</f>
+            <f>Hashirama_Skill05_06</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>Hashirama_Skill05_07</f>
+            <f>Hashirama_Skill05_08</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>Hashirama_Skill05_09</f>
+            <f>Hashirama_Skill05_10</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>Hashirama_Skill05_11</f>
+            <f>Hashirama_Skill05_12</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>Hashirama_Skill05_13</f>
+            <f>Hashirama_Skill05_14</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>Hashirama_Skill05_15</f>
+            <f>Hashirama_Skill05_16</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>Hashirama_Skill05_17</f>
+            <f>Hashirama_Skill05_18</f>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setDelay">20</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setDelay">20</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Hashirama_Skill05_19</f>
+            <f>Hashirama_Skill05_20</f> 
+            <f>Hashirama_Skill05_21</f>
+            <f>Hashirama_Skill05_22</f>
+            <f>Hashirama_Juexing_01</f>
+            <f>Hashirama_Juexing_02</f>
+            <f>Hashirama_Juexing_03</f>
+            <f>Hashirama_Juexing_04</f>
+            <f>Hashirama_Juexing_05</f>
+            <f>Hashirama_Juexing_06</f>
+            <f>Hashirama_Juexing_07</f>
+            <f>Hashirama_Juexing_08</f>
+            <f>Hashirama_Juexing_09</f>
+            <f>Hashirama_Juexing_10</f>
+            <f>Hashirama_Juexing_11</f>
+            <f>Hashirama_Juexing_12</f>
+            <e type="setTransform">40</e>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+    <action name="skill10">
+        <data>
+            <p type="attackType">Walk</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+          <f>Hashirama_Skill10_01</f>
+        </frame>
+    </action>
+    
+    <action name="skill11">
+        <data>
+            <p type="attackType">Walk</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+         <f>Hashirama_Skill11_01</f>
+         <f>Hashirama_Skill11_02</f>
+         <f>Hashirama_Skill11_03</f>
+         <f>Hashirama_Skill11_04</f>
+         <f>Hashirama_Skill11_05</f>
+         <f>Hashirama_Skill11_06</f>
+        </frame>
+    </action>
+    
+    <action name="skill12">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">32</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>Hashirama_Skill12_01</f>
+            <e type="setCharge">280</e>
+            <f>Hashirama_Skill12_02</f>
+            <f>Hashirama_Skill12_03</f>
+            <e type="setSound">Audio/柱间/常态3_1.ogg</e>
+            <f>Hashirama_Skill12_04</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hashirama_Skill12_05</f>
+            <e type="setAttackBox">b_hit</e>
+            <f>Hashirama_Skill12_06</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hashirama_Skill12_07</f>
+            <f>Hashirama_Skill12_08</f>
+            <f>Hashirama_Skill12_09</f>
+            <e type="setActionResume">20</e>
+        </frame>
+    </action>
+   
+</unit>

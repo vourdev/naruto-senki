@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Shenwei</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">11</p>
+        <p type="cd">666</p>
+      </data>
+      <frame>
+          <f>ObitoUnmask_Skill1tx_01</f>
+          <f>ObitoUnmask_Skill1tx_01</f>
+          <e type="setDetonation">0</e>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+    <e type="setChargeB">-40</e>
+          <f>Dogs_Idle_01</f>
+    <e type="setCharge">440</e>
+          <f>ObitoUnmask_Skill1tx_01</f>
+          <e type="setDetonation">0</e>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>ObitoUnmask_Skill1tx_01</f>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">100</p>
+        <p type="attackRangeX">18</p>
+        <p type="attackRangeY">28</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+    <e type="setChargeB">20</e>
+          <f>ObitoUnmask_Skill1tx_01</f>
+          <e type="setDelay">-1</e>
+          <e type="setAttackBox">ac_hit</e> 
+          <f>ObitoUnmask_Skill1tx_02</f>
+          <e type="setDelay">-1</e>
+          <e type="setAttackBox">ac_hit</e> 
+          <f>ObitoUnmask_Skill1tx_03</f>
+          <e type="setDelay">-1</e>
+          <e type="setAttackBox">ac_hit</e> 
+          <f>ObitoUnmask_Skill1tx_04</f>
+          <e type="setDelay">-1</e>
+          <e type="setAttackBox">ac_hit</e> 
+          <f>ObitoUnmask_Skill1tx_05</f>
+          <e type="setDelay">-1</e>
+          <e type="setAttackBox">ac_hit</e> 
+          <f>ObitoUnmask_Skill1tx_06</f>
+          <e type="setDelay">-1</e>
+          <e type="setAttackBox">ac_hit</e> 
+          <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

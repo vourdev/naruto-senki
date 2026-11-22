@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">Guy</p>
+			<p type="attackValue">5000</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Guy_Idle_01</f>
+			<f>Guy_Idle_03</f>
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+			<f>Guy_Walk_01</f>
+			<f>Guy_Walk_02</f>
+			<f>Guy_Walk_03</f>
+			<f>Guy_Walk_04</f>
+			<f>Guy_Walk_05</f>
+			<f>Guy_Walk_06</f>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Guy_Hurt_01</f>
+			<f>Guy_Hurt_02</f>
+			<e type="setSound">Audio/Guy/Guy_hurt.ogg</e>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+			<f>Guy_AirHurt_01</f>
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+			<f>Guy_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>Guy_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>Guy_KnockDown_03</f>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+			<f>Guy_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Guy_Float_02</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>
+			<f>Guy_KnockDown_01</f>
+			<f>Guy_KnockDown_02</f>
+			<e type="setSound">Audio/Guy/Guy_dead.ogg</e>
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">60</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Guy_NAttack_01</f>
+			<f>Guy_NAttack_02</f>			
+			<f>Guy_NAttack_03</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>Guy_NAttack_04</f>		
+			<e type="setMove">32</e>
+			<f>Guy_NAttack_05</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<f>Guy_NAttack_06</f>			
+			<e type="setDelay">10</e>
+			<f>Guy_NAttack_07</f>
+			<e type="setMove">16</e>
+            <e type="setSound">Audio/Guy/Guy_combo.ogg</e>
+			<f>Guy_NAttack_08</f>
+			<e type="setMove">8</e>	
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setAttackBox">l_hit</e>		
+			<f>Guy_NAttack_09</f>			
+		</frame>
+	</action>
+
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">24</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
+			<p type="combatPoint">1000</p>
+		</data>
+		<frame>
+	    	<e type="setSound">Audio/Guy/Guy_skill01.ogg</e>
+	    	<e type="setJump">0.8</e>
+			<f>Guy_Skill01_01</f>			
+			<f>Guy_Skill01_02</f>
+			<e type="setCharge">120</e>
+			<e type="setAttackBox">o_hit</e>			
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<f>Guy_Skill01_03</f>
+			<e type="setCharge">100</e>
+			<e type="setAttackBox">a_hit</e>			
+			<f>Guy_Skill01_04</f>
+			<e type="setCharge">80</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Guy_Skill01_05</f>
+			<e type="setCharge">60</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Guy_Skill01_06</f>
+			<f>Guy_Skill01_07</f>		
+			<f>Guy_Skill01_01</f>
+			<f>Guy_Skill02_12</f>
+		</frame>
+	</action>	
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">305</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">42</p>
+			<p type="cd">15</p>
+			<p type="combatPoint">1920</p>
+		</data>
+		<frame>
+		    <e type="setChargeB">144</e> 
+		    <e type="setJump">0.6</e>
+		    <e type="setControl">unlock</e>
+	      	<e type="setSound">Audio/Guy/Guy_skill02.ogg</e>
+			<f>Guy_Skill02_01</f>					
+			<f>Guy_Skill02_02</f>					   
+			<e type="setChargeB">144</e>     	
+			<f>Guy_Skill02_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<f>Guy_Skill02_04</f>
+			<e type="setAttackBox">c_hit</e>
+        	<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<f>Guy_Skill02_05</f>
+			<e type="setChargeB">144</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<f>Guy_Skill02_06</f>
+			<e type="setAttackBox">c_hit</e>	
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<f>Guy_Skill02_07</f>
+			<e type="setAttackBox">c_hit</e>	
+			<f>Guy_Skill02_07</f>
+			<e type="setChargeB">82</e>
+			<f>Guy_Skill02_08</f>
+			<e type="setAttackBox">f_hit</e>	
+			<e type="setSound">Audio/Effect/damage_o2.ogg</e>
+			<f>Guy_Skill02_09</f>
+			<f>Guy_Skill02_10</f>			
+			<f>Guy_Skill02_11</f>
+			<f>Guy_Skill02_12</f>
+			<e type="setControl">lock</e>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">220</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">40</p>
+			<p type="cd">25</p>
+			<p type="combatPoint">1320</p>
+		</data>
+		<frame>
+		    <e type="setSound">Audio/Guy/Guy_skill03.ogg</e>
+	     	<f>Guy_Skill03_01</f>
+	     	<f>Guy_Skill03_02</f>
+	     	<f>Guy_Skill03_03</f>
+	     	<f>Guy_Skill03_04</f>
+	     	<f>Guy_Skill03_05</f>
+	     	<f>Guy_Skill03_06</f>
+	     	<e type="setDelay">2</e>
+	     	<f>Guy_Skill03_07</f>
+	     	<f>Guy_Skill03_08</f>
+	     	<e type="setMon">Asakujaku</e>    
+	     	<f>Guy_Skill03_09</f>
+	     	<e type="setSound">Audio/Guy/Guy_skill03-1.ogg</e>
+	     	<f>Guy_Skill03_10</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_11</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_12</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_09</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_10</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_11</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_12</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_09</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_10</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_11</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_12</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_09</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_10</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_11</f>
+	     	<e type="setDelay">-2</e>
+	     	<f>Guy_Skill03_08</f>
+	     	<f>Guy_Skill03_01</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">285</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">0</p>
+		</data>
+		<frame>
+                <e type="setSound">Audio/Effect/ougis.ogg</e>
+                <f>Guy_Skill04_01</f>
+                <e type="setDelay">2</e>
+                <f>Guy_Skill04_02</f>
+                <e type="setDelay">2</e>
+                <e type="setCommand">findTarget</e> 
+                <e type="setCommand">setTransport</e>
+                <f>Guy_Skill04_03</f>
+                <f>Guy_Skill04_04</f>
+                <e type="setSound">Audio/Effect/damage_i.ogg</e>
+                <e type="setAttackBox">ac_hit</e>
+                <f>Guy_Skill04_05</f>
+                <f>Guy_Skill04_06</f>
+                <e type="setSound">Audio/Effect/damage_i.ogg</e>
+                <e type="setAttackBox">f_hit</e>
+                <f>Guy_Skill04_07</f>
+                <f>Guy_Skill04_08</f>
+                <e type="setSound">Audio/Effect/damage_i.ogg</e>
+                <e type="setAttackBox">ac_hit</e>
+                <f>Guy_Skill04_09</f>
+                <f>Guy_Skill04_10</f>
+                <e type="setSound">Audio/Effect/damage_i.ogg</e>
+                <e type="setAttackBox">f_hit</e>
+                <f>Guy_Skill04_11</f>
+                <f>Guy_Skill04_12</f>
+                <e type="setSound">Audio/Effect/damage_i.ogg</e>
+                <e type="setAttackBox">ac_hit</e>
+                <f>Guy_Skill04_13</f>
+                <f>Guy_Skill04_14</f>
+                <e type="setSound">Audio/Effect/damage_i.ogg</e>
+                <e type="setAttackBox">ac_hit</e>
+                <f>Guy_Skill04_15</f>
+                <f>Guy_Skill04_16</f>
+                <e type="setSound">Audio/Effect/damage_i.ogg</e>
+                <e type="setAttackBox">f_hit</e>
+                <f>Guy_Skill04_17</f>
+                <e type="setDelay">8</e>
+                <f>Guy_Skill04_18</f>
+                <f>Guy_Skill04_19</f>
+                <f>Guy_Skill04_20</f>
+                <e type="setMon">GuyBom</e>     
+                <f>Guy_Skill04_21</f>
+                <f>Guy_Skill04_21</f>
+                <f>Guy_Skill04_22</f>
+                <e type="setJump">false</e>
+                <f>Guy_Skill04_21</f>
+                <f>Guy_Skill04_22</f>
+                <f>Guy_Skill04_22</f>
+                <f>Guy_Skill04_23</f>
+                <f>Guy_Skill04_23</f>
+                <f>Guy_Skill04_23</f>
+                <e type="setDelay">10</e>
+                <f>Guy_Skill04_24</f>     
+                <e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">8000</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/GuyV2/GuyHachimon.ogg</e>
+			<f>Guy_Skill03_01</f>
+			<f>Guy_Skill03_02</f>
+			<f>Guy_Skill03_03</f>
+			<f>Guy_Skill03_04</f>
+			<f>Guy_Skill03_05</f>
+			<f>Guy_Skill03_06</f>
+			<e type="setOugis">10</e>
+			<e type="setDelay">10</e>
+			<e type="setCommand">reInvincible</e>
+			<e type="setBuff">17</e>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<data>
+			<p type="attackType">Dead</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">10</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MGRed_Hurt_01</f>
+			<f>MGRed_Hurt_02</f>
+			<f>MGRed_KnockDown_001</f>
+			<f>MGRed_KnockDown_002</f>
+			<f>Guy_Yagai_22</f>
+			<e type="setDelay">50</e>
+			<e type="setActionResume">20</e>
+		</frame>
+	</action>
+	<action name="skill07">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">8</p>
+		</data>
+		<frame>
+			<f>MGRed_NAttack_07.png</f>
+			<f>MGRed_NAttack_08.png</f>
+			<e type="setSound">Audio/GuyV2/Haaat!.ogg</e>
+			<e type="setSound">Audio/Effect/damage_o2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MGRed_NAttack_09.png</f>
+			<e type="setDelay">2</e>
+			<f>MGRed_Skill02_001</f>
+			<e type="setDelay">-7</e>
+			<f>MGRed_Skill02_008</f>
+			<e type="setDelay">-7</e>
+			<f>MGRed_Skill02_009</f>
+			<e type="setDelay">-7</e>
+			<f>MGRed_Skill02_010</f>
+			<e type="setDelay">-7</e>
+			<f>MGRed_Skill02_011</f>
+			<e type="setDelay">-7</e>
+			<f>MGRed_Skill02_002</f>
+			<e type="setSound">Audio/GuyV2/Asakujaku.ogg</e>
+			<e type="setSound">Audio/Effect/damage_i2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MGRed_Skill02_003</f>
+			<e type="setSound">Audio/Effect/damage_i2.ogg</e>
+			<f>MGRed_Skill02_004</f>
+			<e type="setSound">Audio/Effect/damage_i2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MGRed_Skill02_005</f>
+			<e type="setSound">Audio/Effect/damage_i2.ogg</e>
+			<f>MGRed_Skill02_006</f>
+			<e type="setSound">Audio/Effect/damage_i2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MGRed_Skill02_007</f>
+			<e type="setSound">Audio/Effect/damage_i2.ogg</e>
+			<f>MGRed_Skill02_002</f>
+			<e type="setSound">Audio/Effect/damage_i2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MGRed_Skill02_003</f>
+			<e type="setSound">Audio/Effect/damage_i2.ogg</e>
+			<f>MGRed_Skill02_004</f>
+			<e type="setSound">Audio/Effect/damage_i2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MGRed_Skill02_005</f>
+			<e type="setSound">Audio/Effect/damage_i2.ogg</e>
+			<f>MGRed_Skill02_006</f>
+			<e type="setSound">Audio/Effect/damage_i2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MGRed_Skill02_007</f>
+			<f>MGRed_Skill02_011</f>
+			<e type="setDelay">-7</e>
+			<f>MGRed_Skill02_010</f>
+			<e type="setDelay">-7</e>
+			<f>MGRed_Skill02_009</f>
+			<e type="setDelay">-7</e>
+			<f>MGRed_Skill02_008</f>
+			<e type="setDelay">-7</e>
+			<f>MGRed_Skill02_001</f>
+			<e type="setDelay">7</e>
+		</frame>
+	</action>
+	<action name="skill08">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">900</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">30</p>
+			<p type="cd">12</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/GuyV2/Mueo.ogg</e>
+			<f>MGRed_Skill03_001</f>
+			<e type="setDelay">-8</e>
+			<e type="setCommand">setInvincible</e>
+			<f>MGRed_Skill03_002</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_003</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_004</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_005</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_006</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_007</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_008</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_009</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_010</f>
+			<e type="setDelay">-8</e>
+			<e type="setChargeB">400</e>
+			<f>MGRed_Skill03_011</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_012</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_013</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_014</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_015</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_016</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_017</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_018</f>
+			<e type="setDelay">-8</e>
+			<f>MGRed_Skill03_019</f>
+			<e type="setSound">Audio/GuyV2/Seson.ogg</e>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>MGRed_Skill03_020</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>MGRed_Skill03_021</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>MGRed_Skill03_022</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>MGRed_Skill03_023</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>MGRed_Skill03_024</f>
+			<f>MGRed_Skill03_025</f>
+			<f>MGRed_Skill03_026</f>
+			<e type="setCommand">reInvincible</e>
+			<f>MGRed_Skill03_027</f>
+		</frame>
+	</action>
+	<action name="skill09">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">920</p>
+			<p type="attackRangeX">30</p>
+			<p type="attackRangeY">38</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>MGRed_Skill05_001</f>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Effect/ougis3.ogg</e>
+			<f>MGRed_Skill05_002</f>
+			<e type="setDelay">10</e>
+			<f>MGRed_Skill05_003</f>
+			<f>MGRed_Skill05_004</f>
+			<f>MGRed_Skill05_005</f>
+			<e type="setSound">Audio/GuyV2/Seki.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>MGRed_Skill05_006</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>MGRed_Skill05_007</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MGRed_Skill05_008</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>MGRed_Skill05_009</f>
+			<f>MGRed_Skill05_010</f>
+			<f>MGRed_Skill05_011</f>
+			<f>MGRed_Skill05_012</f>
+			<f>MGRed_Skill05_013</f>
+			<f>MGRed_Skill05_014</f>
+			<f>Guy_Yagai_01</f>
+			<e type="setDelay">4</e>
+			<f>Guy_Yagai_02</f>
+			<e type="setDelay">4</e>
+			<e type="setOugis">10</e>
+			<f>Guy_Yagai_03</f>
+			<e type="setTransition">Fade</e>
+			<e type="setDelay">4</e>
+			<f>Guy_Yagai_04</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">4</e>
+			<f>Guy_Yagai_05</f>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setDelay">4</e>
+			<f>Guy_Yagai_06</f>
+			<e type="setTransition">Fade</e>
+			<e type="setSound">Audio/GuyV2/NagaMerah.ogg</e>
+			<e type="setDelay">10</e>
+			<e type="setCharge">40</e>
+			<f>Guy_Yagai_07</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">40</e>
+			<f>Guy_Yagai_08</f>
+			<e type="setSound">Audio/Effect/wind.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">40</e>
+			<f>Guy_Yagai_09</f>
+			<e type="setSound">Audio/GuyV2/Hiya.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">50</e>
+			<f>Guy_Yagai_10</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">50</e>
+			<f>Guy_Yagai_11</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">50</e>
+			<f>Guy_Yagai_12</f>
+			<e type="setTransition">Fade</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">60</e>
+			<f>Guy_Yagai_13</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">60</e>
+			<f>Guy_Yagai_14</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">60</e>
+			<e type="setTransition">Fade</e>
+			<f>MGRed_Skill05_017</f>
+			<e type="setSound">Audio/GuyV2/Yagai.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">70</e>
+			<f>MGRed_Skill05_018</f>
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">80</e>
+			<f>MGRed_Skill05_019</f>
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">100</e>
+			<f>MGRed_Skill05_020</f>
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">100</e>
+			<f>MGRed_Skill05_021</f>
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">120</e>
+			<f>MGRed_Skill05_022</f>
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">120</e>
+			<f>MGRed_Skill05_023</f>
+			<e type="setSound">Audio/Effect/bom.ogg</e>
+			<e type="setAttackBox">f2_hit</e>
+			<e type="setChargeB">120</e>
+			<f>MGRed_Skill05_024</f>
+			<e type="setChargeB">90</e>
+			<f>MGRed_Skill05_025</f>
+			<e type="setChargeB">80</e>
+			<f>MGRed_Skill05_026</f>
+			<e type="setChargeB">70</e>
+			<f>MGRed_Skill05_027</f>
+			<e type="setChargeB">60</e>
+			<f>MGRed_Skill05_028</f>
+			<e type="setChargeB">50</e>
+			<e type="setCommand">reInvincible</e>
+			<f>MGRed_Skill05_029</f>
+			<e type="setChargeB">40</e>
+			<f>MGRed_Skill05_030</f>
+			<e type="setSound">Audio/GuyV2/Dead2.ogg</e>
+			<e type="setCommand">setDead</e>
+			<f>Guy_Yagai_22</f>
+			<e type="setDelay">100</e>
+		</frame>
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">10060</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MGRed_Idle_001</f>
+			<f>MGRed_Idle_002</f>
+			<f>MGRed_Idle_003</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MGRed_Walk_01</f>
+			<f>MGRed_Walk_02</f>
+			<f>MGRed_Walk_03</f>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">360</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MGRed_NAttack_01.png</f>
+			<f>MGRed_NAttack_02.png</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>MGRed_NAttack_03.png</f>
+			<e type="setDelay">5</e>
+			<f>MGRed_NAttack_04.png</f>
+			<f>MGRed_NAttack_05.png</f>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MGRed_NAttack_06.png</f>
+			<f>MGRed_Skill01_001</f>
+			<e type="setMove">8</e>
+			<f>MGRed_Skill01_002</f>
+			<f>MGRed_Skill01_003</f>
+			<e type="setSound">Audio/GuyV2/Combo3.ogg</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MGRed_Skill01_004</f>
+			<f>MGRed_Skill01_001</f>
+			<e type="setMove">16</e>
+			<f>MGRed_Skill01_005</f>
+			<e type="setSound">Audio/GuyV2/Combo4.ogg</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MGRed_Skill01_006</f>
+		</frame>
+	</action>
+	<action name="skill13">
+		<data>
+			<p type="attackType">Dead</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">10</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">setDead</e>
+		</frame>
+	</action>
+</unit>

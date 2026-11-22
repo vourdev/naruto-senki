@@ -1,0 +1,408 @@
+#
+# https://game.naruto.re
+#
+
+name = 'Choji'
+sex = 1
+hp = 6000
+hpBar.y = 78
+speed = 224
+
+[Idle]
+frame = [
+	'Choji_Idle_01',
+	'setDelay = 10',
+	'Choji_Idle_02',
+	'setDelay = 10',
+	'Choji_Idle_03',
+]
+
+[Walk]
+frame = [
+	'Choji_Walk_01',
+	'Choji_Walk_02',
+	'Choji_Walk_03',
+	'Choji_Walk_04',
+	'Choji_Walk_05',
+	'Choji_Walk_06',
+]
+
+[Hurt]
+frame = [
+	'setMove = 32',
+	'Choji_Hurt_01',
+	'Choji_Hurt_02',
+	'setSound = Sound/Choji/Choji_hurt.ogg',
+]
+
+[AirHurt]
+frame = [
+	'Choji_AirHurt_01',
+]
+
+[Knockdown]
+frame = [
+	'Choji_Knockdown_01',
+	'setDelay = 10',
+	'Choji_Knockdown_02',
+	'Choji_Knockdown_03',
+	'setDelay = 60',
+	'Choji_Knockdown_04',
+	'Choji_Knockdown_05',
+	'Choji_Knockdown_06',
+]
+
+[Float]
+frame = [
+	'Choji_Float_01',
+	'Choji_Float_02',
+	'Choji_Float_03',
+]
+
+[Dead]
+frame = [
+	'Choji_Knockdown_01',
+	'Choji_Knockdown_02',
+	'Choji_Knockdown_03',
+	'setSound = Sound/Choji/Choji_dead.ogg',
+]
+
+[NAttack]
+type = 'nAttack'
+value = 80
+rangeX = 16
+rangeY = 48
+frame = [
+	'Choji_NAttack_01',
+	'setDelay = 10',
+	'Choji_NAttack_02',
+	'setDelay = 10',
+	'Choji_NAttack_03',
+	'setSound = /combo1',
+	'setAtk = n_hit',
+	'Choji_NAttack_04',
+	'setDelay = 10',
+	'Choji_NAttack_05',
+	'setMove = 8',
+	'Choji_NAttack_06',
+	'setAtk = n_hit',
+	'setSound = /combo2',
+	'setDelay = 10',
+	'Choji_NAttack_07',
+	'Choji_NAttack_08',
+	'setDelay = 10',
+	'Choji_NAttack_09',
+	'setMove = 16',
+	'setSound = Sound/Choji/Choji_combo.ogg',
+	'Choji_NAttack_10',
+	'setSound = /combo3',
+	'setAtk = l_hit',
+	'setDelay = 10',
+]
+
+[Skill01]
+type = 'cBuff'
+rangeX = 0
+rangeY = 15
+cd = 20
+frame = [
+	'Choji_Skill01_01',
+	'Choji_Skill01_02',
+	'setSound = Sound/Choji/Choji_skill1.ogg',
+	'setDelay = 10',
+	'Choji_Skill01_03',
+	'setDelay = 30',
+	'Choji_Skill01_04',
+	'setDelay = 10',
+	'Choji_Skill01_05',
+	'setDelay = 10',
+	'setBuff = 17',
+]
+[Skill01.OnChange]
+powerUpValue = 260
+map.NAttack = 1
+
+[Skill02]
+type = 'aAttack'
+value = 360
+rangeX = 16
+rangeY = 48
+cd = 15
+combatPoint = 1440
+frame = [
+	'Choji_Skill02_01',
+	'Choji_Skill02_02',
+	'Choji_Skill02_03',
+	'setSound = Sound/Choji/Choji_skill2.ogg',
+	'Choji_Skill02_04',
+	'Choji_Skill02_05',
+	'setAtk = c_hit',
+	'setDSound = /damage_l',
+	'Choji_Skill02_06',
+	'Choji_Skill02_08',
+	'setAtk = c_hit',
+	'Choji_Skill02_09',
+	'Choji_Skill02_05',
+	'setChargeB = 196',
+	'Choji_Skill02_06',
+	'setAtk = c_hit',
+	'setDSound = /damage_l',
+	'Choji_Skill02_07',
+	'Choji_Skill02_08',
+	'setAtk = c_hit',
+	'Choji_Skill02_09',
+	'Choji_Skill02_10',
+	'setDelay = 10',
+]
+
+[Skill03]
+type = 'aAttack'
+value = 960
+rangeX = 0
+rangeY = 48
+cd = 25
+combatPoint = 1920
+frame = [
+	'setSound = Sound/Choji/Choji_skill3.ogg',
+	'Choji_Skill03_01',
+	'Choji_Skill03_02',
+	'setJump = true',
+	'setDelay = 30',
+	'setSkillEffect = smk',
+	'Choji_Skill03_03',
+	'setDelay = 30',
+	'Choji_Skill03_04',
+	'setSkill = CaiDi',
+	'setDelay = 30',
+	'setSkillEffect = smk',
+	'setDelay = 10',
+]
+
+[Skill04]
+type = 'Summon'
+combatPoint = 3480
+frame = [
+	'setSound = /ougis',
+	'Choji_Skill04_01',
+	'Choji_Skill04_02',
+	'setSound = Sound/Choji/Choji_skill4.ogg',
+	'setSkillEffect = smk',
+	'Choji_Skill04_03',
+	'Choji_Skill04_04',
+	'setDelay = 20',
+	'Choji_Skill04_05',
+	'setDelay = 30',
+	'Choji_Skill04_06',
+	'setDelay = 20',
+	'Choji_Skill04_07',
+	'setDelay = 20',
+	'Choji_Skill04_08',
+	'setSkill = ChuiDi',
+	'setDelay = 60',
+	'setSkillEffect = smk',
+	'setDelay = 10',
+]
+
+[Skill05]
+type = 'cBuff'
+value = 460
+rangeX = 0
+rangeY = 20
+combatPoint = 8000
+frame = [
+	'setSound = /ougis',
+	'setCmd = setInvincible',
+	'Choji_Skill04_01',
+	'Choji_Skill04_02',
+	'setSkillEffect = smk',
+	'Choji_Skill04_03',
+	'Choji_Skill04_04',
+	'setOugis = 10',
+	'Choji_Skill05_01',
+	'setDelay = 20',
+	'setBuff = 18',
+	'setCmd = reInvincible',
+]
+[Skill05.OnChange]
+powerUpValue = 460
+defense = 800
+isArmored = true
+# lockSkillOnly = true
+hpBarY = 138
+lock = [+1, +5]
+map.Idle = 4
+map.Walk = 2
+map.NAttack = 3
+map.Skill01 = 8
+map.Skill02 = 5
+map.Skill03 = 6
+map.Skill04 = 7
+
+[Spc01]
+type = 'nAttack'
+rangeX = 32
+rangeY = 48
+anim = {base = 'NAttack'}
+frame = [
+	'Choji_Skill10_01',
+	'setDelay = 10',
+	'Choji_Skill10_02',
+	'setDelay = 10',
+	'Choji_Skill10_03',
+	'setSound = /combo1',
+	'setAtk = l_hit',
+	'Choji_Skill10_04',
+	'setDelay = 10',
+	'Choji_Skill10_05',
+	'setMove = 8',
+	'Choji_Skill10_06',
+	'setAtk = l_hit',
+	'setSound = /combo2',
+	'Choji_Skill10_07',
+	'Choji_Skill10_08',
+	'setDelay = 10',
+	'Choji_Skill10_09',
+	'setSound = Sound/Choji/Choji_skill10.ogg',
+	'setMove = 16',
+	'Choji_Skill10_10',
+	'setSound = /combo3',
+	'setAtk = l_hit',
+	'setDelay = 10',
+]
+
+[Spc02]
+value = 660
+anim = {base = 'Walk', fps = 5}
+frame = [
+	'Choji_Skill11_01',
+	'Choji_Skill11_02',
+	'Choji_Skill11_03',
+	'Choji_Skill11_04',
+	'Choji_Skill11_05',
+	'Choji_Skill11_06',
+]
+
+[Spc03]
+type = 'nAttack'
+value = 100
+rangeX = 0
+rangeY = 16
+frame = [
+	'Choji_Skill12_01',
+	'setDelay = 10',
+	'Choji_Skill12_02',
+	'setDelay = 10',
+	'Choji_Skill12_03',
+	'setSound = /combo1',
+	'setAtk = l_hit',
+	'Choji_Skill12_04',
+	'setDelay = 10',
+	'Choji_Skill12_05',
+	'setDelay = 10',
+	'Choji_Skill12_06',
+	'setSound = /combo2',
+	'setAtk = l_hit',
+	'Choji_Skill12_07',
+	'setDelay = 10',
+	'Choji_Skill12_08',
+	'setDelay = 10',
+	'Choji_Skill12_09',
+	'setAtk = l_hit',
+	'setSound = Sound/Choji/Choji_skill12.ogg',
+	'setSound = /combo3',
+	'Choji_Skill12_10',
+	'setDelay = 10',
+]
+
+[Spc04]
+anim = {base = 'Idle'}
+frame = [
+	'Choji_Skill09_01',
+]
+
+[Spc05]
+type = 'aAttack'
+value = 260
+rangeX = 0
+rangeY = 48
+cd = 15
+combatPoint = 2340
+frame = [
+	'setSound = Sound/Choji/Choji_skill2.ogg',
+	'Choji_Skill05_02',
+	'setAtk = c_hit',
+	'setDSound = /damage_l',
+	'Choji_Skill05_03',
+	'setAtk = c_hit',
+	'Choji_Skill05_04',
+	'setAtk = c_hit',
+	'setDSound = /damage_l',
+	'Choji_Skill05_05',
+	'setAtk = c_hit',
+	'Choji_Skill05_06',
+	'setAtk = o_hit',
+	'Choji_Skill05_02',
+	'setChargeB = 224',
+	'Choji_Skill05_03',
+	'setAtk = o_hit',
+	'Choji_Skill05_04',
+	'setChargeB = 224',
+	'setAtk = o_hit',
+	'Choji_Skill05_05',
+	'setAtk = o_hit',
+	'Choji_Skill05_06',
+	'setAtk = o_hit',
+	'Choji_Skill05_07',
+	'setDelay = 20',
+]
+
+[Spc06]
+type = 'aAttack'
+value = 960
+rangeX = 0
+rangeY = 48
+cd = 15
+combatPoint = 1920
+frame = [
+	'setSound = Sound/Choji/Choji_skill3.ogg',
+	'Choji_Skill03_03',
+	'setChargeB = 128',
+	'Choji_Skill03_04',
+	'setSkill = CaiDi',
+	'setDelay = 30',
+]
+
+[Spc07]
+type = 'Summon'
+combatPoint = 3480
+frame = [
+	'setSound = /ougis',
+	'setSound = Sound/Choji/Choji_skill4.ogg',
+	# 'Choji_Skill04_03',
+	# 'Choji_Skill04_04',
+	# 'setDelay = 10',
+	# 'Choji_Skill04_05',
+	# 'setDelay = 15',
+	# 'Choji_Skill04_06',
+	# 'setDelay = 10',
+	# 'Choji_Skill04_07',
+	# 'setDelay = 10',
+	# 'Choji_Skill04_08',
+	# 'setSkill = ChuiDi',
+	# 'setDelay = 60',
+	'Choji_Skill04_07',
+	'setDelay = 10',
+	'Choji_Skill04_08',
+	'setSkill = ChuiDi',
+	'setDelay = 60',
+]
+
+[Spc08]
+type = 'dcBuff'
+rangeX = 0
+rangeY = 5
+cd = 15
+frame = [
+	'setSound = Sound/Choji/Choji_skill1.ogg',
+	'setBuff = 200',
+]

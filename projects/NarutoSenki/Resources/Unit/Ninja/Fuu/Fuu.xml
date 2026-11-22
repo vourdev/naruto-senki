@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <animation>
+   
+    <action name="Idle">
+	 <date>
+	    <p type="attackType">Fuu</p>
+        <p type="attackValue">5500</p>
+        <p type="attackRangeX">70</p>
+        <p type="attackRangeY">80</p>
+        <p type="cd">224</p>
+      </date>
+      <frame>
+        <f>Fuu_Idle_01</f>
+        <f>Fuu_Idle_02</f>
+        <f>Fuu_Idle_03</f>
+        <f>Fuu_Idle_04</f>
+        <f>Fuu_Idle_05</f>
+        <f>Fuu_Idle_06</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Fuu_Walk_01</f>
+        <f>Fuu_Walk_02</f>
+        <f>Fuu_Walk_03</f>
+        <f>Fuu_Walk_04</f>
+        <f>Fuu_Walk_05</f>
+        <f>Fuu_Walk_06</f>
+
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Fuu_Hurt_01</f>
+        <f>Fuu_Hurt_02</f>
+        <e type="setSound">Audio/Fuu/Fuu_hurt.ogg</e>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>Fuu_AirHurt_01</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>Fuu_KnockDown_01</f>
+          <f>Fuu_KnockDown_02</f>
+          <e type="setDelay">30</e>
+          <f>Fuu_KnockDown_03</f>
+          <e type="setDelay">5</e>
+          <f>Fuu_KnockDown_04</f>
+        <f>wakeout_08</f>
+          
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>Fuu_Float_01</f>
+          <e type="setDelay">10</e>
+          <f>Fuu_Float_02</f>
+          <e type="setDelay">10</e>
+          <f>Fuu_Float_03</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Fuu_KnockDown_01</f>
+          <f>Fuu_KnockDown_02</f>
+          <e type="setSound">Audio/Fuu/Fuu_dead.ogg</e>
+        
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <date>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">60</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">16</p>
+        <p type="cd">0</p>
+      </date>
+      <frame>
+          <f>Fuu_combo_01</f>
+          <f>Fuu_combo_02</f>
+          <f>Fuu_combo_03</f>
+          <f>Fuu_combo_04</f>
+          <f>Fuu_combo_05</f>
+           <e type="setMove">3</e>
+         <e type="setSound">Audio/Effect/combo1.ogg</e>
+          <e type="setAttackBox">n_hit</e>
+          <f>Fuu_combo_06</f>
+          <f>Fuu_combo_07</f>
+          <f>Fuu_combo_08</f>
+          <f>Fuu_combo_09</f>
+          <f>Fuu_combo_10</f>
+         <e type="setMove">4</e>
+          <f>Fuu_combo_11</f>
+         <e type="setMove">3</e>
+            <e type="setSound">Audio/Effect/combo2.ogg</e>
+          <e type="setAttackBox">n_hit</e>
+          <f>Fuu_combo_12</f>
+         <e type="setMove">4</e>
+          <f>Fuu_combo_13</f>
+          <e type="setMove">16</e>
+          <f>Fuu_combo_14</f>
+          <f>Fuu_combo_15</f>
+          <f>Fuu_combo_16</f>
+            <e type="setSound">Audio/Fuu/Fuu_combo.ogg</e>
+          <f>Fuu_combo_17</f>
+        <e type="setSound">Audio/Effect/combo3.ogg</e>
+          <e type="setAttackBox">l_hit</e>
+          <f>Fuu_combo_18</f>
+          <e type="setDelay">2</e>
+          <f>Fuu_combo_19</f>
+          <e type="setDelay">5</e>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <date>
+	   <p type="attackType">aAttack</p>
+       <p type="attackValue">1200</p>
+       <p type="attackRangeX">32</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">10</p>
+     </date>
+     <frame>
+         <e type="setSound">Audio/Fuu/Fuu_skill01.ogg</e>
+          <f>Fuu_Skill03_01</f>
+            <e type="setDelay">5</e>
+        <f>Fuu_Skill03_02</f>
+          <f>Fuu_Skill01_01</f>
+          <e type="setDelay">3</e>
+          <f>Fuu_Skill01_02</f>
+          <e type="setCharge">350</e>
+            <e type="setDelay">2</e>
+          <f>Fuu_Skill01_03</f>
+        <e type="setSound">Audio/Effect/damage_o.ogg</e>
+          <e type="setAttackBox">o_hit</e>
+          <f>Fuu_Skill01_04</f>
+         <f>Fuu_Skill01_05</f>
+          <f>Fuu_Skill01_01</f>
+    <e type="setJump">false</e>
+            <e type="setDelay">5</e>
+             <f>wakeout_05</f>
+         <e type="setDelay">5</e>
+          <f>wakeout_06</f>
+          <f>wakeout_08</f>
+   <e type="setDelay">5</e>
+     </frame>
+   </action>
+
+    <action name="skill02">
+        <date>
+		    <p type="attackType">aAttack</p>
+            <p type="attackValue">100</p>
+            <p type="attackRangeX">16</p>
+            <p type="attackRangeY">40</p>
+            <p type="cd">15</p>
+        </date>
+        <frame>
+          <f>Fuu_Skill02_01</f>
+            <e type="setSound">Audio/Fuu/Fuu_skill02.ogg</e>
+
+          <f>Fuu_Skill02_02</f>
+          <f>Fuu_Skill02_03</f>
+          <f>Fuu_Skill02_04</f>
+          <f>Fuu_Skill02_05</f>
+            <e type="setBullet">Hanegiri</e>
+          <e type="setSound">Audio/Effect/slash.ogg</e>
+            <e type="setAttackBox">o_hit</e>
+          <f>Fuu_Skill02_06</f>
+          <f>Fuu_Skill02_07</f>
+          <f>Fuu_Skill02_08</f>
+          <f>Fuu_Skill02_09</f>
+          <f>Fuu_Skill02_10</f>
+          <f>Fuu_Skill02_11</f>
+          <f>Fuu_Skill02_12</f>
+        </frame>
+    </action>
+
+    <action name="skill03">
+        <date>
+			 <p type="attackType">cBuff</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">25</p>
+            <p type="cd">25</p>
+        </date>
+        <frame>
+         <e type="setSound">Audio/Fuu/Fuu_skill03_01.ogg</e>
+            <f>Fuu_Skill03_01</f>
+            <e type="setSound">Audio/Fuu/Fuu_skill3.ogg</e>
+            <e type="setDelay">10</e>
+            <f>wakeout_02</f>
+          <f>wakeout_03</f>
+          <f>wakeout_04</f>
+            <e type="setBuff">17</e>
+        </frame>
+    </action>
+
+   <action name="skill04">
+     <date>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">760</p>
+       <p type="attackRangeX">16</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">1</p>
+     </date>
+     <frame>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
+              <e type="setSound">Audio/Fuu/Fuu_skill04.ogg</e>
+         <e type="setJump">true</e>
+        <f>Fuu_Skill04_01</f>
+            <e type="setDelay">10</e>
+        <f>Fuu_Skill04_02</f>
+ <e type="setMon">FakeFuu</e>
+        <f>Fuu_Skill04_02</f>
+        <f>Fuu_Run_02</f>
+          <e type="setCharge">65</e>
+            <e type="setDelay">6</e>
+        <f>Fuu_Skill04_03</f>
+         <e type="setChargeB">50</e>
+          <e type="setDelay">6</e>
+      <f>Fuu_Skill04_04</f>
+        <e type="setAttackBox">f_hit</e>
+  <e type="setSound">Audio/Effect/blade_damage.ogg</e>
+         <e type="setChargeB">50</e>
+            <e type="setDelay">6</e>
+        <f>Fuu_Skill04_05</f>
+     <e type="setSound">Audio/Effect/blade_damage.ogg</e>
+        <e type="setAttackBox">ac_hit</e>
+        <f>Fuu_Skill04_06</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Fuu_Skill04_07</f>
+     <e type="setSound">Audio/Effect/blade_damage.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+        <f>Fuu_Skill04_08</f>
+      <e type="setAttackBox">ac_hit</e>
+        <f>Fuu_Skill04_09</f>
+     <e type="setSound">Audio/Effect/blade_damage.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Fuu_Skill04_10</f>
+        <f>Fuu_Skill04_11</f>
+        <f>Fuu_Skill04_12</f>
+         <e type="setDelay">9</e>
+          <f>Fuu_Skill03_01</f>
+     <e type="setJump">false</e>
+     <e type="setDelay">5</e>
+          <f>wakeout_08</f>
+     </frame>
+   </action>
+       <action name="skill05">
+        <date>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">385</p>
+            <p type="attackRangeX">32</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">1</p>
+        </date>
+        <frame>
+            <e type="setSound">Audio/Effect/ougis.ogg</e>
+             <e type="setCommand">setInvincible</e>
+          <f>Fuu_Skill03_01</f>
+            <e type="setDelay">5</e>
+            <f>Fuu_Skill03_02</f>
+             <f>Fuu_fly_01</f>
+            <e type="setOugis">10</e>
+             <f>Fuu_fly_02</f>
+             <f>Fuu_fly_03</f>
+          <f>Fuu_Skill01_01</f>
+          <f>Fuu_Skill01_02</f>
+          <e type="setCharge">350</e>
+            <e type="setDelay">2</e>
+          <f>Fuu_Skill01_03</f>
+        <e type="setSound">Audio/Effect/damage_o.ogg</e>
+          <e type="setAttackBox">o_hit</e>
+          <f>Fuu_Skill01_04</f>
+         <f>Fuu_Skill01_05</f>
+<e type="setSound">Audio/Fuu/Fuu_skill05_01.ogg</e>
+    <f>Fuu_Skill05_01</f>
+    <f>Fuu_Skill05_02</f>
+    <f>Fuu_Skill05_03</f>
+    <f>Fuu_Skill05_04</f>
+    <f>Fuu_Skill05_05</f>
+    <f>Fuu_Skill05_06</f>
+    <f>Fuu_Skill05_07</f>
+    <f>Fuu_Skill05_08</f>
+    <f>Fuu_Skill05_09</f>
+    <f>Fuu_Skill05_10</f>
+    <f>Fuu_Skill05_11</f>
+    <f>Fuu_Skill05_12</f>
+    <f>Fuu_Skill05_13</f>
+    <f>Fuu_Skill05_14</f>
+    <f>Fuu_Skill05_15</f>
+    <f>Fuu_Skill05_16</f>
+    <f>Fuu_Skill05_17</f>
+    <f>Fuu_Skill05_18</f>
+<e type="setSound">Audio/Fuu/Fuu_skill05_02.ogg</e>
+    <f>Fuu_Skill05_19</f>
+    <f>Fuu_Skill05_20</f>
+  <e type="setAttackBox">ac_hit</e>
+        <f>Fuu_Skill05_21</f>
+  <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_22</f>
+          <e type="setSound">Audio/Effect/windeffect.ogg</e>
+  <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_23</f>
+    <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_24</f>
+  <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_25</f>
+    <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_20</f>
+  <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_21</f>
+  <e type="setAttackBox">ac_hit</e>
+        <f>Fuu_Skill05_22</f>
+  <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_23</f>
+    <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_24</f>
+  <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_25</f>
+  <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_20</f>
+  <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_21</f>
+  <e type="setAttackBox">ac_hit</e>
+        <f>Fuu_Skill05_22</f>
+  <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_23</f>
+    <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_24</f>
+  <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_25</f>
+  <e type="setAttackBox">ac_hit</e>
+    <f>Fuu_Skill05_26</f>
+    <f>Fuu_Skill05_27</f>
+          <f>wakeout_01</f>
+            <e type="setDelay">4</e>
+  <e type="setJump">false</e>
+          <f>wakeout_02</f>
+          <f>wakeout_03</f>
+            <f>wakeout_04</f>
+          <f>wakeout_05</f>
+          <f>wakeout_06</f>
+            <e type="setDelay">5</e>
+          <f>wakeout_07</f>
+           <e type="setDelay">3</e>
+          <f>wakeout_08</f>
+            <e type="setDelay">5</e>
+             <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+    <action name="skill10">
+        <date>
+            <p type="attackType">Walk</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </date>
+        <frame>
+        <e type="setSound">Audio/Fuu/aleteo.ogg</e>
+             <f>Fuu_fly_01</f>
+             <f>Fuu_fly_02</f>
+             <f>Fuu_fly_03</f>
+             <f>Fuu_fly_04</f>
+             <f>Fuu_fly_05</f>
+             <f>Fuu_fly_06</f>
+             <f>Fuu_fly_07</f>
+             <f>Fuu_fly_08</f>
+    </frame>
+    </action>
+
+    <action name="skill11">
+        <date>
+            <p type="attackType">Walk</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </date>
+        <frame>
+        <e type="setSound">Audio/Fuu/aleteo.ogg</e>
+             <f>Fuu_Run_01</f>
+             <f>Fuu_Run_02</f>
+             <f>Fuu_Run_03</f>
+             <f>Fuu_Run_04</f>
+             <f>Fuu_Run_05</f>
+             <f>Fuu_Run_06</f>
+             <f>Fuu_Run_07</f>
+             <f>Fuu_Run_08</f>
+        </frame>
+    </action>
+    <action name="skill12">
+        <date>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">0</p>
+        </date>
+        <frame>
+       <e type="setCharge">60</e>
+            <f>Fuu_Skill03_02_01</f>
+         <e type="setSound">Audio/Fuu/Fuu_skill03_02.ogg</e>
+         <e type="setCharge">60</e>
+            <f>Fuu_Skill03_02_02</f>
+            <f>Fuu_Skill03_02_03</f>
+            <e type="setSound">Audio/Fuu/Fuu_skill10.ogg</e>
+            <f>Fuu_Skill03_02_04</f>
+            <e type="setAttackBox">o2_hit</e>
+            <e type="setActionResume">20</e>
+            <f>Fuu_Skill03_02_05</f>
+            <f>Fuu_Skill03_02_06</f>
+            <f>Fuu_Skill03_02_07</f>
+          <f>wakeout_07</f>
+          <f>wakeout_08</f>
+            <e type="setDelay">5</e>
+        </frame>
+    </action>
+   
+</animation>

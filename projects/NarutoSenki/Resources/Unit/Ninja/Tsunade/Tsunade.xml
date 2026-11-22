@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action value="Idle">
+	 <date>
+	<p type="attackType">Tsunade</p>
+        <p type="attackValue">6000</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">72</p>
+        <p type="cd">224</p>
+      </date>
+      <frame>
+        <f>Tsunade_Idle_01</f>
+        <f>Tsunade_Idle_02</f>
+        <f>Tsunade_Idle_03</f>
+        <f>Tsunade_Idle_04</f>
+      </frame>
+    </action>
+   
+    <action value="Walk">
+      <frame>
+        <f>Tsunade_Walk_01</f>
+        <f>Tsunade_Walk_02</f>
+        <f>Tsunade_Walk_03</f>
+        <f>Tsunade_Walk_04</f>
+        <f>Tsunade_Walk_05</f>
+        <f>Tsunade_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action value="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Tsunade_Hurt_01</f>
+        <f>Tsunade_Hurt_02</f>
+        <e type="setSound">Audio/Tsunade/Tsunade_hurt.ogg</e>
+      </frame>
+    </action>
+   
+   <action value="AirHurt">
+     <frame>
+         <f>Tsunade_AirHurt_01</f>
+     </frame>
+   </action>
+   
+   <action value="KnockDown">
+      <frame>
+          <f>Tsunade_KnockDown_01</f>
+          <e type="setDelay">10</e>
+          <f>Tsunade_KnockDown_02</f>
+          <f>Tsunade_KnockDown_03</f>
+           <e type="setDelay">60</e>
+          <f>Tsunade_KnockDown_04</f>
+          <f>Tsunade_KnockDown_05</f>
+          <f>Tsunade_KnockDown_06</f>
+      </frame>
+    </action>
+   
+    <action value="Float">
+      <frame>
+          <f>Tsunade_Float_01</f>
+          <f>Tsunade_Float_02</f>
+          <f>Tsunade_Float_03</f>
+      </frame>
+    </action>
+   
+    <action value="Dead">
+      <frame>
+          <f>Tsunade_KnockDown_01</f>
+          <f>Tsunade_KnockDown_02</f>
+          <f>Tsunade_KnockDown_03</f>
+          <e type="setSound">Audio/Tsunade/Tsunade_dead.ogg</e>
+      </frame>
+    </action>
+   
+    <action value="nAttack">
+      <date>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">120</p>
+        <p type="attackRangeX">16</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">0</p>
+      </date>
+      <frame>
+        <f>Tsunade_NAttack_01</f>
+        <f>Tsunade_NAttack_02</f>
+         <e type="setDelay">10</e>
+        <f>Tsunade_NAttack_03</f>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Tsunade_NAttack_04</f>
+        <f>Tsunade_NAttack_05</f>
+        <f>Tsunade_NAttack_06</f>
+        <e type="setMove">8</e>
+        <f>Tsunade_NAttack_07</f>
+        <e type="setSound">Audio/Effect/combo2.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Tsunade_NAttack_08</f>
+        <f>Tsunade_NAttack_10</f>
+        <e type="setSound">Audio/Tsunade/Tsunade_combo.ogg</e>
+        <f>Tsunade_NAttack_11</f>
+        <e type="setMove">16</e>
+        <f>Tsunade_NAttack_12</f>
+        <e type="setSound">Audio/Effect/combo3.ogg</e>
+        <e type="setAttackBox">l_hit</e>
+        <f>Tsunade_NAttack_13</f>
+        <f>Tsunade_NAttack_14</f>
+      </frame>
+    </action>
+
+   <action value="skill01">
+      <date>
+          <p type="attackType">aAttack</p>
+          <p type="attackValue">260</p>
+          <p type="attackRangeX">0</p>
+          <p type="attackRangeY">48</p>
+          <p type="cd">10</p>
+          <p type="combatPoint">1560</p>
+        </date>
+     <frame>
+        <f>Tsunade_Skill02_01</f>
+        <e type="setSound">Audio/Tsunade/Tsunade_skill2.ogg</e>
+        <f>Tsunade_Skill02_02</f>
+        <e type="setSound">Audio/Effect/break_sound.ogg</e>
+        <e type="setAttackBox">a_hit</e>
+        <f>Tsunade_Skill02_03</f>
+        <f>Tsunade_Skill02_04</f>
+        <e type="setAttackBox">a_hit</e>
+        <f>Tsunade_Skill02_06</f>
+        <f>Tsunade_Skill02_07</f>
+        <e type="setAttackBox">a_hit</e>
+        <f>Tsunade_Skill02_08</f>
+        <e type="setSound">Audio/Tsunade/Tsunade_skill2_1.ogg</e>
+        <f>Tsunade_Skill02_09</f>
+        <e type="setAttackBox">a_hit</e>
+        <e type="setSound">Audio/Effect/break_sound.ogg</e>
+        <f>Tsunade_Skill02_10</f>
+        <f>Tsunade_Skill02_11</f>
+        <e type="setAttackBox">a_hit</e>
+        <f>Tsunade_Skill02_12</f>
+        <f>Tsunade_Skill02_14</f>
+        <e type="setAttackBox">a_hit</e>
+        <f>Tsunade_Skill02_15</f>
+     </frame>
+   </action>
+
+    <action value="skill02">
+      <date>
+        <p type="attackType">aAttack</p>
+        <p type="attackValue">660</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">15</p>
+        <p type="combatPoint">1980</p>
+        </date>    
+        <frame>
+        <f>Tsunade_Skill01_01</f>
+        <e type="setSound">Audio/Tsunade/Tsunade_skill1.ogg</e>
+        <e type="setCharge">280</e>
+        <f>Tsunade_Skill01_02</f>
+        <f>Tsunade_Skill01_03</f>
+        <f>Tsunade_Skill01_04</f>
+        <e type="setAttackBox">c_hit</e>
+        <e type="setDSound">Audio/Effect/damage_o.ogg</e>
+        <f>Tsunade_Skill01_05</f>
+        <f>Tsunade_Skill01_06</f>
+        <e type="setAttackBox">c_hit</e>
+        <f>Tsunade_Skill01_07</f>
+        <f>Tsunade_Skill01_08</f>
+        <f>Tsunade_Skill01_09</f>
+        <e type="setAttackBox">sl_hit</e>
+        <e type="setSound">Audio/Effect/damage_haken.ogg</e>
+        <f>Tsunade_Skill01_10</f>
+        <f>Tsunade_Skill01_11</f>   
+        </frame>
+    </action>
+
+    <action value="skill03">
+      <date>
+            <p type="attackType">Summon</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">25</p>
+        </date>   
+        <frame>
+          <f>Tsunade_Skill03_01</f>
+            <e type="setSound">Audio/Tsunade/Tsunade_skill3.ogg</e>
+            <f>Tsunade_Skill03_02</f>
+            <f>Tsunade_Skill03_03</f>
+            <f>Tsunade_Skill03_04</f>
+            <f>Tsunade_Skill03_05</f>
+             <e type="setClone">15</e>
+        </frame>
+    </action>
+
+   <action value="skill04">
+     <date>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">560</p>
+       <p type="attackRangeX">0</p>
+       <p type="attackRangeY">48</p>
+       <p type="cd">1</p>
+       <p type="combatPoint">3360</p>
+     </date>
+     <frame>
+          <e type="setSound">Audio/Effect/ougis.ogg</e>
+          <f>Tsunade_Skill04_01</f>
+          <e type="setSound">Audio/Tsunade/Tsunade_skill4_1.ogg</e>
+          <f>Tsunade_Skill04_02</f>
+          <e type="setCharge">280</e> 
+          <e type="setDelay">10</e>
+          <f>Tsunade_Skill04_03</f>
+          <e type="setShadow">10</e>
+          <e type="setAttackBox">o_hit</e>
+          <e type="setDSound">Audio/Effect/damage_o.ogg</e>
+          <f>Tsunade_Skill04_04</f>
+          <f>Tsunade_Skill04_06</f>
+          <e type="setShadow">10</e>
+          <f>Tsunade_Skill04_07</f>
+          <e type="setMove">32</e>
+          <f>Tsunade_Skill04_08</f>
+          <e type="setShadow">10</e>
+          <e type="setSound">Audio/Tsunade/Tsunade_skill4_2.ogg</e>
+          <e type="setAttackBox">f_hit</e>
+          <e type="setDSound">Audio/Effect/damage_o2.ogg</e>
+          <f>Tsunade_Skill04_09</f>
+          <f>Tsunade_Skill04_10</f>
+          <e type="setShadow">10</e>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Tsunade_Skill04_11</f>
+          <f>Tsunade_Skill04_12</f>
+          <e type="setShadow">10</e>
+          <e type="setDelay">10</e>
+          <e type="setJump">true</e>
+          <f>Tsunade_Skill04_13</f>
+          <e type="setShadow">10</e>
+          <e type="setDelay">20</e>
+          <f>Tsunade_Skill04_14</f>
+          <e type="setShadow">10</e>
+          <f>Tsunade_Skill04_15</f>
+          <f>Tsunade_Skill04_16</f>
+          <e type="setShadow">10</e>
+          <f>Tsunade_Skill04_17</f>
+          <f>Tsunade_Skill04_18</f>
+          <e type="setSound">Audio/Tsunade/Tsunade_skill4_3.ogg</e>
+          <e type="setMon">Tuji</e>
+          <e type="setSound">Audio/Effect/break_sound2.ogg</e>
+          <e type="setDelay">10</e>
+     </frame>
+   </action>
+
+    <action value="skill05">
+        <date>
+      <p type="attackType">cBuff</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">12</p>
+        <p type="cd">1</p>
+        <p type="combatPoint">0</p>
+        </date>
+        <frame>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
+        <f>Tsunade_Skill05_01</f>
+        <e type="setCommand">setInvincible</e>
+        <f>Tsunade_Skill05_02</f>
+        <e type="setOugis">10</e>
+        <f>Tsunade_Skill05_04</f>
+        <f>Tsunade_Skill05_05</f>
+        <f>Tsunade_Skill05_06</f>
+        <e type="setSound">Audio/Tsunade/Tsunade_skill5.ogg</e>
+        <f>Tsunade_Skill05_07</f>
+        <f>Tsunade_Skill05_08</f>
+        <f>Tsunade_Skill05_09</f>
+        <f>Tsunade_Skill05_11</f>
+        <e type="setBuff">18</e>
+        <e type="setCommand">reInvincible</e>
+        </frame>
+    </action> 
+
+    <action value="skill06">
+        <frame></frame>
+    </action>
+    <action value="skill07">
+        <frame></frame>
+    </action>
+    <action value="skill08">
+        <frame></frame>
+    </action>
+    <action value="skill09">
+        <frame></frame>
+    </action>
+    <action value="skill10">
+        <date>
+            <p type="attackType">Idle</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </date>
+        <frame>
+        <f>Tsunade_Skill10_01</f>
+         <e type="setDelay">10</e>
+        <f>Tsunade_Skill10_02</f>
+         <e type="setDelay">10</e>
+        <f>Tsunade_Skill10_03</f>
+         <e type="setDelay">10</e>
+        </frame>
+    </action>
+
+    <action value="skill11">
+        <date>
+            <p type="attackType">Walk</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </date>
+        <frame>
+          <f>Tsunade_Skill11_01</f>
+           <e type="setShadow">10</e> 
+          <f>Tsunade_Skill11_02</f>
+          <f>Tsunade_Skill11_03</f>
+           <e type="setShadow">10</e> 
+          <f>Tsunade_Skill11_04</f>
+          <f>Tsunade_Skill11_05</f>
+           <e type="setShadow">10</e> 
+          <f>Tsunade_Skill11_06</f>
+        </frame>
+    </action>
+    <action value="skill12">
+        <date>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">16</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">0</p>
+        </date>
+        <frame>
+          <f>Tsunade_Skill12_01</f>
+          <f>Tsunade_Skill12_02</f>
+          <f>Tsunade_Skill12_03</f>
+          <e type="setSound">Audio/Effect/combo1.ogg</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Tsunade_Skill12_04</f>
+          <e type="setMove">8</e>
+          <f>Tsunade_Skill12_05</f>
+          <f>Tsunade_Skill12_06</f>
+          <e type="setSound">Audio/Effect/combo2.ogg</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Tsunade_Skill12_07</f>
+          <f>Tsunade_Skill12_08</f>
+          <e type="setMove">16</e>
+          <e type="setSound">Audio/Tsunade/Tsunade_skill11.ogg</e>
+          <f>Tsunade_Skill12_09</f>
+          <f>Tsunade_Skill12_10</f>
+          <e type="setSound">Audio/Effect/combo3.ogg</e>
+          <e type="setAttackBox">c_hit</e>
+        </frame>
+    </action>
+</unit>

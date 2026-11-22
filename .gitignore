@@ -1,0 +1,29 @@
+# --- Secrets: never commit ---
+signing.properties
+*.jks
+*.keystore
+*.p12
+.env
+.env.*
+
+# --- Build outputs ---
+build/
+.gradle/
+.cxx/
+.externalNativeBuild/
+obj/
+*.apk
+*.aab
+*.o
+*.so.dbg
+local.properties
+
+# Android assets are a copy of projects/NarutoSenki/Resources made by `narsen sync`
+projects/NarutoSenki/proj.android-studio/app/assets/
+
+# --- Tooling / OS noise ---
+.DS_Store
+__pycache__/
+*.pyc
+graphify-out/
+*.bak

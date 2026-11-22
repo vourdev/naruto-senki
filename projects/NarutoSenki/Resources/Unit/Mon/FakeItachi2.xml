@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">FakeItachi</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Itachi2_T1-2_01</f>
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+			<f>Itachi2_T1-2_01</f>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1000</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Itachi2_T1-2_01</f>
+			<f>Itachi2_T1-2_02</f>
+			<f>Itachi2_T1-2_03</f>
+			<f>Itachi2_T1-2_04</f>
+			<e type="setSound">Audio/Itachi/Effect/skill4_2.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Itachi2_T1-2_05</f>
+			<f>Itachi2_T1-2_06</f>
+			<f>Itachi2_T1-2_07</f>
+			<e type="setSound">Audio/Itachi/Effect/skill4_2.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Itachi2_T1-2_08</f>			
+			<f>Itachi2_T1-2_09</f>
+			<f>Itachi2_T1-2_10</f>
+			<e type="setSound">Audio/Itachi/Effect/skill4_2.ogg</e>
+			<e type="setAttackBox">a_hit</e>	
+			<e type="setMon">BloodyEyes2</e>	
+			<f>Itachi2_T1-2_10</f>		
+			<e type="setDelay">220</e>		
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+
+</unit>

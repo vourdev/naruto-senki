@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">MadaraSixPaths</p>
+            <p type="attackValue">6500</p>
+            <p type="attackRangeX">34</p>
+            <p type="attackRangeY">80</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>MadaraSixPaths_Idle_01</f>
+            <f>MadaraSixPaths_Idle_02</f>
+            <f>MadaraSixPaths_Idle_03</f>
+            <f>MadaraSixPaths_Idle_04</f>
+            <f>MadaraSixPaths_Idle_05</f>
+            <f>MadaraSixPaths_Idle_06</f>
+            <f>MadaraSixPaths_Idle_07</f>
+            <f>MadaraSixPaths_Idle_08</f>
+            <f>MadaraSixPaths_Idle_09</f>
+            <f>MadaraSixPaths_Idle_10</f>
+            <f>MadaraSixPaths_Idle_11</f>
+            <f>MadaraSixPaths_Idle_12</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>MadaraSixPaths_Walk_01</f>
+            <f>MadaraSixPaths_Walk_02</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/Run.ogg</e>
+            <f>MadaraSixPaths_Walk_03</f>
+            <f>MadaraSixPaths_Walk_04</f>
+            <f>MadaraSixPaths_Walk_05</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/Run.ogg</e>
+            <f>MadaraSixPaths_Walk_06</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame>
+            <e type="setMove">32</e>
+            <f>MadaraSixPaths_Hurt_01</f>
+            <f>MadaraSixPaths_Hurt_02</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/Madara_Hurt.ogg</e>
+            <f>MadaraSixPaths_Hurt_03</f>
+        </frame>
+    </action>
+    <action name="AirHurt">
+        <frame>
+            <f>MadaraSixPaths_AirHurt_01</f>
+        </frame>
+    </action>
+    <action name="KnockDown">
+        <frame>
+            <f>MadaraSixPaths_KnockDown_01</f>
+            <e type="setSkillEffect">bagua</e>
+            <f>MadaraSixPaths_KnockDown_02</f>
+            <f>MadaraSixPaths_KnockDown_03</f>
+            <f>MadaraSixPaths_KnockDown_04</f>
+            <e type="setDelay">20</e>
+            <f>MadaraSixPaths_KnockDown_05</f>
+            <f>MadaraSixPaths_KnockDown_06</f>
+        </frame>
+    </action>
+    <action name="Float">
+        <frame>
+            <f>MadaraSixPaths_Float_01</f>
+            <e type="setDelay">10</e>
+            <f>MadaraSixPaths_Float_02</f>
+        </frame>
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>MadaraSixPaths_KnockDown_01</f>
+            <e type="setSkillEffect">kazi</e>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/Madara_Dead.ogg</e>
+            <f>MadaraSixPaths_KnockDown_02</f>
+            <f>MadaraSixPaths_KnockDown_03</f>
+            <f>MadaraSixPaths_KnockDown_04</f>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">nAttack</p>
+            <p type="attackValue">135</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">43</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>MadaraSixPaths_NAttack_01</f>
+            <e type="setShadow">10</e>
+            <f>MadaraSixPaths_NAttack_02</f>
+            <e type="setShadow">10</e>
+            <e type="setMove">2</e>
+            <f>MadaraSixPaths_NAttack_03</f>
+            <e type="setShadow">10</e>
+            <e type="setAttackBox">l_hit</e>
+            <f>MadaraSixPaths_NAttack_04</f>
+            <e type="setShadow">10</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>MadaraSixPaths_NAttack_05</f>
+            <e type="setShadow">10</e>
+            <e type="setSound">Audio/Effect/combo1.ogg</e>
+            <f>MadaraSixPaths_NAttack_06</f>
+            <e type="setShadow">10</e>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/Talk_Kombo.ogg</e>
+            <f>MadaraSixPaths_NAttack_07</f>
+            <e type="setShadow">10</e>
+            <f>MadaraSixPaths_NAttack_08</f>
+            <e type="setShadow">10</e>
+            <e type="setMove">5</e>
+            <f>MadaraSixPaths_NAttack_09</f>
+            <e type="setShadow">10</e>
+            <e type="setMove">3</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>MadaraSixPaths_NAttack_10</f>
+            <e type="setShadow">10</e>
+            <e type="setMove">2</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>MadaraSixPaths_NAttack_10</f>
+            <e type="setShadow">10</e>
+            <e type="setSound">Audio/Effect/combo2.ogg</e>
+            <e type="setMove">1</e>
+            <f>MadaraSixPaths_NAttack_11</f>
+            <e type="setShadow">10</e>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/Talk_Kombo2.ogg</e>
+            <f>MadaraSixPaths_NAttack_12</f>
+            <e type="setShadow">10</e>
+            <e type="setMove">5</e>
+            <f>MadaraSixPaths_NAttack_13</f>
+            <e type="setShadow">10</e>
+            <e type="setMove">5</e>
+            <e type="setAttackBox">l_hit</e>
+            <f>MadaraSixPaths_NAttack_14</f>
+            <e type="setShadow">10</e>
+            <e type="setMove">3</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>MadaraSixPaths_NAttack_14</f>
+            <e type="setShadow">10</e>
+            <e type="setMove">1.5</e>
+            <f>MadaraSixPaths_NAttack_15</f>
+            <e type="setShadow">10</e>
+        </frame>
+    </action>
+    <action name="skill01">
+        <data>
+            <p type="attackType">cAttack</p>
+            <p type="attackValue">555</p>
+            <p type="attackRangeX">90</p>
+            <p type="attackRangeY">85</p>
+            <p type="cd">10</p>
+            <p type="combatPoint">1040</p>
+        </data>
+        <frame>
+            <f>MadaraSixPaths_Skill01_01</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill01.ogg</e>
+            <f>MadaraSixPaths_Skill01_02</f>
+            <f>MadaraSixPaths_Skill01_03</f>
+            <e type="setMove">0.5</e>
+            <e type="setAttackBox">o_hit</e>
+            <f>MadaraSixPaths_Skill01_04</f>
+            <e type="setMove">0.5</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill01_05</f>
+            <e type="setAttackBox">b_hit</e>
+            <f>MadaraSixPaths_Skill01_06</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill01_07</f>
+            <f>MadaraSixPaths_Skill01_08</f>
+            <f>MadaraSixPaths_Skill01_09</f>
+            <f>MadaraSixPaths_Skill01_10</f>
+            <f>MadaraSixPaths_Skill01_11</f>
+            <f>MadaraSixPaths_Skill01_12</f>
+            <f>MadaraSixPaths_Skill01_13</f>
+        </frame>
+    </action>
+    <action name="skill02">
+        <data>
+            <p type="attackType">oAttack</p>
+            <p type="attackValue">450</p>
+            <p type="attackRangeX">32</p>
+            <p type="attackRangeY">30</p>
+            <p type="cd">15</p>
+            <p type="combatPoint">1840</p>
+        </data>
+        <frame>
+            <f>MadaraSixPaths_Skill02_01</f>
+            <f>MadaraSixPaths_Skill02_02</f>
+            <f>MadaraSixPaths_Skill02_03</f>
+            <e type="setMove">8</e>
+            <f>MadaraSixPaths_Skill02_04</f>
+            <e type="setMove">16</e>
+            <e type="setCommand">findTarget</e>
+            <e type="setCommand">setTransport</e>
+            <f>MadaraSixPaths_Skill02_04</f>
+            <e type="setAttackBox">l_hit</e>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill02.ogg</e>
+            <f>MadaraSixPaths_Skill02_04</f>
+            <e type="setMove">200</e>
+            <f>MadaraSixPaths_Skill02_05</f>
+            <e type="setMove">60</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill02_06</f>
+            <e type="setAttackBox">b_hit</e>
+            <e type="setMove">10</e>
+            <f>MadaraSixPaths_Skill02_07</f>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setMove">10</e>
+            <f>MadaraSixPaths_Skill02_08</f>
+            <e type="setMove">4</e>
+            <f>MadaraSixPaths_Skill02_09</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setMove">4</e>
+            <f>MadaraSixPaths_Skill02_10</f>
+            <f>MadaraSixPaths_Skill02_11</f>
+            <f>MadaraSixPaths_Skill02_12</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill03_01.ogg</e>
+            <f>MadaraSixPaths_Skill02_12</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/LimboSFX.ogg</e>
+            <e type="setFlipped">10</e>
+            <f>MadaraSixPaths_Skill02_13</f>
+            <f>MadaraSixPaths_Skill02_14</f>
+            <f>MadaraSixPaths_Skill02_15</f>
+            <f>MadaraSixPaths_Skill02_16</f>
+            <f>MadaraSixPaths_Skill02_17</f>
+            <e type="setAttackBox">b_hit</e>
+            <f>MadaraSixPaths_Skill02_18</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill02_19</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraSixPaths_Skill02_20</f>
+            <f>MadaraSixPaths_Skill02_21</f>
+            <f>MadaraSixPaths_Skill02_22</f>
+            <f>MadaraSixPaths_Skill02_23</f>
+            <f>MadaraSixPaths_Skill02_24</f>
+            <f>MadaraSixPaths_Skill02_25</f>
+            <f>MadaraSixPaths_Skill02_26</f>
+            <f>MadaraSixPaths_Skill02_27</f>
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+            <p type="attackType">cAttack</p>
+            <p type="attackValue">600</p>
+            <p type="attackRangeX">140</p>
+            <p type="attackRangeY">140</p>
+            <p type="cd">25</p>
+            <p type="combatPoint">3440</p>
+        </data>
+        <frame>
+            <f>MadaraSixPaths_Skill03_01</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill03_01.ogg</e>
+            <f>MadaraSixPaths_Skill03_02</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/LimboSFX.ogg</e>
+            <f>MadaraSixPaths_Skill03_03</f>
+            <f>MadaraSixPaths_Skill03_04</f>
+            <f>MadaraSixPaths_Skill03_05</f>
+            <f>MadaraSixPaths_Skill03_06</f>
+            <f>MadaraSixPaths_Skill03_07</f>
+            <e type="setAttackBox">l_hit</e>
+            <f>MadaraSixPaths_Skill03_08</f>
+            <e type="setAttackBox">f_hit</e>
+            <f>MadaraSixPaths_Skill03_09</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill03_10</f>
+            <f>MadaraSixPaths_Skill03_11</f>
+            <f>MadaraSixPaths_Skill03_12</f>
+            <f>MadaraSixPaths_Skill03_13</f>
+            <f>MadaraSixPaths_Skill03_14</f>
+            <f>MadaraSixPaths_Skill03_15</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill03_02.ogg</e>
+            <f>MadaraSixPaths_Skill03_16</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/IntonSFX.ogg</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill03_17</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/IntonSFX2.ogg</e>
+            <e type="setAttackBox">b_hit</e>
+            <e type="setChargeB">7</e>
+            <f>MadaraSixPaths_Skill03_18</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/IntonSFX2.ogg</e>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setChargeB">7</e>
+            <f>MadaraSixPaths_Skill03_19</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/IntonSFX2.ogg</e>
+            <e type="setChargeB">7</e>
+            <f>MadaraSixPaths_Skill03_20</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/IntonSFX2.ogg</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setChargeB">7</e>
+            <f>MadaraSixPaths_Skill03_21</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/IntonSFX2.ogg</e>
+            <e type="setChargeB">7</e>
+            <f>MadaraSixPaths_Skill03_22</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/IntonSFX2.ogg</e>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setChargeB">7</e>
+            <f>MadaraSixPaths_Skill03_23</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/IntonSFX2.ogg</e>
+            <e type="setChargeB">7</e>
+            <f>MadaraSixPaths_Skill03_24</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/IntonSFX2.ogg</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setChargeB">7</e>
+            <f>MadaraSixPaths_Skill03_25</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/IntonSFX2.ogg</e>
+            <e type="setChargeB">7</e>
+            <f>MadaraSixPaths_Skill03_26</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setChargeB">7</e>
+            <e type="setCommand">setInvincible</e>
+            <f>MadaraSixPaths_Skill03_27a</f>
+            <e type="setDelay">-1.5</e>
+            <f>MadaraSixPaths_Skill03_27b</f>
+            <e type="setDelay">-1.5</e>
+            <f>MadaraSixPaths_Skill03_27c</f>
+            <e type="setDelay">-1.5</e>
+            <f>MadaraSixPaths_Skill03_27d</f>
+            <e type="setDelay">-1.5</e>
+            <f>MadaraSixPaths_Skill03_27e</f>
+            <e type="setDelay">-1.5</e>
+            <f>MadaraSixPaths_Skill04_51</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill04">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">840</p>
+            <p type="attackRangeX">550</p>
+            <p type="attackRangeY">550</p>
+            <p type="cd">1</p>
+            <p type="combatPoint">3440</p>
+        </data>
+        <frame>
+            <e type="setCommand">setInvincible</e>
+            <f>MadaraSixPaths_Skill04_01</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill04_01.ogg</e>
+            <e type="setDelay">-1</e>
+            <f>MadaraSixPaths_Skill04_02</f>
+            <e type="setDelay">-1</e>
+            <f>MadaraSixPaths_Skill04_03</f>
+            <f>MadaraSixPaths_Skill04_04</f>
+            <e type="setAttackBox">o_hit</e>
+            <f>MadaraSixPaths_Skill04_05</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill04_06</f>
+            <e type="setAttackBox">b_hit</e>
+            <f>MadaraSixPaths_Skill04_07</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill04SFX.ogg</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraSixPaths_Skill04_08</f>
+            <f>MadaraSixPaths_Skill04_09</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill04_10</f>
+            <f>MadaraSixPaths_Skill04_11</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraSixPaths_Skill04_12</f>
+            <f>MadaraSixPaths_Skill04_13</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill04_14</f>
+            <f>MadaraSixPaths_Skill04_15</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraSixPaths_Skill04_16</f>
+            <f>MadaraSixPaths_Skill04_17</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill04_18</f>
+            <f>MadaraSixPaths_Skill04_19</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraSixPaths_Skill04_20</f>
+            <f>MadaraSixPaths_Skill04_21</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraSixPaths_Skill04_22</f>
+            <f>MadaraSixPaths_Skill04_23</f>
+            <f>MadaraSixPaths_Skill04_24</f>
+            <f>MadaraSixPaths_Skill04_25</f>
+            <f>MadaraSixPaths_Skill04_26</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraET_Skill05_01.ogg</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill04_27</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill04SFX2.ogg</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraSixPaths_Skill04_28</f>
+            <e type="setMove">4</e>
+            <f>MadaraSixPaths_Skill04_29</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill04SFX2.ogg</e>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setMove">2</e>
+            <f>MadaraSixPaths_Skill04_30</f>
+            <e type="setMove">4</e>
+            <f>MadaraSixPaths_Skill04_31</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill04SFX2.ogg</e>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setMove">2</e>
+            <f>MadaraSixPaths_Skill04_32</f>
+            <e type="setMove">4</e>
+            <f>MadaraSixPaths_Skill04_33</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill04SFX2.ogg</e>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setMove">2</e>
+            <f>MadaraSixPaths_Skill04_34</f>
+            <e type="setMove">4</e>
+            <f>MadaraSixPaths_Skill04_35</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill04SFX2.ogg</e>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setMove">2</e>
+            <f>MadaraSixPaths_Skill04_36</f>
+            <e type="setMove">4</e>
+            <f>MadaraSixPaths_Skill04_37</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill04SFX2.ogg</e>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setMove">2</e>
+            <f>MadaraSixPaths_Skill04_38</f>
+            <e type="setMove">4</e>
+            <f>MadaraSixPaths_Skill04_39</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill04SFX2.ogg</e>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setMove">2</e>
+            <f>MadaraSixPaths_Skill04_40</f>
+            <e type="setMove">4</e>
+            <f>MadaraSixPaths_Skill04_41</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill04SFX2.ogg</e>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setMove">2</e>
+            <f>MadaraSixPaths_Skill04_42</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraSixPaths_Skill04_43</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill04SFX2.ogg</e>
+            <e type="setMove">4</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraSixPaths_Skill04_44</f>
+            <e type="setMove">3</e>
+            <f>MadaraSixPaths_Skill04_45</f>
+            <e type="setMove">2</e>
+            <f>MadaraSixPaths_Skill04_46</f>
+            <e type="setMove">1</e>
+            <f>MadaraSixPaths_Skill04_47</f>
+            <f>MadaraSixPaths_Skill04_48</f>
+            <f>MadaraSixPaths_Skill04_49</f>
+            <f>MadaraSixPaths_Skill04_50</f>
+            <f>MadaraSixPaths_Skill04_51</f>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill05">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">2500</p>
+            <p type="attackRangeX">660</p>
+            <p type="attackRangeY">660</p>
+            <p type="cd">1</p>
+            <p type="combatPoint">3440</p>
+        </data>
+        <frame>
+            <e type="setCommand">setInvincible</e>
+            <f>MadaraSixPaths_Skill05_01</f>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/MadaraRK_Skill05_01.ogg</e>
+            <f>MadaraSixPaths_Skill05_02</f>
+            <e type="setMove">12</e>
+            <f>MadaraSixPaths_Skill05_03</f>
+            <e type="setMove">17</e>
+            <f>MadaraSixPaths_Skill05_04</f>
+            <e type="setMove">14</e>
+            <f>MadaraSixPaths_Skill05_05</f>
+            <e type="setMove">12</e>
+            <f>MadaraSixPaths_Skill05_06</f>
+            <e type="setMove">9</e>
+            <f>MadaraSixPaths_Skill05_07</f>
+            <e type="setMove">30</e>
+            <e type="setSound">Audio/Effect/damage_o.ogg</e>
+            <f>MadaraSixPaths_Skill05_08</f>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setMove">5</e>
+            <f>MadaraSixPaths_Skill05_09</f>
+            <e type="setSound">Audio/Effect/damage_o.ogg</e>
+            <e type="setAttackBox">b_hit</e>
+            <f>MadaraSixPaths_Skill05_10</f>
+            <f>MadaraSixPaths_Skill05_11</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraSixPaths_Skill05_12</f>
+            <f>MadaraSixPaths_Skill05_13</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill05_14</f>
+            <f>MadaraSixPaths_Skill05_15</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>MadaraSixPaths_Skill05_16</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill05_17</f>
+            <f>MadaraSixPaths_Skill05_18</f>
+            <f>MadaraSixPaths_Skill05_19</f>
+            <f>MadaraSixPaths_Skill05_20</f>
+            <f>MadaraSixPaths_Skill05_21</f>
+            <f>MadaraSixPaths_Skill05_22</f>
+            <f>MadaraSixPaths_Skill05_23</f>
+            <f>MadaraSixPaths_Skill05_24</f>
+            <e type="setOugis">10</e>
+            <f>MadaraSixPaths_Skill05_25</f>
+            <f>MadaraSixPaths_Skill05_26</f>
+            <f>MadaraSixPaths_Skill05_27</f>
+            <f>MadaraSixPaths_Skill05_28</f>
+            <f>MadaraSixPaths_Skill05_29</f>
+            <f>MadaraSixPaths_Skill05_30</f>
+            <f>MadaraSixPaths_Skill05_31</f>
+            <f>MadaraSixPaths_Skill05_32</f>
+            <f>MadaraSixPaths_Skill05_33</f>
+            <f>MadaraSixPaths_Skill05_34</f>
+            <f>MadaraSixPaths_Skill05_35</f>
+            <f>MadaraSixPaths_Skill05_36</f>
+            <f>MadaraSixPaths_Skill05_37</f>
+            <f>MadaraSixPaths_Skill05_38</f>
+            <f>MadaraSixPaths_Skill05_39</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill05_40</f>
+            <e type="setAttackBox">f_hit</e>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/SFX_Meteor.ogg</e>
+            <f>MadaraSixPaths_Skill05_41</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill05_42</f>
+            <e type="setAttackBox">b_hit</e>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/SFX_Meteor.ogg</e>
+            <f>MadaraSixPaths_Skill05_43</f>
+            <f>MadaraSixPaths_Skill05_44</f>
+            <e type="setAttackBox">b_hit</e>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/SFX_Meteor.ogg</e>
+            <f>MadaraSixPaths_Skill05_45</f>
+            <f>MadaraSixPaths_Skill05_46</f>
+            <f>MadaraSixPaths_Skill05_47</f>
+            <e type="setAttackBox">b_hit</e>
+            <e type="setSound">Audio/MadaraUchiha/RikudouMode/SFX_Meteor.ogg</e>
+            <f>MadaraSixPaths_Skill05_48</f>
+            <f>MadaraSixPaths_Skill05_49</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill05_50</f>
+            <f>MadaraSixPaths_Skill05_51</f>
+            <f>MadaraSixPaths_Skill05_52</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill05_53</f>
+            <f>MadaraSixPaths_Skill05_54</f>
+            <f>MadaraSixPaths_Skill05_55</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill05_56</f>
+            <f>MadaraSixPaths_Skill05_57</f>
+            <f>MadaraSixPaths_Skill05_58</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill05_59</f>
+            <f>MadaraSixPaths_Skill05_60</f>
+            <f>MadaraSixPaths_Skill05_61</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill05_62</f>
+            <f>MadaraSixPaths_Skill05_63</f>
+            <f>MadaraSixPaths_Skill05_64</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>MadaraSixPaths_Skill05_65</f>
+            <f>MadaraSixPaths_Skill05_66</f>
+            <f>MadaraSixPaths_Skill05_67</f>
+            <f>MadaraSixPaths_Skill05_68</f>
+            <f>MadaraSixPaths_Skill05_69</f>
+            <f>MadaraSixPaths_Skill05_70</f>
+            <f>MadaraSixPaths_Skill05_71</f>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill06">
+        <frame />
+    </action>
+    <action name="skill07">
+        <frame />
+    </action>
+    <action name="skill08">
+        <frame />
+    </action>
+    <action name="skill09">
+        <frame />
+    </action>
+    <action name="skill10" />
+</unit>

@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">Itachi</p>
+			<p type="attackValue">5000</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Itachi2_Idle_01</f>
+			<f>Itachi2_Idle_02</f>
+			<f>Itachi2_Idle_03</f>
+			<f>Itachi2_Idle_04</f>
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+			<f>Itachi2_Walk_01</f>
+			<f>Itachi2_Walk_02</f>
+			<f>Itachi2_Walk_03</f>
+			<f>Itachi2_Walk_04</f>
+			<f>Itachi2_Walk_05</f>
+			<f>Itachi2_Walk_06</f>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Itachi2_Hurt_01</f>
+			<f>Itachi2_Hurt_02</f>
+			<e type="setSound">Audio/Itachi/Itachi_hurt.ogg</e>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+			<f>Itachi2_AirHurt_01</f>
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+			<f>Itachi2_KnockDown_01</f>
+			<f>Itachi2_KnockDown_02</f>
+			<e type="setDelay">10</e>
+			<f>Itachi2_KnockDown_03</f>
+			<e type="setDelay">60</e>
+			<f>Itachi2_KnockDown_04</f>
+			<f>Itachi2_KnockDown_05</f>
+			<f>Itachi2_KnockDown_06</f>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+			<f>Itachi2_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Itachi2_Float_02</f>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>
+			<f>Itachi2_KnockDown_01</f>
+			<f>Itachi2_KnockDown_02</f>
+			<f>Itachi2_KnockDown_03</f>
+			<e type="setSound">Audio/Itachi/Itachi_dead.ogg</e>
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Itachi2_NAttack_01</f>
+			<f>Itachi2_NAttack_02</f>
+			<f>Itachi2_NAttack_03</f>
+			<e type="setSound">Audio/Itachi/Effect/combo_1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Itachi2_NAttack_04</f>
+			<f>Itachi2_NAttack_05</f>
+			<f>Itachi2_NAttack_06</f>
+			<e type="setSound">Audio/Itachi/Effect/combo_2.ogg</e>
+			<e type="setAttackBox">bl_hit</e>		
+			<f>Itachi2_NAttack_07</f>
+			<f>Itachi2_NAttack_08</f>
+			<f>Itachi2_NAttack_09</f>
+			<f>Itachi2_NAttack_10</f>
+			<f>Itachi2_NAttack_11</f>
+			<e type="setSound">Audio/Itachi/Itachi_combo2.ogg</e>
+			<e type="setSound">Audio/Itachi/Effect/combo_3.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Itachi2_NAttack_12</f>
+			<f>Itachi2_NAttack_13</f>
+			<f>Itachi2_NAttack_14</f>
+		</frame>
+	</action>
+
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">110</p>
+			<p type="attackRangeX">5</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">14</p>
+			<p type="combatPoint">1320</p>
+		</data>
+		<frame>
+			<f>Itachi2_Skill01_01</f>
+			<f>Itachi2_Skill01_02</f>
+			<f>Itachi2_Skill01_03</f>
+			<f>Itachi2_Skill01_04</f>
+ 		    <e type="setMon">DarkCrow</e>
+			<f>Itachi2_Skill01_04</f>
+ 	        <e type="setMon">Daibakuha</e>
+			<e type="setDelay">50</e>
+		</frame>
+	</action>
+
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">360</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+			<p type="combatPoint">1800</p>
+		</data>
+		<frame>
+			<f>Itachi2_Skill02_01</f>
+			<f>Itachi2_Skill02_02</f>
+			<e type="setSound">Audio/Itachi/Itachi2_skill2_1.ogg</e>
+			<f>Itachi2_Skill02_03</f>
+			<f>Itachi2_Skill02_04</f>
+			<f>Itachi2_Skill02_05</f>
+			<e type="setMon">KatonRing</e>
+			<e type="setMon">KatonBlast</e>
+			<f>Itachi2_Skill02_06</f>
+			<f>Itachi2_Skill02_07</f>
+			<f>Itachi2_Skill02_08</f>
+			<f>Itachi2_Skill02_09</f>
+		</frame>
+
+	</action>
+
+	<action name="skill03">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="VisualEffect">PulseWave,ChakraVision1</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">25</p>
+			<p type="combatPoint">4600</p>
+		</data>
+		<frame>
+			<f>Itachi2_Skill03_01</f>
+			<f>Itachi2_Skill03_02</f>
+			<f>Itachi2_Skill03_03</f>
+			<f>Itachi2_Skill03_04</f>
+			<e type="setSound">Audio/Itachi/Itachi2_skill3_1.ogg</e>
+			<f>Itachi2_Skill03_05</f>
+			<f>Itachi2_Skill03_06</f>
+			<f>Itachi2_Skill03_07</f>
+			<f>Itachi2_Skill03_08</f>
+			<e type="setMon">Amaterasu2</e>
+			<f>Itachi2_Skill03_09</f>
+			<f>Itachi2_Skill03_10</f>
+			<e type="setVFX2">0.2,1/-1/0.2,1</e>
+			<e type="setVFX1">0.5,1/1/0.2,1</e>
+			<e type="setVFXObject">All2</e>
+			<f>Itachi2_Skill03_11</f>
+			<f>Itachi2_Skill03_12</f>
+			<f>Itachi2_Skill03_13</f>
+		</frame>
+	</action>
+
+	<action name="skill04">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">256</p>
+			<p type="attackRangeY">128</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">3000</p>
+		</data>
+		<frame>
+			<f>Itachi2_Skill04_01</f>
+			<f>Itachi2_Skill04_02</f>
+			<f>Itachi2_Skill04_03</f>
+			<e type="setSound">Audio/Itachi/Itachi2_skill4_01.ogg</e>
+			<f>Itachi2_Skill04_04</f>
+			<e type="setMon">Tsukuyomi2</e>
+			<e type="setDelay">280</e>
+		</frame>
+	</action>
+
+	<action name="skill05">
+		<data>
+       <p type="attackType">aAttack</p>
+       <p type="bg">Tsukuyomi</p>
+       <p type="VisualEffect">NegativeReality</p>
+       <p type="attackValue">452</p>
+       <p type="attackRangeX">102</p>
+       <p type="attackRangeY">48</p>
+       <p type="cd">1</p>
+        <p type="combatPoint">3400</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Itachi2_Skill05_01</f>
+            <e type="setOugis">10</e>
+			<f>Itachi2_Skill05_02</f>
+			<f>Itachi2_Skill05_03</f>
+			<f>Itachi2_Skill05_04</f>
+	    	<e type="setSound">Audio/Itachi/Itachi2_skill5_1.ogg</e>
+	    	<e type="setSound">Audio/Itachi/Effect/skill5_1.ogg</e>
+            <e type="setCommand">setInvincible</e>
+            <e type="setBG">0.5,4</e>
+            <e type="setVFX">1,2.5,1</e>
+			<e type="setVFXObject">1,2,5,6,8</e>
+			<f>Itachi2_Skill05_05</f>
+			<f>Itachi2_Skill05_06</f>
+			<f>Itachi2_Skill05_07</f>
+			<f>Itachi2_0_Move</f>
+            <e type="setCommand">findTarget</e> 
+            <e type="setCommand">setTransport</e>
+            <f>Itachi2_T2_01</f>
+	    	<e type="setSound">Audio/Itachi/Itachi2_skill5_2.ogg</e>
+	    	<e type="setSound">Audio/Itachi/Effect/skill5_2.ogg</e>
+        <e type="setAttackBox">sl_hit</e>
+            <f>Itachi2_T2_02</f>
+            <f>Itachi2_T2_03</f>
+        <e type="setAttackBox">s_hit</e>
+            <f>Itachi2_T2_04</f>
+            <f>Itachi2_T2_05</f>
+        <e type="setAttackBox">s_hit</e>
+            <f>Itachi2_T2_06</f>
+            <f>Itachi2_T2_07</f>
+        <e type="setAttackBox">sl_hit</e>
+            <f>Itachi2_T2_08</f>
+            <f>Itachi2_T2_09</f>
+        <e type="setAttackBox">s_hit</e>
+            <f>Itachi2_T2_10</f>
+            <f>Itachi2_T2_11</f>
+        <e type="setAttackBox">s_hit</e>
+            <f>Itachi2_T2_12</f>
+            <f>Itachi2_T2_13</f>
+        <e type="setAttackBox">sl_hit</e>
+            <f>Itachi2_T2_14</f>
+            <f>Itachi2_T2_15</f>
+        <e type="setAttackBox">s_hit</e>
+            <f>Itachi2_T2_16</f>
+            <f>Itachi2_T2_17</f>
+        <e type="setAttackBox">s_hit</e>
+            <f>Itachi2_T2_18</f>
+            <f>Itachi2_T2_19</f>
+        <e type="setAttackBox">sl_hit</e>
+            <f>Itachi2_T2_20</f>
+            <f>Itachi2_T2_21</f>
+        <e type="setAttackBox">s_hit</e>
+            <f>Itachi2_T2_22</f>
+            <f>Itachi2_T2_23</f>
+        <e type="setAttackBox">s_hit</e>
+            <f>Itachi2_T2_24</f>
+            <f>Itachi2_T2_25</f>
+        <e type="setAttackBox">sl_hit</e>
+            <f>Itachi2_T2_26</f>
+            <f>Itachi2_T2_27</f>
+        <e type="setAttackBox">s_hit</e>
+            <f>Itachi2_T2_28</f>
+            <f>Itachi2_T2_29</f>
+        <e type="setAttackBox">s_hit</e>
+            <f>Itachi2_T2_30</f>
+            <f>Itachi2_T2_31</f>
+	    	<e type="setSound">Audio/Itachi/Effect/skill5_3.ogg</e>
+        <e type="setAttackBox">c_hit</e>
+            <f>Itachi2_T2_32</f>
+            <f>Itachi2_T2_33</f>
+        <e type="setAttackBox">f_hit</e>
+            <f>Itachi2_T2_34</f>
+        <e type="setAttackBox">f_hit</e>
+            <f>Itachi2_T2_35</f>
+            <f>Itachi2_T2_36</f>
+            <f>Itachi2_T2_37</f>
+            <f>Itachi2_T2_38</f>
+            <f>Itachi2_T2_39</f>
+            <f>Itachi2_T2_40</f>
+            <f>Itachi2_T2_41</f>
+			<f>Itachi2_Skill05_08</f>
+	    	<e type="setSound">Audio/Itachi/Itachi2_skill5_3.ogg</e>
+			<f>Itachi2_Skill05_09</f>
+			<f>Itachi2_Skill05_10</f>
+			<f>Itachi2_Skill05_11</f>
+            <e type="setCommand">reInvincible</e>
+			<f>Itachi2_Skill05_12</f>
+			<f>Itachi2_Skill05_13</f>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame></frame>
+	</action>
+	<action name="skill07">
+		<frame></frame>
+	</action>
+	<action name="skill08">
+		<frame></frame>
+	</action>
+	<action name="skill09">
+		<data>
+			<p type="attackType">KnockDown</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Itachi2_Idle_01</f>
+		</frame>
+
+	</action>
+	<action name="skill10">
+
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>Itachi2_Idle_01</f>
+		</frame>
+
+	</action>
+
+	<action name="skill11">
+
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>Itachi2_Idle_01</f>
+		</frame>
+
+	</action>
+
+	<action name="skill12">
+
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">560</p>
+			<p type="attackRangeX">128</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+
+		<frame>
+			<f>Itachi2_Idle_01</f>
+		</frame>
+
+	</action>
+
+
+</unit>

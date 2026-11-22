@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Onoki</p>
+        <p type="attackValue">8000</p>
+        <p type="attackRangeX">63</p>
+        <p type="attackRangeY">65</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Onoki_Idle_01</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Onoki_Walk_01</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Onoki_Hurt_01</f>
+        <f>Onoki_Hurt_02</f>
+        <e type="setSound">Audio/Onoki/hurt.ogg</e>
+
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>Onoki_AirHurt_01</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>Onoki_KnockDown_01</f>
+          <f>Onoki_KnockDown_02</f>
+          <e type="setDelay">60</e>
+          <f>Onoki_KnockDown_03</f>
+          <f>Onoki_KnockDown_04</f>
+          
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>Onoki_Hurt_02</f>
+          <e type="setDelay">10</e>
+          <f>Onoki_Float_01</f>
+          <e type="setDelay">10</e>
+          <f>Onoki_KnockDown_01</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Onoki_KnockDown_01</f>
+          <f>Onoki_KnockDown_02</f>
+          <e type="setSound">Audio/Onoki/dead.ogg</e>
+
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">120</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">16</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>Onoki_NAttack_01</f>
+        <f>Onoki_NAttack_02</f>
+        <f>Onoki_NAttack_03</f>
+        <e type="setDelay">2</e>
+        <e type="setMove">20</e>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Onoki_NAttack_04</f>
+        <f>Onoki_NAttack_05</f>
+        <f>Onoki_NAttack_06</f>
+        <f>Onoki_NAttack_07</f>
+        <e type="setDelay">5</e>
+        <e type="setSound">Audio/Effect/combo2.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Onoki_NAttack_08</f>
+        <f>Onoki_NAttack_09</f>
+        <f>Onoki_NAttack_10</f>
+        <e type="setDelay">1</e>
+        <e type="setSound">Audio/Onoki/NAttack1.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+	   <p type="attackType">cAttack</p>
+       <p type="attackValue">341</p>
+       <p type="attackRangeX">32</p>
+       <p type="attackRangeY">15</p>
+       <p type="cd">8</p>
+     </data>
+     <frame>
+     	<e type="setSound">Audio/Onoki/Skill01.ogg</e>
+
+          <f>Onoki_Skill01_01</f>
+          <f>Onoki_Skill01_02</f>
+          <f>Onoki_Skill01_03</f>
+          <e type="setSound">Audio/Onoki/Breg.ogg</e>
+
+          <f>Onoki_Skill01_04</f>
+          <e type="setAttackBox">b_hit</e>
+          <f>Onoki_Skill01_05</f>
+          <e type="setDelay">1</e>
+          <f>Onoki_Skill01_06</f>
+          <e type="setDelay">1</e>
+          <e type="setAttackBox">n_hit</e>
+          <f>Onoki_Skill01_07</f>
+          <e type="setDelay">1</e>
+          <f>Onoki_Skill01_08</f>
+          <e type="setDelay">1</e>
+          <e type="setAttackBox">n_hit</e>
+          <f>Onoki_Skill01_09</f>
+          <e type="setDelay">1</e>
+          <f>Onoki_Skill01_10</f>
+          <e type="setDelay">1</e>
+          <e type="setAttackBox">n_hit</e>
+          <f>Onoki_Skill01_11</f>
+          <e type="setDelay">15</e>
+          <f>Onoki_Skill01_12</f>
+          <f>Onoki_Skill01_13</f>
+          <f>Onoki_Skill01_14</f>
+     </frame>
+   </action>
+
+    <action name="skill02">
+        <data>
+		    <p type="attackType">cAttack</p>
+            <p type="attackValue">350</p>
+            <p type="attackRangeX">48</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">10</p>
+        </data>
+        <frame>
+          <e type="setChargeB">50</e>
+          <f>Onoki_Skill02_01</f>
+          <e type="setAttackBox">o_hit</e>
+          <e type="setChargeB">200</e>
+          <f>Onoki_Skill02_02</f>
+          <e type="setSound">Audio/Onoki/Attack2.ogg</e>
+
+          <e type="setAttackBox">o_hit</e>
+          <f>Onoki_Skill02_03</f>
+          <f>Onoki_Skill02_04</f>
+          <e type="setAttackBox">b_hit</e>
+          <f>Onoki_Skill02_05</f>
+          <f>Onoki_Skill02_06</f>
+          <f>Onoki_Skill02_07</f>
+          <f>Onoki_Skill02_08</f>
+          <e type="setSound">Audio/Onoki/Skill02.ogg</e>
+
+          <e type="setDelay">5</e>
+          <e type="setAttackBox">b_hit</e>
+          <f>Onoki_Skill02_09</f>
+          <e type="setDelay">5</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill02_10</f>
+          <e type="setDelay">5</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill02_11</f>
+          <e type="setDelay">5</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill02_12</f>
+          <e type="setDelay">5</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill02_13</f>
+          <e type="setDelay">15</e>
+          <f>Onoki_Skill02_14</f>
+          <f>Onoki_Skill02_15</f>
+          <f>Onoki_Skill02_16</f>
+          <f>Onoki_Skill02_17</f>
+        </frame>
+    </action>
+
+    <action name="skill03">
+        <data>
+			<p type="attackType">aAttack</p>
+            <p type="attackValue">370</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">20</p>
+        </data>
+        <frame>
+      	<e type="setJump">true</e>
+         <e type="setSound">Audio/Onoki/Skill03.ogg</e>
+
+          <f>Onoki_Skill03_01</f>
+          <e type="setShadow">10</e>
+          <f>Onoki_Skill03_02</f>
+          <e type="setShadow">10</e>
+          <f>Onoki_Skill03_03</f>
+          <e type="setShadow">10</e>
+          <e type="setSound">Audio/Effect/combo1.ogg</e>
+          <e type="setAttackBox">n_hit</e>
+          <f>Onoki_Skill03_04</f>
+          <e type="setShadow">10</e>
+          <f>Onoki_Skill03_05</f>
+          <e type="setShadow">10</e>
+          <f>Onoki_Skill03_06</f>
+          <f>Onoki_Skill03_07</f>
+          <f>Onoki_Skill03_08</f>
+          <e type="setSound">Audio/Effect/combo2.ogg</e>
+          <e type="setAttackBox">n_hit</e>
+          <f>Onoki_NAttack_04</f>
+          <f>Onoki_NAttack_05</f>
+          <f>Onoki_NAttack_06</f>
+          <f>Onoki_NAttack_07</f>
+          <e type="setSound">Audio/Effect/combo3.ogg</e>
+          <e type="setAttackBox">n_hit</e>
+          <f>Onoki_Skill03_09</f>
+          <e type="setSound">Audio/Onoki/Hit1.ogg</e>
+
+          <e type="setDelay">1</e>
+          <f>Onoki_Skill03_10</f>
+          <e type="setDelay">1</e>
+          <e type="setAttackBox">b_hit</e>
+          <f>Onoki_Skill03_11</f>
+          <e type="setSound">Audio/Onoki/Hit1.ogg</e>
+
+          <e type="setDelay">1</e>
+          <f>Onoki_Skill03_12</f>
+          <e type="setDelay">1</e>
+          <e type="setAttackBox">b_hit</e>
+          <f>Onoki_Skill03_13</f>
+          <e type="setSound">Audio/Onoki/Hit1.ogg</e>
+
+          <e type="setDelay">1</e>
+          <f>Onoki_Skill03_14</f>
+          <e type="setDelay">1</e>
+          <e type="setAttackBox">b_hit</e>
+          <f>Onoki_Skill03_15</f>
+          <e type="setSound">Audio/Onoki/Hit1.ogg</e>
+
+          <e type="setDelay">1</e>
+          <f>Onoki_Skill03_16</f>
+          <e type="setDelay">1</e>
+          <e type="setAttackBox">b_hit</e>
+          <f>Onoki_Skill03_17</f>
+          <e type="setSound">Audio/Onoki/Hit1.ogg</e>
+
+          <e type="setDelay">1</e>
+          <f>Onoki_Skill03_18</f>
+          <e type="setDelay">1</e>
+          <e type="setAttackBox">b_hit</e>
+          <f>Onoki_Skill03_19</f>
+          <f>Onoki_Skill03_20</f>
+          <e type="setAttackBox">b_hit</e>
+          <f>Onoki_Skill03_21</f>
+          <f>Onoki_Skill03_22</f>
+        </frame>
+    </action>
+
+   <action name="skill04">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">350</p>
+       <p type="attackRangeX">64</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>
+         <e type="setCommand">setInvincible</e>
+     	<f>Onoki_NAttack_08</f>
+          <f>Onoki_NAttack_09</f>
+          <f>Onoki_NAttack_10</f>
+          <e type="setMove">20</e>
+          <e type="setSound">Audio/Effect/combo3.ogg</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill04_01</f>
+          <e type="setSound">Audio/Onoki/Skill04_1.ogg</e>
+
+          <e type="setAttackBox">l_hit</e>
+          <e type="setMove">20</e>
+          <f>Onoki_Skill04_02</f>
+          <e type="setAttackBox">l_hit</e>
+          <e type="setMove">20</e>
+          <f>Onoki_Skill04_03</f>
+          <e type="setAttackBox">l_hit</e>
+          <e type="setMove">20</e>
+          <f>Onoki_Skill04_04</f>
+          <e type="setAttackBox">l_hit</e>
+          <e type="setMove">20</e>
+          <f>Onoki_Skill04_05</f>
+          <e type="setAttackBox">l_hit</e>
+          <e type="setMove">20</e>
+          <f>Onoki_Skill04_06</f>
+          <e type="setAttackBox">l_hit</e>
+          <e type="setMove">20</e>
+          <f>Onoki_Skill04_07</f>
+          <e type="setAttackBox">l_hit</e>
+          <e type="setMove">10</e>
+          <f>Onoki_Skill04_08</f>
+          <e type="setSound">Audio/Onoki/Skill04_1.ogg</e>
+
+          <e type="setDelay">3</e>
+          <f>Onoki_Skill04_09</f>
+          <e type="setDelay">3</e>
+          <f>Onoki_Skill04_10</f>
+          <e type="setDelay">3</e>
+          <f>Onoki_Skill04_11</f>
+          <e type="setDelay">5</e>
+          <f>Onoki_Skill04_12</f>
+          <e type="setSound">Audio/Onoki/Attack.ogg</e>
+
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill04_13</f>
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill04_14</f>
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill04_15</f>
+          <e type="setDelay">3</e>
+          <f>Onoki_Skill04_16</f>
+          <e type="setDelay">3</e>
+          <f>Onoki_Skill04_17</f>
+          <e type="setSound">Audio/Onoki/Attack.ogg</e>
+
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill04_18</f>
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill04_19</f>
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill04_20</f>
+          <e type="setDelay">3</e>
+          <f>Onoki_Skill04_21</f>
+          <f>Onoki_Skill04_22</f>
+          <f>Onoki_Skill04_23</f>
+          <f>Onoki_Skill04_24</f>
+          <f>Onoki_Skill04_25</f>
+          <e type="setCommand">reInvincible</e>
+     </frame>
+   </action>
+   
+
+   <action name="skill05">
+
+        <data>
+        <p type="attackType">aAttack</p>
+        <p type="attackValue">640</p>
+        <p type="attackRangeX">96</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">1</p>
+        </data>
+        <frame>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
+        <e type="setCommand">setInvincible</e>
+          <f>Onoki_Skill05_01</f>
+          <e type="setSound">Audio/Onoki/Skill05_0.ogg</e>
+
+          <e type="setDelay">3</e>
+          <f>Onoki_Skill05_02</f>
+          <e type="setDelay">3</e>
+          <f>Onoki_Skill05_03</f>
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill05_04</f>
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_05</f>
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_06</f>
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_07</f>
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_08</f>
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_09</f>
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_10</f>
+          <e type="setDelay">3</e>
+          <e type="setAttackBox">ac_hit</e>
+          <e type="setOugis">10</e>
+          <f>Onoki_Skill05_11</f>
+          <e type="setSound">Audio/Onoki/Skill05_2.ogg</e>
+
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_12</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_13</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_14</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_15</f>
+          <e type="setSound">Audio/Onoki/Skill05_3.ogg</e>
+
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill05_16</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_17</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_18</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_19</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_20</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_21</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_22</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_23</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_24</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Onoki_Skill05_25</f>
+          <e type="setMon">OnokiRain</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill05_26</f>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill05_27</f>
+          <e type="setAttackBox">c_hit</e>
+          <f>Onoki_Skill05_28</f>
+          <f>Onoki_Skill05_29</f>
+          <e type="setDelay">80</e>
+          <f>Onoki_Skill05_30</f>
+          <f>Onoki_Skill05_31</f>
+          <f>Onoki_Skill05_32</f>
+          <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+
+    <action name="skill10">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">200</p>
+            <p type="attackRangeX">32</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">1</p>
+        </data>
+        <frame>
+        <f>Onoki_Skill05_02</f>
+        <f>Onoki_Skill05_03</f>
+        </frame>
+    </action>
+    
+               hargailah saya yg susah payah buat sprite.
+               
+   
+</unit>

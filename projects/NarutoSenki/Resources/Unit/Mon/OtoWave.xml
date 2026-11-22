@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">TentenSRK</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">0</p>
+        <p type="cd">800</p>
+      </data>
+      <frame>
+      <f>No_area_01</f>
+        <f>No_area_01</f>
+        <e type="setDelay">10</e>
+               <f>No_area_01</f>
+        
+                <e type="setDetonation">0</e>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Not_nada_01</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">62</p>
+        <p type="attackRangeX">30</p>
+        <p type="attackRangeY">30</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>Not_Atk_01</f>
+        <e type="setAttackBox">a_hit</e>
+        <f>Not_Atk_02</f>
+        <e type="setAttackBox">n_hit</e>
+        <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

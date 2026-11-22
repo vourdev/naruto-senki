@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Jirobo</p>
+        <p type="attackValue">5000</p>
+        <p type="attackRangeX">85</p>
+        <p type="attackRangeY">70</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Jirobo_Idle_001</f>
+        <f>Jirobo_Idle_002</f>
+        <f>Jirobo_Idle_003</f>
+        <f>Jirobo_Idle_004</f>
+        <f>Jirobo_Idle_005</f>
+        <f>Jirobo_Idle_006</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Jirobo_Walk_01</f>
+        <f>Jirobo_Walk_02</f>
+        <f>Jirobo_Walk_03</f>
+        <f>Jirobo_Walk_04</f>
+        <f>Jirobo_Walk_05</f>
+        <f>Jirobo_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Jirobo_Hurt_01</f>
+        <f>Jirobo_Hurt_02</f>
+        <e type="setSound">Audio/Jirobo/Jirobodamage.ogg</e>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>Jirobo_AirHurt_01</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>Jirobo_KnockDown_001</f>
+          <f>Jirobo_KnockDown_002</f>
+         <e type="setDelay">40</e>
+          <f>Jirobo_KnockDown_003</f>
+            <e type="setDelay">20</e>
+          <f>Jirobo_KnockDown_004</f>
+          <e type="setDelay">10</e>      
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>Jirobo_Float_001</f>
+          <e type="setDelay">10</e>
+          <f>Jirobo_Float_002</f>
+          <e type="setDelay">10</e>
+          <f>Jirobo_Float_003</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Jirobo_KnockDown_001</f>
+          <f>Jirobo_KnockDown_002</f>  
+          <e type="setSound">Audio/Jirobo/Jirobodead.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">90</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">16</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+      <f>Jirobo_NAttack_01</f>
+    <f>Jirobo_NAttack_02</f>
+    <f>Jirobo_NAttack_03</f>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
+<e type="setAttackBox">n_hit</e>
+      <e type="setMove">10</e>
+    <f>Jirobo_NAttack_04</f>
+    <f>Jirobo_NAttack_05</f>
+    <f>Jirobo_NAttack_06</f>
+    <f>Jirobo_NAttack_07</f>
+        <e type="setSound">Audio/Effect/combo2.ogg</e>
+<e type="setAttackBox">n_hit</e>
+      <e type="setMove">10</e>
+    <f>Jirobo_NAttack_08</f>
+    <f>Jirobo_NAttack_09</f>
+    <f>Jirobo_NAttack_10</f>
+    <f>Jirobo_NAttack_11</f>
+    <f>Jirobo_NAttack_12</f>
+      <e type="setSound">Audio/Jirobo/Jirobo_NAttack.ogg</e>
+        <e type="setSound">Audio/Effect/combo3.ogg</e>
+<e type="setAttackBox">l_hit</e>
+      <e type="setMove">10</e>
+    <f>Jirobo_NAttack_14</f>
+    <f>Jirobo_NAttack_15</f>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+	   <p type="attackType">aAttack</p>
+       <p type="attackValue">360</p>
+       <p type="attackRangeX">32</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">10</p>
+     </data>
+     <frame>
+    <f>Jirobo_Skill01_001</f>
+    <f>Jirobo_Skill01_002</f>
+       <e type="setSound">Audio/Jirobo/Jirobo_Skill01.ogg</e>
+    <f>Jirobo_Skill01_003</f>
+    <f>Jirobo_Skill01_004</f>
+     <e type="setMon">TodonPillar</e>
+    <f>Jirobo_Skill01_004</f>
+    <e type="setDelay">20</e>
+    <f>Jirobo_Skill01_005</f>
+     </frame>
+   </action>
+    <action name="skill02">
+        <data>
+          <p type="attackType">aAttack</p>
+          <p type="attackValue">900</p>
+          <p type="attackRangeX">16</p>
+          <p type="attackRangeY">32</p>
+          <p type="cd">20</p>
+        </data>
+        <frame>
+        <f>Jiroboskill2_01</f>
+     <e type="setSound">Audio/Jirobo/Jirobo_Skill02_1.ogg</e>
+       <e type="setDelay">6</e>
+    <f>Jiroboskill2_02</f>
+       <e type="setChargeB">100</e>
+  <e type="setAttackBox">l_hit</e>
+      <f>Jiroboskill2_02</f>
+       <e type="setCharge">100</e>
+    <f>Jiroboskill2_02</f>
+       <e type="setCharge">100</e>
+  <f>Jiroboskill2_02</f>
+    <e type="setAttackBox">c_hit</e>
+      <f>Jiroboskill2_03</f>
+      <f>Jiroboskill2_04</f>
+          <e type="setDelay">5</e>
+      <f>Jiroboskill2_05</f>
+          <e type="setDelay">5</e>
+   <e type="setSound">Audio/Jirobo/Jirobo_Skill02_2.ogg</e>
+      <f>Jiroboskill2_06</f>
+   <e type="setMon">MudSmash</e>
+
+    <e type="setAttackBox">b_hit</e>
+          <e type="setDelay">25</e>
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+			<p type="attackType">aAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">25</p>
+        </data>
+       <frame>
+   <e type="setSound">Audio/Jirobo/Jirobo_Skill03_00.ogg</e>
+   
+        <f>Jiroboskill3_01</f>
+      <e type="setDelay">10</e>
+      <f>Jiroboskill3_02</f>
+   <f>Jiroboskill3_03</f>
+    <e type="setDelay">22</e>
+
+ <e type="setSound">Audio/Jirobo/Jirobo_Skill03.ogg</e>
+   
+ <e type="setMon">StoneBolt</e>
+      <f>Jiroboskill3_04</f>
+   <f>Jiroboskill3_05</f>
+   <e type="setDelay">20</e>
+   <f>Jiroboskill3_06</f>
+  <e type="setDelay">10</e>
+       </frame>
+    </action>
+    
+   <action name="skill04">
+     <data>
+    <p type="attackType">cAttack</p>
+        <p type="attackValue">460</p>
+        <p type="attackRangeX">100</p>
+        <p type="attackRangeY">40</p>
+        <p type="cd">1</p>
+     </data>
+     <frame>
+   <e type="setSound">Audio/Jirobo/Jirobo_Skill04_1.ogg</e>
+    <f>Jirobo_Skill01_001</f>
+    <f>Jirobo_Skill01_002</f>
+    <f>Jirobo_Skill01_003</f>
+    <f>Jirobo_Skill01_004</f>
+     <e type="setMon">Tetsuzan</e>
+    <f>Jirobo_Skill01_004</f>
+    <e type="setDelay">20</e>
+    <f>Jirobo_Skill01_005</f>
+    <f>Jiroboskill4_01</f>
+    <f>Jiroboskill4_02</f>
+    <f>Jiroboskill4_03</f>
+    <f>Jiroboskill4_04</f>
+     <e type="setDelay">10</e>
+   <f>Jiroboskill4_04</f>
+
+     <e type="setDelay">80</e>
+    <f>Jiroboskill4_05</f>
+  <e type="setDelay">30</e>
+     </frame>
+   </action>
+    <action name="skill05">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">1300</p>
+       <p type="attackRangeX">120</p>
+       <p type="attackRangeY">50</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>
+      <e type="setSound">Audio/Effect/ougis.ogg</e>
+      <e type="setCommand">setInvincible</e>
+          <f>Jiroboskill2_01</f>
+     <e type="setSound">Audio/Jirobo/Jirobo_Skill02_1.ogg</e>
+       <e type="setDelay">6</e>
+    <f>Jiroboskill2_02</f>
+       <e type="setChargeB">100</e>
+  <e type="setAttackBox">l_hit</e>
+      <f>Jiroboskill2_02</f>
+       <e type="setCharge">100</e>
+    <f>Jiroboskill2_02</f>
+       <e type="setCharge">100</e>
+  <f>Jiroboskill2_02</f>
+    <e type="setAttackBox">c_hit</e>
+      <f>Jiroboskill2_03</f>
+      <f>Jiroboskill2_04</f>
+          <e type="setDelay">5</e>
+      <f>Jiroboskill2_05</f>
+          <e type="setDelay">5</e>
+   <e type="setSound">Audio/Jirobo/Jirobo_Skill02_2.ogg</e>
+      <f>Jiroboskill2_06</f>
+   <e type="setMon">MudSmash</e>
+    <e type="setAttackBox">b_hit</e>
+          <e type="setDelay">20</e>
+    <f>Jiroboskill5_01</f>
+  <f>Jiroboskill5_02</f>
+  <f>Jiroboskill5_03</f>
+        <e type="setDelay">10</e>
+  <f>Jiroboskill5_04</f>
+    <e type="setAttackBox">b_hit</e>
+   <e type="setSound">Audio/Jirobo/Jirobo_Skill02_2.ogg</e>
+   <e type="setMon">MudSmash</e>
+ <e type="setMon">Tuji3</e>
+        <e type="setDelay">50</e>
+  <f>Jiroboskill5_05</f>
+   <e type="setMon">FakeJirobo</e>
+  <f>Jiroboskill5_06</f>
+      <e type="setOugis">10</e>
+      <e type="setDelay">10</e>
+  <f>Jiroboskill5_07</f>
+<e type="setSound">Audio/Jirobo/Jirobo_Skill05.ogg</e>
+  <f>Jiroboskill5_08</f>
+    <e type="setDelay">10</e>
+ <f>Jiroboskill5_09</f>
+  <f>todonskill5_01</f>
+    <e type="setSound">Audio/Effect/break_sound3.ogg</e>
+  <e type="setDelay">2</e>
+    <e type="setAttackBox">c_hit</e>
+  <f>todonskill5_02</f>
+<e type="setDelay">2</e>
+
+  <f>todonskill5_03</f>
+<e type="setDelay">2</e>
+
+    <e type="setAttackBox">c_hit</e>
+  <f>todonskill5_04</f>
+<e type="setDelay">2</e>
+
+
+  <f>todonskill5_05</f>
+    <e type="setAttackBox">c_hit</e>
+<e type="setDelay">2</e>
+
+  <f>todonskill5_06</f>
+<e type="setDelay">2</e>
+
+  <f>todonskill5_07</f>
+<e type="setDelay">2</e>
+
+    <e type="setAttackBox">c_hit</e>
+  <f>todonskill5_08</f>
+<e type="setDelay">2</e>
+
+    <e type="setAttackBox">c_hit</e>
+  <f>Jiroboskill5_09</f>
+<e type="setDelay">10</e>
+
+  <f>Jiroboskill5_10</f>
+<e type="setDelay">20</e>
+
+  <f>Jiroboskill5_11</f>
+      <e type="setCommand">reInvincible</e>
+     </frame>
+   </action>
+
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">idle</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+
+		</frame>
+
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+
+		</frame>
+
+	</action>
+</unit>

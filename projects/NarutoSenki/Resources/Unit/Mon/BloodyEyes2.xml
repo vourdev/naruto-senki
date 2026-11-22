@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">BloodMoon2</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">29</p>
+			<p type="attackRangeY">15</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Itachi2_0_Move</f>		
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+			<f>Itachi2_0_Move</f>	
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">142</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>			
+		<f>Itachi2_0_Move</f>		
+		<f>Itachi2_T1-0_04</f>
+		<f>Itachi2_T1-0_05</f>
+	    <e type="setSound">Audio/Itachi/Effect/skill4_3.ogg</e>
+		<f>Itachi2_T1-0_06</f>
+		<f>Itachi2_T1-0_07</f>
+		<f>Itachi2_T1-0_08</f>
+		<f>Itachi2_T1-0_09</f>
+		<f>Itachi2_T1-0_10</f>
+		<f>Itachi2_T1-0_11</f>
+		<f>Itachi2_T1-0_12</f>
+		<f>Itachi2_T1-0_13</f>
+		<f>Itachi2_T1-0_14</f>
+		<f>Itachi2_T1-0_15</f>
+		<f>Itachi2_T1-0_16</f>
+		<f>Itachi2_T1-0_17</f>
+		<f>Itachi2_T1-0_18</f>
+		<f>Itachi2_T1-0_19</f>
+		<f>Itachi2_T1-0_20</f>
+		<f>Itachi2_T1-0_21</f>
+		<f>Itachi2_T1-0_22</f>
+		<f>Itachi2_T1-0_23</f>
+		<e type="setSound">Audio/Itachi/Effect/skill4_4.ogg</e>
+		<f>Itachi2_T1-0_24</f>
+		<f>Itachi2_T1-0_25</f>
+		<f>Itachi2_T1-0_26</f>
+		<e type="setSound">Audio/Itachi/Effect/skill4_5.ogg</e>
+		<f>Itachi2_T1-0_27</f>
+		<f>Itachi2_T1-0_28</f>
+		<f>Itachi2_T1-0_29</f>
+		<f>Itachi2_T1-0_30</f>
+		<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

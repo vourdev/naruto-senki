@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">ThirdKazekage</p>
+			<p type="attackValue">8000</p>
+			<p type="attackRangeX">66</p>
+			<p type="attackRangeY">75</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>ThirdKazekage_Idle_01</f>
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+			<f>ThirdKazekage_Walk_01</f>
+			<e type="setDelay">10</e>
+			<f>ThirdKazekage_Walk_01</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+			<f>ThirdKazekage_Idle_01</f>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+			<f>ThirdKazekage_Idle_01</f>
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+			<f>ThirdKazekage_Idle_01</f>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+			<f>ThirdKazekage_Idle_01</f>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>
+			<f>ThirdKazekage_Idle_01</f>
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ThirdKazekage_NAttack_01</f>
+			<f>ThirdKazekage_NAttack_02</f>
+			<e type="setDSound">Audio/Effect/kong.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>ThirdKazekage_NAttack_03</f>			
+			<e type="setDelay">10</e>
+			<f>ThirdKazekage_NAttack_01</f>
+			<f>ThirdKazekage_NAttack_02</f>
+			<e type="setDSound">Audio/Effect/kong.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>ThirdKazekage_NAttack_03</f>			
+			<e type="setDelay">10</e>
+			<f>ThirdKazekage_Skill01_01</f>
+			<f>ThirdKazekage_Skill01_02</f>
+			<e type="setDSound">Audio/Effect/kuilei.ogg</e>
+			<e type="setBullet">SatetsuShigure</e>
+			<f>ThirdKazekage_Skill01_03</f>			
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+		    <e type="setDelay">10</e>
+		    <e type="setSkillEffect">smk</e>
+			
+			<!--<f>ThirdKazekage_Skill01_01</f>
+			<e type="setDSound">Audio/Effect/kuilei.ogg</e>
+			<f>ThirdKazekage_Skill01_02</f>
+			<e type="setBullet">SatetsuShigure</e>			
+			<f>ThirdKazekage_Skill01_03</f>	
+			<e type="setDelay">30</e>
+			<e type="setBullet">SatetsuShigure</e>			
+			<f>ThirdKazekage_Skill01_03</f>	
+			<e type="setDelay">30</e>-->
+    		</frame>
+	</action>
+
+	<action name="Skill02">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+		    <e type="setDelay">10</e>
+		    <e type="setSkillEffect">smk</e>
+			
+		</frame>
+	</action>
+
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+		</frame>
+	</action>
+
+	<action name="skill04">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+		</frame>
+	</action>
+
+	<action name="skill05">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame></frame>
+	</action>
+	<action name="skill07">
+		<frame></frame>
+	</action>
+	<action name="skill08">
+		<frame></frame>
+	</action>
+	<action name="skill09">
+		<frame></frame>
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">1960</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>	
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">1960</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame></frame>
+	</action>
+
+
+</unit>

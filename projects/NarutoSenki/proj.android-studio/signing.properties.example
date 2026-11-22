@@ -1,0 +1,10 @@
+# Copy to signing.properties and fill in. signing.properties is git-ignored.
+RELEASE_STORE_FILE=release.jks
+RELEASE_STORE_PASSWORD=
+RELEASE_KEY_ALIAS=
+RELEASE_KEY_PASSWORD=
+
+DEBUG_STORE_FILE=debug.jks
+DEBUG_STORE_PASSWORD=
+DEBUG_KEY_ALIAS=
+DEBUG_KEY_PASSWORD=

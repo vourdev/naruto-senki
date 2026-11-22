@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Mei</p>
+        <p type="attackValue">6000</p>
+        <p type="attackRangeX">63</p>
+        <p type="attackRangeY">78</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Mei_Idle_01</f>
+        <f>Mei_Idle_02</f>
+        <f>Mei_Idle_03</f>
+        <f>Mei_Idle_04</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Mei_Walk_01</f>
+        <f>Mei_Walk_02</f>
+        <f>Mei_Walk_03</f>
+        <f>Mei_Walk_04</f>
+        <f>Mei_Walk_05</f>
+        <f>Mei_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Mei_Hurt_01</f>
+        <f>Mei_Hurt_02</f>
+           <e type="setSound">Audio/Mei/hurt.ogg</e>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>Mei_AirHurt_01</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>Mei_KnockDown_01</f>
+          <e type="setDelay">10</e>
+          <f>Mei_KnockDown_02</f>
+          <e type="setDelay">60</e>
+          <f>Mei_KnockDown_03</f>
+          <f>Mei_KnockDown_04</f>
+          <f>Mei_KnockDown_05</f>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>Mei_Float_01</f>
+          <e type="setDelay">10</e>
+          <f>Mei_Float_02</f>
+          <e type="setDelay">10</e>
+          <f>Mei_Float_03</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Mei_KnockDown_01</f>
+          <f>Mei_KnockDown_02</f>
+           <e type="setSound">Audio/Mei/dead.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">80</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">16</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>Mei_NAttack_01</f>
+        <f>Mei_NAttack_02</f>
+        <f>Mei_NAttack_03</f>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Mei_NAttack_04</f>
+        <f>Mei_NAttack_05</f>
+        <f>Mei_NAttack_06</f>
+        <f>Mei_NAttack_07</f>
+        <f>Mei_NAttack_08</f>
+        <e type="setMove">8</e>
+        <f>Mei_NAttack_09</f>
+        <e type="setSound">Audio/Effect/combo2.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Mei_NAttack_10</f>
+        <f>Mei_NAttack_11</f>
+        <f>Mei_NAttack_12</f>
+        <e type="setMove">16</e>
+        <f>Mei_NAttack_13</f>
+           <e type="setSound">Audio/Effect/combo3.ogg</e>
+        <e type="setAttackBox">l_hit</e>
+           <e type="setSound">Audio/Mei/combo.ogg</e>
+        <f>Mei_NAttack_14</f>
+          <e type="setDelay">10</e>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+	   <p type="attackType">cAttack</p>
+       <p type="attackValue">300</p>
+       <p type="attackRangeX">32</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">10</p>
+     </data>
+     <frame>
+         <f>Mei_Blow_01</f>
+         <f>Mei_Blow_02</f>
+         <f>Mei_Blow_03</f>
+         <f>Mei_Blow_04</f>
+         <f>Mei_Blow_05</f>
+           <e type="setSound">Audio/Mei/fire.ogg</e>
+         <f>Mei_Fire_01</f>
+<e type="setAttackBox">c_hit</e>
+           <e type="setSound">Audio/Mei/fire.ogg</e>
+         <f>Mei_Fire_02</f>
+<e type="setAttackBox">c_hit</e>
+           <e type="setSound">Audio/Mei/fire.ogg</e>
+         <f>Mei_Fire_03</f>
+<e type="setAttackBox">c_hit</e>
+           <e type="setSound">Audio/Mei/fire.ogg</e>
+         <f>Mei_Fire_04</f>
+<e type="setAttackBox">c_hit</e>
+           <e type="setSound">Audio/Mei/fire.ogg</e>
+         <f>Mei_Fire_05</f>
+<e type="setAttackBox">c_hit</e>
+           <e type="setSound">Audio/Mei/fire.ogg</e>
+         <f>Mei_Fire_06</f>
+<e type="setAttackBox">c_hit</e>
+         <f>Mei_Fire_07</f>
+<e type="setAttackBox">c_hit</e>
+         <f>Mei_Fire_08</f>
+<e type="setAttackBox">c_hit</e>
+         <f>Mei_Fire_09</f>
+<e type="setAttackBox">c_hit</e>
+         <f>Mei_Fire_10</f>
+<e type="setAttackBox">c_hit</e>
+         <f>Mei_Fire_11</f>
+         <f>Mei_Fire_12</f>
+         <f>Mei_Fire_13</f>
+         <f>Mei_Fire_14</f>
+         <f>Mei_Blow_06</f>
+          <e type="setDelay">10</e>
+     </frame>
+   </action>
+
+    <action name="skill02">
+        <data>
+		    <p type="attackType">cAttack</p>
+            <p type="attackValue">400</p>
+            <p type="attackRangeX">60</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">15</p>
+        </data>
+        <frame>
+           <e type="setSound">Audio/Mei/suiryudan.ogg</e>
+            <f>Mei_Swing_02</f>
+            <f>Mei_Swing_03</f>
+            <f>Mei_Swing_04</f>
+            <f>Mei_Swing_05</f>
+            <f>Mei_WaterDragon_01</f>
+            <f>Mei_WaterDragon_02</f>
+            <f>Mei_WaterDragon_03</f>
+           <e type="setSound">Audio/Mei/water1.ogg</e>
+            <f>Mei_WaterDragon_04</f>
+            <f>Mei_WaterDragon_05</f>
+            <f>Mei_WaterDragon_06</f>
+            <f>Mei_WaterDragon_07</f>
+            <f>Mei_WaterDragon_08</f>
+            <f>Mei_WaterDragon_09</f>
+            <f>Mei_WaterDragon_10</f>
+<e type="setAttackBox">l_hit</e>
+           <e type="setSound">Audio/Mei/water2.ogg</e>
+            <f>Mei_WaterDragon_11</f>
+<e type="setAttackBox">l_hit</e>
+            <f>Mei_WaterDragon_12</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_WaterDragon_13</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_WaterDragon_14</f>
+<e type="setAttackBox">b_hit</e>
+            <f>Mei_WaterDragon_15</f>
+            <f>Mei_WaterDragon_16</f>
+            <f>Mei_Swing_06</f>
+           <e type="setSound">Audio/Mei/yokai.ogg</e>
+         <f>Mei_Blow_01</f>
+         <f>Mei_Blow_02</f>
+         <f>Mei_Blow_03</f>
+         <f>Mei_Blow_04</f>
+         <f>Mei_Blow_05</f>
+         <f>Mei_Lava_01</f>
+<e type="setAttackBox">f_hit</e>
+         <f>Mei_Lava_02</f>
+<e type="setAttackBox">ac_hit</e>
+         <f>Mei_Lava_03</f>
+<e type="setAttackBox">ac_hit</e>
+         <f>Mei_Lava_04</f>
+<e type="setAttackBox">ac_hit</e>
+         <f>Mei_Lava_05</f>
+<e type="setAttackBox">c_hit</e>
+         <f>Mei_Lava_06</f>
+<e type="setAttackBox">c_hit</e>
+         <f>Mei_Lava_07</f>
+         <f>Mei_Lava_08</f>
+         <f>Mei_Blow_06</f>
+        </frame>
+    </action>
+
+    <action name="skill03">
+        <data>
+			<p type="attackType">cAttack</p>
+            <p type="attackValue">500</p>
+            <p type="attackRangeX">100</p>
+            <p type="attackRangeY">80</p>
+            <p type="cd">25</p>
+        </data>
+        <frame>
+            <f>Mei_Go_01</f>
+            <f>Mei_Go_02</f>
+            <f>Mei_Go_03</f>
+           <e type="setSound">Audio/Mei/hm.ogg</e>
+            <f>Mei_WaterSweap_01</f>
+            <f>Mei_WaterSweap_02</f>
+<e type="setAttackBox">l_hit</e> 
+            <f>Mei_WaterSweap_03</f>
+           <e type="setSound">Audio/Mei/water1.ogg</e>
+<e type="setAttackBox">l_hit</e> 
+            <f>Mei_WaterSweap_04</f>
+<e type="setAttackBox">l_hit</e> 
+            <f>Mei_WaterSweap_05</f>
+<e type="setAttackBox">l_hit</e> 
+            <f>Mei_WaterSweap_06</f>
+<e type="setAttackBox">l_hit</e> 
+            <f>Mei_WaterSweap_07</f>
+<e type="setAttackBox">l_hit</e> 
+            <f>Mei_WaterSweap_08</f>
+<e type="setAttackBox">b_hit</e> 
+            <f>Mei_WaterSweap_09</f>
+<e type="setAttackBox">a_hit</e> 
+            <f>Mei_WaterSweap_10</f>
+            <f>Mei_WaterSweap_11</f>
+            <f>Mei_Go_04</f>
+            <f>Mei_Up_01</f>
+            <f>Mei_Up_02</f>
+           <e type="setSound">Audio/Mei/up.ogg</e>
+            <f>Mei_WaterUp_01</f>
+<e type="setAttackBox">f_hit</e> 
+           <e type="setSound">Audio/Mei/water2.ogg</e>
+            <f>Mei_WaterUp_02</f>
+<e type="setAttackBox">ac_hit</e> 
+            <f>Mei_WaterUp_03</f>
+<e type="setAttackBox">ac_hit</e> 
+            <f>Mei_WaterUp_04</f>
+<e type="setAttackBox">ac_hit</e> 
+            <f>Mei_WaterUp_05</f>
+            <f>Mei_WaterUp_06</f>
+            <f>Mei_Up_03</f>
+        </frame>
+    </action>
+
+   <action name="skill04">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">300</p>
+       <p type="attackRangeX">64</p>
+       <p type="attackRangeY">48</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
+            <f>Mei_Swing_02</f>
+            <f>Mei_Swing_03</f>
+            <f>Mei_Swing_04</f>
+            <f>Mei_Seal_01</f>
+           <e type="setSound">Audio/Mei/tornado.ogg</e>
+            <f>Mei_Tornado_01</f>
+<e type="setAttackBox">f_hit</e>
+            <f>Mei_Tornado_02</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_Tornado_03</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_Tornado_04</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_Tornado_05</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_Tornado_06</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_Tornado_07</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_Tornado_08</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_Tornado_09</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_Tornado_10</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_Tornado_11</f>
+<e type="setAttackBox">a_hit</e>
+            <f>Mei_Tornado_12</f>
+<e type="setAttackBox">a_hit</e>
+            <f>Mei_Tornado_13</f>
+<e type="setAttackBox">a_hit</e>
+            <f>Mei_Tornado_14</f>
+<e type="setAttackBox">a_hit</e>
+            <f>Mei_Tornado_15</f>
+<e type="setAttackBox">a_hit</e>
+            <f>Mei_Tornado_16</f>
+<e type="setAttackBox">a_hit</e>
+            <f>Mei_Tornado_17</f>
+            <f>Mei_Tornado_18</f>
+            <f>Mei_Tornado_19</f>
+            <f>Mei_Tornado_20</f>
+            <f>Mei_Tornado_21</f>
+            <f>Mei_Tornado_22</f>
+            <f>Mei_Tornado_23</f>
+            <f>Mei_Tornado_24</f>
+            <f>Mei_Tornado_25</f>
+            <f>Mei_Tornado_26</f>
+        <e type="setSound">Audio/Effect/bom.ogg</e>
+<e type="setAttackBox">f_hit</e>
+            <f>Mei_Tornado_27</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_Tornado_28</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_Tornado_29</f>
+<e type="setAttackBox">ac_hit</e>
+            <f>Mei_Tornado_30</f>
+            <f>Mei_Tornado_31</f>
+            <f>Mei_Tornado_32</f>
+            <f>Mei_Tornado_33</f>
+     </frame>
+   </action>
+
+    <action name="skill05">
+     <data>
+       <p type="attackType">cAttack</p>
+       <p type="attackValue">660</p>
+       <p type="attackRangeX">48</p>
+       <p type="attackRangeY">48</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>
+<e type="setCommand">setInvincible</e>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
+         <f>Mei_Blow_01</f>
+           <e type="setSound">Audio/Mei/futon.ogg</e>
+         <f>Mei_Blow_02</f>
+         <f>Mei_Blow_03</f>
+         <f>Mei_Blow_04</f>
+         <f>Mei_Blow_05</f>
+         <f>Mei_AirBlow_01</f>
+<e type="setAttackBox">ac_hit</e>
+         <f>Mei_AirBlow_02</f>
+<e type="setAttackBox">ac_hit</e>
+         <f>Mei_AirBlow_03</f>
+<e type="setAttackBox">ac_hit</e>
+         <e type="setMon">MeiHasan</e>
+         <f>Mei_AirBlow_04</f>
+<e type="setAttackBox">ac_hit</e>
+         <f>Mei_AirBlow_05</f>
+<e type="setAttackBox">ac_hit</e>
+         <f>Mei_AirBlow_06</f>
+<e type="setAttackBox">ac_hit</e>
+         <f>Mei_AirBlow_07</f>
+         <f>Mei_AirBlow_08</f>
+         <f>Mei_Kiss_01</f>
+         <f>Mei_Kiss_02</f>
+<e type="setOugis">10</e> 
+<e type="setDelay">10</e>
+         <f>Mei_Kiss_03</f>
+         <f>Mei_Kiss_04</f>
+         <f>Mei_Kiss_05</f>
+         <f>Mei_FireBall_01</f>
+         <f>Mei_FireBall_02</f>
+         <f>Mei_FireBall_03</f>
+         <f>Mei_FireBall_04</f>
+           <e type="setSound">Audio/Mei/hhh.ogg</e>
+         <f>Mei_Kiss_06</f>
+         <f>Mei_Kiss_07</f>
+         <f>Mei_Kiss_08</f>
+         <f>Mei_Kiss_09</f>
+          <e type="setDelay">10</e>
+         <e type="setCommand">reInvincible</e>
+     </frame>
+   </action>
+   
+</unit>

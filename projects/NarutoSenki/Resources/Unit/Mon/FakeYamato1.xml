@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">FakeYamato1</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Yamato_Skill01_01</f>
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+			<f>Yamato_Skill01_01</f>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>
+			<f>Yamato_Skill01_01</f>
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">414</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Yamato_Skill01_01</f>
+			<e type="setSound">Audio/Yamato/Yamato_Skill01.ogg</e>
+			<f>Yamato_Skill01_02</f>			
+			<f>Yamato_Skill01_03</f>
+			<e type="setCharge">200</e>
+			<f>Yamato_Skill01_04</f>
+			<e type="setSound">Audio/Effect/punch1.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Yamato_Skill01_05</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Yamato_Skill01_06</f>			
+			<e type="setAttackBox">f_hit</e>
+			<f>Yamato_Skill01_07</f>	
+			<f>Yamato_Skill01_08</f>	
+			<e type="setDelay">20</e>
+			<e type="setDetonation">0</e>
+			<e type="setSkillEffect">smk</e>
+		</frame>
+	</action>
+
+</unit>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>  
+<unit>  
+     
+    <action name="Idle">  
+        <data>  
+            <p type="attackType">IwaKoodan</p>  
+            <p type="attackValue">0</p>  
+            <p type="attackRangeX">51</p>  
+            <p type="attackRangeY">11</p>  
+            <p type="cd">224</p>  
+        </data>  
+        <frame>  
+            <f>todonskill4_01</f>  
+        </frame>  
+    </action>  
+     
+    <action name="Walk">  
+        <frame>  
+            <f>todonskill4_01</f>  
+        </frame>  
+    </action>  
+     
+    <action name="Hurt">  
+        <frame>  
+        </frame>  
+    </action>  
+     
+    <action name="AirHurt">  
+        <frame>  
+        </frame>  
+    </action>  
+     
+    <action name="KnockDown">  
+        <frame>  
+        </frame>  
+    </action>  
+     
+    <action name="Float">  
+        <frame>  
+        </frame>  
+    </action>  
+     
+    <action name="Dead">  
+        <frame>  
+            <f>todonskill4_01</f>  
+        </frame>  
+    </action>  
+     
+    <action name="nAttack">  
+        <data>  
+            <p type="attackType">aAttack</p>  
+            <p type="attackValue">560</p>  
+            <p type="attackRangeX">16</p>  
+            <p type="attackRangeY">32</p>  
+            <p type="cd">0</p>  
+        </data>  
+      
+        <frame>
+            <e type="setSound">Audio/Effect/break_sound.ogg</e>  
+            <f>todonskill4_01</f>  
+            <e type="setAttackBox">s_hit</e>  
+            <f>todonskill4_02</f>  
+
+            <e type="setAttackBox">s_hit</e>  
+            <f>todonskill4_03</f>  
+            <e type="setAttackBox">s_hit</e>  
+            <f>todonskill4_04</f>  
+            <e type="setAttackBox">s_hit</e>  
+            <f>todonskill4_05</f>  
+            <e type="setAttackBox">ct_hit</e>  
+            <e type="setDelay">90</e>  
+            <f>todonskill4_05</f>  
+            <e type="setAttackBox">ct_hit</e>  
+            <e type="setDelay">50</e>  
+            <f>todonskill4_06</f>  
+            <e type="setSound">Audio/Effect/break_sound3.ogg</e>  
+            <e type="setAttackBox">f_hit</e>  
+            <f>todonskill4_07</f>  
+            <f>todonskill4_08</f>  
+            <f>todonskill4_09</f>  
+            <e type="setDetonation">0</e>  
+        </frame>  
+    </action>  
+
+</unit>

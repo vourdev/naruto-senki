@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Deidara</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">11</p>
+        <p type="cd">700</p>
+      </data>
+      <frame>
+        <f>SuitonGLMB_Move_01</f>
+        <e type="setDelay">-8</e>    
+        <e type="setMove">30</e>
+       <f>SuitonGLMB_Move_02</f>
+        <e type="setDelay">-8</e>    
+        <e type="setMove">30</e>
+       <f>SuitonGLMB_Move_03</f>
+        <e type="setDelay">-8</e>    
+        <e type="setMove">30</e>
+       <f>SuitonGLMB_Move_04</f>
+        <e type="setDelay">-8</e>    
+        <e type="setMove">30</e>
+       <f>SuitonGLMB_Move_05</f>
+        <e type="setDelay">-8</e>    
+        <e type="setMove">30</e>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+ <f>SuitonGLMB_Move_01</f>
+ <f>SuitonGLMB_Move_02</f>
+ <f>SuitonGLMB_Move_03</f>
+ <f>SuitonGLMB_Move_04</f>
+ <f>SuitonGLMB_Move_05</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">5</p>
+        <p type="attackRangeX">30</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">0</p>
+      </data>
+      <frame> <f>SuitonGLMB_Attack_01</f>
+        <e type="setAttackBox">s_hit</e> 
+        <f>SuitonGLMB_Attack_02</f>
+	<e type="setDSound">Audio/Effect/Gelembung1.ogg</e>
+        <e type="setAttackBox">s_hit</e> 
+        <f>SuitonGLMB_Attack_03</f>
+        <e type="setAttackBox">s_hit</e> 
+        <f>SuitonGLMB_Attack_04</f>
+        <e type="setAttackBox">s_hit</e> 
+        <f>SuitonGLMB_Attack_05</f>
+        <e type="setAttackBox">s_hit</e> 
+        <f>SuitonGLMB_Attack_06</f>
+        <e type="setAttackBox">ct_hit</e> 
+        <f>SuitonGLMB_Attack_07</f>
+       <f>SuitonGLMB_Attack_08</f>
+      <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

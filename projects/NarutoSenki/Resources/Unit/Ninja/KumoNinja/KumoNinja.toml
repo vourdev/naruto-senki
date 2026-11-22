@@ -1,0 +1,96 @@
+#
+# https://game.naruto.re
+#
+
+name = 'KumoNinja'
+sex = 1
+hp = 1500
+hpBar.y = 80
+speed = 224
+
+[Idle]
+frame = [
+	'KumoNinja_Idle_01',
+]
+
+[Walk]
+frame = [
+	'KumoNinja_Walk_01',
+	'KumoNinja_Walk_02',
+	'KumoNinja_Walk_03',
+	'KumoNinja_Walk_04',
+	'KumoNinja_Walk_05',
+	'KumoNinja_Walk_06',
+]
+
+[Hurt]
+frame = [
+	'setMove = 32',
+	'KumoNinja_Hurt_01',
+	'KumoNinja_Hurt_02',
+]
+
+[AirHurt]
+frame = [
+	'KumoNinja_AirHurt_01',
+]
+
+[Knockdown]
+frame = [
+	'KumoNinja_Knockdown_01',
+	'setDelay = 10',
+	'KumoNinja_Knockdown_02',
+	'setDelay = 60',
+]
+
+[Float]
+frame = [
+	'KumoNinja_Float_01',
+	'setDelay = 10',
+]
+
+[Dead]
+frame = [
+	'KumoNinja_Knockdown_01',
+	'KumoNinja_Knockdown_02',
+]
+
+[NAttack]
+type = 'nAttack'
+value = 60
+rangeX = 0
+rangeY = 16
+frame = [
+	'KumoNinja_NAttack_01',
+	'KumoNinja_NAttack_02',
+	'setMove = 8',
+	'KumoNinja_NAttack_03',
+	# 'setSound = /a',
+	'setAtk = n_hit',
+	'setDelay = 10',
+]
+
+[Skill01]
+type = 'cAttack'
+value = 60
+rangeX = 64
+rangeY = 32
+cd = 5
+frame = [
+	'KumoNinja_NAttack_03',
+	'setAtk = l_hit',
+	'KumoNinja_NAttack_04',
+]
+
+[Skill02]
+type = 'Projectile'
+value = 60
+rangeX = 64
+rangeY = 32
+cd = 10
+frame = [
+	'KumoNinja_Skill01_01',
+	'KumoNinja_Skill01_02',
+	'setSkill = KumoNinjaThunder',
+	'setDelay = 30',
+]

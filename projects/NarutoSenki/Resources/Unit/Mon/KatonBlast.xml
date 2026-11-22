@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+<action name="Idle">
+<data>
+<p type="attackType">KatonBlast</p>
+<p type="attackValue">0</p>
+<p type="attackRangeX">51</p>
+<p type="attackRangeY">11</p>
+<p type="cd">999</p>
+</data>
+<frame>
+<f>Itachi2_F2_01</f>
+</frame>
+</action>
+
+<action name="Walk">
+<frame>
+<f>Itachi2_F2_01</f>
+</frame>
+</action>
+
+<action name="Hurt">
+<frame>
+</frame>
+</action>
+
+<action name="AirHurt">
+<frame>
+
+</frame>
+</action>
+
+<action name="KnockDown">
+<frame>
+</frame>
+</action>
+
+<action name="Float">
+<frame>
+</frame>
+</action>
+
+<action name="Dead">
+<frame>
+<f>Itachi2_F3_01</f>
+<e type="setSound">Audio/Itachi/Effect/skill2_2.ogg</e>
+<e type="setAttackBox">b_hit</e>
+<f>Itachi2_F3_02</f>
+<f>Itachi2_F3_03</f>
+<e type="setAttackBox">b_hit</e>
+<f>Itachi2_F3_04</f>
+<f>Itachi2_F3_05</f>
+<f>Itachi2_F3_06</f>
+<f>Itachi2_F3_07</f>
+<f>Itachi2_F3_08</f>
+<f>Itachi2_F3_09</f>
+</frame>
+</action>
+
+<action name="nAttack">
+<data>
+<p type="attackType">aAttack</p>
+<p type="attackValue">100</p>
+<p type="attackRangeX">0</p>
+<p type="attackRangeY">60</p>
+<p type="cd">0</p>
+</data>
+<frame>
+<e type="setSound">Audio/Itachi/Effect/skill2_1.ogg</e>
+<e type="setMove">10</e>
+<f>Itachi2_F2_01</f>
+<e type="setMove">10</e>
+<e type="setAttackBox">bc_hit</e>
+<f>Itachi2_F2_02</f>
+<e type="setMove">10</e>
+<f>Itachi2_F2_03</f>
+<e type="setMove">10</e>
+<e type="setAttackBox">bc_hit</e>
+<f>Itachi2_F2_04</f>
+<e type="setMove">10</e>
+<f>Itachi2_F2_01</f>
+<e type="setMove">10</e>
+<e type="setAttackBox">bc_hit</e>
+<f>Itachi2_F2_02</f>
+<e type="setMove">10</e>
+<f>Itachi2_F2_03</f>
+<e type="setMove">10</e>
+<e type="setAttackBox">bc_hit</e>
+<f>Itachi2_F2_04</f>
+<e type="setMove">10</e>
+<f>Itachi2_F2_01</f>
+<e type="setMove">10</e>
+<e type="setAttackBox">bc_hit</e>
+<f>Itachi2_F2_02</f>
+<e type="setMove">10</e>
+<f>Itachi2_F2_03</f>
+<e type="setMove">10</e>
+<e type="setAttackBox">bc_hit</e>
+<f>Itachi2_F2_04</f>
+<e type="setMove">10</e>
+<f>Itachi2_F2_01</f>
+<e type="setMove">10</e>
+<e type="setAttackBox">bc_hit</e>
+<f>Itachi2_F2_02</f>
+<e type="setMove">10</e>
+<f>Itachi2_F2_03</f>
+<e type="setMove">10</e>
+<e type="setAttackBox">bc_hit</e>
+<f>Itachi2_F2_04</f>
+<e type="setMove">10</e>
+<e type="setCommand">setDead</e>
+</frame>
+</action>
+
+</unit>

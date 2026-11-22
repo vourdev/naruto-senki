@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">YugitoEdo</p>
+        <p type="attackValue">5500</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">71</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>YugitoEdo_Idle_01</f>
+        <f>YugitoEdo_Idle_02</f>
+        <f>YugitoEdo_Idle_03</f>
+        <f>YugitoEdo_Idle_02</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>YugitoEdo_Walk_01</f>
+        <f>YugitoEdo_Walk_02</f>
+        <f>YugitoEdo_Walk_03</f>
+        <f>YugitoEdo_Walk_04</f>
+        <f>YugitoEdo_Walk_05</f>
+        <f>YugitoEdo_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>YugitoEdo_Hurt_01</f>
+        <f>YugitoEdo_Hurt_02</f>
+        <e type="setSound">Audio/YugitoEdo/Hurt.ogg</e>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>YugitoEdo_AirHurt_01</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>YugitoEdo_KnockDown_01</f>
+          <e type="setDelay">10</e>
+          <f>YugitoEdo_KnockDown_02</f>
+          <e type="setDelay">60</e>
+          <f>YugitoEdo_KnockDown_03</f>
+          <f>YugitoEdo_KnockDown_04</f>
+          <f>YugitoEdo_KnockDown_05</f>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>YugitoEdo_Float_01</f>
+          <e type="setDelay">10</e>
+          <f>YugitoEdo_Float_02</f>
+          <e type="setDelay">10</e>
+          <f>YugitoEdo_Float_03</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>YugitoEdo_KnockDown_01</f>
+          <f>YugitoEdo_KnockDown_02</f>
+          <e type="setSound">Audio/YugitoEdo/Dead.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">100</p>
+        <p type="attackRangeX">10</p>
+        <p type="attackRangeY">10</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>YugitoEdo_NAttack_01</f>
+        <e type="setMove">10</e>
+        <f>YugitoEdo_NAttack_02</f>
+        <f>YugitoEdo_NAttack_05</f>
+        <e type="setSound">Audio/YugitoEdo/Nattack.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>YugitoEdo_NAttack_06</f>
+        <e type="setDelay">5</e>
+        <e type="setAttackBox">a_hit</e>
+        <f>YugitoEdo_NAttack_07</f>
+        <e type="setDelay">10</e>
+        <f>YugitoEdo_NAttack_08</f>
+        <f>YugitoEdo_NAttack_09</f>
+        <f>YugitoEdo_NAttack_10</f>
+        <e type="setSound">Audio/YugitoEdo/Nattack2.ogg</e>
+        <f>YugitoEdo_NAttack_11</f>
+        <e type="setAttackBox">n_hit</e>
+        <e type="setDelay">10</e>
+        <f>YugitoEdo_NAttack_17</f>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+	   <p type="attackType">cAttack</p>
+       <p type="attackValue">360</p>
+       <p type="attackRangeX">20</p>
+       <p type="attackRangeY">20</p>
+       <p type="cd">10</p>
+     </data>
+     <frame>
+     	  <e type="setSound">Audio/YugitoEdo/Morata.ogg</e> 
+           <f>YugitoEdo_NAttack_18</f>
+           <f>YugitoEdo_NAttack_19</f>
+           <e type="setSound">Audio/YugitoEdo/Sring2.ogg</e>
+           <e type="setChargeB">270</e>
+           <e type="setAttackBox">c_hit</e>
+           <f>YugitoEdo_NAttack_20</f>
+           <f>YugitoEdo_NAttack_21</f>
+           <e type="setAttackBox">c_hit</e>
+           <f>YugitoEdo_NAttack_22</f>
+           <e type="setDelay">2</e>
+           <f>YugitoEdo_NAttack_23</f>
+           <e type="setAttackBox">c_hit</e>
+           <f>YugitoEdo_NAttack_24</f>
+           <e type="setDelay">2</e>
+           <f>YugitoEdo_NAttack_25</f>
+           <e type="setAttackBox">c_hit</e>
+           <f>YugitoEdo_NAttack_26</f>
+           <e type="setDelay">2</e>
+           <f>YugitoEdo_NAttack_27</f>
+           <e type="setDelay">2</e>
+           <f>YugitoEdo_NAttack_28</f>
+     </frame>
+   </action>
+
+    <action name="skill02">
+        <data>
+		    <p type="attackType">cAttack</p>
+            <p type="attackValue">400</p>
+            <p type="attackRangeX">20</p>
+            <p type="attackRangeY">28</p>
+            <p type="cd">15</p>
+        </data>
+        <frame>
+        	<e type="setSound">Audio/YugitoEdo/Nattack3.ogg</e>
+        	<f>YugitoEdo_Skill01_01</f>
+           <e type="setCharge">100</e>
+           <f>YugitoEdo_Skill01_02</f>
+           <e type="setSound">Audio/YugitoEdo/Combo3.ogg</e>
+           <e type="setAttackBox">sf_hit</e>
+           <f>YugitoEdo_Skill01_03</f>
+           <f>YugitoEdo_Skill01_04</f>
+           <f>YugitoEdo_Skill01_05</f>
+           <f>YugitoEdo_Skill01_06</f>
+           <f>YugitoEdo_Skill01_07</f>
+        	<f>YugitoEdo_Skill04_01</f>
+        	<e type="setDelay">5</e>
+        	<f>YugitoEdo_Skill04_02</f>
+            <e type="setSound">Audio/YugitoEdo/Dash.ogg</e>
+        	<e type="setDelay">5</e>
+        	<e type="setJump">false</e>
+            <f>YugitoEdo_Skill02_01</f>
+            <f>YugitoEdo_Skill02_02</f>
+            <f>YugitoEdo_Skill02_03</f>
+            <f>YugitoEdo_Skill02_04</f>
+            <e type="setSound">Audio/YugitoEdo/Nezumikibana.ogg</e>
+            <f>YugitoEdo_Skill02_05</f>
+            <e type="setDelay">5</e>
+            <f>YugitoEdo_Skill02_06</f>
+            <e type="setSound">Audio/YugitoEdo/FireEffect.ogg</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setDelay">5</e>
+            <f>YugitoEdo_Skill02_07</f>
+            <e type="setDMon">YugitoEdoApiBiru</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setDelay">5</e>
+            <f>YugitoEdo_Skill02_06</f>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setDelay">5</e>
+            <f>YugitoEdo_Skill02_09</f>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setDelay">5</e>
+            <f>YugitoEdo_Skill02_10</f>
+            <e type="setDMon">YugitoEdoApiBiru</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>YugitoEdo_Skill02_11</f>
+            <f>YugitoEdo_Skill02_11</f>
+        </frame>
+    </action>
+
+    <action name="skill03">
+        <data>
+			<p type="attackType">aAttack</p>
+            <p type="attackValue">500</p>
+            <p type="attackRangeX">32</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">25</p>
+        </data>
+        <frame>
+          <e type="setSound">Audio/YugitoEdo/Skill1_1.ogg</e>
+          <f>YugitoEdo_NAttack_28</f>
+          <e type="setChargeB">-160</e>
+          <e type="setDelay">25</e>
+          <e type="setChargeB">430</e>
+          <e type="setSound">Audio/YugitoEdo/SRINGG.ogg</e>
+            <f>YugitoEdo_NAttack_28</f>
+            <e type="setAttackBox">o_hit</e>
+            <e type="setDelay">5</e>
+            <f>YugitoEdo_NAttack_29</f>
+            <e type="setDelay">5</e>
+            <e type="setAttackBox">o_hit</e>
+            <f>YugitoEdo_NAttack_30</f>
+            <e type="setDelay">5</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>YugitoEdo_NAttack_31</f>
+            <e type="setDelay">5</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>YugitoEdo_NAttack_32</f>
+            <e type="setDelay">5</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>YugitoEdo_NAttack_33</f>
+            <f>YugitoEdo_NAttack_34</f>
+            <f>YugitoEdo_Skill03_01</f>
+            <e type="setSound">Audio/YugitoEdo/Sring2.ogg</e>
+          <f>YugitoEdo_Skill03_02</f>
+          <e type="setAttackBox">f_hit</e>
+          <f>YugitoEdo_Skill03_08</f>
+          <f>YugitoEdo_Skill03_09</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>YugitoEdo_Skill03_10</f>
+          <f>YugitoEdo_Skill03_11</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>YugitoEdo_Skill03_12</f>
+          <e type="setSound">Audio/YugitoEdo/Sokyoutos.ogg</e>
+          <f>YugitoEdo_Skill03_13</f>          
+        </frame>
+    </action>
+
+   <action name="skill04">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">800</p>
+       <p type="attackRangeX">32</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>
+          <e type="setCommand">setInvincible</e>
+          <f>YugitoEdo_Skill04_01</f>
+          <f>YugitoEdo_Skill04_02</f>
+          <e type="setSound">Audio/YugitoEdo/Nekokimats.ogg</e>
+          <f>YugitoEdo_Skill04_03</f>
+          <f>YugitoEdo_Skill04_04</f>
+          <f>YugitoEdo_Skill04_05</f>
+          <f>YugitoEdo_Skill04_06</f>
+          <e type="setCommand">findTarget</e>
+          <e type="setCommand">setTransport</e>
+          <e type="setCommand">setInvisible</e>
+          <e type="setMon">YugitoEdoSlash</e>
+          <e type="setDelay">150</e>
+          <e type="setCommand">reInvisible</e>
+          <e type="setSound">Audio/Effect/blade_damage.ogg</e>
+          <f>YugitoEdo_Skill03_14</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>YugitoEdo_Skill03_15</f>
+          <f>YugitoEdo_Skill03_16</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>YugitoEdo_Skill03_17</f>
+          <f>YugitoEdo_Skill03_18</f>
+          <e type="setAttackBox">b_hit</e>
+          <f>YugitoEdo_Skill03_19</f>
+          <f>YugitoEdo_Skill03_20</f>
+           <e type="setCommand">reInvincible</e>
+     </frame>
+   </action>
+
+    <action name="skill05">
+      <data>
+       <p type="attackType">cAttack</p>
+       <p type="attackValue">300</p>
+       <p type="attackRangeX">32</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>
+        <e type="setCommand">setInvincible</e>
+           <f>YugitoEdo_Skill05_05</f>
+           <f>YugitoEdo_Skill05_06</f>
+           <f>YugitoEdo_Skill05_07</f>
+           <f>YugitoEdo_Skill05_08</f>
+           <f>YugitoEdo_Skill05_09</f>
+           <f>YugitoEdo_Skill05_10</f>
+           <e type="setOugis">10</e>
+           <e type="setDelay">10</e>
+           <f>MatatabiSkill_01</f>
+           <f>MatatabiSkill_02</f>
+           <e type="setAttackBox">o_hit</e>
+           <f>MatatabiSkill_03</f>
+           <f>MatatabiSkill_04</f>
+           <e type="setAttackBox">o2_hit</e>
+           <f>MatatabiSkill_05</f>
+           <f>MatatabiSkill_06</f>
+           <f>MatatabiSkill_07</f>
+           <f>MatatabiSkill_08</f>
+           <f>MatatabiSkill_09</f>
+           <e type="setSound">Audio/YugitoEdo/MatatabiRoar.ogg</e>
+           <f>MatatabiSkill_10</f>
+           <f>MatatabiSkill_11</f>
+           <f>MatatabiSkill_12</f>
+           <f>MatatabiSkill_13</f>
+           <e type="setSound">Audio/YugitoEdo/Charge.ogg</e>
+           <f>MatatabiSkill_14</f>
+           <f>MatatabiSkill_15</f>
+           <f>MatatabiSkill_16</f>
+           <f>MatatabiSkill_17</f>
+           <f>MatatabiSkill_18</f>
+           <f>MatatabiSkill_19</f>
+           <f>MatatabiSkill_20</f>
+           <e type="setSound">Audio/YugitoEdo/BijuDamaCharge.ogg</e>
+           <e type="setAttackBox">o_hit</e>
+           <f>MatatabiSkill_21</f>
+           <f>MatatabiSkill_22</f>
+           <e type="setAttackBox">o_hit</e>
+           <f>MatatabiSkill_23</f>
+           <f>MatatabiSkill_24</f>
+           <e type="setAttackBox">o2_hit</e>
+           <f>MatatabiSkill_25</f>
+           <f>MatatabiSkill_26</f>
+           <e type="setMon">YugitoEdoMatatabiBom</e>
+           <f>MatatabiSkill_27</f>
+           <e type="setDelay">6</e>
+           <f>MatatabiSkill_28</f>
+           <e type="setDelay">6</e>
+           <f>MatatabiSkill_29</f>
+           <e type="setDelay">6</e>
+           <f>MatatabiSkill_30</f>
+           <e type="setSkillEffect">smk2</e>
+           <e type="setDelay">6</e>
+           <f>MatatabiSkill_31</f>
+        <e type="setCommand">reInvincible</e>
+     </frame>
+    </action>
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+    <action name="skill10">
+        <data>
+            <p type="attackType">Bullet</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+          <f>YugitoEdo_NAttack_01</f>
+          <f>YugitoEdo_NAttack_02</f>
+          <f>YugitoEdo_NAttack_05</f>
+          <e type="setMove">8</e>
+          <f>YugitoEdo_NAttack_06</f>
+          <e type="setBullet">YugitoEdoSRK</e>
+        </frame>
+    </action>
+   
+   
+</unit>

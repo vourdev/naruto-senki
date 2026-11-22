@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>frames</key>
+	<dict>
+		<key>Kabuto_Skill05_013</key>
+		<dict>
+			<key>frame</key>
+			<string>{{8,5},{105,95}}</string>
+			<key>offset</key>
+			<string>{-4.5,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{105,95}}</string>
+			<key>sourceSize</key>
+			<string>{105,95}</string>
+		</dict>
+		<key>Kabuto_Skill05_014</key>
+		<dict>
+			<key>frame</key>
+			<string>{{118,5},{105,95}}</string>
+			<key>offset</key>
+			<string>{-4.5,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{105,95}}</string>
+			<key>sourceSize</key>
+			<string>{105,95}</string>
+		</dict>
+		<key>Kabuto_Skill05_015</key>
+		<dict>
+			<key>frame</key>
+			<string>{{228,5},{105,95}}</string>
+			<key>offset</key>
+			<string>{-4.5,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{105,95}}</string>
+			<key>sourceSize</key>
+			<string>{105,95}</string>
+		</dict>
+	</dict>
+	<key>metadata</key>
+	<dict>
+		<key>format</key>
+		<integer>2</integer>
+		<key>realTextureFileName</key>
+		<string>Kabuto_Skill.png</string>
+		<key>size</key>
+		<string>{500,200}</string>
+		<key>smartupdate</key>
+		<string>$TexturePacker:SmartUpdate:a05d63b1f85ced6d4c8d141744d330e5$</string>
+		<key>textureFileName</key>
+		<string>Kabuto_Skill.png</string>
+	</dict>
+</dict>
+</plist>

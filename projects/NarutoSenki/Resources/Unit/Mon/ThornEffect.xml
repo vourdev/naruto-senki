@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">Stream</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Zetsu_Skill12_005_01</f>
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+			<f>Zetsu_Skill12_005_01</f>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="buffType">Group3Drunk</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">100</p>
+			<p type="attackRangeY">100</p>
+			<p type="buffcd">8</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+		    <e type="setBuff">250</e>
+			<f>Zetsu_Skill12_005_01</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">buff_hit</e>
+			<f>Zetsu_Skill12_006_01</f>
+			<e type="setDelay">-4</e>
+			<f>Zetsu_Skill12_007_01</f>
+			<e type="setDelay">-4</e>
+			<f>Zetsu_Skill12_008_01</f>
+			<e type="setDelay">-4</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

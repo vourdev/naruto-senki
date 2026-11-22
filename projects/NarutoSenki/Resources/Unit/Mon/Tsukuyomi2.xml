@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">Tsukuyomi2</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Itachi2_0_Move</f>
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+			<f>Itachi2_0_Move</f>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="VisualEffect">ChakraVision,BloodyNegative2</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<e type="setVFX">0.5,2/4/0.2,3</e>
+		    <e type="setVFXObject1">All10</e>
+		    <e type="setVFXObject2">6,7</e>
+			<e type="setMon">BloodyEyes</e>
+			<f>Itachi2_0_Move</f>
+			<e type="setDelay">5</e>
+			<f>Itachi2_0_Move</f>
+			<f>Itachi2_T1-1_01</f>
+			<e type="setAttackBox">ct_hit</e>		   <e type="setMon">FakeItachi2</e>
+			<f>Itachi2_T1-1_02</f>
+			<f>Itachi2_T1-1_03</f>
+			<f>Itachi2_T1-1_04</f>
+			<f>Itachi2_T1-1_05</f>
+			<f>Itachi2_T1-1_06</f>
+			<f>Itachi2_T1-1_07</f>
+			<f>Itachi2_T1-1_08</f>
+			<f>Itachi2_T1-1_09</f>
+			<f>Itachi2_T1-1_10</f>
+			<f>Itachi2_T1-1_11</f>
+			<f>Itachi2_T1-1_12</f>
+			<f>Itachi2_T1-1_13</f>
+			<f>Itachi2_T1-1_14</f>
+			<f>Itachi2_T1-1_15</f>
+			<f>Itachi2_T1-1_16</f>
+			<f>Itachi2_T1-1_17</f>
+			<f>Itachi2_T1-1_18</f>
+			<f>Itachi2_T1-1_19</f>
+			<f>Itachi2_T1-1_20</f>
+			<f>Itachi2_T1-1_21</f>
+			<f>Itachi2_T1-1_22</f>
+			<f>Itachi2_T1-1_23</f>
+			<f>Itachi2_T1-1_24</f>
+			<f>Itachi2_T1-1_25</f>
+			<e type="setDelay">20</e>
+			<f>Itachi2_0_Move</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+
+</unit>

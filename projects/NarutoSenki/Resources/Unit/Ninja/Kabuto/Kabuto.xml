@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+ 	
+<!--
+"Dilarang mencuri atau memodifikasi sprite. Terima kasih
+(Please do not steal or modify the sprites. Thank you)."
+– Rifqi AF
+-->
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Kabuto</p>
+        <p type="attackValue">6500</p>
+        <p type="attackRangeX">26</p>
+        <p type="attackRangeY">81.5</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Kabuto_Idle_01</f>                                                                   	                                	                                                                       	                                        
+        <f>Kabuto_Idle_02</f>            	                                                                        	                                	                                                                       	                                                               
+        <f>Kabuto_Idle_03</f>                                                  	                                	                                                                       	                                                              	                                                            
+        <f>Kabuto_Idle_04</f>                                                               	                                	                                                                       	                                                           	                                                            
+        <f>Kabuto_Idle_05</f>                       	                                                                        	                                	                                                                       	                                                 	                                                           
+        <f>Kabuto_Idle_06</f>                   	                                                                        	                                	                                                                       	                                                                                                    
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Kabuto_Walk_01</f>
+        <f>Kabuto_Walk_02</f>
+        <f>Kabuto_Walk_03</f>
+        <f>Kabuto_Walk_04</f>
+        <f>Kabuto_Walk_05</f>
+        <f>Kabuto_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Kabuto_Hurt_01</f>
+        <f>Kabuto_Hurt_02</f>
+        <e type="setSound">Audio/Kabuto/Kabuto_hurt.ogg</e>        
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>Kabuto_AirHurt_01</f>
+         <f>Kabuto_AirHurt_02</f>         
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>Kabuto_KnockDown_01</f>
+          <e type="setDelay">60</e>          
+          <f>Kabuto_KnockDown_02</f>
+          <f>Kabuto_KnockDown_03</f>
+          <f>Kabuto_KnockDown_04</f>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>Kabuto_Float_01</f>
+          <e type="setDelay">10</e>
+          <f>Kabuto_Float_02</f>
+          <e type="setDelay">10</e>
+          <f>Kabuto_Float_03</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Kabuto_KnockDown_01</f>
+          <e type="setSound">Audio/Kabuto/Kabuto_dead.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">73.5</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">38</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+          <f>Kabuto_NAttack_01</f>
+          <f>Kabuto_NAttack_02</f>
+          <e type="setMove">8</e>
+          <f>Kabuto_NAttack_03</f>    
+          <e type="setSound">Audio/Effect/combo1.ogg</e>	
+          <e type="setAttackBox">n_hit</e>                           
+          <f>Kabuto_NAttack_04</f>
+          <f>Kabuto_NAttack_05</f>
+          <e type="setSound">Audio/Effect/combo2.ogg</e>      
+          <e type="setAttackBox">n_hit</e>                  
+          <f>Kabuto_NAttack_06</f>
+          <f>Kabuto_NAttack_07</f>
+          <f>Kabuto_NAttack_08</f>
+          <e type="setMove">16</e>
+          <f>Kabuto_NAttack_09</f>
+          <e type="setSound">Audio/Effect/combo3.ogg</e>                             
+          <e type="setSound">Audio/Kabuto/Kabuto_combo.ogg</e>         
+          <e type="setAttackBox">l_hit</e>                 
+          <f>Kabuto_NAttack_010</f>
+          <f>Kabuto_NAttack_011</f>          
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+	   <p type="attackType">stBuff</p>
+       <p type="attackValue">208</p>
+       <p type="attackRangeX">12.5</p>
+       <p type="attackRangeY">9.875</p>
+       <p type="cd">10</p>
+     </data>
+     <frame>
+        <f>Kabuto_Skill01_01</f>                                 
+        <f>Kabuto_Skill01_02</f>                                          
+        <f>Kabuto_Skill01_03</f>
+        <e type="setSound">Audio/Kabuto/Kabuto_skill01.ogg</e>                                                        
+        <f>Kabuto_Skill01_04</f>
+        <f>Kabuto_Skill01_03</f>        
+        <e type="setBuff">0</e>                                                                  
+     </frame>
+   </action>
+
+    <action name="skill02">
+        <data>
+		    <p type="attackType">cAttack</p>
+            <p type="attackValue">604</p>
+            <p type="attackRangeX">43</p>
+            <p type="attackRangeY">32.5</p>
+            <p type="cd">15</p>
+        </data>
+        <frame>
+            <f>Kabuto_Skill02_01</f>                                                   
+            <f>Kabuto_Skill02_02</f>    
+            <e type="setChargeB">64</e>                                        
+            <f>Kabuto_Skill02_03</f>
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>                                         
+            <e type="setSound">Audio/Kabuto/Kabuto_skill02.ogg</e>       
+            <e type="setAttackBox">o_hit</e>                                                                                       
+            <f>Kabuto_Skill02_04</f>      
+            <e type="setAttackBox">c_hit</e>                                                                                                   
+            <f>Kabuto_Skill02_05</f>                                                  
+        </frame>
+    </action>
+
+    <action name="skill03">
+        <data>
+			<p type="attackType">cAttack</p>
+            <p type="attackValue">373</p>
+            <p type="attackRangeX">107</p>
+            <p type="attackRangeY">79.5</p>
+            <p type="cd">25</p>
+        </data>
+        <frame>
+        <f>Kabuto_Skill03_01</f>                                      	        
+        <f>Kabuto_Skill03_02</f>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>       
+        <e type="setSound">Audio/Kabuto/Kabuto_skill03.ogg</e>                                            	    
+        <f>Kabuto_Skill03_03</f>
+        <e type="setSound">Audio/Kabuto/Kabuto_skill03_1.ogg</e>    
+        <e type="setAttackBox">c_hit</e>                                               	                                                                  
+        <f>Kabuto_Skill03_04</f>
+        <e type="setAttackBox">c_hit</e>                                             	                                                                            
+        <f>Kabuto_Skill03_05</f>
+        <e type="setAttackBox">c_hit</e>                                               	                                                                           
+        <f>Kabuto_Skill03_06</f>
+        <e type="setAttackBox">f_hit</e>                                            	                                                                              
+        <f>Kabuto_Skill03_07</f>
+        <e type="setAttackBox">c_hit</e>                                          	                                                                               
+        <f>Kabuto_Skill03_08</f>
+        <e type="setAttackBox">c_hit</e>                                              	                                                                                           	        
+        </frame>
+    </action>
+
+   <action name="skill04">
+     <data>
+       <p type="attackType">cBuff</p>
+       <p type="attackValue">296</p>
+       <p type="attackRangeX">28.5</p>
+       <p type="attackRangeY">45.5</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>     	
+      <f>Kabuto_Skill04_01</f>                                      	        
+      <f>Kabuto_Skill04_02</f>
+      <e type="setSound">Audio/Effect/ougis.ogg</e>   
+      <e type="setCommand">setInvincible</e>                                                        	                                                               	                                          	              
+      <f>Kabuto_Skill04_03</f>
+      <e type="setSound">Audio/Kabuto/Kabuto_skill04.ogg</e>              
+      <e type="setSound">Audio/Kabuto/Kabuto_skill04_1.ogg</e>                                             	                    
+      <f>Kabuto_Skill04_04</f>
+      <e type="setSound">Audio/Kabuto/Kabuto_skill04_2.ogg</e>   
+      <e type="setCommand">addHP</e>                                          	                                
+      <f>Kabuto_Skill04_05</f>                                        	              
+      <f>Kabuto_Skill04_06</f>                                        	              
+      <f>Kabuto_Skill04_07</f>       
+      <e type="setCommand">reInvincible</e>   
+     </frame>
+   </action>
+
+    <action name="skill05">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">378</p>
+       <p type="attackRangeX">49.5</p>
+       <p type="attackRangeY">45</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>          
+            <f>Kabuto_Skill05_01</f>                                            	                    
+            <f>Kabuto_Skill05_02</f>
+            <e type="setSound">Audio/Effect/ougis.ogg</e>       
+            <e type="setCommand">setInvincible</e>                                                                                                      	                                                                                     
+            <f>Kabuto_Skill05_03</f>           
+            <e type="setSound">Audio/Kabuto/Kabuto_skill05.ogg</e>    
+            <e type="setOugis">10</e>                                         	                                     	                                                                                      	                                                       
+            <f>Kabuto_Skill05_04</f>                                                                                                 
+            <e type="setCommand">findTarget</e>    
+            <e type="setCommand">setTransport</e>    
+            <!--
+            (1)
+            -->                               	                                                                                                                         
+            <f>Kabuto_Skill05_05</f>   
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                              
+            <f>Kabuto_Skill05_06</f>
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>                                                   	                                                                                                                                                                                           
+            <f>Kabuto_Skill05_07</f>     
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                                         
+            <f>Kabuto_Skill05_08</f>
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>   
+            <!--
+            (2)
+            -->                               	                                                                                                                         
+            <f>Kabuto_Skill05_05</f>   
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                              
+            <f>Kabuto_Skill05_06</f>
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>                                                   	                                                                                                                                                                                           
+            <f>Kabuto_Skill05_07</f>     
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                                         
+            <f>Kabuto_Skill05_08</f>
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>   
+            <!--
+            (3)
+            -->                               	                                                                                                                         
+            <f>Kabuto_Skill05_05</f>   
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                              
+            <f>Kabuto_Skill05_06</f>
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>                                                   	                                                                                                                                                                                           
+            <f>Kabuto_Skill05_07</f>     
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                                         
+            <f>Kabuto_Skill05_08</f>
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>    
+            <!--
+            (4)
+            -->                               	                                                                                                                         
+            <f>Kabuto_Skill05_05</f>   
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                              
+            <f>Kabuto_Skill05_06</f>
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>                                                   	                                                                                                                                                                                           
+            <f>Kabuto_Skill05_07</f>     
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                                         
+            <f>Kabuto_Skill05_08</f>
+            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
+            <e type="setAttackBox">c_hit</e>   
+            <!--
+            (5)
+            -->                               	                                                                                                                                                   
+            <f>Kabuto_Skill05_09</f>    
+            <e type="setAttackBox">o2_hit</e>                                                   	                                                                   
+            <e type="setDelay">120</e>                                                	                                                                                                                        	                                                                                                                                                                                       
+            <f>Kabuto_Skill05_010</f>
+            <e type="setSound">Audio/Effect/blade_damage.ogg</e>                
+            <e type="setAttackBox">c_hit</e>                                                   	                                                                                                                                         
+            <f>Kabuto_Skill05_011</f>
+            <e type="setAttackBox">c_hit</e>                                                	                                                                                                                                           
+            <f>Kabuto_Skill05_012</f> 
+            <e type="setAttackBox">c_hit</e>                                                    
+            <e type="setAttackBox">b_hit</e>                                                                                 
+            <f>Kabuto_Skill01_01</f>                                 
+            <f>Kabuto_Skill01_02</f>                                          
+            <f>Kabuto_Skill01_03</f>
+            <e type="setSound">Audio/Kabuto/Kabuto_skill05_1.ogg</e>                                                        
+            <f>Kabuto_Skill01_04</f>       
+            <f>Kabuto_Skill01_03</f>            
+            <e type="setCommand">reInvincible</e>
+            <!--
+            <f>Kabuto_Skill05_013</f>     	                                                                                                                                                      	                                                                   
+            <f>Kabuto_Skill05_014</f>   
+            <e type="setSound">Audio/Kabuto/Kabuto_skill05_2.ogg</e>                                               
+            <f>Kabuto_Skill05_015</f> 
+            <f>Kabuto_Skill05_014</f>  
+            <e type="setCommand">reInvincible</e>                     	                                                                                          
+            -->
+     </frame>
+   </action>
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+    <action name="skill10">
+
+    </action>
+   
+   
+</unit>

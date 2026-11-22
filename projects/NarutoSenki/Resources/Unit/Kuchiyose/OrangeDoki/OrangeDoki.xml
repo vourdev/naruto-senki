@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">OrangeDoki</p>
+			<p type="attackValue">20000</p>
+			<p type="attackRangeX">66</p>
+			<p type="attackRangeY">105</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>OrangeDoki_Idle_01</f>
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+			<f>OrangeDoki_Walk_01</f>
+			<e type="setDelay">10</e>
+            <f>OrangeDoki_Walk_02</f>
+            <e type="setDelay">10</e>
+            <f>OrangeDoki_Walk_03</f>
+            <e type="setDelay">10</e>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>OrangeDoki_Idle_01</f>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+			<f>OrangeDoki_Idle_01</f>
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+			<f>OrangeDoki_Idle_01</f>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+			<f>OrangeDoki_Idle_01</f>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>
+			<f>OrangeDoki_Idle_01</f>
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+	    	<e type="setChargeB">40</e>
+			<f>OrangeDoki_NAttack_01</f>
+            <e type="setDelay">10</e>
+            <f>OrangeDoki_NAttack_02</f>
+            <e type="setAttackBox">n_hit</e>
+            <e type="setDelay">10</e>
+            <f>OrangeDoki_NAttack_03</f>
+            <e type="setDelay">10</e>
+		</frame>
+	</action>
+
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">480</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+		<f>OrangeDoki_Skill01_01</f>
+        <e type="setSound">Audio/Effect/kuilei.ogg</e>
+        <f>OrangeDoki_Skill01_02</f>      
+        <f>OrangeDoki_Skill01_03</f>
+        <e type="setAttackBox">l_hit</e>
+        <f>OrangeDoki_Skill01_04</f>
+        <f>OrangeDoki_Skill01_05</f>
+        <e type="setAttackBox">l_hit</e>
+        <f>OrangeDoki_Skill01_06</f>
+        <f>OrangeDoki_Skill01_01</f>
+		</frame>
+	</action>
+
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1050</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+		<f>OrangeDoki_Skill02_01</f>
+        <e type="setSound">Audio/Effect/break_sound.ogg</e>
+        <f>OrangeDoki_Skill02_02</f>        
+        <f>OrangeDoki_Skill02_03</f>
+        <e type="setAttackBox">ac_hit</e>
+        <f>OrangeDoki_Skill02_04</f>
+        <f>OrangeDoki_Skill02_05</f>
+        <f>OrangeDoki_Skill02_06</f>
+        <f>OrangeDoki_Skill02_07</f>
+        <f>OrangeDoki_Skill02_08</f>
+        <f>OrangeDoki_Skill02_09</f>
+		</frame>
+	</action>
+
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+		</frame>
+	</action>
+
+	<action name="skill04">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+		</frame>
+	</action>
+
+	<action name="skill05">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+		</frame>
+	</action>
+
+</unit>

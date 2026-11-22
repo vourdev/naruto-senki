@@ -1,0 +1,197 @@
+#pragma once
+
+// Shinobi
+#include "Shinobi/Asuma.hpp"
+#include "Shinobi/Chiyo.hpp"
+#include "Shinobi/Choji.hpp"
+#include "Shinobi/Deidara.hpp"
+#include "Shinobi/Gaara.hpp"
+#include "Shinobi/Hidan.hpp"
+#include "Shinobi/Hinata.hpp"
+#include "Shinobi/Hiruzen.hpp"
+#include "Shinobi/Ino.hpp"
+#include "Shinobi/Itachi.hpp"
+#include "Shinobi/Jiraiya.hpp"
+#include "Shinobi/Jugo.hpp"
+#include "Shinobi/Kakashi.hpp"
+#include "Shinobi/Kakuzu.hpp"
+#include "Shinobi/Kankuro.hpp"
+#include "Shinobi/Karin.hpp"
+#include "Shinobi/Kiba.hpp"
+#include "Shinobi/Kimimaro.hpp"
+#include "Shinobi/Kisame.hpp"
+#include "Shinobi/Konan.hpp"
+#include "Shinobi/Lee.hpp"
+#include "Shinobi/Minato.hpp"
+// #include "Shinobi/Nagato.hpp"
+#include "Shinobi/Naruto.hpp"
+#include "Shinobi/Neji.hpp"
+#include "Shinobi/Orochimaru.hpp"
+#include "Shinobi/Pain.hpp"
+#include "Shinobi/Sai.hpp"
+#include "Shinobi/Sakura.hpp"
+#include "Shinobi/Sasuke.hpp"
+#include "Shinobi/Shikamaru.hpp"
+#include "Shinobi/Shino.hpp"
+#include "Shinobi/Suigetsu.hpp"
+#include "Shinobi/Tenten.hpp"
+#include "Shinobi/Tobi.hpp"
+#include "Shinobi/Tobirama.hpp"
+#include "Shinobi/Tsunade.hpp"
+#include "Shinobi/YugitoEdo.hpp"
+#include "Shinobi/MadaraUchiha.hpp"
+#include "Shinobi/Fuu.hpp"
+#include "Shinobi/Guy.hpp"
+#include "Shinobi/GenericShinobi.hpp"
+
+// Bunshin
+#include "Shinobi/Bunshin/NarutoClone.hpp"
+#include "Shinobi/Bunshin/SageNarutoClone.hpp"
+#include "Shinobi/Bunshin/RikudoNarutoClone.hpp"
+
+// Guardian
+// Han, Roshi
+#include "Guardian/Guardian.hpp"
+
+// Jutsu
+
+// Kuchiyose
+#include "Kuchiyose/Akamaru.hpp"
+#include "Kuchiyose/Centipede.hpp"
+#include "Kuchiyose/DogWall.hpp"
+#include "Kuchiyose/Karasu.hpp"
+#include "Kuchiyose/Kurama.hpp"
+#include "Kuchiyose/Mask.hpp"
+#include "Kuchiyose/Parents.hpp"
+#include "Kuchiyose/Sanshouuo.hpp"
+#include "Kuchiyose/Saso.hpp"
+#include "Kuchiyose/Slug.hpp"
+
+#define __begin__ if(0) {}
+#define is(var) else if (name == var)
+#define is_or(var1, var2) else if (name == var1 || name == var2)
+#define is_role(_Role) if (role == _Role)
+
+// TODO: Impl a default AI logic
+class DefaultAI : public Hero
+{
+	void perform() override
+	{
+	}
+};
+
+class Provider
+{
+public:
+	static Hero *create(const string &name, Role role, Group group)
+	{
+		Hero *ptr;
+
+		__begin__
+		is("Akamaru") 						ptr = new Akamaru();
+		is("Asuma") 						ptr = new Asuma();
+		is("Centipede") 					ptr = new Centipede();
+		is("Chiyo") 						ptr = new Chiyo();
+		is_or("Choji", "Choji2") 			ptr = new Choji();
+		is("Deidara") 						ptr = new Deidara();
+		is("DogWall") 						ptr = new DogWall();
+		is("Gaara") 						ptr = new Gaara();
+		is("Hidan") 						ptr = new Hidan();
+		is_or("Hinata", "HinataWar") 		ptr = new Hinata();
+		is("Hiruzen") 						ptr = new Hiruzen();
+		is("Ino") 							ptr = new Ino();
+		is("Itachi") 						ptr = new Itachi();
+		else if (name == "Jiraiya" || name == "SageJiraiya" || name == "JiraiyaSage") ptr = new Jiraiya();
+		is_or("Jugo", "Jugo2") 				ptr = new Jugo();
+		is("Kakashi") 						ptr = new Kakashi();
+		is("Kakuzu") 						ptr = new Kakuzu();
+		is("Kankuro") 						ptr = new Kankuro();
+		is("Karasu") 						ptr = new Karasu();
+		is("Karin") 						ptr = new Karin();
+		is("Kiba") 							ptr = new Kiba();
+		is_or("Kimimaro", "Kimimaro2") 		ptr = new Kimimaro();
+		is("Kisame") 						ptr = new Kisame();
+		is("Konan") 						ptr = new Konan();
+		is("Kurama") 						ptr = new Kurama();
+		else if (name == "Lee" || name == "RockLee") ptr = new Lee();
+		else if (name == "Guy") ptr = new Guy();
+		is("MaskFuton") 					ptr = new Mask();
+		is("MaskKaton") 					ptr = new Mask();
+		is("MaskRaiton") 					ptr = new Mask();
+		else if (name == "Minato" || name == "MinatoHokage" || name == "HokageMinato" || name == "MinatoEdoKcm") ptr = new Minato();
+		is_or("Naruto", "NarutoHarem") 		is_role(Role::Clone) ptr = new NarutoClone();		else ptr = new Naruto();
+		is_or("RikudoNaruto", "NarutoRikudo") is_role(Role::Clone) ptr = new RikudoNarutoClone(); else ptr = new Naruto();
+		is_or("SageNaruto", "NarutoSage") 	is_role(Role::Clone) ptr = new SageNarutoClone();	else ptr = new Naruto();
+		is("Neji") 							ptr = new Neji();
+		is("Orochimaru") 					ptr = new Orochimaru();
+		else if (name == "Pain" || name == "Nagato" || name == "DevaPath") ptr = new Pain();
+		is("AnimalPath") 					ptr = new AnimalPath();
+		is("AsuraPath") 					ptr = new AsuraPath();
+		is("NarakaPath") 					ptr = new NarakaPath();
+		is("PertaPath") 					ptr = new PertaPath();
+		is("HumanPath") 					ptr = new HumanPath();
+		is("Sai") 							ptr = new Sai();
+		is("Sakura") 						ptr = new Sakura();
+		is("Sanshouuo") 					ptr = new Sanshouuo();
+		is("Saso") 							ptr = new Saso();
+		else if (name == "Sasuke" || name == "ImmortalSasuke" || name == "SasukeImmortal" || name == "SasukeRinnegan") ptr = new Sasuke();
+		is("Shikamaru") 					ptr = new Shikamaru();
+		is("Shino") 						ptr = new Shino();
+		is("Slug") 							ptr = new Slug();
+		is("Suigetsu") 						ptr = new Suigetsu();
+		is("Tenten") 						ptr = new Tenten();
+		is("Tobi") 							ptr = new Tobi();
+		is("Tobirama") 						ptr = new Tobirama();
+		is("Tsunade") 						ptr = new Tsunade();
+		is_or("Roshi", "Han")				ptr = new Guardian();
+		is("Sasori") 						ptr = new Kankuro();
+		is("Temari") 						ptr = new Tenten();
+		is("Fuu") 							ptr = new Fuu();
+		is("Tayuya") 						ptr = new Ino();
+		is("Jirobo") 						ptr = new Choji();
+		is("Shizune") 						ptr = new Sakura();
+		is("Rin") 							ptr = new Sakura();
+		is("MadaraMusou") 					ptr = new Sasuke();
+		is("YugitoEdo") 					ptr = new YugitoEdo();
+		// v1.27 server characters
+		is("Anko")							ptr = new GenericShinobi();
+		is("Kabuto")						ptr = new GenericShinobi();
+		is("Kurenai")						ptr = new GenericShinobi();
+		// 5 Kage pack: reuse the class whose unit XML the sprite pack was authored against
+		is("Hashirama")						ptr = new Jugo();
+		is("SageHashirama")					ptr = new Kimimaro();
+		is("Mei")							ptr = new Neji();
+		is("Onoki")							ptr = new Konan();
+		is("Ay")							ptr = new GenericShinobi(); // Lee class locks skill3 until Hachimon
+		else if (name == "MadaraUchiha" || name == "MadaraSixPaths" || name == "ETMadara") ptr = new MadaraUchiha();
+		is("Yagura") 						ptr = new DefaultAI();
+		is("ObitoUnmask") 					ptr = new Tobi();
+		is("Toneri") 						ptr = new DefaultAI();
+		is_or("Zetsu", "Zetsu1") 			ptr = new Deidara();
+		else								ptr = new DefaultAI();
+
+		if (!ptr)
+		{
+			CCLOG("Not found character [ %s ]", name.c_str());
+			return nullptr;
+		}
+
+		if (ptr->init())
+		{
+			ptr->setID(name, role, group);
+			ptr->autorelease();
+		}
+		else
+		{
+			CCLOG("Set character %s not found", name.c_str());
+			delete ptr;
+			ptr = nullptr;
+		}
+		return ptr;
+	}
+};
+
+#undef __begin__
+#undef is
+#undef is_or
+#undef is_role

@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Tayuya</p>
+        <p type="attackValue">5000</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">71</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Tayuya_Idle_01</f>
+        <f>Tayuya_Idle_02</f>
+        <f>Tayuya_Idle_03</f>
+        <f>Tayuya_Idle_04</f>
+        <f>Tayuya_Idle_01</f>
+        <f>Tayuya_Idle_02</f>
+        <f>Tayuya_Idle_03</f>
+        <f>Tayuya_Idle_04</f>
+        <f>Tayuya_Idle_01</f>
+        <f>Tayuya_Idle_02</f>
+        <f>Tayuya_Idle_03</f>
+        <f>Tayuya_Idle_04</f>
+        <f>Tayuya_Idle_01</f>
+        <f>Tayuya_Idle_02</f>
+        <f>Tayuya_Idle_03</f>
+        <f>Tayuya_Idle_04</f>
+        <f>Tayuya_Idle_01</f>
+        <f>Tayuya_Idle_02</f>
+        <f>Tayuya_Idle_03</f>
+        <f>Tayuya_Idle_04</f>
+        <f>Tayuya_Idle_01</f>
+        <f>Tayuya_Idle_02</f>
+        <f>Tayuya_Idle_03</f>
+        <f>Tayuya_Idle_04</f>
+        <e type="setRandomSound">Audio/Tayuya/Tayuya_idle.ogg,Tayuya_idle_1.ogg,Tayuya_idle_2.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Tayuya_Walk_01</f>
+        <f>Tayuya_Walk_02</f>
+        <f>Tayuya_Walk_03</f>
+        <f>Tayuya_Walk_04</f>
+        <f>Tayuya_Walk_05</f>
+        <f>Tayuya_Walk_06</f>
+        <f>Tayuya_Walk_01</f>
+        <f>Tayuya_Walk_02</f>
+        <f>Tayuya_Walk_03</f>
+        <f>Tayuya_Walk_04</f>
+        <f>Tayuya_Walk_05</f>
+        <f>Tayuya_Walk_06</f>
+        <f>Tayuya_Walk_01</f>
+        <f>Tayuya_Walk_02</f>
+        <f>Tayuya_Walk_03</f>
+        <f>Tayuya_Walk_04</f>
+        <f>Tayuya_Walk_05</f>
+        <f>Tayuya_Walk_06</f>
+        <e type="setRandomSound">Audio/Tayuya/Tayuya_walk.ogg,Tayuya_walk_1.ogg,Tayuya_walk_2.ogg</e>
+        <f>Tayuya_Walk_01</f>
+        <f>Tayuya_Walk_02</f>
+        <f>Tayuya_Walk_03</f>
+        <f>Tayuya_Walk_04</f>
+        <f>Tayuya_Walk_05</f>
+        <f>Tayuya_Walk_06</f>
+        <f>Tayuya_Walk_01</f>
+        <f>Tayuya_Walk_02</f>
+        <f>Tayuya_Walk_03</f>
+        <f>Tayuya_Walk_04</f>
+        <f>Tayuya_Walk_05</f>
+        <f>Tayuya_Walk_06</f>
+        <f>Tayuya_Walk_01</f>
+        <f>Tayuya_Walk_02</f>
+        <f>Tayuya_Walk_03</f>
+        <f>Tayuya_Walk_04</f>
+        <f>Tayuya_Walk_05</f>
+        <f>Tayuya_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Tayuya_Hurt_01</f>
+        <f>Tayuya_Hurt_02</f>
+        <e type="setSound">Audio/Tayuya/Tayuya_hurt.ogg</e>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>Tayuya_AirHurt_01</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>Tayuya_KnockDown_01</f>
+          <f>Tayuya_KnockDown_02</f>
+          <e type="setDelay">10</e>
+          <f>Tayuya_KnockDown_03</f>
+          <e type="setDelay">60</e>
+          <f>Tayuya_KnockDown_04</f>
+          <f>Tayuya_KnockDown_05</f>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>Tayuya_Float_01</f>
+          <e type="setDelay">10</e>
+          <f>Tayuya_Float_02</f>
+          <e type="setDelay">10</e>
+          <f>Tayuya_Float_03</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Tayuya_KnockDown_01</f>
+          <f>Tayuya_KnockDown_02</f>
+          <f>Tayuya_KnockDown_03</f>
+          <e type="setRandomSound">Audio/Tayuya/Tayuya_death.ogg,Tayuya_death_1.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">80</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">16</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>Tayuya_NAttack_01</f>
+        <f>Tayuya_NAttack_02</f>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
+        <e type="setDelay">5</e>
+        <f>Tayuya_NAttack_03</f>
+        <f>Tayuya_NAttack_04</f>
+        <f>Tayuya_NAttack_05</f>
+        <e type="setMove">8</e>
+        <f>Tayuya_NAttack_06</f>
+        <e type="setDelay">3</e>
+        <f>Tayuya_NAttack_07</f>
+        <e type="setSound">Audio/Effect/combo2.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Tayuya_NAttack_08</f>
+        <e type="setSound">Audio/Tayuya/Tayuya_combo.ogg</e>
+        <f>Tayuya_NAttack_09</f>
+        <e type="setDelay">10</e>
+        <f>Tayuya_NAttack_10</f>
+        <e type="setSound">Audio/Effect/combo3.ogg</e>
+        <e type="setAttackBox">bl_hit</e>
+        <e type="setMove">16</e>
+        <f>Tayuya_NAttack_11</f>
+      </frame>
+    </action>
+
+    <action name="skill01">
+        <data>
+		    <p type="attackType">cBuff</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">10</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Tayuya/Tayuya_skill1.ogg</e>
+            <f>Tayuya_Skill02_01</f>
+            <f>Tayuya_Skill02_02</f>
+            <e type="setSkillEffect">Kujiyose</e>        
+            <e type="setDelay">10</e>
+            <e type="setBuff">17</e>
+            <e type="setClone">0</e>
+            <f>Tayuya_Skill03_01</f>
+        </frame>
+    </action>
+
+<action name="skill02">
+     <data>
+	   <p type="attackType">cBuff</p>
+       <p type="attackValue">0</p>
+       <p type="attackRangeX">0</p>
+       <p type="attackRangeY">10</p>
+       <p type="cd">15</p>
+     </data>
+     <frame>
+     <e type="setSound">Audio/Tayuya/Tayuya_skill2.ogg</e>
+       <e type="setDelay">10</e>
+       <f>Tayuya_Skill01_01</f>
+       <e type="setDelay">10</e>
+       <f>Tayuya_Skill01_02</f>
+       <e type="setDelay">6</e>
+       <e type="setBuff">18</e>
+     </frame>
+   </action>
+   
+    <action name="skill03">
+        <data>
+			<p type="attackType">SkillChoice</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">15</p>
+            <p type="cd">25</p>
+        </data>
+        <frame>
+            <e type="setSkill">3</e>
+        </frame>
+    </action>
+
+   <action name="skill04">
+     <data>
+       <p type="attackType">oAttack</p>
+       <p type="attackValue">310</p>
+       <p type="attackRangeX">64</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>
+        <e type="setSound">Audio/Tayuya/Tayuya_skill4.ogg</e>
+        <e type="setSound">Audio/Tayuya/genjutsu_effect.ogg</e>
+
+        <f>Tayuya_Skill04_07</f>
+        <e type="setAttackBox">ac_hit</e>
+        <f>Tayuya_Skill04_08</f>
+        <e type="setAttackBox">ac_hit</e>
+        <f>Tayuya_Skill04_09</f>
+        <f>Tayuya_Skill04_10</f>
+        <e type="setAttackBox">fb_hit</e>
+        <f>Tayuya_Skill04_11</f>
+        <f>Tayuya_Skill04_07</f>
+
+        <e type="setDelay">10</e>
+        <e type="setAttackBox">ac_hit</e>
+        <f>Tayuya_Skill04_08</f>
+        <e type="setAttackBox">ac_hit</e>
+        <f>Tayuya_Skill04_09</f>       
+        <f>Tayuya_Skill04_10</f>
+        <e type="setAttackBox">fb_hit</e>
+        <f>Tayuya_Skill04_11</f>
+        <e type="setAttackBox">fb_hit</e>
+        <f>Tayuya_Skill04_10</f>
+        <e type="setAttackBox">ac_hit</e>
+        <f>Tayuya_Skill04_09</f>
+
+     </frame>
+   </action>
+
+    <action name="skill05">
+        
+        <data>
+        <p type="attackType">aAttack</p>
+        <p type="attackValue">300</p>
+        <p type="attackRangeX">16</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">1</p>
+        </data>
+        <frame>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
+        <e type="setSound">Audio/Tayuya/genjutsu_effect.ogg</e>
+        <f>Tayuya_Skill05_01</f>
+        <e type="setDelay">10</e>
+        <f>Tayuya_Skill05_02</f>
+        <e type="setAttackBox">ac_hit</e>
+        <e type="setDelay">10</e>
+        <f>Tayuya_Skill05_03</f>
+        <e type="setDelay">10</e>
+        <e type="setAttackBox">o_hit</e> 
+        <f>Tayuya_Skill05_04</f>
+        <e type="setAttackBox">ac_hit</e> 
+        <e type="setDelay">10</e>
+        <f>Tayuya_Skill05_05</f>
+
+        <e type="setDelay">10</e>
+        <e type="setAttackBox">ac_hit</e> 
+        <f>Tayuya_Skill05_06</f>
+        <e type="setAttackBox">ac_hit</e>
+        <f>Tayuya_Skill05_07</f>
+
+        <e type="setAttackBox">ac_hit</e> 
+        <f>Tayuya_Skill05_08</f>
+        <f>Tayuya_Skill05_09</f>
+        <f>Tayuya_Skill05_10</f>
+        <e type="setOugis">10</e>
+        <f>Tayuya_Skill05_11</f>
+        <f>Tayuya_Skill05_12</f>
+        <f>Tayuya_Skill05_13</f>
+        <e type="setDelay">10</e>
+        <e type="setAttackBox">ac_hit</e> 
+        <f>Tayuya_Skill05_14</f>
+        <e type="setDelay">10</e> 
+        <e type="setAttackBox">a_hit</e> 
+        <e type="setRandomSound">Audio/Tayuya/Tayuya_skill5.ogg,Tayuya_skill5_1.ogg</e>
+        <f>Tayuya_Skill05_16</f>
+        <f>Tayuya_Skill05_17</f>
+        <e type="setDelay">10</e>
+        <e type="setAttackBox">o2_hit</e> 
+        <f>Tayuya_Skill05_18</f>
+        <e type="setDelay">10</e>
+        <e type="setAttackBox">o_hit</e> 
+        <f>Tayuya_Skill05_19</f>
+        <e type="setDelay">10</e>
+        <f>Tayuya_Skill05_20</f>
+        <e type="setAttackBox">o_hit</e> 
+        <f>Tayuya_Skill05_21</f>
+<e type="setAttackBox">o_hit</e> 
+        <f>Tayuya_Skill05_22</f>
+<e type="setAttackBox">o2_hit</e> 
+        <f>Tayuya_Skill05_23</f>
+        <f>Tayuya_Skill05_24</f>
+<e type="setAttackBox">o2_hit</e> 
+        <f>Tayuya_Skill05_25</f>
+<e type="setAttackBox">ac_hit</e> 
+        <f>Tayuya_Skill05_26</f>
+        <e type="setDelay">10</e>
+        <e type="setCommand">reInvincible</e>
+         </frame>
+    </action>
+    <action name="skill06">
+            <data>
+			<p type="attackType">Summon</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">15</p>
+            <p type="cd">15</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Tayuya/Tayuya_skill3.ogg</e>
+            <f>Tayuya_Skill02_01</f>
+            <f>Tayuya_Skill02_02</f>
+            <e type="setSkillEffect">Kujiyose</e>        
+            <e type="setDelay">10</e>
+            <e type="setMonAttack">2</e>
+            <f>Tayuya_Skill03_01</f>
+            </frame>
+	    </action>
+	    
+	<action name="skill07">
+            <data>
+			<p type="attackType">Summon</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">15</p>
+            <p type="cd">15</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Tayuya/Tayuya_skill3_1.ogg</e>
+            <f>Tayuya_Skill02_01</f>
+            <f>Tayuya_Skill02_02</f>
+            <e type="setSkillEffect">Kujiyose</e>        
+            <e type="setDelay">10</e>
+            <e type="setMon">GreenDoki</e>
+            <f>Tayuya_Skill03_01</f>
+            </frame>
+	    </action>
+	    
+	<action name="skill08">
+            <data>
+			<p type="attackType">Summon</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">15</p>
+            <p type="cd">15</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Tayuya/Tayuya_skill3_2.ogg</e>
+            <f>Tayuya_Skill02_01</f>
+            <f>Tayuya_Skill02_02</f>
+            <e type="setSkillEffect">Kujiyose</e>        
+            <e type="setDelay">10</e>
+            <e type="setMon">RedDoki</e>
+            <f>Tayuya_Skill03_01</f>
+            </frame>
+	    </action>
+	    
+	<action name="skill09">
+            <data>
+			<p type="attackType">Summon</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">15</p>
+            <p type="cd">10</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Tayuya/Tayuya_skill3.ogg</e>
+            <e type="setMonAttack">1</e>
+            </frame>
+	    </action>
+	    
+	<action name="skill10">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+		    <f>Tayuya_Skill03_01</f>
+            <f>Tayuya_Skill03_01</f>
+            <f>Tayuya_Skill03_01</f>
+            <f>Tayuya_Skill03_01</f>
+            <e type="setSound">Audio/Tayuya/Attack02.ogg</e>
+            <f>Tayuya_Skill03_01</f>
+            <e type="setMon">OtoWave</e>
+             <f>Tayuya_Skill03_01</f>
+            <f>Tayuya_Skill03_01</f>
+            <f>Tayuya_Skill03_01</f>
+            <f>Tayuya_Skill03_01</f>
+            <e type="setSound">Audio/Tayuya/Attack01.ogg</e>
+            <f>Tayuya_Skill03_01</f>
+            <e type="setMon">OtoWave</e>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">200</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+		</frame>
+    </action>
+   
+   
+</unit>

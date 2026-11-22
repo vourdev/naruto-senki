@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">WhiteBlade</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>White_Idle_01</f>
+			<f>White_Idle_02</f>
+			<f>White_Idle_03</f>
+			<f>White_Idle_04</f>
+			<f>White_Idle_04</f>
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+			<f>White_Walk_01</f>
+			<f>White_Walk_02</f>
+			<f>White_Walk_03</f>
+			<f>White_Walk_04</f>
+			<f>White_Walk_05</f>
+			<f>White_Walk_06</f>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">360</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+		    <f>White_Idle_02</f>
+			<e type="setCommand">findTarget</e>
+  <e type="setCommand">setTransport</e>
+            <e type="setSkillEffect">smk</e>
+            <f>White_Skill01_01</f>
+			<e type="setJump">true</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setDSound">Audio/Effect/kong.ogg</e>
+			<f>White_Skill01_01</f>
+			<f>White_Skill01_02</f>
+			<f>White_Skill01_02</f>
+			<f>White_Skill01_02</f>
+			<e type="setSkillEffect">smk</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

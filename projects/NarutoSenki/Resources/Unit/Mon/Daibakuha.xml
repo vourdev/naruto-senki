@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+<action name="Idle">
+<data>
+<p type="attackType">Daibakuha</p>
+<p type="attackValue">0</p>
+<p type="attackRangeX">51</p>
+<p type="attackRangeY">11</p>
+<p type="cd">224</p>
+</data>
+<frame>
+<f>Itachi_Idle</f>
+</frame>
+</action>
+
+<action name="Walk">
+<frame>
+<f>Itachi2_C2_1_01</f>
+<e type="setMove">5</e>
+<f>Itachi2_C2_1_02</f>
+<e type="setMove">5</e>
+<f>Itachi2_C2_1_03</f>
+<e type="setMove">5</e>
+<f>Itachi2_C2_1_04</f>
+<e type="setMove">5</e>
+<f>Itachi2_C2_1_05</f>
+<e type="setMove">5</e>
+<f>Itachi2_C2_1_06</f>
+<e type="setMove">5</e>
+</frame>
+</action>
+
+<action name="Hurt">
+<frame>
+</frame>
+</action>
+
+<action name="AirHurt">
+<frame>
+
+</frame>
+</action>
+
+<action name="KnockDown">
+<frame>
+</frame>
+</action>
+
+<action name="Float">
+<frame>
+</frame>
+</action>
+
+<action name="Dead">
+<frame>
+<f>Itachi2_C2_1_01</f>
+</frame>
+</action>
+
+<action name="nAttack">
+<data>
+<p type="attackType">aAttack</p>
+<p type="attackValue">120</p>
+<p type="attackRangeX">50</p>
+<p type="attackRangeY">32</p>
+<p type="cd">0</p>
+</data>
+<frame>
+<f>Itachi2_C2_2_01</f>
+<f>Itachi2_C2_2_02</f>
+<e type="setSound">Audio/Itachi/Effect/skill1_2.ogg</e>
+<e type="setAttackBox">f_hit</e>
+<f>Itachi2_C2_2_03</f>
+<f>Itachi2_C2_2_04</f>
+<f>Itachi2_C2_2_05</f>
+<f>Itachi2_C2_2_06</f>
+<f>Itachi2_C2_2_07</f>
+<e type="setSound">Audio/Itachi/Itachi2_skill1_2.ogg</e>
+<f>Itachi2_C2_2_08</f>
+<f>Itachi2_C2_2_09</f>
+<e type="setSound">Audio/Itachi/Effect/skill1_3.ogg</e>
+<e type="setAttackBox">c_hit</e>
+<f>Itachi2_C2_2_10</f>
+<e type="setAttackBox">a_hit</e>
+<f>Itachi2_C2_2_11</f>
+<e type="setAttackBox">a_hit</e>
+<f>Itachi2_C2_2_12</f>
+<f>Itachi2_C2_2_13</f>
+<e type="setDetonation">0</e>
+</frame>
+</action>
+
+</unit>

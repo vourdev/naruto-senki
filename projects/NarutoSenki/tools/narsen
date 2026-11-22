@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Runner for the NARSEN CLI tool with symlink resolution.
+
+SOURCE="${BASH_SOURCE[0]}"
+while [ -h "$SOURCE" ]; do
+    DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+    SOURCE="$(readlink "$SOURCE")"
+    [[ $SOURCE != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+SCRIPT_DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+PYTHON_SCRIPT="$SCRIPT_DIR/narsen.py"
+
+if [ -x "/opt/homebrew/opt/python@3.14/bin/python3.14" ]; then
+    exec "/opt/homebrew/opt/python@3.14/bin/python3.14" "$PYTHON_SCRIPT" "$@"
+elif command -v python3 >/dev/null 2>&1; then
+    exec python3 "$PYTHON_SCRIPT" "$@"
+else
+    echo "[NARSEN_ERR] Python 3 not found." >&2
+    exit 1
+fi

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">音效预加载</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">11</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>未知帧数</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>未知帧数</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">60</p>
+        <p type="attackRangeX">78</p>
+        <p type="attackRangeY">10</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <e type="setSound">Audio/柱间/仙人态5.ogg</e>
+        <e type="setSound">Audio/柱间/仙人态4_2.ogg</e>
+        <e type="setSound">Audio/柱间/仙人态4_1.ogg</e>
+        <e type="setSound">Audio/柱间/仙人态4.ogg</e>
+        <e type="setSound">Audio/柱间/仙人态3.ogg</e>
+        <e type="setSound">Audio/柱间/仙人态2.ogg</e>
+        <e type="setSound">Audio/柱间/仙人态1_2.ogg</e>
+        <e type="setSound">Audio/柱间/仙人态1_1.ogg</e>
+        <e type="setSound">Audio/柱间/仙人态1.ogg</e>
+        <e type="setSound">Audio/柱间/明神门1.ogg</e>
+        <e type="setSound">Audio/柱间/明神门.ogg</e>
+        <e type="setSound">Audio/柱间/常态4_1.ogg</e>
+        <e type="setSound">Audio/柱间/常态4.ogg</e>
+        <e type="setSound">Audio/柱间/常态3_1.ogg</e>
+        <e type="setSound">Audio/柱间/常态3.ogg</e>
+        <e type="setSound">Audio/柱间/常态2.ogg</e>
+        <e type="setSound">Audio/柱间/常态1.ogg</e>
+        <e type="setSound">Audio/柱间/普攻.ogg</e>
+        <e type="setSound">Audio/柱间/受击.ogg</e>
+        <e type="setSound">Audio/柱间/阵亡.ogg</e>
+        <f>未知帧数</f>
+        <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">FudonSRK</p>
+        <p type="attackValue">2000</p>
+        <p type="attackRangeX">117</p>
+        <p type="attackRangeY">111</p>
+        <p type="cd">900</p>
+      </data>
+      <frame>
+        <f>BijuDama_Move_01</f>
+        <e type="setDelay">-8</e>    
+        <e type="setMove">60</e>
+        <f>BijuDama_Move_02</f>
+        <e type="setDelay">-8</e>    
+        <e type="setMove">60</e>
+        <f>BijuDama_Move_03</f>
+        <e type="setDelay">-8</e>    
+        <e type="setMove">60</e>
+        <f>BijuDama_Move_04</f>
+        <e type="setDelay">-8</e>    
+        <e type="setMove">60</e>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+       <frame>
+       <f>BijuDama_Move_01</f>
+       <f>BijuDama_Move_02</f>
+       <f>BijuDama_Move_03</f>
+       <f>BijuDama_Move_04</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+       <f>BijuDama_Attack_14</f>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">300</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+
+       
+ <f>BijuDama_Attack_01</f>
+          <e type="setAttackBox">c_hit</e>
+       <f>BijuDama_Attack_02</f>
+          <e type="setAttackBox">c_hit</e>
+ <f>BijuDama_Attack_03</f>
+          <e type="setAttackBox">c_hit</e>
+       <f>BijuDama_Attack_04</f>
+          <e type="setAttackBox">c_hit</e>
+ <f>BijuDama_Attack_05</f>
+          <e type="setAttackBox">c_hit</e>
+       <f>BijuDama_Attack_06</f>
+          <e type="setAttackBox">c_hit</e>
+ <f>BijuDama_Attack_07</f>
+          <e type="setAttackBox">c_hit</e>
+       <f>BijuDama_Attack_08</f>
+          <e type="setAttackBox">c_hit</e>
+ <f>BijuDama_Attack_09</f>
+          <e type="setAttackBox">c_hit</e>
+       <f>BijuDama_Attack_10</f>
+          <e type="setAttackBox">c_hit</e>
+ <f>BijuDama_Attack_11</f>
+          <e type="setAttackBox">c_hit</e>
+       <f>BijuDama_Attack_12</f>
+          <e type="setAttackBox">c_hit</e>
+ <f>BijuDama_Attack_13</f>
+       <f>BijuDama_Attack_14</f>
+        <e type="setAttackBox">c_hit</e>
+        <e type="setAttackBox">c_hit</e>
+        <e type="setAttackBox">c_hit</e>
+        <e type="setAttackBox">b_hit</e>
+        <e type="setAttackBox">c_hit</e>
+      <e type="setDetonation">0</e>
+       
+    </frame>
+    </action>
+
+</unit>

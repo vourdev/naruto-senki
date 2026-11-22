@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">BloodMoon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">29</p>
+			<p type="attackRangeY">15</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>	
+			<f>Itachi2_0_Move</f>		
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+			<f>Itachi2_0_Move</f>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>		
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">142</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+		    <f>Itachi2_T1-0_01</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setSound">Audio/Itachi/Effect/skill4_1.ogg</e>
+		<f>Itachi2_T1-0_02</f>
+			<e type="setDelay">-1.5</e>
+		<f>Itachi2_T1-0_03</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

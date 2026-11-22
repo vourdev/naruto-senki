@@ -1,0 +1,105 @@
+#
+# https://game.naruto.re
+#
+
+name = 'KonohaNinja'
+sex = 1
+hp = 1500
+hpBar.y = 80
+speed = 224
+
+[Idle]
+frame = [
+	'KonohaNinja_Idle_01',
+]
+
+[Walk]
+frame = [
+	'KonohaNinja_Walk_01',
+	'KonohaNinja_Walk_02',
+	'KonohaNinja_Walk_03',
+	'KonohaNinja_Walk_04',
+	'KonohaNinja_Walk_05',
+	'KonohaNinja_Walk_06',
+]
+
+[Hurt]
+frame = [
+	'setMove = 32',
+	'KonohaNinja_Hurt_01',
+	'KonohaNinja_Hurt_02',
+]
+
+[AirHurt]
+frame = [
+	'KonohaNinja_AirHurt_01',
+]
+
+[Knockdown]
+frame = [
+	'KonohaNinja_Knockdown_01',
+	'setDelay = 10',
+	'KonohaNinja_Knockdown_02',
+	'setDelay = 60',
+]
+
+[Float]
+frame = [
+	'KonohaNinja_Float_01',
+	'setDelay = 10',
+]
+
+[Dead]
+frame = [
+	'KonohaNinja_Knockdown_01',
+	'KonohaNinja_Knockdown_02',
+]
+
+[NAttack]
+type = 'nAttack'
+value = 60
+rangeX = 0
+rangeY = 16
+frame = [
+	'KonohaNinja_NAttack_01',
+	'KonohaNinja_NAttack_02',
+	'setMove = 8',
+	'KonohaNinja_NAttack_03',
+	# 'setSound = /a',
+	'setAtk = n_hit',
+	'setDelay = 10',
+]
+
+[Skill01]
+type = 'cAttack'
+value = 60
+rangeX = 64
+rangeY = 32
+cd = 5
+frame = [
+	'KonohaNinja_NAttack_03',
+	'setAtk = l_hit',
+	'KonohaNinja_NAttack_04',
+]
+
+[Skill02]
+type = 'cAttack'
+value = 90
+rangeX = 64
+rangeY = 32
+cd = 10
+frame = [
+	'KonohaNinja_Skill01_01',
+	'KonohaNinja_Skill01_02',
+	'setAtk = a_hit',
+	'KonohaNinja_Skill01_03',
+	'KonohaNinja_Skill01_04',
+	'setAtk = a_hit',
+	'KonohaNinja_Skill01_05',
+	'KonohaNinja_Skill01_06',
+	'setAtk = a_hit',
+	'KonohaNinja_Skill01_07',
+	'KonohaNinja_Skill01_08',
+	'setAtk = a_hit',
+	'KonohaNinja_Skill01_09',
+]

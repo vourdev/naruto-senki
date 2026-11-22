@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Anko</p>
+        <p type="attackValue">5500</p>
+        <p type="attackRangeX">48</p>
+        <p type="attackRangeY">76</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Anko_Idle_01</f>
+        <f>Anko_Idle_02</f>
+        <f>Anko_Idle_03</f>
+        <f>Anko_Idle_04</f>
+      </frame>
+    </action>
+    <action name="Walk">
+      <frame>
+        <f>Anko_Walk_01</f>
+        <f>Anko_Walk_02</f>
+        <f>Anko_Walk_03</f>
+        <f>Anko_Walk_04</f>
+        <f>Anko_Walk_05</f>
+        <f>Anko_Walk_06</f>
+      </frame>
+    </action>
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Anko_Hurt_01</f>
+        <e type="setSound">Audio/Anko/Anko_Hurt.ogg</e>
+        <f>Anko_Hurt_02</f>
+        <e type="setSound">Audio/Anko/Anko_Hurt.ogg</e>
+      </frame>
+    </action>
+   <action name="AirHurt">
+     <frame>
+         <f>Anko_AirHurt_01</f>
+     </frame>
+   </action>
+   <action name="KnockDown">
+      <frame>
+          <f>Anko_KnockDown_01</f>
+          <f>Anko_KnockDown_02</f>
+          <e type="setDelay">10</e>
+          <f>Anko_KnockDown_03</f>
+          <e type="setDelay">60</e>
+          <f>Anko_KnockDown_04</f>
+          <f>Anko_KnockDown_05</f>
+          <f>Anko_KnockDown_06</f>
+      </frame>
+    </action>
+    <action name="Float">
+      <frame>
+          <f>Anko_Float_01</f>
+          <e type="setDelay">10</e>
+          <f>Anko_Float_02</f>
+          <e type="setDelay">10</e>
+          <f>Anko_Float_03</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Anko_KnockDown_01</f>
+          <f>Anko_KnockDown_02</f>
+          <f>Anko_KnockDown_03</f>
+          <e type="setSound">Audio/Anko/Anko_Hurt.ogg</e>
+      </frame>
+    </action>
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">80</p>
+        <p type="attackRangeX">14</p>
+        <p type="attackRangeY">18</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>Anko_NAttack_01</f>
+        <f>Anko_NAttack_02</f>
+        <f>Anko_NAttack_03</f>
+        <e type="setSound">Audio/Anko/Anko_NAttack.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+          <e type="setDelay">10</e>
+        <f>Anko_NAttack_04</f>
+        <f>Anko_NAttack_05</f>
+        <e type="setAttackBox">n_hit</e>
+        <f>Anko_NAttack_06</f>
+          <e type="setDelay">10</e>
+        <e type="setSound">Audio/Anko/EffectCombo1.ogg</e>
+        <f>Anko_NAttack_07</f>
+        <f>Anko_NAttack_08</f>
+        <f>Anko_NAttack_09</f>
+        <e type="setAttackBox">l_hit</e>
+        <e type="setMove">12</e>
+        <e type="setSound">Audio/Anko/EffectCombo2.ogg</e>
+          <e type="setDelay">10</e>
+        <f>Anko_NAttack_08</f>
+      </frame>
+    </action>
+   <action name="skill01">
+     <data>
+	   <p type="attackType">cAttack</p>
+       <p type="attackValue">300</p>
+       <p type="attackRangeX">-67</p>
+       <p type="attackRangeY">35</p>
+       <p type="cd">10</p>
+      <p type="combatPoint">1240</p>
+     </data>
+     <frame>
+         <f>Anko_Skill01_01</f>
+         <f>Anko_Skill01_02</f>
+         <f>Anko_Skill01_03</f>
+         <f>Anko_Skill01_04</f>
+         <f>Anko_Skill01_05</f>
+         <e type="setSound">Audio/Anko/EffectCombo2.ogg</e>
+         <e type="setAttackBox">o_hit</e>
+         <e type="setAttackBox">b_hit</e>
+         <f>Anko_Skill01_06</f>
+         <f>Anko_Skill01_07</f>
+         <f>Anko_Skill01_08</f>
+          <e type="setDelay">3</e>
+         <f>Anko_Skill01_09</f>
+          <e type="setDelay">3</e>
+         <e type="setSound">Audio/Anko/EffectSkill4.ogg</e>
+         <e type="setAttackBox">b_hit</e>
+         <f>Anko_Skill01_10</f>
+          <e type="setDelay">3</e>
+         <e type="setAttackBox">ac_hit</e>
+         <f>Anko_Skill01_11</f>
+          <e type="setDelay">3</e>
+         <e type="setAttackBox">ac_hit</e>
+         <f>Anko_Skill01_12</f>
+          <e type="setDelay">3</e>
+     </frame>
+   </action>
+    <action name="skill02">
+        <data>
+		    <p type="attackType">cAttack</p>
+            <p type="attackValue">265</p>
+            <p type="attackRangeX">18</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">15</p>
+      <p type="combatPoint">1840</p>
+        </data>
+        <frame>
+            <f>Anko_Skill02_01</f>
+            <e type="setSound">Audio/Anko/EffectCombo1.ogg</e>
+            <f>Anko_Skill02_02</f>
+            <f>Anko_Skill02_03</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setSound">Audio/Anko/Anko_Skill01.ogg</e>
+            <f>Anko_Skill02_04</f>
+            <e type="setSound">Audio/Anko/Ular.ogg</e>
+            <f>Anko_Skill02_05</f>
+            <e type="setAttackBox">o2_hit</e>
+            <f>Anko_Skill02_06</f>
+            <f>Anko_Skill02_07</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Anko_Skill02_08</f>
+            <f>Anko_Skill02_09</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Anko_Skill02_10</f>
+            <f>Anko_Skill02_11</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>Anko_Skill02_12</f>
+            <f>Anko_Skill02_13</f>
+            <e type="setAttackBox">ab_hit</e>
+            <e type="setSound">Audio/Anko/Knockdown.ogg</e>
+            <f>Anko_Skill02_14</f>
+            <e type="setAttackBox">ab_hit</e>
+            <f>Anko_Skill02_15</f>
+            <f>Anko_Skill02_16</f>
+            <e type="setAttackBox">o_hit</e>
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+			<p type="attackType">cAttack</p>
+            <p type="attackValue">417</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">25</p>
+      <p type="combatPoint">2040</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Anko/Anko_Skill03.ogg</e>
+            <f>Anko_Skill03_01</f>
+            <f>Anko_Skill03_02</f>
+            <f>Anko_Skill03_03</f>
+            <f>Anko_Skill03_04</f>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setSound">Audio/Anko/katon.ogg</e>
+            <e type="setSound">Audio/Effect/goukakyu.ogg</e>
+            <f>Anko_Skill03_05</f>
+            <f>Anko_Skill03_06</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>Anko_Skill03_07</f>
+            <f>Anko_Skill03_08</f>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setSound">Audio/Anko/katon2.ogg</e>
+            <f>Anko_Skill03_09</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>Anko_Skill03_10</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>Anko_Skill03_11</f>
+        </frame>
+    </action>
+   <action name="skill04">
+     <data>
+       <p type="attackType">cAttack</p>
+       <p type="attackValue">650</p>
+       <p type="attackRangeX">50</p>
+       <p type="attackRangeY">56</p>
+       <p type="cd">1</p>
+      <p type="combatPoint">4040</p>
+     </data>
+     <frame>    
+        <f>Anko_Skill04_01</f>
+         <f>Anko_Skill04_02</f>
+         <f>Anko_Skill04_03</f>
+         <e type="setSound">Audio/Anko/Bunshin.ogg</e>
+         <e type="setSound">Audio/Anko/EffectOugis.ogg</e>
+         <e type="setAttackBox">o_hit</e>
+         <f>Anko_Skill04_04</f>
+         <f>Anko_Skill04_05</f>
+         <f>Anko_Skill04_06</f>
+         <f>Anko_Skill04_07</f>
+         <f>Anko_Skill04_08</f>
+         <e type="setSound">Audio/Anko/Ular.ogg</e>
+         <f>Anko_Skill04_09</f>
+         <e type="setSound">Audio/Anko/EffectSkill1.ogg</e>
+         <e type="setAttackBox">ab_hit</e>
+         <f>Anko_Skill04_10</f>
+         <e type="setAttackBox">o_hit</e>
+         <f>Anko_Skill04_11</f>
+         <e type="setAttackBox">l_hit</e>
+         <f>Anko_Skill04_12</f>
+         <e type="setAttackBox">l_hit</e>
+         <f>Anko_Skill04_13</f>
+         <e type="setSound">Audio/Anko/Knockdown.ogg</e>
+         <e type="setAttackBox">o_hit</e>
+         <f>Anko_Skill04_14</f>
+        <e type="setCommand">reInvincible</e>
+     </frame>
+   </action>
+   <action name="skill05">
+        <data>
+        <p type="attackType">cAttack</p>
+        <p type="attackValue">800</p>
+        <p type="attackRangeX">30</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">1</p>
+      <p type="combatPoint">6040</p>
+        </data>
+        <frame>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
+        <f>Anko_Skill05_01</f>
+         <e type="setAttackBox">f_hit</e>
+        <e type="setCommand">setInvincible</e>
+        <f>Anko_Skill05_02</f><e type="setCommand">setInvincible</e>
+      
+         <e type="setAttackBox">l_hit</e>
+        <f>Anko_Skill05_03</f>
+        <e type="setSound">Audio/Anko/Bunshin.ogg</e>
+        <e type="setSound">Audio/Anko/EffectOugis.ogg</e>
+         <e type="setAttackBox">o_hit</e>
+        <f>Anko_Skill05_04</f>
+        <f>Anko_Skill05_05</f>
+        <f>Anko_Skill05_06</f>
+        <f>Anko_Skill05_07</f>
+         <e type="setAttackBox">l_hit</e>
+        <e type="setOugis">10</e>
+         <e type="setAttackBox">l_hit</e>
+        <f>Anko_Skill05_08</f>
+        <f>Anko_Skill05_09</f>
+        <f>Anko_Skill05_10</f>
+        <e type="setAttackBox">l_hit</e>
+        <f>Anko_Skill05_11</f>
+        <e type="setAttackBox">l_hit</e>
+        <e type="setSound">Audio/Anko/katon.ogg</e>
+        <f>Anko_Skill05_12</f>
+        <e type="setSound">Audio/Anko/katon2.ogg</e>
+        <e type="setAttackBox">c_hit</e>
+        <f>Anko_Skill05_13</f>
+        <f>Anko_Skill05_14</f>
+        <e type="setAttackBox">ac_hit</e>
+        <f>Anko_Skill05_15</f>
+        <f>Anko_Skill05_16</f>
+        <e type="setAttackBox">c_hit</e>
+        <f>Anko_Skill05_17</f>
+        <f>Anko_Skill05_18</f>
+        <e type="setSound">Audio/Anko/Bunshin.ogg</e>
+         <e type="setSound">Audio/Anko/EffectOugis.ogg</e>
+        <e type="setAttackBox">ac_hit</e>
+        <f>Anko_Skill05_19</f>
+        <f>Anko_Skill05_20</f>
+        <f>Anko_Skill05_21</f>
+        <f>Anko_Skill05_22</f>
+        <e type="setAttackBox">l_hit</e>
+        <e type="setCommand">reInvincible</e>
+        <f>Anko_Skill05_23</f>  
+    </frame>
+    </action>
+</unit>

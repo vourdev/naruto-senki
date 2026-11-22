@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">音效预加载</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">11</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>未知帧数</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>未知帧数</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">60</p>
+        <p type="attackRangeX">78</p>
+        <p type="attackRangeY">10</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+          <e type="setSound">Audio/Effect/baiyan.ogg</e>
+          <e type="setSound">Audio/Effect/blade.ogg</e>
+          <e type="setSound">Audio/Effect/blade_damage.ogg</e>
+          <e type="setSound">Audio/Effect/blade_damage2.ogg</e>
+          <e type="setSound">Audio/Effect/blade_damage3.ogg</e>
+          <e type="setSound">Audio/Effect/blade_damage4.ogg</e>
+          <e type="setSound">Audio/Effect/blade_damage5.ogg</e>
+          <e type="setSound">Audio/Effect/blade_damage6.ogg</e>
+          <e type="setSound">Audio/Effect/blade_damage7.ogg</e>
+          <e type="setSound">Audio/Effect/blade_damage8.ogg</e>
+          <e type="setSound">Audio/Effect/blade_damage9.ogg</e>
+          <e type="setSound">Audio/Effect/blade_damage10.ogg</e>
+          <e type="setSound">Audio/Effect/blade_damage11.ogg</e>
+          <e type="setSound">Audio/Effect/bom.ogg</e>
+          <e type="setSound">Audio/Effect/bom2.ogg</e>
+          <e type="setSound">Audio/Effect/bom3.ogg</e>
+          <e type="setSound">Audio/Effect/bom4.ogg</e>
+          <e type="setSound">Audio/Effect/break_sound.ogg</e>
+          <e type="setSound">Audio/Effect/break_sound2.ogg</e>
+          <e type="setSound">Audio/Effect/break_sound3.ogg</e>
+          <e type="setSound">Audio/Effect/combo1.ogg</e>
+          <e type="setSound">Audio/Effect/combo2.ogg</e>
+          <e type="setSound">Audio/Effect/combo3.ogg</e>
+          <e type="setSound">Audio/Effect/damage_a.ogg</e>
+          <e type="setSound">Audio/Effect/damage_b.ogg</e>
+          <e type="setSound">Audio/Effect/damage_c.ogg</e>
+          <e type="setSound">Audio/Effect/damage_h.ogg</e>
+          <e type="setSound">Audio/Effect/damage_haken.ogg</e>
+          <e type="setSound">Audio/Effect/damage_i.ogg</e>
+          <e type="setSound">Audio/Effect/damage_k.ogg</e>
+          <e type="setSound">Audio/Effect/damage_l.ogg</e>
+          <e type="setSound">Audio/Effect/damage_o.ogg</e>
+          <e type="setSound">Audio/Effect/damage_o2.ogg</e>
+          <e type="setSound">Audio/Effect/damage_rasen.ogg</e>
+          <e type="setSound">Audio/Effect/dash_effect.ogg</e>
+          <e type="setSound">Audio/Effect/fudon_effect.ogg</e>
+          <e type="setSound">Audio/Effect/goukakyu.ogg</e>
+          <e type="setSound">Audio/Effect/hiraishin_effect.ogg</e>
+          <e type="setSound">Audio/Effect/hiraishin_effect2.ogg</e>
+          <e type="setSound">Audio/Effect/kara.ogg</e>
+          <e type="setSound">Audio/Effect/kong.ogg</e>
+          <e type="setSound">Audio/Effect/kuilei.ogg</e>
+          <e type="setSound">Audio/Effect/kuroari.ogg</e>
+          <e type="setSound">Audio/Effect/kuwu.ogg</e>
+          <e type="setSound">Audio/Effect/o2_damage.ogg</e>
+          <e type="setSound">Audio/Effect/ougis.ogg</e>
+          <e type="setSound">Audio/Effect/ougis2.ogg</e>
+          <e type="setSound">Audio/Effect/ougis3.ogg</e>
+          <e type="setSound">Audio/Effect/poof.ogg</e>
+          <e type="setSound">Audio/Effect/poof2.ogg</e>
+          <e type="setSound">Audio/Effect/pup.ogg</e>
+          <e type="setSound">Audio/Effect/rasen.ogg</e>
+          <e type="setSound">Audio/Effect/rush.ogg</e>
+          <e type="setSound">Audio/Effect/Shenwei.ogg</e>
+          <e type="setSound">Audio/Effect/Shenwei2.ogg</e>
+          <e type="setSound">Audio/Effect/srg.ogg</e>
+          <e type="setSound">Audio/Effect/srg2.ogg</e>
+          <e type="setSound">Audio/Effect/srg3.ogg</e>
+          <e type="setSound">Audio/Effect/srg4.ogg</e>
+          <e type="setSound">Audio/Effect/SRK.ogg</e>
+          <e type="setSound">Audio/Effect/stick_damage.ogg</e>
+          <e type="setSound">Audio/Effect/Suan.ogg</e>
+          <e type="setSound">Audio/Effect/suiryudan.ogg</e>
+          <e type="setSound">Audio/Effect/suzou_effect.ogg</e>
+          <e type="setSound">Audio/Effect/thunder_effect.ogg</e>
+          <e type="setSound">Audio/Effect/water_effect.ogg</e>
+          <e type="setSound">Audio/Effect/weishoupao.ogg</e>
+          <e type="setSound">Audio/Effect/Weishouyu.ogg</e>
+          <e type="setSound">Audio/Effect/地.ogg</e>
+          <e type="setSound">Audio/Effect/火.ogg</e>
+          <e type="setSound">Audio/Effect/雷.ogg</e>
+          <e type="setSound">Audio/Effect/树1.ogg</e>
+          <e type="setSound">Audio/Effect/树2.ogg</e>
+          <e type="setSound">Audio/Effect/跳跃.ogg</e>
+          <e type="setSound">Audio/Effect/跳跃2.ogg</e>
+          <e type="setSound">Audio/Effect/尾兽玉.ogg</e>
+          <f>未知帧数</f>
+          <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

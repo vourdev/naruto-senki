@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Orochimaru2</p>
+        <p type="attackValue">6000</p>
+        <p type="attackRangeX">55</p>
+        <p type="attackRangeY">80</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Orochimaru2_Idle_01</f>
+        <f>Orochimaru2_Idle_02</f>
+        <f>Orochimaru2_Idle_03</f>
+        <f>Orochimaru2_Idle_04</f>
+        <f>Orochimaru2_Idle_05</f>
+        <f>Orochimaru2_Idle_06</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Orochimaru2_Walk_01</f>
+        <f>Orochimaru2_Walk_02</f>
+        <f>Orochimaru2_Walk_03</f>
+        <f>Orochimaru2_Walk_04</f>
+        <f>Orochimaru2_Walk_05</f>
+        <f>Orochimaru2_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Orochimaru2_Hurt_01</f>
+        <f>Orochimaru2_Hurt_02</f>
+        <e type="setSound">Audio/Orochimaru/Orochimaru2_hurt.ogg</e>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>Orochimaru2_AirHurt_01</f>
+         <f>Orochimaru2_AirHurt_02</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>Orochimaru2_KnockDown_01</f>
+          <e type="setDelay">10</e>
+          <f>Orochimaru2_KnockDown_02</f>
+          <f>Orochimaru2_KnockDown_03</f>
+          <e type="setDelay">60</e>
+          <f>Orochimaru2_KnockDown_03</f>
+          <f>Orochimaru2_KnockDown_04</f>
+          <f>Orochimaru2_KnockDown_05</f>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>Orochimaru2_Float_01</f>
+          <e type="setDelay">10</e>
+          <f>Orochimaru2_Float_02</f>
+          <e type="setDelay">10</e>
+          <f>Orochimaru2_Float_03</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Orochimaru2_KnockDown_01</f>
+          <f>Orochimaru2_KnockDown_02</f>
+          <f>Orochimaru2_KnockDown_03</f>
+          <e type="setSound">Audio/Orochimaru/Orochimaru2_dead.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">90</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">16</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>Orochimaru2_NAttack_01</f>
+        <f>Orochimaru2_NAttack_02</f>
+        <f>Orochimaru2_NAttack_03</f>
+        <f>Orochimaru2_NAttack_04</f>
+        <e type="setMove">18</e>
+        <f>Orochimaru2_NAttack_05</f>
+        <e type="setAttackBox">n_hit</e>
+        <f>Orochimaru2_NAttack_06</f>
+        <e type="setSound">Audio/Effect/combo2.ogg</e>
+        <f>Orochimaru2_NAttack_07</f>
+        <f>Orochimaru2_NAttack_08</f>
+        <e type="setMove">28</e>
+        <f>Orochimaru2_NAttack_09</f>
+        <f>Orochimaru2_NAttack_10</f>
+        <e type="setSound">Audio/Orochimaru/Orochimaru_combo.ogg</e>
+        <e type="setMove">28</e>
+        <e type="setAttackBox">l_hit</e>
+        <f>Orochimaru2_NAttack_11</f>
+        <e type="setSound">Audio/Effect/whoosh.ogg</e>
+        <f>Orochimaru2_NAttack_11</f>
+        <f>Orochimaru2_NAttack_12</f>
+        <f>Orochimaru2_NAttack_13</f>
+        <f>Orochimaru2_NAttack_14</f>
+        <f>Orochimaru2_NAttack_15</f>
+        <e type="setMove">28</e>
+        <e type="setSound">Audio/Orochimaru/Orochimaru2_combo.ogg</e> 
+        <e type="setSound">Audio/Effect/sword.ogg</e>
+        <f>Orochimaru2_NAttack_16</f>     
+        <f>Orochimaru2_NAttack_17</f>
+        <e type="setAttackBox">l_hit</e>
+        <e type="setAttackBox">l_hit</e>
+        <f>Orochimaru2_NAttack_18</f>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+	   <p type="attackType">cAttack</p>
+       <p type="attackValue">240</p>
+       <p type="attackRangeX">10</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">10</p>
+     </data>
+     <frame>
+        <f>Orochimaru2_Skill01_01</f>
+        <e type="setSound">Audio/Orochimaru/Orochimaru2_skill1.ogg</e>
+        <f>Orochimaru2_Skill01_02</f>
+        <f>Orochimaru2_Skill01_03</f>
+        <f>Orochimaru2_Skill01_04</f>
+              <e type="setSound">Audio/Effect/damage_l.ogg</e>
+        <f>Orochimaru2_Skill01_05</f>
+        <e type="setAttackBox">o2_hit</e>
+        <f>Orochimaru2_Skill01_06</f>
+        <e type="setAttackBox">bl_hit</e>
+              <e type="setSound">Audio/Effect/damage_l.ogg</e>
+        <f>Orochimaru2_Skill01_07</f>
+        <e type="setAttackBox">bl_hit</e>
+        <f>Orochimaru2_Skill01_08</f>
+        <e type="setAttackBox">bl_hit</e>
+              <e type="setSound">Audio/Effect/damage_l.ogg</e>
+        <f>Orochimaru2_Skill01_09</f>
+        <e type="setAttackBox">bl_hit</e>
+        <f>Orochimaru2_Skill01_10</f>
+        <f>Orochimaru2_Skill01_11</f>
+        <f>Orochimaru2_Skill01_12</f>
+
+     </frame>
+   </action>
+
+    <action name="skill02">
+        <data>
+		    <p type="attackType">cAttack</p>
+            <p type="attackValue">250</p>
+            <p type="attackRangeX">10</p>
+            <p type="attackRangeY">42</p>
+            <p type="cd">15</p>
+        </data>
+        <frame>
+            <e type="setCommand">setInvincible</e>
+            <f>Orochimaru2_Skill02_01</f>
+            <e type="setSound">Audio/Orochimaru/Orochimaru2_skill2.ogg</e>
+            <f>Orochimaru2_Skill02_02</f>
+            <e type="setSound">Audio/Effect/jump.ogg</e>
+            <f>Orochimaru2_Skill02_03</f> 
+            <e type="setMove">35</e>
+            <f>Orochimaru2_Skill02_04</f>
+            <e type="setAttackBox">o_hit</e>
+            <e type="setMove">35</e>
+            <f>Orochimaru2_Skill02_05</f>
+            <e type="setAttackBox">o_hit</e>
+            <e type="setMove">25</e>
+            <f>Orochimaru2_Skill02_06</f>
+            <e type="setSound">Audio/Orochimaru/Orochimaru2_skill2_1.ogg</e> 
+            <f>Orochimaru2_Skill02_07</f>
+            <e type="setAttackBox">b_hit</e>
+            <e type="setChargeB">60</e>
+            <e type="setCommand">reInvincible</e>
+            <f>Orochimaru2_Skill02_08</f>
+            <f>Orochimaru2_Skill02_09</f>
+            <e type="setSound">Audio/Effect/wind_slash2.ogg</e>
+            <e type="setChargeB">60</e>
+            <f>Orochimaru2_Skill02_10</f>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setDSound">Audio/Effect/blade_damage2.ogg</e>
+            <f>Orochimaru2_Skill02_11</f>
+            <e type="setChargeB">80</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Orochimaru2_Skill02_12</f>
+            <e type="setChargeB">80</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Orochimaru2_Skill02_14</f>
+            <e type="setChargeB">80</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setDSound">Audio/Effect/blade_damage2.ogg</e>
+            <f>Orochimaru2_Skill02_11</f>
+            <e type="setChargeB">80</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Orochimaru2_Skill02_12</f>
+            <e type="setChargeB">80</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Orochimaru2_Skill02_14</f>
+            <e type="setChargeB">80</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setDSound">Audio/Effect/blade_damage2.ogg</e>
+            <f>Orochimaru2_Skill02_11</f>
+            <e type="setChargeB">80</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Orochimaru2_Skill02_12</f>
+            <e type="setChargeB">80</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Orochimaru2_Skill02_14</f>
+            <e type="setChargeB">80</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Orochimaru2_Skill02_15</f>
+            <f>Orochimaru2_Skill02_07</f>
+        </frame>
+    </action>
+
+    <action name="skill03">
+        <data>
+			<p type="attackType">cAttack</p>
+			<p type="buffType">GroupPoison</p>
+            <p type="attackValue">400</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">32</p>
+            <p type="buffcd">3</p>
+            <p type="cd">25</p>
+        </data>
+        <frame>
+            <e type="setBuff">300</e>
+            <f>Orochimaru2_Skill03_01</f>
+            <e type="setSound">Audio/Orochimaru/Orochimaru2_skill3.ogg</e>
+            <e type="setSound">Audio/Effect/slash2.ogg</e>
+            <f>Orochimaru2_Skill03_02</f>
+            <f>Orochimaru2_Skill03_03</f>
+            <e type="setAttackBox">o_hit</e>
+            <f>Orochimaru2_Skill03_04</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>Orochimaru2_Skill03_05</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>Orochimaru2_Skill03_05</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>Orochimaru2_Skill03_06</f>
+            <e type="setAttackBox">buff_hit</e>
+            <f>Orochimaru2_Skill03_07</f>
+            <e type="setSound">Audio/Orochimaru/Orochimaru_skill3_1.ogg</e>
+            <f>Orochimaru2_Skill03_08</f>
+            <f>Orochimaru2_Skill03_09</f>
+            <f>Orochimaru2_Skill03_10</f>
+        </frame>
+    </action>
+
+    <action name="skill04">
+        <data>
+        <p type="attackType">cAttack</p>
+        <p type="attackValue">1000</p>
+        <p type="attackRangeX">12</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">1</p>
+        </data>
+         <frame>
+          <e type="setSound">Audio/Effect/ougis.ogg</e>
+          <f>Orochimaru2_Skill05_01</f>
+          <f>Orochimaru2_Skill05_02</f>
+          <e type="setSound">Audio/Effect/slash.ogg</e>
+          <f>Orochimaru2_Skill05_03</f>
+          <e type="setAttackBox">f_hit</e>
+        <e type="setCommand">setInvincible</e>
+        <f>Orochimaru2_Skill05_04</f>
+        <f>Orochimaru2_Skill05_05</f>
+        <f>Orochimaru2_Skill05_07</f>
+        <f>Orochimaru2_Skill05_11</f>       
+        <f>Orochimaru2_Skill05_13</f>
+        <f>Orochimaru2_Skill05_15</f>
+        <f>Orochimaru2_Skill05_17</f>
+        <f>Orochimaru2_Skill05_19</f>
+        <e type="setSound">Audio/Orochimaru/Orochimaru2_skill4.ogg</e>
+        <e type="setClone">0</e>
+        <e type="setSound">Audio/Effect/poof.ogg</e>  
+        <e type="setDelay">50</e>
+        <e type="setClone">1</e>
+        <e type="setSound">Audio/Effect/poof.ogg</e>  
+        <e type="setDelay">50</e>
+        <e type="setClone">2</e>
+        <e type="setSound">Audio/Effect/poof.ogg</e>  
+        <e type="setDelay">20</e>
+        <f>Orochimaru2_Skill05_20</f>
+        <f>Orochimaru2_Skill05_21</f>
+
+        <e type="setDelay">50</e>
+        <e type="setCommand">reInvincible</e>
+      </frame>
+    </action>
+    
+    <action name="skill05">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">680</p>
+       <p type="attackRangeX">0</p>
+       <p type="attackRangeY">40</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>
+          <e type="setSound">Audio/Effect/ougis.ogg</e>
+          <f>Orochimaru2_Skill04_01</f>
+          <e type="setSound">Audio/Orochimaru/Orochimaru2_skill5.ogg</e>
+          <f>Orochimaru2_Skill04_03</f>
+          <e type="setOugis">10</e>
+          <f>Orochimaru2_Skill04_05</f>
+          <e type="setSound">Audio/Effect/hebi.ogg</e>  
+          <f>Orochimaru2_Skill04_07</f>
+          <f>Orochimaru2_Skill04_08</f>
+          <e type="setAttackBox">c_hit</e>
+          <f>Orochimaru2_Skill04_09</f>
+          <f>Orochimaru2_Skill04_10</f>
+          <e type="setAttackBox">c_hit</e>
+          <f>Orochimaru2_Skill04_11</f>
+          <f>Orochimaru2_Skill04_12</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Orochimaru2_Skill04_13</f>
+          <e type="setAttackBox">ac_hit</e>
+        <e type="setCommand">setInvincible</e>
+          <f>Orochimaru2_Skill04_14</f>
+          <e type="setCommand">addHP</e>
+          <f>Orochimaru2_Skill04_15</f>
+          <e type="setSound">Audio/Effect/hebi_attack.ogg</e>
+          <f>Orochimaru2_Skill04_16</f>
+          <e type="setSound">Audio/Effect/break_sound2.ogg</e>
+          <f>Orochimaru2_Skill04_17</f>
+          <e type="setAttackBox">b_hit</e>
+          <f>Orochimaru2_Skill04_18</f>
+          <f>Orochimaru2_Skill04_19</f>
+          <e type="setAttackBox">b_hit</e>
+          <f>Orochimaru2_Skill04_20</f>
+          <e type="setSound">Audio/Effect/break_sound.ogg</e>
+          <f>Orochimaru2_Skill04_21</f>
+          <e type="setAttackBox">c_hit</e>
+          <e type="setSound">Audio/Effect/damage_l.ogg</e>
+          <f>Orochimaru2_Skill04_22</f>
+          <f>Orochimaru2_Skill04_23</f>
+          <e type="setAttackBox">c_hit</e>
+          <f>Orochimaru2_Skill04_24</f>
+          <f>Orochimaru2_Skill04_25</f>
+          <e type="setAttackBox">c_hit</e>
+          <f>Orochimaru2_Skill04_26</f>
+        <e type="setCommand">reInvincible</e>
+          <f>Orochimaru2_Skill04_27</f>
+          <f>Orochimaru2_Skill04_28</f>
+     </frame>
+   </action>
+   
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+   
+</unit>

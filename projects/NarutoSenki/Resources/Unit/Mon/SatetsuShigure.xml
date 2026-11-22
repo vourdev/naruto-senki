@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">SatetsuShigure</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">11</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>SatetsuShigure_Move_01</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+          <f>SatetsuShigure_Move_01</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>SatetsuShigure_Move_01</f>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">1200</p>
+        <p type="attackRangeX">16</p>
+        <p type="attackRangeY">32</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+            <f>SatetsuShigure_Move_01</f>
+            <e type="setMove">54</e>
+            <f>SatetsuShigure_Move_02</f>
+            <f>SatetsuShigure_Move_03</f>
+          <e type="setAttackBox">sl_hit</e>  
+         <e type="setDSound">Audio/Effect/needle2.ogg</e>
+         <f>SatetsuShigure_Move_04</f>
+         <e type="setDelay">30</e> 
+            <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">Hirudora</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">57</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">480</p>
+		</data>
+		<frame>
+			<f>Hirudora_Move_01</f>
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+			<f>Hirudora_Move_01</f>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1080</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>		
+	    	<f>Hirudora_Attack_01</f>
+			<e type="setSound">Audio/Effect/bom.ogg</e>
+			<f>Hirudora_Attack_02</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setShake">8,1.2</e>
+			<f>Hirudora_Attack_03</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Hirudora_Attack_04</f>		
+			<e type="setAttackBox">c_hit</e>		
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">620</p>
+			<p type="attackRangeX">-10</p>
+			<p type="attackRangeY">50</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+		    <e type="setChargeB">80</e>
+	    	<f>Hirudora_Move_01</f>
+	        <e type="setSound">Audio/Effect/roar.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">70</e>
+	        <f>Hirudora_Move_01</f>	    
+	        <e type="setDelay">-5</e>    
+	        <e type="setChargeB">60</e>
+	        <f>Hirudora_Move_01</f>
+	        <e type="setDelay">-5</e>
+	        <e type="setChargeB">50</e>
+	        <f>Hirudora_Move_02</f>	
+	        <e type="setChargeB">40</e>
+	        <f>Hirudora_Move_03</f>
+	        <e type="setAttackBox">o_hit</e>
+	        <e type="setChargeB">30</e>
+	        <f>Hirudora_Move_01</f>	
+	        <e type="setChargeB">20</e>
+	        <f>Hirudora_Move_02</f>	
+	        <e type="setChargeB">10</e>
+	        <f>Hirudora_Move_03</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+
+</unit>

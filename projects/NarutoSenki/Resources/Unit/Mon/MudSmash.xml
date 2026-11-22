@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+   
+    <action name="Idle">
+        <data>
+            <p type="attackType">MudSmash</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">51</p>
+            <p type="attackRangeY">11</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>breakfloor01</f>
+        </frame>
+    </action>
+   
+    <action name="Walk">
+        <frame>
+            <f>breakfloor01</f>
+        </frame>
+    </action>
+   
+    <action name="Hurt">
+        <frame>
+        </frame>
+    </action>
+   
+    <action name="AirHurt">
+        <frame>
+        </frame>
+    </action>
+   
+    <action name="KnockDown">
+        <frame>
+        </frame>
+    </action>
+   
+    <action name="Float">
+        <frame>
+        </frame>
+    </action>
+   
+    <action name="Dead">
+        <frame>
+            <f>breakfloor01</f>
+        </frame>
+    </action>
+   
+    <action name="nAttack">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">660</p>
+            <p type="attackRangeX">16</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Effect/break_sound.ogg</e>
+            <f>breakfloor01</f>
+            <f>breakfloor02</f>
+            <f>breakfloor03</f>
+            <f>breakfloor04</f>
+            <f>breakfloor05</f>
+            <f>breakfloor06</f>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+
+</unit>

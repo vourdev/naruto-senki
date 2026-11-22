@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">MeiHasan</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">11</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Hasan_01</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+          <f>Hasan_01</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Hasan_01</f>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">200</p>
+        <p type="attackRangeX">35</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>Hasan_01</f>
+        <f>Hasan_02</f>
+        <f>Hasan_03</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_04</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_04</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_04</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_04</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_04</f>
+        <e type="setDelay">10</e>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_04</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_04</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_04</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_04</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_04</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_04</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_05</f>
+<e type="setAttackBox">f_hit</e>
+        <e type="setSound">Audio/Effect/bom.ogg</e>
+        <f>Hasan_06</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_07</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_08</f>
+<e type="setAttackBox">ac_hit</e>
+        <f>Hasan_09</f>
+        <f>Hasan_10</f>
+         <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

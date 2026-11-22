@@ -1,0 +1,163 @@
+#
+# https://game.naruto.re
+#
+
+deps = [
+	'Ninja/MadaraMusou/TengaiShinsei1',
+	'Ninja/MadaraMusou/TengaiShinsei2',
+	'Ninja/MadaraMusou/TengaiShinsei3',
+	'Ninja/MadaraMusou/TengaiShinsei4',
+	'Ninja/MadaraMusou/TengaiShinsei5',
+	'Ninja/MadaraMusou/TengaiShinsei6',
+	'Ninja/MadaraMusou/TengaiShinsei7',
+]
+
+name = 'MadaraMusou'
+sex = 1
+hp = 9999
+hpBar.y = 80
+offset.z = 27
+speed = 0
+defense = 5000
+isArmored = true
+
+[Idle]
+frame = [
+	'MadaraMusou_Idle_01',
+	'MadaraMusou_Idle_02',
+	'MadaraMusou_Idle_03',
+]
+
+[Walk]
+frame = [
+	'MadaraMusou_Idle_01',
+]
+
+[Hurt]
+frame = [
+	'MadaraMusou_Idle_01',
+]
+
+[AirHurt]
+frame = [
+	'MadaraMusou_Idle_01',
+]
+
+[Knockdown]
+frame = [
+	'MadaraMusou_Idle_01',
+]
+
+[Float]
+frame = [
+	'MadaraMusou_Idle_01',
+]
+
+[Dead]
+frame = [
+	'MadaraMusou_Idle_01',
+]
+
+[NAttack]
+type = 'nAttack'
+value = 1000
+rangeX = 160
+rangeY = 64
+frame = [
+	'MadaraMusou_NAttack_01',
+	'setDelay = 20',
+	'MadaraMusou_NAttack_02',
+	'MadaraMusou_NAttack_03',
+	'setSound = Sound/MadaraMusou/Susano.ogg',
+	'setAtk = c_hit',
+	'setDelay = 20',
+	'MadaraMusou_NAttack_04',
+	'setAtk = c_hit',
+	'setDelay = 20',
+]
+
+[Skill01]
+type = 'cAttack'
+value = 560
+rangeX = 64
+rangeY = 48
+combatPoint = 2000
+frame = [
+	'setBuff = 1',
+	'setSound = /ougis',
+	'MadaraMusou_Skill01_01',
+	'setDelay = 20',
+	'setSound = Sound/MadaraMusou/MadaraMusou_skill1.ogg',
+	'MadaraMusou_Skill01_02',
+	'setSound = Sound/MadaraMusou/Susano.ogg',
+	'MadaraMusou_Skill01_03',
+	'setProjectile = SusanoWaveChop',
+	'MadaraMusou_Skill01_04',
+	'setDelay = 20',
+]
+
+[Skill02]
+type = 'aAttack'
+value = 1560
+rangeX = 256
+rangeY = 128
+combatPoint = 3000
+frame = [
+	'setBuff = 2',
+	'setSound = /ougis',
+	'MadaraMusou_Skill02_01',
+	'setDelay = 20',
+	'setSound = Sound/MadaraMusou/MadaraMusou_skill2.ogg',
+	'MadaraMusou_Skill02_02',
+	'MadaraMusou_Skill02_03',
+	'setSound = Sound/MadaraMusou/Susano.ogg',
+	'setSound = Sound/MadaraMusou/Susano.ogg',
+	'setSound = Sound/MadaraMusou/Susano.ogg',
+	'setSound = Sound/MadaraMusou/Susano.ogg',
+	'setAtk = c_hit!',
+	'MadaraMusou_Skill02_04',
+	'setAtk = c_hit!',
+	'setDelay = 30',
+]
+
+[Skill03]
+type = 'Summon'
+combatPoint = 99999
+frame = [
+	'setBuff = 3',
+	'setSound = /ougis',
+	'MadaraMusou_Skill03_01',
+	'setDelay = 10',
+	'setSound = Sound/MadaraMusou/MadaraMusou_skill3.ogg',
+	'MadaraMusou_Skill03_02',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_03',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_04',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_03',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_04',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_03',
+	'setSkill = TengaiShinsei',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_04',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_03',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_04',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_03',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_04',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_03',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_04',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_03',
+	'setDelay = 10',
+	'MadaraMusou_Skill03_04',
+	'setDelay = 9999',
+]

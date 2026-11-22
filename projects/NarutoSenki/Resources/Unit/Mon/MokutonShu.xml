@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">MokutonShu</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>MokutonShu_Move_01</f>
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+			<f>MokutonShu_Move_01</f>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>
+			<f>MokutonShu_Move_01</f>
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">395</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="objectPosition">0.5,0.5</p>
+			<p type="blockPosition">66,16</p>
+			<p type="objectRangeX">448</p>
+			<p type="objectRangeY">60</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MokutonShu_Move_01</f>
+			<f>MokutonShu_Move_02</f>
+			<f>MokutonShu_Move_03</f>
+			<f>MokutonShu_Move_04</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MokutonShu_Move_05</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MokutonShu_Move_06</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MokutonShu_Move_07</f>
+			<e type="setDelay">500</e>
+			<f>MokutonShu_Move_07</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MokutonShu_Move_06</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MokutonShu_Move_05</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MokutonShu_Move_04</f>
+			<f>MokutonShu_Move_03</f>
+			<f>MokutonShu_Move_02</f>
+			<f>MokutonShu_Move_01</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+
+</unit>

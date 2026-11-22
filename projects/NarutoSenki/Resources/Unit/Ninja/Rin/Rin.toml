@@ -1,0 +1,226 @@
+#
+# https://game.naruto.re
+#
+
+name = 'Rin'
+hp = 5000
+hpBar.y = 67
+speed = 224
+
+[Idle]
+frame = [
+	'Rin_Idle_01',
+	'Rin_Idle_02',
+	'Rin_Idle_03',
+	'Rin_Idle_04',
+	'Rin_Idle_05',
+]
+
+[Walk]
+frame = [
+	'Rin_Walk_01',
+	'Rin_Walk_02',
+	'Rin_Walk_03',
+	'Rin_Walk_04',
+	'Rin_Walk_05',
+	'Rin_Walk_06',
+]
+
+[Hurt]
+frame = [
+	'setMove = 32',
+	'Rin_Hurt_01',
+	'Rin_Hurt_02',
+	'setSound = Sound/Rin/Rin_hurt.ogg',
+]
+
+[AirHurt]
+frame = [
+	'Rin_AirHurt_01',
+]
+
+[Knockdown]
+frame = [
+	'Rin_Knockdown_01',
+	'setDelay = 10',
+	'Rin_Knockdown_02',
+	'setDelay = 60',
+	'Rin_Knockdown_03',
+	'Rin_Knockdown_04',
+	'Rin_Knockdown_05',
+	'Rin_Knockdown_06',
+]
+
+[Float]
+frame = [
+	'Rin_Float_01',
+	'setDelay = 10',
+	'Rin_Float_02',
+	'setDelay = 10',
+	'Rin_Float_03',
+]
+
+[Dead]
+frame = [
+	'Rin_Knockdown_01',
+	'Rin_Knockdown_02',
+	'setSound = Sound/Rin/Rin_dead.ogg',
+]
+
+[NAttack]
+type = 'nAttack'
+value = 80
+rangeX = 0
+rangeY = 16
+frame = [
+	# 'Rin_NAttack_01',
+	# 'Rin_NAttack_02',
+	'Rin_NAttack_03',
+	'Rin_NAttack_04',
+	'Rin_NAttack_05',
+	'setAtk = n_hit',
+	'setSound = /combo1',
+	'setDelay = 10',
+	'Rin_NAttack_06',
+	'Rin_NAttack_07',
+	'Rin_NAttack_08',
+	'setAtk = n_hit',
+	'setSound = /combo2',
+	'setMove = 8',
+	'Rin_NAttack_09',
+	'Rin_NAttack_10',
+	'Rin_NAttack_11',
+	'Rin_NAttack_12',
+	'Rin_NAttack_13',
+	'setAtk = l_hit',
+	'setSound = Sound/Rin/Rin_combo.ogg',
+	'setMove = 16',
+	'setDelay = 10',
+	'Rin_NAttack_14',
+]
+
+[Skill01]
+type = 'Summon'
+value = 0
+rangeX = 0
+rangeY = 10
+cd = 10
+frame = [
+	'Rin_Skill01_02',
+	'Rin_Skill01_01',
+	'setTrap = LogRoll',
+	'setDelay = 30',
+	'setSound = Sound/Rin/Rin_skill1.ogg',
+	'Rin_Skill01_02',
+]
+
+[Skill02]
+type = 'Summon'
+value = 0
+rangeX = 32
+rangeY = 32
+cd = 15
+combatPoint = 2160
+frame = [
+	'Rin_Skill02_01',
+	'Rin_Skill02_02',
+	'setSound = Sound/Rin/Rin_skill2.ogg',
+	'Rin_Skill02_03',
+	'setProjectile = KibakuKunai',
+	'Rin_Skill02_04',
+	'Rin_Skill02_05',
+]
+
+[Skill03]
+type = 'aAttack'
+value = 660
+rangeX = 32
+rangeY = 48
+cd = 20
+combatPoint = 2240
+frame = [
+	# 'Rin_Skill03_01',
+	'Rin_Skill03_02',
+	'setSound = Sound/Rin/Rin_skill3.ogg',
+	'Rin_Skill03_03',
+	'setProjectile = Bento',
+	# 'Rin_Skill03_04',
+	'Rin_Skill03_05',
+]
+
+[Skill04]
+type = 'ChakraTreat'
+value = 6000
+frame = [
+	'setSound = /ougis',
+	'Rin_Skill04_01',
+	'Rin_Skill04_02',
+	'Rin_Skill04_03',
+	'setSound = Sound/Rin/Rin_skill4.ogg',
+	# 'setSkillEffect = ChakraTreat',
+	'setBuff = 9000',
+	'Rin_Skill04_04',
+	'Rin_Skill04_03',
+	'Rin_Skill04_04',
+
+]
+
+[Skill05]
+type = 'aAttack'
+value = 1360
+rangeX = 32
+rangeY = 48
+anim = {returnTo = 'Knockdown'}
+frame = [
+	'setSound = /ougis',
+	'Rin_Skill05_01',
+	'setSound = Sound/Rin/Rin_skill5.ogg',
+	'setCmd = setInvincible',
+	'Rin_Skill05_02',
+	'Rin_Skill05_03',
+	'setOugis = 10',
+	'Rin_Skill05_04',
+	'setAtk = f_hit',
+	'Rin_Skill05_05',
+	'Rin_Skill05_06',
+	'setAtk = ac_hit',
+	'Rin_Skill05_07',
+	'setSound = /bubble',
+	'Rin_Skill05_08',
+	'setAtk = ac_hit',
+	'Rin_Skill05_09',
+	'Rin_Skill05_10',
+	'setAtk = ac_hit',
+	'Rin_Skill05_11',
+	'Rin_Skill05_12',
+	'setAtk = ac_hit',
+	'Rin_Skill05_13',
+	'Rin_Skill05_14',
+	'setAtk = ac_hit',
+	'Rin_Skill05_15',
+	'Rin_Skill05_16',
+	'setAtk = ac_hit',
+	'Rin_Skill05_17',
+	'setSound = Sound/Rin/Rin_skill5_1.ogg',
+	'Rin_Skill05_18',
+	'Rin_Skill05_19',
+	'setBuff = 17',
+	'setCmd = reInvincible',
+]
+
+[Spc01]
+anim = {base = 'Knockdown'}
+frame = [
+	'setActionResume = 17',
+	'Rin_Knockdown_02',
+	'setSound = Sound/Rin/Rin_skill5_2.ogg',
+	'setDelay = 500',
+	'Rin_Knockdown_03',
+	'setDelay = 10',
+	'Rin_Knockdown_04',
+	'setDelay = 10',
+	'Rin_Knockdown_05',
+	'setDelay = 10',
+	'Rin_Knockdown_06',
+	'setDelay = 10',
+]
