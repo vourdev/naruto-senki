@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">Shenwei</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">51</p>
+            <p type="attackRangeY">11</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>mifxmain5front_001</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>mifxmain5front_001</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>mifxmain5front_001</f>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">660</p>
+            <p type="attackRangeX">196</p>
+            <p type="attackRangeY">128</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>mifxmain5front_001</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_002</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_003</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_004</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_005</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_006</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_007</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_008</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_009</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_010</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_011</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_012</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_013</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_014</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_015</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_016</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_017</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_018</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_019</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_020</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_021</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_022</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_023</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_024</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_025</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_026</f>
+            <e type="setDelay">-2</e>
+            <f>mifxmain5front_027</f>
+            <e type="setDelay">-2</e>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+</unit>

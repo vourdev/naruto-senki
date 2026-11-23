@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">Shenwei</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">51</p>
+            <p type="attackRangeY">11</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>sk2entry1_001</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>sk2entry1_001</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>sk2entry1_001</f>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">660</p>
+            <p type="attackRangeX">196</p>
+            <p type="attackRangeY">128</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>sk2entry1_001</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry1_002</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry1_003</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry1_004</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry1_005</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry1_006</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry1_007</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry1_008</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry2_001</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry2_002</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry2_003</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry2_004</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry2_005</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry2_006</f>
+            <e type="setDelay">-2</e>
+            <f>sk2entry2_007</f>
+            <e type="setDelay">-2</e>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+</unit>

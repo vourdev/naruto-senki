@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">UtaTuji</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">51</p>
+            <p type="attackRangeY">11</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>Utakata_Bubble_Skill05_01</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>Utakata_Bubble_Skill05_01</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame />
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">200</p>
+            <p type="attackRangeX">-50</p>
+            <p type="attackRangeY">42</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/SFX/bubble3.ogg</e>
+            <f>Utakata_Bubble_Skill05_01</f>
+            <f>Utakata_Bubble_Skill05_02</f>
+            <f>Utakata_Bubble_Skill05_03</f>
+            <f>Utakata_Bubble_Skill05_04</f>
+            <f>Utakata_Bubble_Skill05_05</f>
+            <e type="">c_hit</e>
+            <f>Utakata_Bubble_Skill05_06</f>
+            <e type="">c_hit</e>
+            <f>Utakata_Bubble_Skill05_07</f>
+            <e type="">s_hit</e>
+            <f>Utakata_Bubble_Skill05_08</f>
+            <e type="">c_hit</e>
+            <f>Utakata_Bubble_Skill05_09</f>
+            <e type="">s_hit</e>
+            <f>Utakata_Bubble_Skill05_10</f>
+            <f>Utakata_Bubble_Skill05_11</f>
+            <f>Utakata_Bubble_Skill05_12</f>
+            <e type="setSound">Audio/SFX/water_explosion2.ogg</e>
+            <f>Utakata_Bubble_Skill05_13</f>
+            <f>Utakata_Bubble_Skill05_14</f>
+            <e type="">f_hit</e>
+            <f>Utakata_Bubble_Skill05_15</f>
+            <e type="">f_hit</e>
+            <f>Utakata_Bubble_Skill05_16</f>
+            <e type="">a_hit</e>
+            <f>Utakata_Bubble_Skill05_17</f>
+            <f>Utakata_Bubble_Skill05_18</f>
+            <f>Utakata_Bubble_Skill05_19</f>
+            <f>Utakata_Bubble_Skill05_20</f>
+            <f>Utakata_Bubble_Skill05_21</f>
+            <f>Utakata_Bubble_Skill05_22</f>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+</unit>

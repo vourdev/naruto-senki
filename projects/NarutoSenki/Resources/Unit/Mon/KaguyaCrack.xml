@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">KaguyaCrack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">51</p>
+            <p type="attackRangeY">11</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>KaguyaCrack_Move_001</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>KaguyaCrack_Move_001</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>KaguyaCrack_Move_001</f>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>KaguyaCrack_Move_001</f>
+            <e type="setSound">Audio/Kaguya/EffectSkill5.ogg</e>
+            <f>KaguyaCrack_Move_002</f>
+            <e type="setDelay">2</e>
+            <f>KaguyaCrack_Move_003</f>
+            <f>KaguyaCrack_Move_03</f>
+            <e type="setDelay">240</e>
+            <f>KaguyaCrack_Move_004</f>
+            <e type="setDelay">2</e>
+            <f>KaguyaCrack_Move_005</f>
+            <e type="setDelay">2</e>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+</unit>

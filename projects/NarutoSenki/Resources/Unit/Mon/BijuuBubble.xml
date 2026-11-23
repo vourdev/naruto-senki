@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">BijuuBubble</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">51</p>
+            <p type="attackRangeY">11</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>blow it up_bubble_01</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>blow it up_bubble_01</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame />
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">oAttack</p>
+            <p type="attackValue">300</p>
+            <p type="attackRangeX">-30</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>blow it up_bubble_01</f>
+            <e type="setAttackBox">b_hit</e>
+            <e type="setSound">Audio/SFX/water_explosion.ogg</e>
+            <f>blow it up_bubble_02</f>
+            <e type="setAttackBox">b_hit</e>
+            <f>blow it up_bubble_03</f>
+            <e type="setAttackBox">b_hit</e>
+            <f>blow it up_bubble_04</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>blow it up_bubble_05</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>blow it up_bubble_06</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>blow it up_bubble_07</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>blow it up_bubble_08</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>blow it up_bubble_09</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>blow it up_bubble_10</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>blow it up_bubble_11</f>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+</unit>

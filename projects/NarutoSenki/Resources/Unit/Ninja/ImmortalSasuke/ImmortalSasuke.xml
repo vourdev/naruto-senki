@@ -116,25 +116,25 @@
 
 	<action name="skill01">
 		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">860</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
-			<p type="cd">10</p>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">350</p>
+			<p type="attackRangeX">500</p>
+			<p type="attackRangeY">120</p>
+			<p type="cd">8</p>
 			<p type="combatPoint">1520</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/ImmortalSasuke/ImmortalSasuke_skill1_1.ogg</e>
-			<f>ImmortalSasuke_Skill01_01</f>
-			<e type="setSound">Audio/ImmortalSasuke/ImmortalSasuke_skill1_2.ogg</e>
-			<f>ImmortalSasuke_Skill01_02</f>
-			<e type="setChargeB">196</e>
-			<f>ImmortalSasuke_Skill01_03</f>
-			<f>ImmortalSasuke_Skill01_04</f>
-			<e type="setAttackBox">bc_hit</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/SasukeRinnegan/srg.mp3</e>
+			<f>ImmortalSasuke_Skill03_01</f>
+			<e type="setSkillEffect">pscreen</e>
+			<e type="setSound">Audio/SasukeRinnegan/EffectPiuw.mp3</e>
+			<f>ImmortalSasuke_Skill03_02</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setSwap</e>
 			<f>ImmortalSasuke_Skill01_05</f>
-			<f>ImmortalSasuke_Skill01_06</f>
-			<e type="setAttackBox">bc_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 
@@ -176,12 +176,11 @@
 			<e type="setSound">Audio/ImmortalSasuke/ImmortalSasuke_skill3.ogg</e>
 			<f>ImmortalSasuke_Skill03_01</f>
 			<f>ImmortalSasuke_Skill03_02</f>
-			<e type="setSkillEffect">sharingan4</e>
 			<e type="setSound">Audio/Effect/srg2.ogg</e>
 			<f>ImmortalSasuke_Skill03_03</f>
-			<e type="setDelay">20</e>
+			<e type="setDelay">10</e>
 			<f>ImmortalSasuke_Skill03_04</f>
-			<e type="setDelay">30</e>
+			<e type="setDelay">15</e>
 			<e type="setBuff">17</e>
 		</frame>
 	</action>
@@ -199,10 +198,9 @@
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<f>ImmortalSasuke_Skill04_01</f>
 			<f>ImmortalSasuke_Skill04_02</f>
-			<e type="setSkillEffect">sharingan4</e>
 			<f>ImmortalSasuke_Skill04_03</f>
 			<e type="setSound">Audio/ImmortalSasuke/ImmortalSasuke_skill4.ogg</e>
-			<e type="setDelay">20</e>
+			<e type="setDelay">15</e>
 			<f>ImmortalSasuke_Skill04_04</f>
 			<e type="setCommand">findTarget</e>
 			<e type="setTrap">Amaterasu</e>
@@ -241,7 +239,7 @@
 			<f>ImmortalSasuke_Skill05_06</f>
 			<f>ImmortalSasuke_Skill05_07</f>
 			<e type="setBuff">18</e>
-			<e type="setSound">Audio/Itachi/itachi_skill5_1.ogg</e>
+			<e type="setSound">Audio/SasukeImmortal/SasukeImmortal_skill5_1.ogg</e>
 			<e type="setMon">SasukeSusano</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>

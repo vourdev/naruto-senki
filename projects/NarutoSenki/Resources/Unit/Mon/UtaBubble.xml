@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">UtaBubble</p>
+            <p type="attackValue">270</p>
+            <p type="attackRangeX">16</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">244</p>
+        </data>
+        <frame>
+            <f>Bubble_01</f>
+            <f>Bubble_02</f>
+            <f>Bubble_03</f>
+            <f>Bubble_04</f>
+            <f>Bubble_05</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>Bubble_01</f>
+            <f>Bubble_02</f>
+            <f>Bubble_03</f>
+            <f>Bubble_04</f>
+            <f>Bubble_05</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>Beam_bubble_06</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setSound">Audio/SFX/bubble_explosion.ogg</e>
+            <f>Beam_bubble_07</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Beam_bubble_08</f>
+            <e type="setDelay">-2</e>
+            <f>Beam_bubble_09</f>
+            <e type="setDelay">-2</e>
+            <f>Beam_bubble_10</f>
+            <e type="setDelay">-2</e>
+            <f>Beam_bubble_11</f>
+            <e type="setDelay">-2</e>
+            <f>Beam_bubble_12</f>
+            <e type="setDelay">-2</e>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">270</p>
+            <p type="attackRangeX">-30</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>Bubble_01</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">s_hit</e>
+            <e type="setSound">Audio/SFX/bubble.ogg</e>
+            <f>Bubble_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">s_hit</e>
+            <f>Bubble_03</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Bubble_04</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Bubble_05</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">s_hit</e>
+            <f>Bubble_01</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">s_hit</e>
+            <f>Bubble_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">s_hit</e>
+            <f>Bubble_03</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Bubble_04</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Bubble_05</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Bubble_01</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">s_hit</e>
+            <f>Bubble_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">s_hit</e>
+            <f>Bubble_03</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Bubble_04</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Bubble_05</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Bubble_01</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">s_hit</e>
+            <f>Bubble_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">s_hit</e>
+            <f>Bubble_03</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Bubble_04</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Bubble_05</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+</unit>

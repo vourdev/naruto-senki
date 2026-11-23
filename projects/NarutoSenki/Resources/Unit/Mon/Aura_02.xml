@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">Ice</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">80</p>
+            <p type="attackRangeY">80</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <e type="setCommand">setDead</e>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <e type="setCommand">setDead</e>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>Aura_bubble02_01</f>
+            <e type="setDelay">-1</e>
+            <f>Aura_bubble02_02</f>
+            <e type="setDelay">-1</e>
+            <f>Aura_bubble02_03</f>
+            <e type="setDelay">-1</e>
+            <f>Aura_bubble02_04</f>
+            <e type="setDelay">-1</e>
+            <f>Aura_bubble02_05</f>
+            <e type="setDelay">-1</e>
+            <f>Aura_bubble02_06</f>
+            <e type="setDelay">-1</e>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">nAttack</p>
+            <p type="attackValue">140</p>
+            <p type="attackRangeX">80</p>
+            <p type="attackRangeY">80</p>
+            <p type="cd">0</p>
+        </data>
+        <frame />
+    </action>
+</unit>

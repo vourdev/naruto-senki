@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Tiger</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">29</p>
+        <p type="attackRangeY">15</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>SuiRyuDan_Move_01</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>SuiRyuDan_Move_01</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+         <f>SuiRyuDan_Move_10</f>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">180</p>
+        <p type="attackRangeX">16</p>
+        <p type="attackRangeY">46</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>      
+        <f>Juzo_NAttack_12</f>
+        <e type="setSound">Audio/Juzo/Juzo_combo.ogg</e>
+        <f>Juzo_NAttack_13</f>
+        <e type="setChargeB">108</e>
+        <e type="setAttackBox">o2_hit</e>
+        <f>Juzo_NAttack_13</f>
+        <e type="setSound">Audio/Effect/blades.ogg</e>
+        <e type="setChargeB">198</e>
+        <e type="setAttackBox">bf_hit</e>
+        <f>Juzo_NAttack_14</f>
+        <e type="setDelay">10</e>
+        <f>Juzo_NAttack_15</f>
+        <e type="setDelay">10</e>
+        <e type="setFlipped">10</e>
+        <f>Juzo_Skill01_01</f>
+            <e type="setDelay">10</e>
+        <f>Juzo_Skill01_02</f>
+        <f>Juzo_Skill01_03</f>
+        <e type="setSound">Audio/Effect/blades.ogg</e>
+        <e type="setAttackBox">o_hit</e>
+        <e type="setChargeB">195</e>
+        <e type="setAttackBox">ab_hit</e>
+        <e type="setChargeB">195</e>
+        <e type="setAttackBox">o2_hit</e>
+        <f>Juzo_Skill01_04</f>
+        <f>Juzo_Skill01_05</f>
+        <e type="setDelay">10</e>
+      <e type="setSkillEffect">smk</e>
+      <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

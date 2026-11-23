@@ -55,7 +55,7 @@
 
 	<action name="AirHurt">
 		<frame>
-			<f>Dummy1_Airhit_01</f>
+			<f>Dummy1_AirHurt_01</f>
 		</frame>
 	</action>
 

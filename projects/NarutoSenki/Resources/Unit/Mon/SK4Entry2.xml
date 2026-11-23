@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">Shenwei</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">51</p>
+            <p type="attackRangeY">11</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>sk4entry2_002</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>sk4entry2_002</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>sk4entry2_002</f>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">3000</p>
+            <p type="attackRangeX">-180</p>
+            <p type="attackRangeY">42</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>nullptr</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry2_001</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">b_hit</e>
+            <e type="setMonShake">10</e>
+            <f>sk4entry2_002</f>
+            <e type="setDelay">-2.5</e>
+            <f>sk4entry2_003</f>
+            <e type="setDelay">-2.5</e>
+            <f>sk4entry2_004</f>
+            <e type="setDelay">-2.5</e>
+            <f>sk4entry2_005</f>
+            <e type="setDelay">-2.5</e>
+            <f>sk4entry2_006</f>
+            <e type="setDelay">-2.5</e>
+            <f>sk4entry2_007</f>
+            <e type="setDelay">-2.5</e>
+            <f>sk4entry2_008</f>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+</unit>

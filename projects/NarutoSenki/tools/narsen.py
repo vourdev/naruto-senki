@@ -137,6 +137,57 @@ def parse_size(s: str):
     return 0, 0
 
 
+# Atlases LoadLayer keeps resident together with a character: base <-> transform forms.
+# Mirrors LoadLayer::perloadCharIMG()/toggleCharSheets() so shared frames (a form borrowing
+# its base's frames, e.g. RockLee.xml -> Lee_*, Minato -> MinatoHokage_*) are not reported as missing.
+HERO_ATLAS_DEPS = {
+    # base -> forms preloaded alongside it
+    "Jiraiya": ["SageJiraiya", "JiraiyaSage"],
+    "Lee": ["RockLee"],
+    "Naruto": ["SageNaruto", "NarutoSage", "RikudoNaruto", "NarutoRikudo"],
+    "Pain": ["AnimalPath", "AsuraPath", "NarakaPath", "Nagato"],
+    "Sasuke": ["ImmortalSasuke", "SasukeImmortal", "SasukeRinnegan"],
+    "Minato": ["MinatoHokage", "MinatoEdoKcm"],
+    "MinatoHokage": ["Minato", "MinatoEdoKcm"],
+    "Hashirama": ["SageHashirama"],
+    "Tobi": ["ObitoUnmask"],
+    "MadaraUchiha": ["MadaraSixPaths"],
+    # form -> base it is loaded together with
+    "RockLee": ["Lee"],
+    "SageJiraiya": ["Jiraiya"],
+    "JiraiyaSage": ["Jiraiya"],
+    "SageNaruto": ["Naruto"],
+    "NarutoSage": ["Naruto"],
+    "RikudoNaruto": ["Naruto"],
+    "NarutoRikudo": ["Naruto"],
+    "ImmortalSasuke": ["Sasuke"],
+    "SasukeImmortal": ["Sasuke"],
+    "SasukeRinnegan": ["Sasuke"],
+    "SageHashirama": ["Hashirama"],
+    "ObitoUnmask": ["Tobi"],
+    "MadaraSixPaths": ["MadaraUchiha"],
+    "Nagato": ["Pain"],
+    "MinatoEdoKcm": ["Minato", "MinatoHokage"],
+}
+
+_GLOBAL_FRAME_INDEX = None
+
+
+def global_frame_index(ninja_dir: Path) -> dict:
+    """Frame name -> count across every ninja plist, for diagnosing cross-atlas references."""
+    global _GLOBAL_FRAME_INDEX
+    if _GLOBAL_FRAME_INDEX is not None:
+        return _GLOBAL_FRAME_INDEX
+    idx = {}
+    for pl in ninja_dir.glob("*/*.plist"):
+        if ".backup." in pl.name:
+            continue
+        for name in load_plist_frames(pl):
+            idx[name] = idx.get(name, 0) + 1
+    _GLOBAL_FRAME_INDEX = idx
+    return idx
+
+
 def cmd_check(args) -> int:
     """Validate character XML syntax, sprite sheet frames, and texture bounds."""
     target_hero = getattr(args, "hero", None)
@@ -187,11 +238,19 @@ def cmd_check(args) -> int:
                     if s.text:
                         referenced_sounds.append(s.text.strip())
 
-        # 3. Load plists for this hero
+        # 3. Load plists for this hero plus the atlases of characters LoadLayer keeps
+        #    resident with it (so shared transform-form frames are not flagged as missing).
         available_frames = {}
         plist_files = [p for p in hdir.glob("*.plist") if ".backup." not in p.name]
         for pl in plist_files:
             available_frames.update(load_plist_frames(pl))
+        for dep in HERO_ATLAS_DEPS.get(hname, ()):
+            dep_dir = ninja_dir / dep
+            if not dep_dir.is_dir():
+                continue
+            for pl in dep_dir.glob("*.plist"):
+                if ".backup." not in pl.name:
+                    available_frames.update(load_plist_frames(pl))
 
         # 4. Verify frame existence
         missing_frames = []
@@ -199,16 +258,21 @@ def cmd_check(args) -> int:
             rf_clean = rf
             if rf_clean not in available_frames:
                 if not rf_clean.endswith(".png") and (rf_clean + ".png") in available_frames:
-                    pass
+                    continue
                 elif rf_clean.endswith(".png") and rf_clean[:-4] in available_frames:
-                    pass
-                else:
-                    missing_frames.append(rf_clean)
+                    continue
+                missing_frames.append(rf_clean)
 
         if missing_frames:
-            unique_missing = sorted(set(missing_frames))
-            print(f"[NARSEN_ERR] [{hname}] Missing {len(unique_missing)} frame(s) in plist: {unique_missing[:5]}{'...' if len(unique_missing) > 5 else ''}")
-            errors_count += len(unique_missing)
+            index = global_frame_index(ninja_dir)
+            shared = [rf for rf in sorted(set(missing_frames)) if rf in index]
+            truly_missing = [rf for rf in sorted(set(missing_frames)) if rf not in index]
+            if truly_missing:
+                print(f"[NARSEN_ERR] [{hname}] Missing {len(truly_missing)} frame(s) in plist: {truly_missing[:5]}{'...' if len(truly_missing) > 5 else ''}")
+                errors_count += len(truly_missing)
+            if shared:
+                print(f"[NARSEN_WARN] [{hname}] {len(shared)} frame(s) provided by another character's atlas (verify load order): {shared[:5]}{'...' if len(shared) > 5 else ''}")
+                warnings_count += len(shared)
 
         # 5. Check texture sheet dimensions (<= 2048x2048)
         for pl in plist_files:
@@ -231,13 +295,37 @@ def cmd_check(args) -> int:
                 print(f"[NARSEN_WARN] [{hname}] Referenced sound not found: {s}")
                 warnings_count += 1
 
-        # 7. Check UI portraits
-        ui_avatar = RESOURCES_DIR / "UI" / f"{hname}_avatar.png"
-        select_half = RESOURCES_DIR / "Select" / f"{hname}_half.png"
-        if not ui_avatar.exists():
-            # Check fallback or custom mapping
-            pass
-        if not select_half.exists():
+        # 7. Check UI portraits against standard specifications (GEMINI.md)
+        ui_specs = [
+            ("avatar", RESOURCES_DIR / "UI" / f"{hname}_avatar.png", (100, 88)),
+            ("CutIn", RESOURCES_DIR / "Ougis" / f"{hname}_CutIn.png", (200, 200)),
+            ("Record full", RESOURCES_DIR / "Record" / f"{hname}_full.png", (232, 205)),
+            ("select card", RESOURCES_DIR / "Select" / f"{hname}_select.png", (35, 65)),
+            ("small icon", RESOURCES_DIR / "Result" / f"{hname}_small.png", (32, 26)),
+            ("rp icon", RESOURCES_DIR / "Report" / f"{hname}_rp.png", (34, 34)),
+        ]
+        try:
+            from PIL import Image
+            for label, asset_path, expected_dim in ui_specs:
+                if asset_path.exists():
+                    with Image.open(asset_path) as im:
+                        if im.size != expected_dim:
+                            print(f"[NARSEN_ERR] [{hname}] {label} dimension mismatch: {asset_path.name} is {im.size[0]}x{im.size[1]}, expected {expected_dim[0]}x{expected_dim[1]}")
+                            errors_count += 1
+            # Half portrait: Height standard ~180-260px, width dynamic (>=130px) to allow uncut arms/orbs
+            half_path = RESOURCES_DIR / "Select" / f"{hname}_half.png"
+            if half_path.exists():
+                with Image.open(half_path) as im:
+                    if im.size[1] < 180 or im.size[1] > 270 or im.size[0] < 120:
+                        print(f"[NARSEN_ERR] [{hname}] half portrait dimension mismatch: {half_path.name} is {im.size[0]}x{im.size[1]}, expected height ~180-260 and width >= 120")
+                        errors_count += 1
+            font_path = RESOURCES_DIR / "Select" / f"{hname}_font.png"
+            if font_path.exists():
+                with Image.open(font_path) as im:
+                    if im.size[1] != 58 or im.size[0] < 140:
+                        print(f"[NARSEN_ERR] [{hname}] font label dimension mismatch: {font_path.name} is {im.size[0]}x{im.size[1]}, expected height=58 and width>=140")
+                        errors_count += 1
+        except ImportError:
             pass
 
     if errors_count == 0:

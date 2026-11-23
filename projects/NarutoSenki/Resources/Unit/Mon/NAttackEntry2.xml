@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">Shenwei</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">51</p>
+            <p type="attackRangeY">11</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>sk0entry2_001</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>sk0entry2_001</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>sk0entry2_001</f>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">660</p>
+            <p type="attackRangeX">196</p>
+            <p type="attackRangeY">128</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>sk0entry2_001</f>
+            <f>sk0entry2_002</f>
+            <f>sk0entry2_003</f>
+            <f>sk0entry2_004</f>
+            <f>sk0entry2_005</f>
+            <f>sk0entry2_006</f>
+            <f>sk0entry2_007</f>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+</unit>

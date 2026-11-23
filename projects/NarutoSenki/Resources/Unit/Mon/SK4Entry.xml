@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">Shenwei</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">51</p>
+            <p type="attackRangeY">11</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>sk4entry1_005</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>sk4entry1_005</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>sk4entry1_005</f>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">210</p>
+            <p type="attackRangeX">-200</p>
+            <p type="attackRangeY">42</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>sk4entry1_005</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_006</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_007</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>sk4entry1_008</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_009</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_010</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>sk4entry1_011</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_012</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_013</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>sk4entry1_014</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_015</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_016</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>sk4entry1_017</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_018</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_019</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>sk4entry1_020</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_021</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_022</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>sk4entry1_023</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_024</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_025</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>sk4entry1_026</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_027</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_028</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>sk4entry1_029</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_030</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_031</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>sk4entry1_032</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_033</f>
+            <e type="setDelay">-3.5</e>
+            <f>sk4entry1_034</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+</unit>

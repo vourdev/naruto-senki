@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">MifuneGrass_3</p>
+            <p type="attackValue">5000</p>
+            <p type="attackRangeX">56</p>
+            <p type="attackRangeY">65</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>mifxmain5fynl_001</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>mifxmain5fynl_001</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame />
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">1000</p>
+            <p type="attackRangeX">-260</p>
+            <p type="attackRangeY">132</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <e type="setSkillEffect">wscreen2</e>
+            <f>nullptr</f>
+            <e type="setSound">Audio/Mifune/s5_sfx-4.ogg</e>
+            <f>mifxmain5fynl_001</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_002</f>
+            <e type="setDelay">-4</e>
+            <e type="setAttackBox">b_hit</e>
+            <e type="setMonShake">10</e>
+            <f>mifxmain5fynl_003</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_004</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_005</f>
+            <e type="setDelay">-4</e>
+            <e type="setAttackBox">b_hit</e>
+            <e type="setMonShake">10</e>
+            <f>mifxmain5fynl_006</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_007</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_008</f>
+            <e type="setDelay">-4</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setMonShake">10</e>
+            <f>mifxmain5fynl_009</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_010</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_011</f>
+            <e type="setDelay">-4</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setMonShake">10</e>
+            <f>mifxmain5fynl_012</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_013</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_014</f>
+            <e type="setDelay">-4</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setMonShake">10</e>
+            <f>mifxmain5fynl_015</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_016</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_017</f>
+            <e type="setDelay">-4</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setMonShake">10</e>
+            <f>mifxmain5fynl_018</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_019</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_020</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_021</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_022</f>
+            <e type="setDelay">-4</e>
+            <f>mifxmain5fynl_023</f>
+            <e type="setSkillEffect">wscreen2</e>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+    <action name="skill01">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">32</p>
+            <p type="attackRangeY">15</p>
+            <p type="cd">0</p>
+            <p type="combatPoint">1060</p>
+        </data>
+        <frame />
+    </action>
+    <action name="skill02">
+        <data>
+            <p type="attackType">cAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">16</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">0</p>
+            <p type="combatPoint">2000</p>
+        </data>
+        <frame />
+    </action>
+    <action name="skill03">
+        <data>
+            <p type="attackType">cAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">0</p>
+            <p type="combatPoint">3000</p>
+        </data>
+        <frame />
+    </action>
+    <action name="skill04">
+        <data>
+            <p type="attackType">oAttack</p>
+            <p type="attackValue">258</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">1</p>
+            <p type="combatPoint">4000</p>
+        </data>
+        <frame />
+    </action>
+    <action name="skill05">
+        <data>
+            <p type="attackType">oAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">1</p>
+            <p type="combatPoint">5000</p>
+        </data>
+        <frame />
+    </action>
+    <action name="skill06">
+        <frame />
+    </action>
+    <action name="skill07">
+        <frame />
+    </action>
+    <action name="skill08">
+        <frame />
+    </action>
+    <action name="skill09">
+        <frame />
+    </action>
+    <action name="skill10">
+        <data>
+            <p type="attackType">Idle</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame />
+    </action>
+    <action name="skill11">
+        <data>
+            <p type="attackType">Walk</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame />
+    </action>
+    <action name="skill12">
+        <data>
+            <p type="attackType">NAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame />
+    </action>
+</unit>

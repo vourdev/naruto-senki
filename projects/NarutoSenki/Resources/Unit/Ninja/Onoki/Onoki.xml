@@ -5,7 +5,7 @@
     <action name="Idle">
 	 <data>
 	    <p type="attackType">Onoki</p>
-        <p type="attackValue">8000</p>
+        <p type="attackValue">6500</p>
         <p type="attackRangeX">63</p>
         <p type="attackRangeY">65</p>
         <p type="cd">224</p>
@@ -143,7 +143,7 @@
     <action name="skill02">
         <data>
 		    <p type="attackType">cAttack</p>
-            <p type="attackValue">350</p>
+            <p type="attackValue">188</p>
             <p type="attackRangeX">48</p>
             <p type="attackRangeY">32</p>
             <p type="cd">10</p>
@@ -192,7 +192,7 @@
     <action name="skill03">
         <data>
 			<p type="attackType">aAttack</p>
-            <p type="attackValue">370</p>
+            <p type="attackValue">267</p>
             <p type="attackRangeX">0</p>
             <p type="attackRangeY">32</p>
             <p type="cd">20</p>
@@ -270,7 +270,7 @@
    <action name="skill04">
      <data>
        <p type="attackType">aAttack</p>
-       <p type="attackValue">350</p>
+       <p type="attackValue">236</p>
        <p type="attackRangeX">64</p>
        <p type="attackRangeY">32</p>
        <p type="cd">1</p>
@@ -358,7 +358,7 @@
 
         <data>
         <p type="attackType">aAttack</p>
-        <p type="attackValue">640</p>
+        <p type="attackValue">282</p>
         <p type="attackRangeX">96</p>
         <p type="attackRangeY">48</p>
         <p type="cd">1</p>

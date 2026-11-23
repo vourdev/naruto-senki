@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">SansyoBlue</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">32</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>KaguyaBom_Move_001</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>KaguyaBom_Move_001</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame />
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">350</p>
+            <p type="attackRangeX">-50</p>
+            <p type="attackRangeY">42</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>KaguyaBom_Move_001</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Kaguya/EffectSkill4_1.ogg</e>
+            <f>KaguyaBom_Move_002</f>
+            <e type="setDelay">-2</e>
+            <f>KaguyaBom_Move_003</f>
+            <e type="setDelay">-2</e>
+            <f>KaguyaBom_Move_004</f>
+            <e type="setDelay">-2</e>
+            <f>KaguyaBom_Move_005</f>
+            <e type="setDelay">-2</e>
+            <f>KaguyaBom_Move_006</f>
+            <e type="setDelay">-2</e>
+            <f>KaguyaBom_Move_007</f>
+            <e type="setDelay">-2</e>
+            <f>KaguyaBom_Move_008</f>
+            <e type="setDelay">-2</e>
+            <f>KaguyaBom_Move_009</f>
+            <e type="setDelay">-2</e>
+            <f>KaguyaBom_Move_010</f>
+            <e type="setDelay">-2</e>
+            <f>KaguyaBom_Move_011</f>
+            <e type="setDelay">-2</e>
+            <f>KaguyaBom_Move_012</f>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+</unit>

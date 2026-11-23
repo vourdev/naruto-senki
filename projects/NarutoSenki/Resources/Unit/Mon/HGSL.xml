@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">Hasan</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">51</p>
+            <p type="attackRangeY">11</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>HGSL_01</f>
+            <e type="setDelay">-1.5</e>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>HGSL_01</f>
+            <e type="setDelay">-1.5</e>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>HGSL_01</f>
+            <e type="setDelay">-1.5</e>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">200</p>
+            <p type="attackRangeX">-10</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <e type="setChargeB">56</e>
+            <e type="setSound">Audio/Hagoromo/hgsl.ogg</e>
+            <f>HGSL_01</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setChargeB">56</e>
+            <f>HGSL_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">n_hit</e>
+            <e type="setChargeB">56</e>
+            <f>HGSL_03</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setChargeB">56</e>
+            <f>HGSL_04</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setChargeB">56</e>
+            <f>HGSL_05</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+</unit>

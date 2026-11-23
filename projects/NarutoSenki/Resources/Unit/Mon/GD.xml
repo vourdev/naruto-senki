@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">Hasan</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">51</p>
+            <p type="attackRangeY">11</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>GD_01</f>
+            <e type="setDelay">-1.5</e>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>GD_01</f>
+            <e type="setDelay">-1.5</e>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame />
+    </action>
+    <action name="AirHurt">
+        <frame />
+    </action>
+    <action name="KnockDown">
+        <frame />
+    </action>
+    <action name="Float">
+        <frame />
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>GD_01</f>
+            <e type="setDelay">-1.5</e>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">750</p>
+            <p type="attackRangeX">-35</p>
+            <p type="attackRangeY">46</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>GD_01</f>
+            <e type="setDelay">-1.5</e>
+            <f>GD_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">b_hit</e>
+            <e type="setMonShake">10</e>
+            <f>GD_03</f>
+            <e type="setDelay">-1.5</e>
+            <f>GD_04</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setMonShake">10</e>
+            <f>GD_05</f>
+            <e type="setDelay">-1.5</e>
+            <f>GD_06</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setMonShake">10</e>
+            <f>GD_07</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSkillEffect">wscreen2</e>
+            <f>GD_08</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setMonShake">10</e>
+            <f>GD_09</f>
+            <e type="setDelay">-1.5</e>
+            <f>GD_10</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setMonShake">10</e>
+            <f>GD_11</f>
+            <e type="setDelay">-1.5</e>
+            <f>GD_12</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setMonShake">10</e>
+            <f>GD_13</f>
+            <e type="setDelay">-1.5</e>
+            <f>GD_14</f>
+            <e type="setDelay">-1.5</e>
+            <f>GD_15</f>
+            <e type="setDelay">-1.5</e>
+            <f>GD_16</f>
+            <e type="setDelay">-1.5</e>
+            <f>GD_17</f>
+            <e type="setDelay">-1.5</e>
+            <f>GD_18</f>
+            <e type="setDelay">-1.5</e>
+            <f>GD_19</f>
+            <e type="setDelay">-1.5</e>
+            <f>GD_20</f>
+            <e type="setDelay">-1.5</e>
+            <f>GD_21</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setDetonation">0</e>
+        </frame>
+    </action>
+</unit>

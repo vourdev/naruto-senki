@@ -1,0 +1,152 @@
+"""Power-curve check for the added heroes (Resources/Unit/Ninja/<Hero>/<Hero>.xml).
+
+Damage per cast = attackValue x setAttackBox count of the action, plus the hits of the summons /
+bullets it spawns (Mon/ and Projectile/ XML, their attack action). It is the most a skill can deal
+to one target when every hit lands, which is enough to compare heroes with each other.
+
+Skills 1-3 are normalised to the stock cooldowns (10/15/25 s): a skill on a shorter cooldown has
+to hit softer. Ougis (skill04/05) are gated by chakra, not by their cd, so they are compared raw.
+
+Stock heroes (Naruto, Sasuke, Itachi, Gaara, Tobi ...) set the baseline. The added heroes follow
+the curve that matches how many forms they have:
+  one form      strong early, weak late  : skills 1-3 above stock, ougi 2 below stock
+  two forms     strong early to mid      : base a bit above stock, second form peaks mid
+  three forms   weak early, strong late  : base/second form are stock, the last form is the strongest
+
+Run:  python3 tools/balance.py            (from projects/NarutoSenki) prints the table
+"""
+import os
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Resources", "Unit")
+
+SKILLS = ("skill01", "skill02", "skill03", "skill04", "skill05")
+STOCK_CD = {"skill01": 10.0, "skill02": 15.0, "skill03": 25.0}
+# median damage per cast of the stock heroes that hit directly (see module doc)
+STOCK = {"skill01": 1300, "skill02": 1800, "skill03": 2400, "skill04": 3300, "skill05": 8800}
+
+# factor on STOCK per skill: (skill01-03, skill04, skill05)
+CURVES = {
+    "one_form": (1.25, 1.0, 0.8),
+    "two_form_base": (1.15, 1.1, 0.8),
+    "two_form_final": (1.4, 1.25, 1.1),
+    "three_form_final": (1.7, 1.7, 1.4),
+}
+HEROES = {
+    # one form: strong early, weak late
+    "Kurenai": "one_form", "Kabuto": "one_form", "Anko": "one_form", "Ay": "one_form",
+    "Mei": "one_form", "Onoki": "one_form", "YugitoEdo": "one_form", "Yagura": "one_form",
+    "Toneri": "one_form",
+    # two forms: strong early to mid
+    "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
+    "MadaraUchiha": "two_form_base", "MadaraSixPaths": "two_form_final",
+    "ObitoUnmask": "two_form_final",          # Tobi -> ObitoUnmask
+    # three forms: weak early, strong late (first two forms are stock)
+    "SasukeRinnegan": "three_form_final",     # Sasuke -> ImmortalSasuke -> SasukeRinnegan
+    "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm
+}
+SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
+TOLERANCE = 0.25          # within +-25% of the curve target
+UTILITY_FRAC = 0.35       # a skill dealing less than this share of its target is a buff/control skill
+
+
+def _load(path):
+    try:
+        return ET.parse(path).getroot()
+    except (OSError, ET.ParseError):
+        return None
+
+
+def _actions(root):
+    out = {}
+    for a in root.iter("action"):
+        d = a.find("data")
+        p = {x.get("type"): x.text for x in d.findall("p")} if d is not None else {}
+        out[a.get("name")] = (p, [(e.get("type"), (e.text or "").strip()) for e in a.iter("e")])
+    return out
+
+
+def _num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def summon_damage(name, depth=0):
+    for path in (os.path.join(ROOT, "Mon", name + ".xml"), os.path.join(ROOT, "Projectile", name + ".xml")):
+        root = _load(path)
+        if root is None:
+            continue
+        best = 0.0
+        for act, (p, ev) in _actions(root).items():
+            if "attack" not in act.lower() and act.lower() != "skill01":
+                continue
+            v = _num(p.get("attackValue"))
+            dmg = v * sum(1 for t, _ in ev if t == "setAttackBox")
+            if depth < 1:
+                dmg += sum(summon_damage(x, depth + 1) for t, x in ev if t in ("setMon", "setBullet"))
+            best = max(best, dmg)
+        return best
+    return 0.0
+
+
+def hero_stats(hero):
+    root = _load(os.path.join(ROOT, "Ninja", hero, hero + ".xml"))
+    if root is None:
+        raise FileNotFoundError(hero)
+    acts = _actions(root)
+    stats = {"hp": _num(acts["Idle"][0].get("attackValue"))}
+    for k in SKILLS:
+        p, ev = acts[k]
+        hits = sum(1 for t, _ in ev if t == "setAttackBox")
+        dmg = _num(p.get("attackValue")) * hits
+        dmg += sum(summon_damage(x) for t, x in ev if t in ("setMon", "setBullet", "setDMon"))
+        stats[k] = {"dmg": dmg, "cd": _num(p.get("cd"))}
+    return stats
+
+
+def target(hero, skill):
+    skills, o1, o2 = CURVES[HEROES[hero]]
+    factor = {"skill04": o1, "skill05": o2}.get(skill, skills)
+    return STOCK[skill] * factor
+
+
+def effective(stats, skill):
+    """Damage per cast at the stock cooldown (skills 1-3); raw damage for ougis."""
+    s = stats[skill]
+    if skill in STOCK_CD and s["cd"] > 0:
+        return s["dmg"] * STOCK_CD[skill] / s["cd"]
+    return s["dmg"]
+
+
+def check(hero):
+    """List of (skill, effective, target) that fall outside the curve."""
+    stats = hero_stats(hero)
+    bad = []
+    for k in SKILLS:
+        t = target(hero, k)
+        e = effective(stats, k)
+        if e < UTILITY_FRAC * t:
+            continue  # buff / control / heal skill: its value is not damage
+        if abs(e - t) > TOLERANCE * t:
+            bad.append((k, round(e), round(t)))
+    return bad
+
+
+def main():
+    print(f"{'hero':15s} {'curve':17s} {'hp':>5s}  " + "  ".join(f"{k:>17s}" for k in SKILLS))
+    for hero, curve in HEROES.items():
+        st = hero_stats(hero)
+        cells = []
+        for k in SKILLS:
+            e, t = effective(st, k), target(hero, k)
+            flag = " " if e < UTILITY_FRAC * t or abs(e - t) <= TOLERANCE * t else "!"
+            cells.append(f"{round(e):6d}/{round(t):5d} cd{st[k]['cd']:<3g}{flag}")
+        print(f"{hero:15s} {curve:17s} {int(st['hp']):5d}  " + "  ".join(cells))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
