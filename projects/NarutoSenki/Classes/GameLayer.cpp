@@ -1044,7 +1044,7 @@ void GameLayer::setOugis(CharacterBase *sender)
 		{
 			ougisName = "MG";
 		}
-		else if (ougisName == HeroEnum::ImmortalSasuke)
+		else if (ougisName == HeroEnum::ImmortalSasuke || ougisName == HeroEnum::SasukeRinnegan)
 		{
 			ougisName = HeroEnum::SasukeImmortal;
 		}

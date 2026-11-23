@@ -15,6 +15,7 @@ namespace Command
 	mk_const(setTransport2);
 	mk_const(setTransport);
 	mk_const(reTransport);
+	mk_const(setSwap);
 	mk_const(setDead);
 	mk_const(findTarget);
 	mk_const(setRevive);
@@ -22,6 +23,8 @@ namespace Command
 	mk_const(addExtern);
 	mk_const(pauseJump);
 	mk_const(setCounter);
+	mk_const(setImmuneCC);
+	mk_const(setUnImmuneCC);
 } // namespace Command
 
 using CommandHandler = std::function<void(CharacterBase *)>;
@@ -172,6 +175,14 @@ private:
 			   // unset character invincible
 			   thiz->_isInvincible = false;
 		   });
+		on(Command::setImmuneCC, [](CharacterBase *thiz)
+		   {
+			   thiz->_isArmored = true;
+		   });
+		on(Command::setUnImmuneCC, [](CharacterBase *thiz)
+		   {
+			   thiz->_isArmored = false;
+		   });
 		on(Command::setInvisible, [](CharacterBase *thiz)
 		   {
 			   thiz->setVisible(false);
@@ -242,6 +253,70 @@ private:
 		   {
 			   thiz->setPosition(Vec2(thiz->getPositionX(), thiz->_originY));
 			   thiz->_originY = 0;
+		   });
+		on(Command::setSwap, [](CharacterBase *thiz)
+		   {
+			   thiz->_markPoint = Vec2(0, 0);
+
+			   CharacterBase *target = thiz->_mainTarget;
+			   if (!target || target->_state == State::DEAD || target->isTower() || target->isKugutsu())
+			   {
+				   if (!thiz->findEnemy(Role::Hero, 500))
+				   {
+					   thiz->findEnemy(Role::Flog, 500);
+				   }
+				   target = thiz->_mainTarget;
+			   }
+
+			   Vec2 myPos(thiz->getPositionX(), thiz->_originY ? thiz->_originY : thiz->getPositionY());
+
+			   if (target && target != thiz && target->_state != State::DEAD && !target->isTower() && !target->isKugutsu())
+			   {
+				   Vec2 targetPos(target->getPositionX(), target->_originY ? target->_originY : target->getPositionY());
+
+				   thiz->setSkillEffect("Hiraishin2");
+				   thiz->setSkillEffect("pscreen");
+				   target->setSkillEffect("Hiraishin2");
+
+				   thiz->_originY = 0;
+				   target->_originY = 0;
+				   thiz->setPosition(targetPos);
+				   target->setPosition(myPos);
+
+				   bool faceLeft = (myPos.x < targetPos.x);
+				   thiz->setFlipX(faceLeft);
+				   thiz->_isFlipped = faceLeft;
+				   target->setFlipX(!faceLeft);
+				   target->_isFlipped = !faceLeft;
+
+				   CCNotificationCenter::sharedNotificationCenter()->postNotification("updateMap", thiz);
+				   CCNotificationCenter::sharedNotificationCenter()->postNotification("updateMap", target);
+				   getGameLayer()->reorderChild(thiz, -targetPos.y);
+				   getGameLayer()->reorderChild(target, -myPos.y);
+
+				   if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
+					   SimpleAudioEngine::sharedEngine()->playEffect("Audio/SasukeRinnegan/EffectPiuw.mp3");
+			   }
+			   else
+			   {
+				   // Fallback blink forward by 250px so skill always provides visual feedback
+				   float dx = thiz->_isFlipped ? -250.0f : 250.0f;
+				   Vec2 destPos(thiz->getPositionX() + dx, myPos.y);
+
+				   thiz->setSkillEffect("Hiraishin2");
+				   thiz->setSkillEffect("pscreen");
+
+				   thiz->_originY = 0;
+				   thiz->setPosition(destPos);
+
+				   thiz->setSkillEffect("Hiraishin2");
+
+				   CCNotificationCenter::sharedNotificationCenter()->postNotification("updateMap", thiz);
+				   getGameLayer()->reorderChild(thiz, -myPos.y);
+
+				   if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
+					   SimpleAudioEngine::sharedEngine()->playEffect("Audio/SasukeRinnegan/EffectPiuw.mp3");
+			   }
 		   });
 		// For special characters
 		on(Command::setCounter, [](CharacterBase *thiz)

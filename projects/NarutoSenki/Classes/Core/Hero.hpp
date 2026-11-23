@@ -37,6 +37,8 @@ public:
 		CC_SAFE_RELEASE(skill3Array);
 		CC_SAFE_RELEASE(skill4Array);
 		CC_SAFE_RELEASE(skill5Array);
+		CC_SAFE_RELEASE(skill6Array);
+		CC_SAFE_RELEASE(skill7Array);
 	}
 
 	bool init()
@@ -196,9 +198,37 @@ public:
 		skill5Array = (CCArray *)(tmpAction->objectAtIndex(1));
 		skill5Array->retain();
 
-		// initial specal animations
+		// initial optional & special animations
 		while (1)
 		{
+			CC_BREAK_IF(animationArray->count() <= 13);
+			tmpAction = (CCArray *)(animationArray->objectAtIndex(13));
+			if (tmpAction && tmpAction->count() >= 2)
+			{
+				tmpData = (CCArray *)(tmpAction->objectAtIndex(0));
+				readData(tmpData, _sAttackType6, tmpValue, _sAttackRangeX6, _sAttackRangeY6, _sAttackCD6, tmpCombatPoint);
+				if (!_sAttackType6.empty())
+				{
+					_sAttackValue6 = tmpValue;
+					skill6Array = (CCArray *)(tmpAction->objectAtIndex(1));
+					skill6Array->retain();
+				}
+			}
+
+			CC_BREAK_IF(animationArray->count() <= 14);
+			tmpAction = (CCArray *)(animationArray->objectAtIndex(14));
+			if (tmpAction && tmpAction->count() >= 2)
+			{
+				tmpData = (CCArray *)(tmpAction->objectAtIndex(0));
+				readData(tmpData, _sAttackType7, tmpValue, _sAttackRangeX7, _sAttackRangeY7, _sAttackCD7, tmpCombatPoint);
+				if (!_sAttackType7.empty())
+				{
+					_sAttackValue7 = tmpValue;
+					skill7Array = (CCArray *)(tmpAction->objectAtIndex(1));
+					skill7Array->retain();
+				}
+			}
+
 			CC_BREAK_IF(animationArray->count() <= 15);
 			tmpAction = (CCArray *)(animationArray->objectAtIndex(15));
 			skillSPC5Array = (CCArray *)(tmpAction->objectAtIndex(1));

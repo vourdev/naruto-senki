@@ -46,7 +46,8 @@ end
 function tools.registerCustomHeroUISprites()
     -- Keep in sync with CharacterRegistry::getCustomHeroes() (C++)
     local heroes = {'YugitoEdo', 'MadaraUchiha', 'MadaraSixPaths', 'SasukeRinnegan', 'ETMadara', 'Yagura', 'Toneri', 'ObitoUnmask', 'MinatoEdoKcm',
-                    'Anko', 'Kabuto', 'Kurenai', 'Hashirama', 'SageHashirama', 'Ay', 'Mei', 'Onoki'}
+                    'Anko', 'Kabuto', 'Kurenai', 'Hashirama', 'SageHashirama', 'Ay', 'Mei', 'Onoki',
+                    'Utakata', 'Ashura', 'Mifune', 'Izuna', 'Kaguya', 'Hagoromo', 'Juzo'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoUnmask = true}
@@ -72,6 +73,8 @@ function tools.registerCustomHeroUISprites()
     for s = 1, 5 do
         tools.addSingleSprite(string.format('Record/Sasori_label%d.png', s), string.format('Sasori_label%d.png', s))
     end
+    tools.addSingleSprite('UI/SasukeImmortal_skill1.png', 'SasukeImmortal_skill1.png')
+    tools.addSingleSprite('UI/ImmortalSasuke_skill1.png', 'ImmortalSasuke_skill1.png')
     -- Tobi transforms into ObitoUnmask: his select card shows Obito's name plate (replaces the stock frame)
     tools.addSingleSprite('Select/ObitoUnmask_font.png', 'Tobi_font.png')
     tools.addSingleSprite('Report/Dummy_rp.png', 'Dummy_rp.png')
@@ -88,6 +91,10 @@ function tools.registerCustomHeroUISprites()
     tools.addSingleSprite('UI/MG_skill3_1.png', 'MG_skill3_1.png')
     tools.addSingleSprite('UI/MG_skill4.png', 'MG_skill4.png')
     tools.addSingleSprite('UI/MG_skill5.png', 'MG_skill5.png')
+    tools.addSingleSprite('UI/Mifune_skill1_1.png', 'Mifune_skill1_1.png')
+    tools.addSingleSprite('UI/Mifune_skill3_1.png', 'Mifune_skill3_1.png')
+    tools.addSingleSprite('UI/Hagoromo_skill6.png', 'Hagoromo_skill6.png')
+    tools.addSingleSprite('UI/Hagoromo_skill7.png', 'Hagoromo_skill7.png')
     tools.addSingleSprite('Ougis/MG_CutIn.png', 'MG_CutIn.png')
     tools.addSingleSprite('Result/MG_small.png', 'MG_small.png')
     tools.addSingleSprite('Report/MG_rp.png', 'MG_rp.png')

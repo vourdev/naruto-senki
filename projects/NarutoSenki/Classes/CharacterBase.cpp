@@ -9,6 +9,13 @@
 #include "Utils/Diagnostics.hpp"
 #include "Data/CharacterRegistry.h"
 
+// Gear05 takes 5 s off skills 1-3. The cooldowns are unsigned: a cd of 5 or less must not wrap
+// around into a skill that never comes back.
+static inline uint32_t gearReducedCD(uint32_t cd)
+{
+	return cd > 5 ? cd - 5 : 1;
+}
+
 CharacterBase::CharacterBase()
 {
 	_state = State::WALK;
@@ -581,6 +588,10 @@ void CharacterBase::acceptAttack(Ref *object)
 						hitType = "o_hit";
 					else if (hitType == "ct2_hit" || hitType == "ct3_hit")
 						hitType = "o2_hit";
+					else if (hitType == "hg_hit")
+						hitType = "c_hit";
+					else if (hitType == "m_hit")
+						hitType = "l_hit";
 
 					// hit or not !
 					attacker->_isHitOne = true;
@@ -1071,6 +1082,11 @@ FiniteTimeAction *CharacterBase::createAnimation(CCArray *ationArray, uint8_t fp
 					auto call = CallFunc::create(std::bind(&CharacterBase::setDSound, this, keyValue));
 					list.pushBack(call);
 				}
+				else if (key == "setRandomSound")
+				{
+					auto call = CallFunc::create(std::bind(&CharacterBase::setRandomSound, this, keyValue));
+					list.pushBack(call);
+				}
 				else if (key == "setMove")
 				{
 					int moveLength = dic->valueForKey(key)->intValue();
@@ -1088,7 +1104,7 @@ FiniteTimeAction *CharacterBase::createAnimation(CCArray *ationArray, uint8_t fp
 					auto call = CallFunc::create(std::bind(&CharacterBase::setJump, this, jumpDirection));
 					list.pushBack(call);
 				}
-				else if (key == "setCharge")
+				else if (key == "setCharge" || key == "setChargeM")
 				{
 					auto call = CallFunc::create(std::bind(&CharacterBase::getCollider, this));
 					list.pushBack(call);
@@ -1096,10 +1112,15 @@ FiniteTimeAction *CharacterBase::createAnimation(CCArray *ationArray, uint8_t fp
 					call = CallFunc::create(std::bind(&CharacterBase::setCharge, this, moveLength));
 					list.pushBack(call);
 				}
-				else if (key == "setChargeB")
+				else if (key == "setChargeB" || key == "setChargeMB")
 				{
 					int moveLength = dic->valueForKey(key)->intValue();
 					auto call = CallFunc::create(std::bind(&CharacterBase::setChargeB, this, moveLength));
+					list.pushBack(call);
+				}
+				else if (key == "setSlideL")
+				{
+					auto call = CallFunc::create(std::bind(&CharacterBase::setSlideL, this, keyValue));
 					list.pushBack(call);
 				}
 				else if (key == "setClone")
@@ -1639,6 +1660,26 @@ void CharacterBase::setDamgeEffect(const string &type)
 
 void CharacterBase::setSkillEffect(const string &type)
 {
+	if (type == "wscreen" || type == "wscreen2" || type == "wscreen3" ||
+		type == "bscreen" || type == "bscreen3" || type == "pscreen")
+	{
+		if (isPlayer() || abs((getPosition() - getGameLayer()->currentPlayer->getPosition()).x) < winSize.width / 2)
+		{
+			const bool isBlack = (type[0] == 'b');
+			const bool isPurple = (type[0] == 'p');
+			const float dur = (type.back() == '3') ? 0.35f : 0.22f;
+			ccColor4B flashColor = isPurple ? ccc4(140, 60, 220, 160) :
+								   (isBlack ? ccc4(0, 0, 0, 180) : ccc4(255, 255, 255, 140));
+			auto flash = LayerColor::create(
+				flashColor,
+				winSize.width,
+				winSize.height);
+			getGameLayer()->addChild(flash, 5000);
+			flash->runAction(newSequence(FadeOut::create(dur), CCRemoveSelf::create()));
+		}
+		return;
+	}
+
 	if (isPlayer() ||
 		abs((getPosition() - getGameLayer()->currentPlayer->getPosition()).x) < winSize.width / 2)
 	{
@@ -1765,9 +1806,9 @@ bool CharacterBase::setGear(GearType type)
 			break;
 		case GearType::Gear05:
 			isGearCD = true;
-			_sAttackCD1 -= 5;
-			_sAttackCD2 -= 5;
-			_sAttackCD3 -= 5;
+			_sAttackCD1 = gearReducedCD(_sAttackCD1);
+			_sAttackCD2 = gearReducedCD(_sAttackCD2);
+			_sAttackCD3 = gearReducedCD(_sAttackCD3);
 
 			if (isPlayer())
 			{
@@ -2089,9 +2130,28 @@ void CharacterBase::setDSound(const string &file)
 	}
 }
 
+void CharacterBase::setRandomSound(const string &files)
+{
+	std::vector<string> options;
+	size_t start = 0;
+	while (start < files.size())
+	{
+		size_t comma = files.find(',', start);
+		string item = (comma == string::npos) ? files.substr(start) : files.substr(start, comma - start);
+		if (!item.empty())
+			options.push_back(item);
+		if (comma == string::npos)
+			break;
+		start = comma + 1;
+	}
+	if (!options.empty())
+		setSound(options[rand() % options.size()]);
+}
+
 void CharacterBase::setAttackBox(const string &effectType)
 {
-	_effectType = effectType;
+	const size_t comma = effectType.find(',');
+	_effectType = (comma != string::npos) ? effectType.substr(0, comma) : effectType;
 
 	if (_state == State::HURT)
 	{
@@ -2268,6 +2328,26 @@ void CharacterBase::setChargeB(int moveLength)
 	}
 }
 
+void CharacterBase::setSlideL(const string &param)
+{
+	if ((getPositionX() < getGameLayer()->currentMap->getTileSize().width && _isFlipped) ||
+		(getPositionX() > (getGameLayer()->currentMap->getMapSize().width - 1) * getGameLayer()->currentMap->getTileSize().width && !_isFlipped))
+	{
+		return;
+	}
+	int moveLength = std::atoi(param.c_str());
+	float duration = 0.2f;
+	const size_t comma = param.find(',');
+	if (comma != string::npos)
+	{
+		float parsed = static_cast<float>(std::atof(param.c_str() + comma + 1));
+		if (parsed > 0.01f)
+			duration = parsed;
+	}
+	_moveAction = MoveBy::create(duration, Vec2(_isFlipped ? -moveLength * kSpeedBase : moveLength * kSpeedBase, 0));
+	runAction(_moveAction);
+}
+
 void CharacterBase::setCommand(const string &cmd)
 {
 	CommandSystem::invoke(cmd, this);
@@ -2404,6 +2484,16 @@ void CharacterBase::setBuff(int buffValue)
 		scheduleOnce(schedule_selector(CharacterBase::disableBuff), buffStayTime);
 		setBuffEffect(_attackType);
 
+		changeAction();
+	}
+	else if (_attackType == "nAttackEX")
+	{
+		_skillChangeBuffValue = buffValue;
+		changeAction();
+	}
+	else if (buffValue == 19 && _skillChangeBuffValue)
+	{
+		_skillChangeBuffValue = buffValue;
 		changeAction();
 	}
 	else if (_attackType == "gBuff")
@@ -3213,7 +3303,8 @@ void CharacterBase::setMon(const string &monName)
 		_monsterArray.push_back(monster);
 		monster->attack(NAttack);
 	}
-	else if (monName == "FireRain")
+	else if (monName == "FireRain" ||
+			 monName == "IzunaFireRain")
 	{
 		monster->setPosition(Vec2(_isFlipped ? getPositionX() - 75 : getPositionX() + 75, _originY - 1));
 		_monsterArray.push_back(monster);
@@ -3475,16 +3566,54 @@ void CharacterBase::setMon(const string &monName)
 		_monsterArray.push_back(monster);
 		monster->attack(NAttack);
 	}
-	else if (monName == "Madara_Mokuton" ||
+	else if (monName == "Aura_01" ||
+			 monName == "Aura_02")
+	{
+		monster->setPosition(getPosition());
+		monster->dead();
+	}
+	else if (monName == "AshuraShark" ||
+			 monName == "Madara_Mokuton" ||
 			 monName == "YugitoEdoApiBiru" ||
 			 monName == "YugitoEdoMatatabiBom" ||
 			 monName == "SasukeRinneganBom" ||
+			 monName == "Gokakyu" ||
 			 monName == "SatetsuShigure" ||
 			 monName == "SandBox" ||
 			 monName == "SatetsuKaihou" ||
 			 monName == "ThirdKazekage")
 	{
 		monster->setPosition(Vec2(getPositionX() + (_isFlipped ? -48 : 48), _originY ? _originY : getPositionY()));
+		_monsterArray.push_back(monster);
+		monster->attack(NAttack);
+	}
+	else if (monName == "BijuuBubble" ||
+			 monName == "CB" ||
+			 monName == "DR" ||
+			 monName == "GD" ||
+			 monName == "HGSL" ||
+			 monName == "KaguyaBom" ||
+			 monName == "KaguyaCrack" ||
+			 monName == "KaguyaIce" ||
+			 monName == "MifuneGrass_1" ||
+			 monName == "MifuneGrass_2" ||
+			 monName == "MifuneGrass_3" ||
+			 monName == "NABuffEntry" ||
+			 monName == "NABuffEntry2" ||
+			 monName == "NABuffEntry3" ||
+			 monName == "NABuffEntry4" ||
+			 monName == "NAttackEntry" ||
+			 monName == "NAttackEntry2" ||
+			 monName == "NAttackEntry3" ||
+			 monName == "NP" ||
+			 monName == "SK2Entry" ||
+			 monName == "SK3Entry" ||
+			 monName == "SK4Entry" ||
+			 monName == "SK4Entry2" ||
+			 monName == "Shexxxgh" ||
+			 monName == "UtaBubble" ||
+			 monName == "UtaTuji")
+	{
 		_monsterArray.push_back(monster);
 		monster->attack(NAttack);
 	}
@@ -3775,9 +3904,9 @@ void CharacterBase::setTransform()
 
 	if (isGearCD)
 	{
-		_sAttackCD1 -= 5;
-		_sAttackCD2 -= 5;
-		_sAttackCD3 -= 5;
+		_sAttackCD1 = gearReducedCD(_sAttackCD1);
+		_sAttackCD2 = gearReducedCD(_sAttackCD2);
+		_sAttackCD3 = gearReducedCD(_sAttackCD3);
 	}
 
 	for (auto gear : _gearArray)
@@ -3799,6 +3928,10 @@ void CharacterBase::setTransform()
 		getGameLayer()->setHPLose(getHpPercent());
 		getGameLayer()->setCKRLose(false);
 		getGameLayer()->setCKRLose(true);
+		if (getGameLayer()->getHudLayer())
+		{
+			getGameLayer()->getHudLayer()->updateSkillButtons();
+		}
 	}
 }
 

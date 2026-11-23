@@ -300,16 +300,27 @@ protected:
 			}
 			else
 			{
-				int count = realHeroVector.size();
-				setRand();
-				int index = random(count);
-				if (index == count)
-					index = realHeroVector.size() - 1;
+				if (comOfPlayerGroupCount == 0 && i == 0 && selectLayer->_com1Select)
+				{
+					hero = selectLayer->_com1Select;
+					auto it = std::find(realHeroVector.begin(), realHeroVector.end(), hero);
+					if (it != realHeroVector.end())
+						realHeroVector.erase(it);
+				}
+				else
+				{
+					int count = realHeroVector.size();
+					setRand();
+					int index = random(count);
+					if (index == count)
+						index = realHeroVector.size() - 1;
 
-				hero = realHeroVector.at(index);
+					hero = realHeroVector.at(index);
+					realHeroVector.erase(std::find(realHeroVector.begin(), realHeroVector.end(), hero));
+				}
+
 				heroDataVector.push_back({hero, Role::Com, team > 0 ? Group::Konoha : Group::Akatsuki});
 				heroVector.push_back(hero);
-				realHeroVector.erase(std::find(realHeroVector.begin(), realHeroVector.end(), hero));
 			}
 		}
 	}

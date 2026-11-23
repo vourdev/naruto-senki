@@ -6,23 +6,20 @@ function SelectLayer:init()
 
     self.mode = _G.mode
     self.enableCustomSelect = _G.enableCustomSelect
-    if self.mode == GameMode.Clone or self.mode == GameMode.OneVsOne or self.mode == GameMode.Training then
+
+    self.is1v1Mode = (self.mode == GameMode.OneVsOne)
+    self.is2v2Mode = (self.mode == GameMode.Deathmatch)
+    self.is3v3Mode = (self.mode == GameMode.Classic or self.mode == GameMode.RandomDeathmatch)
+    self.is4v4Mode = (self.mode == GameMode.FourVsFour or self.mode == GameMode.HardCore_4Vs4)
+
+    if self.mode == GameMode.Clone or self.mode == GameMode.Training or self.mode == GameMode.Boss then
         self.enableCustomSelect = false
-        self.is3v3Mode = false
-        self.is4v4Mode = false
-    elseif self.mode == GameMode.Boss or self.mode == GameMode.Deathmatch then
-        self.enableCustomSelect = false
-        self.is3v3Mode = false
-        self.is4v4Mode = false
-    else
-        self.is3v3Mode = self.mode == GameMode.Classic or self.mode ==
-                             GameMode.RandomDeathmatch
-        self.is4v4Mode = self.mode == GameMode.FourVsFour or self.mode ==
-                             GameMode.HardCore_4Vs4
+    elseif self.is1v1Mode or self.is2v2Mode or self.is3v3Mode or self.is4v4Mode then
+        self.enableCustomSelect = true
     end
     self.enableHardCore = false
 
-    self.pageNum = 5
+    self.pageNum = 4
     self._pickStack = {} -- confirmed select buttons in pick order (player, com1, com2, com3), for undo
 
     self._comLabel1 = nil
@@ -198,9 +195,11 @@ function SelectLayer:init()
     -- Page tabs 1..N under the grid
     for i = 1, self.pageNum do
         local p = i
+        local offName = (i == 4) and '#page_extra_off.png' or ('#page' .. i .. '_off.png')
+        local onName = (i == 4) and '#page_extra_on.png' or ('#page' .. i .. '_on.png')
         local pageBtn = ui.newImageMenuItem({
-            image = '#page' .. i .. '_off.png',
-            imageSelected = '#page' .. i .. '_on.png',
+            image = offName,
+            imageSelected = onName,
             listener = function() self:onPageButtonClick(p) end
         })
         pageBtn:setScale(0.8)
@@ -265,7 +264,7 @@ function SelectLayer:init()
     self.selectHero = selectBtn._charName
 
     if self.enableCustomSelect then
-        if self.is3v3Mode or self.is4v4Mode then
+        if self.is1v1Mode or self.is2v2Mode or self.is3v3Mode or self.is4v4Mode then
             self:initCustomSelectMode()
         end
     end
@@ -361,20 +360,22 @@ function SelectLayer:initCustomSelectMode()
     teamSelector:addChild(self._comLabel1)
 
     -- init com selector 2
-    local comSelector2 = display.newSprite('#unknow_select.png')
-    comSelector2:setAnchorPoint(0, 0)
-    comSelector2:setPosition(comSelector1:getPositionX() +
-                                 comSelector1:getContentSize().width + 40,
-                             comSelector1:getPositionY())
-    teamSelector:addChild(comSelector2)
+    if self.is3v3Mode or self.is4v4Mode then
+        local comSelector2 = display.newSprite('#unknow_select.png')
+        comSelector2:setAnchorPoint(0, 0)
+        comSelector2:setPosition(comSelector1:getPositionX() +
+                                     comSelector1:getContentSize().width + 40,
+                                 comSelector1:getPositionY())
+        teamSelector:addChild(comSelector2)
 
-    self._comLabel2 = display.newSprite('#com_label.png')
-    self._comLabel2:setPosition(comSelector2:getPositionX() +
-                                    comSelector2:getContentSize().width + 2 + 18,
-                                comSelector2:getPositionY() +
-                                    comSelector2:getContentSize().height / 2)
-    teamSelector:addChild(self._comLabel2)
-    self._comSelector2 = comSelector2
+        self._comLabel2 = display.newSprite('#com_label.png')
+        self._comLabel2:setPosition(comSelector2:getPositionX() +
+                                        comSelector2:getContentSize().width + 2 + 18,
+                                    comSelector2:getPositionY() +
+                                        comSelector2:getContentSize().height / 2)
+        teamSelector:addChild(self._comLabel2)
+        self._comSelector2 = comSelector2
+    end
 
     -- init com selector 3
     if self.is4v4Mode then
@@ -570,58 +571,95 @@ function SelectLayer:setSelected(btn)
         self._heroName:setAnchorPoint(CCPoint(0.5, 0))
         self:addChild(self._heroName, 5)
     elseif not self._com1Select then
-        self._comSelector1:setDisplayFrame(
-            display.newSpriteFrame(self.selectHero .. '_small.png'))
+        if self._comSelector1 then
+            self._comSelector1:setDisplayFrame(
+                display.newSpriteFrame(self.selectHero .. '_small.png'))
+        end
 
         if btn._clickTime >= 2 then
             self._com1Select = self.selectHero
             self:setCom1Select(self._com1Select)
             table.insert(self._pickStack, btn)
 
-            self._comLabel1:stopAllActions()
-            self._comLabel1:setOpacity(255)
-            self._comLabel1:setDisplayFrame(
-                display.newSpriteFrame('com_label2.png'))
+            if self._comLabel1 then
+                self._comLabel1:stopAllActions()
+                self._comLabel1:setOpacity(255)
+                self._comLabel1:setDisplayFrame(
+                    display.newSpriteFrame('com_label2.png'))
+            end
+
+            if self.is1v1Mode or self.is2v2Mode then
+                if self._selectImg then
+                    self._selectImg:removeFromParent()
+                    self._selectImg = nil
+                end
+            elseif (self.is3v3Mode or self.is4v4Mode) and self._comLabel2 then
+                self._comLabel2:runAction(seq)
+            end
         end
     elseif not self._com2Select then
-        self._comSelector2:setDisplayFrame(
-            display.newSpriteFrame(self.selectHero .. '_small.png'))
+        if self._comSelector2 then
+            self._comSelector2:setDisplayFrame(
+                display.newSpriteFrame(self.selectHero .. '_small.png'))
+        end
 
         if btn._clickTime >= 2 then
             self._com2Select = self.selectHero
             self:setCom2Select(self._com2Select)
             table.insert(self._pickStack, btn)
 
-            self._comLabel2:stopAllActions()
-            self._comLabel2:setOpacity(255)
-            self._comLabel2:setDisplayFrame(
-                display.newSpriteFrame('com_label2.png'))
+            if self._comLabel2 then
+                self._comLabel2:stopAllActions()
+                self._comLabel2:setOpacity(255)
+                self._comLabel2:setDisplayFrame(
+                    display.newSpriteFrame('com_label2.png'))
+            end
+
+            if self.is3v3Mode then
+                if self._selectImg then
+                    self._selectImg:removeFromParent()
+                    self._selectImg = nil
+                end
+            elseif self.is4v4Mode and self._comLabel3 then
+                self._comLabel3:runAction(seq)
+            end
         end
     elseif not self._com3Select then
-        self._comSelector3:setDisplayFrame(
-            display.newSpriteFrame(self.selectHero .. '_small.png'))
+        if self._comSelector3 then
+            self._comSelector3:setDisplayFrame(
+                display.newSpriteFrame(self.selectHero .. '_small.png'))
+        end
 
         if btn._clickTime >= 2 then
             self._com3Select = self.selectHero
             self:setCom3Select(self._com3Select)
             table.insert(self._pickStack, btn)
 
-            self._comLabel3:stopAllActions()
-            self._comLabel3:setOpacity(255)
-            self._comLabel3:setDisplayFrame(
-                display.newSpriteFrame('com_label2.png'))
+            if self._comLabel3 then
+                self._comLabel3:stopAllActions()
+                self._comLabel3:setOpacity(255)
+                self._comLabel3:setDisplayFrame(
+                    display.newSpriteFrame('com_label2.png'))
+            end
 
-            self._selectImg:removeFromParent()
-            self._selectImg = nil
+            if self._selectImg then
+                self._selectImg:removeFromParent()
+                self._selectImg = nil
+            end
         end
     end
 end
 
 function SelectLayer:noComSelect()
+    if not self.enableCustomSelect then
+        return self._playerSelect
+    end
     if self.is4v4Mode then
         return self._com3Select
     elseif self.is3v3Mode then
         return self._com2Select
+    elseif self.is1v1Mode or self.is2v2Mode then
+        return self._com1Select
     else
         return self._playerSelect
     end
@@ -681,12 +719,16 @@ function SelectLayer:refreshTeamSlots()
             label:setDisplayFrame(display.newSpriteFrame(picked and 'com_label2.png' or 'com_label.png'))
         end
     end
-    -- com1's label blinks while waiting for its pick, as in setSelected
-    if self.enableCustomSelect and self._playerSelect and not self._com1Select then
-        local label = self._comLabel1
-        if label then
-            local fd = CCFadeOut:create(1.0)
-            label:runAction(CCRepeatForever:create(transition.sequence({fd, fd:reverse()})))
+    -- blinking indicator on active waiting slot
+    if self.enableCustomSelect and self._playerSelect then
+        local fd = CCFadeOut:create(1.0)
+        local seq = CCRepeatForever:create(transition.sequence({fd, fd:reverse()}))
+        if not self._com1Select and self._comLabel1 then
+            self._comLabel1:runAction(seq)
+        elseif not self._com2Select and self._comLabel2 then
+            self._comLabel2:runAction(seq)
+        elseif not self._com3Select and self._comLabel3 then
+            self._comLabel3:runAction(seq)
         end
     end
 end
@@ -1055,6 +1097,7 @@ function SelectLayer:showMapSelect()
     moveSelectorTo(selectedId)
 
     -- Return & Start buttons on bottom-right matching Image 2
+    local actionMenu
     local returnBtn = ui.newImageMenuItem({
         image = '#return_btn.png',
         listener = function()
@@ -1068,6 +1111,9 @@ function SelectLayer:showMapSelect()
     local startBtn = ui.newImageMenuItem({
         image = '#start_btn.png',
         listener = function()
+            if self._isStartingGame then return end
+            self._isStartingGame = true
+            if actionMenu then actionMenu:setEnabled(false) end
             audio.playSound('Audio/Menu/confirm.ogg')
             if self._mapSelectLayer then
                 self._mapSelectLayer:removeFromParentAndCleanup(true)
@@ -1078,7 +1124,7 @@ function SelectLayer:showMapSelect()
     })
     returnBtn:setPosition(width - 44, 82)
     startBtn:setPosition(width - 44, 34)
-    local actionMenu = ui.newMenu({returnBtn, startBtn})
+    actionMenu = ui.newMenu({returnBtn, startBtn})
     actionMenu:setPosition(0, 0)
     actionMenu:setTouchPriority(-205)
     layer:addChild(actionMenu, 20)

@@ -1,0 +1,680 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">Hagoromo</p>
+            <p type="attackValue">5000</p>
+            <p type="attackRangeX">56</p>
+            <p type="attackRangeY">82</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>Hagoromo_Idle_01</f>
+            <f>Hagoromo_Idle_02</f>
+            <f>Hagoromo_Idle_03</f>
+            <f>Hagoromo_Idle_04</f>
+            <f>Hagoromo_Idle_05</f>
+            <f>Hagoromo_Idle_06</f>
+            <f>Hagoromo_Idle_07</f>
+            <f>Hagoromo_Idle_08</f>
+            <f>Hagoromo_Idle_09</f>
+            <f>Hagoromo_Idle_10</f>
+            <f>Hagoromo_Idle_11</f>
+            <f>Hagoromo_Idle_12</f>
+            <f>Hagoromo_Idle_13</f>
+            <f>Hagoromo_Idle_14</f>
+            <f>Hagoromo_Idle_15</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>Hagoromo_Walk_01</f>
+            <f>Hagoromo_Walk_02</f>
+            <f>Hagoromo_Walk_03</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame>
+            <e type="setMove">32</e>
+            <f>Hagoromo_Hurt_03</f>
+        </frame>
+    </action>
+    <action name="AirHurt">
+        <frame>
+            <f>Hagoromo_AirHurt_01</f>
+            <e type="setSound">Audio/Hagoromo/h_airhurt.ogg</e>
+        </frame>
+    </action>
+    <action name="KnockDown">
+        <frame>
+            <f>Hagoromo_AirHurt_02</f>
+            <f>Hagoromo_KnockDown_01</f>
+            <f>Hagoromo_KnockDown_02</f>
+            <e type="setDelay">60</e>
+            <f>Hagoromo_KnockDown_03</f>
+        </frame>
+    </action>
+    <action name="Float">
+        <frame>
+            <f>Hagoromo_AirHurt_01</f>
+            <f>Hagoromo_AirHurt_02</f>
+        </frame>
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>Hagoromo_AirHurt_02</f>
+            <f>Hagoromo_KnockDown_01</f>
+            <f>Hagoromo_KnockDown_02</f>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">nAttackEX</p>
+            <p type="attackValue">80</p>
+            <p type="attackRangeX">-15</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>Hagoromo_NAttack_01</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setMove">32</e>
+            <f>Hagoromo_NAttack_02</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_03</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_na-sfx_1.ogg</e>
+            <f>Hagoromo_NAttack_04</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_05</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_06</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>Hagoromo_NAttack_07</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_08</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_09</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_10</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>Hagoromo_NAttack_11</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_na-sfx_2.ogg</e>
+            <f>Hagoromo_NAttack_12</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_natk.ogg</e>
+            <f>Hagoromo_NAttack_13</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setMon">HGSL</e>
+            <f>Hagoromo_NAttack_14</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_15</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>Hagoromo_NAttack_16</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_17</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_18</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_19</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_20</f>
+            <e type="setAttackBox">n_hit</e>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_21</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_01</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setMove">32</e>
+            <f>Hagoromo_NAttack_02</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_03</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_na-sfx_1.ogg</e>
+            <f>Hagoromo_NAttack_04</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_05</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_06</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>Hagoromo_NAttack_07</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_08</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_09</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_10</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>Hagoromo_NAttack_11</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_na-sfx_2.ogg</e>
+            <f>Hagoromo_NAttack_12</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_natk.ogg</e>
+            <f>Hagoromo_NAttack_13</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setMon">HGSL</e>
+            <f>Hagoromo_NAttack_14</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_15</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>Hagoromo_NAttack_16</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_17</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_18</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_19</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttack_20</f>
+            <f>Hagoromo_NAttack_11</f>
+            <e type="setBuff">12</e>
+        </frame>
+    </action>
+    <action name="skill01">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">215</p>
+            <p type="attackRangeX">-130</p>
+            <p type="attackRangeY">42</p>
+            <p type="cd">14</p>
+            <p type="combatPoint">1060</p>
+        </data>
+        <frame>
+            <f>Hagoromo_Skill01_01</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill01_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setRandomSound">Audio/Hagoromo/h_s1.ogg,Audio/Hagoromo/h_s1-b.ogg</e>
+            <e type="setSound">Audio/Hagoromo/h_s1-sfx_1.ogg</e>
+            <f>Hagoromo_Skill01_03</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill01_04</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill01_05</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill01_06</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill01_07</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill01_08</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill01_09</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">f_hit</e>
+            <e type="setSound">Audio/Hagoromo/h_s1-sfx_2.ogg</e>
+            <f>Hagoromo_Skill01_10</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill01_11</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">sl_hit</e>
+            <f>Hagoromo_Skill01_12</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill01_13</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill01_14</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill01_15</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill01_16</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill01_17</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill01_18</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill01_19</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill01_20</f>
+            <e type="setDelay">-1.5</e>
+        </frame>
+    </action>
+    <action name="skill02">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">325</p>
+            <p type="attackRangeX">-90</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">17</p>
+            <p type="combatPoint">2000</p>
+        </data>
+        <frame>
+            <f>Hagoromo_Skill02_01</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_s2-sfx_0.ogg</e>
+            <f>Hagoromo_Skill02_02</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02_03</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setRandomSound">Audio/Hagoromo/h_s2.ogg,Audio/Hagoromo/h_s2-b.ogg</e>
+            <f>Hagoromo_Skill02_04</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02_05</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02_06</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02_07</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02_08</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_s2-sfx.ogg</e>
+            <e type="setAttackBox">f_hit</e>
+            <f>Hagoromo_Skill02_09</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02_10</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">hg_hit</e>
+            <f>Hagoromo_Skill02_11</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02_12</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill02_13</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill02_14</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02_15</f>
+            <e type="setDelay">-1.5</e>
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">400</p>
+            <p type="attackRangeX">-60</p>
+            <p type="attackRangeY">36</p>
+            <p type="cd">27</p>
+            <p type="combatPoint">3000</p>
+        </data>
+        <frame>
+            <f>Hagoromo_Skill03_01</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_s3.ogg</e>
+            <f>Hagoromo_Skill03_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setSound">Audio/Hagoromo/h_s3-sfx.ogg</e>
+            <f>Hagoromo_Skill03_03</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03_04</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill03_05</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03_06</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">hg_hit</e>
+            <f>Hagoromo_Skill03_07</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03_08</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill03_09</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03_10</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03_11</f>
+            <e type="setDelay">-1.5</e>
+        </frame>
+    </action>
+    <action name="skill04">
+        <data>
+            <p type="attackType">oAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">1</p>
+            <p type="combatPoint">4000</p>
+        </data>
+        <frame>
+            <f>Hagoromo_Skill04_01</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill04_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/SFX/wosh.ogg</e>
+            <f>Hagoromo_Skill04_03</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill04_04</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setCommand">setInvincible</e>
+            <f>Hagoromo_Skill04_05</f>
+            <e type="setDelay">30</e>
+            <e type="setChargeMB">-250</e>
+            <e type="setZoomOut">10</e>
+            <f>Hagoromo_Skill04_06</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill04_07</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill04_08</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill04_09</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setRandomSound">Audio/Hagoromo/h_s4.ogg,Audio/Hagoromo/h_s4-b.ogg</e>
+            <f>Hagoromo_Skill04_10</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setMon">CB</e>
+            <e type="setSound">Audio/SFX/seal.ogg</e>
+            <f>Hagoromo_Skill04_11</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill04_12</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill04_13</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill04_14</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill04_15</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill04_16</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setZoomIn">10</e>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill05">
+        <data>
+            <p type="attackType">oAttack</p>
+            <p type="attackValue">428</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">1</p>
+            <p type="combatPoint">5000</p>
+        </data>
+        <frame>
+            <e type="setCommand">setInvincible</e>
+            <f>Hagoromo_Skill05_01</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_s5.ogg</e>
+            <f>Hagoromo_Skill05_02</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_03</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setZoomOut">10</e>
+            <e type="setSound">Audio/Hagoromo/h_s5-sfx_1.ogg</e>
+            <f>Hagoromo_Skill05_04</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_05</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_06</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_07</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_08</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_09</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_s5-sfx_2.ogg</e>
+            <f>Hagoromo_Skill05_10</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_11</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_12</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_13</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setOugis">10</e>
+            <f>Hagoromo_Skill05_14</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_15</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_16</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_17</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_18</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_s5-sfx_3.ogg</e>
+            <f>Hagoromo_Skill05_19</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_s5-2.ogg</e>
+            <f>Hagoromo_Skill05_20</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_21</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_22</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_23</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_24</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_s5-sfx_4.ogg</e>
+            <f>Hagoromo_Skill05_25</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setMon">GD</e>
+            <f>Hagoromo_Skill05_26</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_27</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_28</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_29</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_30</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setZoomIn">10</e>
+            <f>Hagoromo_Skill05_31</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_32</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_33</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_34</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill05_35</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setRandomSound">Audio/Hagoromo/h_s5-end.ogg,Audio/Hagoromo/h_s5-end-b.ogg</e>
+            <f>Hagoromo_Skill05_36</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill06">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">500</p>
+            <p type="attackRangeX">-215</p>
+            <p type="attackRangeY">36</p>
+            <p type="cd">0</p>
+            <p type="combatPoint">1060</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Hagoromo/h_s6-sfx_1.ogg</e>
+            <f>Hagoromo_Skill02P_01</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02P_02</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02P_03</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02P_04</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02P_05</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setChargeB">200</e>
+            <e type="setRandomSound">Audio/Hagoromo/h_s6.ogg,Audio/Hagoromo/h_s6-b.ogg</e>
+            <e type="setSound">Audio/SFX/wosh.ogg</e>
+            <f>Hagoromo_Skill02P_06</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setChargeB">120</e>
+            <f>Hagoromo_Skill02P_07</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setChargeB">50</e>
+            <f>Hagoromo_Skill02P_08</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setChargeB">20</e>
+            <f>Hagoromo_Skill02P_09</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSkillEffect">wscreen2</e>
+            <f>Hagoromo_Skill02P_10</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_s6-sfx_2.ogg</e>
+            <f>Hagoromo_Skill02P_11</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">f_hit</e>
+            <f>Hagoromo_Skill02P_12</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02P_13</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill02P_14</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02P_15</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill02P_16</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill02P_17</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02P_18</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02P_19</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill02P_20</f>
+            <e type="setDelay">-1.5</e>
+        </frame>
+    </action>
+    <action name="skill07">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">500</p>
+            <p type="attackRangeX">-20</p>
+            <p type="attackRangeY">36</p>
+            <p type="cd">0</p>
+            <p type="combatPoint">1060</p>
+        </data>
+        <frame>
+            <f>Hagoromo_Skill03P_01</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setRandomSound">Audio/Hagoromo/h_s7.ogg,Audio/Hagoromo/h_s7-b.ogg</e>
+            <f>Hagoromo_Skill03P_02</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03P_03</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03P_04</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setChargeM">200</e>
+            <e type="setSound">Audio/SFX/wosh.ogg</e>
+            <f>Hagoromo_Skill03P_05</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setChargeM">120</e>
+            <f>Hagoromo_Skill03P_06</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setChargeM">50</e>
+            <f>Hagoromo_Skill03P_07</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setChargeM">20</e>
+            <f>Hagoromo_Skill03P_08</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setFlipped">true</e>
+            <f>Hagoromo_Skill03P_09</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03P_10</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03P_11</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_s7-sfx_1.ogg</e>
+            <f>Hagoromo_Skill03P_12</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03P_13</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Hagoromo_Skill03P_14</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03P_15</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill03P_16</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03P_17</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill03P_18</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03P_19</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Hagoromo_Skill03P_20</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03P_21</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setMon">DR</e>
+            <f>Hagoromo_Skill03P_22</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03P_23</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_Skill03P_24</f>
+            <e type="setDelay">-1.5</e>
+        </frame>
+    </action>
+    <action name="skill08">
+        <frame />
+    </action>
+    <action name="skill09">
+        <frame />
+    </action>
+    <action name="skill10">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">200</p>
+            <p type="attackRangeX">32</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">1</p>
+        </data>
+        <frame />
+    </action>
+    <action name="skill11">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">200</p>
+            <p type="attackRangeX">32</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">1</p>
+        </data>
+        <frame />
+    </action>
+    <action name="skill12">
+        <data>
+            <p type="attackType">Summon</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">1</p>
+        </data>
+        <frame>
+            <f>Hagoromo_NAttackP_01</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Hagoromo/h_natkBuff.ogg</e>
+            <f>Hagoromo_NAttackP_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setMon">NP</e>
+            <f>Hagoromo_NAttackP_03</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttackP_04</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttackP_05</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttackP_06</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttackP_07</f>
+            <e type="setDelay">-1.5</e>
+            <f>Hagoromo_NAttackP_08</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setCommand">setInvincible</e>
+            <f>Hagoromo_NAttackP_09</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setActionResume">20</e>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+</unit>

@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Juzo</p>
+        <p type="attackValue">6000</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">78</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Juzo_Idle_01</f>
+        <f>Juzo_Idle_02</f>
+        <f>Juzo_Idle_03</f>
+        <f>Juzo_Idle_02</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Juzo_Walk_01</f>
+        <f>Juzo_Walk_02</f>
+        <f>Juzo_Walk_03</f>
+        <f>Juzo_Walk_04</f>
+        <f>Juzo_Walk_05</f>
+        <f>Juzo_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Juzo_Hurt_01</f>
+        <f>Juzo_Hurt_02</f>
+        <e type="setSound">Audio/Juzo/Juzo_hurt.ogg</e>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>Juzo_AirHurt_01</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+        <f>Juzo_KnockDown_01</f>
+        <e type="setDelay">10</e>
+        <f>Juzo_KnockDown_02</f>
+        <e type="setDelay">60</e>
+        <f>Juzo_KnockDown_03</f>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>Juzo_Float_01</f>
+          <f>Juzo_Float_02</f>
+          <f>Juzo_Float_03</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Juzo_KnockDown_01</f>
+          <f>Juzo_KnockDown_02</f>
+          <e type="setSound">Audio/Juzo/Juzo_dead.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">80</p>
+        <p type="attackRangeX">10</p>
+        <p type="attackRangeY">38</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>Juzo_NAttack_02</f>
+        <f>Juzo_NAttack_03</f>
+        <f>Juzo_NAttack_04</f>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
+        <e type="setAttackBox">n_hit</e>        
+        <f>Juzo_NAttack_05</f>
+        <f>Juzo_NAttack_06</f>
+        <f>Juzo_NAttack_07</f>
+        <f>Juzo_NAttack_08</f>
+        <e type="setMove">8</e>
+        <f>Juzo_NAttack_09</f>
+        <f>Juzo_NAttack_10</f>
+        <e type="setSound">Audio/Effect/combo2.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Juzo_NAttack_11</f>
+        <f>Juzo_NAttack_12</f>
+        <e type="setSound">Audio/Juzo/Juzo_combo.ogg</e>
+        <f>Juzo_NAttack_13</f>
+        <e type="setMove">8</e>
+        <e type="setAttackBox">l_hit</e>
+        <f>Juzo_NAttack_14</f>
+        <f>Juzo_NAttack_15</f>
+        <e type="setDelay">10</e>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+	   <p type="attackType">cAttack</p>
+       <p type="attackValue">460</p>
+       <p type="attackRangeX">10</p>
+       <p type="attackRangeY">30</p>
+       <p type="cd">10</p>
+       <p type="combatPoint">1200</p>
+     </data>
+     <frame>
+            <e type="setSound">Audio/Juzo/Juzo_skill2.ogg</e>
+            <f>Juzo_Skill02_01</f>
+            <f>Juzo_Skill02_02</f>
+            <e type="setMon">SuitonBunshin</e>
+            <e type="setDelay">65</e>
+     	<e type="setSound">Audio/Juzo/Juzo_skill1.ogg</e>
+        <f>Juzo_Skill01_01</f>
+            <e type="setDelay">10</e>
+        <f>Juzo_Skill01_02</f>
+        <f>Juzo_Skill01_03</f>
+        <e type="setSound">Audio/Effect/blades.ogg</e>
+        <e type="setAttackBox">o_hit</e>
+        <e type="setChargeB">195</e>
+        <e type="setAttackBox">ab_hit</e>
+        <e type="setChargeB">195</e>
+        <e type="setAttackBox">o_hit</e>
+        <f>Juzo_Skill01_04</f>
+        <f>Juzo_Skill01_05</f>
+        <e type="setDelay">10</e>
+     </frame>
+   </action>
+
+    <action name="skill02">
+        <data>
+		    <p type="attackType">Summon</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">0</p>
+        <p type="cd">15</p>
+        <p type="combatPoint">1880</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Juzo/Juzo_skill2.ogg</e>
+            <f>Juzo_Skill02_01</f>
+            <f>Juzo_Skill02_02</f>
+            <e type="setMon">SuiRyuDan2</e>
+            <e type="setDelay">40</e>
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+			<p type="attackType">cAttack</p>
+            <p type="attackValue">600</p>
+            <p type="attackRangeX">15</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">25</p>
+             <p type="combatPoint">2020</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Juzo/Juzo_skill3.ogg</e> 
+            <f>Juzo_Skill03_01</f>
+            <f>Juzo_Skill03_02</f>
+            <e type="setCharge">100</e>
+            <f>Juzo_Skill03_03</f>
+            <e type="setAttackBox">o_hit</e>
+            <e type="setSound">Audio/Effect/damage_o.ogg</e>
+            <f>Juzo_Skill03_04</f> 
+            <e type="setAttackBox">b_hit</e>
+            <f>Juzo_Skill03_05</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>Juzo_Skill03_06</f>
+            <f>Juzo_Skill03_07</f>
+        </frame>
+    </action>
+   <action name="skill04">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">700</p>
+       <p type="attackRangeX">5</p>
+       <p type="attackRangeY">25</p>
+       <p type="cd">1</p>
+        <p type="combatPoint">3480</p>
+     </data>
+     <frame>
+     	<e type="setCommand">setInvincible</e>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
+        <e type="setSound">Audio/Juzo/Juzo_skill4.ogg</e>
+        <f>Juzo_Skill04_01</f>
+        <f>Juzo_Skill04_02</f>
+        <e type="setMon">Fog</e>
+        <f>Juzo_Skill04_03</f>
+        <f>Juzo_Skill04_04</f>
+        <f>Juzo_Skill04_05</f>
+        <f>Juzo_Skill04_06</f>
+        <e type="setCommand">findTarget</e>
+        <e type="setCommand">setTransport</e>
+
+        <f>Juzo_Skill01_01</f>
+        <e type="setDelay">10</e>
+        <e type="setMon">Fog</e>
+        <f>Juzo_Skill01_02</f>
+        <f>Juzo_Skill01_03</f>
+            <e type="setCharge">100</e>
+        <e type="setSound">Audio/Effect/blades.ogg</e>
+        <e type="setAttackBox">o2_hit</e>
+        <f>Juzo_Skill01_04</f>
+        <f>Juzo_Skill01_05</f>
+        <e type="setDelay">10</e>
+
+        <f>Juzo_NAttack_11</f>
+        <e type="setMon">Fog</e>
+        <f>Juzo_NAttack_12</f>
+        <f>Juzo_NAttack_13</f>
+        <e type="setSound">Audio/Effect/blades.ogg</e>
+        <e type="setMove">18</e>
+        <e type="setAttackBox">f_hit</e>
+        <f>Juzo_NAttack_14</f>
+        <f>Juzo_NAttack_15</f>
+        <e type="setMon">Fog</e>
+        <e type="setDelay">10</e>
+        <f>Juzo_NAttack_14</f>
+        <e type="setMon">Fog</e>
+
+            <e type="setSound">Audio/Juzo/Juzo_skill3.ogg</e> 
+            <f>Juzo_Skill03_01</f>
+            <e type="setChargeB">100</e>
+            <f>Juzo_Skill03_02</f>
+            <f>Juzo_Skill03_03</f>
+            <e type="setSound">Audio/Effect/damage_o.ogg</e>
+            <f>Juzo_Skill03_04</f> 
+            <f>Juzo_Skill03_05</f>
+            <e type="setAttackBox">b_hit</e>
+            <f>Juzo_Skill03_06</f>
+        <e type="setMon">Fog</e>
+            <f>Juzo_Skill03_07</f>
+
+        <e type="setCommand">findTarget</e>
+        <e type="setCommand">setTransport</e>
+        <f>Juzo_Skill04_07</f>
+        <f>Juzo_Skill04_08</f>
+        <e type="setSound">Audio/Effect/blade_b.ogg</e>
+        <e type="setAttackBox">f_hit</e>
+        <f>Juzo_Skill04_09</f>
+        <e type="setAttackBox">c_hit</e>
+        <f>Juzo_Skill04_10</f>
+        <f>Juzo_Skill04_11</f>
+        <e type="setMon">Fog</e>
+        <f>Juzo_Skill04_12</f>
+        <e type="setDelay">20</e>
+        <e type="setCommand">reInvincible</e>
+     </frame>
+   </action>
+     <action name="skill05">
+     <data>
+     <p type="attackType">cBuff</p>
+       <p type="attackValue">0</p>
+       <p type="attackRangeX">0</p>
+       <p type="attackRangeY">9</p>
+       <p type="cd">0</p>
+         <p type="combatPoint">800</p>
+     </data>
+      <frame>
+      <e type="setSound">Audio/Effect/ougis.ogg</e>
+      <e type="setCommand">setInvincible</e>
+      <f>Juzo_Skill05_01</f>
+      <e type="setOugis">10</e>
+      <f>Juzo_Skill05_02</f>
+      <f>Juzo_Skill05_03</f>
+      <e type="setBuff">18</e>
+      <e type="setCommand">reInvincible</e>
+     </frame>
+   </action>
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <data>
+        <p type="attackType">Idle</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">0</p>
+        <p type="cd">1</p>
+        </data>
+        <frame>
+          <f>Juzo_Skill09_01</f>
+          <f>Juzo_Skill09_01</f>
+          <f>Juzo_Skill09_02</f>
+          <f>Juzo_Skill09_02</f>
+        </frame>
+    </action>
+
+    <action name="skill10">
+        <data>
+            <p type="attackType">nAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">16</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+        </frame>
+    </action>
+   <action name="skill11">
+        <data>
+            <p type="attackType">Walk</p>
+            <p type="attackValue">660</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+        <f>Juzo_Skill11_01</f>
+        <e type="setShadow">10</e>
+        <f>Juzo_Skill11_02</f>
+        <f>Juzo_Skill11_03</f>
+        <e type="setShadow">10</e>
+        <f>Juzo_Skill11_04</f>
+        <f>Juzo_Skill11_05</f>
+        <e type="setShadow">10</e>
+        <f>Juzo_Skill11_06</f>
+        </frame>
+    </action> 
+
+    <action name="skill12">
+        <data>
+            <p type="attackType">nAttack</p>
+            <p type="attackValue">10</p>
+            <p type="attackRangeX">10</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+      <f>Juzo_Skill10_01</f>
+      <f>Juzo_Skill10_02</f>
+      <f>Juzo_Skill10_03</f>
+      <e type="setSound">Audio/Effect/BladeDamageMD00.ogg</e>
+      <e type="setMove">10</e>
+      <e type="setAttackBox">ac_hit</e>
+      <e type="setAttackBox">l_hit</e>
+      <f>Juzo_Skill10_04</f>
+      <f>Juzo_Skill10_05</f>
+      <f>Juzo_Skill10_06</f>
+      <e type="setDelay">5</e>
+      <f>Juzo_Skill10_07</f>
+      <e type="setSound">Audio/Effect/BladeDamageMD01.ogg</e>
+      <e type="setMove">-10</e>
+      <e type="setAttackBox">ac_hit</e>
+      <e type="setAttackBox">n_hit</e>
+      <f>Juzo_Skill10_08</f>
+      <f>Juzo_Skill10_09</f>
+      <f>Juzo_Skill10_10</f>
+      <e type="setDelay">5</e>
+      <f>Juzo_Skill10_11</f>
+      <e type="setSound">Audio/Juzo/Juzo_skill10.ogg</e>
+      <f>Juzo_Skill10_12</f>
+      <e type="setSound">Audio/Effect/BladeDamageMD01.ogg</e>
+      <e type="setMove">10</e>
+      <e type="setAttackBox">ac_hit</e>
+      <e type="setAttackBox">l_hit</e>
+      <f>Juzo_Skill10_13</f>
+      <f>Juzo_Skill10_14</f>
+        </frame>
+    </action> 
+</unit>

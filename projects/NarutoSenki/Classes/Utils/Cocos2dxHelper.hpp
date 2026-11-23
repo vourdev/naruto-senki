@@ -198,10 +198,18 @@ static inline void registerCustomHeroUISprites()
 	addSingleSprite("UI/MG_skill3_1.png", "MG_skill3_1.png");
 	addSingleSprite("UI/MG_skill4.png", "MG_skill4.png");
 	addSingleSprite("UI/MG_skill5.png", "MG_skill5.png");
+	addSingleSprite("UI/Mifune_skill1_1.png", "Mifune_skill1_1.png");
+	addSingleSprite("UI/Mifune_skill3_1.png", "Mifune_skill3_1.png");
+	addSingleSprite("UI/Hagoromo_skill6.png", "Hagoromo_skill6.png");
+	addSingleSprite("UI/Hagoromo_skill7.png", "Hagoromo_skill7.png");
 	addSingleSprite("Ougis/MG_CutIn.png", "MG_CutIn.png");
 	addSingleSprite("Result/MG_small.png", "MG_small.png");
 	addSingleSprite("Report/MG_rp.png", "MG_rp.png");
 	addSingleSprite("Report/MG_rpf.png", "MG_rpf.png");
+	addSingleSprite("UI/SasukeImmortal_skill1.png", "SasukeImmortal_skill1.png");
+	addSingleSprite("UI/ImmortalSasuke_skill1.png", "ImmortalSasuke_skill1.png");
+	addSingleSprite("Select/page_extra_off.png", "page_extra_off.png");
+	addSingleSprite("Select/page_extra_on.png", "page_extra_on.png");
 	for (int g = 9; g <= 11; ++g)
 	{
 		addSingleSprite(format("Gears/gear_{:02d}.png", g), format("gear_{:02d}.png", g));

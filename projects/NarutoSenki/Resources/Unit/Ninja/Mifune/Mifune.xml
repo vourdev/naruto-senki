@@ -1,0 +1,669 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">Mifune</p>
+            <p type="attackValue">5000</p>
+            <p type="attackRangeX">62</p>
+            <p type="attackRangeY">80</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>MifueIdle_001</f>
+            <f>MifueIdle_002</f>
+            <f>MifueIdle_003</f>
+            <f>MifueIdle_004</f>
+            <f>MifueIdle_005</f>
+            <f>MifueIdle_006</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>Mifune_Walk_01</f>
+            <f>Mifune_Walk_02</f>
+            <f>Mifune_Walk_03</f>
+            <f>Mifune_Walk_04</f>
+            <f>Mifune_Walk_05</f>
+            <f>Mifune_Walk_06</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame>
+            <e type="setMove">32</e>
+            <f>Mifune_Hurt_01</f>
+            <f>Mifune_Hurt_02</f>
+        </frame>
+    </action>
+    <action name="AirHurt">
+        <frame>
+            <f>Mifune_AirHurt_01</f>
+            <e type="setSound">Audio/Mifune/m_airhurt.ogg</e>
+        </frame>
+    </action>
+    <action name="KnockDown">
+        <frame>
+            <f>MifueKnockDown_001</f>
+            <f>MifueKnockDown_002</f>
+            <f>MifueKnockDown_003</f>
+            <f>MifueKnockDown_004</f>
+            <f>MifueKnockDown_005</f>
+        </frame>
+    </action>
+    <action name="Float">
+        <frame>
+            <f>MifueFloat_001</f>
+            <e type="setDelay">10</e>
+            <f>MifueFloat_002</f>
+            <e type="setDelay">10</e>
+            <f>MifueFloat_003</f>
+        </frame>
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>MifueKnockDown_001</f>
+            <f>MifueKnockDown_002</f>
+            <e type="setSound">Audio/Mifune/m_dead.ogg</e>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">nAttack</p>
+            <p type="attackValue">80</p>
+            <p type="attackRangeX">16</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>MifueBa0_001</f>
+            <e type="setDelay">-2</e>
+            <e type="setMon">NAttackEntry</e>
+            <f>MifueBa0_002</f>
+            <e type="setDelay">-2</e>
+            <f>MifueBa0_003</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Mifune/n_sfx.ogg</e>
+            <f>MifueBa0_004</f>
+            <e type="setDelay">-2</e>
+            <f>MifueBa0_005</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Mifune/n_1.ogg</e>
+            <f>MifueBa0_006</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>MifueBa0_007</f>
+            <e type="setDelay">-2</e>
+            <f>MifueBa0_008</f>
+            <e type="setDelay">-2</e>
+            <f>MifueBa0_009</f>
+            <e type="setDelay">-2</e>
+            <e type="setMon">NAttackEntry2</e>
+            <f>MifueBa0_010</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Mifune/n_sfx-2.ogg</e>
+            <f>MifueBa0_011</f>
+            <e type="setDelay">-2</e>
+            <f>MifueBa0_012</f>
+            <e type="setDelay">-2</e>
+            <f>MifueBa0_013</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>MifueBa0_014</f>
+            <e type="setDelay">-2</e>
+            <e type="setMon">NAttackEntry3</e>
+            <f>MifueBa0_015</f>
+            <e type="setDelay">-2</e>
+            <e type="setMove">64</e>
+            <f>MifueBa0_016</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Mifune/n_sfx-3.ogg</e>
+            <f>MifueBa0_017</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>MifueBa0_018</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Mifune/n_2.ogg</e>
+        </frame>
+    </action>
+    <action name="skill01">
+        <data>
+            <p type="attackType">cBuff</p>
+            <p type="attackValue">500</p>
+            <p type="attackRangeX">68</p>
+            <p type="attackRangeY">36</p>
+            <p type="cd">17</p>
+            <p type="combatPoint">1320</p>
+        </data>
+        <frame>
+            <e type="setCharge">260</e>
+            <e type="setCommand">setImmuneCC</e>
+            <f>Mifuesk9_023</f>
+            <e type="setShadow">10</e>
+            <e type="setRandomSound">Audio/Mifune/m_s1.ogg,Audio/Mifune/m_s1-b.ogg</e>
+            <f>Mifuesk9_024</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setDSound">Audio/Mifune/s_dmg2.ogg</e>
+            <e type="setMon">NABuffEntry4</e>
+            <e type="setSound">Audio/Mifune/s1_sfx.ogg</e>
+            <f>Mifuesk9_025</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Mifuesk9_026</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Mifuesk9_027</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk9_028</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk9_029</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk9_030</f>
+            <e type="setDelay">-2</e>
+            <e type="setBuff">18</e>
+            <e type="setCommand">setUnImmuneCC</e>
+        </frame>
+    </action>
+    <action name="skill02">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">625</p>
+            <p type="attackRangeX">-23</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">17</p>
+            <p type="combatPoint">1800</p>
+        </data>
+        <frame>
+            <e type="setRandomSound">Audio/Mifune/m_s2.ogg,Audio/Mifune/m_s2-b.ogg</e>
+            <f>Mifuesk2_001</f>
+            <e type="setDelay">-2</e>
+            <e type="setMon">SK2Entry</e>
+            <e type="setAttackBox">o_hit</e>
+            <e type="setSound">Audio/Mifune/s2_sfx.ogg</e>
+            <f>Mifuesk2_002</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk2_003</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk2_004</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Mifuesk2_005</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk2_006</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk2_007</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk2_008</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Mifune/s2_sfx-2.ogg</e>
+            <f>Mifuesk2_009</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Mifuesk2_010</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk2_011</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Mifuesk2_012</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk2_013</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk2_014</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk2_015</f>
+            <e type="setDelay">-2</e>
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+            <p type="attackType">cBuff</p>
+            <p type="attackValue">350</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">25</p>
+            <p type="combatPoint">4600</p>
+        </data>
+        <frame>
+            <f>Mifuesk3_001</f>
+            <e type="setDelay">-2</e>
+            <e type="setRandomSound">Audio/Mifune/m_s3.ogg,Audio/Mifune/m_s3-b.ogg</e>
+            <f>Mifuesk3_002</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk3_003</f>
+            <e type="setDelay">-2</e>
+            <e type="setMon">SK3Entry</e>
+            <e type="setAttackBox">s_hit</e>
+            <e type="setSound">Audio/Mifune/s3_sfx.ogg</e>
+            <f>Mifuesk3_004</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Mifuesk3_005</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk3_006</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Mifuesk3_007</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">sl_hit</e>
+            <f>Mifuesk3_008</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk3_009</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk3_010</f>
+            <e type="setBuff">17</e>
+        </frame>
+    </action>
+    <action name="skill04">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">250</p>
+            <p type="attackRangeX">-187</p>
+            <p type="attackRangeY">56</p>
+            <p type="cd">1</p>
+            <p type="combatPoint">3000</p>
+        </data>
+        <frame>
+            <e type="setCommand">setInvincible</e>
+            <e type="setRandomSound">Audio/Mifune/m_s4.ogg,Audio/Mifune/m_s4-b.ogg</e>
+            <f>sk4entry1_001</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setSound">Audio/Mifune/s4_sfx-1.ogg</e>
+            <f>sk4entry1_002</f>
+            <e type="setDelay">-2.5</e>
+            <f>sk4entry1_003</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setDblur">10</e>
+            <f>sk4entry1_004</f>
+            <e type="setChargeB">106.2</e>
+            <e type="setAttackBox">m_hit</e>
+            <f>nullptr</f>
+            <e type="setMon">SK4Entry</e>
+            <e type="setMon">SK4Entry2</e>
+            <e type="setChargeB">106.2</e>
+            <e type="setAttackBox">m_hit</e>
+            <e type="setSound">Audio/Mifune/m_dash.ogg</e>
+            <f>nullptr</f>
+            <e type="setChargeB">106.2</e>
+            <e type="setAttackBox">m_hit</e>
+            <f>nullptr</f>
+            <e type="setChargeB">106.2</e>
+            <e type="setAttackBox">m_hit</e>
+            <f>nullptr</f>
+            <e type="setChargeB">186.2</e>
+            <e type="setAttackBox">m_hit</e>
+            <f>nullptr</f>
+            <e type="setChargeB">186.2</e>
+            <e type="setAttackBox">m_hit</e>
+            <f>nullptr</f>
+            <e type="setChargeB">186.2</e>
+            <e type="setAttackBox">m_hit</e>
+            <f>nullptr</f>
+            <e type="unDblur">10</e>
+            <f>Mifuesk4_001</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk4_002</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk4_003</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Mifune/m_close.ogg</e>
+            <f>Mifuesk4_004</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk4_005</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk4_006</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk4_007</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk4_008</f>
+            <e type="setDelay">-2</e>
+            <e type="setRandomSound">Audio/Mifune/m_s4-2.ogg,Audio/Mifune/m_s4-2-b.ogg</e>
+            <e type="setSlideL">232,0.2,1.0</e>
+            <f>Mifuesk4_009</f>
+            <f>Mifuesk4_009</f>
+            <f>Mifuesk4_009</f>
+            <f>Mifuesk4_009</f>
+            <f>Mifuesk4_009</f>
+            <f>Mifuesk4_009</f>
+            <f>Mifuesk4_009</f>
+            <f>Mifuesk4_009</f>
+            <e type="setDelay">-0.2</e>
+            <e type="setSkillEffect">wscreen3</e>
+            <e type="setSound">Audio/Mifune/s4_sfx-2.ogg</e>
+            <f>Mifuesk4_009</f>
+            <e type="setDelay">-1</e>
+            <e type="setSkillEffect">bscreen3</e>
+            <f>Mifuesk4_009</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSkillEffect">wscreen3</e>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill05">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">500</p>
+            <p type="attackRangeX">12</p>
+            <p type="attackRangeY">42</p>
+            <p type="cd">1</p>
+            <p type="combatPoint">5000</p>
+        </data>
+        <frame>
+            <e type="setCommand">setInvincible</e>
+            <e type="setZoomOut">10</e>
+            <e type="setSound">Audio/Mifune/s5_release.ogg</e>
+            <f>Mifuesk5_001</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk5_002</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk5_003</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk5_004</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk5_005</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk5_006</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk5_007</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk5_008</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk5_009</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk5_010</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk5_011</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk5_012</f>
+            <e type="setSkillEffect">wscreen2</e>
+            <e type="setChargeB">412</e>
+            <e type="setSound">Audio/Mifune/s5_sfx.ogg</e>
+            <e type="setAttackBox">fb_hit</e>
+            <f>nullptr</f>
+            <e type="setDelay">0.4</e>
+            <e type="setGrayscale">10</e>
+            <e type="setAttackBox">fb_hit</e>
+            <e type="setSound">Audio/Mifune/m_s5.ogg</e>
+            <f>Mifuesk5_013</f>
+            <e type="setMon">MifuneGrass_1</e>
+            <e type="setMon">MifuneGrass_2</e>
+            <e type="setSound">Audio/Mifune/s5_grayscale.ogg</e>
+            <f>Mifuesk5_014</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_015</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_016</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_017</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_018</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_019</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_020</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_021</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_022</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_023</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_024</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_025</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_026</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_027</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_028</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setOugis">10</e>
+            <f>Mifuesk5_029</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_030</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_031</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_032</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setSound">Audio/Mifune/s5_sfx-3.ogg</e>
+            <f>Mifuesk5_033</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_034</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setSound">Audio/Mifune/s5_sfx-2.ogg</e>
+            <f>Mifuesk5_035</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk5_036</f>
+            <e type="setMon">MifuneGrass_3</e>
+            <f>nullptr</f>
+            <e type="setDelay">130</e>
+            <e type="unGrayscale">10</e>
+            <e type="setZoomIn">10</e>
+            <e type="setSound">Audio/Mifune/m_s5end-b.ogg</e>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill06">
+        <frame />
+    </action>
+    <action name="skill07">
+        <frame />
+    </action>
+    <action name="skill08">
+        <data>
+            <p type="attackType">Stance</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>MifueIstnc_001</f>
+            <f>MifueIstnc_002</f>
+            <f>MifueIstnc_003</f>
+            <f>MifueIstnc_004</f>
+            <f>MifueIstnc_005</f>
+            <f>MifueIstnc_006</f>
+        </frame>
+    </action>
+    <action name="skill09">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <e type="setCommand">setInvincible</e>
+            <f>Mifuesk1_001</f>
+            <e type="setShadow">10</e>
+            <e type="setSound">Audio/Mifune/m_s1e.ogg</e>
+            <f>Mifuesk1_002</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Mifune/s1e_sfx.ogg</e>
+            <e type="setAttackBox">f_hit</e>
+            <f>Mifuesk1_003</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Mifuesk1_004</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Mifuesk1_005</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk1_006</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk1_007</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk1_008</f>
+            <e type="setDelay">-2</e>
+            <f>Mifuesk1_009</f>
+            <e type="setDelay">-2</e>
+            <e type="setBuff">19</e>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill10">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">10</p>
+        </data>
+        <frame>
+            <e type="setCommand">setImmuneCC</e>
+            <f>sk3entry2_001</f>
+            <e type="setDelay">-2</e>
+            <e type="setRandomSound">Audio/Mifune/m_s3e.ogg,Audio/Mifune/m_s3e-b.ogg</e>
+            <f>sk3entry2_002</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setSound">Audio/Mifune/s3e_sfx.ogg</e>
+            <f>sk3entry2_003</f>
+            <e type="setDelay">-2</e>
+            <f>sk3entry2_004</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>sk3entry2_005</f>
+            <e type="setDelay">-2</e>
+            <f>sk3entry2_006</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>sk3entry2_007</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>sk3entry2_008</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>sk3entry2_009</f>
+            <e type="setDelay">-2</e>
+            <e type="setSkillEffect">bscreen</e>
+            <f>sk3entry2_010</f>
+            <e type="setDelay">-2</e>
+            <e type="setSkillEffect">wscreen3</e>
+            <f>sk3entry2_011</f>
+            <e type="setDelay">-2</e>
+            <f>sk3entry2_012</f>
+            <e type="setDelay">-2</e>
+            <f>sk3entry2_013</f>
+            <e type="setDelay">-2</e>
+            <f>sk3entry2_014</f>
+            <e type="setDelay">-2</e>
+            <f>sk3entry2_015</f>
+            <e type="setDelay">-2</e>
+            <f>sk3entry2_016</f>
+            <e type="setDelay">-2</e>
+            <f>sk3entry2_017</f>
+            <e type="setDelay">-2</e>
+            <e type="setActionResume">1</e>
+            <e type="setCommand">setUnImmuneCC</e>
+        </frame>
+    </action>
+    <action name="skill11">
+        <data>
+            <p type="attackType">Walk</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">1</p>
+        </data>
+        <frame>
+            <f>MifueWalk2_001</f>
+            <f>MifueWalk2_002</f>
+            <f>MifueWalk2_003</f>
+            <f>MifueWalk2_004</f>
+            <f>MifueWalk2_005</f>
+            <f>MifueWalk2_006</f>
+        </frame>
+    </action>
+    <action name="skill12">
+        <data>
+            <p type="attackType">nAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">1</p>
+        </data>
+        <frame>
+            <f>Mifuesk9_001</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_002</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setMon">NABuffEntry</e>
+            <e type="setSound">Audio/Mifune/n_sfx.ogg</e>
+            <f>Mifuesk9_003</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_004</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setSound">Audio/Mifune/n_1.ogg</e>
+            <f>Mifuesk9_005</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>Mifuesk9_006</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_007</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_008</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_009</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setMon">NABuffEntry2</e>
+            <e type="setSound">Audio/Mifune/n_sfx-2.ogg</e>
+            <f>Mifuesk9_010</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_011</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_012</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_013</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>Mifuesk9_014</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setSound">Audio/Mifune/n_sfx-3.ogg</e>
+            <f>Mifuesk9_015</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_016</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setMove">64</e>
+            <f>Mifuesk9_017</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setSound">Audio/Mifune/n_3.ogg</e>
+            <e type="setMon">NABuffEntry3</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>Mifuesk9_018</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_019</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_020</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_021</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_022</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setCharge">260</e>
+            <e type="setSound">Audio/Mifune/m_dash.ogg</e>
+            <f>Mifuesk9_023</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_024</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setMon">NABuffEntry4</e>
+            <e type="setSound">Audio/Mifune/s1e_sfx.ogg</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Mifuesk9_025</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setDSound">Audio/Mifune/s_dmg2.ogg</e>
+            <f>Mifuesk9_026</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_027</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_028</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_029</f>
+            <e type="setDelay">-3.5</e>
+            <f>Mifuesk9_030</f>
+            <e type="setDelay">-3.5</e>
+        </frame>
+    </action>
+</unit>

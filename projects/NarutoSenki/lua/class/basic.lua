@@ -27,10 +27,10 @@ ns.CharactersLayout = {
     'Tobi',         'Kimimaro',     'Fuu',          'Anko',         'Ay',           'Mei',          'Onoki',        _None,
 
     -- Page Three: New Shinobi (24 slots: 3 rows x 8 cols)
-    -- Row 1: Edo Tensei, Custom Shinobi & Reanimated Jinchuriki
-    'MadaraUchiha', 'YugitoEdo',    'Yagura',       'Toneri',       _None,          _None,         _None,          _None,
-    -- Row 2: Placeholders
-    _None,          _None,          _None,          _None,          _None,          _None,          _None,          _None,
+    -- Row 1: Edo Tensei, Jinchuriki & NSWOS Warriors
+    'MadaraUchiha', 'YugitoEdo',    'Yagura',       'Toneri',       'Utakata',      'Mifune',      'Izuna',        'Ashura',
+    -- Row 2: Otsutsuki & Legends
+    'Hagoromo',     'Kaguya',       'Juzo',         _None,          _None,          _None,         _None,          _None,
     -- Row 3: Placeholders
     _None,          _None,          _None,          _None,          _None,          _None,          _None,          _None,
 }

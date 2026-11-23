@@ -1,0 +1,576 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">Izuna</p>
+            <p type="attackValue">5000</p>
+            <p type="attackRangeX">56</p>
+            <p type="attackRangeY">82</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>Izuna_Idle_001</f>
+            <f>Izuna_Idle_002</f>
+            <f>Izuna_Idle_003</f>
+            <f>Izuna_Idle_004</f>
+            <f>Izuna_Idle_005</f>
+            <f>Izuna_Idle_006</f>
+            <f>Izuna_Idle_007</f>
+            <f>Izuna_Idle_008</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>Izuna_Walk_01</f>
+            <f>Izuna_Walk_02</f>
+            <f>Izuna_Walk_03</f>
+            <f>Izuna_Walk_04</f>
+            <f>Izuna_Walk_05</f>
+            <f>Izuna_Walk_06</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame>
+            <e type="setMove">32</e>
+            <f>Izuna_Hurt_01</f>
+            <f>Izuna_Hurt_02</f>
+        </frame>
+    </action>
+    <action name="AirHurt">
+        <frame>
+            <f>Izuna_AirHurt_01</f>
+            <e type="setRandomSound">Audio/Izuna/Izuna_AirHurt.ogg,Audio/Izuna/Izuna_AirHurtB.ogg</e>
+        </frame>
+    </action>
+    <action name="KnockDown">
+        <frame>
+            <f>Izuna_KnockDown_01</f>
+            <e type="setDelay">10</e>
+            <f>Izuna_KnockDown_02</f>
+            <e type="setDelay">40</e>
+            <f>Izuna_KnockDown_03</f>
+            <e type="setSound">Audio/Izuna/Izuna_KnockDown.ogg</e>
+            <f>Izuna_KnockDown_04</f>
+            <f>Izuna_KnockDown_05</f>
+        </frame>
+    </action>
+    <action name="Float">
+        <frame>
+            <f>Izuna_Float_01</f>
+            <e type="setDelay">10</e>
+            <f>Izuna_Float_02</f>
+            <e type="setDelay">10</e>
+            <f>Izuna_Float_03</f>
+        </frame>
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>Izuna_KnockDown_01</f>
+            <f>Izuna_KnockDown_02</f>
+            <e type="setSound">Audio/Izuna/Izuna_dead.ogg</e>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">nAttack</p>
+            <p type="attackValue">80</p>
+            <p type="attackRangeX">-5</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>Izuna_nAttk_001</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_nAttk_002</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setSound">Audio/Izuna/Izuna_Nattack_1.ogg</e>
+            <e type="setSound">Audio/Izuna/NA_SFX_1.ogg</e>
+            <f>Izuna_nAttk_003</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_nAttk_004</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>Izuna_nAttk_005</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_nAttk_006</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_nAttk_007</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_nAttk_008</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_nAttk_009</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setSound">Audio/Izuna/NA_SFX_2.ogg</e>
+            <f>Izuna_nAttk_010</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">n_hit</e>
+            <e type="setSound">Audio/Izuna/Izuna_Nattack_2.ogg</e>
+            <f>Izuna_nAttk_011</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_nAttk_012</f>
+            <e type="setDelay">-3.5</e>
+            <f>Izuna_nAttk_013</f>
+            <e type="setDelay">-3.5</e>
+            <e type="setMove">32</e>
+            <e type="setSound">Audio/Izuna/NA_SFX_3.ogg</e>
+            <f>Izuna_nAttk_014</f>
+            <e type="setDelay">-3</e>
+            <f>Izuna_nAttk_015</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>Izuna_nAttk_016</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_nAttk_017</f>
+            <e type="setDelay">-3.5</e>
+            <f>Izuna_nAttk_018</f>
+            <e type="setDelay">-3</e>
+            <e type="setSound">Audio/Izuna/NA_SFX_4.ogg</e>
+            <f>Izuna_nAttk_019</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">l_hit</e>
+            <e type="setSound">Audio/Izuna/Izuna_Nattack_3.ogg</e>
+            <f>Izuna_nAttk_020</f>
+            <e type="setDelay">-2.5</e>
+        </frame>
+    </action>
+    <action name="skill01">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">300</p>
+            <p type="attackRangeX">-15</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">11.5</p>
+            <p type="combatPoint">1060</p>
+        </data>
+        <frame>
+            <f>Izuna_Skill03_001</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill03_002</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Skill03_003</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setRandomSound">Audio/Izuna/Izuna_Skill1.ogg,Audio/Izuna/Izuna_Skill1B.ogg</e>
+            <f>Izuna_Skill01_001</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Izuna/S1_SFX_1.ogg</e>
+            <f>Izuna_Skill01_002</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill01_003</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill01_004</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill01_005</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill01_006</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill01_007</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill01_008</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill01_009</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill01_010</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill01_011</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill01_012</f>
+            <e type="setDelay">-1.5</e>
+        </frame>
+    </action>
+    <action name="skill02">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">193</p>
+            <p type="attackRangeX">-10</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">18.5</p>
+            <p type="combatPoint">2000</p>
+        </data>
+        <frame>
+            <f>Izuna_Skill02_001</f>
+            <e type="setRandomSound">Audio/Izuna/Izuna_Skill2.ogg,Audio/Izuna/Izuna_Skill2B.ogg</e>
+            <f>Izuna_Skill02_002</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setChargeB">124</e>
+            <f>Izuna_Skill02_003</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill02_004</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setSound">Audio/Izuna/NA_SFX_1.ogg</e>
+            <f>Izuna_Skill02_005</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill02_006</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill02_007</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill02_008</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setCommand">findTarget</e>
+            <e type="setCommand">setTransport</e>
+            <f>Izuna_Skill02_009</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setSound">Audio/Izuna/NA_SFX_2.ogg</e>
+            <f>Izuna_Skill02_010</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill02_011</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill02_012</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill02_013</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill02_014</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Izuna/Izuna_Skill2_1.ogg</e>
+            <f>Izuna_Skill02_015</f>
+            <e type="setMove">-112</e>
+            <e type="setSound">Audio/Izuna/S2_SFX_1.ogg</e>
+            <f>Izuna_Skill02_016</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill02_017</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setCommand">setImmuneCC</e>
+            <e type="setAttackBox">sl_hit</e>
+            <f>Izuna_Skill02_018</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Izuna/S2_SFX_2.ogg</e>
+            <f>Izuna_Skill02_019</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill02_020</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill02_021</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">s_hit</e>
+            <f>Izuna_Skill02_022</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill02_023</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill02_024</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill02_025</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setCommand">setUnImmuneCC</e>
+            <f>Izuna_Skill02_026</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setRandomSound">Audio/Izuna/Izuna_Skill2_2A.ogg,Audio/Izuna/Izuna_Skill2_2B.ogg</e>
+            <f>Izuna_Skill02_027</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Yagura/Yagura_SFX3_2.ogg</e>
+            <f>Izuna_Skill02_028</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill02_029</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill02_030</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">f_hit</e>
+            <f>Izuna_Skill02_031</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill02_032</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill02_033</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill02_034</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill02_035</f>
+            <e type="setDelay">-1.5</e>
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">254</p>
+            <p type="attackRangeX">-30</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">27.5</p>
+            <p type="combatPoint">3000</p>
+        </data>
+        <frame>
+            <f>Izuna_Skill03_001</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Skill03_002</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Skill03_003</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Izuna/S3_SFX_3_1.ogg</e>
+            <f>Izuna_Skill03_004</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Izuna/Izuna_Skill3.ogg</e>
+            <f>Izuna_Skill03_005</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_006</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_007</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_008</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_009</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_010</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_011</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Izuna/S3_SFX_3_2.ogg</e>
+            <f>Izuna_Skill03_012</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_013</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_014</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill03_015</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_016</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill03_017</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_018</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setSound">Audio/Izuna/S3_SFX_3_3.ogg</e>
+            <f>Izuna_Skill03_019</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_020</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill03_021</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_022</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill03_023</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Izuna/S2_SFX_1.ogg</e>
+            <f>Izuna_Skill03_024</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setRandomSound">Audio/Izuna/Izuna_Skill3_1A.ogg,Audio/Izuna/Izuna_Skill3_1B.ogg</e>
+            <f>Izuna_Skill03_025</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_026</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill03_027</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_028</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setSound">Audio/Izuna/S3_SFX_3_4.ogg</e>
+            <f>Izuna_Skill03_029</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_030</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">f_hit</e>
+            <f>Izuna_Skill03_031</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill03_032</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill03_033</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill03_034</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill03_035</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_036</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_037</f>
+            <e type="setDelay">-2</e>
+            <f>Izuna_Skill03_038</f>
+            <e type="setDelay">-2</e>
+        </frame>
+    </action>
+    <action name="skill04">
+        <data>
+            <p type="attackType">oAttack</p>
+            <p type="attackValue">450</p>
+            <p type="attackRangeX">72</p>
+            <p type="attackRangeY">64</p>
+            <p type="cd">1</p>
+            <p type="combatPoint">4000</p>
+        </data>
+        <frame>
+            <f>Izuna_Skill04_001</f>
+            <e type="setSound">Audio/Izuna/Izuna_Shenwei.ogg</e>
+            <f>Izuna_Skill04_002</f>
+            <f>Izuna_Skill04_003</f>
+            <f>Izuna_Skill04_004</f>
+            <e type="setDelay">-1</e>
+            <e type="setRandomSound">Audio/Izuna/Izuna_Skill4.ogg,Audio/Izuna/Izuna_Skill4B.ogg</e>
+            <f>Izuna_Skill04_005</f>
+            <e type="setDelay">-1</e>
+            <f>Izuna_Skill04_006</f>
+            <e type="setDelay">-1</e>
+            <f>Izuna_Skill04_007</f>
+            <e type="setDelay">-1</e>
+            <e type="setMon">IzunaFireRain</e>
+            <e type="setAttackBox">o2_hit</e>
+            <f>Izuna_Skill04_008</f>
+            <e type="setDelay">-1</e>
+            <e type="setAttackBox">o2_hit</e>
+            <f>Izuna_Skill04_009</f>
+            <e type="setDelay">-1</e>
+            <e type="setAttackBox">o2_hit</e>
+            <f>Izuna_Skill04_010</f>
+            <e type="setDelay">-1</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill04_011</f>
+            <e type="setDelay">-1</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill04_012</f>
+            <e type="setDelay">-1</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill04_013</f>
+            <e type="setDelay">-1</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Skill04_014</f>
+            <e type="setDelay">-1</e>
+            <e type="setAttackBox">a_hit</e>
+        </frame>
+    </action>
+    <action name="skill05">
+        <data>
+            <p type="attackType">oAttack</p>
+            <p type="attackValue">250</p>
+            <p type="attackRangeX">-20</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">1</p>
+            <p type="combatPoint">5000</p>
+        </data>
+        <frame>
+            <e type="setCommand">setInvincible</e>
+            <e type="setSound">Audio/Izuna/S5_SFX_1.ogg</e>
+            <f>Izuna_Skill03_001</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setZoomOut">10</e>
+            <e type="setRandomSound">Audio/Izuna/Izuna_Skill5.ogg,Audio/Izuna/Izuna_Skill5B.ogg</e>
+            <f>Izuna_Skill03_002</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Skill03_003</f>
+            <e type="setDelay">-1.5</e>
+            <f>Izuna_Yroxhi_001</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">o_hit</e>
+            <f>Izuna_Yroxhi_002</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">o_hit</e>
+            <f>Izuna_Yroxhi_003</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">o_hit</e>
+            <f>Izuna_Yroxhi_004</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">o_hit</e>
+            <f>Izuna_Yroxhi_005</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">o_hit</e>
+            <f>Izuna_Yroxhi_006</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Yroxhi_007</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Yroxhi_009</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Yroxhi_010</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Yroxhi_011</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Yroxhi_012</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Yroxhi_013</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Yroxhi_014</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Yroxhi_015</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Yroxhi_016</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Yroxhi_008</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Yroxhi_017</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Yroxhi_018</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">f_hit</e>
+            <f>Izuna_Yroxhi_019</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setAttackBox">f_hit</e>
+            <f>Izuna_Yroxhi_020</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setSound">Audio/Izuna/S5_SFX_2.ogg</e>
+            <f>Izuna_Yroxhi_021</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Yroxhi_022</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setOugis">10</e>
+            <f>Izuna_Yroxhi_023</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Yroxhi_024</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Yroxhi_025</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Yroxhi_026</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setSound">Audio/Izuna/Izuna_Skill5_1.ogg</e>
+            <e type="setSound">Audio/Izuna/S5_SFX_MOVE.ogg</e>
+            <f>Izuna_Yroxhi_027</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Yroxhi_028</f>
+            <e type="setDelay">-2.5</e>
+            <f>Izuna_Yroxhi_029</f>
+            <e type="setDelay">-2.5</e>
+            <e type="setSound">Audio/Izuna/S5_SFX_3.ogg</e>
+            <e type="setSkillEffect">wscreen</e>
+            <f>Izuna_Skill03_001</f>
+            <e type="setMon">Shexxxgh</e>
+            <e type="setAttackBox">b_hit</e>
+            <f>Izuna_Idle_004</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Idle_005</f>
+            <f>Izuna_Idle_006</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Idle_007</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>Izuna_Idle_008</f>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setZoomIn">10</e>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill06">
+        <frame />
+    </action>
+    <action name="skill07">
+        <frame />
+    </action>
+    <action name="skill08">
+        <frame />
+    </action>
+    <action name="skill09">
+        <frame />
+    </action>
+    <action name="skill10">
+        <frame />
+    </action>
+</unit>

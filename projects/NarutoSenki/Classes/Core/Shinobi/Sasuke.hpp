@@ -33,6 +33,23 @@ class Sasuke : public Hero
 						HeroEnum::SasukeRinnegan, setActionResume_SasukeRinnegan());
 	}
 
+	void attack(ABType type) override
+	{
+		if (getName() == HeroEnum::SasukeRinnegan &&
+			_skillChangeBuffValue == 17 &&
+			type == NAttack &&
+			!_spcAttackType3.empty())
+		{
+			_attackValue = getSpcAttackValue3() ? getSpcAttackValue3() : getNAttackValue();
+			_attackType = _spcAttackType3;
+			_attackRangeX = _spcAttackRangeX3;
+			_attackRangeY = _spcAttackRangeY3;
+			nAttack();
+			return;
+		}
+		Hero::attack(type);
+	}
+
 	// Sasuke
 
 	void perform() override
@@ -613,9 +630,9 @@ class Sasuke : public Hero
 						idle();
 					return;
 				}
-				else if (abs(sp.x) < 128)
+				else if (abs(sp.x) < (_isArmored ? 190 : 128))
 				{
-					if (abs(sp.x) > 96 || abs(sp.y) > 32)
+					if ((!_isArmored && abs(sp.x) > 96) || abs(sp.y) > 32)
 					{
 						moveDirection = sp.getNormalized();
 						walk(moveDirection);
@@ -689,13 +706,15 @@ class Sasuke : public Hero
 
 	inline void changeAction_SasukeRinnegan()
 	{
-		if (_skillChangeBuffValue == 17 && skillSPC1Array && skillSPC1Array->count() > 0)
+		if (_skillChangeBuffValue == 17)
 		{
-			setNAttackAction(createAnimation(skillSPC1Array, 10, false, true));
-			setTempAttackValue1(getNAttackValue());
-			setNAttackValue(420);
-			_nAttackRangeX = 96;
-			_nAttackRangeY = 48;
+			if (skillSPC1Array && skillSPC1Array->count() > 0)
+				setIdleAction(createAnimation(skillSPC1Array, 5, true, false));
+			if (skillSPC2Array && skillSPC2Array->count() > 0)
+				setWalkAction(createAnimation(skillSPC2Array, 10, true, false));
+			if (skillSPC3Array && skillSPC3Array->count() > 0)
+				setNAttackAction(createAnimation(skillSPC3Array, 10, false, true));
+
 			_defense += 2000;
 			_isArmored = true;
 		}
@@ -705,14 +724,9 @@ class Sasuke : public Hero
 	{
 		if (_skillChangeBuffValue == 17)
 		{
+			setIdleAction(createAnimation(idleArray, 5, true, false));
+			setWalkAction(createAnimation(walkArray, 10, true, false));
 			setNAttackAction(createAnimation(nattackArray, 10, false, true));
-			if (hasTempAttackValue1())
-			{
-				setNAttackValue(getTempAttackValue1());
-				setTempAttackValue1(0);
-			}
-			_nAttackRangeX = 16;
-			_nAttackRangeY = 48;
 			resetDefenseValue(2000);
 			_isArmored = false;
 			if (_state != State::DEAD)
@@ -728,15 +742,11 @@ class Sasuke : public Hero
 	{
 		if (_skillChangeBuffValue == 17)
 		{
+			unschedule(schedule_selector(CharacterBase::resumeAction));
 			unschedule(schedule_selector(Sasuke::resumeAction_SasukeRinnegan));
+			setIdleAction(createAnimation(idleArray, 5, true, false));
+			setWalkAction(createAnimation(walkArray, 10, true, false));
 			setNAttackAction(createAnimation(nattackArray, 10, false, true));
-			if (hasTempAttackValue1())
-			{
-				setNAttackValue(getTempAttackValue1());
-				setTempAttackValue1(0);
-			}
-			_nAttackRangeX = 16;
-			_nAttackRangeY = 48;
 			resetDefenseValue(2000);
 			_isArmored = false;
 			_skillChangeBuffValue = 0;

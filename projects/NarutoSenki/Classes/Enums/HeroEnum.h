@@ -108,6 +108,15 @@ namespace HeroEnum
 	mk_const(Mei);
 	mk_const(Onoki);
 
+	// NSWOS pack
+	mk_const(Utakata);
+	mk_const(Ashura);
+	mk_const(Mifune);
+	mk_const(Izuna);
+	mk_const(Kaguya);
+	mk_const(Hagoromo);
+	mk_const(Juzo);
+
 	// Bunshin
 	mk_const(NarutoClone);
 	mk_const(SageNarutoClone);

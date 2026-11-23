@@ -42,6 +42,10 @@ bool GameModeLayer::init()
 		cloudTopRight->setPosition(Vec2(winSize.width + 4.0f, winSize.height + 4.0f));
 		cloudTopRight->setScale(0.76f);
 		addChild(cloudTopRight, 3);
+
+		auto cmv2 = MoveBy::create(1.2f, Vec2(15.0f, 0.0f));
+		auto cseq2 = RepeatForever::create(Sequence::create(cmv2, cmv2->reverse(), nullptr));
+		cloudTopRight->runAction(cseq2);
 	}
 
 	// Japanese clouds decoration: Bottom-Left corner (behind bottom bar & cards)
@@ -54,6 +58,10 @@ bool GameModeLayer::init()
 		cloudBottomLeft->setFlipX(true);
 		cloudBottomLeft->setFlipY(true);
 		addChild(cloudBottomLeft, 1);
+
+		auto cmv1 = MoveBy::create(1.2f, Vec2(-15.0f, 0.0f));
+		auto cseq1 = RepeatForever::create(Sequence::create(cmv1, cmv1->reverse(), nullptr));
+		cloudBottomLeft->runAction(cseq1);
 	}
 
 	initModeData();
@@ -207,6 +215,8 @@ bool GameModeLayer::init()
 		selectionFrame = Sprite::create("GameMode/Frame_1.png");
 		selectionFrame->setScale(defaultBtn->getScale());
 		selectionFrame->setPosition(defaultBtn->getPosition());
+		auto pulse = RepeatForever::create(Sequence::create(FadeTo::create(0.45f, 90), FadeTo::create(0.45f, 255), nullptr));
+		selectionFrame->runAction(pulse);
 		addChild(selectionFrame, 10);
 		modes[GameMode::Classic].hasSelected = true;
 	}
@@ -254,6 +264,9 @@ void GameModeLayer::removeMode(const GameModeData &data)
 
 void GameModeLayer::selectMode(GameMode mode)
 {
+	if (modes.at(mode).isLocked)
+		return;
+
 	auto data = modes[(size_t)mode];
 	string label = data.title;
 	if (data.description.size() > 0)
@@ -287,37 +300,41 @@ void GameModeLayer::selectMode(GameMode mode)
 		selectionFrame->setScale(btn->getScale());
 		selectionFrame->setPosition(btn->getPosition());
 		selectionFrame->setVisible(true);
+		selectionFrame->stopAllActions();
+		auto pulse = RepeatForever::create(Sequence::create(FadeTo::create(0.45f, 90), FadeTo::create(0.45f, 255), nullptr));
+		selectionFrame->runAction(pulse);
 	}
 
-	if (setSelect(mode))
+	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
+
+	for (size_t i = 0; i < modes.size(); i++)
+		modes.at(i).isLocked = true;
+
+	CCLOG("Selected %s mode", data.title.c_str());
+
+	s_GameMode = mode;
+	bool enableCustomSelect = false;
+	if (mode == GameMode::OneVsOne || mode == GameMode::Classic || mode == GameMode::FourVsFour ||
+		mode == GameMode::HardCore_4Vs4 || mode == GameMode::Deathmatch || mode == GameMode::RandomDeathmatch)
 	{
-		for (size_t i = 0; i < modes.size(); i++)
-			modes.at(i).isLocked = true;
-		CCLOG("Selected %s mode", data.title.c_str());
-
-		s_GameMode = mode;
-		bool enableCustomSelect = false;
-		if (Cheats < kMaxCheats && (mode == GameMode::FourVsFour || mode == GameMode::HardCore_4Vs4))
-		{
-			enableCustomSelect = false;
-		}
-		else if (mode != GameMode::RandomDeathmatch && mode != GameMode::Clone && mode != GameMode::Training && mode != GameMode::OneVsOne && mode != GameMode::Boss)
-		{
-			enableCustomSelect = Cheats >= kMaxCheats;
-		}
-
-		// call lua global function StartMenu.enterSelectLayer
-		auto pStack = get_luastack;
-		auto state = pStack->getLuaState();
-		lua_getglobal(state, UiFlowKeys::kEnterSelectLayer);
-		pStack->pushInt(mode);
-		pStack->pushBoolean(enableCustomSelect);
-		pStack->executeFunction(2);
-
-		auto handler = getGameModeHandler();
-		handler->setOldCheats(Cheats);
-		handler->init();
+		enableCustomSelect = true;
 	}
+	else
+	{
+		enableCustomSelect = false;
+	}
+
+	// call lua global function StartMenu.enterSelectLayer
+	auto pStack = get_luastack;
+	auto state = pStack->getLuaState();
+	lua_getglobal(state, UiFlowKeys::kEnterSelectLayer);
+	pStack->pushInt(mode);
+	pStack->pushBoolean(enableCustomSelect);
+	pStack->executeFunction(2);
+
+	auto handler = getGameModeHandler();
+	handler->setOldCheats(Cheats);
+	handler->init();
 }
 
 bool GameModeLayer::setSelect(GameMode mode)

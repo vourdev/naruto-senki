@@ -67,12 +67,12 @@ void LoadLayer::preloadIMG()
 	registerCustomHeroUISprites();
 	auto herosDataVector = getGameModeHandler()->getHerosArray();
 	int count = herosDataVector.size();
-	if (count == 2) // 1v1
+	if (s_GameMode == GameMode::OneVsOne)
 		count = 0;
-	else if (count == 4) // Boss mode (3v1)
+	else if (s_GameMode == GameMode::Deathmatch) // 2v2
+		count = 2;
+	else if (s_GameMode == GameMode::Boss)
 		count = 3;
-	else if (count == 5) // Boss mode (4v1)
-		count = 4;
 	else if (count == 6) // 3v3
 		count = 3;
 	else if (count == 8) // 4v4
@@ -261,6 +261,7 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		addSprites(mk_ninja_plist("ImmortalSasuke"));
 		KTools::prepareFileOGG(HeroEnum::ImmortalSasuke);
+		KTools::prepareFileOGG(HeroEnum::SasukeRinnegan);
 		toggleCharSheets(HeroEnum::SasukeRinnegan, false);
 	}
 	else if (name == HeroEnum::Kiba)
@@ -367,6 +368,7 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 	else if (name == HeroEnum::Sasuke || name == HeroEnum::ImmortalSasuke || name == HeroEnum::SasukeImmortal || name == HeroEnum::SasukeRinnegan)
 	{
 		KTools::prepareFileOGG(HeroEnum::ImmortalSasuke, true);
+		KTools::prepareFileOGG(HeroEnum::SasukeRinnegan, true);
 		removeSprites(mk_ninja_plist("ImmortalSasuke"));
 		toggleCharSheets(HeroEnum::SasukeRinnegan, true);
 	}

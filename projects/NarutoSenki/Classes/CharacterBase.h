@@ -229,6 +229,18 @@ public:
 	int				_spcAttackRangeY3;
 	uint32_t		_spcAttackCD3;
 
+	uint32_t		_sAttackValue6 = 0;
+	string			_sAttackType6;
+	int				_sAttackRangeX6 = 0;
+	int				_sAttackRangeY6 = 0;
+	uint32_t		_sAttackCD6 = 0;
+
+	uint32_t		_sAttackValue7 = 0;
+	string			_sAttackType7;
+	int				_sAttackRangeX7 = 0;
+	int				_sAttackRangeY7 = 0;
+	uint32_t		_sAttackCD7 = 0;
+
 	PROP_UInt(_tempAttackValue1,TempAttackValue1);
 
 
@@ -275,7 +287,7 @@ public:
 
 	void				idle();
 	void				walk(Vec2 direction);
-	void				attack(ABType type);
+	virtual void		attack(ABType type);
 	void				sAttack(ABType type);
 	void				nAttack();
 	void				oAttack(ABType type);
@@ -363,6 +375,8 @@ public:
 	CCArray*			skillSPC3Array;
 	CCArray*			skillSPC4Array;
 	CCArray*			skillSPC5Array;
+	CCArray*			skill6Array = nullptr;
+	CCArray*			skill7Array = nullptr;
 
 
 	virtual void		dealloc();
@@ -388,9 +402,11 @@ public:
 
 	void				setSound(const string &file);
 	void				setDSound(const string &file);
+	void				setRandomSound(const string &files);
 	void				setMove(int moveLength);
 	void				setCharge(int moveLength);
 	void				setChargeB(int moveLength);
+	void				setSlideL(const string &param);
 	void				getCollider();
 	void				getSticker(float dt);
 	void				stopMove(float dt);

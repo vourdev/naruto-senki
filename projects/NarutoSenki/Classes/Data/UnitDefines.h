@@ -62,6 +62,15 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Ay,
 	HeroEnum::Mei,
 	HeroEnum::Onoki,
+
+	// NSWOS pack
+	HeroEnum::Utakata,
+	HeroEnum::Ashura,
+	HeroEnum::Mifune,
+	HeroEnum::Izuna,
+	HeroEnum::Kaguya,
+	HeroEnum::Hagoromo,
+	HeroEnum::Juzo,
 };
 
 constexpr size_t kHeroNum =  std::size(kHeroList);

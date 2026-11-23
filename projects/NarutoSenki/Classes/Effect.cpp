@@ -20,7 +20,7 @@ bool Effect::init(const string &name, CharacterBase *attacker)
 
 	// hit effects
 	static const std::unordered_set<string> kHitMinor = {"n_hit", "b_hit"};
-	static const std::unordered_set<string> kHitMajor = {"l_hit", "f_hit", "f2_hit", "c_hit", "o_hit", "o2_hit", "ob_hit", "ab_hit", "ac_hit", "ct_hit", "ts_hit", "s_hit"};
+	static const std::unordered_set<string> kHitMajor = {"l_hit", "f_hit", "f2_hit", "fb_hit", "c_hit", "o_hit", "o2_hit", "ob_hit", "ab_hit", "ac_hit", "ct_hit", "ts_hit", "s_hit", "hg_hit", "m_hit"};
 	static const std::unordered_set<string> kHitBlue = {"bl_hit", "bc_hit", "bf_hit", "sl_hit"};
 
 	if (kHitMinor.count(name) > 0)
@@ -73,11 +73,24 @@ bool Effect::init(const string &name, CharacterBase *attacker)
 	};
 
 	// special aliases mapped before fallback
-	if (name == "sharingan" || name == "sharingan2" || name == "sharingan3" || name == "sharingan4" || name == "rinnegan")
+	if (name == "rinnegan")
+	{
+		// Clean Rinnegan eye effect - do not fallback to sharingan
+		auto frame = getSpriteFrame(name);
+		if (frame)
+		{
+			initWithSpriteFrame(frame);
+			setPosition(Vec2(at->getPositionX() + (at->_isFlipped ? -28 : 28), at->getPositionY() + at->getContentSize().height + 10));
+			setScale(0.5f);
+			auto fade = FadeOut::create(0.2f);
+			runAction(newSequence(fade, CallFunc::create(std::bind(&Effect::removeEffect, this))));
+			return true;
+		}
+		return false;
+	}
+	else if (name == "sharingan" || name == "sharingan2" || name == "sharingan3")
 	{
 		auto frame = getSpriteFrame(name);
-		if (!frame && name == "rinnegan")
-			frame = getSpriteFrame("sharingan");
 		if (frame)
 		{
 			initWithSpriteFrame(frame);

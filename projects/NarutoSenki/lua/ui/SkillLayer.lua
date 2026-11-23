@@ -125,6 +125,7 @@ end
 
 function SkillLayer:initInterface()
     if self._selectLayer then self.selectHero = self._selectLayer.selectHero end
+    log(string.format('[SkillLayer] initInterface: selectHero=%s', tostring(self.selectHero)))
 
     local bgSprite = display.newSprite('blue_bg.png', 0, 0)
     bgSprite:fullScreen()
@@ -302,6 +303,9 @@ function SkillLayer:onChangeBtn()
     self:trySetCharacterChangeButton(selectedHeroName, 2)
 
     local fullFrame = display.newSpriteFrame(self.selectHero .. '_full.png')
+    if not fullFrame then
+        fullFrame = display.newSpriteFrame(self.selectHero .. '_full')
+    end
     if fullFrame then
         self._heroFull:setDisplayFrame(fullFrame)
     end
@@ -423,6 +427,7 @@ function SkillLayer:onCancel()
 end
 
 function SkillLayer:trySetCharacterChangeButton(name, level)
+    log(string.format('[SkillLayer:trySetCharacterChangeButton] name=%s, transformTarget=%s, level=%s', tostring(name), tostring(name and transformList[name]), tostring(level)))
     if not level then level = 1 end
     if not name or level < 1 then return end
 

@@ -31,6 +31,7 @@ typedef CCScaleTo ScaleTo;
 typedef CCScaleBy ScaleBy;
 typedef CCFadeIn FadeIn;
 typedef CCFadeOut FadeOut;
+typedef CCFadeTo FadeTo;
 typedef CCDelayTime DelayTime;
 typedef CCAnimate Animate;
 typedef CCEaseIn EaseIn;

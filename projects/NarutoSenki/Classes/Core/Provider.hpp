@@ -43,6 +43,10 @@
 #include "Shinobi/Fuu.hpp"
 #include "Shinobi/Guy.hpp"
 #include "Shinobi/GenericShinobi.hpp"
+#include "Shinobi/Utakata.hpp"
+#include "Shinobi/Mifune.hpp"
+#include "Shinobi/Hagoromo.hpp"
+#include "Shinobi/Juzo.hpp"
 
 // Bunshin
 #include "Shinobi/Bunshin/NarutoClone.hpp"
@@ -163,6 +167,14 @@ public:
 		is("Mei")							ptr = new Neji();
 		is("Onoki")							ptr = new Konan();
 		is("Ay")							ptr = new GenericShinobi(); // Lee class locks skill3 until Hachimon
+		// NSWOS pack
+		is("Utakata")						ptr = new Utakata();
+		is("Ashura")						ptr = new GenericShinobi();
+		is("Mifune")						ptr = new Mifune();
+		is("Izuna")							ptr = new GenericShinobi();
+		is("Kaguya")						ptr = new GenericShinobi();
+		is("Hagoromo")						ptr = new Hagoromo();
+		is("Juzo")							ptr = new Juzo();
 		else if (name == "MadaraUchiha" || name == "MadaraSixPaths" || name == "ETMadara") ptr = new MadaraUchiha();
 		is("Yagura") 						ptr = new DefaultAI();
 		is("ObitoUnmask") 					ptr = new Tobi();

@@ -1393,7 +1393,7 @@ void HudLayer::setOugis(const string &name, Group group)
 		ougisLayer->addChild(CutLineUP);
 
 		string cutName = name;
-		if (cutName == HeroEnum::ImmortalSasuke)
+		if (cutName == HeroEnum::ImmortalSasuke || cutName == HeroEnum::SasukeRinnegan)
 			cutName = HeroEnum::SasukeImmortal;
 		else if (cutName == HeroEnum::SageNaruto)
 			cutName = HeroEnum::NarutoSage;

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>frames</key>
+	<dict>
+		<key>blow it up_bubble_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{2,2},{656,586}}</string>
+			<key>offset</key>
+			<string>{174,-190}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{656,586}}</string>
+			<key>sourceSize</key>
+			<string>{656,586}</string>
+		</dict>
+		<key>blow it up_bubble_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{660,2},{656,586}}</string>
+			<key>offset</key>
+			<string>{174,-190}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{656,586}}</string>
+			<key>sourceSize</key>
+			<string>{656,586}</string>
+		</dict>
+		<key>blow it up_bubble_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1318,2},{656,586}}</string>
+			<key>offset</key>
+			<string>{174,-190}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{656,586}}</string>
+			<key>sourceSize</key>
+			<string>{656,586}</string>
+		</dict>
+		<key>blow it up_bubble_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{2,590},{656,586}}</string>
+			<key>offset</key>
+			<string>{174,-190}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{656,586}}</string>
+			<key>sourceSize</key>
+			<string>{656,586}</string>
+		</dict>
+		<key>blow it up_bubble_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{660,590},{656,586}}</string>
+			<key>offset</key>
+			<string>{174,-190}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{656,586}}</string>
+			<key>sourceSize</key>
+			<string>{656,586}</string>
+		</dict>
+		<key>blow it up_bubble_06</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1318,590},{656,586}}</string>
+			<key>offset</key>
+			<string>{174,-190}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{656,586}}</string>
+			<key>sourceSize</key>
+			<string>{656,586}</string>
+		</dict>
+		<key>blow it up_bubble_07</key>
+		<dict>
+			<key>frame</key>
+			<string>{{2,1178},{656,586}}</string>
+			<key>offset</key>
+			<string>{174,-190}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{656,586}}</string>
+			<key>sourceSize</key>
+			<string>{656,586}</string>
+		</dict>
+		<key>blow it up_bubble_08</key>
+		<dict>
+			<key>frame</key>
+			<string>{{660,1178},{656,586}}</string>
+			<key>offset</key>
+			<string>{174,-190}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{656,586}}</string>
+			<key>sourceSize</key>
+			<string>{656,586}</string>
+		</dict>
+		<key>blow it up_bubble_09</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1318,1178},{656,586}}</string>
+			<key>offset</key>
+			<string>{174,-190}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{656,586}}</string>
+			<key>sourceSize</key>
+			<string>{656,586}</string>
+		</dict>
+	</dict>
+	<key>metadata</key>
+	<dict>
+		<key>format</key>
+		<integer>2</integer>
+		<key>realTextureFileName</key>
+		<string>Utakata_Skill.png</string>
+		<key>size</key>
+		<string>{1976,1766}</string>
+		<key>textureFileName</key>
+		<string>Utakata_Skill.png</string>
+	</dict>
+</dict>
+</plist>

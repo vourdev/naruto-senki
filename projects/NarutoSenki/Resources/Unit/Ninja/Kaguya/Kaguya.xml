@@ -1,0 +1,528 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">Kaguya</p>
+            <p type="attackValue">5000</p>
+            <p type="attackRangeX">70</p>
+            <p type="attackRangeY">100</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>Kaguya_Idle_01</f>
+            <f>Kaguya_Idle_02</f>
+            <f>Kaguya_Idle_03</f>
+            <f>Kaguya_Idle_04</f>
+            <f>Kaguya_Idle_05</f>
+            <f>Kaguya_Idle_06</f>
+            <f>Kaguya_Idle_07</f>
+            <f>Kaguya_Idle_08</f>
+            <f>Kaguya_Idle_09</f>
+            <f>Kaguya_Idle_10</f>
+            <f>Kaguya_Idle_11</f>
+            <f>Kaguya_Idle_12</f>
+            <f>Kaguya_Idle_13</f>
+            <f>Kaguya_Idle_14</f>
+            <f>Kaguya_Idle_15</f>
+            <f>Kaguya_Idle_16</f>
+            <f>Kaguya_Idle_17</f>
+            <f>Kaguya_Idle_18</f>
+            <f>Kaguya_Idle_19</f>
+            <f>Kaguya_Idle_20</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>Kaguya_Walk_01</f>
+            <f>Kaguya_Walk_02</f>
+            <f>Kaguya_Walk_03</f>
+            <f>Kaguya_Walk_04</f>
+            <f>Kaguya_Walk_05</f>
+            <f>Kaguya_Walk_06</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame>
+            <e type="setMove">32</e>
+            <f>Kaguya_Hurt_01</f>
+            <f>Kaguya_Hurt_02</f>
+            <f>Kaguya_Hurt_03</f>
+        </frame>
+    </action>
+    <action name="AirHurt">
+        <frame>
+            <f>Kaguya_AirHurt_01</f>
+        </frame>
+    </action>
+    <action name="KnockDown">
+        <frame>
+            <f>Kaguya_KnockDown_01</f>
+            <e type="setDelay">10</e>
+            <f>Kaguya_KnockDown_02</f>
+            <f>Kaguya_KnockDown_03</f>
+            <e type="setDelay">60</e>
+            <f>Kaguya_KnockDown_04</f>
+            <f>Kaguya_KnockDown_05</f>
+            <f>Kaguya_KnockDown_06</f>
+            <f>Kaguya_Skill05_18</f>
+            <f>Kaguya_Skill05_19</f>
+            <f>Kaguya_Skill05_20</f>
+            <f>Kaguya_Skill05_21</f>
+        </frame>
+    </action>
+    <action name="Float">
+        <frame>
+            <f>Kaguya_Float_01</f>
+            <f>Kaguya_Float_02</f>
+            <f>Kaguya_Float_03</f>
+        </frame>
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>Kaguya_KnockDown_01</f>
+            <f>Kaguya_KnockDown_02</f>
+            <f>Kaguya_KnockDown_03</f>
+            <e type="setSound">Audio/Kaguya/Kaguya_dead.ogg</e>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">nAttack</p>
+            <p type="attackValue">80</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">16</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>Kaguya_NAttack_01</f>
+            <f>Kaguya_NAttack_02</f>
+            <f>Kaguya_NAttack_03</f>
+            <e type="setSound">Audio/Kaguya/NAttack_1.ogg</e>
+            <e type="setDelay">5</e>
+            <e type="setAttackBox">n_hit</e>
+            <f>Kaguya_NAttack_04</f>
+            <e type="setMove">8</e>
+            <f>Kaguya_NAttack_05</f>
+            <e type="setSound">Audio/Kaguya/NAttack_2.ogg</e>
+            <e type="setDelay">5</e>
+            <f>Kaguya_NAttack_06</f>
+            <e type="setSound">Audio/Kaguya/Kaguya_combo.ogg</e>
+            <f>Kaguya_NAttack_07</f>
+            <e type="setAttackBox">n_hit</e>
+            <e type="setSound">Audio/Kaguya/NAttack_3.ogg</e>
+            <f>Kaguya_NAttack_08</f>
+            <f>Kaguya_NAttack_09</f>
+            <e type="setDelay">10</e>
+        </frame>
+    </action>
+    <action name="skill01">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">400</p>
+            <p type="attackRangeX">-30</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">14</p>
+        </data>
+        <frame>
+            <f>Kaguya_Skill01_00</f>
+            <e type="setSound">Audio/Kaguya/Kaguya_skill1.ogg</e>
+            <f>Kaguya_Skill01_01</f>
+            <e type="setDelay">-2</e>
+            <f>Kaguya_Skill01_02</f>
+            <e type="setDelay">-2</e>
+            <f>Kaguya_Skill01_03</f>
+            <e type="setDelay">-2</e>
+            <f>Kaguya_Skill01_04</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Kaguya/EffectSkill1.ogg</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Kaguya_Skill01_05</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Kaguya_Skill01_06</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Kaguya_Skill01_07</f>
+            <e type="setDelay">-2</e>
+            <f>Kaguya_Skill01_08</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Kaguya/Jump.ogg</e>
+            <f>Kaguya_Skill01_09</f>
+            <e type="setJump">false</e>
+            <f>Kaguya_Skill01_10</f>
+            <e type="setSound">Audio/Kaguya/Kaguya_skill1_1.ogg</e>
+            <f>Kaguya_Skill01_09</f>
+            <f>Kaguya_Skill01_12</f>
+            <f>Kaguya_Skill01_13</f>
+            <e type="stopJump">120</e>
+            <e type="setMon">KaguyaIce</e>
+            <f>Kaguya_Skill01_14</f>
+            <f>Kaguya_Skill01_14</f>
+            <f>Kaguya_Skill01_15</f>
+            <f>Kaguya_Skill01_15</f>
+            <f>Kaguya_Skill01_16</f>
+        </frame>
+    </action>
+    <action name="skill02">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">800</p>
+            <p type="attackRangeX">-30</p>
+            <p type="attackRangeY">16</p>
+            <p type="cd">17.5</p>
+        </data>
+        <frame>
+            <f>Kaguya_Skill02_01</f>
+            <e type="setSound">Audio/Kaguya/Kaguya_skill2.ogg</e>
+            <e type="setDelay">1</e>
+            <f>Kaguya_Skill02_02</f>
+            <e type="setSound">Audio/Kaguya/EffectSkill2.ogg</e>
+            <e type="setDelay">1</e>
+            <f>Kaguya_Skill02_03</f>
+            <e type="setDelay">1</e>
+            <f>Kaguya_Skill02_04</f>
+            <e type="setDelay">1</e>
+            <f>Kaguya_Skill02_005</f>
+            <e type="setCommand">findTarget</e>
+            <e type="setCommand">setTransport</e>
+            <f>Kaguya_Skill05_18</f>
+            <f>Kaguya_Skill05_19</f>
+            <f>Kaguya_Skill05_20</f>
+            <f>Kaguya_Skill05_21</f>
+            <f>Kaguya_Skill02_05</f>
+            <f>Kaguya_Skill02_06</f>
+            <f>Kaguya_Skill02_07</f>
+            <f>Kaguya_Skill02_08</f>
+            <e type="setSound">Audio/Kaguya/EffectSkill2_2.ogg</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Kaguya_Skill02_09</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>Kaguya_Skill02_10</f>
+            <e type="setAttackBox">a_hit</e>
+            <f>Kaguya_Skill02_11</f>
+            <f>Kaguya_Skill02_12</f>
+            <f>Kaguya_Skill02_13</f>
+            <f>Kaguya_Skill02_14</f>
+            <e type="setSound">Audio/Kaguya/Kaguya_skill2_1.ogg</e>
+            <f>Kaguya_Skill02_15</f>
+            <f>Kaguya_Skill02_16</f>
+            <e type="setBullet">KaguyaBone1</e>
+            <f>Kaguya_Skill02_17</f>
+            <f>Kaguya_Skill02_17</f>
+            <e type="setBullet">KaguyaBone2</e>
+            <f>Kaguya_Skill02_17</f>
+            <f>Kaguya_Skill02_17</f>
+            <e type="setBullet">KaguyaBone3</e>
+            <f>Kaguya_Skill02_17</f>
+            <f>Kaguya_Skill02_17</f>
+            <e type="setBullet">KaguyaBone4</e>
+            <f>Kaguya_Skill02_17</f>
+            <e type="setDelay">10</e>
+            <f>Kaguya_Skill02_18</f>
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">300</p>
+            <p type="attackRangeX">96</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">30</p>
+        </data>
+        <frame>
+            <f>Kaguya_Skill03_01</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setSound">Audio/Kaguya/Kaguya_skill3.ogg</e>
+            <f>Kaguya_Skill03_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setBullet">KaguyaHand1</e>
+            <f>Kaguya_Skill03_03</f>
+            <e type="setDelay">-1.5</e>
+            <f>Kaguya_Skill03_04</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setBullet">KaguyaHand2</e>
+            <f>Kaguya_Skill03_05</f>
+            <e type="setDelay">-1.5</e>
+            <f>Kaguya_Skill03_06</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setBullet">KaguyaHand3</e>
+            <f>Kaguya_Skill03_01</f>
+            <e type="setDelay">-1.5</e>
+            <f>Kaguya_Skill03_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setBullet">KaguyaHand4</e>
+            <f>Kaguya_Skill03_03</f>
+            <e type="setDelay">-1.5</e>
+            <f>Kaguya_Skill03_04</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setBullet">KaguyaHand5</e>
+            <f>Kaguya_Skill03_05</f>
+            <e type="setDelay">-1.5</e>
+            <f>Kaguya_Skill03_06</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setBullet">KaguyaHand6</e>
+            <f>Kaguya_Skill03_01</f>
+            <e type="setDelay">-1.5</e>
+            <f>Kaguya_Skill03_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setBullet">KaguyaHand7</e>
+            <f>Kaguya_Skill03_03</f>
+            <e type="setDelay">-1.5</e>
+            <f>Kaguya_Skill03_04</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setBullet">KaguyaHand8</e>
+            <f>Kaguya_Skill03_05</f>
+            <e type="setDelay">-1.5</e>
+            <f>Kaguya_Skill03_06</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setBullet">KaguyaHand9</e>
+            <f>Kaguya_Skill03_01</f>
+            <e type="setDelay">-1.5</e>
+            <f>Kaguya_Skill03_02</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setBullet">KaguyaHand10</e>
+            <f>Kaguya_Skill03_03</f>
+            <e type="setDelay">-1.5</e>
+            <f>Kaguya_Skill03_04</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">c_hit</e>
+            <e type="setBullet">KaguyaHand11</e>
+            <f>Kaguya_Skill03_05</f>
+            <e type="setDelay">-1.5</e>
+            <f>Kaguya_Skill03_06</f>
+            <e type="setDelay">-1.5</e>
+            <e type="setAttackBox">f_hit</e>
+            <e type="setBullet">KaguyaHand13</e>
+        </frame>
+    </action>
+    <action name="skill04">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">720</p>
+            <p type="attackRangeX">64</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">1</p>
+        </data>
+        <frame>
+            <f>Kaguya_Skill04_01</f>
+            <e type="setSound">Audio/Kaguya/Kaguya_skill4.ogg</e>
+            <f>Kaguya_Skill04_02</f>
+            <e type="setCommand">setInvincible</e>
+            <f>Kaguya_Skill04_03</f>
+            <e type="setSound">Audio/Kaguya/EffectSkill5_1.ogg</e>
+            <f>Kaguya_Skill04_04</f>
+            <f>Kaguya_Skill04_05</f>
+            <f>Kaguya_Skill04_06</f>
+            <e type="setSound">Audio/Kaguya/EffectSkill4.ogg</e>
+            <f>Kaguya_Skill04_07</f>
+            <f>Kaguya_Skill04_08</f>
+            <f>Kaguya_Skill04_09</f>
+            <f>Kaguya_Skill04_10</f>
+            <f>Kaguya_Skill04_11</f>
+            <f>Kaguya_Skill04_12</f>
+            <f>Kaguya_Skill04_13</f>
+            <f>Kaguya_Skill04_14</f>
+            <f>Kaguya_Skill04_15</f>
+            <e type="setMon">KaguyaBom</e>
+            <e type="setAttackBox">f_hit</e>
+            <f>Kaguya_Skill04_16</f>
+            <e type="setDelay">2</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Kaguya_Skill04_17</f>
+            <e type="setDelay">2</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Kaguya_Skill04_18</f>
+            <e type="setSound">Audio/Kaguya/EffectSkill5_1.ogg</e>
+            <e type="setDelay">2</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Kaguya_Skill04_19</f>
+            <e type="setDelay">2</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Kaguya_Skill04_20</f>
+            <e type="setDelay">2</e>
+            <f>Kaguya_Skill04_21</f>
+            <e type="setDelay">2</e>
+            <f>Kaguya_Skill04_22</f>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill05">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">352</p>
+            <p type="attackRangeX">-50</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">1</p>
+        </data>
+        <frame>
+            <f>Kaguya_Skill02_14</f>
+            <e type="setShadow">10</e>
+            <f>Kaguya_Skill05_000</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Kaguya/Kaguya_skill5.ogg</e>
+            <e type="setCommand">setInvincible</e>
+            <f>Kaguya_Skill05_001</f>
+            <e type="setDelay">-2</e>
+            <f>Kaguya_Skill05_002</f>
+            <e type="setDelay">-2</e>
+            <f>Kaguya_Skill05_003</f>
+            <e type="setDelay">-2</e>
+            <f>Kaguya_Skill05_004</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">o2_hit</e>
+            <f>Kaguya_Skill05_005</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Kaguya/EffectSkill5.ogg</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Kaguya_Skill05_006</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Kaguya_Skill05_007</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Kaguya_Skill05_008</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Kaguya_Skill05_009</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Kaguya_Skill05_010</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Kaguya_Skill05_011</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Kaguya_Skill05_012</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Kaguya_Skill05_013</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Kaguya_Skill05_014</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Kaguya/EffectSkill2.ogg</e>
+            <e type="setAttackBox">c_hit</e>
+            <f>Kaguya_Skill05_14</f>
+            <e type="setDelay">1</e>
+            <f>Kaguya_Skill05_15</f>
+            <e type="setDelay">1</e>
+            <f>Kaguya_Skill05_16</f>
+            <e type="setDelay">1</e>
+            <f>Kaguya_Skill05_17</f>
+            <e type="setCommand">findTarget</e>
+            <e type="setCommand">setTransport</e>
+            <f>Kaguya_Skill05_18</f>
+            <e type="setDelay">1</e>
+            <f>Kaguya_Skill05_19</f>
+            <e type="setDelay">1</e>
+            <f>Kaguya_Skill05_20</f>
+            <e type="setDelay">1</e>
+            <f>Kaguya_Skill05_21</f>
+            <e type="setDelay">1</e>
+            <e type="setZoomOut">10</e>
+            <f>Kaguya_Skill05_22</f>
+            <e type="setSound">Audio/Kaguya/EffectSkill5_1.ogg</e>
+            <e type="setDelay">2</e>
+            <f>Kaguya_Skill05_23</f>
+            <e type="setDelay">2</e>
+            <f>Kaguya_Skill05_24</f>
+            <e type="setDelay">2</e>
+            <f>Kaguya_Skill05_25</f>
+            <e type="setDelay">2</e>
+            <f>Kaguya_Skill05_26</f>
+            <e type="setDelay">2</e>
+            <f>Kaguya_Skill05_27</f>
+            <e type="setOugis">10</e>
+            <f>Kaguya_Skill05_27</f>
+            <e type="setSound">Audio/Kaguya/GudoudamaSFX.ogg</e>
+            <f>Kaguya_Skill05_28</f>
+            <f>Kaguya_Skill05_29</f>
+            <f>Kaguya_Skill05_30</f>
+            <f>Kaguya_Skill05_31</f>
+            <f>Kaguya_Skill05_32</f>
+            <f>Kaguya_Skill05_33</f>
+            <f>Kaguya_Skill05_34</f>
+            <e type="setAttackBox">ab_hit</e>
+            <f>Kaguya_Skill05_35</f>
+            <e type="setAttackBox">s_hit</e>
+            <f>Kaguya_Skill05_36</f>
+            <e type="setSound">Audio/Kaguya/EffectSkill5_3.ogg</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Kaguya_Skill05_37</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Kaguya_Skill05_38</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Kaguya_Skill05_39</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Kaguya_Skill05_40</f>
+            <f>Kaguya_Skill05_41</f>
+            <f>Kaguya_Skill05_42</f>
+            <e type="setDelay">1</e>
+            <e type="setSound">Audio/Kaguya/EffectSkill2.ogg</e>
+            <f>Kaguya_Skill05_18</f>
+            <e type="setDelay">1</e>
+            <e type="setActionResume2">20</e>
+            <e type="setCommand">setTransport</e>
+            <e type="setZoomIn">10</e>
+            <f>Kaguya_Skill05_19</f>
+            <e type="setDelay">1</e>
+            <e type="setSound">Audio/Kaguya/Kaguya_skill5_1.ogg</e>
+            <f>Kaguya_Skill05_20</f>
+            <e type="setDelay">1</e>
+            <f>Kaguya_Skill05_21</f>
+            <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill06">
+        <frame />
+    </action>
+    <action name="skill07">
+        <frame />
+    </action>
+    <action name="skill08">
+        <frame />
+    </action>
+    <action name="skill09">
+        <frame />
+    </action>
+    <action name="skill10">
+        <data>
+            <p type="attackType">Idle</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame />
+    </action>
+    <action name="skill11">
+        <data>
+            <p type="attackType">Walk</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">15</p>
+        </data>
+        <frame />
+    </action>
+    <action name="skill12">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">500</p>
+            <p type="attackRangeX">32</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">0</p>
+        </data>
+        <frame />
+    </action>
+</unit>

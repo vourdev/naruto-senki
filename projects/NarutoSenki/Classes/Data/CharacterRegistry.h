@@ -30,7 +30,7 @@ public:
 			return HeroEnum::SageJiraiya;
 		if (currentName == HeroEnum::Sasuke)
 			return HeroEnum::ImmortalSasuke;
-		if (currentName == HeroEnum::ImmortalSasuke)
+		if (currentName == HeroEnum::ImmortalSasuke || currentName == "SasukeImmortal")
 			return HeroEnum::SasukeRinnegan;
 		if (currentName == HeroEnum::Lee)
 			return HeroEnum::RockLee;
@@ -125,7 +125,6 @@ public:
 			{"YugitoEdo", true},
 			{"MadaraUchiha", true},
 			{"MadaraSixPaths", false},
-			{"SasukeRinnegan", false},
 			{"ETMadara", false},
 			{"Yagura", true},
 			{"ObitoUnmask", false}, // transform of Tobi (setTransform at the end of Tobi skill05)
@@ -140,7 +139,16 @@ public:
 			{"SageHashirama", false},
 			{"Ay", true},
 			{"Mei", true},
-			{"Onoki", true}};
+			{"Onoki", true},
+			// NSWOS pack
+			{"Utakata", true},
+			{"Ashura", true},
+			{"Mifune", true},
+			{"Izuna", true},
+			{"Kaguya", true},
+			{"Hagoromo", true},
+			{"Juzo", true},
+			{"SasukeRinnegan", false}};
 		return kCustomHeroes;
 	}
 };

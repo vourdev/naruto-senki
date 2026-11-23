@@ -49,7 +49,7 @@ void SelectLayer::onGameStart()
 	loadLayer->preloadAudio();
 	loadScene->addChild(loadLayer);
 
-	Director::sharedDirector()->replaceScene(TransitionFade::create(1.25f, loadScene));
+	Director::sharedDirector()->replaceScene(TransitionFade::create(0.6f, loadScene));
 }
 
 void SelectLayer::onExitTransitionDidStart()

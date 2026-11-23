@@ -1,0 +1,584 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+    <action name="Idle">
+        <data>
+            <p type="attackType">Ashura</p>
+            <p type="attackValue">5000</p>
+            <p type="attackRangeX">55</p>
+            <p type="attackRangeY">70</p>
+            <p type="cd">224</p>
+        </data>
+        <frame>
+            <f>Ashura_Idle_01</f>
+            <f>Ashura_Idle_02</f>
+            <f>Ashura_Idle_03</f>
+            <f>Ashura_Idle_04</f>
+        </frame>
+    </action>
+    <action name="Walk">
+        <frame>
+            <f>Ashura_Walk_01</f>
+            <f>Ashura_Walk_02</f>
+            <f>Ashura_Walk_03</f>
+            <f>Ashura_Walk_04</f>
+            <f>Ashura_Walk_05</f>
+            <f>Ashura_Walk_06</f>
+        </frame>
+    </action>
+    <action name="Hurt">
+        <frame>
+            <e type="setMove">32</e>
+            <f>Ashura_Hurt_01</f>
+            <f>Ashura_Hurt_02</f>
+            <e type="setSound">Audio/Ashura/hurt.ogg</e>
+        </frame>
+    </action>
+    <action name="AirHurt">
+        <frame>
+            <f>Ashura_AirHurt_01</f>
+        </frame>
+    </action>
+    <action name="KnockDown">
+        <frame>
+            <f>Ashura_KnockDown_01</f>
+            <f>Ashura_KnockDown_02</f>
+            <e type="setDelay">60</e>
+            <f>Ashura_KnockDown_03</f>
+            <f>Ashura_KnockDown_04</f>
+            <e type="setDelay">10</e>
+            <f>Ashura_KnockDown_05</f>
+        </frame>
+    </action>
+    <action name="Float">
+        <frame>
+            <f>Ashura_Float_01</f>
+            <e type="setDelay">10</e>
+            <f>Ashura_Float_02</f>
+            <e type="setDelay">10</e>
+            <f>Ashura_Float_03</f>
+        </frame>
+    </action>
+    <action name="Dead">
+        <frame>
+            <f>Ashura_KnockDown_01</f>
+            <f>Ashura_KnockDown_02</f>
+            <e type="setSound">Audio/Ashura/hurt.ogg</e>
+        </frame>
+    </action>
+    <action name="nAttack">
+        <data>
+            <p type="attackType">nAttack</p>
+            <p type="attackValue">80</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+            <f>Ashura_NAttack_01</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_NAttack_02</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_NAttack_03</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_NAttack_04</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">n_hit</e>
+            <e type="setSound">Audio/SFX/combo1.ogg</e>
+            <f>Ashura_NAttack_05</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_NAttack_06</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_NAttack_07</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_NAttack_08</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">n_hit</e>
+            <e type="setSound">Audio/SFX/combo2.ogg</e>
+            <e type="setMove">-8</e>
+            <f>Ashura_NAttack_09</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_NAttack_10</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_NAttack_11</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Ashura/NAttack2.ogg</e>
+            <f>Ashura_NAttack_12</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">l_hit</e>
+            <e type="setSound">Audio/Ashura/NAttack1.ogg</e>
+            <e type="setMove">16</e>
+            <f>Ashura_NAttack_13</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_NAttack_14</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_NAttack_15</f>
+        </frame>
+    </action>
+    <action name="skill01">
+        <data>
+            <p type="attackType">Summon</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">14</p>
+        </data>
+        <frame>
+            <f>Ashura_Skill01_01</f>
+            <e type="setDelay">-1</e>
+            <e type="setRandomSound">Audio/Ashura/AO1.ogg,Audio/Ashura/AO1B.ogg</e>
+            <f>Ashura_Skill01_02</f>
+            <f>Ashura_Skill01_03</f>
+            <e type="setDelay">-1</e>
+            <f>Ashura_Skill01_04</f>
+            <e type="setDelay">-1</e>
+            <e type="setSound">Audio/Ashura/rasen.ogg</e>
+            <f>Ashura_Skill01_05</f>
+            <e type="setDelay">-1</e>
+            <f>Ashura_Skill01_06</f>
+            <e type="setDelay">-1</e>
+            <f>Ashura_Skill01_07</f>
+            <e type="setDelay">-1</e>
+            <f>Ashura_Skill01_08</f>
+            <e type="setDelay">-1</e>
+            <e type="setMon">AshuraShark</e>
+            <e type="setSound">Audio/Ashura/S1.ogg</e>
+            <f>Ashura_Skill01_09</f>
+            <e type="setDelay">-1</e>
+            <f>Ashura_Skill01_10</f>
+            <e type="setDelay">-1</e>
+            <f>Ashura_Skill01_11</f>
+            <e type="setDelay">-1</e>
+            <f>Ashura_Skill01_12</f>
+            <e type="setDelay">-1</e>
+            <f>Ashura_Skill01_13</f>
+            <e type="setDelay">-1</e>
+            <f>Ashura_Skill01_14</f>
+            <e type="setDelay">-1</e>
+            <f>Ashura_Skill01_15</f>
+            <e type="setDelay">-1</e>
+            <f>Ashura_Skill01_16</f>
+            <e type="setDelay">-1</e>
+        </frame>
+    </action>
+    <action name="skill02">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">500</p>
+            <p type="attackRangeX">-30</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">18.5</p>
+        </data>
+        <frame>
+            <f>Ashura_Skill02_01</f>
+            <e type="setDelay">-2</e>
+            <e type="setRandomSound">Audio/Ashura/AO2.ogg,Audio/Ashura/AO2B.ogg</e>
+            <f>Ashura_Skill02_02</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Ashura/S2.ogg</e>
+            <f>Ashura_Skill02_03</f>
+            <e type="setAttackBox">o_hit</e>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill02_04</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill02_05</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill02_06</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill02_07</f>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill02_08</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill02_09</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill02_10</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill02_11</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill02_12</f>
+            <e type="setDelay">-2</e>
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+            <p type="attackType">sAttack</p>
+            <p type="attackValue">300</p>
+            <p type="attackRangeX">-30</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">27.5</p>
+        </data>
+        <frame>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Ashura/AO3_1.ogg</e>
+            <f>Ashura_Skill03_01</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill03_02</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill03_03</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Ashura/S3_1.ogg</e>
+            <e type="setAttackBox">o_hit</e>
+            <f>Ashura_Skill03_04</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill03_05</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill03_06</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill03_07</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Ashura/AO3_2.ogg</e>
+            <f>Ashura_Skill03_08</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill03_09</f>
+            <e type="setDelay">-2</e>
+            <e type="setSound">Audio/Ashura/S3_2.ogg</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill03_10</f>
+            <e type="setDelay">-2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill03_11</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill03_12</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill03_13</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill03_14</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill03_15</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill03_16</f>
+            <e type="setDelay">-2</e>
+            <f>Ashura_Skill03_17</f>
+            <e type="setDelay">-3</e>
+            <e type="setRandomSound">Audio/Ashura/AO3_3.ogg,Audio/Ashura/AO1B.ogg</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill03_18</f>
+            <e type="setDelay">-3</e>
+            <e type="setSound">Audio/Ashura/S3_3.ogg</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill03_19</f>
+            <e type="setDelay">-3</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill03_20</f>
+            <e type="setDelay">-3</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill03_21</f>
+            <e type="setDelay">-3</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill03_22</f>
+            <e type="setDelay">-3</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill03_23</f>
+            <e type="setDelay">-3</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill03_24</f>
+            <e type="setDelay">-3</e>
+            <f>Ashura_Skill03_25</f>
+            <e type="setDelay">-3</e>
+            <f>Ashura_Skill03_26</f>
+            <e type="setDelay">-3</e>
+            <f>Ashura_Skill03_27</f>
+            <e type="setDelay">-3</e>
+            <f>Ashura_Skill03_28</f>
+            <e type="setDelay">-3</e>
+            <f>Ashura_Skill03_29</f>
+            <e type="setDelay">-3</e>
+            <f>Ashura_Skill03_30</f>
+        </frame>
+    </action>
+    <action name="skill04">
+        <data>
+            <p type="attackType">oAttack</p>
+            <p type="attackValue">500</p>
+            <p type="attackRangeX">-25</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">1</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Ashura/AO4_1.ogg</e>
+            <f>Ashura_Skill04_01</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_02</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_03</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_04</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_05</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_06</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_07</f>
+            <e type="setDelay">-1.3</e>
+            <e type="setAttackBox">o_hit</e>
+            <e type="setSound">Audio/Ashura/S4_1.ogg</e>
+            <f>Ashura_Skill04_08</f>
+            <e type="setDelay">-1.3</e>
+            <e type="setAttackBox">o_hit</e>
+            <f>Ashura_Skill04_09</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_10</f>
+            <e type="setDelay">-1.3</e>
+            <e type="setSound">Audio/Ashura/S4_1B.ogg</e>
+            <e type="setAttackBox">b_hit</e>
+            <f>Ashura_Skill04_11</f>
+            <e type="setDelay">-1.3</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill04_12</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_13</f>
+            <e type="setDelay">-1.3</e>
+            <e type="setSound">Audio/Ashura/S4_1C.ogg</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill04_14</f>
+            <e type="setDelay">-1.3</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill04_15</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_16</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_17</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_18</f>
+            <e type="setDelay">-1.3</e>
+            <e type="setRandomSound">Audio/Ashura/AO4_2.ogg,Audio/Ashura/AO4_2B.ogg</e>
+            <f>Ashura_Skill04_19</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_20</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_21</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_22</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_23</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_24</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_25</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_26</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_27</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_28</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_29</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_30</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_31</f>
+            <e type="setDelay">-1.3</e>
+            <e type="setSound">Audio/Ashura/S4_2.ogg</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill04_32</f>
+            <e type="setDelay">-1.3</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill04_33</f>
+            <e type="setDelay">-1.3</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill04_34</f>
+            <e type="setDelay">-1.3</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill04_35</f>
+            <e type="setDelay">-1.3</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill04_36</f>
+            <e type="setDelay">-1.3</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill04_37</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_38</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_39</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill04_40</f>
+            <e type="setDelay">-1.3</e>
+        </frame>
+    </action>
+    <action name="skill05">
+        <data>
+            <p type="attackType">oAttack</p>
+            <p type="attackValue">600</p>
+            <p type="attackRangeX">-90</p>
+            <p type="attackRangeY">38</p>
+            <p type="cd">1</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/SFX/seal.ogg</e>
+            <e type="setRandomSound">Audio/Ashura/Transform.ogg,Audio/Ashura/AO5.ogg</e>
+            <f>Ashura_Skill05_01</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setCommand">setInvincible</e>
+            <f>Ashura_Skill05_02</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_03</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_04</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_05</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_06</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_07</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setSound">Audio/SFX/transform.ogg</e>
+            <f>Ashura_Skill05_08</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_09</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_10</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_11</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_12</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_13</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setAttackBox">f_hit</e>
+            <f>Ashura_Skill05_14</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_15</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_16</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_17</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_18</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_19</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_20</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_21</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_22</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_23</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_24</f>
+            <e type="setDelay">10</e>
+            <e type="setOugis">10</e>
+            <f>Ashura_Skill05_25</f>
+            <e type="setSound">Audio/Ashura/S5_1.ogg</e>
+            <e type="setZoomOut">10</e>
+            <f>Ashura_Skill05_26</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_27</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_28</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_29</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_30</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_31</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_32</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_33</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_34</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_35</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setSound">Audio/Ashura/S5_2.ogg</e>
+            <f>Ashura_Skill05_36</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_37</f>
+            <e type="setDelay">-1.3</e>
+            <f>Ashura_Skill05_38</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_39</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_40</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_41</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_42</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setAttackBox">b_hit</e>
+            <e type="setSkillEffect">wscreen2</e>
+            <f>Ashura_Skill05_43</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Ashura_Skill05_44</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Ashura_Skill05_45</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Ashura_Skill05_46</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill05_47</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_48</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill05_49</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_50</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill05_51</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_52</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill05_53</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_54</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>Ashura_Skill05_55</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_56</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_57</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_58</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_59</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_60</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setZoomIn">10</e>
+            <f>Ashura_Skill05_61</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_62</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_63</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_64</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_65</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_66</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_67</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_68</f>
+            <e type="setDelay">-1.2</e>
+            <f>Ashura_Skill05_69</f>
+            <e type="setDelay">-1.2</e>
+            <e type="setCommand">reInvincible</e>
+            <f>Ashura_Skill05_70</f>
+        </frame>
+    </action>
+    <action name="skill06">
+        <frame />
+    </action>
+    <action name="skill07">
+        <frame />
+    </action>
+    <action name="skill08">
+        <frame />
+    </action>
+    <action name="skill09">
+        <frame />
+    </action>
+</unit>
