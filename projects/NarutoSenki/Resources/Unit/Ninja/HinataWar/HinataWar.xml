@@ -416,7 +416,7 @@
     <f>HinataWar_Skill04_03</f>
     <e type="setDelay">-3</e>
     <e type="setAttackBox">c_hit</e>
-    <e type="setSound">Audio/HinataWar/Skill4_1.ogg</e>
+    <e type="setSound">Audio/HinataWar/skill4_1.ogg</e>
     <f>HinataWar_Skill04_04</f>
     <e type="setDelay">-3</e>
     <f>HinataWar_Skill04_05</f>
@@ -484,7 +484,7 @@
     <f>HinataWar_Skill04_32</f>
     <e type="setDelay">-5</e>
     <e type="setAttackBox">f_hit</e>
-    <e type="setSound">Audio/HinataWar/Skill4_3.ogg</e>
+    <e type="setSound">Audio/HinataWar/skill4_3.ogg</e>
     <f>HinataWar_Skill04_33</f>
     <e type="setDelay">-5</e>
     <f>HinataWar_Skill04_34</f>
@@ -523,7 +523,7 @@
     <f>HinataWar_Skill05_02</f>
     <f>HinataWar_Skill05_03</f>
     <e type="setDelay">-2</e>
-    <e type="setSound">Audio/HinataWar/Skill5_1.ogg</e>
+    <e type="setSound">Audio/HinataWar/skill5_1.ogg</e>
     <f>HinataWar_Skill05_04</f>
     <e type="setDelay">-2</e>
     <e type="setSound">Audio/HinataWar/HinataWar_Skill5.ogg</e>
