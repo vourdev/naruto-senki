@@ -1,0 +1,28 @@
+# Known legacy issues that `narsen check` must not block on.
+# Every entry needs a reason. NEVER add entries for newly imported heroes:
+# fix the data instead (AGENTS.md §8/§9).
+#
+# [[allow]]
+# hero  = "Name" | "*"      unit the issue is reported on
+# code  = "frame-bounds"    issue code (see AGENTS.md §10)
+# match = "substring"       optional: only issues whose message contains this
+# reason = "why it is acceptable for now"
+
+[[allow]]
+hero = "Kidomaru"
+code = "frame-bounds"
+match = "Kidomaru_Skill04_013"
+reason = "Original sheet ships one frame 89px past the 1024px texture edge; needs the source sprite to repack."
+
+[[allow]]
+hero = "Sasori"
+code = "texture-size"
+match = "ThirdKazekage.png"
+reason = "Kugutsu sheets have no shard loader (mk_kugutsu_plist loads one file). 2130x1717 loads on GPUs with >=4096 max texture; repack into a single <=2048 sheet when touched."
+
+
+[[allow]]
+hero = "ObitoUnmask"
+code = "mon-default-ai"
+match = "Obito_MokutonBullet"
+reason = "Original ObitoUnmask wood bullet is meant to run doAI (homes in on enemies); verified on emulator 2026-11-24 (ougi2)."

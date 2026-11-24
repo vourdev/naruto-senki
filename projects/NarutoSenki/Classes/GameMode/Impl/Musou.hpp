@@ -42,7 +42,7 @@ public:
 
 		vector<string> excluded = {HeroEnum::MadaraMusou};
 		for (int i = 0; i < 3; ++i)
-			addHero(getRandomHeroExceptAll(excluded, HeroEnum::Sasuke), Role::Com, Group::Akatsuki);
+			addHero(getRandomHeroExceptAll(excluded, HeroEnum::ImmortalSasuke), Role::Com, Group::Akatsuki);
 	}
 
 	void onGameStart() override

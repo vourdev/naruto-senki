@@ -395,7 +395,11 @@ void HudLayer::initHeroInterface()
 
 	addChild(hpLabel, 5000);
 
-	int exp = currentPlayer->getEXP() - ((currentPlayer->getLV() - 1) * 500) / 500;
+	int exp = (currentPlayer->getEXP() - (currentPlayer->getLV() - 1) * 500) * 100 / 500;
+	if (exp > 100)
+		exp = 100;
+	if (exp < 0)
+		exp = 0;
 	expLabel = CCLabelBMFont::create(format("{}%", exp).c_str(), Fonts::Default);
 	expLabel->setScale(0.35f);
 	expLabel->setPosition(Vec2(94, winHeight - 54));
@@ -1136,7 +1140,7 @@ Sprite *HudLayer::createSPCReport(uint32_t killNum, int num)
 
 static Sprite *createReportSpriteSafe(const string &unitName, const string &suffix, const string &fallbackUnit)
 {
-	string lookup = unitName == HeroEnum::ImmortalSasuke ? string(HeroEnum::SasukeImmortal) : unitName;
+	string lookup = unitName;
 	auto frame = getSpriteFrame(lookup + suffix);
 	if (!frame && (lookup == "Dummy1" || lookup == "Dummy2"))
 	{
@@ -1387,7 +1391,9 @@ void HudLayer::setOugis(const string &name, Group group)
 		ougisLayer->addChild(CutLineUP);
 
 		string cutName = name;
-		if (cutName == HeroEnum::ImmortalSasuke || cutName == HeroEnum::SasukeRinnegan)
+		// Own CutIn first (ImmortalSasuke/SasukeRinnegan ship their own art); alias is a fallback.
+		if ((cutName == HeroEnum::ImmortalSasuke || cutName == HeroEnum::SasukeRinnegan) &&
+			!getSpriteFrame(format("{}_CutIn.png", cutName)))
 			cutName = HeroEnum::SasukeImmortal;
 		else if (cutName == HeroEnum::SageNaruto)
 			cutName = HeroEnum::NarutoSage;
@@ -1489,8 +1495,6 @@ void HudLayer::updateSkillButtons()
 
 	// update avator
 	string uiCharName = charName;
-	if (uiCharName == HeroEnum::ImmortalSasuke)
-		uiCharName = HeroEnum::SasukeImmortal;
 	SpriteFrame *avatarFrame = nullptr;
 	const char *suffixes[] = {
 		"_avatar.png", "_avator.png", "_avatar", "_avator",

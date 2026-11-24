@@ -137,6 +137,10 @@ static inline SpriteFrame *getSpriteFrame(const string &name)
 
 static inline void addSingleSprite(const string &filePath, const string &frameName)
 {
+	// Callers register optional art (labels, rpf, ...) for every hero: a missing
+	// file is expected and stays silent; only a file that fails to decode is logged.
+	if (!FileUtils::sharedFileUtils()->isFileExist(filePath.c_str()))
+		return;
 	auto tex = CCTextureCache::sharedTextureCache()->addImage(filePath.c_str());
 	if (tex)
 	{

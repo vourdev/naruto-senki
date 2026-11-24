@@ -31,6 +31,7 @@ void Monster::setID(const string &name, Role role, Group group)
 	setName(name);
 	setRole(role);
 	setGroup(group);
+	_behaviour = name;
 
 	CCArray *animationArray = CCArray::create();
 	auto filePath = format("Unit/Mon/{}.xml", name);
@@ -38,23 +39,31 @@ void Monster::setID(const string &name, Role role, Group group)
 
 	if (animationArray->count() == 0)
 	{
-		CCLOG("ERROR: Monster XML not found or empty: %s", filePath.c_str());
+		Diagnostics::logUnitError(name.c_str(), "Monster XML not found or empty (Unit/Mon)");
 		return;
 	}
+	normalizeActionArray(name, animationArray, kMinEntityActions);
 
 	CCArray *tmpAction = (CCArray *)(animationArray->objectAtIndex(0));
 	CCArray *tmpData = (CCArray *)(tmpAction->objectAtIndex(0));
-	idleArray = (CCArray *)(tmpAction->objectAtIndex(1));
-	idleArray->retain();
+	retainActionArray(idleArray, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 	string unitName;
-	uint32_t maxHP;
-	int tmpWidth;
-	int tmpHeight;
-	uint32_t tmpSpeed;
-	int tmpCombatPoint;
+	uint32_t maxHP = 0;
+	int tmpWidth = 0;
+	int tmpHeight = 0;
+	uint32_t tmpSpeed = 0;
+	int tmpCombatPoint = 0;
 
 	readData(tmpData, unitName, maxHP, tmpWidth, tmpHeight, tmpSpeed, tmpCombatPoint);
+
+	for (uint32_t i = 0; i < tmpData->count(); ++i)
+	{
+		auto dict = (CCDictionary *)tmpData->objectAtIndex(i);
+		auto value = dict->valueForKey("behaviour");
+		if (value && value->length() > 0)
+			_behaviour = value->getCString();
+	}
 
 	setMaxHPValue(maxHP, false);
 	setHPValue(maxHP, false);
@@ -65,24 +74,21 @@ void Monster::setID(const string &name, Role role, Group group)
 
 	// init WalkFrame
 	tmpAction = (CCArray *)(animationArray->objectAtIndex(1));
-	walkArray = (CCArray *)(tmpAction->objectAtIndex(1));
-	walkArray->retain();
+	retainActionArray(walkArray, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 	// init DeadFrame
 	tmpAction = (CCArray *)(animationArray->objectAtIndex(6));
-	deadArray = (CCArray *)(tmpAction->objectAtIndex(1));
-	deadArray->retain();
+	retainActionArray(deadArray, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 	// init nAttack data & Frame Array
 	tmpAction = (CCArray *)(animationArray->objectAtIndex(7));
 	tmpData = (CCArray *)(tmpAction->objectAtIndex(0));
 
-	uint32_t tmpValue;
-	uint32_t tmpCD;
+	uint32_t tmpValue = 0;
+	uint32_t tmpCD = 0;
 	readData(tmpData, _nAttackType, tmpValue, _nAttackRangeX, _nAttackRangeY, tmpCD, tmpCombatPoint);
 	setNAttackValue(tmpValue);
-	nattackArray = (CCArray *)(tmpAction->objectAtIndex(1));
-	nattackArray->retain();
+	retainActionArray(nattackArray, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 	initAction();
 }

@@ -179,8 +179,6 @@ void TrainingInspectorLayer::setupUI()
 	// Player avatar circle
 	auto player = getPlayer();
 	string portraitName = player ? player->getName() : "Naruto";
-	if (portraitName == HeroEnum::ImmortalSasuke)
-		portraitName = HeroEnum::SasukeImmortal;
 
 	string portraitPath = format("Report/{}_rp.png", portraitName);
 	_playerAvatar = Sprite::create(portraitPath.c_str());

@@ -38,7 +38,7 @@
         <f>Pain_Hurt_01</f>
         <f>Pain_Hurt_02</f>
         <f>Pain_Hurt_03</f>
-        <e type="setSound">Audio/Pain/Pain_hurt.ogg</e>
+        <e type="setSound">Audio/Pain/pain_hurt.ogg</e>
       </frame>
     </action>
    
@@ -74,7 +74,7 @@
       <frame>
           <f>Pain_KnockDown_01</f>
           <f>Pain_KnockDown_02</f>
-          <e type="setSound">Audio/Pain/Pain_dead.ogg</e>
+          <e type="setSound">Audio/Pain/pain_dead.ogg</e>
       </frame>
     </action>
    
@@ -104,7 +104,7 @@
         <f>Pain_NAttack_10</f>
         <f>Pain_NAttack_11</f>
         <f>Pain_NAttack_12</f>
-        <e type="setSound">Audio/Pain/Pain_combo.ogg</e>
+        <e type="setSound">Audio/Pain/pain_combo.ogg</e>
         <e type="setMove">16</e>
         <f>Pain_NAttack_13</f>
         <e type="setAttackBox">l_hit</e>
@@ -125,7 +125,7 @@
      </data>
      <frame>
         <f>Pain_Skill01_01</f>
-        <e type="setSound">Audio/Pain/Pain_skill1.ogg</e>
+        <e type="setSound">Audio/Pain/pain_skill1.ogg</e>
         <f>Pain_Skill01_02</f>
         <e type="setDelay">10</e>
         <f>Pain_Skill01_03</f>
@@ -148,7 +148,7 @@
         </data>
         <frame>
             <f>Pain_Skill02_01</f>
-            <e type="setSound">Audio/Pain/Pain_skill2.ogg</e>
+            <e type="setSound">Audio/Pain/pain_skill2.ogg</e>
             <e type="setDelay">10</e>
             <f>Pain_Skill02_02</f>
             <f>Pain_Skill02_03</f>
@@ -171,7 +171,7 @@
         </data>
         <frame>
             <f>Pain_Skill03_01</f>
-            <e type="setSound">Audio/Pain/Pain_skill3.ogg</e>
+            <e type="setSound">Audio/Pain/pain_skill3.ogg</e>
             <f>Pain_Skill03_02</f>
             <f>Pain_Skill03_03</f>
             <f>Pain_Skill03_04</f>
@@ -203,7 +203,7 @@
         <f>Pain_Skill04_01</f>
         <e type="setFont">dbtx</e>
         <e type="setDelay">20</e>
-        <e type="setSound">Audio/Pain/Pain_skill4.ogg</e>
+        <e type="setSound">Audio/Pain/pain_skill4.ogg</e>
         <e type="setMon">Jibaku</e>
         <e type="setDelay">30</e>
         <f>Pain_Skill04_02</f>

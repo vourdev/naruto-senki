@@ -193,7 +193,7 @@
       <f>Choji_Skill02_04</f>
       <f>Choji_Skill02_05</f>
       <e type="setAtk">c_hit</e>
-      <e type="setDSound">/damage_l</e>
+      <e type="setDSound">Audio/Effect/damage_l.ogg</e>
       <f>Choji_Skill02_06</f>
       <f>Choji_Skill02_08</f>
       <e type="setAtk">c_hit</e>
@@ -202,7 +202,7 @@
       <e type="setChargeB">196</e>
       <f>Choji_Skill02_06</f>
       <e type="setAtk">c_hit</e>
-      <e type="setDSound">/damage_l</e>
+      <e type="setDSound">Audio/Effect/damage_l.ogg</e>
       <f>Choji_Skill02_07</f>
       <f>Choji_Skill02_08</f>
       <e type="setAtk">c_hit</e>
@@ -410,12 +410,12 @@
       <e type="setSound">Audio/Choji/Choji_skill2.ogg</e>
       <f>Choji_Skill05_02</f>
       <e type="setAtk">c_hit</e>
-      <e type="setDSound">/damage_l</e>
+      <e type="setDSound">Audio/Effect/damage_l.ogg</e>
       <f>Choji_Skill05_03</f>
       <e type="setAtk">c_hit</e>
       <f>Choji_Skill05_04</f>
       <e type="setAtk">c_hit</e>
-      <e type="setDSound">/damage_l</e>
+      <e type="setDSound">Audio/Effect/damage_l.ogg</e>
       <f>Choji_Skill05_05</f>
       <e type="setAtk">c_hit</e>
       <f>Choji_Skill05_06</f>

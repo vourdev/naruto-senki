@@ -1,0 +1,216 @@
+"""narsen_lint catches the data problems that show up on device as crashes,
+blinking, invisible units or silent skills.
+
+Run:  python3 -m unittest discover -s tools/tests -v      (from projects/NarutoSenki)
+"""
+import plistlib
+import re
+import shutil
+import struct
+import sys
+import tempfile
+import unittest
+import zlib
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(TOOLS))
+import narsen_lint as L  # noqa: E402
+
+
+def png_bytes(w, h):
+    raw = b"".join(b"\x00" + b"\x00\x00\x00\x00" * w for _ in range(h))
+
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+
+def write_sheet(path: Path, frames: dict, size=(64, 64), fmt=2):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    png = path.with_suffix(".png")
+    png.write_bytes(png_bytes(*size))
+    data = {"frames": {}, "metadata": {"format": fmt, "textureFileName": png.name,
+                                      "realTextureFileName": png.name, "size": f"{{{size[0]},{size[1]}}}"}}
+    for name, rect in frames.items():
+        if fmt == 3:
+            data["frames"][name] = {"textureRect": f"{{{{{rect[0]},{rect[1]}}},{{{rect[2]},{rect[3]}}}}}",
+                                    "textureRotated": False, "spriteOffset": "{0,0}",
+                                    "spriteSourceSize": f"{{{rect[2]},{rect[3]}}}"}
+        else:
+            data["frames"][name] = {"frame": f"{{{{{rect[0]},{rect[1]}}},{{{rect[2]},{rect[3]}}}}}",
+                                    "offset": "{0,0}", "rotated": False,
+                                    "sourceColorRect": f"{{{{0,0}},{{{rect[2]},{rect[3]}}}}}",
+                                    "sourceSize": f"{{{rect[2]},{rect[3]}}}"}
+    with open(path, "wb") as f:
+        plistlib.dump(data, f)
+
+
+def action(name, frames, events="", data=None):
+    data = data or [("attackType", "x"), ("attackValue", "100"), ("attackRangeX", "10"),
+                    ("attackRangeY", "10"), ("cd", "5")]
+    d = "".join(f'<p type="{k}">{v}</p>' for k, v in data)
+    f = "".join(f"<f>{x}</f>" for x in frames)
+    return f'<action name="{name}"><data>{d}</data><frame>{f}{events}</frame></action>'
+
+
+def hero_xml(hero, n_actions=13, extra=None):
+    acts = []
+    for i, name in enumerate(L.HERO_ACTION_NAMES[:n_actions]):
+        acts.append(action(name, [f"{hero}_{name}_01"], (extra or {}).get(name, "")))
+    return '<?xml version="1.0" encoding="utf-8"?><unit>' + "".join(acts) + "</unit>"
+
+
+class LintFixture(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.res = self.tmp / "Resources"
+        (self.res / "Unit" / "Mon").mkdir(parents=True)
+        (self.res / "Unit" / "Projectile").mkdir(parents=True)
+        (self.res / "Audio" / "Effect").mkdir(parents=True)
+        (self.res / "Audio" / "list.xml").write_text("<list></list>")
+        L._plist_cached.cache_clear()
+        L.global_frame_owners.cache_clear()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def make_hero(self, hero, n_actions=13, extra=None, frames=None, sheet_name=None):
+        d = self.res / "Unit" / "Ninja" / hero
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"{hero}.xml").write_text(hero_xml(hero, n_actions, extra))
+        names = frames if frames is not None else [f"{hero}_{n}_01" for n in L.HERO_ACTION_NAMES]
+        write_sheet(d / f"{sheet_name or hero}.plist", {n: (0, 0, 4, 4) for n in names})
+
+    def lint(self, hero):
+        rep = L.Report()
+        L.Linter(self.res, check_registry=False)._lint_hero(hero, rep)
+        return {i.code for i in rep.issues if i.severity == "error"}, rep
+
+
+class XmlLayoutTest(LintFixture):
+    def test_clean_hero_has_no_errors(self):
+        self.make_hero("Good")
+        errors, rep = self.lint("Good")
+        self.assertEqual(errors, set(), [i.fmt() for i in rep.issues])
+
+    def test_too_few_actions_is_a_force_close(self):
+        self.make_hero("Short", n_actions=12)
+        self.assertIn("action-count", self.lint("Short")[0])
+
+    def test_event_without_attribute_is_a_null_deref(self):
+        self.make_hero("NoAttr", extra={"skill01": "<e>Audio/x.ogg</e>"})
+        self.assertIn("xml-attr", self.lint("NoAttr")[0])
+
+    def test_missing_xml(self):
+        self.assertIn("xml-missing", self.lint("Ghost")[0])
+
+
+class FrameTest(LintFixture):
+    def test_missing_skill_frames_blink(self):
+        frames = [f"Blink_{n}_01" for n in L.HERO_ACTION_NAMES if n != "skill03"]
+        self.make_hero("Blink", frames=frames)
+        errors, _ = self.lint("Blink")
+        self.assertIn("frame-missing", errors)
+        self.assertIn("action-empty", errors)
+
+    def test_sheet_with_off_pattern_name_is_never_loaded(self):
+        # Frames exist, but in Off_Skill1.plist which LoadLayer never loads.
+        self.make_hero("Off", frames=["Off_Idle_01"])
+        d = self.res / "Unit" / "Ninja" / "Off"
+        write_sheet(d / "Off_Skill1.plist", {f"Off_{n}_01": (0, 0, 4, 4) for n in L.HERO_ACTION_NAMES[1:]})
+        errors, rep = self.lint("Off")
+        self.assertIn("action-empty", errors)
+        self.assertIn("sheet-unloaded", {i.code for i in rep.issues})
+
+    def test_shard_gap_stops_loader(self):
+        self.make_hero("Gap", frames=["Gap_Idle_01"])
+        d = self.res / "Unit" / "Ninja" / "Gap"
+        write_sheet(d / "Gap_3.plist", {f"Gap_{n}_01": (0, 0, 4, 4) for n in L.HERO_ACTION_NAMES[1:]})
+        self.assertIn("action-empty", self.lint("Gap")[0])
+
+    def test_oversized_texture(self):
+        self.make_hero("Huge")
+        d = self.res / "Unit" / "Ninja" / "Huge"
+        write_sheet(d / "Huge.plist", {f"Huge_{n}_01": (0, 0, 4, 4) for n in L.HERO_ACTION_NAMES}, size=(2049, 8))
+        self.assertIn("texture-size", self.lint("Huge")[0])
+
+    def test_format3_without_anchor(self):
+        self.make_hero("Fmt3")
+        d = self.res / "Unit" / "Ninja" / "Fmt3"
+        write_sheet(d / "Fmt3.plist", {f"Fmt3_{n}_01": (0, 0, 4, 4) for n in L.HERO_ACTION_NAMES}, fmt=3)
+        self.assertIn("plist-format", self.lint("Fmt3")[0])
+
+    def test_frame_outside_png(self):
+        self.make_hero("Edge")
+        d = self.res / "Unit" / "Ninja" / "Edge"
+        frames = {f"Edge_{n}_01": (0, 0, 4, 4) for n in L.HERO_ACTION_NAMES}
+        frames["Edge_Idle_01"] = (60, 60, 10, 10)
+        write_sheet(d / "Edge.plist", frames)
+        self.assertIn("frame-bounds", self.lint("Edge")[0])
+
+
+class EntityTest(LintFixture):
+    def test_missing_mon_xml(self):
+        self.make_hero("Summoner", extra={"skill01": '<e type="setMon">NoSuchMon</e>'})
+        self.assertIn("mon-missing", self.lint("Summoner")[0])
+
+    def test_mon_frames_must_be_loaded_with_the_hero(self):
+        mon = ['<action name="%s"><data></data><frame><f>Pet_Walk_01</f></frame></action>' % n
+               for n in L.HERO_ACTION_NAMES[:8]]
+        (self.res / "Unit" / "Mon" / "Pet.xml").write_text("<unit>" + "".join(mon) + "</unit>")
+        self.make_hero("Owner", extra={"skill01": '<e type="setMon">Pet</e>'})
+        self.assertIn("mon-frame-missing", self.lint("Owner")[0])
+
+
+class AudioTest(LintFixture):
+    def test_case_mismatch_is_silent_on_android(self):
+        (self.res / "Audio" / "Effect" / "slash1.ogg").write_bytes(b"OggS" + b"\0" * 20)
+        self.make_hero("Loud", extra={"skill01": '<e type="setSound">Audio/Effect/Slash1.ogg</e>'})
+        self.assertIn("sound-case", self.lint("Loud")[0])
+
+    def test_fake_ogg_is_flagged(self):
+        (self.res / "Audio" / "Effect" / "fake.ogg").write_bytes(b"ID3" + b"\0" * 20)
+        self.make_hero("Fake", extra={"skill01": '<e type="setSound">Audio/Effect/fake.ogg</e>'})
+        _, rep = self.lint("Fake")
+        self.assertIn("sound-format", {i.code for i in rep.issues})
+
+    def test_random_sound_reuses_folder(self):
+        act = L.Action(0, "Idle", [], [], [("setRandomSound", "Audio/A/x.ogg,y.ogg")], True)
+        self.assertEqual(L.sound_refs(act), ["Audio/A/x.ogg", "Audio/A/y.ogg"])
+
+
+class AllowlistTest(unittest.TestCase):
+    def test_match_filters_by_message(self):
+        allow = [{"hero": "Kidomaru", "code": "frame-bounds", "match": "Skill04_013"}]
+        self.assertTrue(L.is_allowed(L.Issue("Kidomaru", "frame-bounds", "error", "x Skill04_013"), allow))
+        self.assertFalse(L.is_allowed(L.Issue("Kidomaru", "frame-bounds", "error", "other"), allow))
+
+
+class LoaderMirrorTest(unittest.TestCase):
+    """PRELOAD_EXTRAS must stay in sync with LoadLayer::perloadCharIMG."""
+
+    def test_every_loadlayer_branch_is_mirrored(self):
+        src = (L.CLASSES_DIR / "LoadLayer.cpp").read_text()
+        body = src[src.index("void LoadLayer::perloadCharIMG"):src.index("void LoadLayer::unloadCharIMG")]
+        names = set(re.findall(r"name == HeroEnum::(\w+)", body))
+        self.assertTrue(names)
+        self.assertEqual(sorted(names - set(L.PRELOAD_EXTRAS)), [],
+                         "LoadLayer has preload branches missing from narsen_lint.PRELOAD_EXTRAS")
+
+
+class RepoTest(unittest.TestCase):
+    """The shipped Resources pass the gate used by `narsen build`."""
+
+    def test_repo_has_no_errors(self):
+        import io
+        from contextlib import redirect_stdout
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = L.run(None, quiet_warnings=True)
+        self.assertEqual(rc, 0, buf.getvalue()[-3000:])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1052,6 +1052,9 @@ def _dilate_touches(ys: np.ndarray, xs: np.ndarray, target: np.ndarray) -> bool:
     return False
 
 
+AVATAR_EYE_Y = 34.0  # AGENTS.md §2.B: eyes at y~34 (Naruto SoT)
+
+
 def build_avatar(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Image.Image:
     """Build 100x88 UI avatar precisely aligned to HudLayer status bar circle at (53.5, 53.5)."""
     cw, ch = SPEC_SIZES["avatar"]
@@ -1088,7 +1091,7 @@ def build_avatar(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Ima
     scaled = tight.resize((scaled_w, scaled_h), Image.Resampling.LANCZOS)
 
     paste_x = int(round(cx_arc - fcx * scale))
-    paste_y = int(round(40.0 - eye_y * scale))
+    paste_y = int(round(AVATAR_EYE_Y - eye_y * scale))
 
     hero_layer = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     hero_layer.paste(scaled, (paste_x, paste_y), scaled)

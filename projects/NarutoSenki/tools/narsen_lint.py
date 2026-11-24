@@ -1,0 +1,1032 @@
+#!/usr/bin/env python3
+"""
+Strict character linter for Naruto Senki.
+
+Mirrors what the engine actually does at runtime so problems show up offline
+instead of as "skill without visuals", force closes, blinking or invisible
+characters on the device (release builds strip CCLOG/CCAssert):
+
+* sheet set  = exactly what LoadLayer::perloadCharIMG loads (shard gap stop,
+               _Skill/_Skill2/_Skill_2 naming, transform/summon branches)
+* XML        = positional action layout read by Hero::setID / Monster::setID
+* frames     = exact-case lookup in the loaded sheet set
+* Mon/Bullet = Unit/Mon|Projectile/{name}.xml and their frames
+* audio      = case-exact existence (Android is case-sensitive) + magic bytes
+* textures   = <= 2048, plist metadata sane, frame rects inside the PNG
+* registry   = Provider / HeroEnum / CharacterRegistry / Lua lists
+
+Used by `narsen check`; importable for tests (no third-party dependencies).
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import os
+import plistlib
+import re
+import struct
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+
+try:
+    import tomllib  # py3.11+
+except ImportError:  # pragma: no cover
+    tomllib = None
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+RESOURCES_DIR = PROJECT_ROOT / "Resources"
+CLASSES_DIR = PROJECT_ROOT / "Classes"
+LUA_DIR = PROJECT_ROOT / "lua"
+ALLOWLIST_PATH = Path(__file__).resolve().parent / "lint_allowlist.toml"
+
+MAX_TEXTURE = 2048
+MIN_HERO_ACTIONS = 13
+MIN_ENTITY_ACTIONS = 8
+HERO_ACTION_NAMES = ["Idle", "Walk", "Hurt", "AirHurt", "KnockDown", "Float", "Dead", "nAttack",
+                     "skill01", "skill02", "skill03", "skill04", "skill05"]
+DATA_KEYS = ["attackType", "attackValue", "attackRangeX", "attackRangeY", "cd", "combatPoint"]
+UNIT_FOLDERS = ["Ninja", "Kuchiyose", "Kugutsu", "Guardian"]
+
+# Event keys handled in CharacterBase::createAnimation (CharacterBase.cpp ~1022-1230).
+# Anything else is silently ignored by the engine.
+KNOWN_EVENTS = {
+    "setDelay", "setAttackBox", "setSound", "setDSound", "setRandomSound", "setMove",
+    "setSkillEffect", "setJump", "setCharge", "setChargeM", "setChargeB", "setChargeMB",
+    "setSlideL", "setClone", "setMon", "setDMon", "setFont", "setBuff", "setCommand",
+    "setDetonation", "setBullet", "setMonAttack", "setTrap", "setActionResume",
+    "setActionResume2", "setShadow", "setTransform", "setOugis", "stopJump", "stopFall",
+    "setFlipped",
+}
+
+# Sheets every battle keeps resident (GameLayer / HudLayer / LoadLayer).
+GLOBAL_SHEETS = [
+    "Effects/SkillEffect.plist", "Effects/DamageEffect.plist", "Effects/Shadows.plist",
+    "UI.plist", "UI/hpBar/hpBar.plist", "UI/hpBar/flogBar.plist",
+]
+
+# Extra sheets LoadLayer::perloadCharIMG loads for a hero (mirror of its name branches).
+#   ("plist", path)         -> addSprites(path)
+#   ("char", name)          -> toggleCharSheets(name)  (main, _Skill, shards, _Skill2)
+#   ("shards", name, suffix, folder) -> toggleAtlasShards(name, suffix, folder)
+# tests/test_narsen_lint.py checks every HeroEnum branch in LoadLayer.cpp is listed here.
+def _ninja(n):
+    return ("plist", f"Unit/Ninja/{n}/{n}.plist")
+
+
+def _kugutsu(n):
+    return ("plist", f"Unit/Kugutsu/{n}/{n}.plist")
+
+
+def _kuchiyose(n):
+    return ("plist", f"Unit/Kuchiyose/{n}/{n}.plist")
+
+
+PRELOAD_EXTRAS: dict[str, list[tuple]] = {
+    "Jiraiya": [_ninja("SageJiraiya")],
+    "Kankuro": [_kugutsu("Karasu"), _kugutsu("Sanshouuo"), _kugutsu("Saso")],
+    "Chiyo": [_kugutsu("Parents")],
+    "Kakuzu": [_kugutsu("MaskRaiton"), _kugutsu("MaskFuton"), _kugutsu("MaskKaton")],
+    "Naruto": [_ninja("RikudoNaruto"), _ninja("SageNaruto"), _kuchiyose("Kurama")],
+    "Lee": [_ninja("RockLee")],
+    "Tsunade": [_kuchiyose("Slug")],
+    "Kakashi": [_kuchiyose("DogWall")],
+    "MadaraMusou": [("plist", "Unit/Ninja/MadaraMusou/MadaraMusou1.plist")]
+                   + [("plist", f"Unit/Ninja/MadaraMusou/TengaiShinsei{i}.plist") for i in range(1, 8)],
+    "Deidara": [_kuchiyose("Centipede")],
+    "Pain": [_ninja("AnimalPath"), _ninja("AsuraPath"), _ninja("NarakaPath"), _ninja("Nagato")],
+    "ImmortalSasuke": [("char", "SasukeRinnegan")],
+    "Kiba": [_kuchiyose("Akamaru")],
+    "Sasori": [_kugutsu("ThirdKazekage")],
+    "Minato": [_ninja("MinatoHokage"), _ninja("MinatoEdoKcm"), ("shards", "MinatoEdoKcm", "", ""),
+               ("plist", "Unit/Ninja/MinatoEdoKcm/MinatoEdoKcm_Skill.plist"),
+               ("shards", "MinatoEdoKcm", "_Skill", "")],
+    "Guy": [("plist", "Unit/Ninja/Guy/MGRed.plist"), ("shards", "MGRed", "", "Guy"),
+            ("plist", "Unit/Ninja/Guy/MGRed_Skill.plist"), ("shards", "MGRed_Skill", "", "Guy")],
+    "MadaraUchiha": [("shards", "MadaraUchiha", "_Skill", ""), _ninja("MadaraSixPaths"),
+                     ("plist", "Unit/Ninja/MadaraSixPaths/MadaraSixPaths_Skill.plist"),
+                     ("shards", "MadaraSixPaths", "_Skill", "")],
+    "ObitoUnmask": [("char", "ObitoRikudou")],
+    "Hashirama": [("char", "SageHashirama")],
+    "Danzo": [("char", "DanzoAwakened")],
+    "Fu": [("char", "Torune")],
+}
+PRELOAD_EXTRAS["MinatoHokage"] = PRELOAD_EXTRAS["Minato"]
+PRELOAD_EXTRAS["HokageMinato"] = PRELOAD_EXTRAS["Minato"]
+
+# Sheets holding UI art for original heroes (frames named {Hero}_avatar.png etc.).
+UI_ATLASES = ["UI.plist", "Select.plist", "Record.plist", "Record2.plist", "Report.plist",
+              "Result.plist", "Ougis.plist", "Ougis2.plist"]
+
+# (label, loose path template, frame name template, accepted sizes or None)
+UI_ASSETS = [
+    ("avatar", "UI/{h}_avatar.png", "{h}_avatar.png", [(100, 88)]),
+    ("CutIn", "Ougis/{h}_CutIn.png", "{h}_CutIn.png", [(200, 200), (226, 236)]),
+    ("full", "Record/{h}_full.png", "{h}_full.png", [(232, 205), (234, 229)]),
+    ("select", "Select/{h}_select.png", "{h}_select.png", [(35, 65)]),
+    ("half", "Select/{h}_half.png", "{h}_half.png", None),
+    ("font", "Select/{h}_font.png", "{h}_font.png", None),
+    ("small", "Result/{h}_small.png", "{h}_small.png", [(32, 26)]),
+    ("rp", "Report/{h}_rp.png", "{h}_rp.png", [(34, 34)]),
+]
+FORM_UI_ASSETS = {"avatar", "CutIn"}
+
+# Effect.cpp buff animations: attackType -> (frame prefix, frame count). Every frame is
+# dereferenced, so they must live in the hero's own loaded sheets.
+BUFF_EFFECT_FRAMES = {
+    "hBuff": ("hBuff_Effect_", 3), "sBuff": ("sBuff_Effect_", 10), "hsBuff": ("hsBuff_Effect_", 12),
+    "tBuff": ("tBuff_Effect_", 12), "dcBuff": ("dcBuff_Effect_", 10), "jdBuff": ("jdBuff_Effect_", 8),
+    "bmBuff": ("bmBuff_Effect_", 8),
+}
+
+
+# ---------------------------------------------------------------- issues
+@dataclass
+class Issue:
+    hero: str
+    code: str
+    severity: str  # "error" | "warning"
+    message: str
+
+    def fmt(self) -> str:
+        tag = "NARSEN_ERR" if self.severity == "error" else "NARSEN_WARN"
+        return f"[{tag}] [{self.hero}] {self.code}: {self.message}"
+
+
+@dataclass
+class Report:
+    issues: list[Issue] = field(default_factory=list)
+    allowed: int = 0
+
+    def add(self, hero, code, severity, message):
+        if any(i.hero == hero and i.code == code and i.message == message for i in self.issues):
+            return
+        self.issues.append(Issue(hero, code, severity, message))
+
+    def errors(self, strict=False):
+        return [i for i in self.issues if i.severity == "error" or (strict and i.severity == "warning")]
+
+
+# ---------------------------------------------------------------- file helpers
+class CaseIndex:
+    """Case-exact existence checks. macOS is case-insensitive but Android
+    assets are not, so Path.exists() alone hides real bugs."""
+
+    def __init__(self, root: Path):
+        self.root = root
+        self._dirs: dict[Path, set[str]] = {}
+
+    def _list(self, d: Path) -> set[str]:
+        if d not in self._dirs:
+            try:
+                self._dirs[d] = set(os.listdir(d))
+            except OSError:
+                self._dirs[d] = set()
+        return self._dirs[d]
+
+    def exists(self, rel: str) -> bool:
+        parts = [p for p in rel.replace("\\", "/").split("/") if p]
+        cur = self.root
+        for p in parts:
+            if p not in self._list(cur):
+                return False
+            cur = cur / p
+        return True
+
+    def case_variant(self, rel: str) -> str | None:
+        """Return the on-disk spelling if rel exists only with a different case."""
+        parts = [p for p in rel.replace("\\", "/").split("/") if p]
+        cur = self.root
+        out = []
+        for p in parts:
+            names = self._list(cur)
+            if p in names:
+                hit = p
+            else:
+                low = {n.lower(): n for n in names}
+                hit = low.get(p.lower())
+                if hit is None:
+                    return None
+            out.append(hit)
+            cur = cur / hit
+        return "/".join(out)
+
+
+def png_size(path: Path) -> tuple[int, int] | None:
+    try:
+        with open(path, "rb") as f:
+            head = f.read(24)
+    except OSError:
+        return None
+    if head[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    w, h = struct.unpack(">II", head[16:24])
+    return w, h
+
+
+def audio_kind(path: Path) -> str:
+    try:
+        with open(path, "rb") as f:
+            head = f.read(12)
+    except OSError:
+        return "missing"
+    if head[:4] == b"OggS":
+        return "ogg"
+    if head[:3] == b"ID3" or (len(head) > 1 and head[0] == 0xFF and (head[1] & 0xE0) == 0xE0):
+        return "mp3"
+    if head[:4] == b"RIFF":
+        return "wav"
+    if head[4:8] == b"ftyp":
+        return "m4a"
+    return "unknown"
+
+
+def load_plist(path: Path) -> dict | None:
+    try:
+        content = path.read_bytes()
+    except OSError:
+        return None
+    try:
+        if b"<?xml" not in content[:60] and content[:6] != b"bplist":
+            content = (b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" '
+                       b'"http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n' + content)
+        return plistlib.load(io.BytesIO(content))
+    except Exception:
+        return None
+
+
+@lru_cache(maxsize=None)
+def _plist_cached(path_str: str):
+    return load_plist(Path(path_str))
+
+
+def parse_nums(s) -> list[float]:
+    return [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", str(s))]
+
+
+def frame_rect(fd: dict) -> tuple[float, float, float, float] | None:
+    for key in ("frame", "textureRect"):
+        if key in fd:
+            n = parse_nums(fd[key])
+            if len(n) == 4:
+                return n[0], n[1], n[2], n[3]
+    if all(k in fd for k in ("x", "y", "width", "height")):
+        return float(fd["x"]), float(fd["y"]), float(fd["width"]), float(fd["height"])
+    return None
+
+
+def norm_frame(name: str) -> str:
+    name = name.strip()
+    return name[:-4] if name.endswith(".png") else name
+
+
+# ---------------------------------------------------------------- source parsing (C++/Lua registries)
+def _read(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+
+
+@lru_cache(maxsize=None)
+def hero_enum() -> dict[str, str]:
+    text = _read(CLASSES_DIR / "Enums" / "HeroEnum.h")
+    return {m: m for m in re.findall(r"mk_const\((\w+)\)", text)}
+
+
+def _resolve_names(expr: str) -> list[str]:
+    names = re.findall(r'"([^"]+)"', expr)
+    names += re.findall(r"HeroEnum::(\w+)", expr)
+    return names
+
+
+@lru_cache(maxsize=None)
+def transform_map() -> dict[str, str]:
+    text = _read(CLASSES_DIR / "Data" / "CharacterRegistry.h")
+    m = re.search(r"getTransformTarget\([^)]*\)\s*\{(.*?)\n\t\}", text, re.S)
+    out = {}
+    if m:
+        for cond, target in re.findall(r"if\s*\((.*?)\)\s*return\s+HeroEnum::(\w+);", m.group(1), re.S):
+            for src in _resolve_names(cond):
+                out[src] = target
+    return out
+
+
+@lru_cache(maxsize=None)
+def custom_heroes_cpp() -> list[str]:
+    text = _read(CLASSES_DIR / "Data" / "CharacterRegistry.h")
+    m = re.search(r"kCustomHeroes\s*=\s*\{(.*?)\};", text, re.S)
+    return re.findall(r'\{"([^"]+)",\s*(?:true|false)\}', m.group(1)) if m else []
+
+
+@lru_cache(maxsize=None)
+def provider_names() -> set[str]:
+    text = _read(CLASSES_DIR / "Core" / "Provider.hpp")
+    m = re.search(r"static Hero \*create\(.*?\n\t\}", text, re.S)
+    body = m.group(0) if m else text
+    names = set(re.findall(r'is\("([^"]+)"\)', body))
+    for a, b in re.findall(r'is_or\("([^"]+)",\s*"([^"]+)"\)', body):
+        names.update((a, b))
+    names.update(re.findall(r'name == "([^"]+)"', body))
+    return names
+
+
+@lru_cache(maxsize=None)
+def hero_list_cpp() -> set[str]:
+    text = _read(CLASSES_DIR / "Data" / "UnitDefines.h")
+    m = re.search(r"kHeroList\[\]\s*=\s*\{(.*?)\};", text, re.S)
+    body = m.group(1) if m else ""
+    body = re.sub(r"//[^\n]*", "", body)
+    return set(_resolve_names(body))
+
+
+@lru_cache(maxsize=None)
+def select_heroes_lua() -> list[str]:
+    text = _read(LUA_DIR / "class" / "basic.lua")
+    m = re.search(r"ns\.CharactersLayout\s*=\s*\{(.*?)\n\}", text, re.S)
+    body = re.sub(r"--[^\n]*", "", m.group(1)) if m else ""
+    return re.findall(r"'([^']+)'", body)
+
+
+@lru_cache(maxsize=None)
+def custom_heroes_lua() -> list[str]:
+    text = _read(LUA_DIR / "utils" / "utils.lua")
+    m = re.search(r"registerCustomHeroUISprites\(\).*?local heroes\s*=\s*\{(.*?)\}", text, re.S)
+    return re.findall(r"'([^']+)'", m.group(1)) if m else []
+
+
+@lru_cache(maxsize=None)
+def setmon_behaviours() -> set[str]:
+    """Mon behaviour keys CharacterBase::setMon handles; anything else falls to doAI()
+    (the Mon walks/idles forever: 'effect never disappears')."""
+    text = _read(CLASSES_DIR / "CharacterBase.cpp")
+    m = re.search(r"void CharacterBase::setMon\(.*?\n\}", text, re.S)
+    body = m.group(0) if m else ""
+    out = set(re.findall(r'monName == "([^"]+)"', body))
+    for enum, const in re.findall(r"monName == (\w+)::(\w+)", body):
+        out.add(const)
+    return out
+
+
+def mon_behaviour(acts) -> str | None:
+    if not acts:
+        return None
+    for k, v in acts[0].data:
+        if k == "behaviour" and v:
+            return v
+    return None
+
+
+@lru_cache(maxsize=None)
+def special_traps() -> set[str]:
+    """setTrap names handled in C++ without a Unit/Mon XML (CharacterBase::setTrap)."""
+    return set(re.findall(r'trapName == "([^"]+)"', _read(CLASSES_DIR / "CharacterBase.cpp")))
+
+
+def base_chain(hero: str) -> list[str]:
+    """Hero followed by every form that transforms into it (its ancestors)."""
+    inverse: dict[str, list[str]] = {}
+    for src, dst in transform_map().items():
+        inverse.setdefault(dst, []).append(src)
+    seen, stack = [], [hero]
+    while stack:
+        h = stack.pop()
+        if h in seen:
+            continue
+        seen.append(h)
+        stack.extend(inverse.get(h, []))
+    return seen
+
+
+def extras_owner_map() -> dict[str, list[str]]:
+    """unit name -> heroes whose PRELOAD_EXTRAS load that unit's sheets."""
+    out: dict[str, list[str]] = {}
+    for owner, extras in PRELOAD_EXTRAS.items():
+        for e in extras:
+            if e[0] == "char":
+                unit = e[1]
+            elif e[0] == "plist":
+                unit = Path(e[1]).parent.name
+            else:
+                unit = e[3] or e[1]
+            if unit != owner:
+                out.setdefault(unit, []).append(owner)
+    return out
+
+
+def resident_with(hero: str) -> list[str]:
+    """hero + every unit whose preload is active whenever hero is on screen."""
+    owners = extras_owner_map()
+    seen, stack = [], [hero]
+    while stack:
+        h = stack.pop()
+        if h in seen:
+            continue
+        seen.append(h)
+        stack.extend(base_chain(h)[1:])
+        stack.extend(owners.get(h, []))
+    return seen
+
+
+@lru_cache(maxsize=None)
+def reachable_units() -> set[str]:
+    """Units the game can actually spawn as heroes: select roster, random COM
+    pool, transform closure and LoadLayer-preloaded forms."""
+    out = set(select_heroes_lua()) | hero_list_cpp()
+    # units spawned by name from game-mode code (Training dummies, Musou boss, ...)
+    for f in (CLASSES_DIR / "GameMode").rglob("*.h*"):
+        out.update(re.findall(r'"([A-Z][A-Za-z0-9&]+)"', _read(f)))
+    out.discard("None")
+    tmap = transform_map()
+    changed = True
+    while changed:
+        changed = False
+        for src, dst in tmap.items():
+            if src in out and dst not in out:
+                out.add(dst)
+                changed = True
+    for unit, owners in extras_owner_map().items():
+        if any(o in out for o in owners):
+            out.add(unit)
+    return out
+
+
+# ---------------------------------------------------------------- loader mirror
+class Loader:
+    def __init__(self, resources: Path = RESOURCES_DIR):
+        self.res = resources
+        self.case = CaseIndex(resources)
+
+    def _shards(self, name, suffix, folder=""):
+        folder = folder or name
+        out = []
+        for i in range(2, 61):
+            rel = f"Unit/Ninja/{folder}/{name}{suffix}_{i}.plist"
+            if not self.case.exists(rel):
+                break
+            out.append(rel)
+        return out
+
+    def _skill2(self, name):
+        out = [rel for rel in (f"Unit/Ninja/{name}/{name}_Skill2.plist", f"Unit/Ninja/{name}/{name}_Skill_2.plist")
+               if self.case.exists(rel)]
+        return out + self._shards(name, "_Skill2") + self._shards(name, "_Skill_2")
+
+    def char_sheets(self, name) -> list[str]:
+        out = [rel for rel in (f"Unit/Ninja/{name}/{name}.plist", f"Unit/Ninja/{name}/{name}_Skill.plist")
+               if self.case.exists(rel)]
+        return out + self._shards(name, "") + self._shards(name, "_Skill") + self._skill2(name)
+
+    def preload(self, name) -> list[str]:
+        """Sheets LoadLayer::perloadCharIMG(name) loads (missing files included, so they get reported)."""
+        out = []
+        if self.case.exists(f"Unit/Ninja/{name}/{name}_Skill.plist"):
+            out.append(f"Unit/Ninja/{name}/{name}_Skill.plist")
+        out.append(f"Unit/Ninja/{name}/{name}.plist")
+        out += self._shards(name, "") + self._shards(name, "_Skill") + self._skill2(name)
+        for extra in PRELOAD_EXTRAS.get(name, []):
+            if extra[0] == "plist":
+                out.append(extra[1])
+            elif extra[0] == "char":
+                out += self.char_sheets(extra[1])
+            elif extra[0] == "shards":
+                out += self._shards(extra[1], extra[2], extra[3])
+        return out
+
+    def sheets_for(self, hero) -> list[str]:
+        """Sheets resident when `hero` is on screen: its own preload plus the
+        preload of every base form that transforms into it and of every hero
+        whose LoadLayer branch preloads it (Pain -> AsuraPath, ...)."""
+        out = []
+        for h in resident_with(hero):
+            folder_hero = h
+            if self.case.exists(f"Unit/Ninja/{folder_hero}/{folder_hero}.xml"):
+                out += self.preload(folder_hero)
+        if not out:
+            # Kuchiyose/Kugutsu/Guardian units: their own plist only
+            for folder in UNIT_FOLDERS[1:]:
+                rel = f"Unit/{folder}/{hero}/{hero}.plist"
+                if self.case.exists(rel):
+                    out.append(rel)
+        seen, uniq = set(), []
+        for s in out:
+            if s not in seen:
+                seen.add(s)
+                uniq.append(s)
+        return uniq
+
+    def frames_of(self, rel) -> dict:
+        data = _plist_cached(str(self.res / rel))
+        return (data or {}).get("frames", {}) if isinstance(data, dict) else {}
+
+    def frame_set(self, sheets) -> set[str]:
+        out = set()
+        for rel in sheets:
+            for name in self.frames_of(rel):
+                out.add(norm_frame(name))
+        return out
+
+
+@lru_cache(maxsize=None)
+def global_frame_owners(res_str: str) -> dict[str, set[str]]:
+    """frame name -> set of top-level owners (Unit/<kind>/<Owner>) defining it."""
+    res = Path(res_str)
+    owners: dict[str, set[str]] = {}
+    for pl in res.glob("Unit/*/*/*.plist"):
+        data = _plist_cached(str(pl))
+        if not isinstance(data, dict):
+            continue
+        owner = pl.parent.name
+        for name in data.get("frames", {}):
+            owners.setdefault(norm_frame(name), set()).add(owner)
+    return owners
+
+
+# ---------------------------------------------------------------- XML parsing (mirrors KTools::readXMLToArray)
+@dataclass
+class Action:
+    index: int
+    name: str
+    data: list[tuple[str, str]]
+    frames: list[str]
+    events: list[tuple[str, str]]  # (key, value)
+    has_frame_tag: bool
+
+
+def parse_unit_xml(path: Path, hero: str, report: Report, label: str) -> list[Action] | None:
+    try:
+        raw = path.read_bytes()
+    except OSError:
+        report.add(hero, "xml-missing", "error", f"{label} not found: {path.name}")
+        return None
+    if raw[:3] == b"\xef\xbb\xbf" or raw[:1].isspace():
+        report.add(hero, "xml-parse", "warning", f"{label} starts with BOM/whitespace before <?xml (tinyxml2 may reject it)")
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError as e:
+        report.add(hero, "xml-parse", "error", f"{label} parse error: {e}")
+        return None
+    actions = []
+    for idx, act in enumerate(list(root)):
+        data, frames, events, has_frame = [], [], [], False
+        for node in act:
+            if node.tag == "frame":
+                has_frame = True
+                for fe in node:
+                    if fe.tag == "f":
+                        frames.append(fe.text or "")
+                        continue
+                    if not fe.attrib:
+                        report.add(hero, "xml-attr", "error",
+                                   f"{label} action #{idx} '{act.get('name')}': <{fe.tag}> without attribute (NULL deref in KTools)")
+                        continue
+                    key = next(iter(fe.attrib.values()))
+                    events.append((key, (fe.text or "").strip()))
+            else:
+                if node.tag.lower() == "frame" or node.tag == "frames":
+                    report.add(hero, "xml-attr", "error",
+                               f"{label} action #{idx}: tag <{node.tag}> must be exactly <frame>")
+                for de in node:
+                    if not de.attrib:
+                        report.add(hero, "xml-attr", "error",
+                                   f"{label} action #{idx} '{act.get('name')}': data <{de.tag}> without attribute")
+                        continue
+                    data.append((next(iter(de.attrib.values())), (de.text or "").strip()))
+        actions.append(Action(idx, act.get("name") or act.tag, data, frames, events, has_frame))
+    return actions
+
+
+def check_data_layout(hero, label, act: Action, report: Report):
+    keys = [k for k, _ in act.data]
+    for pos, (got, want) in enumerate(zip(keys, DATA_KEYS)):
+        if got != want:
+            report.add(hero, "data-order", "warning",
+                       f"{label} '{act.name}': data slot {pos} is '{got}', engine reads '{want}' there (positional)")
+            return
+
+
+def sound_refs(act: Action) -> list[str]:
+    out = []
+    for key, val in act.events:
+        if key in ("setSound", "setDSound") and val:
+            out.append(val)
+        elif key == "setRandomSound" and val:
+            base = ""
+            for item in [x for x in val.split(",") if x]:
+                if "/" in item:
+                    base = item[: item.rfind("/") + 1]
+                    out.append(item)
+                else:
+                    out.append(base + item)
+    return out
+
+
+# ---------------------------------------------------------------- allowlist
+def load_allowlist(path: Path = ALLOWLIST_PATH) -> list[dict]:
+    if not path.exists() or tomllib is None:
+        return []
+    with open(path, "rb") as f:
+        return tomllib.load(f).get("allow", [])
+
+
+def is_allowed(issue: Issue, allow: list[dict]) -> bool:
+    for a in allow:
+        if a.get("hero") not in (issue.hero, "*"):
+            continue
+        if a.get("code") != issue.code:
+            continue
+        needle = a.get("match")
+        if needle and needle not in issue.message:
+            continue
+        return True
+    return False
+
+
+# ---------------------------------------------------------------- per-hero checks
+class Linter:
+    def __init__(self, resources: Path = RESOURCES_DIR, check_registry: bool = True):
+        self.res = resources
+        self.loader = Loader(resources)
+        self.check_registry = check_registry
+        self._entity_cache: dict[tuple, list[Action] | None] = {}
+
+    # -- helpers
+    def kind(self, hero) -> str:
+        if hero in select_heroes_lua():
+            return "select"
+        if hero in transform_map().values():
+            return "form"
+        return "internal"
+
+    def ui_frames(self) -> set[str]:
+        if not hasattr(self, "_ui_frames"):
+            self._ui_frames = self.loader.frame_set(UI_ATLASES)
+        return self._ui_frames
+
+    def _entity(self, folder, name, hero, report):
+        key = (folder, name)
+        if key not in self._entity_cache:
+            path = self.res / "Unit" / folder / f"{name}.xml"
+            if not self.loader.case.exists(f"Unit/{folder}/{name}.xml"):
+                self._entity_cache[key] = None
+            else:
+                sub = Report()
+                self._entity_cache[key] = parse_unit_xml(path, hero, sub, f"{folder}/{name}.xml")
+                self._entity_cache[key + ("issues",)] = sub.issues
+        return self._entity_cache[key]
+
+    # -- main
+    def lint_hero(self, hero: str, report: Report):
+        """Errors of units the game never spawns (old variants such as Jugo2)
+        are reported as warnings tagged 'unreachable'."""
+        sub = Report()
+        self._lint_hero(hero, sub)
+        unreachable = hero not in reachable_units()
+        for i in sub.issues:
+            if unreachable and i.severity == "error":
+                i.severity = "warning"
+                i.message = "(unreachable unit) " + i.message
+            report.issues.append(i)
+
+    def _lint_hero(self, hero: str, report: Report):
+        rel_xml = None
+        for folder in UNIT_FOLDERS:
+            if self.loader.case.exists(f"Unit/{folder}/{hero}/{hero}.xml"):
+                rel_xml = f"Unit/{folder}/{hero}/{hero}.xml"
+                break
+        if rel_xml is None:
+            report.add(hero, "xml-missing", "error",
+                       f"no Unit/{{Ninja,Kuchiyose,Kugutsu,Guardian}}/{hero}/{hero}.xml (exact case) — Hero::setID returns early, unit invisible")
+            return
+        actions = parse_unit_xml(self.res / rel_xml, hero, report, f"{hero}.xml")
+        if actions is None:
+            return
+        is_ninja = rel_xml.startswith("Unit/Ninja/")
+        need = MIN_HERO_ACTIONS if is_ninja else MIN_ENTITY_ACTIONS
+        if len(actions) < need:
+            report.add(hero, "action-count", "error",
+                       f"{len(actions)} actions, engine needs >= {need} ({', '.join(HERO_ACTION_NAMES[:need])}); "
+                       f"missing slots read out of bounds (now padded empty -> no animation)")
+        for a in actions[:need]:
+            if not a.has_frame_tag:
+                report.add(hero, "action-frame", "warning", f"action #{a.index} '{a.name}' has no <frame> element")
+            check_data_layout(hero, f"{hero}.xml", a, report)
+        for i, a in enumerate(actions[:len(HERO_ACTION_NAMES)]):
+            expect = HERO_ACTION_NAMES[i]
+            if a.name and a.name.lower() != expect.lower():
+                report.add(hero, "action-order", "warning",
+                           f"action #{i} is named '{a.name}', engine treats slot {i} as {expect}")
+
+        sheets = self.loader.sheets_for(hero) if is_ninja else self.loader.sheets_for(hero)
+        self.lint_sheets(hero, sheets, report, own_folder=Path(rel_xml).parent)
+        available = self.loader.frame_set(sheets) | self.loader.frame_set(GLOBAL_SHEETS)
+        owners = global_frame_owners(str(self.res))
+
+        for a in actions:
+            refs = [norm_frame(f) for f in a.frames if f.strip()]
+            missing = [f for f in refs if f not in available]
+            ws = [f for f in a.frames if f != f.strip()]
+            if ws:
+                report.add(hero, "frame-whitespace", "error",
+                           f"'{a.name}': frame names with surrounding whitespace never match: {ws[:3]}")
+            if missing:
+                foreign = [f for f in missing if f in owners]
+                absent = [f for f in missing if f not in owners]
+                if absent:
+                    report.add(hero, "frame-missing", "error",
+                               f"'{a.name}': {len(set(absent))} frame(s) exist in no sheet: {sorted(set(absent))[:5]}")
+                if foreign:
+                    who = sorted({o for f in foreign for o in owners[f]})
+                    report.add(hero, "frame-foreign", "warning",
+                               f"'{a.name}': {len(set(foreign))} frame(s) only in sheets this hero does not load "
+                               f"(owners: {who[:4]}); visible only if that unit is in the match: {sorted(set(foreign))[:4]}")
+            if refs and len(missing) == len(refs):
+                report.add(hero, "action-empty", "error",
+                           f"'{a.name}': none of its {len(refs)} frames resolve -> action runs instantly/null (blink or invisible)")
+            if a.index == 0 and not refs:
+                report.add(hero, "frame-missing", "error", "Idle has no frames -> unit not rendered")
+            buff = BUFF_EFFECT_FRAMES.get(dict(a.data).get("attackType", ""))
+            if buff and any(k == "setBuff" for k, _ in a.events):
+                need = [f"{buff[0]}{i:02d}" for i in range(1, buff[1] + 1)]
+                lack = [f for f in need if f not in available]
+                if lack:
+                    report.add(hero, "buff-frame-missing", "error",
+                               f"'{a.name}': buff effect frames missing from loaded sheets: {lack[:4]}")
+            # events
+            for key, val in a.events:
+                if key not in KNOWN_EVENTS:
+                    report.add(hero, "event-unknown", "warning", f"'{a.name}': event '{key}' is ignored by the engine")
+                elif key == "setTrap" and val in special_traps():
+                    pass
+                elif key in ("setMon", "setDMon", "setTrap") and val:
+                    self.lint_entity(hero, "Mon", val, available, report, a.name, key)
+                elif key == "setBullet" and val:
+                    self.lint_entity(hero, "Projectile", val, available, report, a.name, key)
+                elif key == "setTransform":
+                    if hero not in transform_map():
+                        report.add(hero, "transform-unregistered", "error",
+                                   f"'{a.name}': setTransform but CharacterRegistry::getTransformTarget has no entry for {hero}")
+            for snd in sound_refs(a):
+                self.lint_sound(hero, a.name, snd, report)
+            # stats sanity (skills only)
+            if a.index >= 7:
+                d = dict(a.data)
+                try:
+                    if int(float(d.get("attackValue", "0") or 0)) >= 100000:
+                        report.add(hero, "stat-sanity", "warning", f"'{a.name}': attackValue {d['attackValue']} looks like a cheat")
+                except ValueError:
+                    pass
+                if 8 <= a.index <= 12 and d.get("cd", "1").strip() in ("0", ""):
+                    report.add(hero, "stat-sanity", "warning", f"'{a.name}': cooldown 0")
+            if a.index == 0 and any(k == "setCounter" for k, _ in a.events):
+                report.add(hero, "stat-sanity", "warning", "Idle contains setCounter (mod-pack cheat loop)")
+
+        if self.check_registry and is_ninja:
+            self.lint_registry(hero, report)
+            self.lint_ui(hero, report)
+        if is_ninja and hero not in reachable_units():
+            report.add(hero, "unreachable", "warning",
+                       "not in select roster, kHeroList or any transform/preload chain: game never spawns it")
+
+    def lint_entity(self, hero, folder, name, available, report, action, key):
+        acts = self._entity(folder, name, hero, report)
+        if acts is None:
+            sev = "warning" if key == "setTrap" else "error"
+            report.add(hero, "mon-missing", sev,
+                       f"'{action}': {key} '{name}' but Unit/{folder}/{name}.xml does not exist (exact case)")
+            return
+        for iss in self._entity_cache.get((folder, name, "issues"), []):
+            report.add(hero, iss.code, iss.severity, iss.message)
+        if len(acts) < MIN_ENTITY_ACTIONS:
+            report.add(hero, "action-count", "error",
+                       f"Unit/{folder}/{name}.xml has {len(acts)} actions, needs {MIN_ENTITY_ACTIONS}")
+        if folder == "Mon" and key in ("setMon", "setDMon"):
+            beh = mon_behaviour(acts) or name
+            if beh not in setmon_behaviours():
+                report.add(hero, "mon-default-ai", "warning",
+                           f"'{action}': Mon '{name}' (behaviour '{beh}') has no setMon branch -> doAI(): "
+                           f"walks/idles until killed. Effects need <p type=\"behaviour\">Effect</p> (or an existing name)")
+        for a in acts:
+            for snd in sound_refs(a):
+                self.lint_sound(hero, f"{folder}/{name}", snd, report)
+        missing = sorted({norm_frame(f) for a in acts for f in a.frames if f.strip() and norm_frame(f) not in available})
+        if missing:
+            report.add(hero, "mon-frame-missing", "error",
+                       f"'{action}': {folder}/{name} frames not in sheets loaded for {hero}: {missing[:5]}")
+
+    def lint_sound(self, hero, action, snd, report):
+        rel = snd.replace("\\", "/").lstrip("/")
+        if not rel.startswith("Audio/"):
+            report.add(hero, "sound-missing", "error", f"'{action}': sound path '{snd}' is not under Audio/")
+            return
+        if self.loader.case.exists(rel):
+            kind = audio_kind(self.res / rel)
+            ext = Path(rel).suffix.lower().lstrip(".")
+            if kind != ext and not (kind == "unknown"):
+                report.add(hero, "sound-format", "warning", f"'{action}': {rel} is {kind} data with .{ext} extension")
+            return
+        variant = self.loader.case.case_variant(rel)
+        if variant:
+            report.add(hero, "sound-case", "error",
+                       f"'{action}': '{rel}' only exists as '{variant}' (works on macOS, silent on Android)")
+        else:
+            report.add(hero, "sound-missing", "error", f"'{action}': '{rel}' does not exist")
+
+    def lint_sheets(self, hero, sheets, report, own_folder: Path):
+        loaded = set(sheets)
+        for rel in sheets:
+            if not self.loader.case.exists(rel):
+                variant = self.loader.case.case_variant(rel)
+                if rel.endswith(f"/{hero}.plist") and own_folder.name == hero:
+                    if variant:
+                        report.add(hero, "plist-missing", "error", f"main sheet {rel} only exists as {variant} (force close on Android)")
+                    elif any((self.res / own_folder).glob("*.plist")):
+                        report.add(hero, "plist-missing", "error", f"main sheet {rel} missing (other plists exist but are named off-pattern)")
+                elif not rel.endswith(f"/{hero}.plist"):
+                    report.add(hero, "plist-missing", "error", f"preload sheet {rel} missing")
+                continue
+            data = _plist_cached(str(self.res / rel))
+            if not isinstance(data, dict):
+                report.add(hero, "plist-format", "error", f"{rel} is not a readable plist")
+                continue
+            meta = data.get("metadata", {}) or {}
+            fmt = meta.get("format", 0)
+            tex = meta.get("realTextureFileName") or meta.get("textureFileName") or Path(rel).with_suffix(".png").name
+            tex_rel = str(Path(rel).parent / tex)
+            if not self.loader.case.exists(tex_rel):
+                report.add(hero, "texture-missing", "error", f"{rel}: texture '{tex}' not found (exact case)")
+                continue
+            if tex_rel.endswith(".png"):
+                size = png_size(self.res / tex_rel)
+                if size and (size[0] > MAX_TEXTURE or size[1] > MAX_TEXTURE):
+                    report.add(hero, "texture-size", "error",
+                               f"{tex_rel} is {size[0]}x{size[1]} > {MAX_TEXTURE}: GPU refuses it, whole sheet invisible")
+                if size:
+                    out = []
+                    for fname, fd in data.get("frames", {}).items():
+                        if fmt == 3 and "anchor" not in fd:
+                            report.add(hero, "plist-format", "error",
+                                       f"{rel}: format 3 frame '{fname}' without 'anchor' -> engine offsets it by (-50,-50)")
+                            break
+                        r = frame_rect(fd)
+                        if not r:
+                            continue
+                        x, y, w, h = r
+                        rotated = fd.get("rotated") or fd.get("textureRotated")
+                        if rotated:
+                            w, h = h, w
+                        if x + w > size[0] + 0.5 or y + h > size[1] + 0.5:
+                            out.append(fname)
+                    if out:
+                        report.add(hero, "frame-bounds", "error", f"{rel}: {len(out)} frame rect(s) outside the PNG: {out[:3]}")
+        own_dir = self.res / own_folder
+        for pl in sorted(own_dir.glob("*.plist")):
+            rel = f"{own_folder.as_posix()}/{pl.name}"
+            if rel not in loaded and not _is_extra_sheet(rel):
+                report.add(hero, "sheet-unloaded", "warning",
+                           f"{pl.name} is never loaded by LoadLayer (name off-pattern or shard numbering gap)")
+
+    def lint_registry(self, hero, report):
+        kind = self.kind(hero)
+        if kind == "internal":
+            return
+        if hero not in provider_names():
+            report.add(hero, "registry", "error", "not in Core/Provider.hpp -> falls back to DefaultAI (COM stands still)")
+        if hero not in hero_enum():
+            report.add(hero, "registry", "warning", "no mk_const in Enums/HeroEnum.h")
+        if kind == "select" and hero not in hero_list_cpp():
+            report.add(hero, "registry", "warning", "not in Data/UnitDefines.h kHeroList (never a random COM)")
+
+    def lint_ui(self, hero, report):
+        kind = self.kind(hero)
+        if kind == "internal":
+            return
+        ui = self.ui_frames()
+        for label, loose, frame, sizes in UI_ASSETS:
+            if kind == "form" and label not in FORM_UI_ASSETS:
+                continue
+            rel = loose.format(h=hero)
+            fname = frame.format(h=hero)
+            if self.loader.case.exists(rel):
+                size = png_size(self.res / rel)
+                if size is None:
+                    report.add(hero, "ui-format", "error", f"{rel} is not a PNG")
+                    continue
+                w, h = size
+                if sizes and (w, h) not in sizes:
+                    report.add(hero, "ui-size", "error", f"{rel} is {w}x{h}, expected {' or '.join(f'{a}x{b}' for a, b in sizes)}")
+                if label == "half" and (h < 180 or h > 270 or w < 120):
+                    report.add(hero, "ui-size", "error", f"{rel} is {w}x{h}, expected height 180-270 and width >= 120")
+                if label == "font" and (h not in (58, 63) or w < 140):
+                    report.add(hero, "ui-size", "error", f"{rel} is {w}x{h}, expected height 58 (legacy 63) and width >= 140")
+            elif norm_frame(fname) not in ui:
+                sev = "error" if kind == "select" else "warning"
+                report.add(hero, "ui-missing", sev, f"no {label} art ({rel} or frame {fname} in UI atlases)")
+
+    # -- global checks
+    def lint_global(self, report: Report):
+        cpp, lua = custom_heroes_cpp(), custom_heroes_lua()
+        for h in sorted(set(cpp) - set(lua)):
+            report.add(h, "registry", "warning", "in CharacterRegistry::getCustomHeroes but not in lua/utils/utils.lua list")
+        for h in sorted(set(lua) - set(cpp)):
+            report.add(h, "registry", "warning", "in lua/utils/utils.lua list but not in CharacterRegistry::getCustomHeroes")
+        for h in select_heroes_lua():
+            if h == "None":
+                continue
+            if not self.loader.case.exists(f"Unit/Ninja/{h}/{h}.xml"):
+                report.add(h, "registry", "error", "listed in lua/class/basic.lua but Unit/Ninja/{h}/{h}.xml missing")
+        for src, dst in transform_map().items():
+            if not self.loader.case.exists(f"Unit/Ninja/{dst}/{dst}.xml"):
+                report.add(src, "transform-unregistered", "error", f"transform target {dst} has no Unit/Ninja/{dst}/{dst}.xml")
+        self.lint_audio_list(report)
+        self.lint_lua_api(report)
+
+    def lint_lua_api(self, report: Report):
+        """The engine is cocos2d-x 2.2 with tolua bindings: cocos2d-x 3 style calls
+        (cc.FileUtils:getInstance(), :isFileExist()) are nil and raise a LUA ERROR at runtime."""
+        bad = re.compile(r"\bcc\.[A-Z][a-z]\w*\s*:\s*\w+\(|:isFileExist\(")
+        for f in sorted(LUA_DIR.rglob("*.lua")):
+            for n, line in enumerate(_read(f).splitlines(), 1):
+                code = line.split("--", 1)[0]
+                if bad.search(code):
+                    report.add("Lua", "lua-api", "error",
+                               f"{f.relative_to(LUA_DIR)}:{n}: cocos2d-x 3 API not bound in this 2.x engine: {code.strip()[:80]}")
+
+    def lint_audio_list(self, report: Report):
+        path = self.res / "Audio" / "list.xml"
+        try:
+            root = ET.parse(path).getroot()
+        except (ET.ParseError, OSError) as e:
+            report.add("Audio", "audio-list", "error", f"Audio/list.xml unreadable: {e}")
+            return
+        for p in root.iter("path"):
+            rel = (p.text or "").strip().replace("\\", "/")
+            if rel and not self.loader.case.exists(rel):
+                variant = self.loader.case.case_variant(rel)
+                report.add(p.get("src", "Audio"), "audio-list", "error",
+                           f"Audio/list.xml entry '{rel}' " + (f"only exists as '{variant}'" if variant else "does not exist"))
+
+
+def _is_extra_sheet(rel: str) -> bool:
+    for extras in PRELOAD_EXTRAS.values():
+        for e in extras:
+            if e[0] == "plist" and e[1] == rel:
+                return True
+    return False
+
+
+# ---------------------------------------------------------------- entry points
+def all_heroes(resources: Path = RESOURCES_DIR) -> list[str]:
+    ninja = resources / "Unit" / "Ninja"
+    return sorted(d.name for d in ninja.iterdir() if d.is_dir() and (d / f"{d.name}.xml").exists())
+
+
+def run(heroes: list[str] | None, strict: bool = False, as_json: bool = False,
+        resources: Path = RESOURCES_DIR, use_allowlist: bool = True, quiet_warnings: bool = False) -> int:
+    linter = Linter(resources)
+    report = Report()
+    targets = heroes or all_heroes(resources)
+    for h in targets:
+        linter.lint_hero(h, report)
+    if not heroes:
+        linter.lint_global(report)
+    allow = load_allowlist() if use_allowlist else []
+    kept = []
+    for i in report.issues:
+        if allow and is_allowed(i, allow):
+            report.allowed += 1
+        else:
+            kept.append(i)
+    report.issues = kept
+    errors = report.errors(strict)
+    if as_json:
+        print(json.dumps({"heroes": targets, "strict": strict, "allowed": report.allowed,
+                          "issues": [i.__dict__ for i in report.issues]}, indent=1))
+    else:
+        for i in report.issues:
+            if i.severity == "warning" and quiet_warnings and not strict:
+                continue
+            print(i.fmt())
+        counts: dict[str, int] = {}
+        for i in report.issues:
+            counts[f"{i.severity}:{i.code}"] = counts.get(f"{i.severity}:{i.code}", 0) + 1
+        n_err = sum(1 for i in report.issues if i.severity == "error")
+        n_warn = len(report.issues) - n_err
+        print(f"[NARSEN] Checked {len(targets)} unit(s): {n_err} error(s), {n_warn} warning(s), "
+              f"{report.allowed} allowlisted" + (" [strict: warnings count as errors]" if strict else ""))
+        if counts:
+            print("[NARSEN] By code: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())))
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(description="Strict Naruto Senki character linter")
+    ap.add_argument("heroes", nargs="*")
+    ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--no-allowlist", action="store_true")
+    a = ap.parse_args()
+    raise SystemExit(run(a.heroes or None, a.strict, a.json, use_allowlist=not a.no_allowlist))

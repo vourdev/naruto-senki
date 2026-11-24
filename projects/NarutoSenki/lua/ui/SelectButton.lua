@@ -115,7 +115,7 @@ function SelectButton:click()
             if save.isVoice() then
                 audio.stopAllSounds()
                 local introPath = fmt('Audio/Intro/%s.ogg', self._charName)
-                if cc.FileUtils:getInstance():isFileExist(introPath) then
+                if tools.fileExists(introPath) then
                     audio.playSound(introPath)
                 end
             end

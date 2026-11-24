@@ -30,9 +30,10 @@ public:
 
 		if (animationArray->count() == 0)
 		{
-			CCLOG("ERROR: Bullet XML not found or empty: %s", filePath.c_str());
+			Diagnostics::logUnitError(name.c_str(), "Bullet XML not found or empty (Unit/Projectile)");
 			return;
 		}
+		normalizeActionArray(name, animationArray, kMinEntityActions);
 
 		CCArray *tmpAction = (CCArray *)(animationArray->objectAtIndex(0));
 		CCArray *tmpData = (CCArray *)(tmpAction->objectAtIndex(0));
@@ -42,9 +43,9 @@ public:
 		tmpAction = (CCArray *)(animationArray->objectAtIndex(7));
 		tmpData = (CCArray *)(tmpAction->objectAtIndex(0));
 
-		uint32_t tmpValue;
-		uint32_t tmpCD;
-		int tmpCombatPoint;
+		uint32_t tmpValue = 0;
+		uint32_t tmpCD = 0;
+		int tmpCombatPoint = 0;
 
 		readData(tmpData, _nAttackType, tmpValue, _nAttackRangeX, _nAttackRangeY, tmpCD, tmpCombatPoint);
 		setNAttackValue(tmpValue);

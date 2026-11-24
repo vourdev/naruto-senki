@@ -17,7 +17,7 @@ bool KTools::readXMLToArray(const string &filePath, CCArray *&array)
 	}
 	tinyxml2::XMLDocument doc;
 	auto err = doc.Parse(data, nSize);
-	delete data;
+	delete[] data;
 	if (err)
 	{
 		Diagnostics::logXmlError(filePath.c_str(), doc.ErrorLineNum(), tinyxml2::XMLDocument::ErrorIDToName(err));
@@ -46,6 +46,13 @@ bool KTools::readXMLToArray(const string &filePath, CCArray *&array)
 
 				while (dataEle)
 				{
+					if (!dataEle->FirstAttribute())
+					{
+						// <p>/<e> without attribute would deref NULL; skip it
+						Diagnostics::logXmlError(filePath.c_str(), dataEle->GetLineNum(), "data element without attribute skipped");
+						dataEle = dataEle->NextSiblingElement();
+						continue;
+					}
 					const char *nodeKey = dataEle->FirstAttribute()->Value();
 					const char *rawText = dataEle->GetText();
 					CCString *nodeValue = CCString::create(rawText ? rawText : "");
@@ -67,8 +74,15 @@ bool KTools::readXMLToArray(const string &filePath, CCArray *&array)
 					const char *nodeKey;
 					if (is_same(frameEle->Name(), "f"))
 						nodeKey = frameEle->Name();
-					else
+					else if (frameEle->FirstAttribute())
 						nodeKey = frameEle->FirstAttribute()->Value();
+					else
+					{
+						// event element without type attribute would deref NULL; skip it
+						Diagnostics::logXmlError(filePath.c_str(), frameEle->GetLineNum(), "frame event without attribute skipped");
+						frameEle = frameEle->NextSiblingElement();
+						continue;
+					}
 
 					const char *rawText = frameEle->GetText();
 					CCString *nodeValue = CCString::create(rawText ? rawText : "");
@@ -143,6 +157,10 @@ void KTools::initTableInDB()
 
 	sql = "create table if not exists CharRecord (name char(20)  primary key ,column1 char(10),column2 char(10),column3 char(10))";
 	sqlite3_exec(pDB, sql.c_str(), nullptr, nullptr, &errorMsg);
+	// errorMsg is checked below to detect a missing GameRecord table, so
+	// clear anything left by the statements above (and free it).
+	sqlite3_free(errorMsg);
+	errorMsg = nullptr;
 
 	sql = "select * from  GameRecord";
 
@@ -150,6 +168,7 @@ void KTools::initTableInDB()
 
 	if (errorMsg != nullptr)
 	{
+		sqlite3_free(errorMsg);
 		errorMsg = nullptr;
 		sql = "create table if not exists GameRecord (id char(10) primary key,coin char(20),version char(20))";
 		sqlite3_exec(pDB, sql.c_str(), nullptr, nullptr, &errorMsg);
@@ -166,7 +185,7 @@ void KTools::initTableInDB()
 		}
 	}
 
-	bool isExisted_;
+	bool isExisted_ = false;
 
 	sql = "select count(*) from  CharRecord";
 	sqlite3_exec(pDB, sql.c_str(), isExisted, &isExisted_, &errorMsg);

@@ -255,7 +255,7 @@
              <f>Shisui_Blank</f>
              <e type="setDelay">10</e>
             <f>Shisui_Skill03_14</f>
-            <e type="setSound">Audio/Effect/Slash1.ogg</e>
+            <e type="setSound">Audio/Effect/slash1.ogg</e>
             <e type="setAttackBox">f_hit</e>
             <f>Shisui_Skill03_15</f>
              <e type="setAttackBox">c_hit</e>
@@ -365,7 +365,7 @@
           <e type="setDelay">20</e>
         <f>Shisui_Skill05_08</f>       
         <f>Shisui_Skill05_09</f>       
-        <e type="setSound">Audio/Effect/Slash1.ogg</e>
+        <e type="setSound">Audio/Effect/slash1.ogg</e>
          <e type="setAttackBox">f_hit</e>
         <f>Shisui_Skill05_10</f>     
          <e type="setAttackBox">c_hit</e>

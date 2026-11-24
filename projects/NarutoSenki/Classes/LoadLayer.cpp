@@ -202,7 +202,10 @@ void LoadLayer::perloadCharIMG(const string &name)
 	KTools::prepareFileOGG(name);
 
 	path = format("Unit/Ninja/{}/{}.plist", name, name);
-	addSprites(path);
+	if (FileUtils::sharedFileUtils()->isFileExist(path.c_str()))
+		addSprites(path);
+	else
+		Diagnostics::logMissingTexture("perloadCharIMG", path.c_str());
 
 	toggleAtlasShards(name, "", false);
 	toggleSkillAtlasShards(name, false);
@@ -270,10 +273,11 @@ void LoadLayer::perloadCharIMG(const string &name)
 		addSprites(mk_ninja_plist("Nagato"));
 		KTools::prepareFileOGG(HeroEnum::Nagato);
 	}
-	else if (name == HeroEnum::Sasuke)
+	else if (name == HeroEnum::ImmortalSasuke)
 	{
-		addSprites(mk_ninja_plist("ImmortalSasuke"));
-		KTools::prepareFileOGG(HeroEnum::ImmortalSasuke);
+		// Base Sasuke left the roster; the Susanoo/Amaterasu/tBuff frames ImmortalSasuke
+		// used to borrow from Sasuke's sheets are vendored into ImmortalSasuke_2.
+		// SasukeRinnegan is its transform form.
 		KTools::prepareFileOGG(HeroEnum::SasukeRinnegan);
 		toggleCharSheets(HeroEnum::SasukeRinnegan, false);
 	}
@@ -308,11 +312,11 @@ void LoadLayer::perloadCharIMG(const string &name)
 		addSprites("Unit/Ninja/MadaraSixPaths/MadaraSixPaths_Skill.plist");
 		toggleSkillAtlasShards(HeroEnum::MadaraSixPaths, false);
 	}
-	else if (name == HeroEnum::Tobi)
+	else if (name == HeroEnum::ObitoUnmask)
 	{
-		// Tobi -> ObitoUnmask (setTransform at the end of skill05)
-		toggleCharSheets(HeroEnum::ObitoUnmask, false);
-		KTools::prepareFileOGG(HeroEnum::ObitoUnmask);
+		// ObitoUnmask -> ObitoRikudou (setTransform at the end of skill05)
+		toggleCharSheets(HeroEnum::ObitoRikudou, false);
+		KTools::prepareFileOGG(HeroEnum::ObitoRikudou);
 	}
 	else if (name == HeroEnum::Hashirama)
 	{
@@ -388,11 +392,12 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 	{
 		removeSprites(mk_ninja_plist("RockLee"));
 	}
-	else if (name == HeroEnum::Sasuke || name == HeroEnum::ImmortalSasuke || name == HeroEnum::SasukeImmortal || name == HeroEnum::SasukeRinnegan)
+	else if (name == HeroEnum::ImmortalSasuke || name == HeroEnum::SasukeImmortal || name == HeroEnum::SasukeRinnegan)
 	{
+		// The unit may still be transformed when the match ends: release both forms.
 		KTools::prepareFileOGG(HeroEnum::ImmortalSasuke, true);
 		KTools::prepareFileOGG(HeroEnum::SasukeRinnegan, true);
-		removeSprites(mk_ninja_plist("ImmortalSasuke"));
+		toggleCharSheets(HeroEnum::ImmortalSasuke, true);
 		toggleCharSheets(HeroEnum::SasukeRinnegan, true);
 	}
 	else if (name == HeroEnum::Pain)
@@ -447,13 +452,13 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		toggleSkillAtlasShards(HeroEnum::MadaraUchiha, true);
 		toggleSkillAtlasShards(HeroEnum::MadaraSixPaths, true);
 	}
-	else if (name == HeroEnum::Tobi || name == HeroEnum::ObitoUnmask)
+	else if (name == HeroEnum::ObitoUnmask || name == HeroEnum::ObitoRikudou)
 	{
 		// The unit may still be transformed when the match ends: release both forms.
-		toggleCharSheets(HeroEnum::Tobi, true);
 		toggleCharSheets(HeroEnum::ObitoUnmask, true);
-		KTools::prepareFileOGG(HeroEnum::Tobi, true);
+		toggleCharSheets(HeroEnum::ObitoRikudou, true);
 		KTools::prepareFileOGG(HeroEnum::ObitoUnmask, true);
+		KTools::prepareFileOGG(HeroEnum::ObitoRikudou, true);
 	}
 	else if (name == HeroEnum::Hashirama || name == HeroEnum::SageHashirama)
 	{

@@ -32,7 +32,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Orochimaru,
 	"Fuu",
 	HeroEnum::Kimimaro,
-	HeroEnum::Sasuke,
+	HeroEnum::ImmortalSasuke,
 	HeroEnum::Karin,
 	HeroEnum::Suigetsu,
 	HeroEnum::Jugo,
@@ -44,7 +44,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Kakuzu,
 	HeroEnum::Konan,
 	HeroEnum::Pain,
-	HeroEnum::Tobi,
+	HeroEnum::ObitoUnmask,
 
 	// Page 3: New Shinobi
 	"YugitoEdo",

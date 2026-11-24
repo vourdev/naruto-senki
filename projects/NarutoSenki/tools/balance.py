@@ -41,9 +41,9 @@ HEROES = {
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "MadaraUchiha": "two_form_base", "MadaraSixPaths": "two_form_final",
-    "ObitoUnmask": "two_form_final",          # Tobi -> ObitoUnmask
+    "ObitoUnmask": "two_form_base", "ObitoRikudou": "two_form_final",      # ObitoUnmask -> ObitoRikudou
+    "SasukeRinnegan": "two_form_final",       # ImmortalSasuke (stock) -> SasukeRinnegan
     # three forms: weak early, strong late (first two forms are stock)
-    "SasukeRinnegan": "three_form_final",     # Sasuke -> ImmortalSasuke -> SasukeRinnegan
     "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm
 }
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
