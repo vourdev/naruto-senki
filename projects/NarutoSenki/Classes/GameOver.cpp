@@ -73,8 +73,6 @@ void GameOver::listResult()
 
 	auto currPlayer = getGameLayer()->currentPlayer;
 	string playerUiName = currPlayer->getName();
-	if (playerUiName == HeroEnum::ImmortalSasuke)
-		playerUiName = HeroEnum::SasukeImmortal;
 	auto halfFrame = getSpriteFrame(format("{}_half.png", playerUiName));
 	if (!halfFrame)
 		halfFrame = getSpriteFrame("Naruto_half.png");
@@ -190,8 +188,6 @@ void GameOver::listResult()
 		}
 
 		string heroUiName = hero->getName();
-		if (heroUiName == HeroEnum::ImmortalSasuke)
-			heroUiName = HeroEnum::SasukeImmortal;
 		auto smallFrame = getSpriteFrame(format("{}_small.png", heroUiName));
 		if (!smallFrame)
 			smallFrame = getSpriteFrame("Naruto_small.png");

@@ -28,8 +28,6 @@ public:
 			return HeroEnum::RikudoNaruto;
 		if (currentName == HeroEnum::Jiraiya)
 			return HeroEnum::SageJiraiya;
-		if (currentName == HeroEnum::Sasuke)
-			return HeroEnum::ImmortalSasuke;
 		if (currentName == HeroEnum::ImmortalSasuke || currentName == "SasukeImmortal")
 			return HeroEnum::SasukeRinnegan;
 		if (currentName == HeroEnum::Lee)
@@ -46,8 +44,8 @@ public:
 			return HeroEnum::MinatoEdoKcm;
 		if (currentName == HeroEnum::Hashirama)
 			return HeroEnum::SageHashirama;
-		if (currentName == HeroEnum::Tobi)
-			return HeroEnum::ObitoUnmask;
+		if (currentName == HeroEnum::ObitoUnmask)
+			return HeroEnum::ObitoRikudou;
 		if (currentName == HeroEnum::Danzo)
 			return HeroEnum::DanzoAwakened;
 		return nullptr;
@@ -59,8 +57,9 @@ public:
 			return HeroEnum::Naruto;
 		if (name == HeroEnum::SageJiraiya)
 			return HeroEnum::Jiraiya;
-		if (name == HeroEnum::ImmortalSasuke || name == HeroEnum::SasukeRinnegan || name == HeroEnum::SasukeImmortal)
-			return HeroEnum::Sasuke;
+		// Base Sasuke left the roster: ImmortalSasuke is the selectable form.
+		if (name == HeroEnum::SasukeRinnegan || name == HeroEnum::SasukeImmortal)
+			return HeroEnum::ImmortalSasuke;
 		if (name == HeroEnum::RockLee)
 			return HeroEnum::Lee;
 		if (name == HeroEnum::Nagato)
@@ -71,8 +70,8 @@ public:
 			return HeroEnum::Minato;
 		if (name == HeroEnum::SageHashirama)
 			return HeroEnum::Hashirama;
-		if (name == HeroEnum::ObitoUnmask)
-			return HeroEnum::Tobi;
+		if (name == HeroEnum::ObitoRikudou)
+			return HeroEnum::ObitoUnmask;
 		if (name == HeroEnum::DanzoAwakened)
 			return HeroEnum::Danzo;
 		return name.c_str();
@@ -95,6 +94,7 @@ public:
 			charName == HeroEnum::MinatoEdoKcm ||
 			charName == HeroEnum::Tobi ||
 			charName == HeroEnum::ObitoUnmask ||
+			charName == HeroEnum::ObitoRikudou ||
 			charName == HeroEnum::Lee ||
 			charName == HeroEnum::RockLee ||
 			charName == HeroEnum::Hinata ||
@@ -132,7 +132,8 @@ public:
 			{"ETMadara", false},
 			{"MadaraMusou", true},
 			{"Yagura", true},
-			{"ObitoUnmask", false}, // transform of Tobi (setTransform at the end of Tobi skill05)
+			{"ObitoUnmask", true}, // replaced Tobi on the roster; transforms into ObitoRikudou (skill05)
+			{"ObitoRikudou", false}, // imported Rikudou form (narsen import)
 			{"Toneri", true},
 			{"MinatoEdoKcm", false}, // transform of Minato (Minato -> MinatoHokage -> MinatoEdoKcm)
 			// v1.27 server characters
@@ -181,7 +182,9 @@ public:
 			{"Sakon&Ukon", true},
 			{"Tayuya", true},
 			{"Zetsu", true},
-			{"SasukeRinnegan", false}};
+			{"SasukeRinnegan", false},
+			// Base Sasuke left the roster: ImmortalSasuke is selectable with the official SasukeImmortal art
+			{"ImmortalSasuke", true}};
 		return kCustomHeroes;
 	}
 };

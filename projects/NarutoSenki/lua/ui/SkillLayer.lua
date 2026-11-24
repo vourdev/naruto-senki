@@ -6,7 +6,6 @@ local transformList = {
     ['NarutoSage'] = 'NarutoRikudo',
     ['SageNaruto'] = 'NarutoRikudo',
     ['Jiraiya'] = 'JiraiyaSage',
-    ['Sasuke'] = 'SasukeImmortal',
     ['SasukeImmortal'] = 'SasukeRinnegan',
     ['ImmortalSasuke'] = 'SasukeRinnegan',
     ['Pain'] = 'Nagato',
@@ -15,7 +14,7 @@ local transformList = {
     ['Minato'] = 'MinatoHokage',
     ['MinatoHokage'] = 'MinatoEdoKcm',
     ['Hashirama'] = 'SageHashirama',
-    ['Tobi'] = 'ObitoUnmask'
+    ['ObitoUnmask'] = 'ObitoRikudou'
 }
 
 local useFull2ImageList = {
@@ -374,7 +373,7 @@ function SkillLayer:setSkillExplain(buttonType)
     local sprite
     if display.newSpriteFrame(imgPath) then
         sprite = display.newSprite('#' .. imgPath)
-    elseif cc.FileUtils:getInstance():isFileExist('Record/' .. imgPath) then
+    elseif tools.fileExists('Record/' .. imgPath) then
         sprite = display.newSprite('Record/' .. imgPath)
     end
 

@@ -51,7 +51,7 @@ std::string CMD5Checksum::GetMD5(const std::string &strFilePath)
 
 	MD5Checksum.Update(Buffer, nSize);
 
-	delete data;
+	delete[] data;
 
 	return MD5Checksum.Final();
 }

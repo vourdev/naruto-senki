@@ -27,6 +27,13 @@ function tools.addSprites(...)
     end
 end
 
+-- cocos2d-x 2.x Lua bindings have no CCFileUtils:isFileExist(); fullPathForFilename()
+-- returns its argument unchanged when the file is not found in any search path.
+function tools.fileExists(path)
+    local full = CCFileUtils:sharedFileUtils():fullPathForFilename(path)
+    return full ~= nil and full ~= '' and full ~= path
+end
+
 function tools.addSingleSprite(filePath, frameName)
     local tex = sharedTextureCache:addImage(filePath)
     if tex then
@@ -50,10 +57,12 @@ function tools.registerCustomHeroUISprites()
                     'Utakata', 'Ashura', 'Mifune', 'Izuna', 'Kaguya', 'Hagoromo', 'Juzo',
                     'Shisui', 'Zabuza', 'Menma', 'Dankato', 'Genma',
                     'Cee', 'Hayate', 'Iruka', 'Darui', 'Ao', 'Mizuki', 'Aoba', 'Chojuro',
-                    'Kushimaru', 'Omoi', 'Raido', 'Motoi', 'Ibiki'}
+                    'Kushimaru', 'Omoi', 'Raido', 'Motoi', 'Ibiki',
+                    'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
+                    'ImmortalSasuke', 'ObitoRikudou'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
-                          ObitoUnmask = true}
+                          ObitoRikudou = true, DanzoAwakened = true}
     for _, h in ipairs(heroes) do
         tools.addSingleSprite(string.format('Select/%s_select.png', h), string.format('%s_select.png', h))
         if not noSelectMenu[h] then
@@ -78,8 +87,6 @@ function tools.registerCustomHeroUISprites()
     end
     tools.addSingleSprite('UI/SasukeImmortal_skill1.png', 'SasukeImmortal_skill1.png')
     tools.addSingleSprite('UI/ImmortalSasuke_skill1.png', 'ImmortalSasuke_skill1.png')
-    -- Tobi transforms into ObitoUnmask: his select card shows Obito's name plate (replaces the stock frame)
-    tools.addSingleSprite('Select/ObitoUnmask_font.png', 'Tobi_font.png')
     tools.addSingleSprite('Report/Dummy_rp.png', 'Dummy_rp.png')
     tools.addSingleSprite('Select/unknown_half.png', 'unknown_half.png')
     tools.addSingleSprite('Select/left_arrow.png', 'left_arrow.png')

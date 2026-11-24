@@ -72,27 +72,28 @@ public:
 					fpath = fileUtils->fullPathForFilename(format("Unit/Guardian/{}/{}.xml", name, name).c_str());
 					if (!fileUtils->isFileExist(fpath))
 					{
-						CCLOGERROR("Not found file %s", fpath.c_str());
+						Diagnostics::logUnitError(name.c_str(), "XML not found in Unit/{Ninja,Kuchiyose,Kugutsu,Guardian}");
 						return;
 					}
 				}
 			}
 		}
 		CCArray *animationArray = CCArray::create();
-		KTools::readXMLToArray(fpath, animationArray);
+		if (!KTools::readXMLToArray(fpath, animationArray))
+			Diagnostics::logUnitError(name.c_str(), "XML could not be parsed; unit will have no animations");
+		normalizeActionArray(name, animationArray, kMinHeroActions);
 
 		// init
 		CCArray *tmpAction = (CCArray *)(animationArray->objectAtIndex(0));
 		CCArray *tmpData = (CCArray *)(tmpAction->objectAtIndex(0));
-		idleArray = (CCArray *)(tmpAction->objectAtIndex(1));
-		idleArray->retain();
+		retainActionArray(idleArray, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 		string unitName;
-		uint32_t maxHP;
-		int tmpWidth;
-		int tmpHeight;
-		uint32_t tmpSpeed;
-		int tmpCombatPoint;
+		uint32_t maxHP = 0;
+		int tmpWidth = 0;
+		int tmpHeight = 0;
+		uint32_t tmpSpeed = 0;
+		int tmpCombatPoint = 0;
 
 		readData(tmpData, unitName, maxHP, tmpWidth, tmpHeight, tmpSpeed, tmpCombatPoint);
 
@@ -110,45 +111,38 @@ public:
 
 		// init WalkFrame
 		tmpAction = (CCArray *)(animationArray->objectAtIndex(1));
-		walkArray = (CCArray *)(tmpAction->objectAtIndex(1));
-		walkArray->retain();
+		retainActionArray(walkArray, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 		// init HurtFrame
 		tmpAction = (CCArray *)(animationArray->objectAtIndex(2));
-		hurtArray = (CCArray *)(tmpAction->objectAtIndex(1));
-		hurtArray->retain();
+		retainActionArray(hurtArray, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 		// init AirHurtFrame
 		tmpAction = (CCArray *)(animationArray->objectAtIndex(3));
-		airHurtArray = (CCArray *)(tmpAction->objectAtIndex(1));
-		airHurtArray->retain();
+		retainActionArray(airHurtArray, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 		// init KnockDownFrame
 		tmpAction = (CCArray *)(animationArray->objectAtIndex(4));
-		knockDownArray = (CCArray *)(tmpAction->objectAtIndex(1));
-		knockDownArray->retain();
+		retainActionArray(knockDownArray, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 		// init FloatFrame
 		tmpAction = (CCArray *)(animationArray->objectAtIndex(5));
-		floatArray = (CCArray *)(tmpAction->objectAtIndex(1));
-		floatArray->retain();
+		retainActionArray(floatArray, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 		// init DeadFrame
 		tmpAction = (CCArray *)(animationArray->objectAtIndex(6));
-		deadArray = (CCArray *)(tmpAction->objectAtIndex(1));
-		deadArray->retain();
+		retainActionArray(deadArray, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 		// init nAttack data & Frame Array
 		tmpAction = (CCArray *)(animationArray->objectAtIndex(7));
 		tmpData = (CCArray *)(tmpAction->objectAtIndex(0));
 
-		uint32_t tmpValue;
-		uint32_t tmpCD;
+		uint32_t tmpValue = 0;
+		uint32_t tmpCD = 0;
 		readData(tmpData, _nAttackType, tmpValue, _nAttackRangeX, _nAttackRangeY, tmpCD, tmpCombatPoint);
 		setNAttackValue(tmpValue);
 
-		nattackArray = (CCArray *)(tmpAction->objectAtIndex(1));
-		nattackArray->retain();
+		retainActionArray(nattackArray, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 		// init skill1 data & Frame Array
 		tmpAction = (CCArray *)(animationArray->objectAtIndex(8));
@@ -157,16 +151,14 @@ public:
 		readData(tmpData, _sAttackType1, tmpValue, _sAttackRangeX1, _sAttackRangeY1, _sAttackCD1, _sAttackCombatPoint1);
 		setSAttackValue1(tmpValue);
 
-		skill1Array = (CCArray *)(tmpAction->objectAtIndex(1));
-		skill1Array->retain();
+		retainActionArray(skill1Array, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 		// init skill2 data & Frame Array
 		tmpAction = (CCArray *)(animationArray->objectAtIndex(9));
 		tmpData = (CCArray *)(tmpAction->objectAtIndex(0));
 		readData(tmpData, _sAttackType2, tmpValue, _sAttackRangeX2, _sAttackRangeY2, _sAttackCD2, _sAttackCombatPoint2);
 		setSAttackValue2(tmpValue);
-		skill2Array = (CCArray *)(tmpAction->objectAtIndex(1));
-		skill2Array->retain();
+		retainActionArray(skill2Array, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 		if (name == "Kakashi")
 		{
@@ -181,24 +173,21 @@ public:
 		tmpData = (CCArray *)(tmpAction->objectAtIndex(0));
 		readData(tmpData, _sAttackType3, tmpValue, _sAttackRangeX3, _sAttackRangeY3, _sAttackCD3, _sAttackCombatPoint3);
 		setSAttackValue3(tmpValue);
-		skill3Array = (CCArray *)(tmpAction->objectAtIndex(1));
-		skill3Array->retain();
+		retainActionArray(skill3Array, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 		// init skill4 data & Frame Array
 		tmpAction = (CCArray *)(animationArray->objectAtIndex(11));
 		tmpData = (CCArray *)(tmpAction->objectAtIndex(0));
 		readData(tmpData, _sAttackType4, tmpValue, _sAttackRangeX4, _sAttackRangeY4, _sAttackCD4, _sAttackCombatPoint4);
 		setSAttackValue4(tmpValue);
-		skill4Array = (CCArray *)(tmpAction->objectAtIndex(1));
-		skill4Array->retain();
+		retainActionArray(skill4Array, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 		// init skill5 data & Frame Array
 		tmpAction = (CCArray *)(animationArray->objectAtIndex(12));
 		tmpData = (CCArray *)(tmpAction->objectAtIndex(0));
 		readData(tmpData, _sAttackType5, tmpValue, _sAttackRangeX5, _sAttackRangeY5, _sAttackCD5, _sAttackCombatPoint5);
 		setSAttackValue5(tmpValue);
-		skill5Array = (CCArray *)(tmpAction->objectAtIndex(1));
-		skill5Array->retain();
+		retainActionArray(skill5Array, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 		// initial optional & special animations
 		while (1)
@@ -212,8 +201,7 @@ public:
 				if (!_sAttackType6.empty())
 				{
 					_sAttackValue6 = tmpValue;
-					skill6Array = (CCArray *)(tmpAction->objectAtIndex(1));
-					skill6Array->retain();
+					retainActionArray(skill6Array, (CCArray *)(tmpAction->objectAtIndex(1)));
 				}
 			}
 
@@ -226,20 +214,17 @@ public:
 				if (!_sAttackType7.empty())
 				{
 					_sAttackValue7 = tmpValue;
-					skill7Array = (CCArray *)(tmpAction->objectAtIndex(1));
-					skill7Array->retain();
+					retainActionArray(skill7Array, (CCArray *)(tmpAction->objectAtIndex(1)));
 				}
 			}
 
 			CC_BREAK_IF(animationArray->count() <= 15);
 			tmpAction = (CCArray *)(animationArray->objectAtIndex(15));
-			skillSPC5Array = (CCArray *)(tmpAction->objectAtIndex(1));
-			skillSPC5Array->retain();
+			retainActionArray(skillSPC5Array, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 			CC_BREAK_IF(animationArray->count() <= 16);
 			tmpAction = (CCArray *)(animationArray->objectAtIndex(16));
-			skillSPC4Array = (CCArray *)(tmpAction->objectAtIndex(1));
-			skillSPC4Array->retain();
+			retainActionArray(skillSPC4Array, (CCArray *)(tmpAction->objectAtIndex(1)));
 
 			CC_BREAK_IF(animationArray->count() <= 17);
 			tmpAction = (CCArray *)(animationArray->objectAtIndex(17));
@@ -247,9 +232,8 @@ public:
 			readData(tmpData, _spcAttackType1, tmpValue, _spcAttackRangeX1, _spcAttackRangeY1, _spcAttackCD1, tmpCombatPoint);
 			if (!_spcAttackType1.empty())
 			{
-				skillSPC1Array = (CCArray *)(tmpAction->objectAtIndex(1));
+				retainActionArray(skillSPC1Array, (CCArray *)(tmpAction->objectAtIndex(1)));
 				setSpcAttackValue1(tmpValue);
-				skillSPC1Array->retain();
 			}
 
 			CC_BREAK_IF(animationArray->count() <= 18);
@@ -258,9 +242,8 @@ public:
 			readData(tmpData, _spcAttackType2, tmpValue, _spcAttackRangeX2, _spcAttackRangeY2, _spcAttackCD2, tmpCombatPoint);
 			if (!_spcAttackType2.empty())
 			{
-				skillSPC2Array = (CCArray *)(tmpAction->objectAtIndex(1));
+				retainActionArray(skillSPC2Array, (CCArray *)(tmpAction->objectAtIndex(1)));
 				setSpcAttackValue2(tmpValue);
-				skillSPC2Array->retain();
 			}
 
 			CC_BREAK_IF(animationArray->count() <= 19);
@@ -269,9 +252,8 @@ public:
 			readData(tmpData, _spcAttackType3, tmpValue, _spcAttackRangeX3, _spcAttackRangeY3, _spcAttackCD3, tmpCombatPoint);
 			if (!_spcAttackType3.empty())
 			{
-				skillSPC3Array = (CCArray *)(tmpAction->objectAtIndex(1));
+				retainActionArray(skillSPC3Array, (CCArray *)(tmpAction->objectAtIndex(1)));
 				setSpcAttackValue3(tmpValue);
-				skillSPC3Array->retain();
 			}
 			break;
 		}

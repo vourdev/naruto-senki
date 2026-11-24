@@ -20,6 +20,15 @@ public:
 
 	CREATE_FUNC(Monster);
 
+	// Key used by CharacterBase::setMon to pick the spawn/positioning behaviour.
+	// Defaults to the XML file name; an imported Mon renamed into a hero namespace
+	// (ObitoRikudouTuji) declares the original one in its Idle data:
+	//   <p type="behaviour">Tuji</p>     or   <p type="behaviour">Effect</p>
+	const string &getBehaviour() const { return _behaviour; }
+
+private:
+	string _behaviour;
+
 protected:
 	void dealloc();
 	void setAI(float dt);

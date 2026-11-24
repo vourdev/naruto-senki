@@ -20,11 +20,11 @@ ns.CharactersLayout = {
 
     -- Page Two: Sand, Sound / Taka & Akatsuki (24 slots: 3 rows x 8 cols)
     -- Row 1: Sunagakure & Team Taka/Hebi
-    'Gaara',        'Kankuro',      'Temari',       'Chiyo',        'Sasuke',       'Suigetsu',     'Karin',        'Jugo',
+    'Gaara',        'Kankuro',      'Temari',       'Chiyo',        'ImmortalSasuke', 'Suigetsu',     'Karin',        'Jugo',
     -- Row 2: Akatsuki Duos
     'Itachi',       'Kisame',       'Deidara',      'Sasori',       'Kakuzu',       'Hidan',        'Konan',        'Pain',
     -- Row 3: Other Shinobi, Anko & Kage
-    'Tobi',         'Kimimaro',     'Fuu',          'Anko',         'Ay',           'Mei',          'Onoki',        _None,
+    'ObitoUnmask',  'Kimimaro',     'Fuu',          'Anko',         'Ay',           'Mei',          'Onoki',        _None,
 
     -- Page Three: New Shinobi (24 slots: 3 rows x 8 cols)
     -- Row 1: Edo Tensei, Jinchuriki & NSWOS Warriors

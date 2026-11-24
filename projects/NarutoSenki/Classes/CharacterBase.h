@@ -5,6 +5,7 @@
 #include "GameLayer.h"
 #include "HudLayer.h"
 #include "MyUtils/KTools.h"
+#include "Utils/Diagnostics.hpp"
 
 enum class State : uint16_t
 {
@@ -357,25 +358,25 @@ public:
 	bool				_isCanOugis1;
 	bool				_isCanOugis2;
 
-	CCArray*			idleArray;
-	CCArray*			walkArray;
-	CCArray*			hurtArray;
-	CCArray*			airHurtArray;
-	CCArray*			knockDownArray;
-	CCArray*			floatArray;
-	CCArray*			deadArray;
-	CCArray*			nattackArray;
-	CCArray*			skill1Array;
-	CCArray*			skill2Array;
-	CCArray*			skill3Array;
-	CCArray*			skill4Array;
-	CCArray*			skill5Array;
+	CCArray*			idleArray = nullptr;
+	CCArray*			walkArray = nullptr;
+	CCArray*			hurtArray = nullptr;
+	CCArray*			airHurtArray = nullptr;
+	CCArray*			knockDownArray = nullptr;
+	CCArray*			floatArray = nullptr;
+	CCArray*			deadArray = nullptr;
+	CCArray*			nattackArray = nullptr;
+	CCArray*			skill1Array = nullptr;
+	CCArray*			skill2Array = nullptr;
+	CCArray*			skill3Array = nullptr;
+	CCArray*			skill4Array = nullptr;
+	CCArray*			skill5Array = nullptr;
 
-	CCArray*			skillSPC1Array;
-	CCArray*			skillSPC2Array;
-	CCArray*			skillSPC3Array;
-	CCArray*			skillSPC4Array;
-	CCArray*			skillSPC5Array;
+	CCArray*			skillSPC1Array = nullptr;
+	CCArray*			skillSPC2Array = nullptr;
+	CCArray*			skillSPC3Array = nullptr;
+	CCArray*			skillSPC4Array = nullptr;
+	CCArray*			skillSPC5Array = nullptr;
 	CCArray*			skill6Array = nullptr;
 	CCArray*			skill7Array = nullptr;
 
@@ -564,13 +565,17 @@ public:
 	}
 	void removeAllMonAndCleanup(const string &name) {
 		if (hasMonsterArrayAny()) {
+			// Collect first: erasing inside a range-for invalidates the iterator.
+			vector<CharacterBase *> matched;
 			for (auto mo : _monsterArray)
 			{
 				if (mo->getName() == name)
-				{
-					std::erase(_monsterArray, mo);
-					mo->removeFromParent();
-				}
+					matched.push_back(mo);
+			}
+			for (auto mo : matched)
+			{
+				std::erase(_monsterArray, mo);
+				mo->removeFromParent();
 			}
 		}
 	}
@@ -726,6 +731,47 @@ protected:
 	void clearActionData() {
 		_actionFlag = ActionFlag::None;
 		_actionMap.clear();
+	}
+
+	// Unit XML is consumed by position: heroes need >= 13 actions
+	// (Idle..skill05), Mon/Projectile need >= 8 (Idle..nAttack).
+	static constexpr uint32_t kMinHeroActions = 13;
+	static constexpr uint32_t kMinEntityActions = 8;
+
+	// Makes a parsed unit XML safe for positional access: every action gets
+	// [data, frames] and missing actions are padded with empty ones, so bad
+	// imported XML degrades to "no animation" + a NARSEN_ERR log instead of
+	// an out-of-bounds crash. `./narsen check` reports the same problems offline.
+	static void normalizeActionArray(const string &name, CCArray *animationArray, uint32_t minActions)
+	{
+		for (uint32_t i = 0; i < animationArray->count(); ++i)
+		{
+			auto action = (CCArray *)animationArray->objectAtIndex(i);
+			while (action->count() < 2)
+				action->addObject(CCArray::create());
+		}
+		if (animationArray->count() < minActions)
+		{
+			auto msg = format("XML has {} actions, engine needs at least {}; padding with empty actions",
+							  animationArray->count(), minActions);
+			Diagnostics::logUnitError(name.c_str(), msg.c_str());
+			while (animationArray->count() < minActions)
+			{
+				auto action = CCArray::create();
+				action->addObject(CCArray::create());
+				action->addObject(CCArray::create());
+				animationArray->addObject(action);
+			}
+		}
+	}
+
+	// Retains the new action array and releases the previous one, so
+	// re-running setID (transforms) does not leak the old arrays.
+	static void retainActionArray(CCArray *&slot, CCArray *value)
+	{
+		CC_SAFE_RETAIN(value);
+		CC_SAFE_RELEASE(slot);
+		slot = value;
 	}
 
 private:

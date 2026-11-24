@@ -392,6 +392,7 @@ function SelectLayer:initCustomSelectMode()
     if self.is4v4Mode then
         local comSelector3 = display.newSprite('#unknow_select.png')
         comSelector3:setAnchorPoint(0, 0)
+        local comSelector2 = self._comSelector2
         comSelector3:setPosition(comSelector2:getPositionX() +
                                      comSelector2:getContentSize().width + 40,
                                  comSelector2:getPositionY())
@@ -551,8 +552,10 @@ function SelectLayer:setSelected(btn)
             table.insert(self._pickStack, btn)
 
             if not self.enableCustomSelect then
-                self._selectImg:removeFromParent()
-                self._selectImg = nil
+                if self._selectImg then
+                    self._selectImg:removeFromParent()
+                    self._selectImg = nil
+                end
             else
                 if self._comLabel1 then
                     self._comLabel1:runAction(seq)
@@ -560,7 +563,7 @@ function SelectLayer:setSelected(btn)
             end
         end
 
-        self._heroHalfImage:removeFromParent()
+        if self._heroHalfImage then self._heroHalfImage:removeFromParent() end
         local charName = '#' .. btn._charName
 
         if display.newSpriteFrame(btn._charName .. '_half.png') then
@@ -571,7 +574,7 @@ function SelectLayer:setSelected(btn)
         self._heroHalfImage:setAnchorPoint(CCPoint(0, 0))
         self:addChild(self._heroHalfImage, 1)
 
-        self._heroName:removeFromParent()
+        if self._heroName then self._heroName:removeFromParent() end
         local fontName = btn._charName .. '_font.png'
         if display.newSpriteFrame(fontName) then
             self._heroName = display.newSprite(charName .. '_font.png', 118, 20)
@@ -1125,7 +1128,11 @@ function SelectLayer:showMapSelect()
             if self._isStartingGame then return end
             self._isStartingGame = true
             if actionMenu then actionMenu:setEnabled(false) end
-            audio.playSound('Audio/Menu/confirm.ogg')
+            -- confirm.ogg is played by C++ SelectLayer::onGameStart
+            if self._mapSelectLayer then
+                self._mapSelectLayer:removeFromParentAndCleanup(true)
+                self._mapSelectLayer = nil
+            end
             self:onGameStart()
         end
     })

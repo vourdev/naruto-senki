@@ -142,13 +142,12 @@ public:
 		is("Sakura") 						ptr = new Sakura();
 		is("Sanshouuo") 					ptr = new Sanshouuo();
 		is("Saso") 							ptr = new Saso();
-		else if (name == "Sasuke" || name == "ImmortalSasuke" || name == "SasukeImmortal" || name == "SasukeRinnegan") ptr = new Sasuke();
+		else if (name == "ImmortalSasuke" || name == "SasukeImmortal" || name == "SasukeRinnegan") ptr = new Sasuke();
 		is("Shikamaru") 					ptr = new Shikamaru();
 		is("Shino") 						ptr = new Shino();
 		is("Slug") 							ptr = new Slug();
 		is("Suigetsu") 						ptr = new Suigetsu();
 		is("Tenten") 						ptr = new Tenten();
-		is("Tobi") 							ptr = new Tobi();
 		is("Tobirama") 						ptr = new Tobirama();
 		is("Tsunade") 						ptr = new Tsunade();
 		is_or("Roshi", "Han")				ptr = new Guardian();
@@ -208,6 +207,7 @@ public:
 		else if (name == "MadaraUchiha" || name == "MadaraSixPaths" || name == "ETMadara") ptr = new MadaraUchiha();
 		is("Yagura") 						ptr = new GenericShinobi();
 		is("ObitoUnmask") 					ptr = new Tobi();
+		is("ObitoRikudou") 					ptr = new Kimimaro(); // imported from a Kimimaro-slot mod pack (transform of ObitoUnmask)
 		is("Toneri") 						ptr = new GenericShinobi();
 		else								ptr = new DefaultAI();
 

@@ -1100,8 +1100,10 @@ void GameLayer::setOugis(CharacterBase *sender)
 		{
 			ougisName = "MG";
 		}
-		else if (ougisName == HeroEnum::ImmortalSasuke || ougisName == HeroEnum::SasukeRinnegan)
+		else if ((ougisName == HeroEnum::ImmortalSasuke || ougisName == HeroEnum::SasukeRinnegan) &&
+				 !FileUtils::sharedFileUtils()->isFileExist(format("Audio/Ougis/{}_ougis.ogg", ougisName)))
 		{
+			// legacy fallback: units without their own ougi clip use SasukeImmortal's
 			ougisName = HeroEnum::SasukeImmortal;
 		}
 		else if (ougisName == HeroEnum::SageNaruto)

@@ -244,6 +244,7 @@ void CharacterBase::readData(CCArray *tmpData, string &attackType, uint32_t &att
 			break;
 		case 4:
 			cooldown = tmpDict->valueForKey("cd")->uintValue();
+			break;
 		case 5:
 			combatPoint = tmpDict->valueForKey("combatPoint")->intValue();
 		}
@@ -3328,21 +3329,18 @@ void CharacterBase::removeClone(float dt)
 void CharacterBase::removeAllClones()
 {
 	auto &unitArray = getGameLayer()->_CharacterArray;
-	for (auto c : unitArray)
-	{
-		if (c->getMaster() == this)
-		{
-			std::erase(unitArray, c);
-		}
-	}
+	// erase-remove: erasing inside a range-for invalidates the iterator.
+	std::erase_if(unitArray, [this](Hero *c) { return c->getMaster() == this; });
 }
 
-void CharacterBase::setMon(const string &monName)
+void CharacterBase::setMon(const string &monFile)
 {
 	float monsterStayTime = _attackRangeY;
 
 	auto monster = Monster::create();
-	monster->setID(monName, Role::Mon, _group);
+	monster->setID(monFile, Role::Mon, _group);
+	// Behaviour key (file name, or <p type="behaviour"> for imported/renamed Mons).
+	const string monName = monster->getBehaviour();
 
 	if (_master)
 	{
@@ -3824,7 +3822,8 @@ void CharacterBase::setMon(const string &monName)
 			 monName == "Hobaku" ||
 			 monName == "Zetsu1" ||
 			 monName == "Zetsu2" ||
-			 monName == "Zetsu3")
+			 monName == "Zetsu3" ||
+			 monName == "Effect") // generic one-shot effect Mon (behaviour=Effect)
 	{
 		_monsterArray.push_back(monster);
 		monster->attack(NAttack);
