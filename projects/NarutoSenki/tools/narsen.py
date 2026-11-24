@@ -97,284 +97,46 @@ def cmd_sync(args) -> int:
     return 0
 
 
-def load_plist_frames(plist_path: Path) -> dict:
-    """Load frames dictionary from a cocos2d plist."""
-    if not plist_path.exists():
-        return {}
-    try:
-        import io
-        content = plist_path.read_bytes()
-        if b"<?xml" not in content[:60]:
-            content = b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n' + content
-        data = plistlib.load(io.BytesIO(content))
-        return data.get("frames", {})
-    except Exception as e:
-        print(f"[NARSEN_ERR] Failed reading plist {plist_path}: {e}")
-        return {}
-
-
-def parse_rect(s: str):
-    """Parse Cocos2d rect format: {{x,y},{w,h}}."""
-    try:
-        clean = s.replace("{", "").replace("}", "")
-        parts = [float(p.strip()) for p in clean.split(",") if p.strip()]
-        if len(parts) == 4:
-            return parts[0], parts[1], parts[2], parts[3]
-    except Exception:
-        pass
-    return 0, 0, 0, 0
-
-
-def parse_size(s: str):
-    """Parse Cocos2d size format: {w,h}."""
-    try:
-        clean = s.replace("{", "").replace("}", "")
-        parts = [float(p.strip()) for p in clean.split(",") if p.strip()]
-        if len(parts) == 2:
-            return parts[0], parts[1]
-    except Exception:
-        pass
-    return 0, 0
-
-
-# Atlases LoadLayer keeps resident together with a character: base <-> transform forms.
-# Mirrors LoadLayer::perloadCharIMG()/toggleCharSheets() so shared frames (a form borrowing
-# its base's frames, e.g. RockLee.xml -> Lee_*, Minato -> MinatoHokage_*) are not reported as missing.
-HERO_ATLAS_DEPS = {
-    # base -> forms preloaded alongside it
-    "Jiraiya": ["SageJiraiya", "JiraiyaSage"],
-    "Lee": ["RockLee"],
-    "Naruto": ["SageNaruto", "NarutoSage", "RikudoNaruto", "NarutoRikudo"],
-    "Pain": ["AnimalPath", "AsuraPath", "NarakaPath", "Nagato"],
-    "Sasuke": ["ImmortalSasuke", "SasukeImmortal", "SasukeRinnegan"],
-    "Minato": ["MinatoHokage", "MinatoEdoKcm"],
-    "MinatoHokage": ["Minato", "MinatoEdoKcm"],
-    "Hashirama": ["SageHashirama"],
-    "Tobi": ["ObitoUnmask"],
-    "MadaraUchiha": ["MadaraSixPaths"],
-    # form -> base it is loaded together with
-    "RockLee": ["Lee"],
-    "SageJiraiya": ["Jiraiya"],
-    "JiraiyaSage": ["Jiraiya"],
-    "SageNaruto": ["Naruto"],
-    "NarutoSage": ["Naruto"],
-    "RikudoNaruto": ["Naruto"],
-    "NarutoRikudo": ["Naruto"],
-    "ImmortalSasuke": ["Sasuke"],
-    "SasukeImmortal": ["Sasuke"],
-    "SasukeRinnegan": ["Sasuke"],
-    "SageHashirama": ["Hashirama"],
-    "ObitoUnmask": ["Tobi"],
-    "MadaraSixPaths": ["MadaraUchiha"],
-    "Nagato": ["Pain"],
-    "MinatoEdoKcm": ["Minato", "MinatoHokage"],
-}
-
-BUFF_EFFECT_FRAMES = {
-    "hBuff": ("hBuff_Effect_", 3),
-    "sBuff": ("sBuff_Effect_", 10),
-    "hsBuff": ("hsBuff_Effect_", 12),
-    "tBuff": ("tBuff_Effect_", 12),
-    "dcBuff": ("dcBuff_Effect_", 10),
-    "jdBuff": ("jdBuff_Effect_", 8),
-    "bmBuff": ("bmBuff_Effect_", 8),
-}
-
-_GLOBAL_FRAME_INDEX = None
-
-
-def global_frame_index(ninja_dir: Path) -> dict:
-    """Frame name -> count across every ninja plist, for diagnosing cross-atlas references."""
-    global _GLOBAL_FRAME_INDEX
-    if _GLOBAL_FRAME_INDEX is not None:
-        return _GLOBAL_FRAME_INDEX
-    idx = {}
-    for pl in ninja_dir.glob("*/*.plist"):
-        if ".backup." in pl.name:
-            continue
-        for name in load_plist_frames(pl):
-            idx[name] = idx.get(name, 0) + 1
-    _GLOBAL_FRAME_INDEX = idx
-    return idx
-
-
 def cmd_check(args) -> int:
-    """Validate character XML syntax, sprite sheet frames, and texture bounds."""
-    target_hero = getattr(args, "hero", None)
-    if target_hero == "--all":
-        target_hero = None
-    ninja_dir = RESOURCES_DIR / "Unit" / "Ninja"
-    if not ninja_dir.exists():
-        print(f"[NARSEN_ERR] Directory not found: {ninja_dir}")
-        return 1
-
-    hero_dirs = [d for d in ninja_dir.iterdir() if d.is_dir()]
-    if target_hero:
-        hero_dirs = [d for d in hero_dirs if d.name.lower() == target_hero.lower()]
-        if not hero_dirs:
-            print(f"[NARSEN_ERR] Hero '{target_hero}' not found in {ninja_dir}")
+    """Strict character integrity check (see narsen_lint.py)."""
+    import narsen_lint
+    hero = getattr(args, "hero", None)
+    heroes = None if (getattr(args, "all", False) or hero in (None, "--all")) else [hero]
+    if heroes:
+        ninja = RESOURCES_DIR / "Unit" / "Ninja"
+        match = [d.name for d in ninja.iterdir() if d.is_dir() and d.name.lower() == hero.lower()]
+        if not match:
+            print(f"[NARSEN_ERR] Hero '{hero}' not found in {ninja}")
             return 1
-
-    total_heroes = len(hero_dirs)
-    errors_count = 0
-    warnings_count = 0
-
-    print(f"[NARSEN] Checking asset integrity for {total_heroes} hero(es)...")
-
-    for hdir in sorted(hero_dirs, key=lambda p: p.name):
-        hname = hdir.name
-        xml_path = hdir / f"{hname}.xml"
-        if not xml_path.exists():
-            continue
-
-        # 1. Parse XML
-        try:
-            tree = ET.parse(xml_path)
-            root = tree.getroot()
-        except ET.ParseError as pe:
-            print(f"[NARSEN_ERR] [{hname}] XML syntax error in {xml_path.name} (line {pe.position[0]}): {pe}")
-            errors_count += 1
-            continue
-
-        # 2. Collect referenced frames and sounds
-        referenced_frames = []
-        referenced_sounds = []
-        required_buff_frames = []
-        for action in root.findall("action"):
-            attack_type = action.findtext("data/p[@type='attackType']", default="").strip()
-            buff_effect = BUFF_EFFECT_FRAMES.get(attack_type)
-            if buff_effect and action.find(".//e[@type='setBuff']") is not None:
-                prefix, frame_count = buff_effect
-                required_buff_frames.extend(f"{prefix}{index:02d}" for index in range(1, frame_count + 1))
-            for frame_tag in action.findall("frame"):
-                for f in frame_tag.findall("f"):
-                    if f.text:
-                        referenced_frames.append(f.text.strip())
-                for s in frame_tag.findall("setSound"):
-                    if s.text:
-                        referenced_sounds.append(s.text.strip())
-
-        # 3. Load plists for this hero plus the atlases of characters LoadLayer keeps
-        #    resident with it (so shared transform-form frames are not flagged as missing).
-        available_frames = {}
-        plist_files = [p for p in hdir.glob("*.plist") if ".backup." not in p.name]
-        for pl in plist_files:
-            available_frames.update(load_plist_frames(pl))
-        for dep in HERO_ATLAS_DEPS.get(hname, ()):
-            dep_dir = ninja_dir / dep
-            if not dep_dir.is_dir():
-                continue
-            for pl in dep_dir.glob("*.plist"):
-                if ".backup." not in pl.name:
-                    available_frames.update(load_plist_frames(pl))
-
-        # 4. Verify frame existence
-        missing_frames = []
-        for rf in referenced_frames:
-            rf_clean = rf
-            if rf_clean not in available_frames:
-                if not rf_clean.endswith(".png") and (rf_clean + ".png") in available_frames:
-                    continue
-                elif rf_clean.endswith(".png") and rf_clean[:-4] in available_frames:
-                    continue
-                missing_frames.append(rf_clean)
-
-        if missing_frames:
-            index = global_frame_index(ninja_dir)
-            shared = [rf for rf in sorted(set(missing_frames)) if rf in index]
-            truly_missing = [rf for rf in sorted(set(missing_frames)) if rf not in index]
-            if truly_missing:
-                print(f"[NARSEN_ERR] [{hname}] Missing {len(truly_missing)} frame(s) in plist: {truly_missing[:5]}{'...' if len(truly_missing) > 5 else ''}")
-                errors_count += len(truly_missing)
-            if shared:
-                print(f"[NARSEN_WARN] [{hname}] {len(shared)} frame(s) provided by another character's atlas (verify load order): {shared[:5]}{'...' if len(shared) > 5 else ''}")
-                warnings_count += len(shared)
-
-        # Buff animations dereference every frame, so another hero's atlas cannot satisfy them.
-        missing_buff_frames = sorted({
-            frame for frame in required_buff_frames
-            if frame not in available_frames and frame + ".png" not in available_frames
-        })
-        if missing_buff_frames:
-            print(f"[NARSEN_ERR] [{hname}] Missing {len(missing_buff_frames)} buff-effect frame(s) in loaded atlases: {missing_buff_frames[:5]}{'...' if len(missing_buff_frames) > 5 else ''}")
-            errors_count += len(missing_buff_frames)
-
-        # 5. Check texture sheet dimensions (<= 2048x2048)
-        for pl in plist_files:
-            png_path = pl.with_suffix(".png")
-            if png_path.exists():
-                try:
-                    from PIL import Image
-                    with Image.open(png_path) as im:
-                        w, h = im.size
-                        if w > 2048 or h > 2048:
-                            print(f"[NARSEN_ERR] [{hname}] Texture sheet exceeds 2048x2048: {png_path.name} is {w}x{h} (crashes mobile GPU)")
-                            errors_count += 1
-                except ImportError:
-                    pass
-
-        # 6. Verify sounds exist
-        for s in referenced_sounds:
-            audio_path = RESOURCES_DIR / s
-            if not audio_path.exists():
-                print(f"[NARSEN_WARN] [{hname}] Referenced sound not found: {s}")
-                warnings_count += 1
-
-        # 7. Check UI portraits against standard specifications (GEMINI.md & official v1.27_beta4)
-        ui_specs = [
-            ("avatar", RESOURCES_DIR / "UI" / f"{hname}_avatar.png", [(100, 88)]),
-            ("CutIn", RESOURCES_DIR / "Ougis" / f"{hname}_CutIn.png", [(200, 200), (226, 236)]),
-            ("Record full", RESOURCES_DIR / "Record" / f"{hname}_full.png", [(232, 205), (234, 229)]),
-            ("select card", RESOURCES_DIR / "Select" / f"{hname}_select.png", [(35, 65)]),
-            ("small icon", RESOURCES_DIR / "Result" / f"{hname}_small.png", [(32, 26)]),
-            ("rp icon", RESOURCES_DIR / "Report" / f"{hname}_rp.png", [(34, 34)]),
-        ]
-        try:
-            from PIL import Image
-            for label, asset_path, valid_dims in ui_specs:
-                if asset_path.exists():
-                    with Image.open(asset_path) as im:
-                        if im.size not in valid_dims:
-                            dims_str = " or ".join(f"{d[0]}x{d[1]}" for d in valid_dims)
-                            print(f"[NARSEN_ERR] [{hname}] {label} dimension mismatch: {asset_path.name} is {im.size[0]}x{im.size[1]}, expected {dims_str}")
-                            errors_count += 1
-            # Half portrait: Height standard ~180-260px, width dynamic (>=130px) to allow uncut arms/orbs
-            half_path = RESOURCES_DIR / "Select" / f"{hname}_half.png"
-            if half_path.exists():
-                with Image.open(half_path) as im:
-                    if im.size[1] < 180 or im.size[1] > 270 or im.size[0] < 120:
-                        print(f"[NARSEN_ERR] [{hname}] half portrait dimension mismatch: {half_path.name} is {im.size[0]}x{im.size[1]}, expected height ~180-260 and width >= 120")
-                        errors_count += 1
-            font_path = RESOURCES_DIR / "Select" / f"{hname}_font.png"
-            if font_path.exists():
-                with Image.open(font_path) as im:
-                    if im.size[1] not in (58, 63) or im.size[0] < 140:
-                        print(f"[NARSEN_ERR] [{hname}] font label dimension mismatch: {font_path.name} is {im.size[0]}x{im.size[1]}, expected height=58 or 63 and width>=140")
-                        errors_count += 1
-        except ImportError:
-            pass
-
-    if errors_count == 0:
-        print(f"[NARSEN] Integrity check passed with 0 errors ({warnings_count} warnings).")
-        return 0
-    else:
-        print(f"[NARSEN] Integrity check finished: {errors_count} error(s), {warnings_count} warning(s).")
-        return 1
+        heroes = match
+    return narsen_lint.run(heroes, strict=getattr(args, "strict", False), as_json=getattr(args, "json", False),
+                           use_allowlist=not getattr(args, "no_allowlist", False),
+                           quiet_warnings=getattr(args, "errors_only", False))
 
 
 def cmd_build(args) -> int:
     """Build Android APK (Debug or Release)."""
+    # Integrity gate: never ship data the engine will crash or blink on.
+    if not getattr(args, "skip_check", False):
+        import narsen_lint
+        print("[NARSEN] Running integrity check (errors only)...")
+        if narsen_lint.run(None, quiet_warnings=True) != 0:
+            print("[NARSEN_ERR] Integrity check failed; fix errors or pass --skip-check deliberately.")
+            return 1
     # Always sync assets first
-    cmd_sync(args)
+    rc = cmd_sync(args)
+    if rc:
+        return rc
 
     build_type = "Release" if getattr(args, "release", False) else "Debug"
     task_name = f"assemble{build_type}"
 
     print(f"[NARSEN] Starting {task_name}...")
     env = os.environ.copy()
-    default_jdk = "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home"
-    if "JAVA_HOME" not in env and os.path.exists(default_jdk):
-        env["JAVA_HOME"] = default_jdk
+    if "JAVA_HOME" not in env:
+        jdks = sorted(Path("/opt/homebrew/Cellar/openjdk@11").glob("*/libexec/openjdk.jdk/Contents/Home"))
+        if jdks:
+            env["JAVA_HOME"] = str(jdks[-1])
 
     cmd = ["./gradlew", task_name]
     proc = subprocess.run(cmd, cwd=STUDIO_DIR, env=env)
@@ -384,12 +146,19 @@ def cmd_build(args) -> int:
 
     out_folder = APK_DIR / build_type.lower()
     apk_files = list(out_folder.glob("*.apk")) if out_folder.exists() else []
-    if apk_files:
-        apk = apk_files[0]
-        size_mb = apk.stat().st_size / (1024 * 1024)
-        print(f"[NARSEN] Build successful: {apk.name} ({size_mb:.2f} MB)")
-        print(f"[NARSEN] Path: {apk}")
+    if not apk_files:
+        print(f"[NARSEN_ERR] Gradle finished but no APK found in {out_folder}")
+        return 1
+    apk = max(apk_files, key=lambda p: p.stat().st_mtime)
+    size_mb = apk.stat().st_size / (1024 * 1024)
+    print(f"[NARSEN] Build successful: {apk.name} ({size_mb:.2f} MB)")
+    print(f"[NARSEN] Path: {apk}")
     return 0
+
+
+def _adb(args) -> list[str]:
+    serial = getattr(args, "serial", None)
+    return ["adb", "-s", serial] if serial else ["adb"]
 
 
 def cmd_install(args) -> int:
@@ -401,9 +170,9 @@ def cmd_install(args) -> int:
         print(f"[NARSEN_ERR] No APK found in {out_folder}. Run build first.")
         return 1
 
-    apk = apk_files[0]
+    apk = max(apk_files, key=lambda p: p.stat().st_mtime)
     print(f"[NARSEN] Installing {apk.name} via adb...")
-    proc = subprocess.run(["adb", "install", "-r", str(apk)])
+    proc = subprocess.run(_adb(args) + ["install", "-r", str(apk)])
     return proc.returncode
 
 
@@ -412,14 +181,23 @@ def cmd_test(args) -> int:
     pkg = "com.blacksoul.narutosenki"
     activity = f"{pkg}/.NarutoSenki"
 
+    if shutil.which("adb") is None:
+        print("[NARSEN_ERR] adb not found in PATH")
+        return 1
+    adb = _adb(args)
     print(f"[NARSEN] Launching {activity}...")
-    subprocess.run(["adb", "shell", "am", "force-stop", pkg])
-    subprocess.run(["adb", "shell", "am", "start", "-n", activity])
+    subprocess.run(adb + ["shell", "am", "force-stop", pkg])
+    subprocess.run(adb + ["logcat", "-c"])
+    subprocess.run(adb + ["shell", "am", "start", "-n", activity])
 
-    print("[NARSEN] Monitoring logcat (Ctrl+C to stop)...")
-    log_cmd = ["adb", "logcat", "-v", "time", "-s", "cocos2d-x:V", "NARSEN_ERR:E", "NARSEN_WARN:W"]
+    # Diagnostics go through CCLog ("cocos2d-x debug info" tag) so they survive release builds.
+    print("[NARSEN] Monitoring logcat for NARSEN_ERR/NARSEN_WARN/crashes (Ctrl+C to stop)...")
+    log_cmd = adb + ["logcat", "-v", "time"]
     try:
-        subprocess.run(log_cmd)
+        with subprocess.Popen(log_cmd, stdout=subprocess.PIPE, text=True, errors="replace") as proc:
+            for line in proc.stdout:
+                if any(k in line for k in ("NARSEN_", "FATAL", "SIGSEGV", "AndroidRuntime", "libc    :")):
+                    print(line, end="")
     except KeyboardInterrupt:
         print("\n[NARSEN] Logcat stopped.")
     return 0
@@ -429,7 +207,8 @@ def cmd_clean(args) -> int:
     """Clean temporary and build files."""
     print("[NARSEN] Cleaning build artifacts and .DS_Store files...")
     for ds in WORKSPACE_ROOT.rglob(".DS_Store"):
-        ds.unlink(missing_ok=True)
+        if ".git" not in ds.parts:
+            ds.unlink(missing_ok=True)
     subprocess.run(["./gradlew", "clean"], cwd=STUDIO_DIR)
     print("[NARSEN] Clean completed.")
     return 0
@@ -527,6 +306,14 @@ def cmd_pack_sprites(args) -> int:
         stem = plist_path.stem
         parent_dir = plist_path.parent
 
+        # Never clobber sheets that already exist with the shard names we are about to write
+        # (e.g. packing Hero.plist must not overwrite a real Hero_2.plist from another pass).
+        clobber = [parent_dir / f"{stem}_{i + 1}.plist" for i in range(1, len(bins))
+                   if (parent_dir / f"{stem}_{i + 1}.plist").exists()]
+        if clobber:
+            print(f"[NARSEN_ERR] Refusing to overwrite existing shard(s): {[c.name for c in clobber]}")
+            return 1
+
         for idx, bin_frames in enumerate(bins):
             suffix = "" if idx == 0 else f"_{idx + 1}"
             out_png = parent_dir / f"{stem}{suffix}.png"
@@ -612,6 +399,12 @@ def cmd_make_hero_ui(args) -> int:
     return res.returncode
 
 
+def cmd_import(args) -> int:
+    """Transactional character import (see import_lib.py / AGENTS.md §9)."""
+    import import_lib
+    return import_lib.main(args)
+
+
 def main():
     parser = argparse.ArgumentParser(prog="narsen", description="NARSEN Developer CLI")
     subparsers = parser.add_subparsers(dest="command", help="Command to run")
@@ -623,20 +416,26 @@ def main():
     check_parser = subparsers.add_parser("check", help="Check character assets and XML integrity")
     check_parser.add_argument("hero", nargs="?", default=None, help="Hero name or omit for all")
     check_parser.add_argument("--all", action="store_true", help="Check all heroes")
+    check_parser.add_argument("--strict", action="store_true", help="Treat warnings as errors (required for new heroes)")
+    check_parser.add_argument("--json", action="store_true", help="Machine-readable output")
+    check_parser.add_argument("--errors-only", action="store_true", help="Hide warnings")
+    check_parser.add_argument("--no-allowlist", action="store_true", help="Ignore tools/lint_allowlist.toml")
 
     # build
     build_parser = subparsers.add_parser("build", help="Build Android APK")
     build_parser.add_argument("--release", action="store_true", help="Build release APK")
     build_parser.add_argument("--debug", action="store_true", help="Build debug APK (default)")
+    build_parser.add_argument("--skip-check", action="store_true", help="Skip the integrity gate (not recommended)")
 
     # install
     install_parser = subparsers.add_parser("install", help="Install APK via adb")
     install_parser.add_argument("--release", action="store_true", help="Install release APK")
     install_parser.add_argument("--debug", action="store_true", help="Install debug APK (default)")
+    install_parser.add_argument("-s", "--serial", default=None, help="adb device serial")
 
     # test
     test_parser = subparsers.add_parser("test", help="Launch game and monitor logs")
-    test_parser.add_argument("hero", nargs="?", help="Hero name to test")
+    test_parser.add_argument("-s", "--serial", default=None, help="adb device serial")
 
     # clean
     subparsers.add_parser("clean", help="Clean build outputs and temporary files")
@@ -652,6 +451,20 @@ def main():
     extract_parser.add_argument("input", help="Path to APK file, assets directory, or single .plist file")
     extract_parser.add_argument("-o", "--output", default="extracted_sprites", help="Output directory for sliced frames")
     extract_parser.add_argument("-n", "--ninja", default=None, help="Filter by character name (e.g. Obito, Guy)")
+
+    # import
+    imp = subparsers.add_parser("import", help="Import a character package from another project (AGENTS.md §9)")
+    imp.add_argument("src", help="Package folder")
+    imp.add_argument("--unit", action="append", required=True,
+                     help="<xml path inside package>=<NewName>; repeat for transform forms (first = base)")
+    imp.add_argument("--slot-map", action="append",
+                     help="<NewName>:skill01=@ExistingHero:skill01,skill02=skill01  (graft / move actions)")
+    imp.add_argument("--max-actions", action="append", help="<NewName>:13  keep only the first N actions")
+    imp.add_argument("--stats-from", action="append", help="<NewName>:<ExistingHero>  replace cheat stats by slot")
+    imp.add_argument("--base", default=None, help="Audio folder owner (default: first unit)")
+    imp.add_argument("--replace", action="store_true", help="Allow replacing an existing unit folder")
+    imp.add_argument("--dry-run", action="store_true", help="Import, lint, then roll everything back")
+    imp.add_argument("--scratch", default=None, help="Folder for rollback backups")
 
     # make-hero-ui
     ui_parser = subparsers.add_parser("make-hero-ui", help="Generate standardized hero UI PNGs and skill icons")
@@ -685,6 +498,7 @@ def main():
         "pack-sprites": cmd_pack_sprites,
         "extract-sprites": cmd_extract_sprites,
         "make-hero-ui": cmd_make_hero_ui,
+        "import": cmd_import,
     }
 
     cmd_fn = commands.get(args.command)
