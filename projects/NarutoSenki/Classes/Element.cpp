@@ -259,6 +259,7 @@ void Monster::setAI(float dt)
 		{
 			if (charName != "Dogs" &&
 				charName != "Mine" &&
+				charName != "ExpPapper" &&
 				charName != "Traps" &&
 				charName != "Yominuma" &&
 				charName != "Tsukuyomi")

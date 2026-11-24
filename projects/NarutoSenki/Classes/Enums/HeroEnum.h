@@ -88,6 +88,7 @@ namespace HeroEnum
 	mk_const(SasukeImmortal);
 	mk_const(MadaraUchiha);
 	mk_const(MadaraSixPaths);
+	mk_const(MadaraMusou);
 
 	// Custom Shinobi from NS PACK V2
 	mk_const(Yagura);
@@ -116,6 +117,35 @@ namespace HeroEnum
 	mk_const(Kaguya);
 	mk_const(Hagoromo);
 	mk_const(Juzo);
+	mk_const(Shisui);
+	mk_const(Zabuza);
+	mk_const(Menma);
+	mk_const(Dankato);
+	mk_const(Genma);
+
+	// NSWOS 2.01 batch
+	mk_const(Cee);
+	mk_const(Hayate);
+	mk_const(Iruka);
+	mk_const(Darui);
+	mk_const(Ao);
+	mk_const(Mizuki);
+	mk_const(Aoba);
+	mk_const(Chojuro);
+	mk_const(Kushimaru);
+	mk_const(Omoi);
+	mk_const(Raido);
+	mk_const(Motoi);
+	mk_const(Ibiki);
+
+	// v1.27 official batch characters
+	mk_const(Danzo);
+	mk_const(DanzoAwakened);
+	mk_const(Fu);
+	mk_const(Torune);
+	mk_const(Kidomaru);
+	constexpr const char *SakonUkon = "Sakon&Ukon";
+	mk_const(Zetsu);
 
 	// Bunshin
 	mk_const(NarutoClone);

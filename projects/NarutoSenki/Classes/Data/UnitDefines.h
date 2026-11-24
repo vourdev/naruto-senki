@@ -71,6 +71,37 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Kaguya,
 	HeroEnum::Hagoromo,
 	HeroEnum::Juzo,
+	HeroEnum::Shisui,
+	HeroEnum::Zabuza,
+	HeroEnum::Menma,
+	HeroEnum::Dankato,
+	HeroEnum::Genma,
+
+	// v1.27 official batch characters
+	HeroEnum::Danzo,
+	HeroEnum::Fu,
+	HeroEnum::Torune,
+	HeroEnum::Jirobo,
+	HeroEnum::Kidomaru,
+	HeroEnum::SakonUkon,
+	HeroEnum::Tayuya,
+	HeroEnum::Zetsu,
+
+	// Page 4: NSWOS 2.01 batch
+	HeroEnum::Cee,
+	HeroEnum::Hayate,
+	HeroEnum::Iruka,
+	HeroEnum::Darui,
+	HeroEnum::Ao,
+	HeroEnum::Mizuki,
+	HeroEnum::Aoba,
+	HeroEnum::Chojuro,
+	HeroEnum::Kushimaru,
+	HeroEnum::Omoi,
+	HeroEnum::Raido,
+	HeroEnum::Motoi,
+	HeroEnum::Ibiki,
+	"MadaraMusou",
 };
 
 constexpr size_t kHeroNum =  std::size(kHeroList);

@@ -387,11 +387,11 @@
 <e type="setCommand">reInvincible</e>
 <f>ObitoUnmask_Skill1_02</f>
 <e type="setDelay">4</e>
-<e type="setSound">Audio/ObitoUnmask/一技能1.ogg</e>
+<e type="setSound">Audio/ObitoUnmask/skill1_1.ogg</e>
 <f>ObitoUnmask_Skill1_03</f>
 <e type="setDelay">-9</e>
 <f>ObitoUnmask_Skill1_04</f>
-<e type="setSound">Audio/ObitoUnmask/树枝起.ogg</e>
+<e type="setSound">Audio/ObitoUnmask/branch_rise.ogg</e>
 <e type="setAttackBox">o2_hit</e>
 <f>ObitoUnmask_Skill1_05</f>
 <e type="setDelay">6</e>
@@ -408,7 +408,7 @@
 <f>ObitoUnmask_Skill1_11</f>
 <f>ObitoUnmask_Skill1_12</f>
 <e type="setDelay">6</e>
-<e type="setSound">Audio/ObitoUnmask/一2.mp3</e>
+<e type="setSound">Audio/ObitoUnmask/skill1_2.mp3</e>
 <f>ObitoUnmask_Skill1_13</f>
 <e type="setDelay">4</e>
 <f>ObitoUnmask_Skill1_14</f>
@@ -437,7 +437,7 @@
 <f>ObitoUnmask_Skill1_19</f>
 <f>ObitoUnmask_Skill1_20</f>
 <e type="setDelay">4</e>
-<e type="setSound">Audio/ObitoUnmask/树枝炸.ogg</e>
+<e type="setSound">Audio/ObitoUnmask/branch_explode.ogg</e>
 <f>ObitoUnmask_Skill1_21</f>
 <e type="setDelay">-4</e>
 <f>ObitoUnmask_Skill1_22</f>
@@ -448,9 +448,9 @@
 <e type="setDelay">2</e>
 <e type="setVFX">0.5,1,1</e>
 <f>ObitoUnmask_Skill3_01</f>
-<e type="setSound">Audio/ObitoUnmask/三技能音效.ogg</e>       
+<e type="setSound">Audio/ObitoUnmask/skill3_fx.ogg</e>       
 <f>ObitoUnmask_Skill3_02</f>
-<e type="setSound">Audio/ObitoUnmask/三技能1.ogg</e>      
+<e type="setSound">Audio/ObitoUnmask/skill3_1.ogg</e>      
 <f>ObitoUnmask_Skill3_03</f>
 <e type="setDelay">-4</e>
 <f>ObitoUnmask_Skill3_04</f>
@@ -471,7 +471,7 @@
 <e type="setBullet">ObitoFireSfx</e>
 <f>ObitoUnmask_Skill3_11</f>
 <e type="setDelay">2</e>
-<e type="setSound">Audio/ObitoUnmask/三技能2.ogg</e>    
+<e type="setSound">Audio/ObitoUnmask/skill3_2.ogg</e>    
 <f>ObitoUnmask_Skill3_12</f>
 <e type="setDelay">-6</e>
 <f>ObitoUnmask_Skill3_13</f>

@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Kidomaru</p>
+        <p type="attackValue">6000</p>
+        <p type="attackRangeX">63</p>
+        <p type="attackRangeY">70</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Kidomaru_Idle_001</f>
+        <f>Kidomaru_Idle_002</f>
+        <f>Kidomaru_Idle_003</f>
+        <f>Kidomaru_Idle_004</f>
+        <f>Kidomaru_Idle_005</f>
+        <f>Kidomaru_Idle_006</f>
+      </frame>
+    </action>
+    <action name="Walk">
+      <frame>
+        <f>Kidomaru_Walk_01</f>
+        <f>Kidomaru_Walk_02</f>
+        <f>Kidomaru_Walk_03</f>
+        <f>Kidomaru_Walk_04</f>
+        <f>Kidomaru_Walk_05</f>
+        <f>Kidomaru_Walk_06</f>
+      </frame>
+    </action>
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Kidomaru_Hurt_01</f>
+        <f>Kidomaru_Hurt_02</f>
+        <e type="setSound">Audio/Kidomaru/Kidomaru_hurt.ogg</e>
+      </frame>
+    </action>
+   <action name="AirHurt">
+     <frame>
+         <f>Kidomaru_AirHurt_001</f>
+     </frame>
+   </action>
+   <action name="KnockDown">
+      <frame>
+          <f>Kidomaru_KnockDown_001</f>
+          <f>Kidomaru_KnockDown_002</f>
+          <f>Kidomaru_KnockDown_003</f>
+            <e type="setDelay">60</e>
+          <f>Kidomaru_KnockDown_004</f>
+             <e type="setDelay">10</e>
+        <f>Kidomaru_KnockDown_005</f>
+      </frame>
+    </action>
+    <action name="Float">
+      <frame>
+          <f>Kidomaru_Float_001</f>
+          <e type="setDelay">10</e>
+          <f>Kidomaru_Float_002</f>
+          <e type="setDelay">10</e>
+          <f>Kidomaru_Float_003</f>
+      </frame>
+    </action>
+    <action name="Dead">
+      <frame>
+          <f>Kidomaru_KnockDown_001</f>
+          <f>Kidomaru_KnockDown_002</f>
+           <f>Kidomaru_KnockDown_003</f>
+          <e type="setSound">Audio/Kidomaru/Kidomaru_dead.ogg</e>
+      </frame>
+    </action>
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">60</p>
+        <p type="attackRangeX">16</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+      <f>KidomaruCombo_01</f>
+      <f>KidomaruCombo_02</f>
+      <f>KidomaruCombo_03</f>
+      <f>KidomaruCombo_04</f>
+      <e type="setSound">Audio/Effect/combo1.ogg</e>
+      <e type="setAttackBox">n_hit</e>
+      <f>KidomaruCombo_05</f>
+      <e type="setMove">8</e>
+      <f>KidomaruCombo_06</f>
+      <f>KidomaruCombo_07</f>
+      <f>KidomaruCombo_08</f>
+      <f>KidomaruCombo_09</f>
+      <e type="setSound">Audio/Effect/combo2.ogg</e>
+      <e type="setAttackBox">n_hit</e>
+      <e type="setMove">10</e>
+      <f>KidomaruCombo_10</f>
+    <e type="setDelay">10</e>
+      <f>KidomaruCombo_11</f>
+      <f>KidomaruCombo_12</f>
+      <f>KidomaruCombo_13</f>
+      <f>KidomaruCombo_14</f>
+      <e type="setMove">10</e>
+      <e type="setSound">Audio/Effect/combo3.ogg</e>
+      <e type="setAttackBox">l_hit</e>
+      <e type="setSound">Audio/Kidomaru/Kidomaru_combo.ogg</e>
+      <f>KidomaruCombo_15</f>
+    <e type="setDelay">10</e>
+      <f>KidomaruCombo_16</f>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+       <p type="attackType">Summon</p>
+       <p type="attackValue">0</p>
+       <p type="attackRangeX">16</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">10</p>
+       <p type="combatPoint">1240</p>
+     </data>
+     <frame>
+<e type="setCommand">setGainCKR</e>
+       <f>KidomaruSkill02_01</f>
+       <f>KidomaruSkill02_02</f>
+       <e type="setSound">Audio/Kidomaru/Kidomaru_skill2.ogg</e>
+       <f>KidomaruSkill02_03</f>
+       <e type="setSound">Audio/Effect/poof.ogg</e>
+       <e type="setMon">Monkey</e>
+       <e type="setSound">Audio/Kidomaru/Kidomaru_skill2_effect.ogg</e>
+       <f>KidomaruSkill02_04</f>
+       <e type="setDelay">20</e>
+     </frame>
+   </action>
+    <action name="skill02">
+        <data>
+          <p type="attackType">Summon</p>
+          <p type="attackValue">0</p>
+          <p type="attackRangeX">0</p>
+          <p type="attackRangeY">0</p>
+          <p type="cd">15</p>
+       <p type="combatPoint">1840</p>
+        </data>
+        <frame>         <f>KidomaruSkill01_01</f>
+          <f>KidomaruSkill01_02</f>
+          <f>KidomaruSkill01_03</f>
+          <e type="setSound">Audio/Kidomaru/Kidomaru_skill1.ogg</e>
+          <f>KidomaruSkill01_04</f>
+          <e type="setMon">Spiderweb</e>
+          <e type="setSound">Audio/Kidomaru/Kidomaru_telarana.ogg</e>
+          <f>KidomaruSkill01_05</f>
+          <f>KidomaruSkill01_06</f>
+          <f>KidomaruSkill01_07</f>
+          <f>KidomaruSkill01_04</f>
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+			<p type="attackType">aAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">25</p>
+       <p type="combatPoint">2840</p>
+        </data>
+        <frame>
+      <f>KidomaruSkill03_01</f>
+      <f>KidomaruSkill03_02</f>
+      <f>KidomaruSkill03_03</f>
+      <f>KidomaruSkill03_04</f>
+      <f>KidomaruSkill03_05</f>
+      <f>KidomaruSkill03_06</f>
+      <e type="setSound">Audio/Kidomaru/Kidomaru_skill3.ogg</e>
+ <e type="setMon">KidomaruJibaku</e>
+      <f>KidomaruSkill03_07</f>
+      <f>KidomaruSkill03_08</f>
+    <f>KidomaruSkill03_09</f>
+      <f>KidomaruSkill03_10</f>
+       </frame>
+    </action>
+   <action name="skill04">
+     <data>
+    <p type="attackType">aAttack</p>
+        <p type="attackValue">560</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">32</p>
+        <p type="cd">1</p>
+       <p type="combatPoint">4840</p>
+     </data>
+     <frame>
+      <e type="setSound">Audio/Effect/ougis.ogg</e>
+      <f>KidomaruSkill04_01</f>
+     <e type="setAttackBox">o_hit</e>
+      <e type="setSound">Audio/Kidomaru/Kidomaru_skill4.ogg</e>
+      <f>KidomaruSkill04_02</f>
+     <e type="setAttackBox">o_hit</e>
+     <e type="setDelay">7</e><e type="setMon">KidomaruJibakuEX</e>
+      <f>KidomaruSkill04_03</f>
+      <f>KidomaruSkill04_04</f>
+      <f>KidomaruSkill04_05</f>
+   <e type="setDelay">30</e>
+    <f>KidomaruSkill04_06</f>
+      <f>KidomaruSkill04_07</f>
+    <f>KidomaruSkill04_08</f>
+   <e type="setDelay">15</e>
+      <f>KidomaruSkill04_09</f>
+    <f>KidomaruSkill04_10</f>
+   <e type="setChargeB">450</e>
+      <e type="setSound">Audio/Kidomaru/Kidomaru_skill4_1.ogg</e>
+  <e type="setDelay">15</e>
+      <f>KidomaruSkill04_11</f>
+     <e type="setAttackBox">o2_hit</e>
+      <e type="setDelay">20</e>
+    <f>KidomaruSkill04_12</f>
+      <f>KidomaruSkill04_13</f>
+      <f>KidomaruSkill04_14</f>
+     </frame>
+   </action>
+    <action name="skill05">
+     <data>
+       <p type="attackType">cAttack</p>
+       <p type="attackValue">0</p>
+       <p type="attackRangeX">0</p>
+       <p type="attackRangeY">48</p>
+       <p type="cd">1</p>
+       <p type="combatPoint">8840</p>
+     </data>
+     <frame>
+      <e type="setSound">Audio/Effect/ougis.ogg</e>
+      <e type="setCommand">setInvincible</e>
+      <f>KidomaruSkill05_01</f>
+      <e type="setSound">Audio/Kidomaru/Kidomaru_skill5.ogg</e>
+      <f>KidomaruSkill01_01</f>
+      <f>KidomaruSkill01_02</f>
+      <f>KidomaruSkill01_03</f>
+      <f>KidomaruSkill05_02</f>
+      <f>KidomaruSkill01_04</f>
+      <e type="setMon">Spiderweb</e>
+      <f>KidomaruSkill01_05</f>
+      <f>KidomaruSkill01_06</f>
+      <f>KidomaruSkill01_07</f>
+      <f>KidomaruSkill01_04</f>
+      <e type="setDelay">10</e>
+      <e type="setOugis">15</e>
+      <e type="setJump">false</e>
+      <e type="setMon">Stream</e>
+      <f>KidomaruSkill05_03</f>
+      <e type="setSound">Audio/Kidomaru/Kidomaru_skill3.ogg</e>
+      <f>KidomaruSkill05_04</f>
+      
+      <e type="setMon">KidomaruTuji3</e><f>KidomaruSkill05_05</f>
+      <e type="setMon">KidomaruTuji2</e>
+      <e type="stopJump">140</e>
+      <e type="setJump">false</e>
+      <f>KidomaruSkill05_06</f>
+      <f>KidomaruSkill05_07</f>
+      <e type="setDelay">25</e>
+      <f>KidomaruSkill05_08</f>
+      <e type="setDelay">20</e>
+      <f>KidomaruSkill05_01</f>
+      <e type="setDelay">5</e>
+      <e type="setCommand">reInvincible</e>
+     </frame>
+   </action>
+
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+</unit>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">TengaiShinsei</p>
+			<p type="attackValue">9999</p>
+			<p type="attackRangeX">640</p>
+			<p type="attackRangeY">640</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>TengaiShinsei_Move_01</f>
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="NAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1200</p>
+			<p type="attackRangeX">640</p>
+			<p type="attackRangeY">640</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/MadaraMusou/TengaiShinsei.ogg</e>
+			<f>TengaiShinsei_Move_01</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_02</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_03</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_04</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_05</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_06</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_07</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_08</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_09</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_10</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_11</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>TengaiShinsei_Move_13</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_14</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_15</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_16</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_17</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_18</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_19</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>TengaiShinsei_Move_20</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TengaiShinsei_Move_21</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_22</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_23</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_24</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_25</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_26</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_27</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_28</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_29</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_30</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_31</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_32</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_33</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_34</f>
+			<e type="setDelay">10</e>
+			<f>TengaiShinsei_Move_35</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TengaiShinsei_Move_36</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TengaiShinsei_Move_37</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TengaiShinsei_Move_38</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TengaiShinsei_Move_39</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TengaiShinsei_Move_40</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TengaiShinsei_Move_41</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TengaiShinsei_Move_42</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>TengaiShinsei_Move_43</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>TengaiShinsei_Move_44</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>TengaiShinsei_Move_45</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>TengaiShinsei_Move_46</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>TengaiShinsei_Move_47</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>TengaiShinsei_Move_48</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>TengaiShinsei_Move_49</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>TengaiShinsei_Move_50</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>TengaiShinsei_Move_51</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>TengaiShinsei_Move_52</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+
+</unit>

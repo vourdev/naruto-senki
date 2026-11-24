@@ -1,0 +1,296 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+  <action name="Idle">
+    <data>
+      <p type="attackType">Cee</p>
+      <p type="attackValue">5500</p>
+      <p type="attackRangeX">63</p>
+      <p type="attackRangeY">80</p>
+      <p type="cd">224</p>
+    </data>
+    <frame>
+      <f>Cee_Idle_01</f>
+    </frame>
+  </action>
+  <action name="Walk">
+    <frame>
+      <f>Cee_Walk_01</f>
+      <f>Cee_Walk_02</f>
+      <f>Cee_Walk_03</f>
+      <f>Cee_Walk_04</f>
+      <f>Cee_Walk_05</f>
+      <f>Cee_Walk_06</f>
+    </frame>
+  </action>
+  <action name="Hurt">
+    <frame>
+      <e type="setMove">32</e>
+      <f>Cee_Hurt_01</f>
+      <f>Cee_Hurt_02</f>
+    </frame>
+  </action>
+  <action name="AirHurt">
+    <frame>
+      <f>Cee_AirHurt_01</f>
+    </frame>
+  </action>
+  <action name="KnockDown">
+    <frame>
+      <f>Cee_KnockDown_01</f>
+      <f>Cee_KnockDown_02</f>
+      <e type="setDelay">60</e>
+      <f>Cee_KnockDown_03</f>
+      <f>Cee_KnockDown_04</f>
+    </frame>
+  </action>
+  <action name="Float">
+    <frame>
+      <f>Cee_Float_01</f>
+      <e type="setDelay">10</e>
+      <f>Cee_Float_02</f>
+      <e type="setDelay">10</e>
+    </frame>
+  </action>
+  <action name="Dead">
+    <frame>
+      <f>Cee_KnockDown_01</f>
+      <f>Cee_KnockDown_02</f>
+      <e type="setSound">Audio/Effect/poof.ogg</e>
+    </frame>
+  </action>
+  <action name="nAttack">
+    <data>
+      <p type="attackType">nAttack</p>
+      <p type="attackValue">80</p>
+      <p type="attackRangeX">0</p>
+      <p type="attackRangeY">16</p>
+      <p type="cd">0</p>
+    </data>
+    <frame>
+      <f>Cee_NAttack_01</f>
+      <f>Cee_NAttack_02</f>
+      <e type="setAttackBox">n_hit</e>
+      <f>Cee_NAttack_03</f>
+      <e type="setSound">Audio/Effect/combo1.ogg</e>
+      <f>Cee_NAttack_04</f>
+      <e type="setDelay">10</e>
+      <f>Cee_NAttack_05</f>
+      <f>Cee_NAttack_06</f>
+      <f>Cee_NAttack_07</f>
+      <e type="setSound">Audio/Effect/combo2.ogg</e>
+      <e type="setAttackBox">l_hit</e>
+      <f>Cee_NAttack_08</f>
+      <e type="setDelay">10</e>
+    </frame>
+  </action>
+  <action name="skill01">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">285</p>
+      <p type="attackRangeX">32</p>
+      <p type="attackRangeY">32</p>
+      <p type="cd">10</p>
+    </data>
+    <frame>
+      <e type="setMove">-32</e>
+      <f>Cee_Skill01_01</f>
+      <f>Cee_Skill01_02</f>
+      <f>Cee_Skill01_03</f>
+      <e type="setDelay">10</e>
+      <f>Cee_Skill01_04</f>
+      <e type="setSound">Audio/Cee/Cee_skill1.ogg</e>
+      <f>Cee_Skill01_05</f>
+      <e type="setSound">Audio/Cee/Effect/Effect/lightning_effect1.ogg</e>
+      <f>Cee_Skill01_06</f>
+      <f>Cee_Skill01_07</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Cee_Skill01_08</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Cee_Skill01_09</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill01_10</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill01_11</f>
+      <f>Cee_Skill01_12</f>
+      <f>Cee_Skill01_13</f>
+      <e type="setDelay">1</e>
+    </frame>
+  </action>
+  <action name="skill02">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">215</p>
+      <p type="attackRangeX">32</p>
+      <p type="attackRangeY">32</p>
+      <p type="cd">15</p>
+    </data>
+    <frame>
+      <e type="setSound">Audio/Cee/Cee_skill2.ogg</e>
+      <f>Cee_Skill02_01</f>
+      <e type="setSkillEffect">smk</e>
+      <f>Cee_Skill02_02</f>
+      <e type="setSound">Audio/Cee/Effect/Effect/Skill02Effect.ogg</e>
+      <e type="setAttackBox">s_hit</e>
+      <f>Cee_Skill02_03</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Cee_Skill02_04</f>
+      <e type="setSound">Audio/Cee/Effect/Effect/Skill02Effect.ogg</e>
+      <e type="setAttackBox">s_hit</e>
+      <f>Cee_Skill02_05</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Cee_Skill02_06</f>
+      <e type="setSound">Audio/Cee/Effect/Effect/Skill02Effect.ogg</e>
+      <e type="setAttackBox">s_hit</e>
+      <f>Cee_Skill02_07</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Cee_Skill02_08</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Cee_Skill02_09</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Cee_Skill02_10</f>
+      <e type="setSound">Audio/Effect/bom.ogg</e>
+      <e type="setAttackBox">b_hit</e>
+      <f>Cee_Skill02_11</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Cee_Skill02_12</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Cee_Skill02_13</f>
+      <f>Cee_Skill02_14</f>
+      <e type="setDelay">1</e>
+    </frame>
+  </action>
+  <action name="skill03">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">460</p>
+      <p type="attackRangeX">32</p>
+      <p type="attackRangeY">32</p>
+      <p type="cd">25</p>
+    </data>
+    <frame>
+      <e type="setSound">Audio/Cee/Effect/Effect/Skill03Effect.ogg</e>
+      <f>Cee_Skill03_01</f>
+      <f>Cee_Skill03_02</f>
+      <f>Cee_Skill03_03</f>
+      <f>Cee_Skill03_04</f>
+      <f>Cee_Skill03_05</f>
+      <f>Cee_Skill03_06</f>
+      <e type="setDelay">15</e>
+      <e type="setSound">Audio/Cee/Cee_skill3.ogg</e>
+      <f>Cee_Skill03_07</f>
+      <e type="setMove">148</e>
+      <e type="setSound">Audio/Cee/Effect/Effect/lightning_effect.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill03_08</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill03_09</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Cee_Skill03_10</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Cee_Skill03_11</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill03_12</f>
+      <f>Cee_Skill03_13</f>
+      <e type="setDelay">1</e>
+    </frame>
+  </action>
+  <action name="skill04">
+    <data>
+      <p type="attackType">cAttack</p>
+      <p type="attackValue">660</p>
+      <p type="attackRangeX">32</p>
+      <p type="attackRangeY">32</p>
+      <p type="cd">1</p>
+    </data>
+    <frame>
+      <e type="setSound">Audio/Effect/ougis.ogg</e>
+      <f>Cee_Skill04_01</f>
+      <e type="setSound">Audio/Cee/Cee_skill4.ogg</e>
+      <f>Cee_Skill04_02</f>
+      <e type="setSound">Audio/Cee/Effect/Effect/lightning_effect2.ogg</e>
+      <e type="setAttackBox">b_hit</e>
+      <f>Cee_Skill04_03</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Cee_Skill04_04</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Cee_Skill04_05</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Cee_Skill04_06</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Cee_Skill04_07</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Cee_Skill04_08</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Cee_Skill04_09</f>
+      <f>Cee_Skill04_10</f>
+      <e type="setDelay">1</e>
+    </frame>
+  </action>
+  <action name="skill05">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">740</p>
+      <p type="attackRangeX">36</p>
+      <p type="attackRangeY">36</p>
+      <p type="cd">1</p>
+    </data>
+    <frame>
+      <e type="setSound">Audio/Effect/ougis.ogg</e>
+      <f>Cee_Skill05_01</f>
+      <f>Cee_Skill05_02</f>
+      <e type="setSound">Audio/Cee/Cee_skill5.ogg</e>
+      <f>Cee_Skill05_03</f>
+      <e type="setCommand">setInvincible</e>
+      <e type="setCommand">findTarget</e>
+      <e type="setCommand">setTransport</e>
+      <f>Cee_Skill05_04</f>
+      <e type="setSound">Audio/Cee/Effect/Effect/Skill05Effect.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill05_05</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill05_06</f>
+      <e type="setSound">Audio/Cee/Effect/Effect/Skill05Effect.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill05_07</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill05_08</f>
+      <e type="setSound">Audio/Cee/Effect/Effect/Skill05Effect.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill05_09</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill05_10</f>
+      <e type="setSound">Audio/Cee/Effect/Effect/Skill05Effect.ogg</e>
+      <f>Cee_Skill05_11</f>
+      <f>Cee_Skill05_12</f>
+      <e type="setOugis">10</e>
+      <f>Cee_Skill05_13</f>
+      <e type="setSound">Audio/Cee/Effect/Effect/Skill03Effect.ogg</e>
+      <f>Cee_Skill05_14</f>
+      <f>Cee_Skill05_15</f>
+      <f>Cee_Skill05_16</f>
+      <f>Cee_Skill05_17</f>
+      <f>Cee_Skill05_18</f>
+      <e type="setSound">Audio/Cee/Cee_skill5-1.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill05_19</f>
+      <e type="setSound">Audio/Cee/Effect/Effect/lightning_effect3.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill05_20</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill05_21</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Cee_Skill05_22</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Cee_Skill05_23</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Cee_Skill05_24</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill05_25</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Cee_Skill05_26</f>
+      <f>Cee_Skill05_27</f>
+      <f>Cee_Skill05_28</f>
+      <e type="setCommand">reInvincible</e>
+    </frame>
+  </action>
+</unit>

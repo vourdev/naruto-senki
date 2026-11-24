@@ -1,6 +1,8 @@
 #include "PauseLayer.h"
 #include "GameLayer.h"
 #include "HudLayer.h"
+#include "GameMode/Impl/Training.hpp"
+#include "GameMode/GameModeImpl.h"
 
 // Custom HUD editor items: index order matches the targets[] list in onCustomHud()
 static constexpr int kHudItemCount = 11;
@@ -70,7 +72,22 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 	customHud_btn->setScale(0.62f);
 	customHud_btn->setPosition(Vec2(cx, cy * 0.32f));
 
-	pauseMenu = Menu::create(resume_btn, btm_btn, opt_btn, customHud_btn, nullptr);
+	if (s_GameMode == GameMode::Training)
+	{
+		auto training = dynamic_cast<ModeTraining *>(getGameModeHandler());
+		bool isAI = training ? training->dummyAIEnabled : false;
+		ai_label = CCLabelBMFont::create(isAI ? "COM AI: ON" : "COM AI: OFF", Fonts::Default);
+		ai_label->setColor(isAI ? ccc3(255, 120, 120) : ccc3(180, 180, 180));
+		auto ai_btn = CCMenuItemLabel::create(ai_label, this, menu_selector(PauseLayer::onToggleAI));
+		ai_btn->setScale(0.50f);
+		ai_btn->setPosition(Vec2(cx, cy * 0.20f));
+
+		pauseMenu = Menu::create(resume_btn, btm_btn, opt_btn, customHud_btn, ai_btn, nullptr);
+	}
+	else
+	{
+		pauseMenu = Menu::create(resume_btn, btm_btn, opt_btn, customHud_btn, nullptr);
+	}
 	pauseMenu->setPosition(Vec2(0, 0));
 	addChild(pauseMenu, 4);
 
@@ -227,10 +244,68 @@ void PauseLayer::onOptions(Ref *sender)
 	closeBtn->setScale(0.52f);
 	closeBtn->setPosition(Vec2(winSize.width * 0.5f, 44));
 
-	preMenu = Menu::create(pre_btn, closeBtn, nullptr);
+	if (s_GameMode == GameMode::Training)
+	{
+		auto training = dynamic_cast<ModeTraining *>(getGameModeHandler());
+		bool isAI = training ? training->dummyAIEnabled : false;
+		ai_opt_label = CCLabelBMFont::create(isAI ? "COM AI: ON" : "COM AI: OFF", Fonts::Default);
+		ai_opt_label->setColor(isAI ? ccc3(255, 120, 120) : ccc3(180, 180, 180));
+		auto ai_opt_btn = CCMenuItemLabel::create(ai_opt_label, this, menu_selector(PauseLayer::onToggleAI));
+		ai_opt_btn->setScale(0.52f);
+		ai_opt_btn->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.26f));
+
+		preMenu = Menu::create(pre_btn, ai_opt_btn, closeBtn, nullptr);
+	}
+	else
+	{
+		preMenu = Menu::create(pre_btn, closeBtn, nullptr);
+	}
 	pre_btn->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.38f));
 	preMenu->setPosition(Vec2(0, 0));
 	optionsLayer->addChild(preMenu, 5);
+}
+
+void PauseLayer::onToggleAI(Ref *sender)
+{
+	auto training = dynamic_cast<ModeTraining *>(getGameModeHandler());
+	if (!training)
+		return;
+
+	training->dummyAIEnabled = !training->dummyAIEnabled;
+	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
+
+	const char *text = training->dummyAIEnabled ? "COM AI: ON" : "COM AI: OFF";
+	ccColor3B col = training->dummyAIEnabled ? ccc3(255, 120, 120) : ccc3(180, 180, 180);
+
+	if (ai_label)
+	{
+		ai_label->setString(text);
+		ai_label->setColor(col);
+	}
+	if (ai_opt_label)
+	{
+		ai_opt_label->setString(text);
+		ai_opt_label->setColor(col);
+	}
+
+	if (getGameLayer())
+	{
+		for (auto hero : getGameLayer()->_CharacterArray)
+		{
+			if (hero && hero->isCom())
+			{
+				if (training->dummyAIEnabled)
+				{
+					hero->doAI();
+				}
+				else
+				{
+					hero->unschedule(schedule_selector(CharacterBase::setAI));
+					hero->idle();
+				}
+			}
+		}
+	}
 }
 
 void PauseLayer::onOptionsClose(Ref *sender)
@@ -244,6 +319,7 @@ void PauseLayer::onOptionsClose(Ref *sender)
 	bgm_btn = nullptr;
 	voice_btn = nullptr;
 	pre_btn = nullptr;
+	ai_opt_label = nullptr;
 	soundMenu = nullptr;
 	preMenu = nullptr;
 	if (pauseMenu) pauseMenu->setVisible(true);

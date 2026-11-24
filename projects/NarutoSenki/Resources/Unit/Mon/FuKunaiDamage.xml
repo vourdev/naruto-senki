@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Tiger</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">29</p>
+        <p type="attackRangeY">15</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Fu_Blank</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Fu_Blank</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+         <f>Fu_Blank</f>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">660</p>
+        <p type="attackRangeX">40</p>
+        <p type="attackRangeY">36</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <e type="setChargeB">132</e>
+      <f>Fu_Blank</f>
+      <f>Fu_Blank</f>
+      <f>Fu_Blank</f>
+      <f>Fu_Blank</f>
+      <f>Fu_Blank</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Fu_Blank</f>
+      <e type="setAttackBox">b_hit</e>
+      <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

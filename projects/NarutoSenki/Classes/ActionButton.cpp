@@ -2,6 +2,7 @@
 #include "CharacterBase.h"
 #include "HudLayer.h"
 #include "Utils/Cocos2dxHelper.hpp"
+#include "GameMode/IGameModeHandler.hpp"
 
 ActionButton::ActionButton()
 {
@@ -27,6 +28,7 @@ ActionButton::ActionButton()
 	progressPointSprite = nullptr;
 	proressblinkMask = nullptr;
 	gearSign = nullptr;
+	gearIcon = nullptr;
 }
 
 bool ActionButton::init(const string &szImage)
@@ -207,6 +209,13 @@ bool ActionButton::isCanClick()
 
 void ActionButton::beganAnimation(bool isLock)
 {
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Training && (_abType == SKILL1 || _abType == SKILL2 || _abType == SKILL3))
+	{
+		setTimeCount(0);
+		return;
+	}
+
 	// record the click time
 	cc_timeval timeVal;
 	CCTime::gettimeofdayCocos2d(&timeVal, 0);
@@ -254,15 +263,35 @@ void ActionButton::beganAnimation(bool isLock)
 
 void ActionButton::setGearType(GearType type)
 {
-	auto gearIcon = Sprite::createWithSpriteFrameName(format("gear_{:02d}.png", (int)type).c_str());
-	gearIcon->setScale(0.85f);
-	gearIcon->setPosition(Vec2(18, 18));
-	addChild(gearIcon);
+	clearGearType();
+	auto icon = Sprite::createWithSpriteFrameName(format("gear_{:02d}.png", (int)type).c_str());
+	if (icon)
+	{
+		icon->setScale(0.85f);
+		icon->setPosition(Vec2(18, 18));
+		addChild(icon);
+		gearIcon = icon;
+	}
 	_gearType = type;
 
 	if (gearSign)
 	{
 		gearSign->removeFromParent();
+		gearSign = nullptr;
+	}
+}
+
+void ActionButton::clearGearType()
+{
+	if (gearIcon)
+	{
+		gearIcon->removeFromParentAndCleanup(true);
+		gearIcon = nullptr;
+	}
+	_gearType = GearType::None;
+	if (gearSign)
+	{
+		gearSign->removeFromParentAndCleanup(true);
 		gearSign = nullptr;
 	}
 }

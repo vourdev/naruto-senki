@@ -20,6 +20,8 @@ local gameMode = {
 	RandomDeathmatch = 7,
 	-- Training Dummy
 	Training = 8,
+	-- Musou wave survival
+	Musou = 9,
 }
 
 return gameMode

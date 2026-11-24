@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+
+	<action name="Idle">
+		<data>
+			<p type="attackType">SusanoWaveChop</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">120</p>
+			<p type="attackRangeY">120</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Susano_WaveChop_01</f>
+		</frame>
+	</action>
+
+	<action name="Walk">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="AirHurt">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1000</p>
+			<p type="attackRangeX">120</p>
+			<p type="attackRangeY">120</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Susano_WaveChop_01</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Susano_WaveChop_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Susano_WaveChop_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Susano_WaveChop_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Susano_WaveChop_05</f>
+			<e type="setAttackBox">a_hit</e>
+		</frame>
+	</action>
+
+</unit>

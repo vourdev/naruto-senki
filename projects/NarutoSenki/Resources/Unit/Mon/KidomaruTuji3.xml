@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">blank</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">11</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Kidomaru_Blank</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+          <f>Kidomaru_Blank</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Kidomaru_Blank</f>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">cAttack</p>
+        <p type="attackValue">6200</p>
+        <p type="attackRangeX">200</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+      <e type="setChargeB">-100</e>
+          <f>Kidomaru_Blank</f>
+          <f>Kidomaru_Blank</f>
+          <f>Kidomaru_Blank</f>
+          <f>Kidomaru_Blank</f>
+          <f>Kidomaru_Blank</f>
+          <e type="setAttackBox">f_hit</e>
+          <f>Kidomaru_Blank</f>
+          <f>Kidomaru_Blank</f>
+         <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

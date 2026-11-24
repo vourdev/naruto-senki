@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Danzo</p>
+        <p type="attackValue">5500</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">71</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Danzo_Idle_01</f>
+        <f>Danzo_Idle_02</f>
+        <f>Danzo_Idle_03</f>
+        <f>Danzo_Idle_04</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Danzo_Walk_01</f>
+        <f>Danzo_Walk_02</f>
+        <f>Danzo_Walk_03</f>
+        <f>Danzo_Walk_04</f>
+        <f>Danzo_Walk_05</f>
+        <f>Danzo_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Danzo_Hurt_01</f>
+        <f>Danzo_Hurt_02</f>
+        <e type="setSound">Audio/Danzo/Danzo_dead.ogg</e>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>Danzo_AirHurt_01</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>Danzo_KnockDown_01</f>
+          <e type="setDelay">10</e>
+          <f>Danzo_KnockDown_02</f>
+          <e type="setDelay">60</e>
+          <f>Danzo_KnockDown_03</f>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>Danzo_Float_01</f>
+          <e type="setDelay">10</e>
+          <f>Danzo_Float_02</f>
+          <e type="setDelay">10</e>
+          <f>Danzo_Float_03</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Danzo_KnockDown_01</f>
+          <f>Danzo_KnockDown_02</f>
+          <e type="setSound">Audio/Danzo/Danzo_dead.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">60</p>
+        <p type="attackRangeX">16</p>
+        <p type="attackRangeY">45</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>Danzo_NAttack_01</f>
+        <f>Danzo_NAttack_02</f>
+        <f>Danzo_NAttack_03</f>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Danzo_NAttack_04</f>
+        <f>Danzo_NAttack_05</f>
+        <f>Danzo_NAttack_06</f>
+        <e type="setMove">8</e>
+        <e type="setSound">Audio/Effect/combo2.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Danzo_NAttack_07</f>
+        <e type="setDelay">10</e>
+        <f>Danzo_NAttack_08</f>
+        <f>Danzo_NAttack_09</f>
+        <e type="setSound">Audio/Danzo/Danzo_combo.ogg</e>
+        <e type="setMove">10</e>
+        <e type="setSound">Audio/Effect/combo3.ogg</e>
+        <e type="setAttackBox">l_hit</e>
+        <f>Danzo_NAttack_10</f>
+        <e type="setDelay">10</e>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+	   <p type="attackType">Bullet</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">10</p>
+             <p type="combatPoint">1200</p>
+        </data>
+        <frame>
+        	<e type="setSound">Audio/Danzo/Danzo_skill1.ogg</e>
+            <f>Danzo_Skill01_01</f>
+            <f>Danzo_Skill01_02</f>
+            <f>Danzo_Skill01_03</f>
+            <f>Danzo_Skill01_04</f>
+            <f>Danzo_Skill01_05</f>
+            <f>Danzo_Skill01_06</f>
+            <e type="setDelay">10</e>
+            <f>Danzo_Skill01_07</f>
+            <f>Danzo_Skill01_08</f>
+            <e type="setMon">Taigyoku</e>
+            <f>Danzo_Skill01_09</f>
+            <f>Danzo_Skill01_08</f>
+            <f>Danzo_Skill01_09</f>
+            <f>Danzo_Skill01_04</f>
+            <f>Danzo_Skill01_01</f>
+     </frame>
+   </action>
+
+    <action name="skill02">
+        <data>
+		    <p type="attackType">cAttack</p>
+       <p type="attackValue">800</p>
+       <p type="attackRangeX">22</p>
+       <p type="attackRangeY">28</p>
+       <p type="cd">15</p>
+          <p type="combatPoint">1860</p>
+     </data>
+     <frame>
+     	   <e type="setSound">Audio/Danzo/Danzo_skill2.ogg</e>
+            <f>Danzo_Skill02_1_01</f>
+            <f>Danzo_Skill02_1_02</f>
+            <f>Danzo_Skill02_2_01</f>
+            <e type="setCharge">200</e>
+            <f>Danzo_Skill02_2_02</f>
+            <e type="setSound">Audio/Effect/punch1.ogg</e>
+            <e type="setAttackBox">o_hit</e>
+            <f>Danzo_Skill02_2_03</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>Danzo_Skill02_2_04</f>
+            <f>Danzo_Skill02_2_05</f>
+            <f>Danzo_Skill02_2_06</f>
+            <f>Danzo_Skill02_2_07</f>
+            <e type="setSound">Audio/Effect/damage_rasen.ogg</e>
+            <e type="setAttackBox">bf_hit</e>
+            <e type="setDelay">10</e>
+        </frame>
+    </action>
+
+    <action name="skill03">
+        <data>
+	   <p type="attackType">cBuff</p>
+       <p type="attackValue">400</p>
+       <p type="attackRangeX">0</p>
+       <p type="attackRangeY">13</p>
+       <p type="cd">25</p>
+      <p type="combatPoint">2000</p>
+        </data>
+        <frame>
+            <e type="setSound">Audio/Danzo/Danzo_skill3.ogg</e>
+            <f>Danzo_Skill01_01</f>
+            <f>Danzo_Skill01_02</f>
+            <f>Danzo_Skill01_03</f>
+            <f>Danzo_Skill03_01</f>
+            <e type="setDelay">10</e>
+            <f>Danzo_Skill03_02</f>
+            <f>Danzo_Skill03_03</f>
+            <f>Danzo_Skill03_04</f>
+            <f>Danzo_Skill03_05</f>
+            <f>Danzo_Skill03_04</f>
+            <f>Danzo_Skill01_04</f>
+            <f>Danzo_Skill01_01</f>
+            <e type="setBuff">17</e>
+        </frame>
+    </action>
+
+   <action name="skill04">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">220</p>
+       <p type="attackRangeX">0</p>
+       <p type="attackRangeY">46</p>
+       <p type="cd">1</p>
+      <p type="combatPoint">3200</p>
+     </data>
+     <frame>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
+        <e type="setSound">Audio/Danzo/Danzo_skill4.ogg</e>
+        <f>Danzo_Skill01_01</f>
+        <f>Danzo_Skill01_02</f>
+        <f>Danzo_Skill01_03</f>
+        <f>Danzo_Skill01_04</f>
+        <f>Danzo_Skill04_01</f>
+        <f>Danzo_Skill04_02</f>
+        <e type="setDelay">10</e>
+        <f>Danzo_Skill04_03</f>
+        <e type="setSound">Audio/Danzo/Danzo_futon.ogg</e>
+        <e type="setAttackBox">s_hit</e> 
+        <e type="setAttackBox">n_hit</e>
+        <f>Danzo_Skill04_04</f>
+        <e type="setAttackBox">l_hit</e>
+        <e type="setAttackBox">n_hit</e>
+        <e type="setDelay">1</e>
+        <f>Danzo_Skill04_05</f>
+        <e type="setAttackBox">l_hit</e>
+        <e type="setAttackBox">n_hit</e>
+        <e type="setDelay">1</e>
+        <f>Danzo_Skill04_06</f>
+        <e type="setAttackBox">s_hit</e>
+        <e type="setAttackBox">n_hit</e>
+        <e type="setDelay">1</e>
+        <f>Danzo_Skill04_07</f>
+        <e type="setAttackBox">s_hit</e>
+        <e type="setAttackBox">n_hit</e>
+        <e type="setDelay">1</e>
+        <f>Danzo_Skill04_08</f>
+        <e type="setDelay">1</e>
+        <f>Danzo_Skill04_09</f>
+        <e type="setDelay">1</e>
+        <f>Danzo_Skill01_04</f>
+        <f>Danzo_Skill01_01</f>
+     </frame>
+   </action>
+
+    <action name="skill05">
+      <data>
+       <p type="attackType">Summon</p>
+       <p type="attackValue">0</p>
+       <p type="attackRangeX">0</p>
+       <p type="attackRangeY">0</p>
+       <p type="cd">1</p>
+        <p type="combatPoint">8760</p>
+     </data>
+     <frame>
+    	<e type="setCommand">setInvincible</e>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
+        <f>Danzo_Skill01_01</f>
+        <f>Danzo_Skill01_02</f>
+        <f>Danzo_Skill01_03</f>
+        <f>Danzo_Skill01_04</f>
+        <f>Danzo_Skill01_05</f>
+        <f>Danzo_Skill01_06</f>
+        <e type="setSound">Audio/Danzo/Danzo_skill5.ogg</e>
+        <e type="setDelay">10</e>
+        <f>Danzo_Skill05_1_01</f>
+        <f>Danzo_Skill05_1_02</f>
+        <e type="setMon">Baku</e>
+        <f>Danzo_Skill05_1_03</f>
+        <e type="setDelay">50</e>
+        <f>Danzo_Skill05_1_04</f>
+        <f>Danzo_Skill05_1_01</f>
+        <f>Danzo_Skill01_04</f>
+        <f>Danzo_Skill01_01</f>
+        <f>Danzo_Skill01_03</f>
+        <f>Danzo_Skill05_2_01</f>
+        <f>Danzo_Skill05_2_02</f>
+        <f>Danzo_Skill05_2_03</f>
+        <f>Danzo_Skill05_2_04</f>
+        <f>Danzo_Skill05_2_05</f>
+        <f>Danzo_Skill05_2_06</f>
+        <f>Danzo_Skill05_2_07</f>
+        <f>Danzo_Skill05_2_08</f>
+        <f>Danzo_Skill05_2_09</f>
+        <f>Danzo_Skill05_2_10</f>
+        <f>Danzo_Skill05_2_11</f>
+        <f>Danzo_Skill05_2_12</f>
+        <f>Danzo_Skill05_2_13</f>
+        <f>Danzo_Skill05_2_14</f>
+        <f>Danzo_Skill05_2_15</f>
+        <f>Danzo_Skill05_2_16</f>
+        <f>Danzo_Skill05_2_17</f>
+        <e type="setCommand">reInvincible</e>
+        <f>Danzo_Skill05_2_17</f>
+        <e type="setTransform">40</e>
+     </frame>
+    </action>
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+    <action name="skill10">
+        <data>
+            <p type="attackType">NAttack</p>
+            <p type="attackValue">75</p>
+            <p type="attackRangeX">16</p>
+            <p type="attackRangeY">35</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+          <f>Danzo_Skill10_01</f>
+          <f>Danzo_Skill10_02</f>
+          <e type="setMove">28</e>
+          <e type="setAttackBox">ac_hit</e>
+          <e type="setSound">Audio/Effect/kong.ogg</e>
+          <f>Danzo_Skill10_03</f>
+          <e type="setAttackBox">n_hit</e>
+          <f>Danzo_Skill10_05</f>
+          <f>Danzo_Skill10_06</f>
+          <f>Danzo_Skill10_07</f>
+          <f>Danzo_Skill10_08</f>
+          <f>Danzo_Skill10_09</f>
+          <e type="setSound">Audio/Effect/kong.ogg</e>
+          <e type="setAttackBox">n_hit</e>
+          <f>Danzo_Skill10_10</f>
+          <f>Danzo_Skill10_11</f>
+          <e type="setAttackBox">n_hit</e>
+          <f>Danzo_Skill10_12</f>
+          <f>Danzo_Skill10_13</f>
+          <f>Danzo_Skill10_14</f>
+          <f>Danzo_Skill10_15</f>
+          <e type="setSound">Audio/Danzo/Danzo_skill10.ogg</e>
+          <e type="setMove">20</e>
+          <e type="setSound">Audio/Effect/combo3.ogg</e>
+          <f>Danzo_Skill10_16</f>
+          <e type="setAttackBox">l_hit</e>
+          <f>Danzo_Skill10_12</f>
+        </frame>
+    </action>
+   
+   
+</unit>

@@ -79,6 +79,8 @@ public:
 	CCLabelBMFont *gameClock;
 	Menu *pauseNenu;
 	Menu *gearMenu;
+	Menu *optionMenu = nullptr;
+	MenuItemSprite *optionMenuItem = nullptr;
 
 	Layer *miniLayer;
 	JoyStick *_joyStick;
@@ -149,6 +151,7 @@ public:
 	void addActionButton(ActionButton *btn);
 
 	void applyCustomHudLayout();
+	void initPracticeOptionButton();
 	void initPracticeControls();
 	void onPracticeResetCD(Ref *sender);
 	void onPracticeToggleAI(Ref *sender);

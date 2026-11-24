@@ -1,0 +1,285 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+  <action name="Idle">
+    <data>
+      <p type="attackType">Chojuro</p>
+      <p type="attackValue">5000</p>
+      <p type="attackRangeX">29</p>
+      <p type="attackRangeY">80</p>
+      <p type="cd">224</p>
+    </data>
+    <frame>
+      <f>Chojuro_Idle_01</f>
+      <f>Chojuro_Idle_02</f>
+      <f>Chojuro_Idle_03</f>
+      <f>Chojuro_Idle_04</f>
+      <f>Chojuro_Idle_05</f>
+      <f>Chojuro_Idle_06</f>
+    </frame>
+  </action>
+  <action name="Walk">
+    <frame>
+      <f>Chojuro_Walk_06</f>
+      <f>Chojuro_Walk_05</f>
+      <f>Chojuro_Walk_04</f>
+      <f>Chojuro_Walk_03</f>
+      <f>Chojuro_Walk_02</f>
+      <f>Chojuro_Walk_01</f>
+    </frame>
+  </action>
+  <action name="Hurt">
+    <frame>
+      <e type="setMove">32</e>
+      <f>Chojuro_Hurt_01</f>
+      <f>Chojuro_Hurt_02</f>
+      <e type="setSound">Audio/Effect/damage_o.ogg</e>
+    </frame>
+  </action>
+  <action name="AirHurt">
+    <frame>
+      <f>Chojuro_AirHurt_01</f>
+    </frame>
+  </action>
+  <action name="KnockDown">
+    <frame>
+      <f>Chojuro_KnockDown_01</f>
+      <f>Chojuro_KnockDown_02</f>
+      <f>Chojuro_KnockDown_03</f>
+      <e type="setDelay">10</e>
+      <f>Chojuro_KnockDown_04</f>
+      <e type="setDelay">20</e>
+      <f>Chojuro_KnockDown_05</f>
+      <e type="setDelay">30</e>
+    </frame>
+  </action>
+  <action name="Float">
+    <frame>
+      <f>Chojuro_Float_01</f>
+      <e type="setDelay">10</e>
+      <f>Chojuro_Float_02</f>
+      <e type="setDelay">10</e>
+      <f>Chojuro_Float_03</f>
+    </frame>
+  </action>
+  <action name="Dead">
+    <frame>
+      <f>Chojuro_KnockDown_01</f>
+      <f>Chojuro_KnockDown_02</f>
+      <f>Chojuro_KnockDown_03</f>
+      <e type="setSound">Audio/Effect/poof.ogg</e>
+    </frame>
+  </action>
+  <action name="nAttack">
+    <data>
+      <p type="attackType">nAttack</p>
+      <p type="attackValue">80</p>
+      <p type="attackRangeX">0</p>
+      <p type="attackRangeY">16</p>
+      <p type="cd">0</p>
+    </data>
+    <frame>
+      <f>Chojuro_NAttack_01</f>
+      <e type="setSound">Audio/Effect/combo1.ogg</e>
+      <e type="setAttackBox">n_hit</e>
+      <f>Chojuro_NAttack_02</f>
+      <e type="setDelay">10</e>
+      <f>Chojuro_NAttack_03</f>
+      <e type="setSound">Audio/Effect/combo1.ogg</e>
+      <f>Chojuro_NAttack_04</f>
+      <e type="setDelay">10</e>
+      <e type="setSound">Audio/Chojuro/Chojuro_Atk.ogg</e>
+      <f>Chojuro_NAttack_05</f>
+      <e type="setDelay">10</e>
+      <f>Chojuro_NAttack_06</f>
+      <e type="setDelay">10</e>
+    </frame>
+  </action>
+  <action name="skill01">
+    <data>
+      <p type="attackType">hsBuff</p>
+      <p type="attackValue">260</p>
+      <p type="attackRangeX">35</p>
+      <p type="attackRangeY">16</p>
+      <p type="cd">25</p>
+    </data>
+    <frame>
+      <f>Chojuro_Skill01_01</f>
+      <f>Chojuro_Skill01_02</f>
+      <f>Chojuro_Skill01_03</f>
+      <e type="setSound">Audio/Chojuro/Chojuro_Skill01.ogg</e>
+      <e type="setSound">Audio/Effect/baiyan.ogg</e>
+      <f>Chojuro_Skill01_04</f>
+      <e type="setDelay">10</e>
+      <e type="setBuff">200</e>
+      <e type="setCommand">addHP</e>
+    </frame>
+  </action>
+  <action name="skill02">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">280</p>
+      <p type="attackRangeX">16</p>
+      <p type="attackRangeY">32</p>
+      <p type="cd">10</p>
+    </data>
+    <frame>
+      <f>Chojuro_Skill02_01</f>
+      <e type="setSound">Audio/Effect/blade.ogg</e>
+      <f>Chojuro_Skill02_02</f>
+      <e type="setAttackBox">c_hit</e>
+      <e type="setSound">Audio/Effect/blade_damage.ogg</e>
+      <f>Chojuro_Skill02_03</f>
+      <e type="setDelay">5</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill02_04</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill02_05</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill02_06</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill02_07</f>
+    </frame>
+  </action>
+  <action name="skill03">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">390</p>
+      <p type="attackRangeX">0</p>
+      <p type="attackRangeY">30</p>
+      <p type="cd">20</p>
+    </data>
+    <frame>
+      <f>Chojuro_Skill03_01</f>
+      <e type="setSound">Audio/Chojuro/Chojuro_Skill03.ogg</e>
+      <f>Chojuro_Skill03_02</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill03_03</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill03_04</f>
+      <f>Chojuro_Skill03_05</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill03_06</f>
+      <f>Chojuro_Skill03_07</f>
+      <f>Chojuro_Skill03_08</f>
+      <f>Chojuro_Skill03_09</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Chojuro_Skill03_10</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill03_11</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill03_12</f>
+      <e type="setAttackBox">l_hit</e>
+      <e type="setAttackBox">f2_hit</e>
+      <f>Chojuro_Skill03_13</f>
+      <f>Chojuro_Skill03_14</f>
+    </frame>
+  </action>
+  <action name="skill04">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">600</p>
+      <p type="attackRangeX">0</p>
+      <p type="attackRangeY">6</p>
+      <p type="cd">1</p>
+    </data>
+    <frame>
+      <f>Chojuro_Skill04_01</f>
+      <e type="setCharge">200</e>
+      <e type="setSound">Audio/Chojuro/Chojuro_Skill04.ogg</e>
+      <f>Chojuro_Skill04_02</f>
+      <e type="setCharge">95</e>
+      <f>Chojuro_Skill04_03</f>
+      <e type="setCharge">95</e>
+      <f>Chojuro_Skill04_04</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill04_05</f>
+      <f>Chojuro_Skill04_06</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill04_07</f>
+      <f>Chojuro_Skill04_08</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Chojuro_Skill04_09</f>
+      <f>Chojuro_Skill04_10</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill04_11</f>
+      <e type="setFlipped">10</e>
+      <e type="setCharge">300</e>
+      <f>Chojuro_Skill04_12</f>
+      <e type="setDelay">-2</e>
+      <e type="setAttackBox">c_hit</e>
+      <e type="setSound">Audio/Effect/blade_damage.ogg</e>
+      <e type="setCharge">120</e>
+      <f>Chojuro_Skill04_13</f>
+      <e type="setDelay">-2</e>
+      <e type="setAttackBox">c_hit</e>
+      <e type="setCharge">120</e>
+      <f>Chojuro_Skill04_14</f>
+      <e type="setDelay">-2</e>
+      <e type="setAttackBox">c_hit</e>
+      <e type="setCharge">120</e>
+      <f>Chojuro_Skill04_15</f>
+      <e type="setDelay">-2</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill04_16</f>
+      <e type="setDelay">-2</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill04_17</f>
+      <e type="setDelay">-2</e>
+      <f>Chojuro_Skill04_18</f>
+      <f>Chojuro_Skill04_19</f>
+    </frame>
+  </action>
+  <action name="skill05">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">1000</p>
+      <p type="attackRangeX">32</p>
+      <p type="attackRangeY">48</p>
+      <p type="cd">1</p>
+    </data>
+    <frame>
+      <e type="setOugis">10</e>
+      <f>Chojuro_Skill05_01</f>
+      <e type="setDelay">4</e>
+      <f>Chojuro_Skill05_02</f>
+      <e type="setSound">Audio/Chojuro/Chojuro_Skill05_01.ogg</e>
+      <e type="setDelay">4</e>
+      <f>Chojuro_Skill05_03</f>
+      <e type="setDelay">4</e>
+      <f>Chojuro_Skill05_04</f>
+      <f>Chojuro_Skill05_05</f>
+      <e type="setDelay">7</e>
+      <e type="setBullet">HirameKarai</e>
+      <f>Chojuro_Skill05_05</f>
+      <f>Chojuro_Skill05_05</f>
+      <f>Chojuro_Skill05_05</f>
+      <f>Chojuro_Skill05_05</f>
+      <f>Chojuro_Skill05_05</f>
+      <f>Chojuro_Skill05_05</f>
+      <e type="setCommand">findTarget</e>
+      <e type="setCommand">setTransport</e>
+      <f>Chojuro_Skill05_06</f>
+      <e type="setAttackBox">c_hit</e>
+      <e type="setDelay">6</e>
+      <e type="setSound">Audio/Chojuro/Chojuro_Skill05_02.ogg</e>
+      <f>Chojuro_Skill05_07</f>
+      <e type="setAttackBox">c_hit</e>
+      <e type="setDelay">5</e>
+      <f>Chojuro_Skill05_08</f>
+      <e type="setAttackBox">c_hit</e>
+      <e type="setDelay">5</e>
+      <f>Chojuro_Skill05_09</f>
+      <e type="setAttackBox">c_hit</e>
+      <e type="setDelay">4</e>
+      <f>Chojuro_Skill05_10</f>
+      <e type="setAttackBox">c_hit</e>
+      <e type="setDelay">4</e>
+      <f>Chojuro_Skill05_11</f>
+      <e type="setAttackBox">c_hit</e>
+      <e type="setDelay">4</e>
+      <f>Chojuro_Skill05_12</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Chojuro_Skill05_13</f>
+    </frame>
+  </action>
+</unit>

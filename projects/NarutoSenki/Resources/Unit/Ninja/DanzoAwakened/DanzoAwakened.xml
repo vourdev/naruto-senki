@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">DanzoAwakened</p>
+        <p type="attackValue">5000</p>
+        <p type="attackRangeX">63</p>
+        <p type="attackRangeY">80</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>DanzoAwakened_Idle_01</f>
+        <f>DanzoAwakened_Idle_02</f>
+        <f>DanzoAwakened_Idle_03</f>
+        <f>DanzoAwakened_Idle_02</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>DanzoAwakened_Walk_01</f>
+        <f>DanzoAwakened_Walk_02</f>
+        <f>DanzoAwakened_Walk_03</f>
+        <f>DanzoAwakened_Walk_04</f>
+        <f>DanzoAwakened_Walk_05</f>
+        <f>DanzoAwakened_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>DanzoAwakened_Hurt_01</f>
+        <f>DanzoAwakened_Hurt_02</f>
+        <e type="setSound">Audio/DanzoAwakened/DanzoAwakened_hurt.ogg</e>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>DanzoAwakened_AirHurt_01</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>DanzoAwakened_KnockDown_01</f>
+           <e type="setDelay">10</e>
+          <f>DanzoAwakened_KnockDown_02</f>
+           <e type="setDelay">60</e>
+          <f>DanzoAwakened_KnockDown_03</f>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>DanzoAwakened_Float_01</f>
+          <e type="setDelay">10</e>
+          <f>DanzoAwakened_Float_02</f>
+          <e type="setDelay">10</e>
+          <f>DanzoAwakened_Float_03</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>DanzoAwakened_KnockDown_01</f>
+          <f>DanzoAwakened_KnockDown_02</f>
+          <e type="setSound">Audio/DanzoAwakened/DanzoAwakened_dead.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">100</p>
+        <p type="attackRangeX">16</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>DanzoAwakened_NAttack_01</f>
+        <f>DanzoAwakened_NAttack_02</f>
+        <f>DanzoAwakened_NAttack_03</f>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>DanzoAwakened_NAttack_04</f>
+        <f>DanzoAwakened_NAttack_05</f>
+        <f>DanzoAwakened_NAttack_06</f>
+        <e type="setMove">8</e>
+        <f>DanzoAwakened_NAttack_07</f>
+        <e type="setSound">Audio/Effect/combo2.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>DanzoAwakened_NAttack_08</f>
+        <f>DanzoAwakened_NAttack_09</f>
+        <f>DanzoAwakened_NAttack_10</f>
+        <e type="setAttackBox">n_hit</e>
+        <e type="setSound">Audio/DanzoAwakened/DanzoAwakened_combo.ogg</e> 
+        <f>DanzoAwakened_NAttack_11</f>
+        <e type="setSound">Audio/Effect/kuwu.ogg</e>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+      <p type="attackType">cAttack</p>
+      <p type="attackValue">560</p>
+      <p type="attackRangeX">38</p>
+      <p type="attackRangeY">35</p>
+      <p type="cd">10</p>
+      <p type="combatPoint">1440</p>
+     </data>
+     <frame>
+      <e type="setSound">Audio/DanzoAwakened/DanzoAwakened_skill1.ogg</e> 
+      <f>DanzoAwakened_Seal_01</f>
+      <f>DanzoAwakened_Seal_02</f>
+      <e type="setDelay">10</e>
+      <f>DanzoAwakened_Seal_03</f>
+      <f>DanzoAwakened_Skill01_01</f>
+      <e type="setSound">Audio/Effect/windeffect.ogg</e>
+      <e type="setAttackBox">l_hit</e>
+      <f>DanzoAwakened_Skill01_02</f>
+      <e type="setAttackBox">s_hit</e>
+      <f>DanzoAwakened_Skill01_03</f>
+      <e type="setAttackBox">s_hit</e>
+      <f>DanzoAwakened_Skill01_04</f>
+      <e type="setAttackBox">l_hit</e>
+      <f>DanzoAwakened_Skill01_05</f>
+      <f>DanzoAwakened_Skill01_06</f>
+      <f>DanzoAwakened_Skill01_07</f>
+      <f>DanzoAwakened_Skill01_08</f>
+      <e type="setDelay">10</e>
+      
+     </frame>
+   </action>
+    <action name="skill02">
+        <data>
+          <p type="attackType">cAttack</p>
+          <p type="attackValue">330</p>
+          <p type="attackRangeX">28</p>
+          <p type="attackRangeY">28</p>
+          <p type="cd">15</p>
+          <p type="combatPoint">1840</p>
+        </data>
+        <frame>
+        <e type="setSound">Audio/DanzoAwakened/DanzoAwakened_skill2.ogg</e> 
+        <f>DanzoAwakened_Skill02_01</f>      
+        <f>DanzoAwakened_Skill02_02</f>
+        <f>DanzoAwakened_Skill02_03</f>
+        <f>DanzoAwakened_Skill02_04</f>
+        <e type="setSound">Audio/Effect/root_mokuton.ogg</e>
+        <f>DanzoAwakened_Skill02_05</f>
+        <f>DanzoAwakened_Skill02_06</f>
+        <e type="setAttackBox">o_hit</e>
+        <f>DanzoAwakened_Skill02_07</f>
+        <e type="setAttackBox">l_hit</e>
+        <f>DanzoAwakened_Skill02_08</f>
+        <e type="setAttackBox">s_hit</e>
+        <f>DanzoAwakened_Skill02_07</f>
+        <e type="setAttackBox">l_hit</e>
+        <e type="setSound">Audio/Effect/root_mokuton.ogg</e>      
+        <f>DanzoAwakened_Skill02_06</f>
+        <e type="setAttackBox">s_hit</e>
+        <f>DanzoAwakened_Skill02_05</f>
+        <e type="setAttackBox">ab_hit</e>
+        <f>DanzoAwakened_Skill02_04</f>
+        <e type="setAttackBox">ab_hit</e>
+        <f>DanzoAwakened_Skill02_1_09</f>      
+        <f>DanzoAwakened_Skill02_1_10</f>
+        <f>DanzoAwakened_Skill02_1_11</f>
+        <f>DanzoAwakened_Skill02_1_12</f>
+        <e type="setSound">Audio/Effect/punch1.ogg</e>
+        <e type="setAttackBox">f2_hit</e>
+        <e type="setDelay">10</e>
+        <f>DanzoAwakened_Skill02_1_09</f>      
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+			<p type="attackType">cAttack</p>
+            <p type="attackValue">460</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">25</p>
+             <p type="combatPoint">2060</p>
+        </data>
+        <frame>
+        <e type="setSound">Audio/DanzoAwakened/DanzoAwakened_skill3.ogg</e> 
+        <f>DanzoAwakened_Skill03_01</f>
+        <f>DanzoAwakened_Skill03_02</f>
+        <f>DanzoAwakened_Skill03_03</f>
+        <f>DanzoAwakened_Skill03_04</f>
+        <f>DanzoAwakened_Skill03_05</f>
+        <f>DanzoAwakened_Skill03_06</f>
+        <e type="setSound">Audio/Effect/kong.ogg</e>
+        <e type="setMove">10</e>
+      <e type="setAttackBox">l_hit</e>
+        <e type="setBullet">Shinkujin1</e>
+        <e type="setDelay">10</e>
+        <f>DanzoAwakened_Skill03_07</f>
+        <e type="setDelay">10</e>
+        <f>DanzoAwakened_Skill03_08</f>
+        <e type="setDelay">10</e>
+        <f>DanzoAwakened_Skill03_09</f>
+        <f>DanzoAwakened_Skill03_10</f>
+        <e type="setDelay">10</e>
+        <f>DanzoAwakened_Skill03_11</f>
+        <e type="setSound">Audio/Effect/kong.ogg</e>
+        <e type="setMove">10</e>
+      <e type="setAttackBox">l_hit</e>
+        <e type="setBullet">Shinkujin2</e>
+        <e type="setDelay">10</e>
+        <f>DanzoAwakened_Skill03_12</f>
+        <e type="setDelay">5</e>
+        <f>DanzoAwakened_Skill03_13</f>
+        <e type="setDelay">10</e>
+        <f>DanzoAwakened_Skill03_14</f>
+        <f>DanzoAwakened_Skill03_15</f>
+        <f>DanzoAwakened_Skill03_16</f>
+        <e type="setCharge">200</e>
+        <f>DanzoAwakened_Skill03_16</f>
+        <e type="setSound">Audio/Effect/damage_o2.ogg</e>
+        <e type="setAttackBox">l_hit</e>
+        <f>DanzoAwakened_Skill03_17</f>
+        <e type="setAttackBox">l_hit</e>
+        <e type="setDelay">10</e>
+        <f>DanzoAwakened_Skill03_18</f>
+        <f>DanzoAwakened_Skill03_19</f>
+        <e type="setDelay">10</e>
+       </frame>
+    </action>
+   <action name="skill04">
+     <data>
+    <p type="attackType">Summon</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">0</p>
+        <p type="cd">1</p>
+        <p type="combatPoint">5360</p>
+     </data>
+     <frame>
+       <e type="setSound">Audio/Effect/ougis.ogg</e>
+       <e type="setSound">Audio/DanzoAwakened/DanzoAwakened_skill4.ogg</e> 
+       <f>DanzoAwakened_Seal_01</f>
+       <f>DanzoAwakened_Seal_02</f>
+       <e type="setDelay">10</e>
+       <f>DanzoAwakened_Skill04_01</f>
+       <f>DanzoAwakened_Skill04_02</f>
+       <f>DanzoAwakened_Skill04_03</f>
+       <f>DanzoAwakened_Skill04_04</f>
+       <f>DanzoAwakened_Skill04_05</f>
+       <e type="setMon">DanzoRoot</e>
+       <e type="setDelay">30</e>
+     </frame>
+   </action>
+    <action name="skill05">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">750</p>
+       <p type="attackRangeX">0</p>
+       <p type="attackRangeY">64</p>
+       <p type="cd">1</p>
+        <p type="combatPoint">8000</p>
+     </data>
+     <frame>
+
+      <e type="setSound">Audio/Effect/ougis.ogg</e>
+      <e type="setSound">Audio/DanzoAwakened/DanzoAwakened_skill5_1.ogg</e> 
+      <f>DanzoAwakened_Seal_01</f>
+      <f>DanzoAwakened_Seal_02</f>
+      <e type="setDelay">10</e>
+      <f>DanzoAwakened_Skill05_01</f>
+      <e type="setDelay">10</e>
+      <e type="setSound">Audio/DanzoAwakened/Ura1.ogg</e> 
+      <f>DanzoAwakened_Skill05_02</f>
+      <f>DanzoAwakened_Skill05_03</f>
+      <f>DanzoAwakened_Skill05_04</f>
+      <f>DanzoAwakened_Skill05_05</f>
+      <f>DanzoAwakened_Skill05_06</f>
+      <f>DanzoAwakened_Skill05_07</f>
+      <e type="setOugis">10</e>
+      <f>DanzoAwakened_Skill05_08</f>
+      <f>DanzoAwakened_Skill05_09</f>
+      <e type="setSound">Audio/DanzoAwakened/DanzoAwakened_skill5_2.ogg</e> 
+      <f>DanzoAwakened_Skill05_10</f>
+      <f>DanzoAwakened_Skill05_11</f>
+      <f>DanzoAwakened_Skill05_12</f>
+      <f>DanzoAwakened_Skill05_13</f>
+      <e type="setSound">Audio/DanzoAwakened/Ura2.ogg</e> 
+      <e type="setAttackBox">c_hit</e>
+      <f>DanzoAwakened_Skill05_14</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>DanzoAwakened_Skill05_15</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>DanzoAwakened_Skill05_16</f>
+      <e type="setAttackBox">ab_hit</e>
+      <e type="setAttackBox">n_hit</e>
+      <f>DanzoAwakened_Skill05_17</f>
+      <e type="setAttackBox">ab_hit</e>
+      <e type="setAttackBox">n_hit</e>
+      <f>DanzoAwakened_Skill05_18</f>
+      <e type="setAttackBox">ab_hit</e>
+      <e type="setAttackBox">n_hit</e>
+      <f>DanzoAwakened_Skill05_19</f>
+      <e type="setAttackBox">ab_hit</e>
+      <e type="setAttackBox">n_hit</e>
+      <f>DanzoAwakened_Skill05_20</f>
+      <e type="setAttackBox">ab_hit</e>
+      <e type="setAttackBox">n_hit</e>
+      <f>DanzoAwakened_Skill05_21</f>
+      <f>DanzoAwakened_Skill05_22</f>
+      <f>DanzoAwakened_Skill05_23</f>
+      <f>DanzoAwakened_Skill05_24</f>
+      <f>DanzoAwakened_Skill05_25</f>
+      <e type="setCommand">setDead</e>
+     </frame>
+   </action>
+
+    <action name="Izanagi">
+      <frame>
+        <e type="setSkillEffect">sharingan2</e>
+        <e type="setSound">Audio/DanzoAwakened/DanzoAwakened_izanagi.ogg</e> 
+        <f>DanzoAwakened_Izanagi_01</f>
+        <e type="setSound">Audio/DanzoAwakened/Izanagi.ogg</e> 
+        <f>DanzoAwakened_Izanagi_02</f>
+        <f>DanzoAwakened_Izanagi_03</f>
+        <f>DanzoAwakened_Izanagi_04</f>
+        <e type="setCommand">setTransport</e>
+        <f>DanzoAwakened_Izanagi_05</f>
+        <f>DanzoAwakened_Izanagi_06</f>
+      </frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+    <action name="skill10">
+        <data>
+            <p type="attackType">Idle</p>
+            <p type="attackValue">660</p>
+            <p type="attackRangeX">16</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">10</p>
+        </data>
+        <frame>
+            
+        </frame>
+    </action>
+    <action name="skill11">
+        <data>
+            <p type="attackType">Walk</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">15</p>
+        </data>
+        <frame>
+           
+        </frame>
+
+    </action>
+    <action name="skill12">
+        <data>
+            <p type="attackType">nAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+          
+        </frame>
+    </action>
+</unit>

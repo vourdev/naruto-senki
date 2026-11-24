@@ -123,14 +123,14 @@
           <e type="setSound">Audio/Effect/water_effect.ogg</e>
           <e type="setSound">Audio/Effect/weishoupao.ogg</e>
           <e type="setSound">Audio/Effect/Weishouyu.ogg</e>
-          <e type="setSound">Audio/Effect/地.ogg</e>
-          <e type="setSound">Audio/Effect/火.ogg</e>
-          <e type="setSound">Audio/Effect/雷.ogg</e>
-          <e type="setSound">Audio/Effect/树1.ogg</e>
-          <e type="setSound">Audio/Effect/树2.ogg</e>
-          <e type="setSound">Audio/Effect/跳跃.ogg</e>
-          <e type="setSound">Audio/Effect/跳跃2.ogg</e>
-          <e type="setSound">Audio/Effect/尾兽玉.ogg</e>
+          <e type="setSound">Audio/Effect/earth.ogg</e>
+          <e type="setSound">Audio/Effect/fire.ogg</e>
+          <e type="setSound">Audio/Effect/thunder.ogg</e>
+          <e type="setSound">Audio/Effect/tree1.ogg</e>
+          <e type="setSound">Audio/Effect/tree2.ogg</e>
+          <e type="setSound">Audio/Effect/jump.ogg</e>
+          <e type="setSound">Audio/Effect/jump2.ogg</e>
+          <e type="setSound">Audio/Effect/bijuudama.ogg</e>
           <f>未知帧数</f>
           <e type="setDetonation">0</e>
       </frame>

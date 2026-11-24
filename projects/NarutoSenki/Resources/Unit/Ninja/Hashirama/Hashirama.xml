@@ -30,7 +30,7 @@
         <e type="setMove">32</e>
         <f>Hashirama_Hurt_01</f>
         <f>Hashirama_Hurt_02</f>
-        <e type="setSound">Audio/柱间/受击.ogg</e>
+        <e type="setSound">Audio/Hashirama/hurt.ogg</e>
       </frame>
     </action>
    
@@ -66,7 +66,7 @@
       <frame>
           <f>Hashirama_KnockDown_01</f>
           <f>Hashirama_KnockDown_02</f>
-          <e type="setSound">Audio/柱间/阵亡.ogg</e>
+          <e type="setSound">Audio/Hashirama/dead.ogg</e>
       </frame>
     </action>
    
@@ -98,7 +98,7 @@
           <f>Hashirama_NAttack_10</f>
           <e type="setMove">16</e>
           <f>Hashirama_NAttack_11</f>
-          <e type="setSound">Audio/柱间/普攻.ogg</e>
+          <e type="setSound">Audio/Hashirama/attack.ogg</e>
           <e type="setAttackBox">bl_hit</e>
           <f>Hashirama_NAttack_12</f>
           <f>Hashirama_NAttack_13</f>
@@ -116,7 +116,7 @@
        <p type="cd">10</p>
      </data>
      <frame>
-     	 <e type="setSound">Audio/柱间/常态1.ogg</e>
+     	 <e type="setSound">Audio/Hashirama/skill1.ogg</e>
           <f>Hashirama_Skill01_01</f>
           <e type="setDelay">-2</e>
           <f>Hashirama_Skill01_02</f>
@@ -172,7 +172,7 @@
             <p type="cd">15</p>
         </data>
         <frame>
-          <e type="setSound">Audio/柱间/常态2.ogg</e>
+          <e type="setSound">Audio/Hashirama/skill2.ogg</e>
           <f>Hashirama_Skill02_01</f>
           <f>Hashirama_Skill02_02</f>
           <f>Hashirama_Skill02_03</f>
@@ -201,7 +201,7 @@
             <p type="cd">25</p>
         </data>
         <frame>
-            <e type="setSound">Audio/柱间/常态3.ogg</e>
+            <e type="setSound">Audio/Hashirama/skill3.ogg</e>
             <f>Hashirama_Skill03_01</f>
             <e type="setBuff">17</e>
             <e type="setDelay">10</e>
@@ -222,7 +222,7 @@
        <p type="cd">1</p>
      </data>
      <frame>
-        <e type="setSound">Audio/柱间/常态4.ogg</e>
+        <e type="setSound">Audio/Hashirama/skill4.ogg</e>
         <e type="setCommand">setInvincible</e>
         <f>Hashirama_Skill05_01</f>
         <f>Hashirama_Skill05_02</f>
@@ -231,23 +231,23 @@
         <f>Hashirama_Skill04_03</f>
         <e type="setAttackBox">o_hit</e>
         <e type="setSkillEffect">Kujiyose</e>
-        <e type="setSound">Audio/柱间/常态4_1.ogg</e>
+        <e type="setSound">Audio/Hashirama/skill4_1.ogg</e>
         <f>Hashirama_Skill04_04</f>
         <f>Hashirama_Skill04_05</f>
         <e type="setAttackBox">c_hit</e>
-        <e type="setSound">Audio/柱间/常态4_1.ogg</e>
+        <e type="setSound">Audio/Hashirama/skill4_1.ogg</e>
         <f>Hashirama_Skill04_06</f>
         <f>Hashirama_Skill04_07</f>
         <e type="setAttackBox">o_hit</e>
-        <e type="setSound">Audio/柱间/常态4_1.ogg</e>
+        <e type="setSound">Audio/Hashirama/skill4_1.ogg</e>
         <f>Hashirama_Skill04_08</f>
         <f>Hashirama_Skill04_09</f>
         <e type="setAttackBox">c_hit</e>
-        <e type="setSound">Audio/柱间/常态4_1.ogg</e>
+        <e type="setSound">Audio/Hashirama/skill4_1.ogg</e>
         <f>Hashirama_Skill04_10</f>
         <f>Hashirama_Skill04_11</f>
         <e type="setAttackBox">o_hit</e>
-        <e type="setSound">Audio/柱间/常态4_1.ogg</e>
+        <e type="setSound">Audio/Hashirama/skill4_1.ogg</e>
         <f>Hashirama_Skill04_12</f>
         <f>Hashirama_Skill04_13</f>
         <e type="setAttackBox">o_hit</e>
@@ -272,13 +272,13 @@
             <p type="cd">1</p>
         </data>
         <frame>
-            <e type="setSound">Audio/Effect/树1.ogg</e>
+            <e type="setSound">Audio/Effect/tree1.ogg</e>
             <e type="setCommand">setInvincible</e>
             <f>Hashirama_Skill05_01</f>
             <e type="setOugis">10</e>
             <f>Hashirama_Skill05_02</f>
             <e type="setDelay">10</e>
-            <e type="setSound">Audio/Effect/树1.ogg</e>
+            <e type="setSound">Audio/Effect/tree1.ogg</e>
             <f>Hashirama_Skill05_03</f>
             <f>Hashirama_Skill05_04</f>
             <e type="setAttackBox">c_hit</e>
@@ -383,7 +383,7 @@
             <e type="setCharge">280</e>
             <f>Hashirama_Skill12_02</f>
             <f>Hashirama_Skill12_03</f>
-            <e type="setSound">Audio/柱间/常态3_1.ogg</e>
+            <e type="setSound">Audio/Hashirama/skill3_1.ogg</e>
             <f>Hashirama_Skill12_04</f>
             <e type="setAttackBox">a_hit</e>
             <f>Hashirama_Skill12_05</f>

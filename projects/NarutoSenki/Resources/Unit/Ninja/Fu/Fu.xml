@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Fu</p>
+        <p type="attackValue">5500</p>
+        <p type="attackRangeX">63</p>
+        <p type="attackRangeY">76</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Fu_Idle_01</f>
+        <f>Fu_Idle_02</f>
+        <f>Fu_Idle_03</f>
+        <f>Fu_Idle_04</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Fu_Walk_01</f>
+        <f>Fu_Walk_02</f>
+        <f>Fu_Walk_03</f>
+        <f>Fu_Walk_04</f>
+        <f>Fu_Walk_05</f>
+        <f>Fu_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Fu_Hurt_01</f>
+        <f>Fu_Hurt_02</f>
+        <e type="setSound">Audio/Fu/Fu_Adr_Hit_3.ogg</e>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>Fu_AirHurt_01</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>Fu_KnockDown_01</f>
+          <f>Fu_KnockDown_02</f>
+          <e type="setDelay">10</e>
+          <f>Fu_KnockDown_03</f>
+          <e type="setDelay">60</e>
+          <f>Fu_KnockDown_04</f>
+          <f>Fu_KnockDown_05</f>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>Fu_Float_01</f>
+          <e type="setDelay">10</e>
+          <f>Fu_Float_02</f>
+          <e type="setDelay">10</e>
+          <f>Fu_Float_03</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Fu_KnockDown_01</f>
+          <f>Fu_KnockDown_02</f>
+          <f>Fu_KnockDown_03</f>
+          <e type="setSound">Audio/Fu/Fu_Adr_Die_4.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">100</p>
+        <p type="attackRangeX">10</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+          <f>Fu_NAttack_01</f>
+        <f>Fu_NAttack_02</f>
+        <e type="setAttackBox">n_hit</e>
+        <f>Fu_NAttack_03</f>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
+        <f>Fu_NAttack_04</f>
+        <f>Fu_NAttack_05</f>
+        <f>Fu_NAttack_06</f>
+        <e type="setMove">8</e>
+        <f>Fu_NAttack_07</f>
+        <e type="setSound">Audio/Effect/kong.ogg</e>
+        <e type="setAttackBox">l_hit</e>
+        <f>Fu_NAttack_08</f>
+        <f>Fu_NAttack_09</f>
+        <e type="setMove">8</e>
+        <e type="setSound">Audio/Fu/Fu_Adr_Atk104_End.ogg</e>
+        <f>Fu_NAttack_10</f>
+        <e type="setAttackBox">n_hit</e>
+        <e type="setSound">Audio/Effect/combo3.ogg</e>
+          <f>Fu_NAttack_01</f>
+        <f>Fu_NAttack_02</f>
+        <e type="setAttackBox">n_hit</e>
+        <f>Fu_NAttack_03</f>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
+        <f>Fu_NAttack_04</f>
+        <f>Fu_NAttack_05</f>
+        <f>Fu_NAttack_06</f>
+        <e type="setMove">8</e>
+        <f>Fu_NAttack_07</f>
+        <e type="setSound">Audio/Effect/kong.ogg</e>
+        <e type="setAttackBox">l_hit</e>
+        <f>Fu_NAttack_08</f>
+        <f>Fu_NAttack_09</f>
+        <e type="setMove">8</e>
+        <e type="setSound">Audio/Fu/Fu_Adr_SkillA_202_Head_2.ogg</e>
+        <f>Fu_NAttack_10</f>
+        <e type="setAttackBox">n_hit</e>
+        <e type="setSound">Audio/Effect/combo3.ogg</e>
+          <f>Fu_NAttack_01</f>
+        <f>Fu_NAttack_02</f>
+        <e type="setAttackBox">n_hit</e>
+        <f>Fu_NAttack_03</f>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
+        <f>Fu_NAttack_04</f>
+        <f>Fu_NAttack_05</f>
+        <f>Fu_NAttack_06</f>
+        <e type="setMove">8</e>
+        <f>Fu_NAttack_07</f>
+        <e type="setSound">Audio/Effect/kong.ogg</e>
+        <e type="setAttackBox">l_hit</e>
+        <f>Fu_NAttack_08</f>
+        <f>Fu_NAttack_09</f>
+        <e type="setMove">8</e>
+        <e type="setSound">Audio/Fu/Fu_Adr_Atk104_End.ogg</e>
+        <f>Fu_NAttack_10</f>
+        <e type="setAttackBox">n_hit</e>
+        <e type="setSound">Audio/Effect/combo3.ogg</e>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+      <p type="attackType">aAttack</p>
+         <p type="attackValue">0</p>
+         <p type="attackRangeX">0</p>
+         <p type="attackRangeY">0</p>
+         <p type="cd">10</p>
+         <p type="combatPoint">1220</p>
+     </data>
+     <frame>
+        <e type="setSound">Audio/Fu/Fu_SkillB_301_Head_1.ogg</e>
+        <f>Fu_KnockDown_05</f>
+        <f>Fu_KnockDown_04</f>
+        <e type="setJump">false</e>
+        <f>Fu_Skill01_01</f>
+        <f>Fu_Skill01_02</f>
+        <e type="setMon">FuKunaiDamage</e>
+        <f>Fu_Skill01_03</f>
+        <e type="setMon">FuKunai</e>
+        <e type="setDelay">30</e>
+        <f>Fu_KnockDown_04</f>
+        <f>Fu_KnockDown_05</f>
+     </frame>
+   </action>
+    <action name="skill02">
+        <data>
+          <p type="attackType">aAttack</p>
+            <p type="attackValue">1000</p>
+            <p type="attackRangeX">20</p>
+            <p type="attackRangeY">20</p>
+            <p type="cd">15</p>
+            <p type="combatPoint">1860</p>
+        </data>
+        <frame>        <f>Fu_NAttack_04</f><e type="setCommand">setInvincible</e>
+          <e type="setDelay">10</e>
+        <f>Fu_NAttack_05</f>
+          <e type="setShadow">13</e>
+        <e type="setChargeB">230</e>
+        <f>Fu_NAttack_05</f>
+          <e type="setShadow">13</e>
+        <f>Fu_NAttack_06</f>     <e type="setSound">Audio/Fu/Fu_Adr_Atk105_1.ogg</e>
+        <e type="setAttackBox">o2_hit</e><f>Fu_NAttack_07</f>
+        <e type="setCommand">reInvincible</e>
+        <e type="setSound">Audio/Effect/kong.ogg</e>
+          <e type="setSound">Audio/Fu/Fu_Adr_SkillB_XZS_Head_2.ogg</e>
+          <f>Fu_Skill02_01</f>
+          <f>Fu_Skill02_02</f>
+          <f>Fu_Skill02_03</f>
+          <f>Fu_Skill02_04</f>
+          <f>Fu_Skill02_05</f>
+          <e type="setTrap">FuStraw</e>
+          <f>Fu_Skill02_05</f>
+          <f>Fu_Skill02_04</f>
+          <f>Fu_Skill02_03</f>
+
+        
+        </frame>
+    </action>
+       <action name="skill03">
+        <data>
+        <p type="attackType">Summon</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">20</p>
+            <p type="combatPoint">2000</p>
+        </data>
+        <frame>
+        <e type="setSound">Audio/Fu/VO_yamanakafuu_11.ogg</e>
+        <f>Fu_Skill02_01</f>
+        <f>Fu_Skill02_02</f>
+        <f>Fu_Skill02_03</f>
+        <f>Fu_Skill03_01</f>
+        <e type="setBullet">FuWave</e>
+        <f>Fu_Skill03_02</f>
+        <e type="setMon">Kage2</e>
+        <f>Fu_Skill03_03</f>
+        <e type="setDelay">10</e>
+       </frame>
+    </action>
+   <action name="skill04">
+     <data>
+    <p type="attackType">aAttack</p>
+        <p type="attackValue">1720</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">1</p>
+        <p type="combatPoint">3120</p>
+     </data>
+     <frame><e type="setCommand">setGainCKR</e><e type="setCommand">setGainCKR</e>
+        <e type="setCommand">setInvincible</e>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
+      <f>Fu_Skill04_01</f>
+      <e type="setSound">Audio/Fu/VO_yamanakafuu_17.ogg</e>
+      <f>Fu_Skill04_02</f>
+      <f>Fu_Skill04_03</f>
+      <f>Fu_Skill04_04</f>
+      <f>Fu_Skill04_05</f>
+      
+      <e type="setCommand">findTarget</e>
+      
+      <e type="setCommand">setTransport</e><f>Fu_Skill04_06</f><f>Fu_Skill04_1_01</f>
+        <e type="setSound">Audio/Sasuke/sasuke_skill1_1.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Fu_Skill04_1_02</f>
+      <f>Fu_Skill04_1_03</f>
+      <f>Fu_Skill04_1_04</f>
+      <e type="setCommand">findTarget</e>
+      <e type="setCommand">setTransport</e>
+      <e type="setAttackBox">ac_hit</e>
+        <e type="setSound">Audio/Sasuke/sasuke_skill1_1.ogg</e>
+      <f>Fu_Skill04_1_05</f>
+      <f>Fu_Skill04_1_06</f>
+       <e type="setCommand">findTarget</e>
+       <e type="setCommand">setTransport</e>
+       <f>Fu_Skill04_07</f>
+       <f>Fu_Skill04_01</f>
+          <e type="setShadow">10</e>
+      <e type="setSound">Audio/Fu/VO_yamanakafuu_13.ogg</e>
+        <e type="setChargeB">-195</e>
+          <f>Fu_Skill02_04</f>
+          <e type="setShadow">10</e>
+          <e type="setDelay">20</e>
+          <f>Fu_Skill02_03</f>
+        <e type="setCommand">reInvincible</e>
+     </frame>
+   </action>
+    <action name="skill05">
+     <data>
+          <p type="attackType">cAttack</p>
+          <p type="attackValue">260</p>
+          <p type="attackRangeX">58</p>
+          <p type="attackRangeY">38</p>
+          <p type="combatPoint">4000</p>
+     </data>
+     <frame><e type="setCommand">setGainCKR</e><e type="setCommand">setGainCKR</e>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
+        
+        <f>Fu_Skill05_01</f>
+      <e type="setSound">Audio/Fu/VO_yamanakafuu_38.ogg</e>
+        <f>Fu_Skill05_02</f>
+        <f>Fu_Skill05_03</f>
+        <f>Fu_Skill05_04</f>
+        <e type="setMon">FakeTorune1</e>
+      <e type="setSound">Audio/Fu/Fu_aoyi_sfx_c.ogg</e>
+        <f>Fu_Skill05_05</f>
+        <e type="setAttackBox">l_hit</e>
+        <f>Fu_Skill05_06</f>
+        <e type="setAttackBox">bl_hit</e>
+        <f>Fu_Skill05_07</f>
+        <e type="setAttackBox">l_hit</e>
+        <f>Fu_Skill05_08</f>
+        <e type="setAttackBox">bl_hit</e>
+        <f>Fu_Skill05_09</f>
+        <e type="setOugis">10</e>
+        <f>Fu_Skill05_10</f>
+        <e type="setAttackBox">s_hit</e>
+        <f>Fu_Skill05_11</f>
+        <f>Fu_Skill05_12</f>
+        <f>Fu_Skill05_13</f>
+        <e type="setSound">Audio/Fu/VO_yamanakafuu_11.ogg</e>
+<e type="setCommand">setInvincible</e>
+        <e type="setBullet">Shintenshin2</e>
+        <f>Fu_Skill02_03</f>
+        <e type="setDelay">200</e> 
+        <e type="setCommand">reInvincible</e>
+     </frame>
+   </action>
+
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+    <action name="skill10">
+        <data>
+            <p type="attackType">idle</p>
+            <p type="attackValue">660</p>
+            <p type="attackRangeX">16</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">10</p>
+        </data>
+        <frame>
+      <e type="setSound">Audio/Fu/Fu_SkillB_xzs_head.ogg</e>
+        <f>Fu_Skill05_14</f>
+        <f>Fu_Skill05_15</f>
+        <f>Fu_Skill05_16</f>
+        </frame>
+    </action>
+    <action name="skill11">
+        <data>
+            <p type="attackType">summon</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">15</p>
+        </data>
+        <frame>
+           
+        </frame>
+
+    </action>
+    <action name="skill12">
+        <data>
+            <p type="attackType">idle</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+           
+        </frame>
+
+    </action>
+</unit>

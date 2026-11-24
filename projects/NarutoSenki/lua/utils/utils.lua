@@ -45,9 +45,12 @@ end
 
 function tools.registerCustomHeroUISprites()
     -- Keep in sync with CharacterRegistry::getCustomHeroes() (C++)
-    local heroes = {'YugitoEdo', 'MadaraUchiha', 'MadaraSixPaths', 'SasukeRinnegan', 'ETMadara', 'Yagura', 'Toneri', 'ObitoUnmask', 'MinatoEdoKcm',
+    local heroes = {'YugitoEdo', 'MadaraUchiha', 'MadaraSixPaths', 'MadaraMusou', 'SasukeRinnegan', 'ETMadara', 'Yagura', 'Toneri', 'ObitoUnmask', 'MinatoEdoKcm',
                     'Anko', 'Kabuto', 'Kurenai', 'Hashirama', 'SageHashirama', 'Ay', 'Mei', 'Onoki',
-                    'Utakata', 'Ashura', 'Mifune', 'Izuna', 'Kaguya', 'Hagoromo', 'Juzo'}
+                    'Utakata', 'Ashura', 'Mifune', 'Izuna', 'Kaguya', 'Hagoromo', 'Juzo',
+                    'Shisui', 'Zabuza', 'Menma', 'Dankato', 'Genma',
+                    'Cee', 'Hayate', 'Iruka', 'Darui', 'Ao', 'Mizuki', 'Aoba', 'Chojuro',
+                    'Kushimaru', 'Omoi', 'Raido', 'Motoi', 'Ibiki'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoUnmask = true}

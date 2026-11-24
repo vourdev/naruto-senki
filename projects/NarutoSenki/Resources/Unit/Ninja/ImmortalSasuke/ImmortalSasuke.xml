@@ -116,25 +116,25 @@
 
 	<action name="skill01">
 		<data>
-			<p type="attackType">cAttack</p>
-			<p type="attackValue">350</p>
-			<p type="attackRangeX">500</p>
-			<p type="attackRangeY">120</p>
-			<p type="cd">8</p>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">860</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
 			<p type="combatPoint">1520</p>
 		</data>
 		<frame>
-			<e type="setCommand">setInvincible</e>
-			<e type="setSound">Audio/SasukeRinnegan/srg.mp3</e>
-			<f>ImmortalSasuke_Skill03_01</f>
-			<e type="setSkillEffect">pscreen</e>
-			<e type="setSound">Audio/SasukeRinnegan/EffectPiuw.mp3</e>
-			<f>ImmortalSasuke_Skill03_02</f>
-			<e type="setCommand">findTarget</e>
-			<e type="setCommand">setSwap</e>
+			<e type="setSound">Audio/ImmortalSasuke/ImmortalSasuke_skill1_1.ogg</e>
+			<f>ImmortalSasuke_Skill01_01</f>
+			<e type="setSound">Audio/ImmortalSasuke/ImmortalSasuke_skill1_2.ogg</e>
+			<f>ImmortalSasuke_Skill01_02</f>
+			<e type="setChargeB">196</e>
+			<f>ImmortalSasuke_Skill01_03</f>
+			<f>ImmortalSasuke_Skill01_04</f>
+			<e type="setAttackBox">bc_hit</e>
 			<f>ImmortalSasuke_Skill01_05</f>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setCommand">reInvincible</e>
+			<f>ImmortalSasuke_Skill01_06</f>
+			<e type="setAttackBox">bc_hit</e>
 		</frame>
 	</action>
 

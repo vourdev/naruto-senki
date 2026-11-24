@@ -211,7 +211,8 @@ def slice_plist_atlas(plist_path: Path, image_path: Path, output_dir: Path, stat
         return 0
 
     try:
-        if image_path.suffix.lower() in (".ccz", ".pvr"):
+        is_png = image_path.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+        if not is_png and image_path.suffix.lower() in (".ccz", ".pvr"):
             atlas = decode_pvr_ccz(image_path)
             if atlas is None:
                 raise ValueError("format PVR tidak didukung / terenkripsi")
@@ -477,8 +478,9 @@ def process_asset_directory(assets_dir: Path, output_dir: Path, ninja_filter: st
 
         rel_p = fpath.relative_to(assets_dir)
         fl = fpath.name.lower()
-        if fl.endswith(".png"):
-            out_png = output_dir / "Standalone_PNG" / rel_p
+        if fl.endswith(".png") or fpath.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n":
+            out_rel = rel_p if fl.endswith(".png") else rel_p.with_suffix(".png")
+            out_png = output_dir / "Standalone_PNG" / out_rel
             out_png.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(fpath, out_png)
             loose_copied += 1

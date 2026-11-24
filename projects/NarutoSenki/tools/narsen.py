@@ -170,6 +170,16 @@ HERO_ATLAS_DEPS = {
     "MinatoEdoKcm": ["Minato", "MinatoHokage"],
 }
 
+BUFF_EFFECT_FRAMES = {
+    "hBuff": ("hBuff_Effect_", 3),
+    "sBuff": ("sBuff_Effect_", 10),
+    "hsBuff": ("hsBuff_Effect_", 12),
+    "tBuff": ("tBuff_Effect_", 12),
+    "dcBuff": ("dcBuff_Effect_", 10),
+    "jdBuff": ("jdBuff_Effect_", 8),
+    "bmBuff": ("bmBuff_Effect_", 8),
+}
+
 _GLOBAL_FRAME_INDEX = None
 
 
@@ -229,7 +239,13 @@ def cmd_check(args) -> int:
         # 2. Collect referenced frames and sounds
         referenced_frames = []
         referenced_sounds = []
+        required_buff_frames = []
         for action in root.findall("action"):
+            attack_type = action.findtext("data/p[@type='attackType']", default="").strip()
+            buff_effect = BUFF_EFFECT_FRAMES.get(attack_type)
+            if buff_effect and action.find(".//e[@type='setBuff']") is not None:
+                prefix, frame_count = buff_effect
+                required_buff_frames.extend(f"{prefix}{index:02d}" for index in range(1, frame_count + 1))
             for frame_tag in action.findall("frame"):
                 for f in frame_tag.findall("f"):
                     if f.text:
@@ -274,6 +290,15 @@ def cmd_check(args) -> int:
                 print(f"[NARSEN_WARN] [{hname}] {len(shared)} frame(s) provided by another character's atlas (verify load order): {shared[:5]}{'...' if len(shared) > 5 else ''}")
                 warnings_count += len(shared)
 
+        # Buff animations dereference every frame, so another hero's atlas cannot satisfy them.
+        missing_buff_frames = sorted({
+            frame for frame in required_buff_frames
+            if frame not in available_frames and frame + ".png" not in available_frames
+        })
+        if missing_buff_frames:
+            print(f"[NARSEN_ERR] [{hname}] Missing {len(missing_buff_frames)} buff-effect frame(s) in loaded atlases: {missing_buff_frames[:5]}{'...' if len(missing_buff_frames) > 5 else ''}")
+            errors_count += len(missing_buff_frames)
+
         # 5. Check texture sheet dimensions (<= 2048x2048)
         for pl in plist_files:
             png_path = pl.with_suffix(".png")
@@ -295,22 +320,23 @@ def cmd_check(args) -> int:
                 print(f"[NARSEN_WARN] [{hname}] Referenced sound not found: {s}")
                 warnings_count += 1
 
-        # 7. Check UI portraits against standard specifications (GEMINI.md)
+        # 7. Check UI portraits against standard specifications (GEMINI.md & official v1.27_beta4)
         ui_specs = [
-            ("avatar", RESOURCES_DIR / "UI" / f"{hname}_avatar.png", (100, 88)),
-            ("CutIn", RESOURCES_DIR / "Ougis" / f"{hname}_CutIn.png", (200, 200)),
-            ("Record full", RESOURCES_DIR / "Record" / f"{hname}_full.png", (232, 205)),
-            ("select card", RESOURCES_DIR / "Select" / f"{hname}_select.png", (35, 65)),
-            ("small icon", RESOURCES_DIR / "Result" / f"{hname}_small.png", (32, 26)),
-            ("rp icon", RESOURCES_DIR / "Report" / f"{hname}_rp.png", (34, 34)),
+            ("avatar", RESOURCES_DIR / "UI" / f"{hname}_avatar.png", [(100, 88)]),
+            ("CutIn", RESOURCES_DIR / "Ougis" / f"{hname}_CutIn.png", [(200, 200), (226, 236)]),
+            ("Record full", RESOURCES_DIR / "Record" / f"{hname}_full.png", [(232, 205), (234, 229)]),
+            ("select card", RESOURCES_DIR / "Select" / f"{hname}_select.png", [(35, 65)]),
+            ("small icon", RESOURCES_DIR / "Result" / f"{hname}_small.png", [(32, 26)]),
+            ("rp icon", RESOURCES_DIR / "Report" / f"{hname}_rp.png", [(34, 34)]),
         ]
         try:
             from PIL import Image
-            for label, asset_path, expected_dim in ui_specs:
+            for label, asset_path, valid_dims in ui_specs:
                 if asset_path.exists():
                     with Image.open(asset_path) as im:
-                        if im.size != expected_dim:
-                            print(f"[NARSEN_ERR] [{hname}] {label} dimension mismatch: {asset_path.name} is {im.size[0]}x{im.size[1]}, expected {expected_dim[0]}x{expected_dim[1]}")
+                        if im.size not in valid_dims:
+                            dims_str = " or ".join(f"{d[0]}x{d[1]}" for d in valid_dims)
+                            print(f"[NARSEN_ERR] [{hname}] {label} dimension mismatch: {asset_path.name} is {im.size[0]}x{im.size[1]}, expected {dims_str}")
                             errors_count += 1
             # Half portrait: Height standard ~180-260px, width dynamic (>=130px) to allow uncut arms/orbs
             half_path = RESOURCES_DIR / "Select" / f"{hname}_half.png"
@@ -322,8 +348,8 @@ def cmd_check(args) -> int:
             font_path = RESOURCES_DIR / "Select" / f"{hname}_font.png"
             if font_path.exists():
                 with Image.open(font_path) as im:
-                    if im.size[1] != 58 or im.size[0] < 140:
-                        print(f"[NARSEN_ERR] [{hname}] font label dimension mismatch: {font_path.name} is {im.size[0]}x{im.size[1]}, expected height=58 and width>=140")
+                    if im.size[1] not in (58, 63) or im.size[0] < 140:
+                        print(f"[NARSEN_ERR] [{hname}] font label dimension mismatch: {font_path.name} is {im.size[0]}x{im.size[1]}, expected height=58 or 63 and width>=140")
                         errors_count += 1
         except ImportError:
             pass

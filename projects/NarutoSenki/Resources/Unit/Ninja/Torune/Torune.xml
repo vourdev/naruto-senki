@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Torune</p>
+        <p type="attackValue">5500</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">72</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Torune_Idle_01</f>
+        <f>Torune_Idle_02</f>
+        <f>Torune_Idle_03</f>
+        <f>Torune_Idle_02</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Torune_Walk_01</f>
+        <f>Torune_Walk_02</f>
+        <f>Torune_Walk_03</f>
+        <f>Torune_Walk_04</f>
+        <f>Torune_Walk_05</f>
+        <f>Torune_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Torune_Hurt_01</f>
+        <f>Torune_Hurt_02</f>
+        <e type="setSound">Audio/Torune/Torune_hurt.ogg</e>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>Torune_AirHurt_01</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>Torune_KnockDown_01</f>
+          <e type="setDelay">10</e>
+          <f>Torune_KnockDown_02</f>
+          <e type="setDelay">60</e>
+          <f>Torune_KnockDown_03</f>
+          <f>Torune_KnockDown_04</f>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>Torune_Float_01</f>
+          <f>Torune_Float_02</f>
+          <f>Torune_Float_03</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Torune_KnockDown_01</f>
+          <f>Torune_KnockDown_02</f>
+          <e type="setSound">Audio/Torune/Torune_dead.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">60</p>
+        <p type="attackRangeX">16</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>Torune_NAttack_01</f>
+        <f>Torune_NAttack_02</f>
+        <f>Torune_NAttack_03</f>
+        <e type="setAttackBox">n_hit</e>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
+        <e type="setDelay">10</e>
+        <f>Torune_NAttack_04</f>
+        <f>Torune_NAttack_05</f>
+        <e type="setAttackBox">n_hit</e>
+        <e type="setMove">8</e>
+        <f>Torune_NAttack_06</f>
+        <e type="setSound">Audio/Effect/combo2.ogg</e>
+        <f>Torune_NAttack_07</f>
+        <f>Torune_NAttack_08</f>
+        <f>Torune_NAttack_10</f>
+        <e type="setMove">10</e>
+        <e type="setAttackBox">l_hit</e>
+        <e type="setSound">Audio/Torune/Torune_combo.ogg</e>
+       <e type="setSound">Audio/Effect/kong.ogg</e>
+        <f>Torune_NAttack_11</f>
+        <e type="setDelay">10</e>
+      </frame>
+    </action>
+
+   <action name="skill01">
+      <data>
+          <p type="attackType">aAttack</p>
+          <p type="attackValue">660</p>
+          <p type="attackRangeX">18</p>
+          <p type="attackRangeY">48</p>
+          <p type="cd">10</p>
+          <p type="combatPoint">1260</p>
+        </data>
+     <frame>
+    	<e type="setSound">Audio/Torune/Torune_skill1_1.ogg</e>
+        <f>Torune_Skill01_1_01</f>
+        <f>Torune_Skill01_1_02</f>
+        <f>Torune_Skill01_1_03</f>
+        <e type="setChargeB">152</e>
+        <e type="setAttackBox">o_hit</e>
+        <f>Torune_Skill01_1_04</f>
+        <e type="setDelay">10</e>
+        <f>Torune_Skill01_1_05</f>
+        <f>Torune_Skill01_1_06</f>
+        <e type="setSound">Audio/Torune/bug1.ogg</e>
+        <e type="setCommand">setInvincible</e>
+        <f>Torune_Skill01_1_07</f>
+        <f>Torune_Skill01_1_08</f>
+        <e type="setCommand">findTarget</e>
+        <f>Torune_Blank</f>
+        <e type="setCommand">setTransport</e>
+        <f>Torune_Skill01_2_02</f>
+        <e type="setSound">Audio/Torune/bug2.ogg</e>
+        <f>Torune_Skill01_2_03</f>
+        <f>Torune_Skill01_2_04</f>
+        <f>Torune_Skill01_2_05</f>
+        <e type="setSound">Audio/Torune/Torune_skill1_2.ogg</e>
+        <e type="setCommand">reInvincible</e>
+        <f>Torune_Skill01_2_06</f>
+        <e type="setAttackBox">l_hit</e>
+        <f>Torune_Skill01_2_07</f>
+        <e type="setDelay">10</e>
+        <f>Torune_KnockDown_04</f>
+     </frame>
+   </action>
+
+    <action name="skill02">
+      <data>
+        <p type="attackType">Summon</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">0</p>
+        <p type="cd">15</p>
+        <p type="combatPoint">1980</p>
+        </data>    
+        <frame>
+        <e type="setSound">Audio/Torune/Torune_skill2.ogg</e>
+        <f>Torune_Skill02_01</f>
+        <f>Torune_Skill02_02</f>
+        <e type="setMon">FakeTorune</e>
+        <e type="setDelay">10</e>
+        </frame>
+    </action>
+
+    <action name="skill03">
+      <data>
+            <p type="attackType">cBuff</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">12</p>
+            <p type="cd">25</p>
+            <p type="combatPoint">0</p>
+        </data>   
+        <frame>
+<e type="setCommand">setGainCKR</e>
+       
+            <e type="setSound">Audio/Torune/Torune_skill3.ogg</e>
+            <f>Torune_Skill03_01</f>
+            <f>Torune_Skill03_02</f>
+            <e type="setDelay">10</e>
+            <f>Torune_Skill03_03</f>
+            <f>Torune_Skill03_04</f>
+            <f>Torune_Skill03_05</f>
+            <f>Torune_Skill03_06</f>
+            <f>Torune_Skill03_07</f>
+            <e type="setDelay">10</e>
+            <e type="setBuff">18</e>
+        </frame>
+    </action>
+
+   <action name="skill04">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">300</p>
+       <p type="attackRangeX">0</p>
+       <p type="attackRangeY">48</p>
+       <p type="cd">1</p>
+       <p type="combatPoint">3360</p>
+     </data>
+     <frame>
+       
+<f>FakeTorune_Move_06</f>
+        <e type="setChargeB">153</e>
+        <f>FakeTorune_Move_07</f>
+        <e type="setSound">Audio/Effect/damage_c.ogg</e>
+        <e type="setAttackBox">o_hit</e>
+        <e type="setDelay">10</e>
+        
+            <e type="setJump">true</e>
+      	<e type="setSound">Audio/Torune/Torune_skill2.ogg</e>
+        <f>FakeTorune_Move_01</f>
+        <f>FakeTorune_Move_02</f>
+        <e type="setAttackBox">bf_hit</e>
+        <e type="setSound">Audio/Effect/damage_i.ogg</e>
+        <f>FakeTorune_Move_03</f>
+        <f>FakeTorune_Move_04</f>
+        <f>FakeTorune_Move_05</f>
+        
+        <e type="setSound">Audio/Torune/Torune_skill1_2.ogg</e>
+        <f>Torune_Skill01_2_06</f>
+        <e type="setAttackBox">b_hit</e>
+        <f>Torune_Skill01_2_07</f>
+        <e type="setDelay">10</e>
+        <f>Torune_KnockDown_04</f>
+        
+          <e type="setSound">Audio/Effect/ougis.ogg</e>
+          <e type="setSound">Audio/Torune/Torune_skill4.ogg</e>
+          <f>Torune_Skill03_01</f>
+          <f>Torune_Skill03_02</f>
+          <e type="setDelay">10</e>
+          <f>Torune_Skill03_03</f>
+          <f>Torune_Skill04_01</f>
+          <f>Torune_Skill04_02</f>
+          <f>Torune_Skill04_03</f>
+          <e type="setSound">Audio/Torune/bug1.ogg</e>
+          <e type="setAttackBox">po_hit</e>
+          <f>Torune_Skill04_04</f>
+          <f>Torune_Skill04_05</f>
+          <e type="setSound">Audio/Torune/bug1.ogg</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Torune_Skill04_06</f>
+          <f>Torune_Skill04_07</f>
+          <e type="setSound">Audio/Torune/bug1.ogg</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Torune_Skill04_08</f>
+          <f>Torune_Skill04_09</f>
+          <e type="setSound">Audio/Torune/bug1.ogg</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Torune_Skill04_10</f>
+          <f>Torune_Skill04_11</f>
+          <e type="setSound">Audio/Torune/bug2.ogg</e>
+          <e type="setAttackBox">po_hit</e>
+          <f>Torune_Skill04_12</f>
+          <f>Torune_Skill04_13</f>
+        <e type="setCommand">reInvincible</e>
+      
+     </frame>
+   </action>
+
+    <action name="skill05">
+        <data>
+      <p type="attackType">Summon</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">0</p>
+        <p type="cd">1</p>
+        <p type="combatPoint">0</p>
+        </data>
+        <frame>
+        <e type="setSound">Audio/Effect/ougis.ogg</e>
+        <e type="setCommand">setInvincible</e>
+        <f>Torune_Skill02_01</f>
+        <f>Torune_Skill02_02</f>
+        <e type="setDelay">10</e>
+        <e type="setMon">Kodoku</e>
+        <f>Torune_Skill05_01</f>
+        <f>Torune_Skill05_02</f>
+        <f>Torune_Skill05_02</f>
+        <f>Torune_Skill05_02</f>
+        <f>Torune_Skill05_02</f>
+        <f>Torune_Skill05_02</f>
+        <f>Torune_Skill05_02</f>
+        <f>Torune_Skill05_02</f>
+        <e type="setOugis">10</e>
+        <f>Torune_Skill05_02</f>
+        <e type="setDelay">30</e>
+        <e type="setCommand">reInvincible</e>
+        </frame>
+    </action> 
+
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+    <action name="skill10">
+        <data>
+            <p type="attackType">Idle</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+        <f>Torune_Skill10_01</f>
+         <e type="setDelay">10</e>
+        <f>Torune_Skill10_02</f>
+         <e type="setDelay">10</e>
+        </frame>
+    </action>
+
+    <action name="skill11">
+        <data>
+            <p type="attackType">Walk</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+          <f>Torune_Skill11_01</f>
+          <f>Torune_Skill11_02</f>
+          <f>Torune_Skill11_03</f>
+          <f>Torune_Skill11_04</f>
+          <f>Torune_Skill11_05</f>
+          <f>Torune_Skill11_06</f>
+        </frame>
+    </action>
+    <action name="skill12">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">16</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">10000</p>
+        </data>
+        <frame>
+          <f>Torune_Skill12_01</f>
+          <f>Torune_Skill12_02</f>
+          <f>Torune_Skill12_03</f>
+          <e type="setSound">Audio/Effect/combo1.ogg</e>
+          <e type="setAttackBox">po_hit</e>
+          <f>Torune_Skill12_04</f>
+          <f>Torune_Skill12_05</f>
+          <e type="setMove">8</e>
+          <f>Torune_Skill12_06</f>
+          <e type="setSound">Audio/Effect/combo2.ogg</e>
+          <e type="setAttackBox">n_hit</e>
+          <f>Torune_Skill12_07</f>
+          <e type="setMove">16</e>
+          <f>Torune_Skill12_08</f>
+          <e type="setSound">Audio/Torune/Torune_skill12.ogg</e>
+          <e type="setAttackBox">po_hit</e>
+          <e type="setDelay">10</e>
+        </frame>
+    </action>
+</unit>

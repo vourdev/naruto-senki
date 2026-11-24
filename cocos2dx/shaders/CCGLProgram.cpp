@@ -190,7 +190,7 @@ bool CCGLProgram::compileShader(GLuint * shader, GLenum type, const GLchar* sour
             CCLOG("cocos2d: %s", fragmentShaderLog());
         }
         free(src);
-		abort();
+        // Do not abort(); allow graceful recovery/logging
     }
     return (status == GL_TRUE);
 }

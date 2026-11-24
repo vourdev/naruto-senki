@@ -3,6 +3,7 @@
 #include "HudLayer.h"
 #include "MyUtils/CCShake.h"
 #include "GameMode/GameModeImpl.h"
+#include <algorithm>
 
 MiniIcon::MiniIcon()
 {
@@ -118,6 +119,8 @@ HudLayer::HudLayer()
 	gear2Button = nullptr;
 	gear3Button = nullptr;
 	gearMenu = nullptr;
+	optionMenu = nullptr;
+	optionMenuItem = nullptr;
 
 	item1Button = nullptr;
 	item2Button = nullptr;
@@ -379,6 +382,12 @@ void HudLayer::initHeroInterface()
 	auto currCharName = currentPlayer->getName();
 	initGearButton(currCharName);
 
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Training)
+	{
+		initPracticeOptionButton();
+	}
+
 	hpLabel = CCLabelBMFont::create(currentPlayer->getHP_Value().asString().c_str(), Fonts::Default);
 	hpLabel->setScale(0.35f);
 	hpLabel->setPosition(Vec2(0, winHeight - 54));
@@ -611,10 +620,6 @@ void HudLayer::initHeroInterface()
 	_isInitPlayerHud = true;
 
 	applyCustomHudLayout();
-	if (s_GameMode == GameMode::Training)
-	{
-		initPracticeControls();
-	}
 }
 
 void HudLayer::addMapIcon()
@@ -667,56 +672,45 @@ void HudLayer::updateGears()
 		gear3Button->setABType(GearBtn);
 		gear3Button->setMarkSprite("gear_freeze.png");
 		addChild(gear3Button, 200);
-
-		return;
 	}
 
-	int i = 0;
-	for (auto gear : getGameLayer()->currentPlayer->getGearArray())
+	auto player = getGameLayer()->currentPlayer;
+	if (!player)
+		return;
+
+	ActionButton *gearButtons[] = { gear1Button, gear2Button, gear3Button };
+	for (auto button : gearButtons)
+		button->clearGearType();
+
+	const auto &gears = player->getGearArray();
+	for (int i = 0; i < 3 && i < static_cast<int>(gears.size()); ++i)
+		gearButtons[i]->setGearType(gears[i]);
+
+	ActionButton *specialItems[] = { getItem2Button(), getItem3Button(), getItem4Button() };
+	GearType specialGears[] = { GearType::Gear06, GearType::Gear00, GearType::Gear03 };
+	for (int i = 0; i < 3; ++i)
 	{
-		if (gear != gear1Button->_gearType && i == 0)
-		{
-			gear1Button->setGearType(gear);
-		}
-		else if (gear != gear2Button->_gearType && i == 1)
-		{
-			gear2Button->setGearType(gear);
-		}
-		else if (gear != gear3Button->_gearType && i == 2)
-		{
-			gear3Button->setGearType(gear);
-		}
-
-		if (gear == GearType::Gear06 && getItem2Button()->_gearType == GearType::None)
-		{
-			getItem2Button()->_gearType = gear;
-			getItem2Button()->setVisible(true);
-			getItem2Button()->_isLock = false;
-		}
-		else if (gear == GearType::Gear00 && getItem3Button()->_gearType == GearType::None)
-		{
-			getItem3Button()->_gearType = gear;
-			getItem3Button()->_isLock = false;
-			getItem3Button()->setVisible(true);
-		}
-		else if (gear == GearType::Gear03 && getItem4Button()->_gearType == GearType::None)
-		{
-			getItem4Button()->setVisible(true);
-			getItem4Button()->_gearType = gear;
-			getItem4Button()->_isLock = false;
-		}
-
-		i++;
+		auto button = specialItems[i];
+		bool owned = std::find(gears.begin(), gears.end(), specialGears[i]) != gears.end();
+		button->_gearType = owned ? specialGears[i] : GearType::None;
+		button->_isLock = !owned;
+		button->setVisible(owned);
 	}
 }
 
 void HudLayer::setHPLose(float percent)
 {
+	if (!status_hpbar)
+		return;
+
 	RotateTo *ra = RotateTo::create(0.2f, -((1 - percent) * 180), -((1 - percent) * 180));
 	status_hpbar->runAction(ra);
 
-	uint32_t hp = getGameLayer()->currentPlayer->getHP();
-	hpLabel->setString(to_cstr(hp));
+	if (getGameLayer() && getGameLayer()->currentPlayer && hpLabel)
+	{
+		uint32_t hp = getGameLayer()->currentPlayer->getHP();
+		hpLabel->setString(to_cstr(hp));
+	}
 }
 
 void HudLayer::setCKRLose(bool isCRK2)
@@ -1670,29 +1664,63 @@ void HudLayer::applyCustomHudLayout()
 	applyBtn(item4Button, "it4");
 }
 
+void HudLayer::initPracticeOptionButton()
+{
+	auto ws = winSize;
+	auto winWidth = ws.width;
+	auto winHeight = ws.height;
+
+	addSingleSprite("option.png", "option.png");
+	auto frame = getSpriteFrame("option.png");
+	Sprite *optNormal = nullptr;
+	Sprite *optSelected = nullptr;
+	if (frame)
+	{
+		optNormal = Sprite::createWithSpriteFrame(frame);
+		optSelected = Sprite::createWithSpriteFrame(frame);
+	}
+	else
+	{
+		optNormal = Sprite::create("option.png");
+		optSelected = Sprite::create("option.png");
+	}
+
+	if (!optNormal)
+	{
+		CCLOGERROR("Failed to load option.png for Training mode");
+		return;
+	}
+
+	if (optSelected)
+	{
+		optSelected->setColor(ccc3(200, 200, 200));
+	}
+
+	optionMenuItem = MenuItemSprite::create(
+		optNormal,
+		optSelected ? optSelected : optNormal,
+		nullptr,
+		this,
+		menu_selector(HudLayer::gearButtonClick)
+	);
+
+	if (optionMenu)
+	{
+		optionMenu->removeFromParent();
+		optionMenu = nullptr;
+	}
+
+	optionMenuItem->setAnchorPoint(Vec2(0.5f, 0.5f));
+	optionMenuItem->setPosition(Vec2(0, 0));
+
+	optionMenu = Menu::create(optionMenuItem, nullptr);
+	optionMenu->setPosition(Vec2(winWidth - 46.0f, winHeight * 0.52f));
+	addChild(optionMenu, 5000);
+}
+
 void HudLayer::initPracticeControls()
 {
-	float winWidth = winSize.width;
-	float winHeight = winSize.height;
-
-	auto makeLabelBtn = [this](const char *text, ccColor3B color, SEL_MenuHandler sel) {
-		auto lbl = CCLabelTTF::create(text, "Arial", 10);
-		lbl->setColor(color);
-		auto item = CCMenuItemLabel::create(lbl, this, sel);
-		return item;
-	};
-
-	auto cdItem = makeLabelBtn("[CD=0]", ccc3(120, 255, 160), menu_selector(HudLayer::onPracticeResetCD));
-	_practiceAiLabel = CCLabelTTF::create("[AI:OFF]", "Arial", 10);
-	_practiceAiLabel->setColor(ccc3(255, 220, 120));
-	auto aiItem = CCMenuItemLabel::create(_practiceAiLabel, this, menu_selector(HudLayer::onPracticeToggleAI));
-	auto resetItem = makeLabelBtn("[Reset]", ccc3(130, 210, 255), menu_selector(HudLayer::onPracticeResetPos));
-	auto goldItem = makeLabelBtn("[+9999G]", ccc3(255, 235, 90), menu_selector(HudLayer::onPracticeAddGold));
-
-	auto menu = Menu::create(cdItem, aiItem, resetItem, goldItem, nullptr);
-	menu->alignItemsHorizontallyWithPadding(10);
-	menu->setPosition(Vec2(winWidth * 0.5f, winHeight - 28));
-	addChild(menu, 5100);
+	// Clean HUD: debug cheat buttons removed as requested
 }
 
 void HudLayer::onPracticeResetCD(Ref *sender)

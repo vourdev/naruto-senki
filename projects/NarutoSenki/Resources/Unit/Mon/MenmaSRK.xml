@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">FireRain</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">11</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+       <f>Menma_Skill04_05</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+              <f>Menma_Skill04_05</f>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">360</p>
+        <p type="attackRangeX">130</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+      <f>Menma_Skill04_05</f>
+            <e type="setMove">16</e>
+              <e type="setAttackBox">l_hit</e>
+          <f>Menma_Skill04_06</f>
+            <e type="setMove">16</e>
+          <f>Menma_Skill04_07</f>
+            <e type="setMove">16</e>
+              <e type="setAttackBox">l_hit</e>
+          <f>Menma_Skill04_08</f>
+            <e type="setMove">16</e>
+          <f>Menma_Skill04_09</f>
+            <e type="setMove">16</e>
+              <e type="setAttackBox">l_hit</e>
+          <f>Menma_Skill04_10</f>
+            <e type="setMove">16</e>
+          <f>Menma_Skill04_11</f>
+            <e type="setMove">16</e>
+              <e type="setAttackBox">l_hit</e>
+          <e type="setSound">Audio/Menma/skill4.ogg</e>          
+          <f>Menma_Skill04_12</f>
+          <f>Menma_Skill04_13</f>
+              <e type="setAttackBox">c_hit</e>
+          <f>Menma_Skill04_14</f>
+          <f>Menma_Skill04_15</f>
+              <e type="setAttackBox">c_hit</e>
+          <f>Menma_Skill04_16</f>
+          <f>Menma_Skill04_17</f>
+              <e type="setAttackBox">c_hit</e>
+          <f>Menma_Skill04_18</f>
+          <f>Menma_Skill04_19</f>
+              <e type="setAttackBox">c_hit</e>
+          <f>Menma_Skill04_20</f>
+          <f>Menma_Skill04_21</f>
+              <e type="setAttackBox">c_hit</e>
+          <f>Menma_Skill04_22</f>
+      <e type="setDetonation">0</e></frame>
+    </action>
+
+</unit>

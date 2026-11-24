@@ -81,6 +81,20 @@ void GearButton::click()
 		SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
 	}
 
+	if (_btnType == GearButtonType::Sell)
+	{
+		// Player tapped an equipped gear: sell and refund!
+		if (getGameLayer() && getGameLayer()->currentPlayer && getGameLayer()->currentPlayer->removeGear(_gearType, true))
+		{
+			if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
+			{
+				SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
+			}
+			_delegate->updatePlayerGear();
+			return;
+		}
+	}
+
 	if (!_isBuyed)
 	{
 		_delegate->currentGear = _gearType;
@@ -361,10 +375,14 @@ void GearLayer::onGearBuy(Ref *sender)
 
 void GearLayer::updatePlayerGear()
 {
+	if (currentGear_layer != nullptr)
+	{
+		currentGear_layer->removeFromParent();
+		currentGear_layer = nullptr;
+	}
+
 	if (getGameLayer()->currentPlayer->getGearArray().size() > 0)
 	{
-		if (currentGear_layer != nullptr)
-			currentGear_layer->removeFromParent();
 		currentGear_layer = Layer::create();
 		currentGear_layer->setAnchorPoint(Vec2(0, 0));
 		int i = 0;

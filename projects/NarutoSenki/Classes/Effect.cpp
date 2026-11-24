@@ -13,9 +13,14 @@ bool Effect::init(const string &name, CharacterBase *attacker)
 	if (!at)
 		return false;
 
+	bool effectReady = true;
 	auto runAnim = [&](const string &prefix, size_t frameCount, uint8_t fps, bool isLoop)
 	{
-		runAction(createEffectAnimation(prefix, frameCount, fps, isLoop));
+		auto animation = createEffectAnimation(prefix, frameCount, fps, isLoop);
+		if (animation)
+			runAction(animation);
+		else
+			effectReady = false;
 	};
 
 	// hit effects
@@ -29,7 +34,7 @@ bool Effect::init(const string &name, CharacterBase *attacker)
 		setAnchorPoint(Vec2(0.5f, 0));
 		setScale(0.6f);
 		setPosition(Vec2(at->getPositionX() + rand() % 4, at->getPositionY() + rand() % 16));
-		return true;
+		return effectReady;
 	}
 	if (kHitMajor.count(name) > 0)
 	{
@@ -37,7 +42,7 @@ bool Effect::init(const string &name, CharacterBase *attacker)
 		setScale(0.8f);
 		setAnchorPoint(Vec2(0.5f, 0));
 		setPosition(at->getPosition());
-		return true;
+		return effectReady;
 	}
 	if (kHitBlue.count(name) > 0)
 	{
@@ -45,7 +50,7 @@ bool Effect::init(const string &name, CharacterBase *attacker)
 		setScale(0.6f);
 		setRotation(rand() % 30 + 10);
 		setPosition(Vec2(at->getPositionX(), at->getPositionY() + at->getContentSize().height / 2));
-		return true;
+		return effectReady;
 	}
 
 	// categorized registry for non-hit effects
@@ -53,8 +58,8 @@ bool Effect::init(const string &name, CharacterBase *attacker)
 		{"a_hit", [&]() { runAnim("bottom_damage_", 5, 20, false); setAnchorPoint(Vec2(0.5f, 0)); setPosition(Vec2(at->getPositionX() + 16, at->getPositionY())); }},
 		{"Kagura", [&]() { runAnim("Kagura_", 8, 10, false); }},
 		{"Hupo", [&]() { runAnim("Hupo_", 6, 10, false); }},
-		{"hp_restore", [&]() { auto seq = newSequence(createEffectAnimation(name + "_", 4, 5, false), CallFunc::create(std::bind(&CharacterBase::disableEffect, at))); runAction(seq); }},
-		{"speedUp", [&]() { auto seq = newSequence(createEffectAnimation(name + "_", 4, 5, false), CallFunc::create(std::bind(&CharacterBase::disableEffect, at))); runAction(seq); }},
+		{"hp_restore", [&]() { auto animation = createEffectAnimation(name + "_", 4, 5, false); if (animation) runAction(newSequence(animation, CallFunc::create(std::bind(&CharacterBase::disableEffect, at)))); else effectReady = false; }},
+		{"speedUp", [&]() { auto animation = createEffectAnimation(name + "_", 4, 5, false); if (animation) runAction(newSequence(animation, CallFunc::create(std::bind(&CharacterBase::disableEffect, at)))); else effectReady = false; }},
 		{"smk", [&]() { runAnim("smk_", 4, 10, false); setAnchorPoint(Vec2(0.5f, 0)); setPosition(at->getPosition()); if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice")) SimpleAudioEngine::sharedEngine()->playEffect("Audio/Effect/poof.ogg"); }},
 		{"tishen", [&]() { runAnim("tishen_", 6, 10, false); setAnchorPoint(Vec2(0.5f, 0)); setPosition(at->getPosition()); }},
 		{"stun", [&]() { runAnim("stun_", 4, 5, false); setAnchorPoint(Vec2(0.5f, 0)); setPosition(Vec2(at->getPositionX(), at->getPositionY() + at->getContentSize().height - 2)); }},
@@ -69,7 +74,22 @@ bool Effect::init(const string &name, CharacterBase *attacker)
 		{"dcBuff", [&]() { runAnim("dcBuff_Effect_", 10, 10, true); setAnchorPoint(Vec2(0.5f, 0)); }},
 		{"jdBuff", [&]() { runAnim("jdBuff_Effect_", 8, 10, true); setAnchorPoint(Vec2(0.5f, 0)); }},
 		{"bmBuff", [&]() { runAnim("bmBuff_Effect_", 8, 10, true); setAnchorPoint(Vec2(0.5f, 0)); }},
-		{"dhBuff", [&]() { for (int i = 0; i < 3; i++) { auto ef = Sprite::createWithSpriteFrameName("FireEffect_01"); ef->setAnchorPoint(Vec2(0.5f, 0)); ef->setPosition(i == 0 ? Vec2(10, 0) : (i == 1 ? Vec2(-10, 18) : Vec2(10, 34))); ef->runAction(createEffectAnimation("FireEffect_", 4, 10, true)); addChild(ef); } }},
+		{"dhBuff", [&]() {
+			effectReady = false;
+			for (int i = 0; i < 3; i++)
+			{
+				auto ef = Sprite::createWithSpriteFrameName("FireEffect_01");
+				if (!ef)
+					continue;
+				ef->setAnchorPoint(Vec2(0.5f, 0));
+				ef->setPosition(i == 0 ? Vec2(10, 0) : (i == 1 ? Vec2(-10, 18) : Vec2(10, 34)));
+				auto animation = createEffectAnimation("FireEffect_", 4, 10, true);
+				if (animation)
+					ef->runAction(animation);
+				addChild(ef);
+				effectReady = true;
+			}
+		}},
 	};
 
 	// special aliases mapped before fallback
@@ -127,7 +147,7 @@ bool Effect::init(const string &name, CharacterBase *attacker)
 	if (it != kEffectRegistry.end())
 	{
 		it->second();
-		return true;
+		return effectReady;
 	}
 
 	CCLOG("[EffectRegistry] Create effect failed by name %s", name.c_str());
@@ -136,19 +156,23 @@ bool Effect::init(const string &name, CharacterBase *attacker)
 
 FiniteTimeAction *Effect::createEffectAnimation(const string &file, size_t frameCount, uint8_t fps, bool isLoop)
 {
-	Vector<SpriteFrame *> spriteFrames(frameCount);
+	Vector<SpriteFrame *> spriteFrames;
 
 	for (size_t i = 1; i < frameCount + 1; i++)
 	{
 		auto frame = getSpriteFrame("{}{:02d}", file, i);
+		if (!frame)
+		{
+			CCLOG("[Effect] Missing sprite frame {}{:02d}", file.c_str(), static_cast<int>(i));
+			return nullptr;
+		}
 		spriteFrames.pushBack(frame);
-
-		// NOTE: For cocos2d-x 2.x using SpriteBatchNode,
-		// the sprite must be initialized before SpriteBatchNode::addChild
-		// Otherwise you will get an empty texture error
-		if (i == 1)
-			initWithSpriteFrame(frame);
 	}
+
+	// NOTE: For cocos2d-x 2.x using SpriteBatchNode,
+	// the sprite must be initialized before SpriteBatchNode::addChild
+	// Otherwise you will get an empty texture error
+	initWithSpriteFrame(spriteFrames.at(0));
 
 	auto animation = Animation::createWithSpriteFrames(spriteFrames, 1.0 / fps);
 	auto animAction = Animate::create(animation);

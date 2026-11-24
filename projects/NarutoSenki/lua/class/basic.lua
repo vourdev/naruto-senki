@@ -30,7 +30,15 @@ ns.CharactersLayout = {
     -- Row 1: Edo Tensei, Jinchuriki & NSWOS Warriors
     'MadaraUchiha', 'YugitoEdo',    'Yagura',       'Toneri',       'Utakata',      'Mifune',      'Izuna',        'Ashura',
     -- Row 2: Otsutsuki & Legends
-    'Hagoromo',     'Kaguya',       'Juzo',         _None,          _None,          _None,         _None,          _None,
-    -- Row 3: Placeholders
+    'Hagoromo',     'Kaguya',       'Juzo',         'Shisui',       'Zabuza',       'Menma',       'Dankato',      'Genma',
+    -- Row 3: Root, Sound Four & Akatsuki
+    'Danzo',        'Fu',           'Torune',       'Jirobo',       'Kidomaru',     'Sakon&Ukon',   'Tayuya',       'Zetsu',
+
+    -- Page Four: NSWOS 2.01 batch (13 heroes, remaining slots empty)
+    -- Row 1
+    'Cee',          'Hayate',       'Iruka',        'Darui',        'Ao',           'Mizuki',       'Aoba',         'Chojuro',
+    -- Row 2
+    'Kushimaru',    'Omoi',         'Raido',        'Motoi',        'Ibiki',        'MadaraMusou',  _None,          _None,
+    -- Row 3
     _None,          _None,          _None,          _None,          _None,          _None,          _None,          _None,
 }

@@ -60,7 +60,7 @@
       <frame>
         <f>ObitoUnmask_szs_01</f>
           <e type="setDelay">-4</e>
-        <e type="setSound">Audio/ObitoUnmask/一技能树枝.ogg</e>
+        <e type="setSound">Audio/ObitoUnmask/skill1_branch.ogg</e>
         <f>ObitoUnmask_szs_02</f>
           <e type="setDelay">-4</e>
         <e type="setAttackBox">ac_hit</e>

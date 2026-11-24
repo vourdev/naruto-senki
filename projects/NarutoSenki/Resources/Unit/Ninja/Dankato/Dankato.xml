@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Dankato</p>
+        <p type="attackValue">5000</p>
+        <p type="attackRangeX">63</p>
+        <p type="attackRangeY">78</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Dan_Idle_01</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Walk01</f>
+        <f>Walk02</f>
+        <f>Walk03</f>
+        <f>Walk04</f>
+        <f>Walk05</f>
+        <f>Walk06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>hurt01</f>
+        <f>hurut02</f>
+        <e type="setSound">Audio/Dankato/blade_damage.ogg</e>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>float02</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>knock01</f>
+          <f>knock02</f>
+          <e type="setDelay">60</e>
+          <f>knock03</f>
+          <f>knock04</f>
+          <f>knock05</f>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>float01</f>
+          <e type="setDelay">10</e>
+          <f>float02</f>
+          <e type="setDelay">10</e>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>knock01</f>
+          <f>knock02</f>
+          <e type="setSound">Audio/Dankato/DeathDan.ogg</e>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">150</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">20</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>Nattack01</f>
+        <f>Nattack02</f>
+        <e type="setSound">Audio/Dankato/combo2.ogg</e>
+        <e type="setSound">Audio/Dankato/combo3.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Nattack03</f>
+        <f>Nattack04</f>
+        <f>Nattack05</f>
+        <e type="setSound">Audio/Dankato/combo2.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Nattack06</f>
+        <f>Nattack07</f>
+        <f>Nattack08</f>
+        <e type="setMove">8</e>
+        <f>Nattack09</f>
+        <e type="setSound">Audio/Dankato/seih.ogg</e>
+        <e type="setSound">Audio/Dankato/kunaiblade2.ogg</e>
+        <e type="setAttackBox">l_hit</e>
+        <f>Nattack10</f>
+        <f>Nattack11</f>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+	   <p type="attackType">cAttack</p>
+       <p type="attackValue">235</p>
+       <p type="attackRangeX">32</p>
+       <p type="attackRangeY">15</p>
+       <p type="cd">10</p>
+     </data>
+     <frame>
+          <f>S1_01</f>
+          <e type="setDelay">8</e>
+            <f>S1_02</f>
+            <e type="setSound">Audio/Dankato/sk1.ogg</e>
+            <f>S1_03</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>S1_04</f>
+            <e type="setAttackBox">c_hit</e>
+            <f>S1_05</f>
+            <e type="setDelay">8</e>
+            <f>S1_06</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setSound">Audio/Dankato/seih.ogg</e>
+            <f>S1_07</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>S1_08</f>
+            <f>S1_09</f>
+            <e type="setDelay">8</e>
+            <e type="setSound">Audio/Dankato/sk11.ogg</e>
+            <f>S1_10</f>
+         <f>S1_11</f>
+     </frame>
+   </action>
+
+    <action name="skill02">
+        <data>
+		    <p type="attackType">cAttack</p>
+            <p type="attackValue">300</p>
+            <p type="attackRangeX">48</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">15</p>
+        </data>
+        <frame>
+            <f>S02_01</f>
+            <e type="setDelay">10</e>
+            <f>S02_02</f>
+            <f>S02_03</f>
+            <e type="setSound">Audio/Dankato/wakaring.ogg</e>
+            <f>S02_04</f>
+            <e type="setDelay">10</e>
+            <e type="setCommand">setInvincible</e>
+            <f>S02_05</f>
+            <e type="setAttackBox">a_hit</e>
+            <e type="setSound">Audio/Dankato/kuwu.ogg</e>
+<e type="setAttackBox">s_hit</e>
+            <f>S02_06</f>
+            <e type="setAttackBox">a_hit</e>
+<e type="setAttackBox">s_hit</e>
+            <f>S02_07</f>
+            <f>S02_08</f>
+            <e type="setCommand">reInvincible</e>
+            <f>S02_09</f>
+            <e type="setDelay">8</e>
+            <f>S02_10</f>
+            <e type="setDelay">8</e>
+        </frame>
+    </action>
+
+    <action name="skill03">
+        <data>
+			<p type="attackType">hsBuff</p>
+            <p type="attackValue">360</p>
+            <p type="attackRangeX">32</p>
+            <p type="attackRangeY">15</p>
+            <p type="cd">25</p>
+        </data>
+        <frame>
+              <e type="setSound">Audio/Dankato/kyokomagenoa.ogg</e>
+              <f>S3_01</f>
+              <e type="setDelay">8</e>
+            <f>S3_02</f>
+            <e type="setDelay">8</e>
+            <e type="setSound">Audio/Dankato/pup.ogg</e>
+       <e type="setBuff">800</e>
+       <e type="setCommand">addHP</e>
+        </frame>
+    </action>
+
+   <action name="skill04">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">900</p>
+       <p type="attackRangeX">64</p>
+       <p type="attackRangeY">48</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>
+      <f>S4_01</f>
+      <e type="setDelay">10</e>
+            <f>S4_02</f>
+            <f>S4_03</f>
+            <e type="setSound">Audio/Dankato/blade.ogg</e>
+            <f>S4_04</f>
+            <f>S4_05</f>
+            <f>S4_06</f>
+            <e type="setSound">Audio/Dankato/poof.ogg</e>
+            <f>S4_07</f>
+            <f>S4_08</f>
+            <f>S4_09</f>
+            <f>S4_10</f>
+            <e type="setSound">Audio/Dankato/mamoranewah.ogg</e>
+            <f>Bumb_01</f>
+            <e type="setSound">Audio/Dankato/DUAR.ogg</e>
+            <f>Bumb_02</f>
+            <e type="setAttackBox">f2_hit</e>
+<e type="setAttackBox">a_hit</e>
+<e type="setAttackBox">s_hit</e>
+            <f>Bumb_03</f>
+            <f>Bumb_04</f>
+            <e type="setAttackBox">f2_hit</e>
+            <f>Bumb_05</f>
+            <f>Bumb_06</f>
+            <f>Bumb_07</f>
+     </frame>
+   </action>
+
+    <action name="skill05">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">735</p>
+       <p type="attackRangeX">48</p>
+       <p type="attackRangeY">48</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>
+     	<e type="setCommand">setInvincible</e>
+     <e type="setSound">Audio/Effect/ougis.ogg</e>
+          <e type="setOugis">10</e>
+        <f>U01</f>
+            <f>U02</f>
+             <e type="setSound">Audio/Dankato/Reikanojutsu2.ogg</e>
+            <e type="setAttackBox">ab_hit</e>
+            <f>U03</f>
+            <f>U04</f>
+            <f>U05</f>
+            <e type="setAttackBox">ac_hit</e>
+            <e type="setSound">Audio/Dankato/stick_damage.ogg</e>
+            <f>U06</f>
+            <f>U07</f>
+            <e type="setAttackBox">s_hit</e>
+            <f>U08</f>
+            <f>U09</f>
+            <e type="setAttackBox">s_hit</e>
+            <f>U10</f>
+            <e type="setSound">Audio/Dankato/stick_damage.ogg</e>
+            <f>U11</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>U12</f>
+            <f>U13</f>
+            <e type="setAttackBox">s_hit</e>
+            <f>U14</f>
+            <e type="setAttackBox">ac_hit</e>
+            <f>U15</f>
+            <e type="setSound">Audio/Dankato/stick_damage.ogg</e>
+            <f>U16</f>
+            <e type="setSound">Audio/Dankato/kakeniwak.ogg</e>
+            <f>U17</f>
+            <f>U18</f>
+            <f>U19</f>
+            <f>U20</f>
+            <f>U21</f>
+            <e type="setDelay">8</e>
+            <f>U22</f>
+            <e type="setDelay">6</e>
+            <f>U23</f>
+            <e type="setDelay">3</e>
+            <f>U24</f>
+            <e type="setSound">Audio/Dankato/slash_1.ogg</e>
+            <e type="setAttackBox">a_hit</e>
+<e type="setAttackBox">s_hit</e>
+            <f>U25</f>
+            <e type="setAttackBox">a_hit</e>
+<e type="setAttackBox">s_hit</e>
+            <f>U26</f>
+            <f>U27</f>
+            <f>U28</f>
+            <e type="setAttackBox">a_hit</e>
+<e type="setAttackBox">s_hit</e>
+            <f>U29</f>
+            <e type="setDelay">8</e>
+            <f>U30</f>
+            <e type="setDelay">6</e>
+            <f>U31</f>
+            <f>U32</f>
+            <f>U33</f>
+            <f>U34</f>
+            <f>U35</f>
+            <f>U36</f>
+            <e type="setDelay">20</e>
+            <f>U37</f>
+            <f>U38</f>
+            <f>U39</f>
+            <e type="setCommand">reInvincible</e>
+     </frame>
+   </action>
+   
+</unit>

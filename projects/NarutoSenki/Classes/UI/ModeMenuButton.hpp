@@ -46,7 +46,6 @@ public:
 
 	void ccTouchEnded(Touch *touch, Event *event)
 	{
-		SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
 		_gameModeLayer->selectMode(mode);
 	}
 

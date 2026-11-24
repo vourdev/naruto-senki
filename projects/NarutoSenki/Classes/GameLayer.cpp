@@ -6,6 +6,7 @@
 #include "StartMenu.h"
 #include "Core/Provider.hpp"
 #include "GameMode/GameModeImpl.h"
+#include "UI/TrainingInspectorLayer.h"
 #include "Constants/UiFlowKeys.hpp"
 #include "Systems/BattleRuntimeSystem.hpp"
 #include "Systems/SpawnSystem.hpp"
@@ -13,6 +14,16 @@
 
 GameLayer *_gLayer = nullptr;
 bool _isFullScreen = false;
+
+bool isDummyAIDisabled()
+{
+	auto handler = getGameModeHandler();
+	if (handler)
+	{
+		return !handler->isDummyAIEnabled();
+	}
+	return false;
+}
 
 void BattleRuntimeSystem::onGameStart(GameLayer *layer, bool skipInitFlogs, float flogSpawnDuration) const
 {
@@ -36,7 +47,26 @@ void BattleRuntimeSystem::onGameStart(GameLayer *layer, bool skipInitFlogs, floa
 	{
 		hero->setWalkSpeed(hero->_originSpeed);
 		if (hero->isCom())
-			hero->doAI();
+		{
+			extern GameMode s_GameMode;
+			if (s_GameMode == GameMode::Training)
+			{
+				auto trainingHandler = dynamic_cast<ModeTraining *>(getGameModeHandler());
+				if (trainingHandler && trainingHandler->dummyAIEnabled)
+				{
+					hero->doAI();
+				}
+				else
+				{
+					hero->unschedule(schedule_selector(CharacterBase::setAI));
+					hero->idle();
+				}
+			}
+			else
+			{
+				hero->doAI();
+			}
+		}
 	}
 }
 
@@ -76,7 +106,20 @@ void BattleRuntimeSystem::updateViewPoint(GameLayer *layer) const
 
 	int x = MAX(playerPoint.x, winSize.width / 2);
 	int y = MAX(playerPoint.y, winSize.width / 2);
-	x = MIN(x, (layer->currentMap->getMapSize().width * layer->currentMap->getTileSize().width) - winSize.width / 2);
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Training)
+	{
+		float minX = 960.0f + winSize.width / 2;
+		float maxX = 2112.0f - winSize.width / 2;
+		if (minX <= maxX)
+			x = clampf(playerPoint.x, minX, maxX);
+		else
+			x = 1536.0f;
+	}
+	else
+	{
+		x = MIN(x, (layer->currentMap->getMapSize().width * layer->currentMap->getTileSize().width) - winSize.width / 2);
+	}
 	y = MIN(y, (layer->currentMap->getMapSize().height * layer->currentMap->getTileSize().height) - winSize.height / 2);
 	layer->setPosition(Vec2(winSize.width / 2, y) - Vec2(x, y));
 }
@@ -662,17 +705,20 @@ void GameLayer::updateHudSkillButtons()
 
 void GameLayer::setHPLose(float percent)
 {
-	_hudLayer->setHPLose(percent);
+	if (_hudLayer)
+		_hudLayer->setHPLose(percent);
 }
 
 void GameLayer::setCKRLose(bool isCRK2)
 {
-	_hudLayer->setCKRLose(isCRK2);
+	if (_hudLayer)
+		_hudLayer->setCKRLose(isCRK2);
 }
 
 void GameLayer::setReport(const string &slayer, const string &dead, uint32_t killNum)
 {
-	_hudLayer->setReport(slayer, dead, killNum);
+	if (_hudLayer)
+		_hudLayer->setReport(slayer, dead, killNum);
 }
 
 void GameLayer::resetStatusBar()
@@ -883,7 +929,8 @@ void GameLayer::resumeFromPause()
 
 void GameLayer::onGear()
 {
-	if (!_enableGear)
+	extern GameMode s_GameMode;
+	if (s_GameMode != GameMode::Training && !_enableGear)
 		return;
 	if (_isGear)
 		return;
@@ -900,10 +947,19 @@ void GameLayer::onGear()
 	snapshoot->end();
 
 	Scene *pscene = Scene::create();
-	GearLayer *layer = GearLayer::create(snapshoot);
-	_gearLayer = layer;
-	layer->updatePlayerGear();
-	pscene->addChild(layer);
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Training)
+	{
+		auto layer = TrainingInspectorLayer::create(snapshoot);
+		pscene->addChild(layer);
+	}
+	else
+	{
+		GearLayer *layer = GearLayer::create(snapshoot);
+		_gearLayer = layer;
+		layer->updatePlayerGear();
+		pscene->addChild(layer);
+	}
 	Director::sharedDirector()->pushScene(pscene);
 }
 

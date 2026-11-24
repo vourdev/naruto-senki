@@ -1756,9 +1756,12 @@ void CharacterBase::setItem(ABType type)
 		if (!_isHealing && !_healItemEffect)
 		{
 			_healItemEffect = Effect::create("hp_restore", this);
-			_healItemEffect->setPosition(Vec2(_isFlipped ? getContentSize().width / 2 + 16 : getContentSize().width / 2 - 16,
-											  _height));
-			addChild(_healItemEffect);
+			if (_healItemEffect)
+			{
+				_healItemEffect->setPosition(Vec2(_isFlipped ? getContentSize().width / 2 + 16 : getContentSize().width / 2 - 16,
+												  _height));
+				addChild(_healItemEffect);
+			}
 			//_isHealing=true;
 		}
 	}
@@ -1859,6 +1862,105 @@ bool CharacterBase::setGear(GearType type)
 	}
 }
 
+bool CharacterBase::removeGear(GearType type, bool refundGold)
+{
+	auto &gears = getGearArray();
+	auto it = std::find(gears.begin(), gears.end(), type);
+	if (it == gears.end())
+		return false;
+
+	gears.erase(it);
+
+	uint32_t gearCost = (static_cast<uint32_t>(type) % 3 == 0) ? 500 : 1000;
+	if (refundGold)
+	{
+		addCoin(gearCost);
+		if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
+			getGameLayer()->getHudLayer()->setCoin(to_cstr(gearCost));
+	}
+
+	switch (type)
+	{
+	case GearType::Gear00:
+		_isCanGear00 = false;
+		break;
+	case GearType::Gear01:
+		gearCKRValue = (gearCKRValue >= 25 ? gearCKRValue - 25 : 0);
+		break;
+	case GearType::Gear02:
+		isAttackGainCKR = false;
+		break;
+	case GearType::Gear03:
+		_isCanGear03 = false;
+		break;
+	case GearType::Gear04:
+		if (hasTempAttackValue1())
+		{
+			setTempAttackValue1(getTempAttackValue1() - 160);
+		}
+		setNAttackValue(getNAttackValue() - 160);
+		hasArmorBroken = false;
+		break;
+	case GearType::Gear05:
+		isGearCD = false;
+		_sAttackCD1 += 5;
+		_sAttackCD2 += 5;
+		_sAttackCD3 += 5;
+		if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
+		{
+			getGameLayer()->getHudLayer()->skill1Button->setCD(_sAttackCD1 * 1000);
+			getGameLayer()->getHudLayer()->skill2Button->setCD(_sAttackCD2 * 1000);
+			getGameLayer()->getHudLayer()->skill3Button->setCD(_sAttackCD3 * 1000);
+			getGameLayer()->getHudLayer()->skill1Button->_isColdChanged = true;
+			getGameLayer()->getHudLayer()->skill2Button->_isColdChanged = true;
+			getGameLayer()->getHudLayer()->skill3Button->_isColdChanged = true;
+		}
+		break;
+	case GearType::Gear06:
+		_isCanGear06 = false;
+		break;
+	case GearType::Gear07:
+		gearRecoverValue = (gearRecoverValue >= 3000 ? gearRecoverValue - 3000 : 0);
+		break;
+	case GearType::Gear08:
+		if (getMaxHP() > 6000)
+			setMaxHPValue(getMaxHP() - 6000);
+		if (getHP() > getMaxHP())
+			setHPValue(getMaxHP());
+		hasArmor = false;
+		break;
+	case GearType::Gear09:
+		if (getMaxHP() > 4000)
+			setMaxHPValue(getMaxHP() - 4000);
+		if (getHP() > getMaxHP())
+			setHPValue(getMaxHP());
+		gearRecoverValue = (gearRecoverValue >= 1500 ? gearRecoverValue - 1500 : 0);
+		break;
+	case GearType::Gear10:
+		if (getWalkSpeed() > 40)
+			setWalkSpeed(getWalkSpeed() - 40);
+		if (hasTempAttackValue1())
+			setTempAttackValue1(getTempAttackValue1() - 120);
+		setNAttackValue(getNAttackValue() - 120);
+		break;
+	case GearType::Gear11:
+		gearCKRValue = (gearCKRValue >= 15 ? gearCKRValue - 15 : 0);
+		setSAttackValue1(getSAttackValue1() - 200);
+		setSAttackValue2(getSAttackValue2() - 200);
+		setSAttackValue3(getSAttackValue3() - 200);
+		break;
+	default:
+		break;
+	}
+
+	if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
+	{
+		getGameLayer()->getHudLayer()->updateGears();
+	}
+
+	return true;
+}
+
 void CharacterBase::useGear(GearType type)
 {
 	if (_isControlled)
@@ -1877,7 +1979,8 @@ void CharacterBase::useGear(GearType type)
 				_isCanGear00 = false;
 
 				_speedItemEffect = Effect::create("speedUp", this);
-				addChild(_speedItemEffect);
+				if (_speedItemEffect)
+					addChild(_speedItemEffect);
 
 				scheduleOnce(schedule_selector(CharacterBase::enableGear00), 15.0f);
 				if (isPlayer() || getGroup() == getGameLayer()->currentPlayer->getGroup())
@@ -2025,9 +2128,12 @@ void CharacterBase::setRestore(float dt)
 		increaseHpAndUpdateUI(800);
 
 		_healItemEffect = Effect::create("hp_restore", this);
-		_healItemEffect->setPosition(Vec2(_isFlipped ? getContentSize().width / 2 + 16 : getContentSize().width / 2 - 16,
-										  _height));
-		addChild(_healItemEffect);
+		if (_healItemEffect)
+		{
+			_healItemEffect->setPosition(Vec2(_isFlipped ? getContentSize().width / 2 + 16 : getContentSize().width / 2 - 16,
+											  _height));
+			addChild(_healItemEffect);
+		}
 	}
 }
 
@@ -2134,12 +2240,28 @@ void CharacterBase::setRandomSound(const string &files)
 {
 	std::vector<string> options;
 	size_t start = 0;
+	string baseDir = "";
 	while (start < files.size())
 	{
 		size_t comma = files.find(',', start);
 		string item = (comma == string::npos) ? files.substr(start) : files.substr(start, comma - start);
 		if (!item.empty())
-			options.push_back(item);
+		{
+			size_t lastSlash = item.rfind('/');
+			if (lastSlash != string::npos)
+			{
+				baseDir = item.substr(0, lastSlash + 1);
+				options.push_back(item);
+			}
+			else if (!baseDir.empty())
+			{
+				options.push_back(baseDir + item);
+			}
+			else
+			{
+				options.push_back(item);
+			}
+		}
 		if (comma == string::npos)
 			break;
 		start = comma + 1;
@@ -2556,13 +2678,17 @@ void CharacterBase::setBuffEffect(const string &type)
 	if (type == "hBuff")
 	{
 		_healBuffEffect = Effect::create(type, this);
-		addChild(_healBuffEffect);
+		if (_healBuffEffect)
+			addChild(_healBuffEffect);
 	}
 	else if (type == "hsBuff")
 	{
 		_skillBuffEffect = Effect::create(type, this);
-		_skillBuffEffect->setPositionY(14);
-		addChild(_skillBuffEffect);
+		if (_skillBuffEffect)
+		{
+			_skillBuffEffect->setPositionY(14);
+			addChild(_skillBuffEffect);
+		}
 	}
 	else if (type == "tBuff" ||
 			 type == "dcBuff" ||
@@ -2570,17 +2696,20 @@ void CharacterBase::setBuffEffect(const string &type)
 			 type == "bmBuff")
 	{
 		_skillBuffEffect = Effect::create(type, this);
-		addChild(_skillBuffEffect);
+		if (_skillBuffEffect)
+			addChild(_skillBuffEffect);
 	}
 	else if (type == "dhBuff")
 	{
 		_dehealBuffEffect = Effect::create(type, this);
-		addChild(_dehealBuffEffect);
+		if (_dehealBuffEffect)
+			addChild(_dehealBuffEffect);
 	}
 	else if (type == "sBuff")
 	{
 		_skillBuffEffect = Effect::create(type, this);
-		addChild(_skillBuffEffect);
+		if (_skillBuffEffect)
+			addChild(_skillBuffEffect);
 	}
 }
 
@@ -2723,12 +2852,15 @@ void CharacterBase::healBuff(float dt)
 					if (hero->_isVisable)
 					{
 						Effect *tmpEffect = Effect::create("Kagura", hero);
-						if (hero->isPlayer())
+						if (tmpEffect)
 						{
-							tmpEffect->setOpacity(150);
+							if (hero->isPlayer())
+							{
+								tmpEffect->setOpacity(150);
+							}
+							tmpEffect->setPosition(Vec2(hero->getContentSize().width / 2, hero->getContentSize().height / 2));
+							hero->addChild(tmpEffect);
 						}
-						tmpEffect->setPosition(Vec2(hero->getContentSize().width / 2, hero->getContentSize().height / 2));
-						hero->addChild(tmpEffect);
 					}
 				}
 			}
@@ -2750,12 +2882,15 @@ void CharacterBase::healBuff(float dt)
 					if (hero->_isVisable)
 					{
 						Effect *tmpEffect = Effect::create("Hupo", hero);
-						if (hero->isPlayer())
+						if (tmpEffect)
 						{
-							tmpEffect->setOpacity(150);
+							if (hero->isPlayer())
+							{
+								tmpEffect->setOpacity(150);
+							}
+							tmpEffect->setPosition(Vec2(hero->getContentSize().width / 2, hero->getContentSize().height / 2 + 6));
+							hero->addChild(tmpEffect);
 						}
-						tmpEffect->setPosition(Vec2(hero->getContentSize().width / 2, hero->getContentSize().height / 2 + 6));
-						hero->addChild(tmpEffect);
 					}
 				}
 			}
@@ -2977,7 +3112,16 @@ void CharacterBase::setBullet(const string &bulletName)
 
 	getGameLayer()->addChild(bullet, -getPositionY());
 
-	if (bulletName == "PaperSrk")
+	if (bulletName == "SusanoWaveChop")
+	{
+		// MadaraMusou's Susanoo body is much wider than a normal shinobi; keep the
+		// wave outside the body so the projectile is visible while it travels.
+		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -140 : 140),
+								 getPositionY() + getContentSize().height * 0.55f));
+		bullet->attack(NAttack);
+		bullet->setMove(520, 1.2f, false);
+	}
+	else if (bulletName == "PaperSrk")
 	{
 		bullet->setScale(0.8f);
 		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32),
@@ -3016,7 +3160,8 @@ void CharacterBase::setBullet(const string &bulletName)
 		bullet->attack(NAttack);
 	}
 	else if (bulletName == ProjectileEnum::HiraishinKunai ||
-			 bulletName == ProjectileEnum::Shintenshin)
+			 bulletName == ProjectileEnum::Shintenshin ||
+			 bulletName == "Shintenshin2")
 	{
 		if (bulletName == ProjectileEnum::HiraishinKunai)
 		{
@@ -3035,6 +3180,14 @@ void CharacterBase::setBullet(const string &bulletName)
 		bullet->setEaseIn(196, 2.0f);
 		bullet->attack(NAttack);
 		_monsterArray.push_back(bullet);
+	}
+	else if (bulletName == "Shinkujin1" ||
+			 bulletName == "Shinkujin2")
+	{
+		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32),
+								 getPositionY() + 20));
+		bullet->attack(NAttack);
+		bullet->setMove(192, 1.5f, false);
 	}
 	else
 	{
@@ -3221,7 +3374,14 @@ void CharacterBase::setMon(const string &monName)
 		monName == "SakuraBom" ||
 		monName == "Shoryu" ||
 		monName == "Stream" ||
-		monName == "FakeMinato")
+		monName == "FakeMinato" ||
+		monName == "FakeTorune" ||
+		monName == "FakeTorune1" ||
+		monName == "FakeUkon" ||
+		monName == "FakeUkon2" ||
+		monName == "FakeJirobo" ||
+		monName == "WhiteZetsu" ||
+		monName == "Narikitari")
 	{
 		monster->setPosition(Vec2(getPositionX(), _originY ? _originY : getPositionY()));
 		_monsterArray.push_back(monster);
@@ -3258,6 +3418,14 @@ void CharacterBase::setMon(const string &monName)
 	{
 		monster->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32), _originY ? _originY : getPositionY()));
 		monster->setAnchorPoint(Vec2(0.5, 0.25f));
+		monster->attack(NAttack);
+	}
+	else if (monName == "TengaiShinsei")
+	{
+		monster->setPosition(Vec2(getPositionX() + (_isFlipped ? -320 : 320), getPositionY() - 32));
+		monster->setScale(0.7f);
+		monster->hasArmorBroken = true;
+		_monsterArray.push_back(monster);
 		monster->attack(NAttack);
 	}
 	else if (monName == "SansyoRed")
@@ -3555,7 +3723,7 @@ void CharacterBase::setMon(const string &monName)
 			 monName == "YugitoEdoSlash" ||
 			 monName == "ObitoBulletEffect" ||
 			 monName == "ObitoFireSfx2" ||
-			 monName == "\xE6\x98\x8E\xE7\xA5\x9E\xE9\x97\xA8") // UTF-8 "明神门" (SageHashirama)
+			 monName == "\xE6\x98\x8E\xE7\xA5\x9E\xE9\x97\xA8") // UTF-8 "Myojinmon" (SageHashirama)
 	{
 		_monsterArray.push_back(monster);
 		monster->attack(NAttack);
@@ -3612,7 +3780,51 @@ void CharacterBase::setMon(const string &monName)
 			 monName == "SK4Entry2" ||
 			 monName == "Shexxxgh" ||
 			 monName == "UtaBubble" ||
-			 monName == "UtaTuji")
+			 monName == "UtaTuji" ||
+			 // NSWOS 2.01 batch entities
+			 monName == "FakeMizuki" ||
+			 monName == "LightningFX" ||
+			 monName == "Lightning" ||
+			 monName == "IbikiKage2" ||
+			 monName == "IronMaiden" ||
+			 monName == "ChainEffect" ||
+			 monName == "KunaiTrap" ||
+			 monName == "Owl1" ||
+			 // v1.27 official batch entities
+			 monName == "Taigyoku" ||
+			 monName == "Baku" ||
+			 monName == "DanzoRoot" ||
+			 monName == "FuKunai" ||
+			 monName == "FuKunaiDamage" ||
+			 monName == "Kage2" ||
+			 monName == "FuStraw" ||
+			 monName == "Kodoku" ||
+			 monName == "Tuji3" ||
+			 monName == "MudSmash" ||
+			 monName == "Tetsuzan" ||
+			 monName == "TodonPillar" ||
+			 monName == "StoneBolt" ||
+			 monName == "Monkey" ||
+			 monName == "KidomaruTuji2" ||
+			 monName == "Spiderweb" ||
+			 monName == "KidomaruJibakuEX" ||
+			 monName == "KidomaruJibaku" ||
+			 monName == "KidomaruTuji3" ||
+			 monName == "Punch" ||
+			 monName == "Punch1" ||
+			 monName == "Punch2" ||
+			 monName == "CurseMark" ||
+			 monName == "RedRashomon" ||
+			 monName == "RedRashomon1" ||
+			 monName == "SakonBom" ||
+			 monName == "UkonHead" ||
+			 monName == "OtoWave" ||
+			 monName == "GreenDoki" ||
+			 monName == "RedDoki" ||
+			 monName == "Hobaku" ||
+			 monName == "Zetsu1" ||
+			 monName == "Zetsu2" ||
+			 monName == "Zetsu3")
 	{
 		_monsterArray.push_back(monster);
 		monster->attack(NAttack);
@@ -3803,6 +4015,10 @@ void CharacterBase::setTrap(const string &trapName)
 	else
 	{
 		onSetTrap(trapName);
+		if (trapName == "FuStraw")
+		{
+			setMon(trapName);
+		}
 	}
 }
 
@@ -4075,7 +4291,19 @@ void CharacterBase::nAttack()
 				stopAllActions();
 			}
 			_state = State::NATTACK;
-			runAction(_nAttackAction);
+			if (_nAttackAction)
+			{
+				runAction(_nAttackAction);
+			}
+			else
+			{
+				CCLOG("Warning: _nAttackAction is null for %s", getName().c_str());
+				if (isPlayer())
+				{
+					getGameLayer()->setSkillFinish(true);
+				}
+				idle();
+			}
 		}
 	}
 }
@@ -4114,7 +4342,19 @@ void CharacterBase::sAttack(ABType type)
 				{
 					getGameLayer()->setSkillFinish(false);
 				}
-				runAction(_skill1Action);
+				if (_skill1Action)
+				{
+					runAction(_skill1Action);
+				}
+				else
+				{
+					CCLOG("Warning: _skill1Action is null for %s", getName().c_str());
+					if (isPlayer())
+					{
+						getGameLayer()->setSkillFinish(true);
+					}
+					idle();
+				}
 			}
 			_isCanSkill1 = false;
 
@@ -4128,7 +4368,19 @@ void CharacterBase::sAttack(ABType type)
 				{
 					getGameLayer()->setSkillFinish(false);
 				}
-				runAction(_skill2Action);
+				if (_skill2Action)
+				{
+					runAction(_skill2Action);
+				}
+				else
+				{
+					CCLOG("Warning: _skill2Action is null for %s", getName().c_str());
+					if (isPlayer())
+					{
+						getGameLayer()->setSkillFinish(true);
+					}
+					idle();
+				}
 			}
 
 			_isCanSkill2 = false;
@@ -4144,7 +4396,19 @@ void CharacterBase::sAttack(ABType type)
 				{
 					getGameLayer()->setSkillFinish(false);
 				}
-				runAction(_skill3Action);
+				if (_skill3Action)
+				{
+					runAction(_skill3Action);
+				}
+				else
+				{
+					CCLOG("Warning: _skill3Action is null for %s", getName().c_str());
+					if (isPlayer())
+					{
+						getGameLayer()->setSkillFinish(true);
+					}
+					idle();
+				}
 			}
 			_isCanSkill3 = false;
 
@@ -4187,11 +4451,35 @@ void CharacterBase::oAttack(ABType type)
 		{
 		case OUGIS1:
 			_state = State::OATTACK;
-			runAction(_skill4Action);
+			if (_skill4Action)
+			{
+				runAction(_skill4Action);
+			}
+			else
+			{
+				CCLOG("Warning: _skill4Action is null for %s", getName().c_str());
+				if (isPlayer())
+				{
+					getGameLayer()->setSkillFinish(true);
+				}
+				idle();
+			}
 			break;
 		case OUGIS2:
 			_state = State::O2ATTACK;
-			runAction(_skill5Action);
+			if (_skill5Action)
+			{
+				runAction(_skill5Action);
+			}
+			else
+			{
+				CCLOG("Warning: _skill5Action is null for %s", getName().c_str());
+				if (isPlayer())
+				{
+					getGameLayer()->setSkillFinish(true);
+				}
+				idle();
+			}
 			break;
 		default:
 			break;

@@ -342,6 +342,7 @@ public:
 	void				disableGear3(float dt);
 
 	bool				setGear(GearType type);
+	bool				removeGear(GearType type, bool refundGold = true);
 	void				useGear(GearType type);
 
 	void				setCoinDisplay(int num);

@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Genma</p>
+        <p type="attackValue">5500</p>
+        <p type="attackRangeX">63</p>
+        <p type="attackRangeY">80</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>G_01</f>
+        <f>G_02</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>w_01</f>
+        <f>w_02</f>
+        <f>w_03</f>
+        <f>w_04</f>
+        <f>w_05</f>
+        <f>w_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>sakit01</f>
+        <f>sakit02</f>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+         <f>Air_H</f>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+          <f>K01</f>
+           <e type="setDelay">10</e>
+          <f>K02</f>
+           <e type="setDelay">60</e>
+          <f>K03</f>
+          <f>K04</f>
+          <f>K05</f>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+          <f>G_F01</f>
+          <e type="setDelay">10</e>
+          <f>G_F02</f>
+          <e type="setDelay">10</e>
+          <f>G_F01</f>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>K01</f>
+          <f>K02</f>
+          
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">100</p>
+        <p type="attackRangeX">10</p>
+        <p type="attackRangeY">16</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+          <f>Genma_n_01</f>
+          <f>Genma_n_02</f>
+          <e type="setDelay">10</e>
+          <f>Genma_n_03</f>
+          <e type="setSound">Audio/Genma/Ef3.wav</e>
+          <e type="setAttackBox">n_hit</e>
+          <f>Genma_n_04</f>
+          <e type="setAttackBox">n_hit</e>
+          <f>Genma_n_05</f>
+          <f>Genma_n_06</f>
+          <e type="setMove">8</e>
+          <f>Genma_n_08</f>
+          <f>Genma_n_09</f>
+          <e type="setAttackBox">n_hit</e>
+          <e type="setSound">Audio/Genma/ora.ogg</e>
+          <e type="setSound">Audio/Genma/Ef3.wav</e>
+          <f>Genma_n_10</f>
+          <e type="setAttackBox">n_hit</e>
+          <f>Genma_n_11</f>
+          <e type="setSound">Audio/Genma/Ef3.wav</e>
+          <e type="setMove">16</e>
+          <f>Genma_n_12</f>
+          <f>Genma_n_13</f>
+          <e type="setAttackBox">l_hit</e>
+          <e type="setSound">Audio/Genma/haa.ogg</e>
+          <f>Genma_n_14</f>
+      </frame>
+    </action>
+
+   <action name="skill01">
+     <data>
+	   <p type="attackType">Summon</p>
+       <p type="attackValue">0</p>
+       <p type="attackRangeX">48</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">10</p>
+     </data>
+     <frame>
+        <f>G_skill01_01</f>
+        <e type="setDelay">8</e>
+        <f>G_skill01_02</f>
+        <e type="setBullet">siwak01</e>
+        <e type="setBullet">siwak01</e>
+        <e type="setDelay">2</e>
+        <f>G_skill01_02</f>
+        <e type="setBullet">siwak02</e>
+        <e type="setDelay">10</e>
+        
+     </frame>
+   </action>
+    <action name="skill02">
+        <data>
+          <p type="attackType">aAttack</p>
+          <p type="attackValue">480</p>
+          <p type="attackRangeX">48</p>
+          <p type="attackRangeY">32</p>
+          <p type="cd">15</p>
+        </data>
+        <frame>
+        <f>sk02_01</f>
+        <e type="setSound">Audio/Genma/sk02.ogg</e>
+        <e type="setSound">Audio/Genma/pof.ogg</e>
+        <f>sk02_02</f>
+        <f>sk02_03</f>
+        <f>sk02_04</f>
+        <e type="setAttackBox">b_hit</e>
+        <f>sk02_05</f>
+        <e type="setAttackBox">a_hit</e>
+        <f>sk02_06</f>
+        <e type="setAttackBox">b_hit</e>
+        <f>sk02_07</f>
+        <f>sk02_08</f>
+        <e type="setSound">Audio/Genma/pof.ogg</e>
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+			<p type="attackType">aAttack</p>
+            <p type="attackValue">425</p>
+            <p type="attackRangeX">10</p>
+            <p type="attackRangeY">20</p>
+            <p type="cd">25</p>
+        </data>
+        <frame>
+        	<f>G_skill04_00</f>
+        <e type="setSound">Audio/Genma/pof.ogg</e>
+        <f>sk03_01</f>
+        <f>sk03_02</f>
+        <f>sk03_03</f>
+        <f>sk03_04</f>
+        <f>sk03_05</f>
+        <e type="setSound">Audio/Genma/Ef3.wav</e>
+        <e type="setAttackBox">c_hit</e>
+        <e type="setSound">Audio/Genma/Ef3.wav</e>
+        <f>sk03_06</f>
+        <e type="setAttackBox">c_hit</e>
+        <f>sk03_07</f>
+        <f>sk03_08</f>
+        <f>sk03_09</f>
+        <e type="setSound">Audio/Genma/seyep.ogg</e>
+        <e type="setAttackBox">b_hit</e>
+        <e type="setSound">Audio/Genma/Ef3.wav</e>
+        <f>sk03_10</f>
+        <e type="setAttackBox">ac_hit</e>
+        <f>sk03_11</f>
+        <f>sk03_12</f>
+        <f>sk03_13</f>
+        <e type="setSound">Audio/Genma/S4.ogg</e>
+        <e type="setAttackBox">f_hit</e>
+        <f>sk03_14</f>
+        <e type="setSound">Audio/Genma/haa.ogg</e>
+        <e type="setAttackBox">ac_hit</e>
+        <f>sk03_15</f>
+        <e type="setAttackBox">ac_hit</e>
+        <f>sk03_16</f>
+        <e type="setAttackBox">ac_hit</e>
+        <f>sk03_17</f>
+        <e type="setAttackBox">ac_hit</e>
+        <f>sk03_18</f>
+        <e type="setAttackBox">ac_hit</e>
+        <f>sk03_19</f>
+        <e type="setSound">Audio/Genma/pof.ogg</e>
+        <f>sk03_20</f>
+        <f>sk03_21</f>
+       </frame>
+    </action>
+   <action name="skill04">
+     <data>
+    <p type="attackType">aAttack</p>
+        <p type="attackValue">430</p>
+        <p type="attackRangeX">32</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">1</p>
+     </data>
+     <frame>
+     	<e type="setCommand">findTarget</e>
+     <e type="setCommand">setTransport</e>
+     <e type="setSound">Audio/Genma/hiksoh.ogg</e>
+     <e type="setSound">Audio/Genma/hiraishin_effect2.ogg</e>
+          <f>w_01</f>
+          <e type="setChargeB">100</e>
+        <f>w_02</f>
+        <e type="setChargeB">100</e>
+        <e type="setMon">ExpPapper</e>
+        <f>w_03</f>
+        <e type="setChargeB">100</e>
+        <e type="setMon">ExpPapper</e>
+        <f>w_04</f>
+        <e type="setChargeB">100</e>
+        <e type="setMon">ExpPapper</e>
+        <f>w_05</f>
+        <e type="setChargeB">100</e>
+        <e type="setMon">ExpPapper</e>
+        <f>w_06</f>
+        <e type="setChargeB">100</e>
+        <e type="setMon">ExpPapper</e>
+     </frame>
+   </action>
+    <action name="skill05">
+     <data>
+       <p type="attackType">cAttack</p>
+       <p type="attackValue">455</p>
+       <p type="attackRangeX">80</p>
+       <p type="attackRangeY">80</p>
+       <p type="cd">1</p>
+     </data>
+     <frame>
+     	<e type="setSound">Audio/Genma/hiksoh.ogg</e>
+     	<e type="setCommand">setInvincible</e>
+     	<e type="setOugis">10</e>
+     	<f>Genma_n_01</f>
+     	<f>sk5_01</f>
+     <e type="setSound">Audio/Genma/sk05dash.mp3</e>
+     <e type="setChargeB">200</e>
+     <f>sk5_02</f>
+     <e type="setSound">Audio/Genma/S4.ogg</e>
+     <e type="setAttackBox">c_hit</e>
+     <f>sk5_03</f>
+     <e type="setAttackBox">c_hit</e>
+     <f>sk5_04</f>
+     <e type="setAttackBox">c_hit</e>
+     <f>sk5_05</f>
+     
+     <e type="setFlipped">30</e>
+     
+     <f>Genma_n_01</f>
+     <f>sk5_01</f>
+     <e type="setSound">Audio/Genma/orra.ogg</e>
+     <e type="setChargeB">200</e>
+     <f>sk5_02</f>
+     <e type="setSound">Audio/Genma/S4.ogg</e>
+     <e type="setAttackBox">b_hit</e>
+     <f>sk5_03</f>
+     <e type="setAttackBox">ac_hit</e>
+     <f>sk5_04</f>
+     <e type="setAttackBox">ac_hit</e>
+     <f>sk5_05</f>
+     <e type="setCommand">findTarget</e>
+     <e type="setCommand">setTransport</e>
+        <f>Ulti_01</f>
+        <e type="setSound">Audio/Genma/hiraishin_effect2.ogg</e>
+        <f>Ulti_02</f>
+        <f>Ulti_04</f>
+        <e type="setSound">Audio/Genma/break.mp3</e>
+        <e type="setAttackBox">b_hit</e>
+        <e type="setDelay">3</e>
+        <f>Ulti_05</f>
+        <e type="setAttackBox">b_hit</e>
+        <e type="setDelay">3</e>
+        <f>Ulti_06</f>
+        <e type="setAttackBox">ac_hit</e>
+        <e type="setDelay">3</e>
+        <f>Ulti_07</f>
+        <e type="setAttackBox">ac_hit</e>
+        <e type="setDelay">3</e>
+        <f>Ulti_08</f>
+        <e type="setAttackBox">c_hit</e>
+        <e type="setDelay">3</e>
+        <f>Ulti_09</f>
+        <e type="setDelay">3</e>
+        <f>Ulti_10</f>
+        <e type="setDelay">3</e>
+        <f>Ulti_11</f>
+        <e type="setCommand">reInvincible</e>
+        <f>G_01</f>
+        <e type="setSound">Audio/Genma/yoshsamada.ogg</e>
+        <f>G_02</f>
+     </frame>
+   </action>
+
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+    <action name="skill10">
+        <data>
+            <p type="attackType">idle</p>
+            <p type="attackValue">660</p>
+            <p type="attackRangeX">16</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">10</p>
+        </data>
+        <frame>
+            <f>Genma_Skill05_007</f>
+            <e type="setDelay">10</e>
+            <f>Genma_Skill05_008</f>
+        </frame>
+    </action>
+    <action name="skill11">
+        <data>
+            <p type="attackType">summon</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">15</p>
+        </data>
+        <frame>
+           
+        </frame>
+
+    </action>
+    <action name="skill12">
+        <data>
+            <p type="attackType">idle</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+           
+        </frame>
+
+    </action>
+</unit>

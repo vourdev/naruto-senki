@@ -68,6 +68,11 @@ end
 
 function SelectButton:create(image)
     local button = SelectButton.new()
+    local frame = display.newSpriteFrame(image)
+    if not frame then
+        log(string.format('[SelectButton] WARNING: frame %s not found in cache, fallback to None_select.png', tostring(image)))
+        image = 'None_select.png'
+    end
     button:loadTextures(image, image, nil, UI_TEX_TYPE_PLIST)
     button:setAnchorPoint(CCPoint(0, 0))
     return button
@@ -109,7 +114,10 @@ function SelectButton:click()
 
             if save.isVoice() then
                 audio.stopAllSounds()
-                audio.playSound(fmt('Audio/Intro/%s.ogg', self._charName))
+                local introPath = fmt('Audio/Intro/%s.ogg', self._charName)
+                if cc.FileUtils:getInstance():isFileExist(introPath) then
+                    audio.playSound(introPath)
+                end
             end
             audio.playSound(ns.menu.SELECT_SOUND)
         elseif self._clickTime == 1 then

@@ -32,7 +32,7 @@
         <e type="setMove">32</e>
         <f>SageHashirama_Hurt_01</f>
         <f>SageHashirama_Hurt_02</f>
-        <e type="setSound">Audio/柱间/受击.ogg</e>
+        <e type="setSound">Audio/Hashirama/hurt.ogg</e>
       </frame>
     </action>
    
@@ -68,7 +68,7 @@
       <frame>
           <f>SageHashirama_KnockDown_01</f>
           <f>SageHashirama_KnockDown_02</f>
-          <e type="setSound">Audio/柱间/阵亡.ogg</e>
+          <e type="setSound">Audio/Hashirama/dead.ogg</e>
       </frame>
     </action>
    
@@ -82,14 +82,14 @@
       </data>
       <frame>
       <e type="setCommand">reInvincible</e>
-      <e type="setSound">Audio/柱间/仙人态1.ogg</e>
+      <e type="setSound">Audio/Hashirama/sage_skill1.ogg</e>
       <e type="setCommand">setInvincible</e>
       <f>SageHashirama_Mon1_01</f>
       <e type="setDelay">10</e>
       <f>SageHashirama_Mon1_02</f>
       <e type="setSound">Audio/Effect/damage_l.ogg</e>
       <f>SageHashirama_Mon1_03</f>
-      <e type="setBullet">柱间伤害</e>
+      <e type="setBullet">HashiramaDamage</e>
       <f>SageHashirama_Mon1_04</f>
       <e type="setAttackBox">ac_hit</e>
       <f>SageHashirama_Mon1_05</f>
@@ -101,7 +101,7 @@
       <e type="setAttackBox">ac_hit</e>
       <f>SageHashirama_Mon1_10</f>
       <f>SageHashirama_Mon1_11</f>
-      <e type="setBullet">柱间伤害</e>
+      <e type="setBullet">HashiramaDamage</e>
       <f>SageHashirama_Mon1_12</f>
       <f>SageHashirama_Mon1_13</f>
       <f>SageHashirama_Mon1_14</f>
@@ -116,15 +116,15 @@
       <f>SageHashirama_NAttack_11</f>
       <f>SageHashirama_NAttack_12</f>
       <f>SageHashirama_NAttack_13</f>
-      <e type="setBullet">柱间伤害</e>
-      <e type="setSound">Audio/柱间/仙人态1_2.ogg</e>
+      <e type="setBullet">HashiramaDamage</e>
+      <e type="setSound">Audio/Hashirama/sage_skill1_2.ogg</e>
       <f>SageHashirama_NAttack_14</f>
       <e type="setAttackBox">b_hit</e>
       <f>SageHashirama_NAttack_15</f>
-      <e type="setBullet">柱间伤害</e>
+      <e type="setBullet">HashiramaDamage</e>
       <f>SageHashirama_NAttack_16</f>
       <f>SageHashirama_NAttack_17</f>
-      <e type="setBullet">柱间伤害</e>
+      <e type="setBullet">HashiramaDamage</e>
       <f>SageHashirama_NAttack_18</f>
       <f>SageHashirama_NAttack_19</f>
       <f>SageHashirama_NAttack_20</f>
@@ -145,10 +145,10 @@
      </data>
      <frame>
       <e type="setCommand">reInvincible</e>
-      <e type="setSound">Audio/柱间/明神门.ogg</e>
+      <e type="setSound">Audio/Hashirama/myojinmon.ogg</e>
       <f>SageHashirama_Skill01_01</f>
       <f>SageHashirama_Skill01_02</f>
-      <e type="setMon">明神门</e>
+      <e type="setMon">Myojinmon</e>
       <f>SageHashirama_Skill01_03</f>
       <e type="setDelay">5</e>
       <f>SageHashirama_Skill01_04</f>
@@ -172,7 +172,7 @@
         </data>
         <frame>
           <e type="setCommand">reInvincible</e>
-          <e type="setSound">Audio/柱间/仙人态2.ogg</e>
+          <e type="setSound">Audio/Hashirama/sage_skill2.ogg</e>
           <f>SageHashirama_Skill01_01</f>
           <f>SageHashirama_Skill01_02</f>
           <f>SageHashirama_Skill02_01</f>
@@ -204,7 +204,7 @@
         </data>
         <frame>
         <e type="setCommand">reInvincible</e>
-        <e type="setSound">Audio/柱间/仙人态3.ogg</e>
+        <e type="setSound">Audio/Hashirama/sage_skill3.ogg</e>
         <f>SageHashirama_Skill03_01</f>
         <f>SageHashirama_Skill03_02</f>
         <e type="setCommand">setInvincible</e>
@@ -240,7 +240,7 @@
      </data>
      <frame>
         <e type="setCommand">reInvincible</e>
-        <e type="setSound">Audio/柱间/仙人态4.ogg</e>
+        <e type="setSound">Audio/Hashirama/sage_skill4.ogg</e>
         <f>SageHashirama_Skill04_01</f>
         <f>SageHashirama_Skill04_02</f>
         <f>SageHashirama_Skill04_03</f>
@@ -251,7 +251,7 @@
         <f>SageHashirama_Skill04_07</f>
         <f>SageHashirama_Skill04_08</f>
         <f>SageHashirama_Skill04_09</f>
-        <e type="setSound">Audio/柱间/仙人态4_1.ogg</e>
+        <e type="setSound">Audio/Hashirama/sage_skill4_1.ogg</e>
         <f>SageHashirama_Skill04_11</f>
         <e type="setAttackBox">l_hit</e>
         <f>SageHashirama_Skill04_12</f>
@@ -263,7 +263,7 @@
         <f>SageHashirama_Skill04_16</f>
         <f>SageHashirama_Skill04_17</f>
         <f>SageHashirama_Skill04_18</f>
-        <e type="setSound">Audio/柱间/仙人态4_2.ogg</e>
+        <e type="setSound">Audio/Hashirama/sage_skill4_2.ogg</e>
         <f>SageHashirama_Skill04_19</f>
         <f>SageHashirama_Skill04_20</f>
         <e type="setAttackBox">b_hit</e>
@@ -294,7 +294,7 @@
         </data>
         <frame>
           <e type="setCommand">setInvincible</e>
-          <e type="setSound">Audio/柱间/仙人态5.ogg</e>
+          <e type="setSound">Audio/Hashirama/sage_skill5.ogg</e>
           <f>SageHashirama_Skill05_01</f>
           <f>SageHashirama_Skill05_02</f>
           <f>SageHashirama_Skill05_03</f>

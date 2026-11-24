@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">FuStraw</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">11</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>FuStraw_01</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+          <f>FuStraw_01</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">1860</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">28</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <e type="setSound">Audio/Fu/Fu_SkillB_xzs_head.ogg</e>
+        <f>FuStraw_02</f>
+        <f>FuStraw_03</f>
+        <e type="setAttackBox">f_hit</e>
+        <f>FuStraw_04</f>
+        <f>FuStraw_05</f>
+        <e type="setSkillEffect">smk</e>
+        <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

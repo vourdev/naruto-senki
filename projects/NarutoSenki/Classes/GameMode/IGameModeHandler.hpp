@@ -26,6 +26,8 @@ enum GameMode : uint32_t
 	RandomDeathmatch,
 	// Training Dummy
 	Training,
+	// Musou wave survival
+	Musou,
 
 	__Internal_Max_Length
 }; // namespace GameMode
@@ -114,6 +116,8 @@ public:
 	virtual void onCharacterInit(CharacterBase *c) = 0;
 	virtual void onCharacterDead(CharacterBase *c) = 0;
 	virtual void onCharacterReborn(CharacterBase *c) = 0;
+
+	virtual bool isDummyAIEnabled() const { return true; }
 
 	inline const GameData &getGameData() { return gd; }
 	inline int getOldCheats() { return oldCheats; }

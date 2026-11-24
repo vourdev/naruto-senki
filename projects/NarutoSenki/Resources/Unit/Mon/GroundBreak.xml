@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">ReversalTechniqueOfCurseRed</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">11</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>GojoBlankFx</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+<f>A</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+      <f>GojoBlankFx</f>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">280</p>
+        <p type="attackRangeX">570</p>
+        <p type="attackRangeY">320</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+    	
+      <f>GojoBlankFx1</f>
+        <e type="setSound">Audio/Effect/ground_break.ogg</e>
+        <f>ReversalTechniqueOfCurseRed_01</f>
+        <f>ReversalTechniqueOfCurseRed_02</f>
+        <f>ReversalTechniqueOfCurseRed_03</f>
+        <f>ReversalTechniqueOfCurseRed_04</f>
+        <f>ReversalTechniqueOfCurseRed_05</f>
+        <f>ReversalTechniqueOfCurseRed_06</f>
+        <f>ReversalTechniqueOfCurseRed_07</f>
+        <f>ReversalTechniqueOfCurseRed_08</f>
+        <f>ReversalTechniqueOfCurseRed_09</f>
+        <f>ReversalTechniqueOfCurseRed_10</f>
+        <f>ReversalTechniqueOfCurseRed_11</f>
+        <f>ReversalTechniqueOfCurseRed_12</f>
+        <f>ReversalTechniqueOfCurseRed_13</f>
+        <f>ReversalTechniqueOfCurseRed_14</f>
+        <f>ReversalTechniqueOfCurseRed_15</f>
+        <f>ReversalTechniqueOfCurseRed_16</f>
+        <f>ReversalTechniqueOfCurseRed_20</f>
+        <f>ReversalTechniqueOfCurseRed_21</f>
+        <f>ReversalTechniqueOfCurseRed_22</f>
+        <f>ReversalTechniqueOfCurseRed_23</f>
+        <f>ReversalTechniqueOfCurseRed_24</f>
+      <e type="setDetonation">0</e></frame>
+    </action>
+
+</unit>

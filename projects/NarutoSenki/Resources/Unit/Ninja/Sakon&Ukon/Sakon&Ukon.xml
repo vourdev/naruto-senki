@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Sakon&amp;Ukon</p>
+        <p type="attackValue">5500</p>
+        <p type="attackRangeX">63</p>
+        <p type="attackRangeY">74</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Sakon&amp;Ukon_Idle_01</f>
+        <f>Sakon&amp;Ukon_Idle_02</f>
+        <f>Sakon&amp;Ukon_Idle_03</f>
+        <f>Sakon&amp;Ukon_Idle_02</f>
+      </frame>
+    </action>
+    <action name="Walk">
+      <frame>
+        <f>Sakon&amp;Ukon_Walk_01</f>
+        <f>Sakon&amp;Ukon_Walk_02</f>
+        <f>Sakon&amp;Ukon_Walk_03</f>
+        <f>Sakon&amp;Ukon_Walk_04</f>
+        <f>Sakon&amp;Ukon_Walk_05</f>
+        <f>Sakon&amp;Ukon_Walk_06</f>
+      </frame>
+    </action>
+    <action name="Hurt">
+      <frame>
+        <e type="setMove">32</e>
+        <f>Sakon&amp;Ukon_Hurt_01</f>
+        <f>Sakon&amp;Ukon_Hurt_02</f>
+      </frame>
+    </action>
+   <action name="AirHurt">
+     <frame>
+         <f>Sakon&amp;Ukon_AirHurt_01</f>
+     </frame>
+   </action>
+   <action name="KnockDown">
+      <frame>
+          <f>Sakon&amp;Ukon_KnockDown_01</f>
+          <f>Sakon&amp;Ukon_KnockDown_02</f>
+          <e type="setDelay">10</e>
+          <f>Sakon&amp;Ukon_KnockDown_03</f>
+          <e type="setDelay">60</e>
+          <f>Sakon&amp;Ukon_KnockDown_04</f>
+      </frame>
+    </action>
+    <action name="Float">
+      <frame>
+          <f>Sakon&amp;Ukon_Float_01</f>
+          <e type="setDelay">10</e>
+          <f>Sakon&amp;Ukon_Float_02</f>
+      </frame>
+    </action>
+    <action name="Dead">
+      <frame>
+          <f>Sakon&amp;Ukon_KnockDown_01</f>
+          <f>Sakon&amp;Ukon_KnockDown_02</f>
+      </frame>
+    </action>
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">nAttack</p>
+        <p type="attackValue">100</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">16</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>Sakon&amp;Ukon_NAttack_01</f>
+        <e type="setDelay">10</e>
+        <f>Sakon&amp;Ukon_NAttack_02</f>
+        <e type="setMove">8</e>
+        <f>Sakon&amp;Ukon_NAttack_03</f>
+        <e type="setSound">Audio/Effect/combo1.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Sakon&amp;Ukon_NAttack_04</f>
+        <e type="setDelay">10</e>
+        <f>Sakon&amp;Ukon_NAttack_05</f>
+        <e type="setMove">8</e>
+        <f>Sakon&amp;Ukon_NAttack_06</f>
+        <e type="setSound">Audio/Effect/combo2.ogg</e>
+        <e type="setAttackBox">n_hit</e>
+        <f>Sakon&amp;Ukon_NAttack_07</f>
+        <e type="setDelay">10</e>
+        <f>Sakon&amp;Ukon_NAttack_08</f>
+        <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_NAttack.ogg</e>
+        <e type="setMove">8</e>
+        <f>Sakon&amp;Ukon_NAttack_09</f>
+        <e type="setSound">Audio/Effect/combo3.ogg</e>
+        <e type="setAttackBox">l_hit</e>
+      </frame>
+    </action>
+   <action name="skill01">
+     <data>
+	    <p type="attackType">cAttack</p>
+       <p type="attackValue">605</p>
+       <p type="attackRangeX">0</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">10</p>
+        <p type="combatPoint">1220</p>
+     </data>
+     <frame>
+      <e type="setCommand">setInvincible</e>
+        <f>Sakon&amp;Ukon_Skill01_01</f>
+          <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill01.ogg</e>
+        <e type="setCharge">224</e>
+        <f>Sakon&amp;Ukon_Skill01_02</f>
+        <e type="setSound">Audio/Effect/damage_l.ogg</e>
+        <f>Sakon&amp;Ukon_Skill01_03</f>
+          <e type="setAttackBox">o_hit</e>
+        <f>Sakon&amp;Ukon_Skill01_04</f>
+          <e type="setAttackBox">ac_hit</e>
+          <e type="setMon">Punch1</e>
+        <f>Sakon&amp;Ukon_Skill01_05</f>
+         <e type="setCommand">reInvincible</e>
+         <f>Sakon&amp;Ukon_Skill01_06</f>   
+              <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill04_1.ogg</e>
+              <f>Sakon&amp;Ukon_Skill02_01</f>
+              <f>Sakon&amp;Ukon_Skill02_02</f>
+              <e type="setSound">Audio/Effect/ougis.ogg</e>
+              <f>Sakon&amp;Ukon_Skill02_03</f>
+              <f>Sakon&amp;Ukon_Skill02_03</f>        
+              <e type="setMon">CurseMark</e>
+              <f>Sakon&amp;Ukon_Skill02_03</f>
+              <e type="setDelay">50</e>     
+     </frame>
+   </action>
+    <action name="skill02">
+        <data>
+		    <p type="attackType">Summon</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">48</p>
+            <p type="attackRangeY">32</p>
+            <p type="cd">15</p>
+        <p type="combatPoint">1620</p>
+        </data>
+        <frame>
+          <e type="setSkillEffect">smk</e>
+          <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill02.ogg</e>
+          <f>Sakon&amp;Ukon_Skill02_01</f>
+          <f>Sakon&amp;Ukon_Skill02_02</f>
+          <e type="setMon">RedRashomon</e>
+           <e type="setSound">Audio/Effect/ougis.ogg</e>
+          <f>Sakon&amp;Ukon_Skill02_03</f>
+          <e type="setSkillEffect">Kujiyose</e>
+          <f>Sakon&amp;Ukon_Skill02_03</f>        
+          <f>Sakon&amp;Ukon_Skill02_03</f>
+          <e type="setDelay">10</e>
+          <e type="setSkillEffect">smk</e>
+        </frame>
+    </action>
+    <action name="skill03">
+        <data>
+			<p type="attackType">aAttack</p>
+            <p type="attackValue">335</p>
+            <p type="attackRangeX">24</p>
+            <p type="attackRangeY">24</p>
+            <p type="cd">25</p>
+        <p type="combatPoint">2020</p>
+        </data>
+        <frame>
+          <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill03.ogg</e>
+          <e type="setSkillEffect">smk</e>
+          <e type="setAttackBox">sl_hit</e>
+        <f>Sakon&amp;Ukon_Skill03_01</f>
+          <e type="setDelay">10</e>
+        <f>Sakon&amp;Ukon_Skill03_02</f>
+          <e type="setMon">UkonHead</e>
+          <e type="setDelay">90</e>
+      <e type="setCommand">setInvincible</e>
+          <f>Sakon&amp;Ukon_Skill03_03</f>
+          <e type="setChargeB">225</e>
+          <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill03_1.ogg</e>
+          <f>Sakon&amp;Ukon_Skill03_04</f>
+          <e type="setAttackBox">bf_hit</e>
+          <e type="setSound">Audio/Sakon&amp;Ukon/Skill_Effect03.ogg</e>
+          <f>Sakon&amp;Ukon_Skill03_05</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Sakon&amp;Ukon_Skill03_06</f>
+          <e type="setAttackBox">ac_hit</e>
+          <f>Sakon&amp;Ukon_Skill03_07</f>
+          <e type="setSkillEffect">smk</e>
+         <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+   <action name="skill04">
+     <data>
+       <p type="attackType">aAttack</p>
+       <p type="attackValue">455</p>
+       <p type="attackRangeX">30</p>
+       <p type="attackRangeY">32</p>
+       <p type="cd">1</p>
+        <p type="combatPoint">3520</p>
+     </data>
+     <frame>    
+      
+              <e type="setSkillEffect">smk</e> 
+<e type="setMon">FakeUkon</e>
+
+          <f>Sakon&amp;Ukon_Skill03_03</f>
+          <e type="setChargeB">225</e>
+          <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill03_1.ogg</e>
+          <f>Sakon&amp;Ukon_Skill03_04</f>
+          <e type="setAttackBox">o_hit</e>
+          <e type="setSound">Audio/Sakon&amp;Ukon/Skill_Effect03.ogg</e>
+          <f>Sakon&amp;Ukon_Skill03_05</f>
+          <e type="setAttackBox">ab_hit</e>
+          <f>Sakon&amp;Ukon_Skill03_06</f>
+          <f>Sakon&amp;Ukon_Skill03_07</f>
+
+            <e type="setFlipped">10</e>
+     	<e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill04.ogg</e>
+			<f>Sakon&amp;Ukon_Skill04_01</f>
+			<f>Sakon&amp;Ukon_Skill04_02</f>					   
+			<e type="setChargeB">84</e>     	
+			<f>Sakon&amp;Ukon_Skill04_03</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<f>Sakon&amp;Ukon_Skill04_04</f>
+			<e type="setAttackBox">ac_hit</e>
+        	<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<f>Sakon&amp;Ukon_Skill04_05</f>
+			<e type="setChargeB">84</e>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<f>Sakon&amp;Ukon_Skill04_03</f>
+			<e type="setAttackBox">ac_hit</e>	
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<f>Sakon&amp;Ukon_Skill04_04</f>
+			<e type="setAttackBox">ac_hit</e>	
+			<f>Sakon&amp;Ukon_Skill04_05</f>
+			<e type="setChargeB">32</e>
+			<f>Sakon&amp;Ukon_Skill04_03</f>
+			<e type="setAttackBox">bf_hit</e>	
+			<e type="setSound">Audio/Effect/damage_o2.ogg</e>
+			<f>Sakon&amp;Ukon_Skill04_04</f>
+			<f>Sakon&amp;Ukon_Skill04_05</f>			
+			<f>Sakon&amp;Ukon_Skill04_06</f>
+			<e type="setDelay">10</e>
+         <e type="setCommand">reInvincible</e>
+     </frame>
+   </action>
+   <action name="skill05">
+        <data>
+        <p type="attackType">cAttack</p>
+        <p type="attackValue">400</p>
+        <p type="attackRangeX">70</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">1</p>
+        <p type="combatPoint">6520</p>
+        </data>
+        <frame>
+         <e type="setCommand">setInvincible</e>
+        <e type="setSkillEffect">smk</e>
+          <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill02.ogg</e>
+          <f>Sakon&amp;Ukon_Skill02_01</f>
+          <f>Sakon&amp;Ukon_Skill02_02</f>
+          <e type="setMon">RedRashomon1</e>
+           <e type="setSound">Audio/Effect/ougis.ogg</e>
+          <f>Sakon&amp;Ukon_Skill02_03</f>
+          <e type="setSkillEffect">Kujiyose</e>
+          <f>Sakon&amp;Ukon_Skill02_03</f>        
+          <f>Sakon&amp;Ukon_Skill02_03</f>
+          <e type="setDelay">20</e>
+          <e type="setSkillEffect">smk</e>
+          <f>Sakon&amp;Ukon_Skill03_03</f>
+          <e type="setOugis">10</e>  
+              <e type="setSkillEffect">smk</e>
+          <f>Sakon&amp;Ukon_Skill05_01</f>
+          <e type="setMon">FakeUkon2</e>
+          <f>Sakon&amp;Ukon_Skill05_02</f>
+           <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill05.ogg</e>
+          <e type="setAttackBox">o2_hit</e>	
+          <f>Sakon&amp;Ukon_Skill05_03</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_04</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_05</f>
+          <e type="setDelay">-2</e>
+          <e type="setMon">Punch</e>	
+          <f>Sakon&amp;Ukon_Skill05_06</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_01</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_02</f>
+           <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill05.ogg</e>
+          <e type="setAttackBox">o2_hit</e>	
+          <f>Sakon&amp;Ukon_Skill05_03</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_04</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_05</f>
+          <e type="setDelay">-2</e>
+          <e type="setMon">Punch</e>	
+          <f>Sakon&amp;Ukon_Skill05_06</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_01</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_02</f>
+           <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill05.ogg</e>
+          <e type="setAttackBox">o2_hit</e>	
+          <f>Sakon&amp;Ukon_Skill05_03</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_04</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_05</f>
+          <e type="setDelay">-2</e>
+          <e type="setMon">Punch</e>	
+          <f>Sakon&amp;Ukon_Skill05_06</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_01</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_02</f>
+           <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill05.ogg</e>
+          <e type="setAttackBox">o2_hit</e>	
+          <f>Sakon&amp;Ukon_Skill05_03</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_04</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_05</f>
+          <e type="setDelay">-2</e>
+          <e type="setMon">Punch</e>	
+          <f>Sakon&amp;Ukon_Skill05_06</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_01</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_02</f>
+           <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill05.ogg</e>
+          <e type="setAttackBox">o2_hit</e>	
+          <f>Sakon&amp;Ukon_Skill05_03</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_04</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_05</f>
+          <e type="setDelay">-2</e>
+          <e type="setMon">Punch</e>	
+          <f>Sakon&amp;Ukon_Skill05_06</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_01</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_02</f>
+           <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill05.ogg</e>
+          <e type="setAttackBox">o2_hit</e>	
+          <f>Sakon&amp;Ukon_Skill05_03</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_04</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_05</f>
+          <e type="setDelay">-2</e>
+          <e type="setMon">Punch</e>	
+          <f>Sakon&amp;Ukon_Skill05_06</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_01</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_02</f>
+           <e type="setSound">Audio/Sakon&amp;Ukon/Sakon&amp;Ukon_Skill05.ogg</e>
+          <e type="setAttackBox">o2_hit</e>	
+          <f>Sakon&amp;Ukon_Skill05_03</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_04</f>
+          <e type="setDelay">-2</e>
+          <f>Sakon&amp;Ukon_Skill05_05</f>
+          <e type="setDelay">-2</e>
+          <e type="setMon">Punch</e>	
+          <f>Sakon&amp;Ukon_Skill05_06</f>
+          <e type="setDelay">-2</e>
+          <e type="setSkillEffect">smk</e>
+         <e type="setCommand">reInvincible</e>
+        </frame>
+    </action>
+    <action name="skill06">
+        <frame></frame>
+    </action>
+    <action name="skill07">
+        <frame></frame>
+    </action>
+    <action name="skill08">
+        <frame></frame>
+    </action>
+    <action name="skill09">
+        <frame></frame>
+    </action>
+    <action name="skill10">
+        <data>
+            <p type="attackType">Idle</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+        </frame>
+    </action>
+    <action name="skill11">
+        <data>
+            <p type="attackType">Walk</p>
+            <p type="attackValue">0</p>
+            <p type="attackRangeX">0</p>
+            <p type="attackRangeY">0</p>
+            <p type="cd">15</p>
+        </data>
+        <frame>
+        </frame>
+    </action>
+    <action name="skill12">
+        <data>
+            <p type="attackType">aAttack</p>
+            <p type="attackValue">500</p>
+            <p type="attackRangeX">32</p>
+            <p type="attackRangeY">48</p>
+            <p type="cd">0</p>
+        </data>
+        <frame>
+        </frame>
+    </action>
+</unit>

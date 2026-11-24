@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Baku</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">29</p>
+        <p type="attackRangeY">15</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Baku_Move_01</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Baku_Move_01</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+         <f>Baku_Move_10</f>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">cAttack</p>
+        <p type="attackValue">1000</p>
+        <p type="attackRangeX">56</p>
+        <p type="attackRangeY">56</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+      <f>Danzo_Blank</f>
+      <e type="setChargeB">200</e>
+      <f>Danzo_Blank</f>
+      <f>Danzo_Blank</f>
+      <e type="setSound">Audio/Effect/poof2.ogg</e>
+      <f>Baku_Move_01</f>
+      <f>Baku_Move_02</f>
+      <f>Baku_Move_03</f>
+      <f>Baku_Move_04</f>
+      <f>Baku_Move_05</f>
+      <f>Baku_Move_06</f>
+      <f>Baku_Move_07</f>
+      <f>Baku_Move_08</f>
+      <e type="setDelay">10</e>
+      <f>Baku_Move_07</f>
+      <f>Baku_Move_08</f>
+      <f>Baku_Move_09</f>
+      <e type="setSound">Audio/Danzo/Baku.ogg</e>
+        <e type="setFlipped">10</e>
+      <e type="setAttackBox">ab_hit</e>
+        <e type="setFlipped">10</e>
+      <f>Baku_Move_10</f>
+        <e type="setFlipped">10</e>
+      <e type="setAttackBox">ab_hit</e>
+        <e type="setFlipped">10</e>
+      <f>Baku_Move_11</f>
+        <e type="setFlipped">10</e>
+      <e type="setAttackBox">ab_hit</e>
+        <e type="setFlipped">10</e>
+      <f>Baku_Move_12</f>
+        <e type="setFlipped">10</e>
+      <e type="setAttackBox">ab_hit</e>
+        <e type="setFlipped">10</e>
+      <f>Baku_Move_13</f>
+        <e type="setFlipped">10</e>
+      <e type="setAttackBox">ab_hit</e>
+        <e type="setFlipped">10</e>
+      <f>Baku_Move_14</f>
+        <e type="setFlipped">10</e>
+      <e type="setAttackBox">ab_hit</e>
+        <e type="setFlipped">10</e>
+      <f>Baku_Move_15</f>
+        <e type="setFlipped">10</e>
+      <e type="setAttackBox">f_hit</e>
+        <e type="setFlipped">10</e>
+      <f>Baku_Move_07</f>
+      <f>Baku_Move_08</f>
+      <e type="setDelay">10</e>
+      <f>Baku_Move_16</f>
+      <e type="setSound">Audio/Effect/poof2.ogg</e>
+      <f>Baku_Move_17</f>
+      <f>Baku_Move_18</f>
+      <f>Baku_Move_19</f>
+      <f>Baku_Move_20</f>
+      <f>Baku_Move_21</f>
+      <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

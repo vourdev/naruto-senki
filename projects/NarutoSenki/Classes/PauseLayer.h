@@ -41,10 +41,14 @@ private:
 	void clampHudHandle(int idx);
 	void refreshHudSelection();
 
+	CCLabelBMFont *ai_label = nullptr;
+	CCLabelBMFont *ai_opt_label = nullptr;
+
 	void onResume(Ref *sender);
 	void onBackToMenu(Ref *sender);
 	void onOptions(Ref *sender);
 	void onOptionsClose(Ref *sender);
+	void onToggleAI(Ref *sender);
 	void onCustomHud(Ref *sender);
 	void onHudReset(Ref *sender);
 	void onHudSave(Ref *sender);

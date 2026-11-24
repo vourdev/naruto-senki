@@ -117,7 +117,7 @@ Untuk menghindari bug animasi atau objek melayang:
 ## 7. Batasan Scope & Proteksi Khusus Asset
 * **Strict Scope:** Jangan menyentuh atau memodifikasi visual karakter yang tidak disebutkan oleh user (misalnya karakter original game, atau karakter tambahan yang sudah disetujui seperti Utakata, Mifune, Indra, dll.).
 * **Proteksi Khusus Asset Terkunci (Locked Assets):**
-  * `Resources/Select/Anko_half.png` (preview detail karakter Anko dengan ular) adalah **asset terkunci yang DILARANG diubah**. Seluruh asset pendukung Anko lainnya harus disinkronkan mengacu pada artwork tersebut.
+  * `Resources/Select/Anko_half.png` (preview detail karakter Anko dengan ular) adalah **asset terkunci yang DILARANG diubah**. Seluruh asset pendukung Anko lainnya mengacu pada artwork tersebut dan mematuhi spesifikasi dimensi resmi tabel Bagian 2.B (CutIn 200x200, Full 232x205, Font h=58).
 * Selalu pastikan perubahan terbatas pada target yang diminta.
 
 ---

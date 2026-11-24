@@ -2,7 +2,7 @@
 #include "Hero.hpp"
 
 // Data-driven melee/skill AI for imported characters that have no hand-written class
-// (Anko, Anko3, Kabuto, Kurenai, Ay). It only relies on the 13 standard actions
+// (Anko, Anko3, Kabuto, Kurenai, Ay, Yagura, Toneri). It only relies on the 13 standard actions
 // (Idle..skill05) and does not override changeAction(), so it is safe for unit XMLs
 // that carry no skillSPC* actions.
 class GenericShinobi : public Hero

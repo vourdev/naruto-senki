@@ -20,6 +20,7 @@ public:
 
 private:
 	inline bool setSelect(GameMode mode);
+	void enterMode(GameMode mode);
 
 	CCLabelBMFont *menuLabel = nullptr;
 	Sprite *selectionFrame = nullptr;

@@ -1,0 +1,346 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+  <action name="Idle">
+    <data>
+      <p type="attackType">Hayate</p>
+      <p type="attackValue">5500</p>
+      <p type="attackRangeX">34</p>
+      <p type="attackRangeY">76</p>
+      <p type="cd">224</p>
+    </data>
+    <frame>
+      <f>Hayate_Idle_01</f>
+    </frame>
+  </action>
+  <action name="Walk">
+    <frame>
+      <f>Hayate_Walk_01</f>
+      <f>Hayate_Walk_02</f>
+      <f>Hayate_Walk_03</f>
+      <f>Hayate_Walk_04</f>
+      <f>Hayate_Walk_05</f>
+      <f>Hayate_Walk_06</f>
+    </frame>
+  </action>
+  <action name="Hurt">
+    <frame>
+      <e type="setMove">32</e>
+      <f>Hayate_Hurt_01</f>
+      <f>Hayate_Hurt_02</f>
+    </frame>
+  </action>
+  <action name="AirHurt">
+    <frame>
+      <f>Hayate_AirHurt_01</f>
+    </frame>
+  </action>
+  <action name="KnockDown">
+    <frame>
+      <f>Hayate_KnockDown_01</f>
+      <e type="setDelay">10</e>
+      <f>Hayate_KnockDown_02</f>
+      <e type="setDelay">60</e>
+      <f>Hayate_KnockDown_03</f>
+      <f>Hayate_KnockDown_04</f>
+    </frame>
+  </action>
+  <action name="Float">
+    <frame>
+      <f>Hayate_Float_01</f>
+      <f>Hayate_Float_01</f>
+      <e type="setDelay">10</e>
+    </frame>
+  </action>
+  <action name="Dead">
+    <frame>
+      <f>Hayate_KnockDown_01</f>
+      <f>Hayate_KnockDown_02</f>
+      <e type="setSound">Audio/Effect/poof.ogg</e>
+    </frame>
+  </action>
+  <action name="nAttack">
+    <data>
+      <p type="attackType">nAttack</p>
+      <p type="attackValue">60</p>
+      <p type="attackRangeX">0</p>
+      <p type="attackRangeY">16</p>
+      <p type="cd">0</p>
+    </data>
+    <frame>
+      <f>Hayate_NAttack_01</f>
+      <f>Hayate_NAttack_02</f>
+      <e type="setSound">Audio/Effect/combo1.ogg</e>
+      <e type="setAttackBox">n_hit</e>
+      <f>Hayate_NAttack_03</f>
+      <f>Hayate_NAttack_04</f>
+      <e type="setSound">Audio/Effect/combo2.ogg</e>
+      <e type="setAttackBox">n_hit</e>
+      <f>Hayate_NAttack_03</f>
+      <f>Hayate_NAttack_05</f>
+      <e type="setMove">8</e>
+      <f>Hayate_NAttack_06</f>
+      <e type="setSound">Audio/Hayate/Hayate_NAttack.ogg</e>
+      <e type="setAttackBox">n_hit</e>
+      <f>Hayate_NAttack_07</f>
+      <e type="setSound">Audio/Effect/kong.ogg</e>
+      <f>Hayate_NAttack_08</f>
+      <f>Hayate_NAttack_09</f>
+      <f>Hayate_NAttack_010</f>
+    </frame>
+  </action>
+  <action name="skill01">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">353</p>
+      <p type="attackRangeX">25</p>
+      <p type="attackRangeY">25</p>
+      <p type="cd">10</p>
+    </data>
+    <frame>
+      <f>Hayate_Skill01_01</f>
+      <e type="setMove">150</e>
+      <f>Hayate_Skill01_02</f>
+      <e type="setSound">Audio/Hayate/Hayate_Skill03.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Hayate_Skill01_03</f>
+      <e type="setSound">Audio/Hayate/Effect/blade_damage5.ogg</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Hayate_Skill01_04</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill01_05</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Hayate_Skill01_06</f>
+      <f>Hayate_Skill01_07</f>
+      <f>Hayate_Skill01_08</f>
+    </frame>
+  </action>
+  <action name="skill02">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">151</p>
+      <p type="attackRangeX">32</p>
+      <p type="attackRangeY">32</p>
+      <p type="cd">15</p>
+    </data>
+    <frame>
+      <e type="setSound">Audio/Hayate/Hayate_Skill02_2.ogg</e>
+      <f>Hayate_Skill02_01</f>
+      <f>Hayate_Skill02_02</f>
+      <e type="setSound">Audio/Effect/slash1.ogg</e>
+      <f>Hayate_Skill02_03</f>
+      <e type="setAttackBox">l_hit</e>
+      <f>Hayate_Skill02_04</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Hayate_Skill02_05</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Hayate_Skill02_06</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Hayate_Skill02_07</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Hayate_Skill02_08</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Hayate_Skill02_09</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Hayate_Skill02_010</f>
+      <e type="setDelay">10</e>
+    </frame>
+  </action>
+  <action name="skill03">
+    <data>
+      <p type="attackType">bAttack</p>
+      <p type="attackValue">385</p>
+      <p type="attackRangeX">32</p>
+      <p type="attackRangeY">24</p>
+      <p type="cd">25</p>
+    </data>
+    <frame>
+      <e type="setSound">Audio/Hayate/Hayate_Skill02.ogg</e>
+      <f>Hayate_Skill03_01</f>
+      <f>Hayate_Skill03_02</f>
+      <f>Hayate_Skill03_03</f>
+      <f>Hayate_Skill03_04</f>
+      <e type="setSound">Audio/Effect/blade_damage5.ogg</e>
+      <f>Hayate_Skill03_05</f>
+      <e type="setDelay">-3</e>
+      <f>Hayate_Skill03_06</f>
+      <e type="setDelay">-3</e>
+      <f>Hayate_Skill03_07</f>
+      <e type="setDelay">-3</e>
+      <f>Hayate_Skill03_08</f>
+      <e type="setDelay">-3</e>
+      <e type="setSound">Audio/Effect/bom.ogg</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill03_09</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill03_010</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill03_011</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill03_012</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">b_hit</e>
+      <f>Hayate_Skill03_013</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill03_014</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill03_015</f>
+      <e type="setDelay">-3</e>
+      <f>Hayate_Skill03_016</f>
+      <f>Hayate_Skill03_017</f>
+      <f>Hayate_Skill03_018</f>
+      <e type="setDelay">10</e>
+      <e type="setSkillEffect">Hiraishin2</e>
+    </frame>
+  </action>
+  <action name="skill04">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">600</p>
+      <p type="attackRangeX">36</p>
+      <p type="attackRangeY">36</p>
+      <p type="cd">1</p>
+    </data>
+    <frame>
+      <e type="setSound">Audio/Hayate/Effect/ougis3.ogg</e>
+      <f>Hayate_Skill04_01</f>
+      <e type="setSound">Audio/Hayate/Hayate_Skill04.ogg</e>
+      <f>Hayate_Skill04_02</f>
+      <f>Hayate_Skill04_03</f>
+      <e type="setDelay">10</e>
+      <e type="setCommand">setInvincible</e>
+      <e type="setCommand">findTarget</e>
+      <e type="setCommand">setTransport</e>
+      <f>Hayate_Skill04_04</f>
+      <e type="setDelay">-3</e>
+      <e type="setSound">Audio/Hayate/Effect/dash_eff.ogg</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_05</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_06</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_07</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_08</f>
+      <e type="setDelay">-3</e>
+      <e type="setSound">Audio/Hayate/Effect/dash_eff.ogg</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_09</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_010</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_011</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_012</f>
+      <e type="setDelay">-3</e>
+      <e type="setSound">Audio/Hayate/Effect/dash_eff.ogg</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_013</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_014</f>
+      <e type="setAttackBox">c_hit</e>
+      <e type="setDelay">-3</e>
+      <f>Hayate_Skill04_015</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_016</f>
+      <e type="setDelay">-3</e>
+      <e type="setSound">Audio/Hayate/Effect/slash1.ogg</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_017</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_018</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_019</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill04_020</f>
+      <e type="setDelay">-3</e>
+      <f>Hayate_Skill04_021</f>
+      <e type="setDelay">-3</e>
+      <e type="setSound">Audio/Hayate/Hayate_Skill04_2.ogg</e>
+      <f>Hayate_Skill04_022</f>
+      <f>Hayate_Skill04_023</f>
+      <f>Hayate_Skill04_024</f>
+      <f>Hayate_Skill04_025</f>
+      <e type="setSkillEffect">Hiraishin2</e>
+      <e type="setCommand">reInvincible</e>
+    </frame>
+  </action>
+  <action name="skill05">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">780</p>
+      <p type="attackRangeX">48</p>
+      <p type="attackRangeY">48</p>
+      <p type="cd">1</p>
+    </data>
+    <frame>
+      <e type="setOugis">10</e>
+      <f>Hayate_Skill05_01</f>
+      <e type="setSound">Audio/Hayate/Hayate_Skill05.ogg</e>
+      <f>Hayate_Skill05_02</f>
+      <f>Hayate_Skill05_03</f>
+      <f>Hayate_Skill05_04</f>
+      <f>Hayate_Skill05_05</f>
+      <e type="setCommand">setInvincible</e>
+      <e type="setDelay">10</e>
+      <f>Hayate_Skill05_06</f>
+      <e type="setSound">Audio/Effect/blade_damage5.ogg</e>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill05_07</f>
+      <e type="setChargeB">275</e>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill05_08</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill05_09</f>
+      <e type="setSound">Audio/Effect/blade_damage5.ogg</e>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill05_010</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill05_011</f>
+      <e type="setDelay">-3</e>
+      <f>Hayate_Skill05_012</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill05_013</f>
+      <e type="setSound">Audio/Hayate/Effect/slash1.ogg</e>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill05_014</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill05_015</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill05_016</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Hayate_Skill05_017</f>
+      <f>Hayate_Skill05_018</f>
+      <e type="setSound">Audio/Hayate/Hayate_Skill04_2.ogg</e>
+      <f>Hayate_Skill05_019</f>
+      <f>Hayate_Skill05_020</f>
+      <e type="setSkillEffect">Hiraishin2</e>
+      <e type="setCommand">reInvincible</e>
+    </frame>
+  </action>
+</unit>

@@ -1,6 +1,8 @@
 #pragma once
 #include "Element.h"
 
+extern bool isDummyAIDisabled();
+
 typedef std::function<void()> AIHandler;
 
 class Hero : public CharacterBase
@@ -492,7 +494,15 @@ public:
 			}
 			if (isNotPlayer())
 			{
-				doAI();
+				if (isDummyAIDisabled())
+				{
+					unschedule(schedule_selector(CharacterBase::setAI));
+					idle();
+				}
+				else
+				{
+					doAI();
+				}
 			}
 			else
 			{
@@ -582,6 +592,13 @@ public:
 
 	void doAI()
 	{
+		if (isCom() && isDummyAIDisabled())
+		{
+			_isAI = false;
+			unschedule(schedule_selector(CharacterBase::setAI));
+			idle();
+			return;
+		}
 		CharacterBase::doAI();
 		// Initial default AI handler
 		aiHandler = std::bind(&Hero::perform, this);

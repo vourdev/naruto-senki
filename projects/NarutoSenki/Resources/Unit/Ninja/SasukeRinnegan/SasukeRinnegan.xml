@@ -115,10 +115,10 @@
 <action name="skill02">
 <data>
 <p type="attackType">cAttack</p>
-<p type="attackValue">860</p>
+<p type="attackValue">306</p>
 <p type="attackRangeX">400</p>
 <p type="attackRangeY">60</p>
-<p type="cd">10</p>
+<p type="cd">15</p>
 </data>
 <frame>
 <e type="setSound">Audio/SasukeRinnegan/Chidori.mp3</e>
@@ -162,7 +162,7 @@
 <p type="attackValue">450</p>
 <p type="attackRangeX">320</p>
 <p type="attackRangeY">60</p>
-<p type="cd">10</p>
+<p type="cd">25</p>
 </data>
 <frame><e type="setSound">Audio/SasukeRinnegan/Katon.mp3</e><f>SasukeRinnegan_Skill02_01</f><f>SasukeRinnegan_Skill02_02</f><f>SasukeRinnegan_Skill02_03</f><e type="setMon">Gokakyu</e><f>SasukeRinnegan_Skill02_04</f><e type="setSound">Audio/SasukeRinnegan/Amaterasu.mp3</e><f>SasukeRinnegan_Skill02_05</f><f>SasukeRinnegan_Skill02_06</f><f>SasukeRinnegan_Skill02_07</f><f>SasukeRinnegan_Skill02_08</f><f>SasukeRinnegan_Skill02_09</f><e type="setAttackBox">bc_hit</e><e type="setDelay">15</e></frame></action>
 <action name="skill04">

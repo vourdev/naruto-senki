@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">FireRain</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">11</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+            <e type="setCommand">findTarget</e> 
+            <e type="setCommand">setTransport</e>
+
+        <f>空白</f>
+        </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+            <e type="setCommand">findTarget</e> 
+            <e type="setCommand">setTransport</e>
+
+        <f>空白</f>
+        </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+          <f>Menma_Skill04_05</f>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">80</p>
+        <p type="attackRangeX">130</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+      <e type="setCommand">findTarget</e> 
+            <e type="setCommand">setTransport</e>
+
+        <f>Menma_Skill02_12</f>
+      <f>Menma_Skill02_13</f>
+      <f>Menma_Skill02_14</f>
+      <f>Menma_Skill02_15</f>
+      <f>Menma_Skill02_16</f>
+      <f>Menma_Skill02_17</f>
+          <e type="setAttackBox">l_hit</e>
+          <e type="setSound">Audio/Effect/blade.ogg</e>
+      <f>Menma_Skill02_18</f>
+      <f>Menma_Skill02_19</f>
+      <f>Menma_Skill02_20</f>
+          <e type="setAttackBox">c_hit</e>
+      <f>Menma_Skill02_21</f>
+      <f>Menma_Skill02_22</f>
+      <f>Menma_Skill02_23</f>
+          <e type="setAttackBox">c_hit</e>
+      <f>Menma_Skill02_24</f>
+      <f>Menma_Skill02_25</f>
+      <f>Menma_Skill02_26</f>
+          <e type="setAttackBox">c_hit</e>
+      <f>Menma_Skill02_27</f>
+      <f>Menma_Skill02_28</f>
+      <f>Menma_Skill02_29</f>
+          <e type="setAttackBox">c_hit</e>
+      <f>Menma_Skill02_30</f>
+        <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

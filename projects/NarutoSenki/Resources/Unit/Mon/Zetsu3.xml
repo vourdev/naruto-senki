@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">ZetsuPutih</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">51</p>
+        <p type="attackRangeY">11</p>
+        <p type="cd">236</p>
+      </data>
+      <frame>
+        <f>WhiteZetsu_Idle_01</f>
+        <f>WhiteZetsu_Idle_02</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>WhiteZetsu_Walk_01</f>
+        <f>WhiteZetsu_Walk_02</f>
+        <f>WhiteZetsu_Walk_03</f>
+        <f>WhiteZetsu_Walk_04</f>
+        <f>WhiteZetsu_Walk_05</f>
+        <f>WhiteZetsu_Walk_06</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">350</p>
+        <p type="attackRangeX">46</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+        <f>Zetsu3_Move_01</f>
+        <f>Zetsu3_Move_02</f>
+        <e type="setChargeB">100</e>
+        <e type="setAttackBox">o_hit</e>
+        <f>Zetsu3_Move_03</f>
+        <e type="setSound">Audio/Effect/stick_damage.ogg</e>
+        <e type="setAttackBox">c_hit</e>
+        <f>Zetsu3_Move_04</f>
+        <f>Zetsu3_Move_05</f>
+        <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

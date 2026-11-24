@@ -1,0 +1,412 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+  <action name="Idle">
+    <data>
+      <p type="attackType">Omoi</p>
+      <p type="attackValue">5500</p>
+      <p type="attackRangeX">29</p>
+      <p type="attackRangeY">75</p>
+      <p type="cd">224</p>
+    </data>
+    <frame>
+      <f>Omoi_Idle_01</f>
+      <f>Omoi_Idle_02</f>
+      <f>Omoi_Idle_03</f>
+      <f>Omoi_Idle_04</f>
+    </frame>
+  </action>
+  <action name="Walk">
+    <frame>
+      <f>Omoi_Walk_01</f>
+      <f>Omoi_Walk_02</f>
+      <f>Omoi_Walk_03</f>
+      <f>Omoi_Walk_04</f>
+      <f>Omoi_Walk_05</f>
+      <f>Omoi_Walk_06</f>
+    </frame>
+  </action>
+  <action name="Hurt">
+    <frame>
+      <e type="setMove">32</e>
+      <f>Omoi_Hurt_01</f>
+      <f>Omoi_Hurt_02</f>
+    </frame>
+  </action>
+  <action name="AirHurt">
+    <frame>
+      <f>Omoi_AirHurt_01</f>
+    </frame>
+  </action>
+  <action name="KnockDown">
+    <frame>
+      <f>Omoi_KnockDown_01</f>
+      <e type="setDelay">10</e>
+      <f>Omoi_KnockDown_02</f>
+      <e type="setDelay">60</e>
+      <f>Omoi_KnockDown_03</f>
+    </frame>
+  </action>
+  <action name="Float">
+    <frame>
+      <f>Omoi_Float_01</f>
+      <e type="setDelay">10</e>
+      <f>Omoi_Float_02</f>
+      <e type="setDelay">10</e>
+    </frame>
+  </action>
+  <action name="Dead">
+    <frame>
+      <f>Omoi_KnockDown_01</f>
+      <f>Omoi_KnockDown_02</f>
+    </frame>
+  </action>
+  <action name="nAttack">
+    <data>
+      <p type="attackType">nAttack</p>
+      <p type="attackValue">80</p>
+      <p type="attackRangeX">16</p>
+      <p type="attackRangeY">16</p>
+      <p type="cd">0</p>
+    </data>
+    <frame>
+      <f>Omoi_NAttack_01</f>
+      <e type="setSound">Audio/Omoi/Nattack_01.ogg</e>
+      <f>Omoi_NAttack_02</f>
+      <e type="setSound">Audio/Effect/combo1.ogg</e>
+      <e type="setAttackBox">n_hit</e>
+      <f>Omoi_NAttack_03</f>
+      <f>Omoi_NAttack_04</f>
+      <e type="setDelay">5</e>
+      <f>Omoi_NAttack_05</f>
+      <f>Omoi_NAttack_06</f>
+      <e type="setSound">Audio/Effect/combo2.ogg</e>
+      <e type="setAttackBox">n_hit</e>
+      <f>Omoi_NAttack_07</f>
+      <f>Omoi_NAttack_08</f>
+      <e type="setDelay">10</e>
+      <f>Omoi_NAttack_09</f>
+      <e type="setSound">Audio/Omoi/NAttack_02.ogg</e>
+      <f>Omoi_NAttack_10</f>
+      <e type="setSound">Audio/Effect/kuwu.ogg</e>
+      <e type="setAttackBox">l_hit</e>
+      <f>Omoi_NAttack_11</f>
+      <f>Omoi_NAttack_12</f>
+    </frame>
+  </action>
+  <action name="skill01">
+    <data>
+      <p type="attackType">cAttack</p>
+      <p type="attackValue">220</p>
+      <p type="attackRangeX">32</p>
+      <p type="attackRangeY">48</p>
+      <p type="cd">10</p>
+    </data>
+    <frame>
+      <f>Omoi_Skill01_02</f>
+      <e type="setSound">Audio/Omoi/Skill05_1.ogg</e>
+      <f>Omoi_Skill01_03</f>
+      <e type="setMove">16</e>
+      <f>Omoi_Skill01_04</f>
+      <e type="setSound">Audio/Effect/blade_damage3.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Omoi_Skill01_05</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill01_06</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Omoi_Skill01_07</f>
+      <f>Omoi_Skill01_08</f>
+      <f>Omoi_Skill01_09</f>
+      <f>Omoi_Skill01_10</f>
+      <f>Omoi_Skill01_11</f>
+      <f>Omoi_Skill01_12</f>
+      <f>Omoi_Skill01_13</f>
+      <e type="setSound">Audio/Omoi/Skill01_1.ogg</e>
+      <f>Omoi_Skill01_14</f>
+      <e type="setSound">Audio/Effect/srng.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Omoi_Skill01_15</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill01_16</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Omoi_Skill01_17</f>
+      <f>Omoi_Skill01_18</f>
+      <f>Omoi_Skill01_19</f>
+    </frame>
+  </action>
+  <action name="skill02">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">201</p>
+      <p type="attackRangeX">32</p>
+      <p type="attackRangeY">32</p>
+      <p type="cd">15</p>
+    </data>
+    <frame>
+      <e type="setChargeB">310</e>
+      <f>Omoi_Skill02_01</f>
+      <e type="setSound">Audio/Omoi/Skill02_1.ogg</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill02_02</f>
+      <e type="setSound">Audio/Effect/Slash_03.ogg</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill02_03</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill02_04</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill02_05</f>
+      <e type="setDelay">-3</e>
+      <f>Omoi_Skill02_06</f>
+      <e type="setFlipped">10</e>
+      <e type="setChargeB">310</e>
+      <f>Omoi_Skill02_01</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill02_02</f>
+      <e type="setSound">Audio/Effect/wakaring.ogg</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill02_03</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill02_04</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill02_05</f>
+      <f>Omoi_Skill02_06</f>
+      <e type="setDelay">5</e>
+      <e type="setFlipped">10</e>
+      <f>Omoi_Skill01_11</f>
+      <f>Omoi_Skill01_12</f>
+      <f>Omoi_Skill01_13</f>
+      <e type="setSound">Audio/Omoi/Skill04_2.ogg</e>
+      <f>Omoi_Skill01_14</f>
+      <e type="setSound">Audio/Effect/srng.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Omoi_Skill01_15</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill01_16</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Omoi_Skill01_17</f>
+      <f>Omoi_Skill01_18</f>
+      <f>Omoi_Skill01_19</f>
+    </frame>
+  </action>
+  <action name="skill03">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">210</p>
+      <p type="attackRangeX">32</p>
+      <p type="attackRangeY">48</p>
+      <p type="cd">20</p>
+    </data>
+    <frame>
+      <e type="setChargeB">175</e>
+      <f>Omoi_Skill03_01</f>
+      <e type="setSound">Audio/Omoi/Skill03_1.ogg</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill03_02</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Omoi_Skill03_03</f>
+      <e type="setAttackBox">f_hit</e>
+      <f>Omoi_Skill03_04</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Omoi_Skill03_05</f>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill03_06</f>
+      <f>Omoi_Skill03_07</f>
+      <f>Omoi_Skill03_08</f>
+      <e type="setDelay">-3</e>
+      <f>Omoi_Skill03_09</f>
+      <e type="setSound">Audio/Omoi/Skill03_1.ogg</e>
+      <f>Omoi_Skill03_10</f>
+      <e type="setSound">Audio/Effect/slash1.ogg</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Omoi_Skill03_11</f>
+      <e type="setAttackBox">f_hit</e>
+      <f>Omoi_Skill03_12</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Omoi_Skill03_13</f>
+      <f>Omoi_Skill03_14</f>
+      <f>Omoi_Skill03_15</f>
+    </frame>
+  </action>
+  <action name="skill04">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">315</p>
+      <p type="attackRangeX">32</p>
+      <p type="attackRangeY">48</p>
+      <p type="cd">1</p>
+    </data>
+    <frame>
+      <e type="setCommand">setInvincible</e>
+      <f>Omoi_Skill04_01</f>
+      <e type="setSound">Audio/Omoi/Skill04_1.ogg</e>
+      <f>Omoi_Skill04_02</f>
+      <e type="setSound">Audio/Effect/Kunai_effect.ogg</e>
+      <f>Omoi_Skill04_03</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Omoi_Skill04_04</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Omoi_Skill04_05</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Omoi_Skill04_06</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Omoi_Skill04_07</f>
+      <e type="setDelay">-3</e>
+      <f>Omoi_Skill04_08</f>
+      <e type="setCommand">findTarget</e>
+      <e type="setCommand">setTransport</e>
+      <f>Omoi_Skill04_09</f>
+      <e type="setSound">Audio/Omoi/Skill04_2.ogg</e>
+      <f>Omoi_Skill04_10</f>
+      <f>Omoi_Skill04_11</f>
+      <f>Omoi_Skill04_12</f>
+      <f>Omoi_Skill04_13</f>
+      <e type="setSound">Audio/Effect/slash1.ogg</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Omoi_Skill04_14</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Omoi_Skill04_15</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Omoi_Skill04_16</f>
+      <e type="setAttackBox">b_hit</e>
+      <f>Omoi_Skill04_17</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Omoi_Skill04_18</f>
+      <e type="setAttackBox">c_hit</e>
+      <e type="setCommand">reInvincible</e>
+      <f>Omoi_Skill04_19</f>
+      <f>Omoi_Skill04_20</f>
+      <f>Omoi_Skill04_21</f>
+    </frame>
+  </action>
+  <action name="skill05">
+    <data>
+      <p type="attackType">aAttack</p>
+      <p type="attackValue">475</p>
+      <p type="attackRangeX">45</p>
+      <p type="attackRangeY">45</p>
+      <p type="cd">1</p>
+    </data>
+    <frame>
+      <e type="setCommand">setInvincible</e>
+      <e type="setSound">Audio/Omoi/OmoiSmoke.ogg</e>
+      <f>Omoi_Skill05_01</f>
+      <f>Omoi_Skill05_02</f>
+      <f>Omoi_Skill05_03</f>
+      <f>Omoi_Skill05_04</f>
+      <f>Omoi_Skill05_05</f>
+      <f>Omoi_Skill05_06</f>
+      <f>Omoi_Skill05_07</f>
+      <e type="setOugis">10</e>
+      <f>Omoi_Skill05_08</f>
+      <f>Omoi_Skill05_09</f>
+      <f>Omoi_Skill05_10</f>
+      <e type="setSound">Audio/Omoi/Skill05_1.ogg</e>
+      <f>Omoi_Skill05_11</f>
+      <e type="setSound">Audio/Omoi/Skill05_2.ogg</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Omoi_Skill05_12</f>
+      <e type="setSound">Audio/Effect/wakaring.ogg</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Omoi_Skill05_13</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Omoi_Skill05_14</f>
+      <e type="setSound">Audio/Effect/wakaring.ogg</e>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Omoi_Skill05_15</f>
+      <e type="setAttackBox">ac_hit</e>
+      <f>Omoi_Skill05_16</f>
+      <e type="setSound">Audio/Effect/wakaring.ogg</e>
+      <e type="setAttackBox">c_hit</e>
+      <f>Omoi_Skill05_17</f>
+      <e type="setAttackBox">c_hit</e>
+      <f>Omoi_Skill05_18</f>
+      <f>Omoi_Blank</f>
+      <e type="setCommand">findTarget</e>
+      <e type="setCommand">setTransport</e>
+      <f>Omoi_Skill05_19</f>
+      <e type="setDelay">-3</e>
+      <f>Omoi_Skill05_20</f>
+      <e type="setSound">Audio/Omoi/Skill05_3.ogg</e>
+      <e type="setDelay">-3</e>
+      <f>Omoi_Skill05_21</f>
+      <e type="setDelay">-3</e>
+      <f>Omoi_Skill05_22</f>
+      <e type="setDelay">-3</e>
+      <f>Omoi_Skill05_23</f>
+      <e type="setDelay">-3</e>
+      <f>Omoi_Skill05_24</f>
+      <e type="setSound">Audio/Effect/bom.ogg</e>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_25</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_26</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_27</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_28</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_29</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_30</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_31</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_32</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_33</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_34</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_35</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_36</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_37</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_38</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_39</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_40</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_41</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_42</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_43</f>
+      <e type="setDelay">-3</e>
+      <e type="setAttackBox">a_hit</e>
+      <f>Omoi_Skill05_44</f>
+      <e type="setCommand">reInvincible</e>
+      <f>Omoi_Skill05_45</f>
+      <e type="setDelay">-3</e>
+      <f>Omoi_Skill05_46</f>
+      <e type="setDelay">-3</e>
+      <f>Omoi_Skill05_47</f>
+      <e type="setSound">Audio/Omoi/Skill05_4.ogg</e>
+      <e type="setDelay">-3</e>
+      <f>Omoi_Blank</f>
+      <e type="setSkillEffect">smk</e>
+      <e type="setSound">Audio/Omoi/OmoiSmoke.ogg</e>
+      <f>Omoi_Idle_01</f>
+    </frame>
+  </action>
+</unit>

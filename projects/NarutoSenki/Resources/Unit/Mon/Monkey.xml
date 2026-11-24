@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Tiger</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">29</p>
+        <p type="attackRangeY">15</p>
+        <p type="cd">229</p>
+      </data>
+      <frame>
+        <f>SpiderRun_01</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>SpiderRun_01</f>
+      <f>SpiderRun_02</f>
+      <f>SpiderRun_03</f>
+      <f>SpiderRun_04</f>
+      <f>SpiderRun_05</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">1200</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">32</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+         <f>SpiderAttack_01</f>
+        <f>SpiderAttack_02</f>
+         <f>SpiderAttack_03</f>
+          <e type="setAttackBox">o2_hit</e>
+        <e type="setDelay">100</e>
+         <f>SpiderAttack_04</f>
+         <f>SpiderAttack_05</f>
+          <e type="setSkillEffect">smk</e>
+        <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

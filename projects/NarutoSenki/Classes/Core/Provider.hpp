@@ -47,6 +47,10 @@
 #include "Shinobi/Mifune.hpp"
 #include "Shinobi/Hagoromo.hpp"
 #include "Shinobi/Juzo.hpp"
+#include "Shinobi/Danzo.hpp"
+#include "Shinobi/Torune.hpp"
+#include "Shinobi/Tayuya.hpp"
+#include "Shinobi/Zetsu.hpp"
 
 // Bunshin
 #include "Shinobi/Bunshin/NarutoClone.hpp"
@@ -151,16 +155,24 @@ public:
 		is("Sasori") 						ptr = new Kankuro();
 		is("Temari") 						ptr = new Tenten();
 		is("Fuu") 							ptr = new Fuu();
-		is("Tayuya") 						ptr = new Ino();
-		is("Jirobo") 						ptr = new Choji();
 		is("Shizune") 						ptr = new Sakura();
 		is("Rin") 							ptr = new Sakura();
-		is("MadaraMusou") 					ptr = new Sasuke();
+		is("MadaraMusou") 					ptr = new GenericShinobi();
 		is("YugitoEdo") 					ptr = new YugitoEdo();
 		// v1.27 server characters
 		is("Anko")							ptr = new GenericShinobi();
 		is("Kabuto")						ptr = new GenericShinobi();
 		is("Kurenai")						ptr = new GenericShinobi();
+		// v1.27 official batch
+		is("Danzo")							ptr = new Danzo();
+		is("DanzoAwakened")					ptr = new GenericShinobi();
+		is("Fu")							ptr = new GenericShinobi();
+		is("Torune")						ptr = new Torune();
+		is("Jirobo")						ptr = new GenericShinobi();
+		is("Kidomaru")						ptr = new GenericShinobi();
+		is("Sakon&Ukon")					ptr = new GenericShinobi();
+		is("Tayuya")						ptr = new Tayuya();
+		is_or("Zetsu", "Zetsu1") 			ptr = new Zetsu();
 		// 5 Kage pack: reuse the class whose unit XML the sprite pack was authored against
 		is("Hashirama")						ptr = new Jugo();
 		is("SageHashirama")					ptr = new Kimimaro();
@@ -175,11 +187,28 @@ public:
 		is("Kaguya")						ptr = new GenericShinobi();
 		is("Hagoromo")						ptr = new Hagoromo();
 		is("Juzo")							ptr = new Juzo();
+		is("Shisui")						ptr = new GenericShinobi();
+		is("Zabuza")						ptr = new GenericShinobi();
+		is("Menma")							ptr = new GenericShinobi();
+		is("Dankato")						ptr = new GenericShinobi();
+		is("Genma")							ptr = new GenericShinobi();
+		is("Cee")							ptr = new GenericShinobi();
+		is("Hayate")						ptr = new GenericShinobi();
+		is("Iruka")							ptr = new GenericShinobi();
+		is("Darui")							ptr = new GenericShinobi();
+		is("Ao")							ptr = new GenericShinobi();
+		is("Mizuki")							ptr = new GenericShinobi();
+		is("Aoba")							ptr = new GenericShinobi();
+		is("Chojuro")						ptr = new GenericShinobi();
+		is("Kushimaru")						ptr = new GenericShinobi();
+		is("Omoi")							ptr = new GenericShinobi();
+		is("Raido")							ptr = new GenericShinobi();
+		is("Motoi")							ptr = new GenericShinobi();
+		is("Ibiki")							ptr = new GenericShinobi();
 		else if (name == "MadaraUchiha" || name == "MadaraSixPaths" || name == "ETMadara") ptr = new MadaraUchiha();
-		is("Yagura") 						ptr = new DefaultAI();
+		is("Yagura") 						ptr = new GenericShinobi();
 		is("ObitoUnmask") 					ptr = new Tobi();
-		is("Toneri") 						ptr = new DefaultAI();
-		is_or("Zetsu", "Zetsu1") 			ptr = new Deidara();
+		is("Toneri") 						ptr = new GenericShinobi();
 		else								ptr = new DefaultAI();
 
 		if (!ptr)

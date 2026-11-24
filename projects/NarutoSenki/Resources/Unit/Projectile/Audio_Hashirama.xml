@@ -55,26 +55,26 @@
         <p type="cd">0</p>
       </data>
       <frame>
-        <e type="setSound">Audio/柱间/仙人态5.ogg</e>
-        <e type="setSound">Audio/柱间/仙人态4_2.ogg</e>
-        <e type="setSound">Audio/柱间/仙人态4_1.ogg</e>
-        <e type="setSound">Audio/柱间/仙人态4.ogg</e>
-        <e type="setSound">Audio/柱间/仙人态3.ogg</e>
-        <e type="setSound">Audio/柱间/仙人态2.ogg</e>
-        <e type="setSound">Audio/柱间/仙人态1_2.ogg</e>
-        <e type="setSound">Audio/柱间/仙人态1_1.ogg</e>
-        <e type="setSound">Audio/柱间/仙人态1.ogg</e>
-        <e type="setSound">Audio/柱间/明神门1.ogg</e>
-        <e type="setSound">Audio/柱间/明神门.ogg</e>
-        <e type="setSound">Audio/柱间/常态4_1.ogg</e>
-        <e type="setSound">Audio/柱间/常态4.ogg</e>
-        <e type="setSound">Audio/柱间/常态3_1.ogg</e>
-        <e type="setSound">Audio/柱间/常态3.ogg</e>
-        <e type="setSound">Audio/柱间/常态2.ogg</e>
-        <e type="setSound">Audio/柱间/常态1.ogg</e>
-        <e type="setSound">Audio/柱间/普攻.ogg</e>
-        <e type="setSound">Audio/柱间/受击.ogg</e>
-        <e type="setSound">Audio/柱间/阵亡.ogg</e>
+        <e type="setSound">Audio/Hashirama/sage_skill5.ogg</e>
+        <e type="setSound">Audio/Hashirama/sage_skill4_2.ogg</e>
+        <e type="setSound">Audio/Hashirama/sage_skill4_1.ogg</e>
+        <e type="setSound">Audio/Hashirama/sage_skill4.ogg</e>
+        <e type="setSound">Audio/Hashirama/sage_skill3.ogg</e>
+        <e type="setSound">Audio/Hashirama/sage_skill2.ogg</e>
+        <e type="setSound">Audio/Hashirama/sage_skill1_2.ogg</e>
+        <e type="setSound">Audio/Hashirama/sage_skill1_1.ogg</e>
+        <e type="setSound">Audio/Hashirama/sage_skill1.ogg</e>
+        <e type="setSound">Audio/Hashirama/myojinmon1.ogg</e>
+        <e type="setSound">Audio/Hashirama/myojinmon.ogg</e>
+        <e type="setSound">Audio/Hashirama/skill4_1.ogg</e>
+        <e type="setSound">Audio/Hashirama/skill4.ogg</e>
+        <e type="setSound">Audio/Hashirama/skill3_1.ogg</e>
+        <e type="setSound">Audio/Hashirama/skill3.ogg</e>
+        <e type="setSound">Audio/Hashirama/skill2.ogg</e>
+        <e type="setSound">Audio/Hashirama/skill1.ogg</e>
+        <e type="setSound">Audio/Hashirama/attack.ogg</e>
+        <e type="setSound">Audio/Hashirama/hurt.ogg</e>
+        <e type="setSound">Audio/Hashirama/dead.ogg</e>
         <f>未知帧数</f>
         <e type="setDetonation">0</e>
       </frame>

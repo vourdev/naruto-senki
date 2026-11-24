@@ -67,7 +67,7 @@ void LoadLayer::preloadIMG()
 	registerCustomHeroUISprites();
 	auto herosDataVector = getGameModeHandler()->getHerosArray();
 	int count = herosDataVector.size();
-	if (s_GameMode == GameMode::OneVsOne)
+	if (s_GameMode == GameMode::OneVsOne || s_GameMode == GameMode::Training)
 		count = 0;
 	else if (s_GameMode == GameMode::Deathmatch) // 2v2
 		count = 2;
@@ -150,17 +150,23 @@ static void toggleSkillAtlasShards(const string &heroName, bool unload)
 	toggleAtlasShards(heroName, "_Skill", unload);
 }
 
-// Optional second skill sheet ({Hero}_Skill2.plist) and its shards ({Hero}_Skill2_N.plist).
+// Optional second skill sheet ({Hero}_Skill2.plist / {Hero}_Skill_2.plist) and its shards ({Hero}_Skill2_N.plist).
 static void toggleSkill2Atlas(const string &heroName, bool unload)
 {
-	auto path = format("Unit/Ninja/{}/{}_Skill2.plist", heroName, heroName);
-	if (!FileUtils::sharedFileUtils()->isFileExist(path))
-		return;
-	if (unload)
-		removeSprites(path);
-	else
-		addSprites(path);
+	auto fu = FileUtils::sharedFileUtils();
+	for (const auto &suffix : {"_Skill2.plist", "_Skill_2.plist"})
+	{
+		auto path = format("Unit/Ninja/{}/{}{}", heroName, heroName, suffix);
+		if (fu->isFileExist(path))
+		{
+			if (unload)
+				removeSprites(path);
+			else
+				addSprites(path);
+		}
+	}
 	toggleAtlasShards(heroName, "_Skill2", unload);
+	toggleAtlasShards(heroName, "_Skill_2", unload);
 }
 
 // Every sheet that belongs to a ninja: main, _Skill, _Skill2 and all their shards.
@@ -243,6 +249,13 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		addSprites(mk_kuchiyose_plist("DogWall"));
 	}
+	else if (name == HeroEnum::MadaraMusou)
+	{
+		// Susanoo wave projectile plus the seven Tengai Shinsei summon sheets.
+		addSprites("Unit/Ninja/MadaraMusou/MadaraMusou1.plist");
+		for (int i = 1; i <= 7; ++i)
+			addSprites(format("Unit/Ninja/MadaraMusou/TengaiShinsei{}.plist", i));
+	}
 	else if (name == HeroEnum::Deidara)
 	{
 		addSprites(mk_kuchiyose_plist("Centipede"));
@@ -306,6 +319,16 @@ void LoadLayer::perloadCharIMG(const string &name)
 		// Hashirama -> SageHashirama (setTransform in skill05)
 		toggleCharSheets(HeroEnum::SageHashirama, false);
 		KTools::prepareFileOGG(HeroEnum::SageHashirama);
+	}
+	else if (name == HeroEnum::Danzo)
+	{
+		toggleCharSheets(HeroEnum::DanzoAwakened, false);
+		KTools::prepareFileOGG(HeroEnum::DanzoAwakened);
+	}
+	else if (name == HeroEnum::Fu)
+	{
+		toggleCharSheets(HeroEnum::Torune, false);
+		KTools::prepareFileOGG(HeroEnum::Torune);
 	}
 }
 
@@ -438,6 +461,18 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		toggleCharSheets(HeroEnum::SageHashirama, true);
 		KTools::prepareFileOGG(HeroEnum::Hashirama, true);
 		KTools::prepareFileOGG(HeroEnum::SageHashirama, true);
+	}
+	else if (name == HeroEnum::Danzo || name == HeroEnum::DanzoAwakened)
+	{
+		toggleCharSheets(HeroEnum::Danzo, true);
+		toggleCharSheets(HeroEnum::DanzoAwakened, true);
+		KTools::prepareFileOGG(HeroEnum::Danzo, true);
+		KTools::prepareFileOGG(HeroEnum::DanzoAwakened, true);
+	}
+	else if (name == HeroEnum::Fu)
+	{
+		toggleCharSheets(HeroEnum::Torune, true);
+		KTools::prepareFileOGG(HeroEnum::Torune, true);
 	}
 }
 

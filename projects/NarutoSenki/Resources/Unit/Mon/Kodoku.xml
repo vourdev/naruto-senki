@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Tiger</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">29</p>
+        <p type="attackRangeY">15</p>
+        <p type="cd">224</p>
+      </data>
+      <frame>
+        <f>Kodoku_Move_01</f>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+        <f>Kodoku_Move_01</f>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">1960</p>
+        <p type="attackRangeX">0</p>
+        <p type="attackRangeY">48</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+      	<f>Torune_Blank</f>
+          <e type="setChargeB">200</e>
+          <f>Torune_Blank</f>
+          <f>Torune_Blank</f>
+          <f>Kodoku_Move_01</f>
+          <f>Kodoku_Move_02</f>
+          <f>Kodoku_Move_03</f>
+          <f>Kodoku_Move_04</f>
+          <f>Kodoku_Move_05</f>
+          <e type="setSound">Audio/Torune/bug1.ogg</e>
+          <f>Kodoku_Move_06</f>
+          <e type="setSound">Audio/Torune/bug1.ogg</e>
+          <f>Kodoku_Move_07</f>
+          <e type="setSound">Audio/Torune/bug1.ogg</e>
+          <f>Kodoku_Move_08</f>
+          <f>Kodoku_Move_09</f>
+          <e type="setSound">Audio/Effect/bom.ogg</e>
+          <e type="setAttackBox">c_hit</e>
+          <f>Kodoku_Move_10</f>
+          <e type="setAttackBox">f_hit</e>
+          <f>Kodoku_Move_11</f>
+          <e type="setAttackBox">po_hit</e>
+          <f>Kodoku_Move_12</f>
+          <f>Kodoku_Move_13</f>
+          <f>Kodoku_Move_14</f>
+          <f>Kodoku_Move_15</f>
+          <f>Kodoku_Move_16</f>
+          <f>Kodoku_Move_17</f>
+          <f>Kodoku_Move_18</f>
+          <e type="setDetonation">0</e>
+      </frame>
+    </action>
+</unit>

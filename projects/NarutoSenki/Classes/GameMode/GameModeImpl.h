@@ -15,6 +15,7 @@
 #include "GameMode/Impl/Deathmatch.hpp"
 #include "GameMode/Impl/RandomDeathmatch.hpp"
 #include "GameMode/Impl/Training.hpp"
+#include "GameMode/Impl/Musou.hpp"
 
 extern GameMode s_GameMode;
 extern std::array<std::unique_ptr<IGameModeHandler>, GameMode::__Internal_Max_Length> s_ModeHandlers;

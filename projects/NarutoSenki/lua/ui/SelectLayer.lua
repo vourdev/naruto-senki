@@ -11,8 +11,9 @@ function SelectLayer:init()
     self.is2v2Mode = (self.mode == GameMode.Deathmatch)
     self.is3v3Mode = (self.mode == GameMode.Classic or self.mode == GameMode.RandomDeathmatch)
     self.is4v4Mode = (self.mode == GameMode.FourVsFour or self.mode == GameMode.HardCore_4Vs4)
+    self.isMusouMode = (self.mode == GameMode.Musou)
 
-    if self.mode == GameMode.Clone or self.mode == GameMode.Training or self.mode == GameMode.Boss then
+    if self.mode == GameMode.Clone or self.mode == GameMode.Training or self.mode == GameMode.Boss or self.isMusouMode then
         self.enableCustomSelect = false
     elseif self.is1v1Mode or self.is2v2Mode or self.is3v3Mode or self.is4v4Mode then
         self.enableCustomSelect = true
@@ -20,6 +21,7 @@ function SelectLayer:init()
     self.enableHardCore = false
 
     self.pageNum = 4
+    self._isStartingGame = false
     self._pickStack = {} -- confirmed select buttons in pick order (player, com1, com2, com3), for undo
 
     self._comLabel1 = nil
@@ -53,7 +55,7 @@ function SelectLayer:init()
 
     local width, height = display.width, display.height
 
-    local bg_src = (self.enableCustomSelect or self.mode == GameMode.Training) and 'red_bg.png' or 'blue_bg.png'
+    local bg_src = (self.enableCustomSelect or self.mode == GameMode.Training or self.isMusouMode) and 'red_bg.png' or 'blue_bg.png'
     local bgSprite = display.newSprite(bg_src, 0, 0)
     bgSprite:setAnchorPoint(0, 0)
     bgSprite:fullScreen()
@@ -121,6 +123,7 @@ function SelectLayer:init()
         [GameMode.Boss] = 'BOSS',
         [GameMode.Training] = 'TRAINING',
         [GameMode.HardCore_4Vs4] = 'HARDCORE 4V4',
+        [GameMode.Musou] = 'MUSOU',
     }
     local titleStr = modeTitles[self.mode] or 'SELECT'
     local select_title = CCLabelBMFont:create(titleStr, 'Fonts/1.fnt')
@@ -313,6 +316,14 @@ function SelectLayer:init()
     menu:setAnchorPoint(0, 0)
     menu:setPosition(width - 42, 38)
     self:addChild(menu, 10)
+
+    -- Musou is MadaraMusou's mode: skip character picking and go straight to stage select.
+    if self.isMusouMode then
+        self.selectHero = 'MadaraMusou'
+        self._playerSelect = 'MadaraMusou'
+        self:setSelectHero('MadaraMusou')
+        self:showMapSelect()
+    end
 
     if save.isBGM() then audio.playMusic(ns.music.SELECT_MUSIC, true) end
 end
@@ -1115,10 +1126,6 @@ function SelectLayer:showMapSelect()
             self._isStartingGame = true
             if actionMenu then actionMenu:setEnabled(false) end
             audio.playSound('Audio/Menu/confirm.ogg')
-            if self._mapSelectLayer then
-                self._mapSelectLayer:removeFromParentAndCleanup(true)
-                self._mapSelectLayer = nil
-            end
             self:onGameStart()
         end
     })

@@ -48,6 +48,8 @@ public:
 			return HeroEnum::SageHashirama;
 		if (currentName == HeroEnum::Tobi)
 			return HeroEnum::ObitoUnmask;
+		if (currentName == HeroEnum::Danzo)
+			return HeroEnum::DanzoAwakened;
 		return nullptr;
 	}
 
@@ -71,6 +73,8 @@ public:
 			return HeroEnum::Hashirama;
 		if (name == HeroEnum::ObitoUnmask)
 			return HeroEnum::Tobi;
+		if (name == HeroEnum::DanzoAwakened)
+			return HeroEnum::Danzo;
 		return name.c_str();
 	}
 
@@ -126,6 +130,7 @@ public:
 			{"MadaraUchiha", true},
 			{"MadaraSixPaths", false},
 			{"ETMadara", false},
+			{"MadaraMusou", true},
 			{"Yagura", true},
 			{"ObitoUnmask", false}, // transform of Tobi (setTransform at the end of Tobi skill05)
 			{"Toneri", true},
@@ -148,6 +153,34 @@ public:
 			{"Kaguya", true},
 			{"Hagoromo", true},
 			{"Juzo", true},
+			{"Shisui", true},
+			{"Zabuza", true},
+			{"Menma", true},
+			{"Dankato", true},
+			{"Genma", true},
+			{"Cee", true},
+			{"Hayate", true},
+			{"Iruka", true},
+			{"Darui", true},
+			{"Ao", true},
+			{"Mizuki", true},
+			{"Aoba", true},
+			{"Chojuro", true},
+			{"Kushimaru", true},
+			{"Omoi", true},
+			{"Raido", true},
+			{"Motoi", true},
+			{"Ibiki", true},
+			// v1.27 official batch
+			{"Danzo", true},
+			{"DanzoAwakened", false},
+			{"Fu", true},
+			{"Torune", true},
+			{"Jirobo", true},
+			{"Kidomaru", true},
+			{"Sakon&Ukon", true},
+			{"Tayuya", true},
+			{"Zetsu", true},
 			{"SasukeRinnegan", false}};
 		return kCustomHeroes;
 	}

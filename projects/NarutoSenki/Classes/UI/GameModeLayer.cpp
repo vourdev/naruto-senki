@@ -169,13 +169,13 @@ bool GameModeLayer::init()
 		menuButtons[GameMode::Deathmatch] = mode_btn7;
 		addChild(mode_btn7, 4);
 
-		// Musou / Random Deathmatch
+		// Musou / wave survival
 		auto mode_btn8 = ModeMenuButton::create("GameMode/8.png");
-		mode_btn8->mode = GameMode::RandomDeathmatch;
+		mode_btn8->mode = GameMode::Musou;
 		mode_btn8->setDelegate(this);
 		mode_btn8->setScale(cardScale);
 		mode_btn8->setPosition(Vec2(cx4 - slantX4, centerY - dy4));
-		menuButtons[GameMode::RandomDeathmatch] = mode_btn8;
+		menuButtons[GameMode::Musou] = mode_btn8;
 		addChild(mode_btn8, 4);
 	}
 
@@ -218,7 +218,6 @@ bool GameModeLayer::init()
 		auto pulse = RepeatForever::create(Sequence::create(FadeTo::create(0.45f, 90), FadeTo::create(0.45f, 255), nullptr));
 		selectionFrame->runAction(pulse);
 		addChild(selectionFrame, 10);
-		modes[GameMode::Classic].hasSelected = true;
 	}
 
 	return Layer::init();
@@ -244,8 +243,9 @@ void GameModeLayer::initModeData()
 	modes[GameMode::Boss] = {"Boss", ""};
 	modes[GameMode::Clone] = {"Clone", ""};
 	modes[GameMode::Deathmatch] = {"Shogi", ""};
-	modes[GameMode::RandomDeathmatch] = {"Musou", ""};
+	modes[GameMode::RandomDeathmatch] = {"Random 3v3", ""};
 	modes[GameMode::Training] = {"Training", ""};
+	modes[GameMode::Musou] = {"Musou", "Wave Survival"};
 
 	for (size_t i = 0; i < GameMode::__Internal_Max_Length; i++)
 	{
@@ -267,6 +267,16 @@ void GameModeLayer::selectMode(GameMode mode)
 	if (modes.at(mode).isLocked)
 		return;
 
+	// Second click on the currently selected mode: enter the mode!
+	if (modes.at(mode).hasSelected)
+	{
+		enterMode(mode);
+		return;
+	}
+
+	// First click: select and highlight this mode
+	setSelect(mode);
+
 	auto data = modes[(size_t)mode];
 	string label = data.title;
 	if (data.description.size() > 0)
@@ -282,7 +292,7 @@ void GameModeLayer::selectMode(GameMode mode)
 		framePath = "GameMode/Frame_1.png";
 	else if (mode == GameMode::HardCore_4Vs4 || mode == GameMode::Boss || mode == GameMode::Clone)
 		framePath = "GameMode/Frame_2.png";
-	else if (mode == GameMode::Deathmatch || mode == GameMode::RandomDeathmatch)
+	else if (mode == GameMode::Deathmatch || mode == GameMode::RandomDeathmatch || mode == GameMode::Musou)
 		framePath = "GameMode/Frame_3.png";
 
 	auto btn = menuButtons[(size_t)mode];
@@ -305,11 +315,20 @@ void GameModeLayer::selectMode(GameMode mode)
 		selectionFrame->runAction(pulse);
 	}
 
+	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
+}
+
+void GameModeLayer::enterMode(GameMode mode)
+{
+	if (modes.at(mode).isLocked)
+		return;
+
 	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
 
 	for (size_t i = 0; i < modes.size(); i++)
 		modes.at(i).isLocked = true;
 
+	auto data = modes[(size_t)mode];
 	CCLOG("Selected %s mode", data.title.c_str());
 
 	s_GameMode = mode;

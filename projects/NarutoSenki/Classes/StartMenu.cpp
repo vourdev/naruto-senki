@@ -11,6 +11,7 @@ std::array<std::unique_ptr<IGameModeHandler>, GameMode::__Internal_Max_Length> s
 	std::make_unique<ModeDeathmatch>(),
 	std::make_unique<ModeRandomDeathmatch>(),
 	std::make_unique<ModeTraining>(),
+	std::make_unique<ModeMusou>(),
 };
 int Cheats = 0;
 bool enableCustomSelect = false;
