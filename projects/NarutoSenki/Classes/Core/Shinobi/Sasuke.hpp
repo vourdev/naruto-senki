@@ -1,5 +1,6 @@
 #pragma once
 #include "Hero.hpp"
+#include "Kuchiyose/ShindenSusanoo.hpp"
 
 class Sasuke : public Hero
 {
@@ -10,7 +11,23 @@ class Sasuke : public Hero
 		match_char_exp4(HeroEnum::Sasuke, setAIHandler(Sasuke::perform),
 						HeroEnum::ImmortalSasuke, setAIHandler(Sasuke::perform_SasukeImmortal),
 						HeroEnum::SasukeRinnegan, setAIHandler(Sasuke::perform_SasukeRinnegan),
-						HeroEnum::ShindenSasuke, setAIHandler(Sasuke::perform_SasukeRinnegan));
+						HeroEnum::ShindenSasuke, setAIHandler(Sasuke::perform_ShindenSasuke));
+	}
+
+	// ShindenSasuke ougi 2 (setClone in skill05) summons a walking Susanoo.
+	Hero *createClone(int cloneTime) override
+	{
+		if (getName() == HeroEnum::ShindenSasuke)
+		{
+			auto clone = createSummonHero<ShindenSusanoo>(SummonEnum::ShindenSusanoo);
+			clone->setDEF(5000);
+			clone->_isArmored = true;
+			clone->hasArmorBroken = true;
+			clone->setWalkSpeed(200);
+			clone->_originSpeed = 200;
+			return clone;
+		}
+		return Hero::createClone(cloneTime);
 	}
 
 	void changeAction() override
@@ -594,6 +611,30 @@ class Sasuke : public Hero
 	}
 
 	// Sasuke Rinnegan
+
+	// Plays like SasukeRinnegan (Amenotejikara, Chidori, Susanoo slash), but the ougi 2 Susanoo
+	// summon is only worth casting with an enemy hero within reach.
+	void perform_ShindenSasuke()
+	{
+		_mainTarget = nullptr;
+		findHeroHalf();
+		bool canSummon = _isCanOugis2;
+		if (canSummon && _mainTarget && _mainTarget->isNotFlog() && isFreeState() && !_isControlled &&
+			getGameLayer()->_isOugis2Game)
+		{
+			Vec2 sp = getDistanceToTarget();
+			if (abs(sp.x) < 300 && abs(sp.y) < 64)
+			{
+				changeSide(sp);
+				attack(OUGIS2);
+				return;
+			}
+		}
+		_isCanOugis2 = false; // keep the summon for when a hero is in reach
+		perform_SasukeRinnegan();
+		if (canSummon && !_isCanOugis2)
+			_isCanOugis2 = true;
+	}
 
 	void perform_SasukeRinnegan()
 	{

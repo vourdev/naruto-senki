@@ -98,7 +98,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
                    + [("plist", f"Unit/Ninja/MadaraMusou/TengaiShinsei{i}.plist") for i in range(1, 8)],
     "Deidara": [_kuchiyose("Centipede")],
     "Pain": [_ninja("AnimalPath"), _ninja("AsuraPath"), _ninja("NarakaPath"), _ninja("Nagato")],
-    "ImmortalSasuke": [("char", "SasukeRinnegan"), ("char", "ShindenSasuke")],
+    "ImmortalSasuke": [("char", "SasukeRinnegan"), ("char", "ShindenSasuke"), _kuchiyose("ShindenSusanoo")],
     "Kiba": [_kuchiyose("Akamaru")],
     "Sasori": [_kugutsu("ThirdKazekage")],
     "Minato": [_ninja("MinatoHokage"), _ninja("MinatoEdoKcm"), ("shards", "MinatoEdoKcm", "", ""),
@@ -781,7 +781,7 @@ class Linter:
                         report.add(hero, "stat-sanity", "warning", f"'{a.name}': attackValue {d['attackValue']} looks like a cheat")
                 except ValueError:
                     pass
-                if 8 <= a.index <= 12 and d.get("cd", "1").strip() in ("0", ""):
+                if 8 <= a.index <= 12 and d.get("cd", "1").strip() in ("0", "") and any(f.strip() for f in a.frames):
                     report.add(hero, "stat-sanity", "warning", f"'{a.name}': cooldown 0")
             if a.index == 0 and any(k == "setCounter" for k, _ in a.events):
                 report.add(hero, "stat-sanity", "warning", "Idle contains setCounter (mod-pack cheat loop)")
@@ -989,6 +989,20 @@ class Linter:
             elif norm_frame(fname) not in ui:
                 sev = "error" if kind == "select" else "warning"
                 report.add(hero, "ui-missing", sev, f"no {label} art ({rel} or frame {fname} in UI atlases)")
+        # skill icons: present and not the same placeholder copied five times
+        import hashlib
+        seen = {}
+        for i in range(1, 6):
+            rel = f"UI/{hero}_skill{i}.png"
+            if self.loader.case.exists(rel):
+                digest = hashlib.md5((self.res / rel).read_bytes()).hexdigest()
+                seen.setdefault(digest, []).append(i)
+            elif norm_frame(f"{hero}_skill{i}") not in ui:
+                report.add(hero, "ui-skill-icon", "warning", f"skill{i} has no icon ({rel})")
+        for digest, idx in seen.items():
+            if len(idx) > 1:
+                report.add(hero, "ui-skill-icon", "warning",
+                           f"skill icons {idx} are the same image (blank placeholder?): pick a matching icon per skill")
 
     # -- global checks
     def lint_global(self, report: Report):

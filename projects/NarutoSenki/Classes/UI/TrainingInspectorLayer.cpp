@@ -26,8 +26,8 @@ static const GearInfo kGearsInfo[15] = {
 	{ "SPECIAL RICE BALL", false, 1000, "Increases HP restored when using ramen by 3000." },
 	{ "CHAINED NINJA ARMOR", false, 1000, "Increases max HP by 6000 and reduces damage taken by 25%." },
 	{ "AKATSUKI CLOAK", false, 500, "Increases max HP by 4000 and increases ramen HP recovery." },
-	{ "SMOKE BOMB", true, 1000, "Raises movement speed for 6 seconds and turns\ninvisible for the first 3." },
-	{ "POISON CALTROP", false, 1000, "Normal and skill attacks poison the target, dealing damage over time." },
+	{ "FLYING RAIJIN KUNAI", false, 1000, "Grants +40 movement speed and +120 normal attack damage." },
+	{ "SAGE SCROLL", false, 1000, "Grants +200 damage to skills 1-3 and +15% Chakra gain." },
 	{ "FLYING RAIJIN KUNAI", true, 500, "Flickers forward a medium distance, invincible on the way, and cuts 5s off the skill closest to ready." },
 	{ "VENOM GOURD", false, 1000, "Enemies you hit, and enemies hitting you, gain Chakra worth 33% less of the damage." },
 	{ "YOUTH BODYSUIT", false, 1000, "Increases normal attack speed and grants bonus movement speed." }
@@ -63,14 +63,8 @@ CharacterBase *TrainingInspectorLayer::getTarget()
 	if (!gameLayer)
 		return nullptr;
 
-	// In Training mode, prefer the COM dummy hero as the inspection & control target
-	for (auto hero : gameLayer->_CharacterArray)
-	{
-		if (hero && hero->isCom())
-			return hero;
-	}
-
-	// Fallback to player
+	// Training tools act on the user's own character only (never on the COM dummy):
+	// level, HP, gears, kill/respawn and gold all belong to the player instance.
 	return gameLayer->currentPlayer;
 }
 
@@ -226,8 +220,7 @@ void TrainingInspectorLayer::setupUI()
 	_dialogNode->addChild(_targetNameLabel, 5);
 
 	// Target Status: "DUMMY ALIVE" (lime green) or "DUMMY DEAD" (HD 2x supersampled)
-	bool isDummy = target ? target->isCom() : true;
-	_targetStatusLabel = CCLabelTTF::create(isDummy ? "DUMMY ALIVE" : "PLAYER ALIVE", "Fonts/njnaruto.ttf", 20);
+	_targetStatusLabel = CCLabelTTF::create("PLAYER ALIVE", "Fonts/njnaruto.ttf", 20);
 	_targetStatusLabel->setScale(0.5f);
 	_targetStatusLabel->setColor(ccc3(118, 224, 40));
 	_targetStatusLabel->setAnchorPoint(Vec2(0, 0.5f));
@@ -291,7 +284,7 @@ void TrainingInspectorLayer::setupUI()
 	_gearCountLabel->setPosition(Vec2(8.0f, 146.0f));
 	_dialogNode->addChild(_gearCountLabel, 5);
 
-	_tapToRemoveLabel = CCLabelTTF::create("TAP TO REMOVE", "Fonts/njnaruto.ttf", 18);
+	_tapToRemoveLabel = CCLabelTTF::create("DOUBLE TAP TO REMOVE", "Fonts/njnaruto.ttf", 16);
 	_tapToRemoveLabel->setScale(0.5f);
 	_tapToRemoveLabel->setColor(ccc3(180, 180, 180));
 	_tapToRemoveLabel->setAnchorPoint(Vec2(1, 0.5f));
@@ -341,7 +334,7 @@ void TrainingInspectorLayer::setupUI()
 	if (_maxLvItem)
 	{
 		_maxLvItem->setScale(74.0f / _maxLvItem->getContentSize().width);
-		_maxLvItem->setPosition(Vec2(44.0f, 68.0f));
+		_maxLvItem->setPosition(Vec2(44.0f, 79.0f));
 	}
 
 	_fullHpItem = MenuItemSprite::create(
@@ -351,7 +344,7 @@ void TrainingInspectorLayer::setupUI()
 	if (_fullHpItem)
 	{
 		_fullHpItem->setScale(74.0f / _fullHpItem->getContentSize().width);
-		_fullHpItem->setPosition(Vec2(122.0f, 68.0f));
+		_fullHpItem->setPosition(Vec2(122.0f, 79.0f));
 	}
 
 	// Action Button: KILL / RESPAWN (proportional size and reduced top gap)
@@ -364,11 +357,7 @@ void TrainingInspectorLayer::setupUI()
 		Sprite::create(killNormal),
 		Sprite::create(killPressed),
 		this, menu_selector(TrainingInspectorLayer::onKillOrRespawnClicked));
-	if (_killItem)
-	{
-		_killItem->setScale(134.0f / _killItem->getContentSize().width);
-		_killItem->setPosition(Vec2(83.0f, 35.0f));
-	}
+	layoutKillButton();
 
 	_actionMenu = Menu::create(_maxLvItem, _fullHpItem, _killItem, nullptr);
 	_actionMenu->setPosition(Vec2(0, 0));
@@ -452,6 +441,21 @@ void TrainingInspectorLayer::setupUI()
 	_gearDescLabel->setPosition(Vec2(178.0f, 62.0f));
 	_dialogNode->addChild(_gearDescLabel, 10);
 
+	// Player gold (top-right of the gear grid) and transient purchase feedback
+	_goldLabel = CCLabelTTF::create("GOLD: 0", "Fonts/njnaruto.ttf", 22);
+	_goldLabel->setScale(0.5f);
+	_goldLabel->setColor(ccc3(255, 205, 60));
+	_goldLabel->setAnchorPoint(Vec2(1, 0.5f));
+	_goldLabel->setPosition(Vec2(_dialogW - 40.0f, _dialogH - 12.0f));
+	_dialogNode->addChild(_goldLabel, 60);
+
+	_feedbackLabel = CCLabelTTF::create("", "Fonts/njnaruto.ttf", 22);
+	_feedbackLabel->setScale(0.5f);
+	_feedbackLabel->setAnchorPoint(Vec2(1, 0.5f));
+	_feedbackLabel->setPosition(Vec2(430.0f, 88.0f));
+	_feedbackLabel->setOpacity(0);
+	_dialogNode->addChild(_feedbackLabel, 60);
+
 	// Initial render
 	updateTargetUI();
 	updateGearGridUI();
@@ -482,11 +486,13 @@ void TrainingInspectorLayer::updateTargetUI()
 		return;
 
 	bool isAlive = (target->getState() != State::DEAD);
-	bool isDummy = target->isCom();
+
+	if (_goldLabel)
+		_goldLabel->setString(format("GOLD: {}", target->getCoin()).c_str());
 
 	if (isAlive)
 	{
-		_targetStatusLabel->setString(isDummy ? "DUMMY ALIVE" : "PLAYER ALIVE");
+		_targetStatusLabel->setString("PLAYER ALIVE");
 		_targetStatusLabel->setColor(ccc3(118, 224, 40));
 	}
 	else
@@ -509,7 +515,7 @@ void TrainingInspectorLayer::updateTargetUI()
 			_killItem->setNormalImage(Sprite::create("UI/Training/btn_respawn.png"));
 			_killItem->setSelectedImage(Sprite::create("UI/Training/btn_respawn2.png"));
 		}
-		_killItem->setScale(134.0f / _killItem->getContentSize().width);
+		layoutKillButton();
 	}
 
 	uint32_t lv = target->getLV();
@@ -740,6 +746,97 @@ void TrainingInspectorLayer::ccTouchMoved(Touch *touch, Event *event)
 	}
 }
 
+void TrainingInspectorLayer::layoutKillButton()
+{
+	if (!_killItem)
+		return;
+	// Full width of the left column (same span as the MAX LV / FULL HP row: x 7..159) and the
+	// same 6 px gap below that row as between the row and the gear slots above it.
+	const float columnWidth = 152.0f;
+	_killItem->setScale(columnWidth / _killItem->getContentSize().width);
+	const float h = _killItem->getContentSize().height * _killItem->getScale();
+	const float rowBottom = 79.0f - 11.0f; // MAX LV row: centre 79, height 22
+	_killItem->setPosition(Vec2(83.0f, rowBottom - 6.0f - h * 0.5f));
+}
+
+bool TrainingInspectorLayer::isDoubleTap(int key, bool wasEquipped)
+{
+	struct cc_timeval now;
+	CCTime::gettimeofdayCocos2d(&now, nullptr);
+	const double nowMs = now.tv_sec * 1000.0 + now.tv_usec / 1000.0;
+	const bool isDouble = key == _lastTapKey && _lastTapWasEquipped && wasEquipped &&
+						  nowMs - _lastTapMs <= kDoubleTapMs;
+	// A double tap consumes the pair; otherwise remember this tap as the possible first one.
+	_lastTapKey = isDouble ? -1 : key;
+	_lastTapMs = nowMs;
+	_lastTapWasEquipped = wasEquipped;
+	return isDouble;
+}
+
+void TrainingInspectorLayer::showFeedback(const char *text, const ccColor3B &color)
+{
+	if (!_feedbackLabel)
+		return;
+	_feedbackLabel->stopAllActions();
+	_feedbackLabel->setString(text);
+	_feedbackLabel->setColor(color);
+	_feedbackLabel->setOpacity(255);
+	_feedbackLabel->runAction(newSequence(DelayTime::create(1.0f), FadeOut::create(0.4f)));
+}
+
+void TrainingInspectorLayer::refreshAfterGearChange(CharacterBase *target)
+{
+	if (target && target->isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
+		getGameLayer()->getHudLayer()->updateGears();
+	updateTargetUI();
+	updateGearGridUI();
+	updateSelectedGearDetail();
+}
+
+void TrainingInspectorLayer::tryBuyGear(CharacterBase *target, GearType type)
+{
+	const bool voice = UserDefault::sharedUserDefault()->getBoolForKey("isVoice");
+	auto &gears = target->getGearArray();
+	if (std::find(gears.begin(), gears.end(), type) != gears.end())
+		return; // already equipped: a single tap only selects it
+	if (gears.size() >= 3)
+	{
+		showFeedback("GEAR SLOTS FULL", ccc3(240, 90, 60));
+		if (voice)
+			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/cancel.ogg");
+		return;
+	}
+	const uint32_t cost = gearCost(static_cast<int>(type));
+	if (target->getCoin() < cost)
+	{
+		showFeedback(format("NOT ENOUGH GOLD ({})", cost).c_str(), ccc3(240, 90, 60));
+		if (voice)
+			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/cancel.ogg");
+		return;
+	}
+	// Existing gear system: CharacterBase::setGear charges the coin (HudLayer::offCoin for the
+	// player) and applies the effect.
+	if (target->setGear(type))
+	{
+		showFeedback(format("BOUGHT  -{}", cost).c_str(), ccc3(118, 224, 40));
+		if (voice)
+			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
+		refreshAfterGearChange(target);
+	}
+}
+
+void TrainingInspectorLayer::removeGearWithRefund(CharacterBase *target, GearType type)
+{
+	// Same as selling in the normal gear shop (GearLayer): refund the price.
+	if (target->removeGear(type, true))
+	{
+		showFeedback(format("REMOVED  +{}", gearCost(static_cast<int>(type))).c_str(), ccc3(255, 205, 60));
+		if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
+			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/cancel.ogg");
+		refreshAfterGearChange(target);
+	}
+}
+
 void TrainingInspectorLayer::ccTouchEnded(Touch *touch, Event *event)
 {
 	if (_touchMoved)
@@ -747,114 +844,63 @@ void TrainingInspectorLayer::ccTouchEnded(Touch *touch, Event *event)
 
 	Vec2 touchLoc = touch->getLocation();
 	auto target = getTarget();
+	if (!target)
+		return;
+	auto &gears = target->getGearArray();
 
-	// Check if tapped on one of target's 3 equipped gear slots
+	// Player's 3 gear slots: double tap an equipped slot to unequip (refund);
+	// tapping an empty slot buys the gear selected in the grid.
 	for (int i = 0; i < 3; ++i)
 	{
-		if (_slotRects[i].containsPoint(touchLoc))
+		if (!_slotRects[i].containsPoint(touchLoc))
+			continue;
+		if (i < (int)gears.size())
 		{
-			if (target)
+			GearType gType = gears[i];
+			if (isDoubleTap(100 + i, true))
+				removeGearWithRefund(target, gType);
+			else
 			{
-				auto &gears = target->getGearArray();
-				if (i < (int)gears.size())
-				{
-					// Tap to remove gear
-					if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-					{
-						SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/cancel.ogg");
-					}
-					if (target->removeGear(gears[i], false))
-					{
-						if (target->isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
-						{
-							getGameLayer()->getHudLayer()->updateGears();
-						}
-						updateTargetUI();
-						updateGearGridUI();
-						updateSelectedGearDetail();
-					}
-					return;
-				}
-				else if (gears.size() < 3 && _selectedGearIndex < static_cast<int>(GearType::None))
-				{
-					// Tap empty slot to equip selected gear
-					GearType gType = static_cast<GearType>(_selectedGearIndex);
-					bool alreadyEquipped = std::find(gears.begin(), gears.end(), gType) != gears.end();
-					if (!alreadyEquipped && target->setGear(gType))
-					{
-						if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-						{
-							SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
-						}
-						if (target->isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
-						{
-							getGameLayer()->getHudLayer()->updateGears();
-						}
-						updateTargetUI();
-						updateGearGridUI();
-						updateSelectedGearDetail();
-						return;
-					}
-				}
-			}
-		}
-	}
-
-	// Check if tapped on one of 15 gear grid cells
-	for (int i = 0; i < kTotalGears; ++i)
-	{
-		if (_gridRects[i].containsPoint(touchLoc))
-		{
-			_selectedGearIndex = i;
-			if (target && i < static_cast<int>(GearType::None))
-			{
-				auto &gears = target->getGearArray();
-				GearType gType = static_cast<GearType>(i);
-				bool alreadyEquipped = std::find(gears.begin(), gears.end(), gType) != gears.end();
-
-				if (!alreadyEquipped)
-				{
-					// 1st click on unequipped gear: automatically equip it!
-					if (gears.size() < 3 && target->setGear(gType))
-					{
-						if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-						{
-							SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
-						}
-						if (target->isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
-						{
-							getGameLayer()->getHudLayer()->updateGears();
-						}
-					}
-					else
-					{
-						if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-						{
-							SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
-						}
-					}
-				}
-				else
-				{
-					// 2nd click (or clicking an already equipped gear): automatically remove it!
-					if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-					{
-						SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/cancel.ogg");
-					}
-					if (target->removeGear(gType, false))
-					{
-						if (target->isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
-						{
-							getGameLayer()->getHudLayer()->updateGears();
-						}
-					}
-				}
-
-				updateTargetUI();
+				_selectedGearIndex = static_cast<int>(gType);
 				updateGearGridUI();
 				updateSelectedGearDetail();
+				showFeedback("DOUBLE TAP TO REMOVE", ccc3(200, 200, 200));
 			}
-			return;
 		}
+		else if (_selectedGearIndex < static_cast<int>(GearType::None))
+		{
+			isDoubleTap(-1, false);
+			tryBuyGear(target, static_cast<GearType>(_selectedGearIndex));
+		}
+		return;
+	}
+
+	// 15-gear grid: single tap = select + buy; double tap on an already equipped gear = unequip.
+	for (int i = 0; i < kTotalGears; ++i)
+	{
+		if (!_gridRects[i].containsPoint(touchLoc))
+			continue;
+		_selectedGearIndex = i;
+		if (i >= static_cast<int>(GearType::None))
+		{
+			isDoubleTap(-1, false);
+			showFeedback("LOCKED", ccc3(150, 150, 150));
+		}
+		else
+		{
+			GearType gType = static_cast<GearType>(i);
+			const bool equipped = std::find(gears.begin(), gears.end(), gType) != gears.end();
+			// equipped is evaluated BEFORE buying, so the tap that buys a gear can never be the
+			// first half of a "remove" double tap.
+			if (isDoubleTap(i, equipped))
+				removeGearWithRefund(target, gType);
+			else if (!equipped)
+				tryBuyGear(target, gType);
+			else
+				showFeedback("DOUBLE TAP TO REMOVE", ccc3(200, 200, 200));
+		}
+		updateGearGridUI();
+		updateSelectedGearDetail();
+		return;
 	}
 }

@@ -31,6 +31,7 @@ CURVES = {
     "one_form": (1.25, 1.0, 0.8),
     "two_form_base": (1.15, 1.1, 0.8),
     "two_form_final": (1.4, 1.25, 1.1),
+    "three_form_mid": (1.0, 1.0, 1.0),
     "three_form_final": (1.7, 1.7, 1.4),
 }
 HEROES = {
@@ -42,10 +43,16 @@ HEROES = {
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "MadaraUchiha": "two_form_base", "MadaraSixPaths": "two_form_final",
     "ObitoUnmask": "two_form_base", "ObitoRikudou": "two_form_final",      # ObitoUnmask -> ObitoRikudou
-    "SasukeRinnegan": "two_form_final",       # ImmortalSasuke (stock) -> SasukeRinnegan
+    # ImmortalSasuke (stock) -> SasukeRinnegan -> ShindenSasuke (ougi 2 = walking Susanoo summon,
+    # Kuchiyose/ShindenSusanoo nAttack; not counted here, see AGENTS.md §13)
+    "SasukeRinnegan": "three_form_mid", "ShindenSasuke": "three_form_final",
     # three forms: weak early, strong late (first two forms are stock)
     "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm
 }
+# Summons spawned with setClone (walking Kuchiyose units): hero -> unit XML under Unit/.
+# Their damage = nAttack hits x swings during the clone time (one swing per SWING_INTERVAL s).
+CLONE_SUMMONS = {"ShindenSasuke": "Kuchiyose/ShindenSusanoo/ShindenSusanoo.xml"}
+SWING_INTERVAL = 1.5
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
 TOLERANCE = 0.25          # within +-25% of the curve target
 UTILITY_FRAC = 0.35       # a skill dealing less than this share of its target is a buff/control skill
@@ -92,6 +99,16 @@ def summon_damage(name, depth=0):
     return 0.0
 
 
+def clone_damage(hero, clone_time):
+    rel = CLONE_SUMMONS.get(hero)
+    root = _load(os.path.join(ROOT, rel)) if rel else None
+    if root is None or clone_time <= 0:
+        return 0.0
+    p, ev = _actions(root).get("nAttack", ({}, []))
+    per_swing = _num(p.get("attackValue")) * sum(1 for t, _ in ev if t == "setAttackBox")
+    return per_swing * max(1, int(clone_time / SWING_INTERVAL))
+
+
 def hero_stats(hero):
     root = _load(os.path.join(ROOT, "Ninja", hero, hero + ".xml"))
     if root is None:
@@ -103,6 +120,7 @@ def hero_stats(hero):
         hits = sum(1 for t, _ in ev if t == "setAttackBox")
         dmg = _num(p.get("attackValue")) * hits
         dmg += sum(summon_damage(x) for t, x in ev if t in ("setMon", "setBullet", "setDMon"))
+        dmg += sum(clone_damage(hero, _num(x)) for t, x in ev if t == "setClone")
         stats[k] = {"dmg": dmg, "cd": _num(p.get("cd"))}
     return stats
 
@@ -170,6 +188,14 @@ def fit(hero):
         summons = [x for typ, x in ev if typ in ("setMon", "setBullet", "setDMon")]
         summon_dmg = sum(summon_damage(x) for x in summons)
         own_dmg = _num(p.get("attackValue")) * hits
+        clones = [_num(x) for typ, x in ev if typ == "setClone"]
+        if clones and CLONE_SUMMONS.get(hero):
+            path = os.path.join(ROOT, CLONE_SUMMONS[hero])
+            swings = max(1, int(clones[0] / SWING_INTERVAL))
+            hits_per_swing = sum(1 for typ, _ in _actions(_load(path))["nAttack"][1] if typ == "setAttackBox")
+            _set_attack_value(path, "nAttack", (raw_target - own_dmg - summon_dmg) / swings / max(1, hits_per_swing))
+            changes.append((k, round(e), round(effective(hero_stats(hero), k))))
+            continue
         if hits and own_dmg >= summon_dmg:
             new = max(1.0, (raw_target - summon_dmg) / hits)
             _set_attack_value(xml, k, new)

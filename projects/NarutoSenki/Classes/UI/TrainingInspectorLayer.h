@@ -38,6 +38,15 @@ private:
 	void onKillOrRespawnClicked(Ref *sender);
 	void onCloseClicked(Ref *sender);
 
+	// Gear actions (single tap = buy, double tap on an equipped gear = unequip + refund)
+	static uint32_t gearCost(int type) { return type % 3 == 0 ? 500 : 1000; }
+	void tryBuyGear(CharacterBase *target, GearType type);
+	void removeGearWithRefund(CharacterBase *target, GearType type);
+	bool isDoubleTap(int key, bool wasEquipped);
+	void showFeedback(const char *text, const ccColor3B &color);
+	void refreshAfterGearChange(CharacterBase *target);
+	void layoutKillButton();
+
 	// Root dialog node & dimensions
 	Node *_dialogNode = nullptr;
 	float _dialogX = 0.0f;
@@ -89,4 +98,14 @@ private:
 	// Touch tracking
 	Vec2 _touchStart;
 	bool _touchMoved = false;
+
+	// Double-tap detection: key = grid index (0..14) or 100 + slot index
+	int _lastTapKey = -1;
+	double _lastTapMs = 0;
+	bool _lastTapWasEquipped = false;
+	static constexpr double kDoubleTapMs = 320.0;
+
+	// Gold & feedback
+	CCLabelTTF *_goldLabel = nullptr;
+	CCLabelTTF *_feedbackLabel = nullptr;
 };

@@ -78,6 +78,17 @@ public:
 				}
 			}
 		}
+		// Optional actions (skill06/07, SPC1-5) are only assigned when the new XML has them:
+		// clear the previous form's ones so a transform never runs stale animations/data.
+		for (auto slot : {&skill6Array, &skill7Array, &skillSPC1Array, &skillSPC2Array,
+						  &skillSPC3Array, &skillSPC4Array, &skillSPC5Array})
+			CC_SAFE_RELEASE_NULL(*slot);
+		_sAttackType6.clear();
+		_sAttackType7.clear();
+		_spcAttackType1.clear();
+		_spcAttackType2.clear();
+		_spcAttackType3.clear();
+
 		CCArray *animationArray = CCArray::create();
 		if (!KTools::readXMLToArray(fpath, animationArray))
 			Diagnostics::logUnitError(name.c_str(), "XML could not be parsed; unit will have no animations");
@@ -582,8 +593,11 @@ public:
 			return;
 		}
 		CharacterBase::doAI();
-		// Initial default AI handler
-		aiHandler = std::bind(&Hero::perform, this);
+		// Default AI handler only when the class did not pick one: per-form handlers set in
+		// setID (Sasuke/Naruto/Pain/... via setAIHandler) used to be overwritten here on spawn
+		// and on every respawn, so transformed forms fell back to the base AI.
+		if (!aiHandler)
+			aiHandler = std::bind(&Hero::perform, this);
 	}
 
 	/** Perform default AI logic (Hero::perform) */

@@ -69,6 +69,7 @@
 #include "Kuchiyose/DogWall.hpp"
 #include "Kuchiyose/Karasu.hpp"
 #include "Kuchiyose/Kurama.hpp"
+#include "Kuchiyose/ShindenSusanoo.hpp"
 #include "Kuchiyose/Mask.hpp"
 #include "Kuchiyose/Parents.hpp"
 #include "Kuchiyose/Sanshouuo.hpp"
@@ -118,6 +119,7 @@ public:
 		is("Kisame") 						ptr = new Kisame();
 		is("Konan") 						ptr = new Konan();
 		is("Kurama") 						ptr = new Kurama();
+		is("ShindenSusanoo") 				ptr = new ShindenSusanoo();
 		else if (name == "Lee" || name == "RockLee") ptr = new Lee();
 		else if (name == "Guy") ptr = new Guy();
 		is("MaskFuton") 					ptr = new Mask();
