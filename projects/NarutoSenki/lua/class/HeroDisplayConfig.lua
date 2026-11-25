@@ -19,7 +19,8 @@ HeroDisplayConfig.BaseAlias = {
     JiraiyaSage      = 'Jiraiya',
     SasukeImmortal   = 'ImmortalSasuke',
     SasukeRinnegan   = 'ImmortalSasuke',
-    ShindenSasuke    = 'ImmortalSasuke',
+    FinalNaruto      = 'NarutoKuramaLink',
+    NarutoRikudou    = 'NarutoKuramaLink',
     RockLee          = 'Lee',
     Nagato           = 'Pain',
     MadaraSixPaths   = 'MadaraUchiha',
@@ -40,6 +41,7 @@ HeroDisplayConfig.BaseAlias = {
 -- All kanji entries verified against bundled Fonts/fztc.ttf Unicode cmap
 HeroDisplayConfig.Entries = {
     -- Page 1: Konoha
+    NarutoKuramaLink = { kanji = '九尾鸣人',   name = 'UZUMAKI NARUTO' },
     Naruto         = { kanji = '漩涡鸣人',   name = 'UZUMAKI NARUTO' },
     Sakura         = { kanji = '春野樱',     name = 'HARUNO SAKURA' },
     Sai            = { kanji = '佐井',       name = 'SAI' },
@@ -134,6 +136,7 @@ HeroDisplayConfig.Entries = {
     Motoi          = { kanji = '基',         name = 'MOTOI' },
     Ibiki          = { kanji = '森乃伊比喜', name = 'MORINO IBIKI' },
     MadaraMusou    = { kanji = '宇智波斑',   name = 'MADARA MUSOU' },
+    ShindenSasuke  = { kanji = '宇智波佐助', name = 'SHINDEN SASUKE' },
     Dummy          = { kanji = '木桩傀儡',   name = 'DUMMY' },
 }
 

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">FinalNarutoGudodamaYa</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">29</p>
+			<p type="attackRangeY">15</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">64</e>
+			<f>FinalNaruto_gddm_01</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">64</e>
+			<f>FinalNaruto_gddm_02</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">64</e>
+			<f>FinalNaruto_gddm_03</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">64</e>
+			<f>FinalNaruto_gddm_04</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">64</e>
+			<f>FinalNaruto_gddm_05</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">64</e>
+			<f>FinalNaruto_gddm_06</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">64</e>
+			<f>FinalNaruto_gddm_07</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">64</e>
+			<f>FinalNaruto_gddm_08</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">64</e>
+			<f>FinalNaruto_gddm_09</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">64</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<e type="setDelay">-5</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_gddm_01</f>
+			<e type="setDelay">-5</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_gddm_02</f>
+			<e type="setDelay">-5</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_gddm_03</f>
+			<e type="setDelay">-5</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_gddm_04</f>
+			<e type="setDelay">-5</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_gddm_05</f>
+			<e type="setDelay">-5</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_gddm_06</f>
+			<e type="setDelay">-5</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_gddm_07</f>
+			<e type="setDelay">-5</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_gddm_08</f>
+			<e type="setDelay">-5</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_gddm_09</f>
+			<e type="setDelay">-5</e>
+			<e type="setChargeB">32</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">sAttack</p>
+			<p type="attackValue">800</p>
+			<p type="attackRangeX">-25</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>FinalNaruto_gddm_10</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setMonShake">10</e>
+			<f>FinalNaruto_gddm_11</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>FinalNaruto_gddm_12</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setMonShake">10</e>
+			<f>FinalNaruto_gddm_13</f>
+			<e type="setDelay">-1</e>
+			<f>FinalNaruto_gddm_14</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

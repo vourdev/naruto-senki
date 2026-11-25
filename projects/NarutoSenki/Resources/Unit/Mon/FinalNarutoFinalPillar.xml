@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">FinalNarutoFinalPillar</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>FinalNaruto_Meledak_Njir_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>FinalNaruto_Meledak_Njir_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">720</p>
+			<p type="attackRangeX">-52</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>FinalNaruto_Meledak_Njir_01</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/FinalNaruto/bom.ogg</e>
+			<f>FinalNaruto_Meledak_Njir_02</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">bc_hit</e>
+			<e type="setMonShake">10</e>
+			<f>FinalNaruto_Meledak_Njir_03</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>FinalNaruto_Meledak_Njir_04</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_Meledak_Njir_05</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setMonShake">10</e>
+			<f>FinalNaruto_Meledak_Njir_06</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_Meledak_Njir_07</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>FinalNaruto_Meledak_Njir_08</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_Meledak_Njir_09</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setMonShake">10</e>
+			<f>FinalNaruto_Meledak_Njir_10</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_Meledak_Njir_11</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_Meledak_Njir_12</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_Meledak_Njir_13</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_Meledak_Njir_14</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

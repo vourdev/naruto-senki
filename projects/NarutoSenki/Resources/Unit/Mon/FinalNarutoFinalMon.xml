@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">FinalNarutoFinalMon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">29</p>
+			<p type="attackRangeY">15</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>FinalNaruto_bunshin01_01</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_02</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_03</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_04</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_05</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_06</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_01</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_02</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_03</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_04</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_05</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_06</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_01</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_02</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_03</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_04</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_05</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_06</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_01</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_02</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_03</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_04</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_05</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_06</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_01</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_02</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_03</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_04</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_05</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<f>FinalNaruto_bunshin01_06</f>
+			<e type="setDelay">-10</e>
+			<e type="setChargeB">32</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>FinalNaruto_bunshin01_01</f>
+			<f>FinalNaruto_bunshin01_02</f>
+			<f>FinalNaruto_bunshin01_03</f>
+			<f>FinalNaruto_bunshin01_04</f>
+			<f>FinalNaruto_bunshin01_05</f>
+			<f>FinalNaruto_bunshin01_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">sAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">-30</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>FinalNaruto_bunshin01_07</f>
+			<e type="setSound">Audio/FinalNaruto/Bunshinrasengan.ogg</e>
+			<e type="setDelay">10</e>
+			<f>FinalNaruto_bunshin01_08</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Effect/rasen.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setMonShake">10</e>
+			<f>FinalNaruto_bunshin01_09</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>FinalNaruto_bunshin01_10</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_bunshin01_11</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_bunshin01_12</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>FinalNaruto_bunshin01_13</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_bunshin01_14</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_bunshin01_15</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_bunshin01_16</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

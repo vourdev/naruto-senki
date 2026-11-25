@@ -240,6 +240,13 @@ void LoadLayer::perloadCharIMG(const string &name)
 		KTools::prepareFileOGG(HeroEnum::SageNaruto);
 		KTools::prepareFileOGG(HeroEnum::RikudoNaruto);
 	}
+	else if (name == HeroEnum::NarutoKuramaLink)
+	{
+		toggleCharSheets(HeroEnum::FinalNaruto, false);
+		toggleCharSheets(HeroEnum::NarutoRikudou, false);
+		KTools::prepareFileOGG(HeroEnum::FinalNaruto);
+		KTools::prepareFileOGG(HeroEnum::NarutoRikudou);
+	}
 	else if (name == HeroEnum::Lee)
 	{
 		addSprites(mk_ninja_plist("RockLee"));
@@ -280,11 +287,6 @@ void LoadLayer::perloadCharIMG(const string &name)
 		// SasukeRinnegan is its transform form.
 		KTools::prepareFileOGG(HeroEnum::SasukeRinnegan);
 		toggleCharSheets(HeroEnum::SasukeRinnegan, false);
-		// ShindenSasuke is the 3rd tier transform form (from SasukeRinnegan).
-		KTools::prepareFileOGG(HeroEnum::ShindenSasuke);
-		toggleCharSheets(HeroEnum::ShindenSasuke, false);
-		// ShindenSasuke ougi 2 transforms into ShindenSusanoo
-		addSprites(mk_kuchiyose_plist("ShindenSusanoo"));
 	}
 	else if (name == HeroEnum::ShindenSasuke)
 	{
@@ -393,6 +395,15 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		KTools::prepareFileOGG(HeroEnum::SageNaruto, true);
 		KTools::prepareFileOGG(HeroEnum::RikudoNaruto, true);
 	}
+	else if (name == HeroEnum::NarutoKuramaLink || name == HeroEnum::FinalNaruto || name == HeroEnum::NarutoRikudou)
+	{
+		KTools::prepareFileOGG(HeroEnum::NarutoKuramaLink, true);
+		KTools::prepareFileOGG(HeroEnum::FinalNaruto, true);
+		KTools::prepareFileOGG(HeroEnum::NarutoRikudou, true);
+		toggleCharSheets(HeroEnum::NarutoKuramaLink, true);
+		toggleCharSheets(HeroEnum::FinalNaruto, true);
+		toggleCharSheets(HeroEnum::NarutoRikudou, true);
+	}
 	else if (name == HeroEnum::RockLee)
 	{
 		removeSprites(mk_ninja_plist("Lee"));
@@ -401,14 +412,17 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 	{
 		removeSprites(mk_ninja_plist("RockLee"));
 	}
-	else if (name == HeroEnum::ImmortalSasuke || name == HeroEnum::SasukeImmortal || name == HeroEnum::SasukeRinnegan || name == HeroEnum::ShindenSasuke)
+	else if (name == HeroEnum::ImmortalSasuke || name == HeroEnum::SasukeImmortal || name == HeroEnum::SasukeRinnegan)
 	{
-		// The unit may still be transformed when the match ends: release all forms.
+		// The unit may still be transformed when the match ends: release both forms.
 		KTools::prepareFileOGG(HeroEnum::ImmortalSasuke, true);
 		KTools::prepareFileOGG(HeroEnum::SasukeRinnegan, true);
-		KTools::prepareFileOGG(HeroEnum::ShindenSasuke, true);
 		toggleCharSheets(HeroEnum::ImmortalSasuke, true);
 		toggleCharSheets(HeroEnum::SasukeRinnegan, true);
+	}
+	else if (name == HeroEnum::ShindenSasuke)
+	{
+		KTools::prepareFileOGG(HeroEnum::ShindenSasuke, true);
 		toggleCharSheets(HeroEnum::ShindenSasuke, true);
 		removeSprites(mk_kuchiyose_plist("ShindenSusanoo"));
 	}
