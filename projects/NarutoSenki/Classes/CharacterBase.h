@@ -688,6 +688,27 @@ protected:
 			return false;
 		}
 
+		// Urgent defense: when our last tower is actively under attack, stop healing/retreating
+		// regardless of current HP (and pop Ramen if critical) so bots defend the core immediately.
+		auto *gl = getGameLayer();
+		if (gl && gl->isLastTowerUnderAttack(getGroup()))
+		{
+			if (getHpPercent() < 0.25f && _isCanItem1 && getCoin() >= 50 && !_isArmored)
+				setItem(Item1);
+			if (_aiHealState != AIHealState::Normal)
+			{
+				CCLOG("[NARSEN_HEAL] %s (%s) %s -> Normal (last tower under attack) at x=%.0f hp=%u/%u",
+					  getName().c_str(), isKonohaGroup() ? "Konoha" : "Akatsuki",
+					  _aiHealState == AIHealState::Healing ? "Healing" : "Retreating",
+					  getPositionX(), getHP(), getMaxHP());
+				_aiHealState = AIHealState::Normal;
+				_isHealing = false;
+				if (_isCanGear00 && !_isArmored)
+					useGear(GearType::Gear00);
+			}
+			return false;
+		}
+
 		if (_aiHealState == AIHealState::Healing)
 		{
 				if (getHpPercent() >= 1.0f)
@@ -783,7 +804,9 @@ protected:
 		return false;
 	}
 	bool needBackToDefendTower(bool isNeedBack = true) {
-		if (isBaseDanger && checkBase() && !_isControlled && isNeedBack)
+		auto *gl = getGameLayer();
+		bool urgentLastTower = gl && gl->isLastTowerUnderAttack(getGroup());
+		if ((urgentLastTower || (isBaseDanger && checkBase())) && !_isControlled && isNeedBack)
 		{
 			bool needBack = false;
 			if (isAkatsukiGroup())

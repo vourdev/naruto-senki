@@ -1390,6 +1390,9 @@ void CharacterBase::setDamage(CharacterBase *attacker, const string &effectType,
 {
 	if (isTower())
 	{
+		if (auto *gl = getGameLayer())
+			gl->recordTowerDamage(getGroup());
+
 		if (_hpBar)
 			_hpBar->setVisible(true);
 

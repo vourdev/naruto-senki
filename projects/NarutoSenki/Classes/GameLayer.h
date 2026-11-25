@@ -3,6 +3,7 @@
 #include "GearLayer.h"
 #include "PauseLayer.h"
 #include "Data/UnitData.h"
+#include <chrono>
 #include <memory>
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_WIN32)
@@ -123,6 +124,8 @@ public:
 	void checkTower();
 	int getTowerCount(Group group) const { return group == Group::Konoha ? _konohaTowerCount : _akatsukiTowerCount; }
 	bool hasTowersForGroup(Group group) const;
+	void recordTowerDamage(Group group);
+	bool isLastTowerUnderAttack(Group group) const;
 
 	void onPause();
 	void resumeFromPause();
@@ -201,6 +204,10 @@ private:
 	bool _isCameraPanning = false;
 	int _konohaTowerCount = 0;
 	int _akatsukiTowerCount = 0;
+	bool _hasKonohaTowerHit = false;
+	bool _hasAkatsukiTowerHit = false;
+	std::chrono::steady_clock::time_point _lastKonohaTowerHit;
+	std::chrono::steady_clock::time_point _lastAkatsukiTowerHit;
 
 	void ccTouchesBegan(CCSet *pTouches, CCEvent *pEvent);
 	void ccTouchesMoved(CCSet *pTouches, CCEvent *pEvent);

@@ -849,6 +849,32 @@ bool GameLayer::hasTowersForGroup(Group group) const
 	return group == Group::Konoha ? handler->enableKonohaTowers : handler->enableAkatsukiTowers;
 }
 
+void GameLayer::recordTowerDamage(Group group)
+{
+	auto now = std::chrono::steady_clock::now();
+	if (group == Group::Konoha)
+	{
+		_lastKonohaTowerHit = now;
+		_hasKonohaTowerHit = true;
+	}
+	else
+	{
+		_lastAkatsukiTowerHit = now;
+		_hasAkatsukiTowerHit = true;
+	}
+}
+
+bool GameLayer::isLastTowerUnderAttack(Group group) const
+{
+	if (!hasTowersForGroup(group) || getTowerCount(group) != 1)
+		return false;
+	bool hasHit = (group == Group::Konoha) ? _hasKonohaTowerHit : _hasAkatsukiTowerHit;
+	if (!hasHit)
+		return false;
+	auto last = (group == Group::Konoha) ? _lastKonohaTowerHit : _lastAkatsukiTowerHit;
+	return std::chrono::duration<float>(std::chrono::steady_clock::now() - last).count() <= 3.0f;
+}
+
 void GameLayer::checkTower()
 {
 	auto handler = getGameModeHandler();
