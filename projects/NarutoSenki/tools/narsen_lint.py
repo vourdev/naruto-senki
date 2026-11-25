@@ -377,14 +377,20 @@ def custom_heroes_lua() -> list[str]:
 
 @lru_cache(maxsize=None)
 def setmon_behaviours() -> set[str]:
-    """Mon behaviour keys CharacterBase::setMon handles; anything else falls to doAI()
-    (the Mon walks/idles forever: 'effect never disappears')."""
+    """Mon behaviour keys CharacterBase::setMon or MonProvider handles; anything else falls
+    to doAI() (the Mon walks/idles forever: 'effect never disappears')."""
     text = _read(CLASSES_DIR / "CharacterBase.cpp")
     m = re.search(r"void CharacterBase::setMon\(.*?\n\}", text, re.S)
     body = m.group(0) if m else ""
     out = set(re.findall(r'monName == "([^"]+)"', body))
     for enum, const in re.findall(r"monName == (\w+)::(\w+)", body):
         out.add(const)
+    mp = CLASSES_DIR / "Core" / "Mon" / "MonProvider.hpp"
+    if mp.exists():
+        mp_text = _read(mp)
+        out.update(re.findall(r'key == "([^"]+)"', mp_text))
+        for enum, const in re.findall(r"key == (\w+)::(\w+)", mp_text):
+            out.add(const)
     return out
 
 
