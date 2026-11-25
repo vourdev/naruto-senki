@@ -51,6 +51,9 @@ class Sasuke : public Hero
 			type == NAttack &&
 			!_spcAttackType3.empty())
 		{
+			if (isPlayer() && !getGameLayer()->getSkillFinish() && !_isOnlySkillLocked)
+				return;
+
 			_attackValue = getSpcAttackValue3() ? getSpcAttackValue3() : getNAttackValue();
 			_attackType = _spcAttackType3;
 			_attackRangeX = _spcAttackRangeX3;
@@ -709,8 +712,8 @@ class Sasuke : public Hero
 
 	// Sasuke Rinnegan
 
-	// Plays like SasukeRinnegan (Amenotejikara, Chidori, Susanoo slash), but ougi 2 Susanoo
-	// transform is only cast with an enemy hero within reach (and never while already in Susanoo).
+	// Plays like SasukeRinnegan (Chidori Teleport, Katon, Amaterasu, Chibaku), with ougi 2 Susanoo
+	// transform only cast with an enemy hero within reach (and never while already in Susanoo).
 	void perform_ShindenSasuke()
 	{
 		_mainTarget = nullptr;
@@ -850,15 +853,8 @@ class Sasuke : public Hero
 	{
 		if (_skillChangeBuffValue == 17)
 		{
-			if (skillSPC1Array && skillSPC1Array->count() > 0)
-				setIdleAction(createAnimation(skillSPC1Array, 5, true, false));
-			if (skillSPC2Array && skillSPC2Array->count() > 0)
-				setWalkAction(createAnimation(skillSPC2Array, 10, true, false));
 			if (skillSPC3Array && skillSPC3Array->count() > 0)
 				setNAttackAction(createAnimation(skillSPC3Array, 10, false, true));
-
-			_defense += 2000;
-			_isArmored = true;
 		}
 	}
 
@@ -866,16 +862,7 @@ class Sasuke : public Hero
 	{
 		if (_skillChangeBuffValue == 17)
 		{
-			setIdleAction(createAnimation(idleArray, 5, true, false));
-			setWalkAction(createAnimation(walkArray, 10, true, false));
 			setNAttackAction(createAnimation(nattackArray, 10, false, true));
-			resetDefenseValue(2000);
-			_isArmored = false;
-			if (_state != State::DEAD)
-			{
-				_state = State::WALK;
-				idle();
-			}
 		}
 		CharacterBase::resumeAction(dt);
 	}
@@ -885,13 +872,9 @@ class Sasuke : public Hero
 		if (_skillChangeBuffValue == 17)
 		{
 			unschedule(schedule_selector(CharacterBase::resumeAction));
-			unschedule(schedule_selector(Sasuke::resumeAction_SasukeRinnegan));
-			setIdleAction(createAnimation(idleArray, 5, true, false));
-			setWalkAction(createAnimation(walkArray, 10, true, false));
 			setNAttackAction(createAnimation(nattackArray, 10, false, true));
-			resetDefenseValue(2000);
-			_isArmored = false;
 			_skillChangeBuffValue = 0;
+			removeActiveBuff("cBuff");
 		}
 	}
 

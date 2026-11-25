@@ -1776,4 +1776,19 @@
 	<path src="FinalNaruto">Audio\FinalNaruto\NarutoFS_s3_2.ogg</path>
 	<path src="FinalNaruto">Audio\FinalNaruto\suzou_effect.ogg</path>
 	<path src="Ougis">Audio\Ougis\FinalNaruto_ougis.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\walk.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\tring.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\Sasuke_Combo.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\ChidoriChange.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\Sasuke_skill01.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\Fx_Skill04_01.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\Fx_Skill04_02.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\Sasuke_skill02.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\Sasuke_skill02_1.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\Katon.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\Sasuke_skill03.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\Amaterasu.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\Sasuke_skill04.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\SFX_Skill05_01.ogg</path>
+	<path src="ShindenSasuke">Audio\ShindenSasuke\BOOM.ogg</path>
 </file>

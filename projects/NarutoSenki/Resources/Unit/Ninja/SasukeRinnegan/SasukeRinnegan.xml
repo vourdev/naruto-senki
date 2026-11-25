@@ -121,10 +121,10 @@
 	</action>
 	<action name="skill01">
 		<data>
-			<p type="attackType">cAttack</p>
+			<p type="attackType">cBuff</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">500</p>
-			<p type="attackRangeY">120</p>
+			<p type="attackRangeY">6</p>
 			<p type="cd">8</p>
 		</data>
 		<frame>
@@ -137,6 +137,7 @@
 			<f>SasukeRinnegan_G01_Skill03_003</f>
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setSwap</e>
+			<e type="setBuff">17</e>
 			<f>SasukeRinnegan_G01_Skill03_004</f>
 			<e type="setCommand">reInvincible</e>
 		</frame>
@@ -368,6 +369,110 @@
 			<e type="setSound">Audio/SasukeRinnegan/bcs_skill05.ogg</e>
 			<f>SasukeRinnegan_Skill05_27</f>
 			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>SasukeRinnegan_Idle_01</f>
+		</frame>
+	</action>
+	<action name="skill09">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>SasukeRinnegan_Idle_01</f>
+		</frame>
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType"></p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>SasukeRinnegan_Idle_01</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType"></p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>SasukeRinnegan_Idle_01</f>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">120</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>SasukeRinnegan_Enton_01</f>
+			<e type="setSound">Audio/SasukeRinnegan/2Basic.ogg</e>
+			<f>SasukeRinnegan_Enton_02</f>
+			<f>SasukeRinnegan_Enton_03</f>
+			<f>SasukeRinnegan_Enton_04</f>
+			<e type="setSound">Audio/SasukeRinnegan/Enton.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>SasukeRinnegan_Enton_05</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>SasukeRinnegan_Enton_06</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>SasukeRinnegan_Enton_07</f>
+			<f>SasukeRinnegan_Enton_08</f>
+			<e type="setSound">Audio/SasukeRinnegan/3Basic.ogg</e>
+			<f>SasukeRinnegan_Enton_09</f>
+			<f>SasukeRinnegan_Enton_10</f>
+			<f>SasukeRinnegan_Enton_11</f>
+			<e type="setSound">Audio/SasukeRinnegan/Enton.ogg</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>SasukeRinnegan_Enton_12</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>SasukeRinnegan_Enton_13</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>SasukeRinnegan_Enton_14</f>
+			<f>SasukeRinnegan_Enton_15</f>
+			<f>SasukeRinnegan_Enton_16</f>
+			<e type="setSound">Audio/SasukeRinnegan/Slash.ogg</e>
+			<f>SasukeRinnegan_Enton_17</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>SasukeRinnegan_Enton_18</f>
+			<e type="setSound">Audio/SasukeRinnegan/L6.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>SasukeRinnegan_Enton_19</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>SasukeRinnegan_Enton_20</f>
+			<f>SasukeRinnegan_Enton_21</f>
+			<f>SasukeRinnegan_Enton_22</f>
+			<f>SasukeRinnegan_Enton_23</f>
+			<f>SasukeRinnegan_Enton_24</f>
 		</frame>
 	</action>
 </unit>

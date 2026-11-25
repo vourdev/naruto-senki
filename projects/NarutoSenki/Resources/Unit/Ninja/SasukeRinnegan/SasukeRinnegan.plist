@@ -4,10 +4,36 @@
 <dict>
 	<key>frames</key>
 	<dict>
+		<key>SasukeRinnegan_Enton_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1987,1},{57,73}}</string>
+			<key>offset</key>
+			<string>{-8.5,-44}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{139,91},{57,73}}</string>
+			<key>sourceSize</key>
+			<string>{352,167}</string>
+		</dict>
+		<key>SasukeRinnegan_Enton_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1987,76},{57,73}}</string>
+			<key>offset</key>
+			<string>{-6.5,-44}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{141,91},{57,73}}</string>
+			<key>sourceSize</key>
+			<string>{352,167}</string>
+		</dict>
 		<key>SasukeRinnegan_Float_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1987,76},{49,71}}</string>
+			<string>{{1997,1550},{49,71}}</string>
 			<key>offset</key>
 			<string>{0,-5}</string>
 			<key>rotated</key>
@@ -16,32 +42,6 @@
 			<string>{{2,12},{49,71}}</string>
 			<key>sourceSize</key>
 			<string>{53,85}</string>
-		</dict>
-		<key>SasukeRinnegan_G01_Skill03_001</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1987,149},{47,73}}</string>
-			<key>offset</key>
-			<string>{-1.5,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{6,2},{47,73}}</string>
-			<key>sourceSize</key>
-			<string>{62,75}</string>
-		</dict>
-		<key>SasukeRinnegan_G01_Skill03_002</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1987,224},{47,73}}</string>
-			<key>offset</key>
-			<string>{-1.5,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{6,2},{47,73}}</string>
-			<key>sourceSize</key>
-			<string>{62,75}</string>
 		</dict>
 		<key>SasukeRinnegan_G01_Skill03_003</key>
 		<dict>
@@ -59,7 +59,7 @@
 		<key>SasukeRinnegan_Hurt_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1997,1550},{49,71}}</string>
+			<string>{{1997,1623},{49,71}}</string>
 			<key>offset</key>
 			<string>{0,-5}</string>
 			<key>rotated</key>
@@ -111,7 +111,7 @@
 		<key>SasukeRinnegan_KnockDown_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1997,1623},{49,71}}</string>
+			<string>{{1987,226},{49,71}}</string>
 			<key>offset</key>
 			<string>{0,-5}</string>
 			<key>rotated</key>
@@ -202,7 +202,7 @@
 		<key>SasukeRinnegan_Skill04_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1987,1},{51,73}}</string>
+			<string>{{1987,151},{51,73}}</string>
 			<key>offset</key>
 			<string>{-6,-141}</string>
 			<key>rotated</key>
