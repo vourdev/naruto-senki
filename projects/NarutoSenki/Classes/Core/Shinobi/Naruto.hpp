@@ -48,14 +48,19 @@ class Naruto : public Hero
 		_mainTarget = nullptr;
 		findHeroHalf();
 
+		tryUseGear6();
 		tryBuyGear(GearType::Gear03, GearType::Gear07, GearType::Gear02);
 
 		if (needBackToTowerToRestoreHP() ||
-			needBackToDefendTower())
+			needBackToDefendTower() ||
+			retreatIfAloneUnderEnemyTower())
 			return;
 
-		if (_mainTarget && _mainTarget->isNotFlog())
+		if (_mainTarget && _mainTarget->isNotFlog() && !shouldAvoidEnemyTower(_mainTarget))
 		{
+			if (tryFollowUpTarget(_mainTarget))
+				return;
+
 			Vec2 moveDirection;
 			Vec2 sp = getDistanceToTarget();
 
@@ -236,14 +241,19 @@ class Naruto : public Hero
 		_mainTarget = nullptr;
 		findHeroHalf();
 
+		tryUseGear6();
 		tryBuyGear(GearType::Gear03, GearType::Gear07, GearType::Gear02);
 
 		if (needBackToTowerToRestoreHP() ||
-			needBackToDefendTower())
+			needBackToDefendTower() ||
+			retreatIfAloneUnderEnemyTower())
 			return;
 
-		if (_mainTarget && _mainTarget->isNotFlog())
+		if (_mainTarget && _mainTarget->isNotFlog() && !shouldAvoidEnemyTower(_mainTarget))
 		{
+			if (tryFollowUpTarget(_mainTarget))
+				return;
+
 			Vec2 moveDirection;
 			Vec2 sp = getDistanceToTarget();
 
@@ -414,14 +424,19 @@ class Naruto : public Hero
 		_mainTarget = nullptr;
 		findHeroHalf();
 
+		tryUseGear6();
 		tryBuyGear(GearType::Gear03, GearType::Gear07, GearType::Gear02);
 
 		if (needBackToTowerToRestoreHP() ||
-			needBackToDefendTower())
+			needBackToDefendTower() ||
+			retreatIfAloneUnderEnemyTower())
 			return;
 
-		if (_mainTarget && _mainTarget->isNotFlog())
+		if (_mainTarget && _mainTarget->isNotFlog() && !shouldAvoidEnemyTower(_mainTarget))
 		{
+			if (tryFollowUpTarget(_mainTarget))
+				return;
+
 			Vec2 moveDirection;
 			Vec2 sp = getDistanceToTarget();
 

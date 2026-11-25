@@ -65,11 +65,15 @@ protected:
 		tryBuyGear(GearType::Gear06, GearType::Gear01, GearType::Gear02);
 
 		if (needBackToTowerToRestoreHP() ||
-			needBackToDefendTower())
+			needBackToDefendTower() ||
+			retreatIfAloneUnderEnemyTower())
 			return;
 
-		if (_mainTarget && _mainTarget->isNotFlog())
+		if (_mainTarget && _mainTarget->isNotFlog() && !shouldAvoidEnemyTower(_mainTarget))
 		{
+			if (tryFollowUpTarget(_mainTarget))
+				return;
+
 			Vec2 moveDirection;
 			Vec2 sp = getDistanceToTarget();
 
@@ -315,11 +319,15 @@ protected:
 		tryBuyGear(GearType::Gear06, GearType::Gear01, GearType::Gear02);
 
 		if (needBackToTowerToRestoreHP() ||
-			needBackToDefendTower())
+			needBackToDefendTower() ||
+			retreatIfAloneUnderEnemyTower())
 			return;
 
-		if (_mainTarget && _mainTarget->isNotFlog())
+		if (_mainTarget && _mainTarget->isNotFlog() && !shouldAvoidEnemyTower(_mainTarget))
 		{
+			if (tryFollowUpTarget(_mainTarget))
+				return;
+
 			Vec2 moveDirection;
 			Vec2 sp = getDistanceToTarget();
 
@@ -604,11 +612,15 @@ protected:
 		tryBuyGear(GearType::Gear06, GearType::Gear01, GearType::Gear02);
 
 		if (needBackToTowerToRestoreHP() ||
-			needBackToDefendTower())
+			needBackToDefendTower() ||
+			retreatIfAloneUnderEnemyTower())
 			return;
 
-		if (_mainTarget && _mainTarget->isNotFlog())
+		if (_mainTarget && _mainTarget->isNotFlog() && !shouldAvoidEnemyTower(_mainTarget))
 		{
+			if (tryFollowUpTarget(_mainTarget))
+				return;
+
 			Vec2 moveDirection;
 			Vec2 sp = getDistanceToTarget();
 

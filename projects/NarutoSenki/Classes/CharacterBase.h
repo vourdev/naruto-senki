@@ -134,6 +134,7 @@ public:
 	int					battleCondiction;
 	// True is only has one tower, false otherwise
 	bool				isBaseDanger;
+	int					_aiTowerLogTick = 0;
 
 
 	HPBar*				_hpBar;
@@ -649,19 +650,16 @@ protected:
 				setGear(gear3);
 		}
 	}
-	void tryUseGear6() {
-		if (_isCanGear06)
-		{
-			if ((_state == State::FLOAT ||
-				 _state == State::AIRHURT ||
-				 _state == State::HURT ||
-				 _state == State::KNOCKDOWN) &&
-				getHpPercent() < 0.5 && !_isArmored && !_isInvincible)
-			{
-				useGear(GearType::Gear06);
-			}
-		}
-	}
+	void tryUseGear6();
+	int countNearbyEnemyHeroes(float radiusX = 180.0f);
+	bool isThreatenedByEnemyOugi(float radiusX = 240.0f);
+	bool hasAlliedFlogNearPoint(const Vec2 &pos, float radius = 180.0f);
+	bool isUnderEnemyTower(const Vec2 &pos, float rangeX = 140.0f, bool *outHasAlliedMinion = nullptr);
+	bool shouldAvoidEnemyTower(CharacterBase *target);
+	bool retreatIfAloneUnderEnemyTower();
+	static bool isTargetSafeForOugi(CharacterBase *target);
+	bool hasFollowUpOpportunity(CharacterBase *target);
+	bool tryFollowUpTarget(CharacterBase *target, float chaseRange = 260.0f);
 	bool isInBaseXRange(float konohaTiles, float akatsukiTiles)
 	{
 		auto layer = getGameLayer();

@@ -5747,6 +5747,247 @@ bool CharacterBase::stepBack2()
 	}
 }
 
+int CharacterBase::countNearbyEnemyHeroes(float radiusX)
+{
+	auto *gl = getGameLayer();
+	if (!gl)
+		return 0;
+	int count = 0;
+	for (auto *unit : gl->_CharacterArray)
+	{
+		if (unit && unit->_state != State::DEAD && unit->getGroup() != _group &&
+			unit->isNotFlog() && unit->isNotTower() &&
+			fabsf(unit->getPositionX() - getPositionX()) <= radiusX &&
+			fabsf(unit->getPositionY() - getPositionY()) <= 96.0f)
+		{
+			++count;
+		}
+	}
+	return count;
+}
+
+bool CharacterBase::isThreatenedByEnemyOugi(float radiusX)
+{
+	auto *gl = getGameLayer();
+	if (!gl)
+		return false;
+	for (auto *unit : gl->_CharacterArray)
+	{
+		if (unit && unit->_state != State::DEAD && unit->getGroup() != _group &&
+			unit->isNotFlog() &&
+			(unit->_state == State::OATTACK || unit->_state == State::O2ATTACK) &&
+			fabsf(unit->getPositionX() - getPositionX()) <= radiusX &&
+			fabsf(unit->getPositionY() - getPositionY()) <= 96.0f)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+void CharacterBase::tryUseGear6()
+{
+	if (!_isCanGear06 || _isArmored || _isInvincible || isInBaseHealZone())
+		return;
+	if (countNearbyEnemyHeroes(260.0f) == 0)
+		return;
+
+	bool inHurtOrCC = (_state == State::FLOAT || _state == State::AIRHURT ||
+					   _state == State::HURT || _state == State::KNOCKDOWN);
+	bool heavyCC = (_state == State::FLOAT || _state == State::AIRHURT || _state == State::KNOCKDOWN);
+
+	if (inHurtOrCC && getHpPercent() < 0.5f)
+	{
+		CCLOG("[NARSEN_AI] %s uses Gear06 [kawarimi:low-hp]", getName().c_str());
+		useGear(GearType::Gear06);
+	}
+	else if (heavyCC && countNearbyEnemyHeroes(180.0f) >= 2)
+	{
+		CCLOG("[NARSEN_AI] %s uses Gear06 [kawarimi:crowd-cc]", getName().c_str());
+		useGear(GearType::Gear06);
+	}
+	else if (getHpPercent() < 0.30f && isThreatenedByEnemyOugi(240.0f))
+	{
+		CCLOG("[NARSEN_AI] %s uses Gear06 [kawarimi:ougi-dodge]", getName().c_str());
+		useGear(GearType::Gear06);
+	}
+}
+
+bool CharacterBase::hasAlliedFlogNearPoint(const Vec2 &pos, float radius)
+{
+	auto *gl = getGameLayer();
+	if (!gl)
+		return false;
+	const auto &flogs = isKonohaGroup() ? gl->_KonohaFlogArray : gl->_AkatsukiFlogArray;
+	for (auto *flog : flogs)
+	{
+		if (flog && flog->_state != State::DEAD &&
+			fabsf(flog->getPositionX() - pos.x) <= radius &&
+			fabsf(flog->getPositionY() - pos.y) <= 96.0f)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CharacterBase::isUnderEnemyTower(const Vec2 &pos, float rangeX, bool *outHasAlliedMinion)
+{
+	auto *gl = getGameLayer();
+	if (!gl)
+		return false;
+	for (auto *tower : gl->_TowerArray)
+	{
+		if (!tower || tower->_state == State::DEAD || tower->getGroup() == _group)
+			continue;
+		if (fabsf(pos.x - tower->getPositionX()) <= rangeX)
+		{
+			if (outHasAlliedMinion)
+				*outHasAlliedMinion = hasAlliedFlogNearPoint(tower->getPosition(), 180.0f);
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CharacterBase::shouldAvoidEnemyTower(CharacterBase *target)
+{
+	if (!target || target->isTower() || _isArmored || target->getHpPercent() < 0.25f)
+		return false;
+	bool hasMinion = false;
+	if (isUnderEnemyTower(target->getPosition(), 150.0f, &hasMinion) && !hasMinion)
+	{
+		if ((_aiTowerLogTick++ % 15) == 0)
+		{
+			CCLOG("[NARSEN_AI] %s avoids %s under enemy tower [tower-avoid]",
+				  getName().c_str(), target->getName().c_str());
+		}
+		return true;
+	}
+	return false;
+}
+
+bool CharacterBase::retreatIfAloneUnderEnemyTower()
+{
+	if (_isArmored || _isControlled)
+		return false;
+	bool hasMinion = false;
+	if (isUnderEnemyTower(getPosition(), 140.0f, &hasMinion) && !hasMinion)
+	{
+		if (_mainTarget && _mainTarget->isNotFlog() && _mainTarget->getHpPercent() < 0.25f)
+			return false;
+		if ((_aiTowerLogTick++ % 15) == 0)
+		{
+			CCLOG("[NARSEN_AI] %s retreats alone from enemy tower [tower-avoid]", getName().c_str());
+		}
+		if (isFreeState())
+			stepBack();
+		return true;
+	}
+	return false;
+}
+
+bool CharacterBase::isTargetSafeForOugi(CharacterBase *target)
+{
+	return target && !target->_isInvincible && !target->_isArmored &&
+		   target->getState() != State::KNOCKDOWN && !target->_isSticking && target->getDEF() < 5000;
+}
+
+bool CharacterBase::hasFollowUpOpportunity(CharacterBase *target)
+{
+	if (!target || target->_state == State::DEAD || !target->isNotFlog() || target->isTower())
+		return false;
+
+	bool targetCC = (target->_state == State::FLOAT || target->_state == State::AIRHURT ||
+					 target->_state == State::KNOCKDOWN || target->_isSticking || target->_isCatchOne);
+	bool allySkillNear = false;
+	auto *gl = getGameLayer();
+	if (gl)
+	{
+		float myDist = fabsf(getPositionX() - target->getPositionX());
+		for (auto *ally : gl->_CharacterArray)
+		{
+			if (!ally || ally == this || ally->_state == State::DEAD ||
+				ally->getGroup() != _group || !ally->isNotFlog() || ally->isTower())
+				continue;
+			if (!ally->_isControlled && ally->isFreeState() &&
+				fabsf(ally->getPositionX() - target->getPositionX()) + 16.0f < myDist)
+			{
+				return false;
+			}
+			if ((ally->_state == State::SATTACK || ally->_state == State::OATTACK || ally->_state == State::O2ATTACK) &&
+				fabsf(ally->getPositionX() - target->getPositionX()) <= 200.0f &&
+				fabsf(ally->getPositionY() - target->getPositionY()) <= 96.0f)
+			{
+				allySkillNear = true;
+			}
+		}
+	}
+	return targetCC || allySkillNear;
+}
+
+bool CharacterBase::tryFollowUpTarget(CharacterBase *target, float chaseRange)
+{
+	if (!isFreeState() || _isControlled || !hasFollowUpOpportunity(target) || shouldAvoidEnemyTower(target))
+		return false;
+
+	Vec2 sp = target->_originY
+				  ? Vec2(target->getPositionX(), target->_originY) - getPosition()
+				  : target->getPosition() - getPosition();
+	if (fabsf(sp.x) > chaseRange || fabsf(sp.y) > 96.0f)
+		return false;
+
+	auto isDamageSkill = [](uint32_t val, const string &type) -> bool {
+		if (val == 0 || type == "Summon")
+			return false;
+		if (type.size() >= 4 && type.compare(type.size() - 4, 4, "Buff") == 0)
+			return false;
+		return true;
+	};
+
+	ABType bestBtn = NAttack;
+	uint32_t bestDmg = 0;
+	int bestReach = 96;
+	auto *gl = getGameLayer();
+	bool safeOugi = isTargetSafeForOugi(target);
+
+	auto consider = [&](ABType btn, bool ready, uint32_t val, int reach, const string &type) {
+		if (!ready || !isDamageSkill(val, type))
+			return;
+		if (val > bestDmg)
+		{
+			bestDmg = val;
+			bestBtn = btn;
+			bestReach = std::max(96, reach);
+		}
+	};
+
+	if (target->getDEF() < 5000 && !_isArmored)
+	{
+		if (safeOugi && gl && gl->_isOugis2Game)
+			consider(OUGIS2, _isCanOugis2, getSAttackValue5(), _sAttackRangeX5, _sAttackType5);
+		if (safeOugi)
+			consider(OUGIS1, _isCanOugis1, getSAttackValue4(), _sAttackRangeX4, _sAttackType4);
+		consider(SKILL3, _isCanSkill3, getSAttackValue3(), _sAttackRangeX3, _sAttackType3);
+		consider(SKILL2, _isCanSkill2, getSAttackValue2(), _sAttackRangeX2, _sAttackType2);
+		consider(SKILL1, _isCanSkill1, getSAttackValue1(), _sAttackRangeX1, _sAttackType1);
+	}
+
+	if (bestDmg == 0)
+		return false;
+
+	if (fabsf(sp.x) > bestReach || fabsf(sp.y) > 48.0f)
+	{
+		walk(sp.getNormalized());
+		return true;
+	}
+
+	changeSide(sp);
+	attack(bestBtn);
+	CCLOG("[NARSEN_AI] %s follow-up skill dmg=%u [followup]", getName().c_str(), bestDmg);
+	return true;
+}
+
 // [For AI] 检查角色是否需要使用【拉面】回血，若血量低于界限，则返回true
 bool CharacterBase::checkRetri()
 {
