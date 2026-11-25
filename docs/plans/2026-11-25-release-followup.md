@@ -11,7 +11,7 @@ Dokumen ini untuk AI agent yang melanjutkan pekerjaan. Baca **seluruhnya** sebel
 
 ## 0. Kondisi awal
 
-`main` berisi (urut): `d032955` release review → `3f41530` ShindenSasuke mandiri + Naruto revamp (`NarutoKuramaLink → FinalNaruto → NarutoRikudou`) → `044a706` kamera drag 2D, roster 5 tab, MadaraMusou dihapus → `9362e51` update sprite/audio ShindenSasuke & SasukeRinnegan → **`fix/review-and-rename`** (rev. 2 ini, lihat §1).
+`main` berisi (urut): `d032955` release review → `3f41530` ShindenSasuke mandiri + Naruto revamp (`NarutoKuramaLink → FinalNaruto → NarutoRikudou`) → `044a706` kamera drag 2D, roster 5 tab, MadaraMusou dihapus → `9362e51` update sprite/audio ShindenSasuke & SasukeRinnegan → `de8cc14` avatar ImmortalSasuke → `d59e770` (PR #2: review fixes + rename, lihat §1).
 
 Sebelum mulai: `git fetch && git checkout main && git pull`, lalu buat branch `feat/release-followup-2`. Agent lain bisa aktif di repo yang sama — selalu `git status` dulu, jangan menimpa perubahan yang belum di-commit milik orang lain, rebase sebelum push.
 
@@ -31,7 +31,7 @@ Sebelum mulai: `git fetch && git checkout main && git pull`, lalu buat branch `f
 | Kill-feed NarutoKuramaLink = "UZUMAKI NARUTO" (sama dengan layar seleksi) | `Classes/Data/CharacterDisplayMeta.h` |
 | `balance.py` membaca cooldown seperti engine (bilangan bulat) | `tools/balance.py` |
 
-Status rev. 2: unit test 57 OK, `narsen check --all` 0 error, build debug dijalankan (lihat laporan). **Smoke test emulator untuk rev. 2 belum dilakukan** → lakukan sebagai langkah pertama (§3 Bagian 0).
+Status rev. 2: unit test 57 OK, `narsen check --all` 0 error, build debug OK. Emulator sudah memverifikasi: launcher **火影战记**, satu match Training dengan logcat bersih, overlay ougi menutup seluruh layar. Sisanya (kamera map tinggi, AUTO mode, ougi 2 ganda ShindenSasuke, record di data lama) diverifikasi di §3 Bagian 0.
 
 ## 2. Keputusan user (final)
 
@@ -49,7 +49,6 @@ Status rev. 2: unit test 57 OK, `narsen check --all` 0 error, build debug dijala
 Urutan: 0 → A → B → C → D → E → F → G → H. Setelah tiap bagian: `luac -p` (Lua yang diubah), unit test, `./narsen check --all`, `./narsen build --debug`. Commit per bagian.
 
 ### Bagian 0. Verifikasi rev. 2 di emulator (wajib dulu)
-- Launcher Android menampilkan **火影战记** (screenshot home/app drawer).
 - Map tinggi (map 6–8, 17–23) dan Training: kamera tidak naik-turun saat hero melompat/terlempar; drag peta horizontal & vertikal lalu kembali mulus; ougi meredupkan seluruh layar.
 - AUTO mode: Random Deathmatch (mati → ganti hero → tetap jalan sendiri), lawan Ino (Shintenshin pada pemain → selesai → AUTO tetap jalan), mati & respawn dengan AUTO.
 - ShindenSasuke: ougi 2 dua kali beruntun → setelah 12 s DEF/nAttack kembali normal (cek di Training inspector HP/serangan); buff heal/chakra lain tetap tampil.
