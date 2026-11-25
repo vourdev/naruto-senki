@@ -15,7 +15,8 @@ local transformList = {
     ['Minato'] = 'MinatoHokage',
     ['MinatoHokage'] = 'MinatoEdoKcm',
     ['Hashirama'] = 'SageHashirama',
-    ['ObitoUnmask'] = 'ObitoRikudou'
+    ['ObitoUnmask'] = 'ObitoRikudou',
+    ['Danzo'] = 'DanzoAwakened'
 }
 
 local useFull2ImageList = {

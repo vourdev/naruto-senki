@@ -31,12 +31,50 @@
 #include "Shinobi/Sai.hpp"
 #include "Shinobi/Sakura.hpp"
 #include "Shinobi/Sasuke.hpp"
+#include "Shinobi/ImmortalSasuke.hpp"
 #include "Shinobi/Shikamaru.hpp"
 #include "Shinobi/Shino.hpp"
 #include "Shinobi/Suigetsu.hpp"
 #include "Shinobi/Tenten.hpp"
-#include "Shinobi/Tobi.hpp"
+#include "Shinobi/MadaraMusou.hpp"
+#include "Shinobi/Anko.hpp"
+#include "Shinobi/Kabuto.hpp"
+#include "Shinobi/Kurenai.hpp"
+#include "Shinobi/Fu.hpp"
+#include "Shinobi/Jirobo.hpp"
+#include "Shinobi/Kidomaru.hpp"
+#include "Shinobi/SakonUkon.hpp"
+#include "Shinobi/Ay.hpp"
+#include "Shinobi/Ashura.hpp"
+#include "Shinobi/Izuna.hpp"
+#include "Shinobi/Kaguya.hpp"
+#include "Shinobi/Shisui.hpp"
+#include "Shinobi/Zabuza.hpp"
+#include "Shinobi/Menma.hpp"
+#include "Shinobi/Dankato.hpp"
+#include "Shinobi/Genma.hpp"
+#include "Shinobi/Cee.hpp"
+#include "Shinobi/Hayate.hpp"
+#include "Shinobi/Iruka.hpp"
+#include "Shinobi/Darui.hpp"
+#include "Shinobi/Ao.hpp"
+#include "Shinobi/Mizuki.hpp"
+#include "Shinobi/Aoba.hpp"
+#include "Shinobi/Chojuro.hpp"
+#include "Shinobi/Kushimaru.hpp"
+#include "Shinobi/Omoi.hpp"
+#include "Shinobi/Raido.hpp"
+#include "Shinobi/Motoi.hpp"
+#include "Shinobi/Ibiki.hpp"
+#include "Shinobi/Yagura.hpp"
+#include "Shinobi/Toneri.hpp"
+#include "Shinobi/Hashirama.hpp"
+#include "Shinobi/Mei.hpp"
+#include "Shinobi/Onoki.hpp"
+#include "Shinobi/ObitoUnmask.hpp"
 #include "Shinobi/Tobirama.hpp"
+#include "Shinobi/Temari.hpp"
+#include "Shinobi/Sasori.hpp"
 #include "Shinobi/Tsunade.hpp"
 #include "Shinobi/YugitoEdo.hpp"
 #include "Shinobi/MadaraUchiha.hpp"
@@ -141,7 +179,7 @@ public:
 		is("Sakura") 						ptr = new Sakura();
 		is("Sanshouuo") 					ptr = new Sanshouuo();
 		is("Saso") 							ptr = new Saso();
-		else if (name == "ImmortalSasuke" || name == "SasukeImmortal" || name == "SasukeRinnegan" || name == "ShindenSasuke") ptr = new Sasuke();
+		else if (name == "ImmortalSasuke" || name == "SasukeImmortal" || name == "SasukeRinnegan" || name == "ShindenSasuke") ptr = new ImmortalSasuke();
 		is("Shikamaru") 					ptr = new Shikamaru();
 		is("Shino") 						ptr = new Shino();
 		is("Slug") 							ptr = new Slug();
@@ -150,64 +188,64 @@ public:
 		is("Tobirama") 						ptr = new Tobirama();
 		is("Tsunade") 						ptr = new Tsunade();
 		is_or("Roshi", "Han")				ptr = new Guardian();
-		is("Sasori") 						ptr = new Kankuro();
-		is("Temari") 						ptr = new Tenten();
+		is("Sasori") 						ptr = new Sasori();
+		is("Temari") 						ptr = new Temari();
 		is("Fuu") 							ptr = new Fuu();
 		is("Shizune") 						ptr = new Sakura();
 		is("Rin") 							ptr = new Sakura();
-		is("MadaraMusou") 					ptr = new GenericShinobi();
+		is("MadaraMusou") 					ptr = new MadaraMusou();
 		is("YugitoEdo") 					ptr = new YugitoEdo();
 		// v1.27 server characters
-		is("Anko")							ptr = new GenericShinobi();
-		is("Kabuto")						ptr = new GenericShinobi();
-		is("Kurenai")						ptr = new GenericShinobi();
+		is("Anko")							ptr = new Anko();
+		is("Kabuto")						ptr = new Kabuto();
+		is("Kurenai")						ptr = new Kurenai();
 		// v1.27 official batch
 		is("Danzo")							ptr = new Danzo();
-		is("DanzoAwakened")					ptr = new GenericShinobi();
-		is("Fu")							ptr = new GenericShinobi();
+		is("DanzoAwakened")					ptr = new Danzo(); // transform form of Danzo: same class
+		is("Fu")							ptr = new Fu();
 		is("Torune")						ptr = new Torune();
-		is("Jirobo")						ptr = new GenericShinobi();
-		is("Kidomaru")						ptr = new GenericShinobi();
-		is("Sakon&Ukon")					ptr = new GenericShinobi();
+		is("Jirobo")						ptr = new Jirobo();
+		is("Kidomaru")						ptr = new Kidomaru();
+		is("Sakon&Ukon")					ptr = new SakonUkon();
 		is("Tayuya")						ptr = new Tayuya();
 		is_or("Zetsu", "Zetsu1") 			ptr = new Zetsu();
 		// 5 Kage pack: reuse the class whose unit XML the sprite pack was authored against
-		is("Hashirama")						ptr = new Jugo();
-		is("SageHashirama")					ptr = new Kimimaro();
-		is("Mei")							ptr = new Neji();
-		is("Onoki")							ptr = new Konan();
-		is("Ay")							ptr = new GenericShinobi(); // Lee class locks skill3 until Hachimon
+		is("Hashirama")						ptr = new Hashirama();
+		is("SageHashirama")					ptr = new Hashirama(); // transform form of Hashirama: same class
+		is("Mei")							ptr = new Mei();
+		is("Onoki")							ptr = new Onoki();
+		is("Ay")							ptr = new Ay();
 		// NSWOS pack
 		is("Utakata")						ptr = new Utakata();
-		is("Ashura")						ptr = new GenericShinobi();
+		is("Ashura")						ptr = new Ashura();
 		is("Mifune")						ptr = new Mifune();
-		is("Izuna")							ptr = new GenericShinobi();
-		is("Kaguya")						ptr = new GenericShinobi();
+		is("Izuna")							ptr = new Izuna();
+		is("Kaguya")						ptr = new Kaguya();
 		is("Hagoromo")						ptr = new Hagoromo();
 		is("Juzo")							ptr = new Juzo();
-		is("Shisui")						ptr = new GenericShinobi();
-		is("Zabuza")						ptr = new GenericShinobi();
-		is("Menma")							ptr = new GenericShinobi();
-		is("Dankato")						ptr = new GenericShinobi();
-		is("Genma")							ptr = new GenericShinobi();
-		is("Cee")							ptr = new GenericShinobi();
-		is("Hayate")						ptr = new GenericShinobi();
-		is("Iruka")							ptr = new GenericShinobi();
-		is("Darui")							ptr = new GenericShinobi();
-		is("Ao")							ptr = new GenericShinobi();
-		is("Mizuki")							ptr = new GenericShinobi();
-		is("Aoba")							ptr = new GenericShinobi();
-		is("Chojuro")						ptr = new GenericShinobi();
-		is("Kushimaru")						ptr = new GenericShinobi();
-		is("Omoi")							ptr = new GenericShinobi();
-		is("Raido")							ptr = new GenericShinobi();
-		is("Motoi")							ptr = new GenericShinobi();
-		is("Ibiki")							ptr = new GenericShinobi();
+		is("Shisui")						ptr = new Shisui();
+		is("Zabuza")						ptr = new Zabuza();
+		is("Menma")							ptr = new Menma();
+		is("Dankato")						ptr = new Dankato();
+		is("Genma")							ptr = new Genma();
+		is("Cee")							ptr = new Cee();
+		is("Hayate")						ptr = new Hayate();
+		is("Iruka")							ptr = new Iruka();
+		is("Darui")							ptr = new Darui();
+		is("Ao")							ptr = new Ao();
+		is("Mizuki")							ptr = new Mizuki();
+		is("Aoba")							ptr = new Aoba();
+		is("Chojuro")						ptr = new Chojuro();
+		is("Kushimaru")						ptr = new Kushimaru();
+		is("Omoi")							ptr = new Omoi();
+		is("Raido")							ptr = new Raido();
+		is("Motoi")							ptr = new Motoi();
+		is("Ibiki")							ptr = new Ibiki();
 		else if (name == "MadaraUchiha" || name == "MadaraSixPaths" || name == "ETMadara") ptr = new MadaraUchiha();
-		is("Yagura") 						ptr = new GenericShinobi();
-		is("ObitoUnmask") 					ptr = new Tobi();
-		is("ObitoRikudou") 					ptr = new Kimimaro(); // imported from a Kimimaro-slot mod pack (transform of ObitoUnmask)
-		is("Toneri") 						ptr = new GenericShinobi();
+		is("Yagura") 						ptr = new Yagura();
+		is("ObitoUnmask") 					ptr = new ObitoUnmask();
+		is("ObitoRikudou") 					ptr = new ObitoUnmask(); // transform form of ObitoUnmask: same class
+		is("Toneri") 						ptr = new Toneri();
 		else								ptr = new DefaultAI();
 
 		if (!ptr)

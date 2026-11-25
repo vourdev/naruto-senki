@@ -46,3 +46,18 @@ class PowerCurveTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CoverageTest(unittest.TestCase):
+    """AGENTS.md §13: a new hero/form cannot ship without a balance curve."""
+
+    def test_every_roster_unit_is_balanced_or_frozen_legacy(self):
+        import narsen_lint as L
+        units = {h for h in L.select_heroes_lua() if h != "None"} | set(L.transform_map().values())
+        missing = sorted(u for u in units if u not in balance.HEROES and u not in balance.NOT_ON_CURVE)
+        self.assertEqual(missing, [], "add these to balance.HEROES with the curve of their form count "
+                                      "and run `python3 tools/balance.py --fit <Hero>`")
+
+    def test_legacy_list_only_shrinks(self):
+        self.assertFalse(balance.NOT_ON_CURVE & set(balance.HEROES), "a hero cannot be both curved and legacy")
+

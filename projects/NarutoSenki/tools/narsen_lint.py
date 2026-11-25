@@ -335,6 +335,24 @@ def provider_names() -> set[str]:
 
 
 @lru_cache(maxsize=None)
+def provider_classes() -> dict[str, set[str]]:
+    """unit name -> C++ class Provider::create instantiates for it."""
+    text = _read(CLASSES_DIR / "Core" / "Provider.hpp")
+    out: dict[str, set[str]] = {}
+    for line in text.splitlines():
+        found = re.findall(r"ptr = new (\w+)\(\)", line)
+        if not found:
+            continue
+        for name in re.findall(r'"([^"]+)"', line.split("ptr =")[0]):
+            out.setdefault(name, set()).update(found)
+    return out
+
+
+def class_name(unit: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]", "", unit)
+
+
+@lru_cache(maxsize=None)
 def hero_list_cpp() -> set[str]:
     text = _read(CLASSES_DIR / "Data" / "UnitDefines.h")
     m = re.search(r"kHeroList\[\]\s*=\s*\{(.*?)\};", text, re.S)
@@ -1021,6 +1039,29 @@ class Linter:
                 report.add(src, "transform-unregistered", "error", f"transform target {dst} has no Unit/Ninja/{dst}/{dst}.xml")
         self.lint_audio_list(report)
         self.lint_lua_api(report)
+        self.lint_classes(report)
+
+    def lint_classes(self, report: Report):
+        """Every playable unit and transform form has its own C++ class (a form may share its base
+        form's class); the shared GenericShinobi/DefaultAI is only a base, never a unit's class."""
+        classes = provider_classes()
+        units = {h for h in select_heroes_lua() if h != "None"} | set(transform_map().values())
+        for unit in sorted(units):
+            found = classes.get(unit)
+            if not found:
+                report.add(unit, "class", "error", "no Provider.hpp mapping")
+                continue
+            allowed = {class_name(u) for u in base_chain(unit)}
+            # Provider may pick a clone/summon class by role on other lines (Naruto -> NarutoClone)
+            cls = next((c for c in found if c in allowed), sorted(found)[0])
+            if cls in ("GenericShinobi", "DefaultAI"):
+                report.add(unit, "class", "error",
+                           f"uses the shared {cls}; give it Classes/Core/Shinobi/{class_name(unit)}.hpp (derive GenericShinobi)")
+            elif cls not in allowed:
+                report.add(unit, "class", "error",
+                           f"mapped to {cls}, expected its own class {class_name(unit)} (or its base form's)")
+            elif not any((CLASSES_DIR / "Core" / d / f"{cls}.hpp").exists() for d in ("Shinobi", "Kuchiyose")):
+                report.add(unit, "class", "error", f"class header Core/Shinobi/{cls}.hpp missing")
 
     def lint_lua_api(self, report: Report):
         """The engine is cocos2d-x 2.2 with tolua bindings: cocos2d-x 3 style calls

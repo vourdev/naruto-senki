@@ -49,6 +49,23 @@ HEROES = {
     # three forms: weak early, strong late (first two forms are stock)
     "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm
 }
+# Frozen list (2026-11-25): original-game baseline heroes and older imports that were never put on
+# a curve. DO NOT ADD to it: every NEW hero or form must go into HEROES (tests enforce it).
+NOT_ON_CURVE = frozenset([
+    "Ao", "Aoba", "Ashura", "Asuma", "Cee", "Chiyo", "Choji", "Chojuro", "Dankato", "Danzo",
+    "DanzoAwakened", "Darui", "Deidara", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
+    "Hidan", "Hinata", "Hiruzen", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Itachi", "Izuna",
+    "Jiraiya", "Jirobo", "Jugo", "Juzo", "Kaguya", "Kakashi", "Kakuzu", "Kankuro", "Karin", "Kiba",
+    "Kidomaru", "Kimimaro", "Kisame", "Konan", "Kushimaru", "Lee", "MadaraMusou", "Menma", "Mifune",
+    "Minato", "MinatoHokage", "Mizuki", "Motoi", "Nagato", "Naruto", "Neji", "Omoi", "Orochimaru",
+    "Pain", "Raido", "RikudoNaruto", "RockLee", "SageJiraiya", "SageNaruto", "Sai", "Sakon&Ukon",
+    "Sakura", "Sasori", "Shikamaru", "Shino", "Shisui", "Suigetsu", "Tayuya", "Temari", "Tenten",
+    "Tobirama", "Torune", "Tsunade", "Utakata", "Zabuza", "Zetsu"
+])
+
+# Cooldown bounds (seconds) for skills 1-3 of curve heroes; ougis are chakra-gated (cd 1).
+CD_BOUNDS = {"skill01": (8, 20), "skill02": (10, 25), "skill03": (15, 40)}
+
 # Summons spawned with setClone (walking Kuchiyose units): hero -> unit XML under Unit/.
 # Their damage = nAttack hits x swings during the clone time (one swing per SWING_INTERVAL s).
 CLONE_SUMMONS = {"ShindenSasuke": "Kuchiyose/ShindenSusanoo/ShindenSusanoo.xml"}
@@ -143,6 +160,10 @@ def check(hero):
     """List of (skill, effective, target) that fall outside the curve."""
     stats = hero_stats(hero)
     bad = []
+    for k, (lo, hi) in CD_BOUNDS.items():
+        cd = stats[k]["cd"]
+        if not lo <= cd <= hi:
+            bad.append((k, f"cd {cd:g}", f"{lo}-{hi}"))
     for k in SKILLS:
         t = target(hero, k)
         e = effective(stats, k)
