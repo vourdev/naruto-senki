@@ -122,7 +122,7 @@
 	<action name="skill01">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">350</p>
+			<p type="attackValue">0</p>
 			<p type="attackRangeX">500</p>
 			<p type="attackRangeY">120</p>
 			<p type="cd">8</p>
@@ -138,14 +138,13 @@
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setSwap</e>
 			<f>SasukeRinnegan_G01_Skill03_004</f>
-			<e type="setAttackBox">c_hit</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 	<action name="skill02">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">420</p>
+			<p type="attackValue">300</p>
 			<p type="attackRangeX">46</p>
 			<p type="attackRangeY">45</p>
 			<p type="cd">15</p>
@@ -197,7 +196,7 @@
 	<action name="skill03">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">672</p>
+			<p type="attackValue">480</p>
 			<p type="attackRangeX">55</p>
 			<p type="attackRangeY">45</p>
 			<p type="cd">25</p>
@@ -237,7 +236,7 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">fAttack</p>
-			<p type="attackValue">229</p>
+			<p type="attackValue">183</p>
 			<p type="attackRangeX">64</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">1</p>
@@ -368,6 +367,7 @@
 			<f>SasukeRinnegan_Skill05_26</f>
 			<e type="setSound">Audio/SasukeRinnegan/bcs_skill05.ogg</e>
 			<f>SasukeRinnegan_Skill05_27</f>
+			<e type="setTransform">40</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>

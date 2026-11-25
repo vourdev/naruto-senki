@@ -82,6 +82,47 @@ class PackTest(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+def engine_rect(fd):
+    """Where cocos2d-x 2.x draws a format-2 frame inside its sourceSize (x left, y up from the
+    bottom): offsetPosition = offset + (sourceSize - rect)/2 (CCSprite::setDisplayFrame)."""
+    import re
+    n = lambda s: [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", s)]
+    _, _, w, h = n(fd["frame"])
+    sw, sh = n(fd["sourceSize"])
+    ox, oy = n(fd["offset"])
+    return ox + (sw - w) / 2, oy + (sh - h) / 2, w, h
+
+
+class PivotTest(unittest.TestCase):
+    """Mod packs keep the pivot in `offset` while sourceColorRect says {{0,0},{w,h}}; the engine
+    only reads `offset`. A repack must draw every opaque pixel at the same place."""
+
+    def test_offset_wins_over_source_color_rect(self):
+        import plistlib
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            img = Image.new("RGBA", (40, 30), (0, 0, 0, 0))
+            img.paste(Image.new("RGBA", (10, 6), (255, 0, 0, 255)), (5, 20))   # opaque block
+            img.save(tmp / "src.png")
+            src_fd = {"frame": "{{0,0},{40,30}}", "offset": "{43.5,-95}", "rotated": False,
+                      "sourceColorRect": "{{0,0},{40,30}}", "sourceSize": "{40,30}"}
+            with open(tmp / "src.plist", "wb") as f:
+                plistlib.dump({"frames": {"A.png": src_fd},
+                               "metadata": {"format": 2, "textureFileName": "src.png"}}, f)
+            fr = I.read_sheet(tmp / "src.plist")["A"]
+            out = I.pack([fr], tmp, "Out")
+            new_fd = plistlib.load(open(tmp / "Out.plist", "rb"))["frames"]["A"]
+            # engine position of the opaque block (bottom-left, y up) before and after
+            sx, sy, _, sh_ = engine_rect(src_fd)
+            src_block = (sx + 5, sy + (30 - 26))          # block bottom = 30-(20+6) rows above rect bottom
+            nx, ny, nw, nh = engine_rect(new_fd)
+            self.assertEqual((nw, nh), (10, 6))           # trimmed to the block
+            self.assertAlmostEqual(nx, src_block[0], delta=0.5)
+            self.assertAlmostEqual(ny, src_block[1], delta=0.5)
+        finally:
+            shutil.rmtree(tmp)
+
+
 class TransactionTest(unittest.TestCase):
     def test_rollback_restores_and_removes(self):
         tmp = Path(tempfile.mkdtemp())

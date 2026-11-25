@@ -171,6 +171,7 @@ GameLayer::GameLayer()
 
 	_isGear = false;
 	_isPause = false;
+	_isAutoMode = false;
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_WIN32)
 	_lastPressedMovementKey = -100;
@@ -841,8 +842,60 @@ void GameLayer::clearDoubleClick()
 	}
 }
 
+bool GameLayer::isPlayerManualInputBlocked() const
+{
+	return _isAutoMode || (currentPlayer && currentPlayer->_isAI);
+}
+
+void GameLayer::setAutoMode(bool enabled)
+{
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Training)
+	{
+		_isAutoMode = false;
+		return;
+	}
+	if (!currentPlayer)
+		return;
+	// Do not activate player AI while Ino's mind-control owns an enemy unit.
+	if (enabled && controlChar != nullptr)
+		return;
+
+	const bool changed = (_isAutoMode != enabled);
+	_isAutoMode = enabled;
+	_isAttackButtonRelease = true;
+
+	if (enabled)
+	{
+		if (_hudLayer && _hudLayer->_joyStick)
+			_hudLayer->_joyStick->resetPosition();
+		currentPlayer->_isAI = true;
+		currentPlayer->unschedule(schedule_selector(CharacterBase::setAI));
+		if (currentPlayer->getState() != State::DEAD)
+			currentPlayer->doAI();
+	}
+	else
+	{
+		currentPlayer->unschedule(schedule_selector(CharacterBase::setAI));
+		currentPlayer->_isAI = false;
+		currentPlayer->_aiHealState = CharacterBase::AIHealState::Normal;
+		if (currentPlayer->getState() == State::WALK)
+			currentPlayer->idle();
+	}
+
+	if (_hudLayer)
+		_hudLayer->updateAutoButtonState(_isAutoMode, changed);
+}
+
+void GameLayer::toggleAutoMode()
+{
+	setAutoMode(!_isAutoMode);
+}
+
 void GameLayer::JoyStickRelease()
 {
+	if (isPlayerManualInputBlocked())
+		return;
 	if (currentPlayer->getState() == State::WALK)
 	{
 		currentPlayer->idle();
@@ -851,6 +904,8 @@ void GameLayer::JoyStickRelease()
 
 void GameLayer::JoyStickUpdate(Vec2 direction)
 {
+	if (isPlayerManualInputBlocked())
+		return;
 	if (!ougisChar)
 	{
 		_cameraPanOffset = Vec2(0, 0);
@@ -862,6 +917,8 @@ void GameLayer::JoyStickUpdate(Vec2 direction)
 
 void GameLayer::attackButtonClick(ABType type)
 {
+	if (isPlayerManualInputBlocked())
+		return;
 	if (type == NAttack)
 	{
 		_isAttackButtonRelease = false;
@@ -879,6 +936,8 @@ void GameLayer::attackButtonClick(ABType type)
 
 void GameLayer::gearButtonClick(GearType type)
 {
+	if (isPlayerManualInputBlocked())
+		return;
 	currentPlayer->useGear(type);
 }
 
@@ -1317,6 +1376,15 @@ void GameLayer::keyEventHandle(GLFWwindow *window, int key, int scancode, int ke
 	//  Other keys is only click
 	if (keyState == 2 && key != KEY_J)
 		return;
+	if (_gLayer && _gLayer->isAutoMode())
+	{
+		if (key == KEY_J && !keyState)
+			_gLayer->_isAttackButtonRelease = true;
+		bool allowInAuto = (key == KEY_ESCAPE || key == KEY_ENTER || key == KEY_SPACE ||
+							(_gLayer->_isGear && (key == KEY_B || (key >= KEY_1 && key <= KEY_9) || (key >= KEY_KP_1 && key <= KEY_KP_9))));
+		if (!allowInAuto)
+			return;
+	}
 	switch (key)
 	{
 	case KEY_W:
@@ -1557,6 +1625,16 @@ void GameLayer::keyEventHandle(int key, int keyState)
 
 	if (key >= 0 && key < 256)
 		s_macKeyState[key] = (keyState != 0);
+
+	if (_gLayer->isAutoMode())
+	{
+		if (key == KEY_J && !keyState)
+			_gLayer->_isAttackButtonRelease = true;
+		bool allowInAuto = (key == KEY_ESCAPE || key == KEY_ENTER || key == KEY_SPACE ||
+							(_gLayer->_isGear && (key == KEY_B || key == KEY_1 || key == KEY_2 || key == KEY_3 || key == KEY_KP_1 || key == KEY_KP_2 || key == KEY_KP_3)));
+		if (!allowInAuto)
+			return;
+	}
 
 	switch (key)
 	{

@@ -15,6 +15,9 @@ namespace SummonEnum
 	// Naruto
 	mk_const(Kurama);
 
+	// ShindenSasuke (skill05)
+	mk_const(ShindenSusanoo);
+
 	// Tsunade
 	mk_const(Slug);
 	mk_const(SmallSlug);

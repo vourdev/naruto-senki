@@ -32,6 +32,7 @@ require 'utils.math'
 require 'core.init'
 
 -- UI Module
+require 'class.HeroDisplayConfig'
 require 'ui.init'
 
 -- Character Module

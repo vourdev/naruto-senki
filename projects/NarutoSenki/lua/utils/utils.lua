@@ -59,10 +59,10 @@ function tools.registerCustomHeroUISprites()
                     'Cee', 'Hayate', 'Iruka', 'Darui', 'Ao', 'Mizuki', 'Aoba', 'Chojuro',
                     'Kushimaru', 'Omoi', 'Raido', 'Motoi', 'Ibiki',
                     'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
-                    'ImmortalSasuke', 'ObitoRikudou'}
+                    'ImmortalSasuke', 'ObitoRikudou', 'ShindenSasuke'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
-                          ObitoRikudou = true, DanzoAwakened = true}
+                          ObitoRikudou = true, DanzoAwakened = true, ShindenSasuke = true}
     for _, h in ipairs(heroes) do
         tools.addSingleSprite(string.format('Select/%s_select.png', h), string.format('%s_select.png', h))
         if not noSelectMenu[h] then
@@ -76,7 +76,6 @@ function tools.registerCustomHeroUISprites()
         tools.addSingleSprite(string.format('Ougis/%s_CutIn.png', h), string.format('%s_CutIn.png', h))
         tools.addSingleSprite(string.format('Result/%s_small.png', h), string.format('%s_small.png', h))
         tools.addSingleSprite(string.format('Report/%s_rp.png', h), string.format('%s_rp.png', h))
-        tools.addSingleSprite(string.format('Report/%s_rpf.png', h), string.format('%s_rpf.png', h))
         tools.addSingleSprite(string.format('Record/%s_full.png', h), string.format('%s_full.png', h))
         for s = 1, 5 do
             tools.addSingleSprite(string.format('Record/%s_label%d.png', h, s), string.format('%s_label%d.png', h, s))
@@ -94,7 +93,6 @@ function tools.registerCustomHeroUISprites()
     tools.addSingleSprite('Select/undo.png', 'undo.png')
     tools.addSingleSprite('Maps/selector_map.png', 'selector_map.png')
     tools.addSingleSprite('Maps/map_seal.png', 'map_seal.png')
-    tools.addSingleSprite('Report/Dummy_rpf.png', 'Dummy_rpf.png')
     tools.addSingleSprite('UI/MG_avatar.png', 'MG_avatar.png')
     tools.addSingleSprite('UI/MG_skill1_1.png', 'MG_skill1_1.png')
     tools.addSingleSprite('UI/MG_skill2_1.png', 'MG_skill2_1.png')
@@ -108,7 +106,6 @@ function tools.registerCustomHeroUISprites()
     tools.addSingleSprite('Ougis/MG_CutIn.png', 'MG_CutIn.png')
     tools.addSingleSprite('Result/MG_small.png', 'MG_small.png')
     tools.addSingleSprite('Report/MG_rp.png', 'MG_rp.png')
-    tools.addSingleSprite('Report/MG_rpf.png', 'MG_rpf.png')
 end
 
 function tools.is_c_type(userdata, cType)

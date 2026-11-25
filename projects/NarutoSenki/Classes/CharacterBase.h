@@ -26,6 +26,15 @@ enum class State : uint16_t
 class HPBar;
 class Hero;
 
+struct ActiveBuff
+{
+	std::string key;
+	std::string iconFrame;
+	float duration = 0.0f;
+	float remaining = 0.0f;
+	bool timed = true;
+};
+
 class CharacterBase : public Sprite
 {
 friend class CommandSystem;
@@ -59,10 +68,19 @@ public:
 
 	bool				isHurtingTower;
 
+	enum class AIHealState
+	{
+		Normal,
+		Retreating,
+		Healing
+	};
+
 	bool				_isFlipped;
 	bool				_isHitOne;
 	bool				_isCatchOne;
 	bool				_isHealing;
+	bool				_isRestoreScheduled;
+	AIHealState			_aiHealState;
 	bool				_isVisable;
 
 	// buff
@@ -82,6 +100,10 @@ public:
 	Effect*				_speedItemEffect;
 	float				_buffStartTime;
 	float				_debuffStartTime;
+	std::vector<ActiveBuff> _activeBuffs;
+	bool				_buffsDirty = false;
+	int					_currentActionSlot = 0;
+	int					_masterSkillSlot = 0;
 	VPROP(int, _knockLength, KnockLength);
 	VPROP(bool, _knockDirection, KnockDirection);
 
@@ -445,6 +467,12 @@ public:
 	void				healBuff(float dt);
 	void				dehealBuff(float dt);
 
+	void				upsertActiveBuff(const std::string &key, const std::string &iconFrame, float duration, bool timed = true);
+	void				removeActiveBuff(const std::string &key);
+	void				clearActiveBuffs();
+	std::string			resolveBuffIconFrame(int skillSlot = 0) const;
+	const std::vector<ActiveBuff> &getActiveBuffs() const { return _activeBuffs; }
+
 protected:
 	void				removeClone(float dt);
 	void				removeSelf(float dt);
@@ -631,26 +659,123 @@ protected:
 			}
 		}
 	}
-	bool needBackToTowerToRestoreHP(bool isNeedBack = true) {
-		if (checkRetri() && isNeedBack)
+	bool isInBaseXRange(float konohaTiles, float akatsukiTiles)
+	{
+		auto layer = getGameLayer();
+		if (!layer || !layer->currentMap)
+			return false;
+		float tileW = layer->currentMap->getTileSize().width;
+		float mapW = layer->currentMap->getMapSize().width * tileW;
+		if (isKonohaGroup())
+			return getPositionX() <= tileW * konohaTiles;
+		return getPositionX() >= mapW - tileW * akatsukiTiles;
+	}
+	// Cover friendly spawn points and Center Tower fountain (Konoha <= 368, Akatsuki >= mapW - 400).
+	bool isInBaseHealZone() { return isInBaseXRange(11.5f, 12.5f); }
+	bool isInBaseHealCore() { return isInBaseXRange(9.5f, 9.5f); }
+	bool needBackToTowerToRestoreHP(bool isNeedBack = true)
+	{
+		if (_isControlled || _state == State::DEAD || !isNeedBack)
 		{
-			if (_mainTarget)
+			if (_aiHealState != AIHealState::Normal)
 			{
-				if (stepBack2())
-				{
-					if (_isCanGear00 && !_isArmored)
-						useGear(GearType::Gear00);
-					return true;
-				}
+				_aiHealState = AIHealState::Normal;
+				_isHealing = false;
+			}
+			return false;
+		}
+
+		if (_aiHealState == AIHealState::Healing)
+		{
+				if (getHpPercent() >= 1.0f)
+			{
+				CCLOG("[NARSEN_HEAL] %s (%s) Healing -> Normal (full HP) at x=%.0f",
+					  getName().c_str(), isKonohaGroup() ? "Konoha" : "Akatsuki", getPositionX());
+				_aiHealState = AIHealState::Normal;
+				_isHealing = false;
+				if (_isCanGear00 && !_isArmored)
+					useGear(GearType::Gear00);
+				stepOn();
+				return true;
+			}
+			if (!isInBaseHealZone())
+			{
+				_aiHealState = AIHealState::Retreating;
 			}
 			else
 			{
-				if (_isCanGear00)
-					useGear(GearType::Gear00);
-
-				if (stepBack())
-					return true;
+				// Allow defending the core only if base is actively under siege and HP is healthy enough.
+				if (isBaseDanger && getHpPercent() >= 0.45f && checkBase())
+				{
+					_aiHealState = AIHealState::Normal;
+					_isHealing = false;
+					return false;
+				}
+				_isHealing = true;
+				if (isFreeState())
+					idle();
+				return true;
 			}
+		}
+
+		if (_aiHealState == AIHealState::Retreating)
+		{
+			// Recovered well above critical HP (e.g. via Ramen) while outside Base.
+			if (getHpPercent() >= 0.75f && !isInBaseHealZone())
+			{
+				_aiHealState = AIHealState::Normal;
+				return false;
+			}
+			if (isInBaseHealCore())
+			{
+				CCLOG("[NARSEN_HEAL] %s (%s) Retreating -> Healing at x=%.0f hp=%u/%u",
+					  getName().c_str(), isKonohaGroup() ? "Konoha" : "Akatsuki",
+					  getPositionX(), getHP(), getMaxHP());
+				_aiHealState = AIHealState::Healing;
+				_isHealing = true;
+				if (isFreeState())
+					idle();
+				return true;
+			}
+			checkRetri();
+			if (_isCanGear00 && !_isArmored)
+				useGear(GearType::Gear00);
+			if (_mainTarget ? stepBack2() : stepBack())
+				return true;
+
+			if (isInBaseHealZone())
+			{
+				_aiHealState = AIHealState::Healing;
+				_isHealing = true;
+				if (isFreeState())
+					idle();
+				return true;
+			}
+			_aiHealState = AIHealState::Normal;
+			return false;
+		}
+
+		if (checkRetri())
+		{
+			if (isInBaseHealZone())
+			{
+				CCLOG("[NARSEN_HEAL] %s (%s) Normal -> Healing in zone at x=%.0f hp=%u/%u",
+					  getName().c_str(), isKonohaGroup() ? "Konoha" : "Akatsuki",
+					  getPositionX(), getHP(), getMaxHP());
+				_aiHealState = AIHealState::Healing;
+				_isHealing = true;
+				if (isFreeState())
+					idle();
+				return true;
+			}
+			CCLOG("[NARSEN_HEAL] %s (%s) Normal -> Retreating at x=%.0f hp=%u/%u",
+				  getName().c_str(), isKonohaGroup() ? "Konoha" : "Akatsuki",
+				  getPositionX(), getHP(), getMaxHP());
+			_aiHealState = AIHealState::Retreating;
+			if (_isCanGear00 && !_isArmored)
+				useGear(GearType::Gear00);
+			if (_mainTarget ? stepBack2() : stepBack())
+				return true;
 		}
 		return false;
 	}
@@ -691,13 +816,15 @@ protected:
 		return false;
 	}
 	void checkHealingState() {
-		if (_isHealing && getHpPercent() < 1)
+		if (_isHealing && getHpPercent() < 1.0f && isInBaseHealZone())
 		{
+			_aiHealState = AIHealState::Healing;
 			if (isFreeState())
 				idle();
 		}
 		else
 		{
+			_aiHealState = AIHealState::Normal;
 			if (_isCanGear00 && !_isArmored)
 				useGear(GearType::Gear00);
 

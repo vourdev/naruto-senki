@@ -16,6 +16,7 @@ public:
 
 	void keyUpdate(float direction);
 	void keyEnded(float direction);
+	void resetPosition();
 
 	PROP(HudLayer *, _delegate, Delegate);
 

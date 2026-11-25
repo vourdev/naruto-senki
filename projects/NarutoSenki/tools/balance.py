@@ -31,6 +31,7 @@ CURVES = {
     "one_form": (1.25, 1.0, 0.8),
     "two_form_base": (1.15, 1.1, 0.8),
     "two_form_final": (1.4, 1.25, 1.1),
+    "three_form_mid": (1.0, 1.0, 1.0),
     "three_form_final": (1.7, 1.7, 1.4),
 }
 HEROES = {
@@ -42,10 +43,35 @@ HEROES = {
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "MadaraUchiha": "two_form_base", "MadaraSixPaths": "two_form_final",
     "ObitoUnmask": "two_form_base", "ObitoRikudou": "two_form_final",      # ObitoUnmask -> ObitoRikudou
-    "SasukeRinnegan": "two_form_final",       # ImmortalSasuke (stock) -> SasukeRinnegan
+    # ImmortalSasuke (stock) -> SasukeRinnegan -> ShindenSasuke (ougi 2 = 12 s Perfect Susanoo
+    # transform using skill11 attacks)
+    "SasukeRinnegan": "three_form_mid", "ShindenSasuke": "three_form_final",
     # three forms: weak early, strong late (first two forms are stock)
     "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm
 }
+# Frozen list (2026-11-25): original-game baseline heroes and older imports that were never put on
+# a curve. DO NOT ADD to it: every NEW hero or form must go into HEROES (tests enforce it).
+NOT_ON_CURVE = frozenset([
+    "Ao", "Aoba", "Ashura", "Asuma", "Cee", "Chiyo", "Choji", "Chojuro", "Dankato", "Danzo",
+    "DanzoAwakened", "Darui", "Deidara", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
+    "Hidan", "Hinata", "Hiruzen", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Itachi", "Izuna",
+    "Jiraiya", "Jirobo", "Jugo", "Juzo", "Kaguya", "Kakashi", "Kakuzu", "Kankuro", "Karin", "Kiba",
+    "Kidomaru", "Kimimaro", "Kisame", "Konan", "Kushimaru", "Lee", "MadaraMusou", "Menma", "Mifune",
+    "Minato", "MinatoHokage", "Mizuki", "Motoi", "Nagato", "Naruto", "Neji", "Omoi", "Orochimaru",
+    "Pain", "Raido", "RikudoNaruto", "RockLee", "SageJiraiya", "SageNaruto", "Sai", "Sakon&Ukon",
+    "Sakura", "Sasori", "Shikamaru", "Shino", "Shisui", "Suigetsu", "Tayuya", "Temari", "Tenten",
+    "Tobirama", "Torune", "Tsunade", "Utakata", "Zabuza", "Zetsu"
+])
+
+# Cooldown bounds (seconds) for skills 1-3 of curve heroes; ougis are chakra-gated (cd 1).
+CD_BOUNDS = {"skill01": (8, 20), "skill02": (10, 25), "skill03": (15, 40)}
+
+# Summons spawned with setClone (walking Kuchiyose units): hero -> unit XML under Unit/.
+# Their damage = nAttack hits x swings during the clone time (one swing per SWING_INTERVAL s).
+CLONE_SUMMONS = {}
+# Buff-transform forms (e.g. ShindenSasuke skill05 cBuff 18): damage = skill11 hits x swings during attackRangeY s.
+BUFF_TRANSFORM_ATTACK = {"ShindenSasuke": "skill11"}
+SWING_INTERVAL = 1.5
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
 TOLERANCE = 0.25          # within +-25% of the curve target
 UTILITY_FRAC = 0.35       # a skill dealing less than this share of its target is a buff/control skill
@@ -61,8 +87,10 @@ def _load(path):
 def _actions(root):
     out = {}
     for a in root.iter("action"):
-        d = a.find("data")
-        p = {x.get("type"): x.text for x in d.findall("p")} if d is not None else {}
+        # Like KTools::readXMLToArray: every child that is not <frame> is the data block
+        # (original XMLs use <data>, some legacy ones <date>).
+        d = next((c for c in a if c.tag != "frame"), None)
+        p = {x.get("type"): x.text for x in d} if d is not None else {}
         out[a.get("name")] = (p, [(e.get("type"), (e.text or "").strip()) for e in a.iter("e")])
     return out
 
@@ -92,6 +120,16 @@ def summon_damage(name, depth=0):
     return 0.0
 
 
+def clone_damage(hero, clone_time):
+    rel = CLONE_SUMMONS.get(hero)
+    root = _load(os.path.join(ROOT, rel)) if rel else None
+    if root is None or clone_time <= 0:
+        return 0.0
+    p, ev = _actions(root).get("nAttack", ({}, []))
+    per_swing = _num(p.get("attackValue")) * sum(1 for t, _ in ev if t == "setAttackBox")
+    return per_swing * max(1, int(clone_time / SWING_INTERVAL))
+
+
 def hero_stats(hero):
     root = _load(os.path.join(ROOT, "Ninja", hero, hero + ".xml"))
     if root is None:
@@ -103,6 +141,14 @@ def hero_stats(hero):
         hits = sum(1 for t, _ in ev if t == "setAttackBox")
         dmg = _num(p.get("attackValue")) * hits
         dmg += sum(summon_damage(x) for t, x in ev if t in ("setMon", "setBullet", "setDMon"))
+        dmg += sum(clone_damage(hero, _num(x)) for t, x in ev if t == "setClone")
+        if k == "skill05" and hero in BUFF_TRANSFORM_ATTACK and p.get("attackType") == "cBuff":
+            stay_s = _num(p.get("attackRangeY"))
+            tr_act = acts.get(BUFF_TRANSFORM_ATTACK[hero])
+            if stay_s > 0 and tr_act:
+                tp, tev = tr_act
+                per_swing = _num(tp.get("attackValue")) * sum(1 for t, _ in tev if t == "setAttackBox")
+                dmg += per_swing * max(1, int(stay_s / SWING_INTERVAL))
         stats[k] = {"dmg": dmg, "cd": _num(p.get("cd"))}
     return stats
 
@@ -125,6 +171,10 @@ def check(hero):
     """List of (skill, effective, target) that fall outside the curve."""
     stats = hero_stats(hero)
     bad = []
+    for k, (lo, hi) in CD_BOUNDS.items():
+        cd = stats[k]["cd"]
+        if not lo <= cd <= hi:
+            bad.append((k, f"cd {cd:g}", f"{lo}-{hi}"))
     for k in SKILLS:
         t = target(hero, k)
         e = effective(stats, k)
@@ -133,6 +183,72 @@ def check(hero):
         if abs(e - t) > TOLERANCE * t:
             bad.append((k, round(e), round(t)))
     return bad
+
+
+def _set_attack_value(path, action, value):
+    import re
+    text = open(path, encoding="utf-8").read()
+    i = text.index(f'name="{action}"')
+    j = text.index("</action>", i)
+    seg = text[i:j]
+    m = re.search(r'(<p type="attackValue">)\s*[0-9.]+\s*(</p>)', seg)
+    if not m:
+        return False
+    seg = seg[:m.start()] + f"{m.group(1)}{int(round(value))}{m.group(2)}" + seg[m.end():]
+    open(path, "w", encoding="utf-8").write(text[:i] + seg + text[j:])
+    return True
+
+
+def fit(hero):
+    """Move every out-of-curve skill of `hero` onto its curve target (reported as (skill, before, after)).
+
+    Own hits are retuned through the action's attackValue. When the summons/bullets it spawns carry
+    the damage, only summons owned by the hero (name starts with the hero name) are scaled, so shared
+    engine entities are never touched. Utility skills (< UTILITY_FRAC of the target) are left alone."""
+    changes = []
+    xml = os.path.join(ROOT, "Ninja", hero, hero + ".xml")
+    acts = _actions(_load(xml))
+    stats = hero_stats(hero)
+    for k in SKILLS:
+        t, e = target(hero, k), effective(stats, k)
+        if e < UTILITY_FRAC * t or abs(e - t) <= TOLERANCE * t * 0.5:
+            continue
+        p, ev = acts[k]
+        cd = stats[k]["cd"]
+        raw_target = t * cd / STOCK_CD[k] if k in STOCK_CD and cd > 0 else t
+        hits = sum(1 for typ, _ in ev if typ == "setAttackBox")
+        summons = [x for typ, x in ev if typ in ("setMon", "setBullet", "setDMon")]
+        summon_dmg = sum(summon_damage(x) for x in summons)
+        own_dmg = _num(p.get("attackValue")) * hits
+        clones = [_num(x) for typ, x in ev if typ == "setClone"]
+        if clones and CLONE_SUMMONS.get(hero):
+            path = os.path.join(ROOT, CLONE_SUMMONS[hero])
+            swings = max(1, int(clones[0] / SWING_INTERVAL))
+            hits_per_swing = sum(1 for typ, _ in _actions(_load(path))["nAttack"][1] if typ == "setAttackBox")
+            _set_attack_value(path, "nAttack", (raw_target - own_dmg - summon_dmg) / swings / max(1, hits_per_swing))
+            changes.append((k, round(e), round(effective(hero_stats(hero), k))))
+            continue
+        if hits and own_dmg >= summon_dmg:
+            new = max(1.0, (raw_target - summon_dmg) / hits)
+            _set_attack_value(xml, k, new)
+        else:
+            owned = [x for x in set(summons) if x.startswith(hero)]
+            if not owned or summon_dmg <= 0:
+                continue
+            factor = max(0.05, (raw_target - own_dmg) / summon_dmg)
+            for name in owned:
+                for folder in ("Mon", "Projectile"):
+                    path = os.path.join(ROOT, folder, name + ".xml")
+                    root = _load(path)
+                    if root is None:
+                        continue
+                    for act, (pp, _) in _actions(root).items():
+                        if "attack" in act.lower() or act.lower() == "skill01":
+                            v = _num(pp.get("attackValue"))
+                            if v:
+                                _set_attack_value(path, act, v * factor)
+        changes.append((k, round(e), round(effective(hero_stats(hero), k))))
+    return changes
 
 
 def main():
@@ -149,4 +265,8 @@ def main():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "--fit":
+        for h in sys.argv[2:]:
+            print(h, fit(h), "remaining:", check(h))
+        sys.exit(0)
     sys.exit(main())

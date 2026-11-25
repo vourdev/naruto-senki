@@ -25,10 +25,10 @@ public:
 	virtual void keyBackClicked() override;
 
 private:
-	CharacterBase *getPlayer();
+	CharacterBase *getTarget();
 
 	void setupUI();
-	void updatePlayerUI();
+	void updateTargetUI();
 	void updateGearGridUI();
 	void updateSelectedGearDetail();
 
@@ -36,9 +36,16 @@ private:
 	void onMaxLvClicked(Ref *sender);
 	void onFullHpClicked(Ref *sender);
 	void onKillOrRespawnClicked(Ref *sender);
-	void onBuyClicked(Ref *sender);
-	void onSellClicked(Ref *sender);
 	void onCloseClicked(Ref *sender);
+
+	// Gear actions (single tap = buy, double tap on an equipped gear = unequip + refund)
+	static uint32_t gearCost(int type) { return type % 3 == 0 ? 500 : 1000; }
+	void tryBuyGear(CharacterBase *target, GearType type);
+	void removeGearWithRefund(CharacterBase *target, GearType type);
+	bool isDoubleTap(int key, bool wasEquipped);
+	void showFeedback(const char *text, const ccColor3B &color);
+	void refreshAfterGearChange(CharacterBase *target);
+	void layoutKillButton();
 
 	// Root dialog node & dimensions
 	Node *_dialogNode = nullptr;
@@ -47,37 +54,39 @@ private:
 	float _dialogW = 0.0f;
 	float _dialogH = 0.0f;
 
-	// Left Panel (Player Inspector)
-	Sprite *_playerAvatar = nullptr;
-	CCLabelTTF *_playerNameLabel = nullptr;
-	CCLabelTTF *_playerStatusLabel = nullptr;
-	CCLabelTTF *_playerLvLabel = nullptr;
-	Node *_playerLvStarsNode = nullptr;
+	// Left Panel (Target / Dummy Inspector)
+	Sprite *_targetAvatar = nullptr;
+	CCLabelTTF *_targetNameLabel = nullptr;
+	CCLabelTTF *_targetStatusLabel = nullptr;
+	CCLabelTTF *_targetLvLabel = nullptr;
+	Node *_targetLvStarsNode = nullptr;
 
 	// HP Bar
 	LayerColor *_hpBarBg = nullptr;
 	LayerColor *_hpBarFill = nullptr;
 	CCLabelTTF *_hpBarText = nullptr;
 
-	// Player Gear Slots
-	CCLabelTTF *_playerGearCountLabel = nullptr;
-	Sprite *_playerGearSlots[3] = { nullptr, nullptr, nullptr };
-	Sprite *_playerGearIcons[3] = { nullptr, nullptr, nullptr };
-	Rect _playerSlotRects[3];
+	// Target Gear Slots
+	CCLabelTTF *_gearCountLabel = nullptr;
+	CCLabelTTF *_tapToRemoveLabel = nullptr;
+	Sprite *_gearSlots[3] = { nullptr, nullptr, nullptr };
+	Sprite *_gearIcons[3] = { nullptr, nullptr, nullptr };
+	Sprite *_gearBorders[3] = { nullptr, nullptr, nullptr };
+	Rect _slotRects[3];
 
-	// Player Action buttons
+	// Action buttons
 	MenuItemSprite *_maxLvItem = nullptr;
 	MenuItemSprite *_fullHpItem = nullptr;
 	MenuItemSprite *_killItem = nullptr;
-	CCLabelTTF *_killBtnLabel = nullptr;
-	Menu *_playerActionsMenu = nullptr;
+	bool _wasTargetAlive = true;
+	Menu *_actionMenu = nullptr;
 
 	// Right Panel (15 Gear Grid)
 	static constexpr int kTotalGears = 15;
-	Sprite *_gearGridBg[kTotalGears] = { nullptr };
-	Sprite *_gearGridIcons[kTotalGears] = { nullptr };
-	Sprite *_gearGridSo[kTotalGears] = { nullptr };
-	Rect _gearGridRects[kTotalGears];
+	Sprite *_gridBgs[kTotalGears] = { nullptr };
+	Sprite *_gridIcons[kTotalGears] = { nullptr };
+	Sprite *_gridEquippedBorders[kTotalGears] = { nullptr };
+	Rect _gridRects[kTotalGears];
 	Sprite *_selectionBox = nullptr;
 
 	// Selected gear detail
@@ -85,14 +94,18 @@ private:
 	CCLabelTTF *_gearTitleLabel = nullptr;
 	CCLabelTTF *_gearTagLabel = nullptr;
 	CCLabelTTF *_gearDescLabel = nullptr;
-	CCLabelTTF *_playerCoinLabel = nullptr;
-
-	// Action Menu for Buy / Sell
-	MenuItemSprite *_buyBtn = nullptr;
-	MenuItemSprite *_sellBtn = nullptr;
-	Menu *_buySellMenu = nullptr;
 
 	// Touch tracking
 	Vec2 _touchStart;
 	bool _touchMoved = false;
+
+	// Double-tap detection: key = grid index (0..14) or 100 + slot index
+	int _lastTapKey = -1;
+	double _lastTapMs = 0;
+	bool _lastTapWasEquipped = false;
+	static constexpr double kDoubleTapMs = 320.0;
+
+	// Gold & feedback
+	CCLabelTTF *_goldLabel = nullptr;
+	CCLabelTTF *_feedbackLabel = nullptr;
 };

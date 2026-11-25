@@ -43,6 +43,7 @@ LUA_DIR = PROJECT_ROOT / "lua"
 ALLOWLIST_PATH = Path(__file__).resolve().parent / "lint_allowlist.toml"
 
 MAX_TEXTURE = 2048
+PIVOT_TOLERANCE = 24  # px a skill's first frame may sit above the Idle feet
 MIN_HERO_ACTIONS = 13
 MIN_ENTITY_ACTIONS = 8
 HERO_ACTION_NAMES = ["Idle", "Walk", "Hurt", "AirHurt", "KnockDown", "Float", "Dead", "nAttack",
@@ -97,7 +98,8 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
                    + [("plist", f"Unit/Ninja/MadaraMusou/TengaiShinsei{i}.plist") for i in range(1, 8)],
     "Deidara": [_kuchiyose("Centipede")],
     "Pain": [_ninja("AnimalPath"), _ninja("AsuraPath"), _ninja("NarakaPath"), _ninja("Nagato")],
-    "ImmortalSasuke": [("char", "SasukeRinnegan")],
+    "ImmortalSasuke": [("char", "SasukeRinnegan"), ("char", "ShindenSasuke"), _kuchiyose("ShindenSusanoo")],
+    "ShindenSasuke": [_kuchiyose("ShindenSusanoo")],
     "Kiba": [_kuchiyose("Akamaru")],
     "Sasori": [_kugutsu("ThirdKazekage")],
     "Minato": [_ninja("MinatoHokage"), _ninja("MinatoEdoKcm"), ("shards", "MinatoEdoKcm", "", ""),
@@ -331,6 +333,24 @@ def provider_names() -> set[str]:
         names.update((a, b))
     names.update(re.findall(r'name == "([^"]+)"', body))
     return names
+
+
+@lru_cache(maxsize=None)
+def provider_classes() -> dict[str, set[str]]:
+    """unit name -> C++ class Provider::create instantiates for it."""
+    text = _read(CLASSES_DIR / "Core" / "Provider.hpp")
+    out: dict[str, set[str]] = {}
+    for line in text.splitlines():
+        found = re.findall(r"ptr = new (\w+)\(\)", line)
+        if not found:
+            continue
+        for name in re.findall(r'"([^"]+)"', line.split("ptr =")[0]):
+            out.setdefault(name, set()).update(found)
+    return out
+
+
+def class_name(unit: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]", "", unit)
 
 
 @lru_cache(maxsize=None)
@@ -722,6 +742,8 @@ class Linter:
         sheets = self.loader.sheets_for(hero) if is_ninja else self.loader.sheets_for(hero)
         self.lint_sheets(hero, sheets, report, own_folder=Path(rel_xml).parent)
         available = self.loader.frame_set(sheets) | self.loader.frame_set(GLOBAL_SHEETS)
+        if is_ninja:
+            self.lint_pivot(hero, actions, sheets, report)
         owners = global_frame_owners(str(self.res))
 
         for a in actions:
@@ -778,7 +800,7 @@ class Linter:
                         report.add(hero, "stat-sanity", "warning", f"'{a.name}': attackValue {d['attackValue']} looks like a cheat")
                 except ValueError:
                     pass
-                if 8 <= a.index <= 12 and d.get("cd", "1").strip() in ("0", ""):
+                if 8 <= a.index <= 12 and d.get("cd", "1").strip() in ("0", "") and any(f.strip() for f in a.frames):
                     report.add(hero, "stat-sanity", "warning", f"'{a.name}': cooldown 0")
             if a.index == 0 and any(k == "setCounter" for k, _ in a.events):
                 report.add(hero, "stat-sanity", "warning", "Idle contains setCounter (mod-pack cheat loop)")
@@ -833,6 +855,68 @@ class Linter:
                        f"'{action}': '{rel}' only exists as '{variant}' (works on macOS, silent on Android)")
         else:
             report.add(hero, "sound-missing", "error", f"'{action}': '{rel}' does not exist")
+
+    # -- pivot / foot baseline
+    def _frame_foot(self, sheets, name):
+        """Height (px) of the lowest opaque pixel above the sprite anchor (0.5, 0), computed the
+        way cocos2d-x draws format-2 frames (offset + (sourceSize-rect)/2) plus the transparent
+        rows at the bottom of the packed rect. None when it cannot be measured."""
+        try:
+            from PIL import Image
+        except ImportError:
+            return None
+        for rel in sheets:
+            frames = self.loader.frames_of(rel)
+            fd = frames.get(name) or frames.get(name + ".png")
+            if fd is None:
+                continue
+            nums = lambda k: [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", str(fd.get(k, "")))]
+            if "frame" not in fd or "offset" not in fd:
+                return None
+            x, y, w, h = nums("frame")
+            sw, sh = (nums("sourceSize") + [w, h])[:2]
+            ox, oy = (nums("offset") + [0, 0])[:2]
+            if w <= 0 or h <= 0:
+                return None
+            data = _plist_cached(str(self.res / rel)) or {}
+            tex = (data.get("metadata") or {}).get("textureFileName") or Path(rel).with_suffix(".png").name
+            png = self.res / Path(rel).parent / tex
+            if png.suffix != ".png" or not png.exists():
+                return None
+            img = self._png_cache.get(png)
+            if img is None:
+                img = Image.open(png).convert("RGBA")
+                self._png_cache[png] = img
+            rotated = fd.get("rotated") or fd.get("textureRotated")
+            cw, ch = (h, w) if rotated else (w, h)
+            crop = img.crop((int(x), int(y), int(x + cw), int(y + ch)))
+            if rotated:
+                crop = crop.rotate(90, expand=True)
+            bbox = crop.getchannel("A").getbbox()
+            if bbox is None:
+                return None
+            bottom_gap = crop.height - bbox[3]
+            return (sh - h) / 2 + oy + bottom_gap
+        return None
+
+    def lint_pivot(self, hero, actions, sheets, report):
+        """Skill frames drawn far above the Idle feet = lost pivot (the 'jumps to the top of the
+        screen when casting' bug). Aerial skills are legitimate: allowlist them."""
+        if not hasattr(self, "_png_cache"):
+            self._png_cache = {}
+        idle = next((norm_frame(f) for f in actions[0].frames if f.strip()), None) if actions else None
+        base = self._frame_foot(sheets, idle) if idle else None
+        if base is None:
+            return
+        for a in actions[7:]:
+            first = next((norm_frame(f) for f in a.frames if f.strip()), None)
+            foot = self._frame_foot(sheets, first) if first else None
+            if foot is None:
+                continue
+            if foot - base > PIVOT_TOLERANCE:
+                report.add(hero, "pivot-drift", "warning",
+                           f"'{a.name}': first frame {first} is drawn {foot - base:.0f} px above the Idle feet "
+                           f"(lost offset/pivot -> hero jumps up when casting; allowlist only real aerial skills)")
 
     def lint_sheets(self, hero, sheets, report, own_folder: Path):
         loaded = set(sheets)
@@ -924,6 +1008,20 @@ class Linter:
             elif norm_frame(fname) not in ui:
                 sev = "error" if kind == "select" else "warning"
                 report.add(hero, "ui-missing", sev, f"no {label} art ({rel} or frame {fname} in UI atlases)")
+        # skill icons: present and not the same placeholder copied five times
+        import hashlib
+        seen = {}
+        for i in range(1, 6):
+            rel = f"UI/{hero}_skill{i}.png"
+            if self.loader.case.exists(rel):
+                digest = hashlib.md5((self.res / rel).read_bytes()).hexdigest()
+                seen.setdefault(digest, []).append(i)
+            elif norm_frame(f"{hero}_skill{i}") not in ui:
+                report.add(hero, "ui-skill-icon", "warning", f"skill{i} has no icon ({rel})")
+        for digest, idx in seen.items():
+            if len(idx) > 1:
+                report.add(hero, "ui-skill-icon", "warning",
+                           f"skill icons {idx} are the same image (blank placeholder?): pick a matching icon per skill")
 
     # -- global checks
     def lint_global(self, report: Report):
@@ -942,6 +1040,29 @@ class Linter:
                 report.add(src, "transform-unregistered", "error", f"transform target {dst} has no Unit/Ninja/{dst}/{dst}.xml")
         self.lint_audio_list(report)
         self.lint_lua_api(report)
+        self.lint_classes(report)
+
+    def lint_classes(self, report: Report):
+        """Every playable unit and transform form has its own C++ class (a form may share its base
+        form's class); the shared GenericShinobi/DefaultAI is only a base, never a unit's class."""
+        classes = provider_classes()
+        units = {h for h in select_heroes_lua() if h != "None"} | set(transform_map().values())
+        for unit in sorted(units):
+            found = classes.get(unit)
+            if not found:
+                report.add(unit, "class", "error", "no Provider.hpp mapping")
+                continue
+            allowed = {class_name(u) for u in base_chain(unit)}
+            # Provider may pick a clone/summon class by role on other lines (Naruto -> NarutoClone)
+            cls = next((c for c in found if c in allowed), sorted(found)[0])
+            if cls in ("GenericShinobi", "DefaultAI"):
+                report.add(unit, "class", "error",
+                           f"uses the shared {cls}; give it Classes/Core/Shinobi/{class_name(unit)}.hpp (derive GenericShinobi)")
+            elif cls not in allowed:
+                report.add(unit, "class", "error",
+                           f"mapped to {cls}, expected its own class {class_name(unit)} (or its base form's)")
+            elif not any((CLASSES_DIR / "Core" / d / f"{cls}.hpp").exists() for d in ("Shinobi", "Kuchiyose")):
+                report.add(unit, "class", "error", f"class header Core/Shinobi/{cls}.hpp missing")
 
     def lint_lua_api(self, report: Report):
         """The engine is cocos2d-x 2.2 with tolua bindings: cocos2d-x 3 style calls

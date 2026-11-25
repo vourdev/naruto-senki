@@ -248,18 +248,8 @@ function SelectLayer:init()
         heroHalfImage:setAnchorPoint(0, 0)
         self:addChild(heroHalfImage, 1)
 
-        local heroName
-        if display.newSpriteFrame(hero .. '_font.png') then
-            heroName = display.newSprite('#' .. hero .. '_font.png', 118, 20)
-        else
-            heroName = CCLabelTTF:create(hero, "Arial", 16)
-            heroName:setPosition(118, 20)
-        end
-        heroName:setAnchorPoint(0.5, 0)
-        self:addChild(heroName, 5)
-
-        self._heroName = heroName
         self._heroHalfImage = heroHalfImage
+        self:updatePreviewLabel(hero)
     end
 
     local selectBtn = selectButtons[1]
@@ -535,6 +525,17 @@ function SelectLayer:moveCursor(btn)
     self._selectImg:setPosition(CCPoint(btn:getPositionX() - 2, btn:getPositionY() - 2))
 end
 
+function SelectLayer:updatePreviewLabel(heroId)
+    if self._heroName then
+        self._heroName:removeFromParent()
+        self._heroName = nil
+    end
+    local label = HeroPreviewLabel.create(heroId)
+    label:setPosition(HeroPreviewLabel.Style.posX, HeroPreviewLabel.Style.posY)
+    self:addChild(label, 5)
+    self._heroName = label
+end
+
 function SelectLayer:setSelected(btn)
     if self._selectImg then self:moveCursor(btn) end
 
@@ -574,16 +575,7 @@ function SelectLayer:setSelected(btn)
         self._heroHalfImage:setAnchorPoint(CCPoint(0, 0))
         self:addChild(self._heroHalfImage, 1)
 
-        if self._heroName then self._heroName:removeFromParent() end
-        local fontName = btn._charName .. '_font.png'
-        if display.newSpriteFrame(fontName) then
-            self._heroName = display.newSprite(charName .. '_font.png', 118, 20)
-        else
-            self._heroName = CCLabelTTF:create(btn._charName, "Arial", 16)
-            self._heroName:setPosition(118, 20)
-        end
-        self._heroName:setAnchorPoint(CCPoint(0.5, 0))
-        self:addChild(self._heroName, 5)
+        self:updatePreviewLabel(btn._charName)
     elseif not self._com1Select then
         if self._comSelector1 then
             self._comSelector1:setDisplayFrame(
@@ -716,6 +708,7 @@ function SelectLayer:onUndoSelect()
     self:moveCursor(btn)
     if btn._page and btn._page ~= self.currentPage then self:showPage(btn._page, true) end
     self.selectHero = btn._charName
+    self:updatePreviewLabel(btn._charName)
 end
 
 -- Team bar (custom 3v3 / 4v4): confirmed slots show their hero, every other slot goes back to "?"

@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ShindenSasuke</p>
+			<p type="attackValue">10000</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">74</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>ShindenSasuke_Idle_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>ShindenSasuke_Walk_01</f>
+			<f>ShindenSasuke_Walk_02</f>
+			<f>ShindenSasuke_Walk_03</f>
+			<f>ShindenSasuke_Walk_04</f>
+			<f>ShindenSasuke_Walk_05</f>
+			<f>ShindenSasuke_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>ShindenSasuke_Hurt_01</f>
+			<f>ShindenSasuke_Hurt_02</f>
+			<e type="setSound">Audio/ShindenSasuke/hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>ShindenSasuke_AirHurt_01</f>
+			<f>ShindenSasuke_AirHurt_02</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>ShindenSasuke_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>ShindenSasuke_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>ShindenSasuke_KnockDown_03</f>
+			<f>ShindenSasuke_KnockDown_04</f>
+			<f>ShindenSasuke_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>ShindenSasuke_Float_01</f>
+			<f>ShindenSasuke_Float_02</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>ShindenSasuke_KnockDown_01</f>
+			<f>ShindenSasuke_KnockDown_02</f>
+			<f>ShindenSasuke_KnockDown_03</f>
+			<e type="setSound">Audio/ShindenSasuke/dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">120</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ShindenSasuke_NAttack_01</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>ShindenSasuke_NAttack_02</f>
+			<f>ShindenSasuke_NAttack_03</f>
+			<f>ShindenSasuke_NAttack_04</f>
+			<f>ShindenSasuke_NAttack_05</f>
+			<f>ShindenSasuke_NAttack_06</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>ShindenSasuke_NAttack_07</f>
+			<f>ShindenSasuke_NAttack_08</f>
+			<f>ShindenSasuke_NAttack_09</f>
+			<f>ShindenSasuke_NAttack_010</f>
+			<f>ShindenSasuke_NAttack_011</f>
+			<f>ShindenSasuke_NAttack_012</f>
+			<e type="setSound">Audio/ShindenSasuke/N.ogg</e>
+			<e type="setSound">Audio/ShindenSasuke/Pedang.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>ShindenSasuke_NAttack_013</f>
+			<f>ShindenSasuke_NAttack_014</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<!-- Amenotejikara: pure teleport/swap without Chidori visual or damage -->
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">550</p>
+			<p type="attackRangeY">120</p>
+			<p type="cd">8</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/ShindenSasuke/srg.ogg</e>
+			<f>ShindenSasuke_Idle_01</f>
+			<f>ShindenSasuke_Skill03_01</f>
+			<e type="setDelay">4</e>
+			<e type="setSkillEffect">pscreen</e>
+			<e type="setSound">Audio/ShindenSasuke/EffectPiuw.ogg</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setSwap</e>
+			<f>ShindenSasuke_Skill03_01</f>
+			<e type="setDelay">4</e>
+			<f>ShindenSasuke_Idle_01</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">219</p>
+			<p type="attackRangeX">15</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>ShindenSasuke_Skill02_01</f>
+			<f>ShindenSasuke_Skill02_02</f>
+			<f>ShindenSasuke_Skill02_03</f>
+			<f>ShindenSasuke_Skill02_04</f>
+			<f>ShindenSasuke_Skill02_05</f>
+			<f>ShindenSasuke_Skill02_06</f>
+			<f>ShindenSasuke_Skill02_07</f>
+			<f>ShindenSasuke_Skill02_08</f>
+			<f>ShindenSasuke_Skill02_09</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setSound">Audio/ShindenSasuke/ssst.ogg</e>
+			<f>ShindenSasuke_Skill02_010</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>ShindenSasuke_Skill02_011</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>ShindenSasuke_Skill02_012</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>ShindenSasuke_Skill02_013</f>
+			<f>ShindenSasuke_Skill02_014</f>
+			<f>ShindenSasuke_Skill02_015</f>
+			<e type="setSound">Audio/ShindenSasuke/Susanoo.ogg</e>
+			<f>ShindenSasuke_Skill02_016</f>
+			<f>ShindenSasuke_Skill02_017</f>
+			<f>ShindenSasuke_Skill02_018</f>
+			<f>ShindenSasuke_Skill02_019</f>
+			<f>ShindenSasuke_Skill02_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/ShindenSasuke/Pedang.ogg</e>
+			<f>ShindenSasuke_Skill02_021</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill02_022</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill02_023</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill02_024</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill02_025</f>
+			<f>ShindenSasuke_Skill02_026</f>
+			<f>ShindenSasuke_Skill02_027</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/ShindenSasuke/Break.ogg</e>
+			<f>ShindenSasuke_Skill02_028</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill02_029</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill02_030</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill02_031</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill02_032</f>
+			<f>ShindenSasuke_Skill02_033</f>
+			<f>ShindenSasuke_Skill02_034</f>
+			<f>ShindenSasuke_Skill02_035</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">314</p>
+			<p type="attackRangeX">148</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/ShindenSasuke/S3_1.ogg</e>
+			<f>ShindenSasuke_Skill03_01</f>
+			<e type="setSound">Audio/ShindenSasuke/S3_2.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>ShindenSasuke_Skill03_02</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>ShindenSasuke_Skill03_03</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>ShindenSasuke_Skill03_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill03_05</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>ShindenSasuke_Skill03_06</f>
+			<f>ShindenSasuke_Skill03_07</f>
+			<e type="setSound">Audio/ShindenSasuke/S3_3.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill03_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/ShindenSasuke/Ey.ogg</e>
+			<f>ShindenSasuke_Skill03_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/ShindenSasuke/ssst.ogg</e>
+			<f>ShindenSasuke_Skill03_010</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill03_011</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill03_012</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill03_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill03_014</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>ShindenSasuke_Skill03_015</f>
+			<f>ShindenSasuke_Skill03_016</f>
+			<f>ShindenSasuke_Skill03_017</f>
+			<f>ShindenSasuke_Skill03_018</f>
+			<f>ShindenSasuke_Skill03_019</f>
+			<f>ShindenSasuke_Skill03_020</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">801</p>
+			<p type="attackRangeX">260</p>
+			<p type="attackRangeY">148</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<f>ShindenSasuke_Skill04_01</f>
+			<e type="setSound">Audio/ShindenSasuke/S4.ogg</e>
+			<f>ShindenSasuke_Skill04_02</f>
+			<f>ShindenSasuke_Skill04_03</f>
+			<f>ShindenSasuke_Skill04_04</f>
+			<f>ShindenSasuke_Skill04_05</f>
+			<f>ShindenSasuke_Skill04_06</f>
+			<f>ShindenSasuke_Skill04_07</f>
+			<f>ShindenSasuke_Skill04_08</f>
+			<f>ShindenSasuke_Skill04_09</f>
+			<f>ShindenSasuke_Skill04_010</f>
+			<f>ShindenSasuke_Skill04_011</f>
+			<f>ShindenSasuke_Skill04_012</f>
+			<f>ShindenSasuke_Skill04_013</f>
+			<f>ShindenSasuke_Skill04_014</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>ShindenSasuke_Skill04_015</f>
+			<e type="setSound">Audio/ShindenSasuke/Susanoo.ogg</e>
+			<f>ShindenSasuke_Skill04_016</f>
+			<f>ShindenSasuke_Skill04_017</f>
+			<f>ShindenSasuke_Skill04_018</f>
+			<f>ShindenSasuke_Skill04_019</f>
+			<f>ShindenSasuke_Skill04_020</f>
+			<f>ShindenSasuke_Skill04_021</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/ShindenSasuke/bom.ogg</e>
+			<f>ShindenSasuke_Skill04_022</f>
+			<f>ShindenSasuke_Skill04_023</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill04_024</f>
+			<f>ShindenSasuke_Skill04_025</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill04_026</f>
+			<f>ShindenSasuke_Skill04_027</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>ShindenSasuke_Skill04_028</f>
+			<f>ShindenSasuke_Skill04_029</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill04_030</f>
+			<f>ShindenSasuke_Skill04_031</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShindenSasuke_Skill04_032</f>
+			<f>ShindenSasuke_Skill04_033</f>
+			<f>ShindenSasuke_Skill04_034</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<!-- Ougi 2: full transformation into Perfect Susanoo for 12 s (cBuff 18 + VFX/SFX + full sprite swap),
+		     matching ImmortalSasuke's armor/defense reduction while keeping hitbox & damage handling active. -->
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">12</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">12000</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>ShindenSasuke_Skill04_01</f>
+			<f>ShindenSasuke_Skill04_02</f>
+			<e type="setOugis">10</e>
+			<e type="setSkillEffect">pscreen</e>
+			<e type="setSound">Audio/ShindenSasuke/Susanoo.ogg</e>
+			<f>ShindenSasuke_Skill02_016</f>
+			<f>ShindenSasuke_Skill02_017</f>
+			<f>ShindenSasuke_Skill02_018</f>
+			<f>ShindenSasuke_Skill02_019</f>
+			<f>ShindenSasuke_Skill02_020</f>
+			<e type="setSkillEffect">Kujiyose</e>
+			<e type="setSkillEffect">smk2</e>
+			<e type="setSound">Audio/Effect/susano1.ogg</e>
+			<e type="setBuff">18</e>
+			<f>ShindenSusanoo_Move_01</f>
+			<e type="setDelay">10</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ShindenSasuke_Idle_01</f>
+		</frame>
+	</action>
+	<action name="skill09">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ShindenSusanoo_Move_01</f>
+			<e type="setDelay">20</e>
+		</frame>
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">460</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ShindenSasuke_Idle_01</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1540</p>
+			<p type="attackRangeX">180</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/ShindenSasuke/Susanoo.ogg</e>
+			<f>ShindenSusanoo_Move_04</f>
+			<e type="setDelay">12</e>
+			<f>ShindenSusanoo_Move_05</f>
+			<e type="setDelay">6</e>
+			<f>ShindenSusanoo_Move_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDSound">Audio/Effect/damage_l.ogg</e>
+			<e type="setDelay">8</e>
+			<f>ShindenSusanoo_Move_07</f>
+			<e type="setDelay">14</e>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">128</p>
+			<p type="attackRangeX">128</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">128</p>
+		</data>
+		<frame>
+			<f>ShindenSusanoo_Move_02</f>
+			<e type="setDelay">10</e>
+			<f>ShindenSusanoo_Move_03</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+</unit>
