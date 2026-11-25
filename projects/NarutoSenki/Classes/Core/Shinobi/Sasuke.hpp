@@ -7,30 +7,34 @@ class Sasuke : public Hero
 	{
 		Hero::setID(name, role, group);
 
-		match_char_exp3(HeroEnum::Sasuke, setAIHandler(Sasuke::perform),
+		match_char_exp4(HeroEnum::Sasuke, setAIHandler(Sasuke::perform),
 						HeroEnum::ImmortalSasuke, setAIHandler(Sasuke::perform_SasukeImmortal),
-						HeroEnum::SasukeRinnegan, setAIHandler(Sasuke::perform_SasukeRinnegan));
+						HeroEnum::SasukeRinnegan, setAIHandler(Sasuke::perform_SasukeRinnegan),
+						HeroEnum::ShindenSasuke, setAIHandler(Sasuke::perform_SasukeRinnegan));
 	}
 
 	void changeAction() override
 	{
-		match_char_exp3(HeroEnum::Sasuke, changeAction_Sasuke(),
+		match_char_exp4(HeroEnum::Sasuke, changeAction_Sasuke(),
 						HeroEnum::ImmortalSasuke, changeAction_SasukeImmortal(),
-						HeroEnum::SasukeRinnegan, changeAction_SasukeRinnegan());
+						HeroEnum::SasukeRinnegan, changeAction_SasukeRinnegan(),
+						HeroEnum::ShindenSasuke, {});
 	}
 
 	void resumeAction(float dt) override
 	{
-		match_char_exp3(HeroEnum::Sasuke, resumeAction_Sasuke(dt),
+		match_char_exp4(HeroEnum::Sasuke, resumeAction_Sasuke(dt),
 						HeroEnum::ImmortalSasuke, resumeAction_SasukeImmortal(dt),
-						HeroEnum::SasukeRinnegan, resumeAction_SasukeRinnegan(dt));
+						HeroEnum::SasukeRinnegan, resumeAction_SasukeRinnegan(dt),
+						HeroEnum::ShindenSasuke, CharacterBase::resumeAction(dt));
 	}
 
 	void setActionResume() override
 	{
-		match_char_exp3(HeroEnum::Sasuke, setActionResume_Sasuke(),
+		match_char_exp4(HeroEnum::Sasuke, setActionResume_Sasuke(),
 						HeroEnum::ImmortalSasuke, setActionResume_SasukeImmortal(),
-						HeroEnum::SasukeRinnegan, setActionResume_SasukeRinnegan());
+						HeroEnum::SasukeRinnegan, setActionResume_SasukeRinnegan(),
+						HeroEnum::ShindenSasuke, {});
 	}
 
 	void attack(ABType type) override

@@ -368,6 +368,7 @@
 			<f>SasukeRinnegan_Skill05_26</f>
 			<e type="setSound">Audio/SasukeRinnegan/bcs_skill05.ogg</e>
 			<f>SasukeRinnegan_Skill05_27</f>
+			<e type="setTransform">40</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>

@@ -80,12 +80,9 @@
 #define is_or(var1, var2) else if (name == var1 || name == var2)
 #define is_role(_Role) if (role == _Role)
 
-// TODO: Impl a default AI logic
-class DefaultAI : public Hero
+// Resilient fallback AI logic: inherit from GenericShinobi so no bot ever stands frozen
+class DefaultAI : public GenericShinobi
 {
-	void perform() override
-	{
-	}
 };
 
 class Provider
@@ -142,7 +139,7 @@ public:
 		is("Sakura") 						ptr = new Sakura();
 		is("Sanshouuo") 					ptr = new Sanshouuo();
 		is("Saso") 							ptr = new Saso();
-		else if (name == "ImmortalSasuke" || name == "SasukeImmortal" || name == "SasukeRinnegan") ptr = new Sasuke();
+		else if (name == "ImmortalSasuke" || name == "SasukeImmortal" || name == "SasukeRinnegan" || name == "ShindenSasuke") ptr = new Sasuke();
 		is("Shikamaru") 					ptr = new Shikamaru();
 		is("Shino") 						ptr = new Shino();
 		is("Slug") 							ptr = new Slug();

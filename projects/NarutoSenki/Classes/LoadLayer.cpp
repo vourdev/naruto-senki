@@ -280,6 +280,9 @@ void LoadLayer::perloadCharIMG(const string &name)
 		// SasukeRinnegan is its transform form.
 		KTools::prepareFileOGG(HeroEnum::SasukeRinnegan);
 		toggleCharSheets(HeroEnum::SasukeRinnegan, false);
+		// ShindenSasuke is the 3rd tier transform form (from SasukeRinnegan).
+		KTools::prepareFileOGG(HeroEnum::ShindenSasuke);
+		toggleCharSheets(HeroEnum::ShindenSasuke, false);
 	}
 	else if (name == HeroEnum::Kiba)
 	{
@@ -392,13 +395,15 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 	{
 		removeSprites(mk_ninja_plist("RockLee"));
 	}
-	else if (name == HeroEnum::ImmortalSasuke || name == HeroEnum::SasukeImmortal || name == HeroEnum::SasukeRinnegan)
+	else if (name == HeroEnum::ImmortalSasuke || name == HeroEnum::SasukeImmortal || name == HeroEnum::SasukeRinnegan || name == HeroEnum::ShindenSasuke)
 	{
-		// The unit may still be transformed when the match ends: release both forms.
+		// The unit may still be transformed when the match ends: release all forms.
 		KTools::prepareFileOGG(HeroEnum::ImmortalSasuke, true);
 		KTools::prepareFileOGG(HeroEnum::SasukeRinnegan, true);
+		KTools::prepareFileOGG(HeroEnum::ShindenSasuke, true);
 		toggleCharSheets(HeroEnum::ImmortalSasuke, true);
 		toggleCharSheets(HeroEnum::SasukeRinnegan, true);
+		toggleCharSheets(HeroEnum::ShindenSasuke, true);
 	}
 	else if (name == HeroEnum::Pain)
 	{
