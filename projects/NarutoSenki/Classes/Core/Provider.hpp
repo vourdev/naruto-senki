@@ -99,6 +99,8 @@
 // Guardian
 // Han, Roshi
 #include "Guardian/Guardian.hpp"
+#include "Guardian/Han.hpp"
+#include "Guardian/Roshi.hpp"
 
 // Jutsu
 
@@ -188,7 +190,8 @@ public:
 		is("Tenten") 						ptr = new Tenten();
 		is("Tobirama") 						ptr = new Tobirama();
 		is("Tsunade") 						ptr = new Tsunade();
-		is_or("Roshi", "Han")				ptr = new Guardian();
+		is("Han")							ptr = new Han();
+		is("Roshi")							ptr = new Roshi();
 		is("Sasori") 						ptr = new Sasori();
 		is("Temari") 						ptr = new Temari();
 		is("Fuu") 							ptr = new Fuu();

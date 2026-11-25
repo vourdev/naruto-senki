@@ -1041,10 +1041,12 @@ class Linter:
         self.lint_classes(report)
 
     def lint_classes(self, report: Report):
-        """Every playable unit and transform form has its own C++ class (a form may share its base
-        form's class); the shared GenericShinobi/DefaultAI is only a base, never a unit's class."""
+        """Every playable unit, transform form, and guardian has its own C++ class (a form may
+        share its base form's class); GenericShinobi/DefaultAI/Guardian are only bases."""
         classes = provider_classes()
-        units = {h for h in select_heroes_lua() if h != "None"} | set(transform_map().values())
+        guardian_dir = RESOURCES_DIR / "Unit" / "Guardian"
+        guardians = {d.name for d in guardian_dir.iterdir() if d.is_dir() and (d / f"{d.name}.xml").exists()} if guardian_dir.exists() else set()
+        units = {h for h in select_heroes_lua() if h != "None"} | set(transform_map().values()) | guardians
         for unit in sorted(units):
             found = classes.get(unit)
             if not found:
@@ -1053,12 +1055,16 @@ class Linter:
             allowed = {class_name(u) for u in base_chain(unit)}
             # Provider may pick a clone/summon class by role on other lines (Naruto -> NarutoClone)
             cls = next((c for c in found if c in allowed), sorted(found)[0])
-            if cls in ("GenericShinobi", "DefaultAI"):
+            if cls in ("GenericShinobi", "DefaultAI", "Guardian"):
+                subdir = "Guardian" if unit in guardians else "Shinobi"
                 report.add(unit, "class", "error",
-                           f"uses the shared {cls}; give it Classes/Core/Shinobi/{class_name(unit)}.hpp (derive GenericShinobi)")
+                           f"uses the shared {cls}; give it Classes/Core/{subdir}/{class_name(unit)}.hpp")
             elif cls not in allowed:
                 report.add(unit, "class", "error",
                            f"mapped to {cls}, expected its own class {class_name(unit)} (or its base form's)")
+            elif unit in guardians:
+                if not (CLASSES_DIR / "Core" / "Guardian" / f"{cls}.hpp").exists():
+                    report.add(unit, "class", "error", f"class header Core/Guardian/{cls}.hpp missing")
             elif not any((CLASSES_DIR / "Core" / d / f"{cls}.hpp").exists() for d in ("Shinobi", "Kuchiyose")):
                 report.add(unit, "class", "error", f"class header Core/Shinobi/{cls}.hpp missing")
 
