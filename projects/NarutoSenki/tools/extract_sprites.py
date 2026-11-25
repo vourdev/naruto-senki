@@ -59,34 +59,48 @@ def load_plist_robust(plist_path: Path):
         return plistlib.loads(raw.lstrip(b"\xef\xbb\xbf \t\r\n"))
 
 
+def _floats(s):
+    return [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", str(s))]
+
+
 def normalize_frame(data: dict):
-    """Normalisasi format TexturePacker 0/1/2/3 -> (x,y,w,h, rotated, src_w,src_h, place_x,place_y)."""
+    """Normalisasi format TexturePacker 0/1/2/3 -> (x,y,w,h, rotated, src_w,src_h, place_x,place_y).
+
+    place_x/place_y = top-left of the trimmed rect inside sourceSize, computed EXACTLY like the
+    engine (CCSpriteFrameCache + CCSprite::setDisplayFrame): only `offset` counts. Mod packs ship
+    untrimmed frames whose `sourceColorRect` is {{0,0},{w,h}} while the real pivot lives in
+    `offset`; preferring sourceColorRect dropped that pivot and made skills draw 20-130 px too
+    high (SasukeRinnegan/ShindenSasuke "jump to the top of the screen"). Placement is a float:
+    half pixels are real (odd source/trim sizes) and must survive a repack.
+    """
     if "textureRect" in data:  # format 3
         x, y, w, h = parse_rect_str(data["textureRect"])
         rotated = bool(data.get("textureRotated", False))
         sw, sh = parse_point_str(data.get("spriteSourceSize", f"{{{w},{h}}}"))
-        ox, oy = parse_point_str(data.get("spriteOffset", "{0,0}"))
-        px, py = (sw - w) // 2 + ox, (sh - h) // 2 - oy
+        ox, oy = (_floats(data.get("spriteOffset", "{0,0}")) + [0, 0])[:2]
     elif "frame" in data:  # format 1/2
         x, y, w, h = parse_rect_str(data["frame"])
         rotated = bool(data.get("rotated", False))
         sw, sh = parse_point_str(data.get("sourceSize", f"{{{w},{h}}}"))
-        if "sourceColorRect" in data:
-            px, py, _, _ = parse_rect_str(data["sourceColorRect"])
+        if "offset" in data:
+            ox, oy = (_floats(data["offset"]) + [0, 0])[:2]
+        elif "sourceColorRect" in data:
+            # no offset key: derive it from sourceColorRect (top-left, y down)
+            cx, cy, _, _ = _floats(data["sourceColorRect"])[:4]
+            ox, oy = cx - (sw - w) / 2, (sh - h) / 2 - cy
         else:
-            ox, oy = parse_point_str(data.get("offset", "{0,0}"))
-            px, py = (sw - w) // 2 + ox, (sh - h) // 2 - oy
+            ox = oy = 0.0
     elif "x" in data:  # format 0
         x, y = int(data["x"]), int(data["y"])
         w, h = int(data["width"]), int(data["height"])
         rotated = False
         sw, sh = int(data.get("originalWidth", w)), int(data.get("originalHeight", h))
-        ox, oy = int(data.get("offsetX", 0)), int(data.get("offsetY", 0))
-        px, py = (sw - w) // 2 + ox, (sh - h) // 2 - oy
+        ox, oy = float(data.get("offsetX", 0)), float(data.get("offsetY", 0))
     else:
         return None
     if sw <= 0 or sh <= 0:
         sw, sh = w, h
+    px, py = (sw - w) / 2 + ox, (sh - h) / 2 - oy
     return x, y, w, h, rotated, sw, sh, px, py
 
 
@@ -253,7 +267,7 @@ def slice_plist_atlas(plist_path: Path, image_path: Path, output_dir: Path, stat
 
         if (sw, sh) != cropped.size or px or py:
             canvas = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
-            canvas.paste(cropped, (px, py))
+            canvas.paste(cropped, (int(round(px)), int(round(py))))
             cropped = canvas
         cropped.save(out_file, "PNG")
         count += 1

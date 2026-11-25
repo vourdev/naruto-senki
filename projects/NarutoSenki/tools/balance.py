@@ -135,6 +135,64 @@ def check(hero):
     return bad
 
 
+def _set_attack_value(path, action, value):
+    import re
+    text = open(path, encoding="utf-8").read()
+    i = text.index(f'name="{action}"')
+    j = text.index("</action>", i)
+    seg = text[i:j]
+    m = re.search(r'(<p type="attackValue">)\s*[0-9.]+\s*(</p>)', seg)
+    if not m:
+        return False
+    seg = seg[:m.start()] + f"{m.group(1)}{int(round(value))}{m.group(2)}" + seg[m.end():]
+    open(path, "w", encoding="utf-8").write(text[:i] + seg + text[j:])
+    return True
+
+
+def fit(hero):
+    """Move every out-of-curve skill of `hero` onto its curve target (reported as (skill, before, after)).
+
+    Own hits are retuned through the action's attackValue. When the summons/bullets it spawns carry
+    the damage, only summons owned by the hero (name starts with the hero name) are scaled, so shared
+    engine entities are never touched. Utility skills (< UTILITY_FRAC of the target) are left alone."""
+    changes = []
+    xml = os.path.join(ROOT, "Ninja", hero, hero + ".xml")
+    acts = _actions(_load(xml))
+    stats = hero_stats(hero)
+    for k in SKILLS:
+        t, e = target(hero, k), effective(stats, k)
+        if e < UTILITY_FRAC * t or abs(e - t) <= TOLERANCE * t * 0.5:
+            continue
+        p, ev = acts[k]
+        cd = stats[k]["cd"]
+        raw_target = t * cd / STOCK_CD[k] if k in STOCK_CD and cd > 0 else t
+        hits = sum(1 for typ, _ in ev if typ == "setAttackBox")
+        summons = [x for typ, x in ev if typ in ("setMon", "setBullet", "setDMon")]
+        summon_dmg = sum(summon_damage(x) for x in summons)
+        own_dmg = _num(p.get("attackValue")) * hits
+        if hits and own_dmg >= summon_dmg:
+            new = max(1.0, (raw_target - summon_dmg) / hits)
+            _set_attack_value(xml, k, new)
+        else:
+            owned = [x for x in set(summons) if x.startswith(hero)]
+            if not owned or summon_dmg <= 0:
+                continue
+            factor = max(0.05, (raw_target - own_dmg) / summon_dmg)
+            for name in owned:
+                for folder in ("Mon", "Projectile"):
+                    path = os.path.join(ROOT, folder, name + ".xml")
+                    root = _load(path)
+                    if root is None:
+                        continue
+                    for act, (pp, _) in _actions(root).items():
+                        if "attack" in act.lower() or act.lower() == "skill01":
+                            v = _num(pp.get("attackValue"))
+                            if v:
+                                _set_attack_value(path, act, v * factor)
+        changes.append((k, round(e), round(effective(hero_stats(hero), k))))
+    return changes
+
+
 def main():
     print(f"{'hero':15s} {'curve':17s} {'hp':>5s}  " + "  ".join(f"{k:>17s}" for k in SKILLS))
     for hero, curve in HEROES.items():
@@ -149,4 +207,8 @@ def main():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "--fit":
+        for h in sys.argv[2:]:
+            print(h, fit(h), "remaining:", check(h))
+        sys.exit(0)
     sys.exit(main())

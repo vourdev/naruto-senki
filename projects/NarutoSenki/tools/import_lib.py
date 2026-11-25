@@ -81,6 +81,12 @@ def clean_unit(root: ET.Element, label: str, notes: list[str]):
             ET.SubElement(action, "frame")
             notes.append(f"{label} '{action.get('name')}': added empty <frame>")
         frame = action.find("frame")
+        # <f> written directly under <action> is read by KTools as attribute-less data (skipped):
+        # move it into <frame> where the engine expects it
+        for stray in [c for c in action if c.tag == "f"]:
+            action.remove(stray)
+            frame.append(stray)
+            notes.append(f"{label} '{action.get('name')}': moved stray <f>{stray.text}</f> into <frame>")
         for e in list(frame):
             if e.tag == "f":
                 e.text = strip_png(e.text or "")
@@ -247,7 +253,7 @@ def pack(frames: list[FrameImg], out_dir: Path, stem: str) -> list[Path]:
             oy = f.src_h / 2 - (f.place_y + h / 2)
             out[f.name] = {"frame": f"{{{{{px},{py}}},{{{w},{h}}}}}", "offset": f"{{{ox:g},{oy:g}}}",
                            "rotated": False,
-                           "sourceColorRect": f"{{{{{f.place_x},{f.place_y}}},{{{w},{h}}}}}",
+                           "sourceColorRect": f"{{{{{int(round(f.place_x))},{int(round(f.place_y))}}},{{{w},{h}}}}}",
                            "sourceSize": f"{{{f.src_w},{f.src_h}}}"}
         if idx == 0:
             for f in zero:
@@ -329,10 +335,13 @@ class UnitSpec:
     slot_map: dict[str, str] = field(default_factory=dict)   # dst slot -> "skillNN" | "@Hero:skillNN"
     max_actions: int | None = None
     stats_from: str | None = None
+    append_events: list[tuple[str, str, str]] = field(default_factory=list)  # (action, type, value)
 
 
 class Importer:
-    def __init__(self, src: Path, units: list[UnitSpec], replace=False, res: Path = RES, base: str | None = None):
+    def __init__(self, src: Path, units: list[UnitSpec], replace=False, res: Path = RES, base: str | None = None,
+                 graft_dirs: dict[str, Path] | None = None):
+        self.graft_dirs = graft_dirs or {}
         self.src = src
         self.units = units
         self.replace = replace
@@ -444,6 +453,8 @@ class Importer:
                 for a in list(root)[u.max_actions:]:
                     root.remove(a)
             self._sanitize_stats(root, u, stats_ref.get(u.name))
+            for act_name, etype, value in u.append_events:
+                self._append_event(root, act_name, etype, value)
             idle = list(root)[0].find("data")
             if idle is not None and len(idle):
                 idle[0].text = u.name
@@ -514,6 +525,19 @@ class Importer:
 
     # -- slots / grafts / stats
     def _graft(self, hero: str, slot: str) -> dict:
+        src_dir = self.graft_dirs.get(hero)
+        if src_dir is not None:
+            # clean copy of a unit (e.g. `git show <rev>:...` exported to scratch): read its XML and
+            # every sheet in the folder, so a graft never picks up already-repacked frames
+            root = parse_unit(src_dir / f"{hero}.xml")
+            action = next(a for a in root if a.get("name") == slot)
+            want = set(frames_of(action))
+            frames = {}
+            for pl in sorted(src_dir.glob("*.plist")):
+                for n, f in read_sheet(pl).items():
+                    if n in want and n not in frames:
+                        frames[n] = f
+            return {"action": action, "frames": frames, "slot": slot.replace("skill", "")}
         path = self.res / "Unit" / "Ninja" / hero / f"{hero}.xml"
         root = ET.parse(path).getroot()
         action = next(a for a in root if a.get("name") == slot)
@@ -554,6 +578,24 @@ class Importer:
                 new_root.append(src_a)
                 self.notes.append(f"{u.name} {name}: <- source {spec}")
         return new_root
+
+    def _append_event(self, root, act_name, etype, value):
+        """Add an event at the end of an action (before a trailing reInvincible), e.g. the
+        setTransform that chains a form into the next one (SasukeRinnegan -> ShindenSasuke)."""
+        action = next((a for a in root if a.get("name") == act_name), None)
+        if action is None:
+            raise SystemExit(f"[IMPORT] --append-event: no action '{act_name}'")
+        frame = action.find("frame")
+        if any(e.get("type") == etype and (e.text or "").strip() == value for e in frame.iter("e")):
+            return
+        ev = ET.Element("e", {"type": etype})
+        ev.text = value
+        kids = list(frame)
+        if kids and kids[-1].tag == "e" and (kids[-1].text or "").strip() == "reInvincible":
+            frame.insert(len(kids) - 1, ev)
+        else:
+            frame.append(ev)
+        self.notes.append(f"{act_name}: appended {etype}={value}")
 
     def _stats(self, hero):
         path = self.res / "Unit" / "Ninja" / hero / f"{hero}.xml"
@@ -771,9 +813,17 @@ def main(args) -> int:
     for v in args.max_actions or []:
         name, _, n = v.partition(":")
         by_name[name].max_actions = int(n)
+    for v in getattr(args, "append_event", None) or []:
+        name, act, rest = v.split(":", 2)
+        etype, _, value = rest.partition("=")
+        by_name[name].append_events.append((act, etype, value))
     for v in args.stats_from or []:
         name, _, hero = v.partition(":")
         by_name[name].stats_from = hero
     scratch = Path(args.scratch) if args.scratch else Path("/tmp")
-    imp = Importer(src, units, replace=args.replace, base=args.base)
+    graft_dirs = {}
+    for v in getattr(args, "graft_from", None) or []:
+        hero, _, d = v.partition("=")
+        graft_dirs[hero] = Path(d).expanduser().resolve()
+    imp = Importer(src, units, replace=args.replace, base=args.base, graft_dirs=graft_dirs)
     return imp.run(dry_run=args.dry_run, scratch=scratch)

@@ -9,11 +9,11 @@
 			<key>frame</key>
 			<string>{{1,1},{269,140}}</string>
 			<key>offset</key>
-			<string>{-0.5,-41}</string>
+			<string>{99,-70}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,82},{269,140}}</string>
+			<string>{{100,111},{269,140}}</string>
 			<key>sourceSize</key>
 			<string>{270,222}</string>
 		</dict>
@@ -22,11 +22,11 @@
 			<key>frame</key>
 			<string>{{272,1},{269,140}}</string>
 			<key>offset</key>
-			<string>{-0.5,-41}</string>
+			<string>{99,-70}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,82},{269,140}}</string>
+			<string>{{100,111},{269,140}}</string>
 			<key>sourceSize</key>
 			<string>{270,222}</string>
 		</dict>

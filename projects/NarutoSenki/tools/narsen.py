@@ -461,6 +461,10 @@ def main():
                      help="<NewName>:skill01=@ExistingHero:skill01,skill02=skill01  (graft / move actions)")
     imp.add_argument("--max-actions", action="append", help="<NewName>:13  keep only the first N actions")
     imp.add_argument("--stats-from", action="append", help="<NewName>:<ExistingHero>  replace cheat stats by slot")
+    imp.add_argument("--graft-from", action="append",
+                     help="<Hero>=<dir>: read @Hero grafts from a clean unit folder instead of Resources")
+    imp.add_argument("--append-event", action="append",
+                     help="<Hero>:<action>:<type>=<value>, e.g. SasukeRinnegan:skill05:setTransform=40")
     imp.add_argument("--base", default=None, help="Audio folder owner (default: first unit)")
     imp.add_argument("--replace", action="store_true", help="Allow replacing an existing unit folder")
     imp.add_argument("--dry-run", action="store_true", help="Import, lint, then roll everything back")

@@ -4,460 +4,330 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>ShindenSasuke_Skill01_011</key>
+		<key>ShindenSasuke_Skill01_020</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1830,621},{203,223}}</string>
+			<string>{{1540,1821},{334,221}}</string>
 			<key>offset</key>
-			<string>{-48.5,1}</string>
+			<string>{71.5,-94}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{73,23},{203,223}}</string>
+			<string>{{128,119},{334,221}}</string>
 			<key>sourceSize</key>
 			<string>{446,271}</string>
-		</dict>
-		<key>ShindenSasuke_Skill01_012</key>
-		<dict>
-			<key>frame</key>
-			<string>{{870,884},{249,200}}</string>
-			<key>offset</key>
-			<string>{-40.5,12.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{58,23},{249,200}}</string>
-			<key>sourceSize</key>
-			<string>{446,271}</string>
-		</dict>
-		<key>ShindenSasuke_Skill01_013</key>
-		<dict>
-			<key>frame</key>
-			<string>{{558,1073},{224,200}}</string>
-			<key>offset</key>
-			<string>{-34,12.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{77,23},{224,200}}</string>
-			<key>sourceSize</key>
-			<string>{446,271}</string>
-		</dict>
-		<key>ShindenSasuke_Skill01_017</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1},{409,253}}</string>
-			<key>offset</key>
-			<string>{-9.5,4}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{9,5},{409,253}}</string>
-			<key>sourceSize</key>
-			<string>{446,271}</string>
-		</dict>
-		<key>ShindenSasuke_Skill01_018</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1027,1},{388,247}}</string>
-			<key>offset</key>
-			<string>{0,2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{29,10},{388,247}}</string>
-			<key>sourceSize</key>
-			<string>{446,271}</string>
-		</dict>
-		<key>ShindenSasuke_Skill01_019</key>
-		<dict>
-			<key>frame</key>
-			<string>{{309,336},{385,253}}</string>
-			<key>offset</key>
-			<string>{1.5,6}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{32,3},{385,253}}</string>
-			<key>sourceSize</key>
-			<string>{446,271}</string>
-		</dict>
-		<key>ShindenSasuke_Skill01_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1121,983},{213,177}}</string>
-			<key>offset</key>
-			<string>{9,3}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{58,7},{213,177}}</string>
-			<key>sourceSize</key>
-			<string>{311,197}</string>
-		</dict>
-		<key>ShindenSasuke_Skill01_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{289,1102},{242,183}}</string>
-			<key>offset</key>
-			<string>{19.5,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{54,8},{242,183}}</string>
-			<key>sourceSize</key>
-			<string>{311,197}</string>
 		</dict>
 		<key>ShindenSasuke_Skill01_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1543,621},{285,187}}</string>
+			<string>{{1199,1836},{285,187}}</string>
 			<key>offset</key>
-			<string>{13,-4}</string>
+			<string>{3.5,-45}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{26,9},{285,187}}</string>
+			<string>{{16,50},{285,187}}</string>
 			<key>sourceSize</key>
 			<string>{311,197}</string>
 		</dict>
 		<key>ShindenSasuke_Skill01_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{558,875},{310,196}}</string>
+			<string>{{576,1840},{310,196}}</string>
 			<key>offset</key>
-			<string>{0.5,0.5}</string>
+			<string>{-9,-40.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{1,0},{310,196}}</string>
+			<string>{{-8,41},{310,196}}</string>
 			<key>sourceSize</key>
 			<string>{311,197}</string>
 		</dict>
 		<key>ShindenSasuke_Skill01_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1232,601},{309,188}}</string>
+			<string>{{888,1840},{309,188}}</string>
 			<key>offset</key>
-			<string>{0,-3.5}</string>
+			<string>{-9.5,-44.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{1,8},{309,188}}</string>
+			<string>{{-8,49},{309,188}}</string>
 			<key>sourceSize</key>
 			<string>{311,197}</string>
 		</dict>
-		<key>ShindenSasuke_Skill01_07</key>
+		<key>ShindenSasuke_Skill02_018</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1828,1050},{200,164}}</string>
+			<string>{{1872,345},{174,298}}</string>
 			<key>offset</key>
-			<string>{15.5,-0.5}</string>
+			<string>{-20.5,-49.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{71,17},{200,164}}</string>
+			<string>{{-19,83},{174,298}}</string>
 			<key>sourceSize</key>
-			<string>{311,197}</string>
+			<string>{177,365}</string>
 		</dict>
-		<key>ShindenSasuke_Skill01_08</key>
+		<key>ShindenSasuke_Skill02_020</key>
 		<dict>
 			<key>frame</key>
-			<string>{{784,1086},{200,170}}</string>
+			<string>{{1105,689},{173,345}}</string>
 			<key>offset</key>
-			<string>{15.5,1.5}</string>
+			<string>{-21,-16.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{71,12},{200,170}}</string>
+			<string>{{106,33},{173,345}}</string>
 			<key>sourceSize</key>
-			<string>{311,197}</string>
-		</dict>
-		<key>ShindenSasuke_Skill01_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1126},{214,206}}</string>
-			<key>offset</key>
-			<string>{-49,9.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{67,23},{214,206}}</string>
-			<key>sourceSize</key>
-			<string>{446,271}</string>
-		</dict>
-		<key>ShindenSasuke_Skill02_011</key>
-		<dict>
-			<key>frame</key>
-			<string>{{696,337},{299,286}}</string>
-			<key>offset</key>
-			<string>{-1.5,-14.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{44,41},{299,286}}</string>
-			<key>sourceSize</key>
-			<string>{390,339}</string>
-		</dict>
-		<key>ShindenSasuke_Skill02_012</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1720,846},{191,202}}</string>
-			<key>offset</key>
-			<string>{-0.5,-27.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{99,96},{191,202}}</string>
-			<key>sourceSize</key>
-			<string>{390,339}</string>
+			<string>{427,378}</string>
 		</dict>
 		<key>ShindenSasuke_Skill02_026</key>
 		<dict>
 			<key>frame</key>
-			<string>{{997,530},{233,352}}</string>
+			<string>{{1792,687},{233,352}}</string>
 			<key>offset</key>
-			<string>{-221,38}</string>
+			<string>{-34,-38}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{233,352}}</string>
+			<string>{{187,76},{233,352}}</string>
 			<key>sourceSize</key>
 			<string>{675,428}</string>
 		</dict>
-		<key>ShindenSasuke_Skill02_04</key>
+		<key>ShindenSasuke_Skill02_029</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1501,810},{217,200}}</string>
+			<string>{{1,1084},{595,324}}</string>
 			<key>offset</key>
-			<string>{-0.5,-12.5}</string>
+			<string>{227,-127}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{86,82},{217,200}}</string>
+			<string>{{267,179},{595,324}}</string>
 			<key>sourceSize</key>
-			<string>{390,339}</string>
+			<string>{675,428}</string>
 		</dict>
-		<key>ShindenSasuke_Skill02_05</key>
+		<key>ShindenSasuke_Skill02_031</key>
 		<dict>
 			<key>frame</key>
-			<string>{{610,625},{255,248}}</string>
+			<string>{{1,1410},{591,307}}</string>
 			<key>offset</key>
-			<string>{-0.5,-17.5}</string>
+			<string>{229,-135.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{67,63},{255,248}}</string>
+			<string>{{271,196},{591,307}}</string>
 			<key>sourceSize</key>
-			<string>{390,339}</string>
+			<string>{675,428}</string>
 		</dict>
-		<key>ShindenSasuke_Skill02_06</key>
+		<key>ShindenSasuke_Skill04_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1027,250},{319,278}}</string>
+			<string>{{1070,1462},{468,372}}</string>
 			<key>offset</key>
-			<string>{-1.5,0.5}</string>
+			<string>{216,-12.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{34,30},{319,278}}</string>
+			<string>{{244,24},{468,372}}</string>
 			<key>sourceSize</key>
-			<string>{390,339}</string>
+			<string>{523,395}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_010</key>
+		<key>ShindenSasuke_Skill04_010</key>
 		<dict>
 			<key>frame</key>
-			<string>{{306,591},{302,257}}</string>
+			<string>{{576,689},{495,392}}</string>
 			<key>offset</key>
-			<string>{-3.5,-38}</string>
+			<string>{225.5,-2.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,79},{302,257}}</string>
+			<string>{{240,4},{495,392}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{523,395}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_011</key>
+		<key>ShindenSasuke_Skill04_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1348,320},{304,279}}</string>
+			<string>{{1575,1084},{462,365}}</string>
 			<key>offset</key>
-			<string>{-2.5,-29}</string>
+			<string>{213,-15}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,59},{304,279}}</string>
+			<string>{{244,30},{462,365}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{523,395}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_012</key>
+		<key>ShindenSasuke_Skill04_026</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1721,319},{301,300}}</string>
+			<string>{{1,1},{646,374}}</string>
 			<key>offset</key>
-			<string>{-4,-16.5}</string>
+			<string>{204,-138}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,36},{301,300}}</string>
+			<string>{{204,182},{646,374}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{646,462}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_013</key>
+		<key>ShindenSasuke_Skill04_027</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,589},{303,320}}</string>
+			<string>{{1297,345},{573,340}}</string>
 			<key>offset</key>
-			<string>{-3,-5.5}</string>
+			<string>{240.5,-155}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,15},{303,320}}</string>
+			<string>{{277,216},{573,340}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{646,462}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_015</key>
+		<key>ShindenSasuke_Skill04_028</key>
 		<dict>
 			<key>frame</key>
-			<string>{{412,1},{309,333}}</string>
+			<string>{{649,1},{646,342}}</string>
 			<key>offset</key>
-			<string>{0,-2}</string>
+			<string>{204,-154}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,5},{309,333}}</string>
+			<string>{{204,214},{646,342}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{646,462}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_017</key>
+		<key>ShindenSasuke_Skill04_029</key>
 		<dict>
 			<key>frame</key>
-			<string>{{723,1},{302,334}}</string>
+			<string>{{1297,1},{646,342}}</string>
 			<key>offset</key>
-			<string>{-3.5,-0.5}</string>
+			<string>{204,-154}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,3},{302,334}}</string>
+			<string>{{204,214},{646,342}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{646,462}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_018</key>
+		<key>ShindenSasuke_Skill04_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1417,1},{302,317}}</string>
+			<string>{{594,1462},{474,376}}</string>
 			<key>offset</key>
-			<string>{-3.5,-6}</string>
+			<string>{219,-9.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,17},{302,317}}</string>
+			<string>{{244,19},{474,376}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{523,395}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_019</key>
+		<key>ShindenSasuke_Skill04_030</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1721,1},{295,316}}</string>
+			<string>{{1,377},{573,342}}</string>
 			<key>offset</key>
-			<string>{-7,-4.5}</string>
+			<string>{240.5,-154}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,16},{295,316}}</string>
+			<string>{{277,214},{573,342}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{646,462}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_02</key>
+		<key>ShindenSasuke_Skill04_031</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1336,1148},{144,127}}</string>
+			<string>{{649,345},{646,342}}</string>
 			<key>offset</key>
-			<string>{-89.5,-85}</string>
+			<string>{204,-154}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,191},{144,127}}</string>
+			<string>{{204,214},{646,342}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{646,462}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_020</key>
+		<key>ShindenSasuke_Skill04_032</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,256},{306,331}}</string>
+			<string>{{1,721},{573,309}}</string>
 			<key>offset</key>
-			<string>{-1.5,-1}</string>
+			<string>{240.5,-170.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,5},{306,331}}</string>
+			<string>{{277,247},{573,309}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{646,462}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_05</key>
+		<key>ShindenSasuke_Skill04_033</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1336,1012},{246,134}}</string>
+			<string>{{1,1719},{573,302}}</string>
 			<key>offset</key>
-			<string>{-33.5,-82.5}</string>
+			<string>{240.5,-174}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{5,185},{246,134}}</string>
+			<string>{{277,254},{573,302}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{646,462}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_06</key>
+		<key>ShindenSasuke_Skill04_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1584,1050},{242,136}}</string>
+			<string>{{1540,1456},{477,363}}</string>
 			<key>offset</key>
-			<string>{-35.5,-83.5}</string>
+			<string>{190.5,-16}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{5,185},{242,136}}</string>
+			<string>{{214,32},{477,363}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{523,395}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_08</key>
+		<key>ShindenSasuke_Skill04_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1232,791},{267,190}}</string>
+			<string>{{1105,1084},{468,370}}</string>
 			<key>offset</key>
-			<string>{-24,-67.5}</string>
+			<string>{216,-12.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{4,142},{267,190}}</string>
+			<string>{{244,25},{468,370}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{523,395}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_09</key>
+		<key>ShindenSasuke_Skill04_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,911},{286,213}}</string>
+			<string>{{598,1083},{505,377}}</string>
 			<key>offset</key>
-			<string>{-11.5,-55}</string>
+			<string>{204.5,-9}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,118},{286,213}}</string>
+			<string>{{214,18},{505,377}}</string>
 			<key>sourceSize</key>
-			<string>{323,339}</string>
+			<string>{523,395}</string>
 		</dict>
-		<key>v</key>
+		<key>ShindenSasuke_Skill04_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{306,850},{250,250}}</string>
+			<string>{{1297,687},{493,395}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{228.5,-1}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{250,250}}</string>
+			<string>{{244,1},{493,395}}</string>
 			<key>sourceSize</key>
-			<string>{250,250}</string>
+			<string>{523,395}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -467,7 +337,7 @@
 		<key>realTextureFileName</key>
 		<string>ShindenSasuke_2.png</string>
 		<key>size</key>
-		<string>{2035,1334}</string>
+		<string>{2048,2044}</string>
 		<key>textureFileName</key>
 		<string>ShindenSasuke_2.png</string>
 	</dict>
