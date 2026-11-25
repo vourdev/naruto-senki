@@ -92,7 +92,6 @@ namespace HeroEnum
 	mk_const(SasukeImmortal);
 	mk_const(MadaraUchiha);
 	mk_const(MadaraSixPaths);
-	mk_const(MadaraMusou);
 
 	// Custom Shinobi from NS PACK V2
 	mk_const(Yagura);

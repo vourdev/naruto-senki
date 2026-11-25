@@ -20,7 +20,7 @@ function SelectLayer:init()
     end
     self.enableHardCore = false
 
-    self.pageNum = 4
+    self.pageNum = (ns.RosterPages and #ns.RosterPages) or 5
     self._isStartingGame = false
     self._pickStack = {} -- confirmed select buttons in pick order (player, com1, com2, com3), for undo
 
@@ -143,17 +143,26 @@ function SelectLayer:init()
     local leftBound = math.min(220, math.max(175, rightBound - gridWidth - 28))
     local gridStartX = leftBound + math.max(0, (rightBound - leftBound - gridWidth) / 2)
 
-    local rowPitch = 69
+    local rowPitch = 73
     local gridHeight = 2 * rowPitch + 65
-    local bottomBound = 54
-    local topBound = height - 30
-    local gridBottomY = bottomBound + (topBound - bottomBound - gridHeight) / 2
+    local bottomBound = 48
+    local topBound = height - 32
+    local gridBottomY = bottomBound + (topBound - bottomBound - gridHeight) / 2 - 4
     local row0Y = gridBottomY + 2 * rowPitch
+
+    -- Page category title centered in the top bar over the roster grid
+    local initialTitle = (ns.RosterPages and ns.RosterPages[1] and ns.RosterPages[1].title) or ''
+    local pageTitleLabel = CCLabelBMFont:create(initialTitle, 'Fonts/1.fnt')
+    pageTitleLabel:setAnchorPoint(0.5, 0.5)
+    pageTitleLabel:setScale(0.36)
+    pageTitleLabel:setPosition(gridStartX + gridWidth / 2, height - 12)
+    self:addChild(pageTitleLabel, 5)
+    self._pageTitleLabel = pageTitleLabel
 
     -- All pages sit side by side on one horizontal strip inside a clipping window around the grid.
     -- Dragging the strip shows the neighbouring page sliding in; releasing snaps to the nearest page.
     self.pageSpacing = gridWidth + 60
-    self._gridRect = {x = gridStartX - 8, y = gridBottomY - 6, w = gridWidth + 16, h = gridHeight + 12}
+    self._gridRect = {x = gridStartX - 8, y = gridBottomY - 6, w = gridWidth + 16, h = gridHeight + 22}
     local clipper = CCClippingNode:create()
     local stencil = CCLayerColor:create(ccc4(255, 255, 255, 255), self._gridRect.w, self._gridRect.h)
     stencil:setPosition(self._gridRect.x, self._gridRect.y)
@@ -195,22 +204,58 @@ function SelectLayer:init()
         selectButtons[#selectButtons + 1] = select_btn
     end
 
+    -- Section category labels per page (Team 7, Team Guy, Akatsuki, Underrated/Rare, Extra, etc.)
+    if ns.RosterPages then
+        for pIdx, pageMeta in ipairs(ns.RosterPages) do
+            local pageLayer = self.pageLayers[pIdx]
+            if pageLayer and pageMeta.sections then
+                for _, sec in ipairs(pageMeta.sections) do
+                    local startCol = sec.col or 0
+                    local endCol = startCol + (sec.cols or 4) - 1
+                    local x0 = gridStartX + startCol * 27 + toint(startCol / 4) * 8
+                    local x1 = gridStartX + endCol * 27 + toint(endCol / 4) * 8 + 35
+                    local secW = math.max(35, x1 - x0)
+                    local secY = row0Y - (rowPitch * (sec.row or 0)) + 65 + 1
+
+                    local accent = CCLayerColor:create(
+                        pageMeta.isExtra and ccc4(230, 178, 56, 170) or ccc4(255, 220, 140, 110),
+                        secW, 1)
+                    accent:setPosition(x0, secY)
+                    pageLayer:addChild(accent, 4)
+
+                    local lbl = CCLabelTTF:create(sec.label or '', 'Arial', 14)
+                    lbl:setScale(0.5)
+                    lbl:setAnchorPoint(0, 0)
+                    lbl:setColor(pageMeta.isExtra and ccc3(255, 222, 120) or ccc3(248, 236, 200))
+
+                    local pillW = math.min(secW, lbl:getContentSize().width * 0.5 + 6)
+                    local pill = CCLayerColor:create(ccc4(18, 6, 6, 185), pillW, 9)
+                    pill:setPosition(x0, secY + 1)
+                    pageLayer:addChild(pill, 4)
+
+                    lbl:setPosition(x0 + 3, secY + 1)
+                    pageLayer:addChild(lbl, 5)
+                end
+            end
+        end
+    end
+
     -- Page tabs 1..N under the grid
     for i = 1, self.pageNum do
         local p = i
-        local offName = (i == 4) and '#page_extra_off.png' or ('#page' .. i .. '_off.png')
-        local onName = (i == 4) and '#page_extra_on.png' or ('#page' .. i .. '_on.png')
+        local offName = (i == self.pageNum) and '#page_extra_off.png' or ('#page' .. i .. '_off.png')
+        local onName = (i == self.pageNum) and '#page_extra_on.png' or ('#page' .. i .. '_on.png')
         local pageBtn = ui.newImageMenuItem({
             image = offName,
             imageSelected = onName,
             listener = function() self:onPageButtonClick(p) end
         })
-        pageBtn:setScale(0.8)
+        pageBtn:setScale(0.78)
         self.pageButtons[i] = pageBtn
     end
     local pageMenu = ui.newMenu(self.pageButtons)
     pageMenu:alignItemsHorizontallyWithPadding(4)
-    pageMenu:setPosition(gridStartX + gridWidth / 2, gridBottomY - 20)
+    pageMenu:setPosition(gridStartX + gridWidth / 2, gridBottomY - 22)
     self:addChild(pageMenu, 10)
 
     local swipeLayer = CCLayer:create()
@@ -306,14 +351,6 @@ function SelectLayer:init()
     menu:setAnchorPoint(0, 0)
     menu:setPosition(width - 42, 38)
     self:addChild(menu, 10)
-
-    -- Musou is MadaraMusou's mode: skip character picking and go straight to stage select.
-    if self.isMusouMode then
-        self.selectHero = 'MadaraMusou'
-        self._playerSelect = 'MadaraMusou'
-        self:setSelectHero('MadaraMusou')
-        self:showMapSelect()
-    end
 
     if save.isBGM() then audio.playMusic(ns.music.SELECT_MUSIC, true) end
 end
@@ -441,6 +478,10 @@ function SelectLayer:showPage(index, animated)
 
     for i, pageBtn in ipairs(self.pageButtons) do
         if i == index then pageBtn:selected() else pageBtn:unselected() end
+    end
+
+    if self._pageTitleLabel and ns.RosterPages and ns.RosterPages[index] then
+        self._pageTitleLabel:setString(ns.RosterPages[index].title or '')
     end
 
     local target = CCPoint(-(index - 1) * self.pageSpacing, 0)

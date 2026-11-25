@@ -52,7 +52,7 @@ end
 
 function tools.registerCustomHeroUISprites()
     -- Keep in sync with CharacterRegistry::getCustomHeroes() (C++)
-    local heroes = {'YugitoEdo', 'MadaraUchiha', 'MadaraSixPaths', 'MadaraMusou', 'SasukeRinnegan', 'ETMadara', 'Yagura', 'Toneri', 'ObitoUnmask', 'MinatoEdoKcm',
+    local heroes = {'YugitoEdo', 'MadaraUchiha', 'MadaraSixPaths', 'SasukeRinnegan', 'ETMadara', 'Yagura', 'Toneri', 'ObitoUnmask', 'MinatoEdoKcm',
                     'Anko', 'Kabuto', 'Kurenai', 'Hashirama', 'SageHashirama', 'Ay', 'Mei', 'Onoki',
                     'Utakata', 'Ashura', 'Mifune', 'Izuna', 'Kaguya', 'Hagoromo', 'Juzo',
                     'Shisui', 'Zabuza', 'Menma', 'Dankato', 'Genma',

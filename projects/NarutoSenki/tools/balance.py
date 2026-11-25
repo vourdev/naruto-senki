@@ -60,7 +60,7 @@ NOT_ON_CURVE = frozenset([
     "DanzoAwakened", "Darui", "Deidara", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
     "Hidan", "Hinata", "Hiruzen", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Itachi", "Izuna",
     "Jiraiya", "Jirobo", "Jugo", "Juzo", "Kaguya", "Kakashi", "Kakuzu", "Kankuro", "Karin", "Kiba",
-    "Kidomaru", "Kimimaro", "Kisame", "Konan", "Kushimaru", "Lee", "MadaraMusou", "Menma", "Mifune",
+    "Kidomaru", "Kimimaro", "Kisame", "Konan", "Kushimaru", "Lee", "Menma", "Mifune",
     "Minato", "MinatoHokage", "Mizuki", "Motoi", "Nagato", "Naruto", "Neji", "Omoi", "Orochimaru",
     "Pain", "Raido", "RikudoNaruto", "RockLee", "SageJiraiya", "SageNaruto", "Sai", "Sakon&Ukon",
     "Sakura", "Sasori", "Shikamaru", "Shino", "Shisui", "Suigetsu", "Tayuya", "Temari", "Tenten",

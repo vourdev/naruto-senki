@@ -136,7 +136,6 @@ public:
 			{"MadaraUchiha", true},
 			{"MadaraSixPaths", false},
 			{"ETMadara", false},
-			{"MadaraMusou", true},
 			{"Yagura", true},
 			{"ObitoUnmask", true}, // replaced Tobi on the roster; transforms into ObitoRikudou (skill05)
 			{"ObitoRikudou", false}, // imported Rikudou form (narsen import)

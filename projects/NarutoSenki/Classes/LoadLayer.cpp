@@ -259,13 +259,6 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		addSprites(mk_kuchiyose_plist("DogWall"));
 	}
-	else if (name == HeroEnum::MadaraMusou)
-	{
-		// Susanoo wave projectile plus the seven Tengai Shinsei summon sheets.
-		addSprites("Unit/Ninja/MadaraMusou/MadaraMusou1.plist");
-		for (int i = 1; i <= 7; ++i)
-			addSprites(format("Unit/Ninja/MadaraMusou/TengaiShinsei{}.plist", i));
-	}
 	else if (name == HeroEnum::Deidara)
 	{
 		addSprites(mk_kuchiyose_plist("Centipede"));

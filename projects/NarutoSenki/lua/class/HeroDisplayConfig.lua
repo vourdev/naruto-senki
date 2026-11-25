@@ -135,7 +135,6 @@ HeroDisplayConfig.Entries = {
     Raido          = { kanji = '并足雷同',   name = 'NAMIASHI RAIDO' },
     Motoi          = { kanji = '基',         name = 'MOTOI' },
     Ibiki          = { kanji = '森乃伊比喜', name = 'MORINO IBIKI' },
-    MadaraMusou    = { kanji = '宇智波斑',   name = 'MADARA MUSOU' },
     ShindenSasuke  = { kanji = '宇智波佐助', name = 'SHINDEN SASUKE' },
     Dummy          = { kanji = '木桩傀儡',   name = 'DUMMY' },
 }

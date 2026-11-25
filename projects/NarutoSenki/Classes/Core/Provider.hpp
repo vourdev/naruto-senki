@@ -38,7 +38,6 @@
 #include "Shinobi/Shino.hpp"
 #include "Shinobi/Suigetsu.hpp"
 #include "Shinobi/Tenten.hpp"
-#include "Shinobi/MadaraMusou.hpp"
 #include "Shinobi/Anko.hpp"
 #include "Shinobi/Kabuto.hpp"
 #include "Shinobi/Kurenai.hpp"
@@ -197,7 +196,6 @@ public:
 		is("Fuu") 							ptr = new Fuu();
 		is("Shizune") 						ptr = new Sakura();
 		is("Rin") 							ptr = new Sakura();
-		is("MadaraMusou") 					ptr = new MadaraMusou();
 		is("YugitoEdo") 					ptr = new YugitoEdo();
 		// v1.27 server characters
 		is("Anko")							ptr = new Anko();

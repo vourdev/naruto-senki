@@ -179,6 +179,7 @@ public:
 	CREATE_FUNC(GameLayer);
 	static bool checkHasAnyMovement();
 	static int getMapCount();
+	static void computeCameraBounds(const GameLayer *layer, float &minX, float &maxX, float &minY, float &maxY);
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_LINUX || CC_TARGET_PLATFORM == CC_PLATFORM_WIN32)
 	static void keyEventHandle(GLFWwindow *window, int key, int scancode, int action, int modes);
@@ -192,8 +193,10 @@ private:
 
 	Vec2 _cameraPanOffset = Vec2(0, 0);
 	Vec2 _lastPanTouch = Vec2(0, 0);
+	Vec2 _panStartTouch = Vec2(0, 0);
+	bool _hasPanTouch = false;
+	int _panTouchId = -1;
 	bool _isCameraPanning = false;
-	float _cameraPanResetTimer = 0.0f;
 
 	void ccTouchesBegan(CCSet *pTouches, CCEvent *pEvent);
 	void ccTouchesMoved(CCSet *pTouches, CCEvent *pEvent);

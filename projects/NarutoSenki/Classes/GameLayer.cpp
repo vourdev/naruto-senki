@@ -101,27 +101,49 @@ void BattleRuntimeSystem::updateViewPoint(GameLayer *layer) const
 
 	if (!layer->ougisChar)
 	{
-		playerPoint.x += layer->_cameraPanOffset.x;
+		playerPoint = playerPoint + layer->_cameraPanOffset;
 	}
 
-	int x = MAX(playerPoint.x, winSize.width / 2);
-	int y = MAX(playerPoint.y, winSize.width / 2);
+	float minX = 0.0f, maxX = 0.0f, minY = 0.0f, maxY = 0.0f;
+	GameLayer::computeCameraBounds(layer, minX, maxX, minY, maxY);
+	float x = clampf(playerPoint.x, minX, maxX);
+	float y = clampf(playerPoint.y, minY, maxY);
+	layer->setPosition(Vec2(winSize.width * 0.5f - x, winSize.height * 0.5f - y));
+}
+
+void GameLayer::computeCameraBounds(const GameLayer *layer, float &minX, float &maxX, float &minY, float &maxY)
+{
+	float mapW = (layer && layer->currentMap)
+					 ? layer->currentMap->getMapSize().width * layer->currentMap->getTileSize().width
+					 : winSize.width;
+	float mapH = (layer && layer->currentMap)
+					 ? layer->currentMap->getMapSize().height * layer->currentMap->getTileSize().height
+					 : winSize.height;
+
 	extern GameMode s_GameMode;
 	if (s_GameMode == GameMode::Training)
 	{
-		float minX = 960.0f + winSize.width / 2;
-		float maxX = 2112.0f - winSize.width / 2;
-		if (minX <= maxX)
-			x = clampf(playerPoint.x, minX, maxX);
+		float trainMin = 960.0f + winSize.width * 0.5f;
+		float trainMax = 2112.0f - winSize.width * 0.5f;
+		if (trainMin <= trainMax)
+		{
+			minX = trainMin;
+			maxX = trainMax;
+		}
 		else
-			x = 1536.0f;
+		{
+			minX = 1536.0f;
+			maxX = 1536.0f;
+		}
 	}
 	else
 	{
-		x = MIN(x, (layer->currentMap->getMapSize().width * layer->currentMap->getTileSize().width) - winSize.width / 2);
+		minX = winSize.width * 0.5f;
+		maxX = MAX(minX, mapW - winSize.width * 0.5f);
 	}
-	y = MIN(y, (layer->currentMap->getMapSize().height * layer->currentMap->getTileSize().height) - winSize.height / 2);
-	layer->setPosition(Vec2(winSize.width / 2, y) - Vec2(x, y));
+
+	minY = winSize.height * 0.5f;
+	maxY = MAX(minY, mapH - winSize.height * 0.5f);
 }
 
 void SpawnSystem::initMatchUnits(GameLayer *layer) const
@@ -191,6 +213,7 @@ GameLayer::~GameLayer()
 
 bool GameLayer::init()
 {
+	RETURN_FALSE_IF(!Layer::init());
 	Texture2D::setDefaultAlphaPixelFormat(kCCTexture2DPixelFormat_RGBA8888);
 	setTouchEnabled(true);
 
@@ -202,7 +225,7 @@ bool GameLayer::init()
 	is4V4Mode = gd.use4v4SpawnLayout;
 	playerGroup = gd.playerGroup;
 
-	return Layer::init();
+	return true;
 }
 
 void GameLayer::onEnter()
@@ -615,20 +638,47 @@ void GameLayer::updateGameTime(float dt)
 	_battleRuntimeSystem->updateGameTime(this);
 }
 
+static bool isHudOverlayTouch(const Vec2 &loc)
+{
+	// Status bar / avatar / gear menu (top-left) and minimap / score / auto toggle (top-right)
+	if (loc.x <= 125.0f && loc.y >= winSize.height - 95.0f)
+		return true;
+	if (loc.x >= winSize.width - 170.0f && loc.y >= winSize.height - 65.0f)
+		return true;
+	return false;
+}
+
+static Touch *findPanTouch(CCSet *pTouches, int panTouchId)
+{
+	if (!pTouches || pTouches->count() == 0)
+		return nullptr;
+	for (auto it = pTouches->begin(); it != pTouches->end(); ++it)
+	{
+		auto t = static_cast<Touch *>(*it);
+		if (t && t->getID() == panTouchId)
+			return t;
+	}
+	return pTouches->count() == 1 ? static_cast<Touch *>(pTouches->anyObject()) : nullptr;
+}
+
 void GameLayer::updateViewPoint(float dt)
 {
-	if (!_isCameraPanning && _cameraPanOffset.x != 0.0f)
+	if (ougisChar || _isPause || _isGear)
 	{
-		if (_cameraPanResetTimer > 0.0f)
-		{
-			_cameraPanResetTimer -= dt;
-		}
-		else
-		{
-			_cameraPanOffset.x *= 0.85f;
-			if (fabsf(_cameraPanOffset.x) < 1.5f)
-				_cameraPanOffset.x = 0.0f;
-		}
+		_isCameraPanning = false;
+		_hasPanTouch = false;
+		_panTouchId = -1;
+		if (ougisChar)
+			_cameraPanOffset = Vec2(0, 0);
+	}
+	else if (!_isCameraPanning && (_cameraPanOffset.x != 0.0f || _cameraPanOffset.y != 0.0f))
+	{
+		const float safeDt = clampf(dt, 0.0f, 0.05f);
+		const float decay = expf(-9.5f * safeDt);
+		_cameraPanOffset.x *= decay;
+		_cameraPanOffset.y *= decay;
+		if (_cameraPanOffset.getLengthSq() < 1.0f)
+			_cameraPanOffset = Vec2(0, 0);
 	}
 
 	_battleRuntimeSystem->updateViewPoint(this);
@@ -650,48 +700,71 @@ void GameLayer::updateViewPoint(float dt)
 
 void GameLayer::ccTouchesBegan(CCSet *pTouches, CCEvent *pEvent)
 {
-	if (!_isStarted || _isPause || _isGear || ougisChar || !pTouches || pTouches->count() == 0)
+	if (!_isStarted || _isPause || _isGear || ougisChar || _hasPanTouch || !pTouches || pTouches->count() == 0)
 		return;
-	auto touch = static_cast<Touch *>(pTouches->anyObject());
-	if (touch)
+	for (auto it = pTouches->begin(); it != pTouches->end(); ++it)
 	{
-		_lastPanTouch = touch->getLocation();
-		_isCameraPanning = true;
-		_cameraPanResetTimer = 4.0f;
+		auto touch = static_cast<Touch *>(*it);
+		if (!touch)
+			continue;
+		Vec2 loc = touch->getLocation();
+		if (isHudOverlayTouch(loc))
+			continue;
+		_panStartTouch = loc;
+		_lastPanTouch = loc;
+		_panTouchId = touch->getID();
+		_hasPanTouch = true;
+		_isCameraPanning = false;
+		break;
 	}
 }
 
 void GameLayer::ccTouchesMoved(CCSet *pTouches, CCEvent *pEvent)
 {
-	if (!_isCameraPanning || !_isStarted || _isPause || _isGear || ougisChar || !currentMap || !currentPlayer || !pTouches || pTouches->count() == 0)
+	if (!_hasPanTouch || !_isStarted || _isPause || _isGear || ougisChar || !currentMap || !currentPlayer || !pTouches || pTouches->count() == 0)
 		return;
-	auto touch = static_cast<Touch *>(pTouches->anyObject());
+	auto touch = findPanTouch(pTouches, _panTouchId);
 	if (!touch)
 		return;
 
 	Vec2 loc = touch->getLocation();
-	float dx = loc.x - _lastPanTouch.x;
+	if (!_isCameraPanning)
+	{
+		if ((loc - _panStartTouch).getLength() < 6.0f)
+			return;
+		_isCameraPanning = true;
+		_lastPanTouch = loc;
+		return;
+	}
+
+	Vec2 delta = loc - _lastPanTouch;
 	_lastPanTouch = loc;
 
-	float basePosX = controlChar ? controlChar->getPositionX() : currentPlayer->getPositionX();
-	float mapWidth = currentMap->getMapSize().width * currentMap->getTileSize().width;
-	float minX = winSize.width * 0.5f;
-	float maxX = MAX(minX, mapWidth - winSize.width * 0.5f);
+	Vec2 basePos = controlChar ? controlChar->getPosition() : currentPlayer->getPosition();
+	float minX = 0.0f, maxX = 0.0f, minY = 0.0f, maxY = 0.0f;
+	computeCameraBounds(this, minX, maxX, minY, maxY);
 
-	float targetX = basePosX + _cameraPanOffset.x - dx * 1.35f;
-	targetX = MAX(minX, MIN(maxX, targetX));
-	_cameraPanOffset.x = targetX - basePosX;
-	_cameraPanResetTimer = 4.0f;
+	Vec2 target = basePos + _cameraPanOffset - delta * 1.25f;
+	target.x = clampf(target.x, minX, maxX);
+	target.y = clampf(target.y, minY, maxY);
+	_cameraPanOffset = target - basePos;
 }
 
 void GameLayer::ccTouchesEnded(CCSet *pTouches, CCEvent *pEvent)
 {
-	_isCameraPanning = false;
+	if (!_hasPanTouch)
+		return;
+	if (!pTouches || pTouches->count() == 0 || findPanTouch(pTouches, _panTouchId))
+	{
+		_isCameraPanning = false;
+		_hasPanTouch = false;
+		_panTouchId = -1;
+	}
 }
 
 void GameLayer::ccTouchesCancelled(CCSet *pTouches, CCEvent *pEvent)
 {
-	_isCameraPanning = false;
+	ccTouchesEnded(pTouches, pEvent);
 }
 
 void GameLayer::setTowerState(int charId)
@@ -908,8 +981,6 @@ void GameLayer::JoyStickUpdate(Vec2 direction)
 		return;
 	if (!ougisChar)
 	{
-		_cameraPanOffset = Vec2(0, 0);
-		_isCameraPanning = false;
 		// CCLOG("x:%f,y:%f",direction.x,direction.y);
 		currentPlayer->walk(direction);
 	}

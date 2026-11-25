@@ -2,7 +2,7 @@
 #include "GameMode/IGameModeHandler.hpp"
 
 // Musou: one player versus endless waves of respawning enemies.
-// The player is locked to MadaraMusou by SelectLayer, enemies keep coming
+// Players pick any hero in SelectLayer; enemies keep coming
 // until the player dies; there is no tower or flog objective.
 class ModeMusou : public IGameModeHandler
 {
@@ -37,10 +37,10 @@ public:
 
 		const char *playerHero = (selectLayer && selectLayer->_playerSelect)
 									 ? selectLayer->_playerSelect
-									 : HeroEnum::MadaraMusou;
+									 : HeroEnum::MadaraUchiha;
 		addHero(playerHero, Role::Player, playerGroup);
 
-		vector<string> excluded = {HeroEnum::MadaraMusou};
+		vector<string> excluded = {playerHero};
 		for (int i = 0; i < 3; ++i)
 			addHero(getRandomHeroExceptAll(excluded, HeroEnum::ImmortalSasuke), Role::Com, Group::Akatsuki);
 	}

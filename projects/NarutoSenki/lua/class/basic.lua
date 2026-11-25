@@ -1,5 +1,5 @@
 --[[--
-	Basic Types
+	Basic Types & Centralized Roster Layout
 ]]
 
 Team = {
@@ -9,36 +9,99 @@ Team = {
 
 local _None = 'None'
 
+-- 5 pages x 24 slots (3 rows x 8 cols: left 4 + right 4).
+-- Empty slots use 'None' and display the '?' card (None_select.png).
 ns.CharactersLayout = {
-    -- Page One: Konoha Shinobi (24 slots: 3 rows x 8 cols = 6 teams of 4)
-    -- Row 1: Team 7 (Kakashi) & Team Guy
+    -- Page 1: Konoha Shinobi (24)
+    -- Row 1: Team 7 (4-col) & Team Guy (4-col)
     'NarutoKuramaLink', 'Sakura',   'Sai',          'Kakashi',      'Lee',          'Neji',         'Tenten',       'Guy',
-    -- Row 2: Team Asuma (10) & Team Kurenai (8)
+    -- Row 2: Team 10 (4-col) & Team 8 (4-col)
     'Shikamaru',    'Ino',          'Choji',        'Asuma',        'Kiba',         'Hinata',       'Shino',        'Kurenai',
-    -- Row 3: Hokage & Legendary Sannin
+    -- Row 3: Hokage (4-col) & Sannin (4-col)
     'Hashirama',    'Tobirama',     'Hiruzen',      'Minato',       'Jiraiya',      'Tsunade',      'Orochimaru',   'Kabuto',
 
-    -- Page Two: Sand, Sound / Taka & Akatsuki (24 slots: 3 rows x 8 cols)
-    -- Row 1: Sunagakure & Team Taka/Hebi
-    'Gaara',        'Kankuro',      'Temari',       'Chiyo',        'ImmortalSasuke', 'Suigetsu',     'Karin',        'Jugo',
-    -- Row 2: Akatsuki Duos
+    -- Page 2: Akatsuki (2 rows), Sunagakure & Team Taka (19 + 5 '?')
+    -- Row 1: Akatsuki Duos
     'Itachi',       'Kisame',       'Deidara',      'Sasori',       'Kakuzu',       'Hidan',        'Konan',        'Pain',
-    -- Row 3: Other Shinobi, Anko & Kage
-    'ObitoUnmask',  'Kimimaro',     'Fuu',          'Anko',         'Ay',           'Mei',          'Onoki',        _None,
+    -- Row 2: Akatsuki Founders & Partners
+    'ObitoUnmask',  'Zetsu',        'Juzo',         _None,          _None,          _None,          _None,          _None,
+    -- Row 3: Sunagakure (4-col) & Team Taka (4-col)
+    'Gaara',        'Kankuro',      'Temari',       'Chiyo',        'ImmortalSasuke', 'Suigetsu',   'Karin',        'Jugo',
 
-    -- Page Three: New Shinobi (24 slots: 3 rows x 8 cols)
-    -- Row 1: Edo Tensei, Jinchuriki & NSWOS Warriors
-    'MadaraUchiha', 'YugitoEdo',    'Yagura',       'Toneri',       'Utakata',      'Mifune',      'Izuna',        'Ashura',
-    -- Row 2: Otsutsuki & Legends
-    'Hagoromo',     'Kaguya',       'Juzo',         'Shisui',       'Zabuza',       'Menma',       'Dankato',      'Genma',
-    -- Row 3: Root, Sound Four & Akatsuki
-    'Danzo',        'Fu',           'Torune',       'Jirobo',       'Kidomaru',     'Sakon&Ukon',   'Tayuya',       'Zetsu',
+    -- Page 3: Kage, Legends, Jinchuriki, Root & Sound (21 + 3 '?')
+    -- Row 1: Kage & Leaders (4-col) | Uchiha & Mist Legends (4-col)
+    'Ay',           'Mei',          'Onoki',        'Mifune',       'MadaraUchiha', 'Izuna',        'Shisui',       'Zabuza',
+    -- Row 2: Jinchuriki (4-col) | Root & Special (4-col)
+    'YugitoEdo',    'Yagura',       'Utakata',      'Fuu',          'Danzo',        'Fu',           'Torune',       'Anko',
+    -- Row 3: Sound Five
+    'Kimimaro',     'Jirobo',       'Kidomaru',     'Sakon&Ukon',   'Tayuya',       _None,          _None,          _None,
 
-    -- Page Four: NSWOS 2.01 batch (13 heroes, remaining slots empty)
-    -- Row 1
-    'Cee',          'Hayate',       'Iruka',        'Darui',        'Ao',           'Mizuki',       'Aoba',         'Chojuro',
-    -- Row 2
-    'Kushimaru',    'Omoi',         'Raido',        'Motoi',        'Ibiki',        'MadaraMusou',  'ShindenSasuke', _None,
-    -- Row 3
+    -- Page 4: Underrated / Rare Shinobi (15 + 9 '?')
+    -- Row 1: Konoha Rare
+    'Iruka',        'Mizuki',       'Hayate',       'Genma',        'Raido',        'Aoba',         'Ibiki',        'Dankato',
+    -- Row 2: Cloud & Mist Rare
+    'Darui',        'Cee',          'Omoi',         'Motoi',        'Ao',           'Chojuro',      'Kushimaru',    _None,
+    -- Row 3: Empty '?' slots
     _None,          _None,          _None,          _None,          _None,          _None,          _None,          _None,
+
+    -- Page 5: EXTRA — Movie, Shinden & Mythical / Otsutsuki (6 + 18 '?')
+    -- Row 1: Movie & Shinden (left) | Otsutsuki / Mythical (right)
+    'Toneri',       'Menma',        'ShindenSasuke', _None,         'Kaguya',       'Hagoromo',     'Ashura',       _None,
+    -- Row 2: Empty '?' slots
+    _None,          _None,          _None,          _None,          _None,          _None,          _None,          _None,
+    -- Row 3: Empty '?' slots
+    _None,          _None,          _None,          _None,          _None,          _None,          _None,          _None,
+}
+
+-- Centralized section & label metadata per page for SelectLayer UI
+ns.RosterPages = {
+    {
+        tab = '1',
+        title = 'KONOHA',
+        sections = {
+            { row = 0, col = 0, cols = 4, label = 'TEAM 7' },
+            { row = 0, col = 4, cols = 4, label = 'TEAM GUY' },
+            { row = 1, col = 0, cols = 4, label = 'TEAM 10' },
+            { row = 1, col = 4, cols = 4, label = 'TEAM 8' },
+            { row = 2, col = 0, cols = 4, label = 'HOKAGE' },
+            { row = 2, col = 4, cols = 4, label = 'SANNIN' },
+        },
+    },
+    {
+        tab = '2',
+        title = 'AKATSUKI & ALLIES',
+        sections = {
+            { row = 0, col = 0, cols = 8, label = 'AKATSUKI' },
+            { row = 2, col = 0, cols = 4, label = 'SUNAGAKURE' },
+            { row = 2, col = 4, cols = 4, label = 'TEAM TAKA' },
+        },
+    },
+    {
+        tab = '3',
+        title = 'KAGE & LEGENDS',
+        sections = {
+            { row = 0, col = 0, cols = 4, label = 'KAGE' },
+            { row = 0, col = 4, cols = 4, label = 'LEGENDS' },
+            { row = 1, col = 0, cols = 4, label = 'JINCHURIKI' },
+            { row = 1, col = 4, cols = 4, label = 'ROOT' },
+            { row = 2, col = 0, cols = 5, label = 'SOUND FIVE' },
+        },
+    },
+    {
+        tab = '4',
+        title = 'UNDERRATED / RARE',
+        sections = {
+            { row = 0, col = 0, cols = 8, label = 'KONOHA RARE' },
+            { row = 1, col = 0, cols = 8, label = 'CLOUD & MIST RARE' },
+        },
+    },
+    {
+        tab = 'EXTRA',
+        title = 'EXTRA CHARACTERS',
+        isExtra = true,
+        sections = {
+            { row = 0, col = 0, cols = 4, label = 'MOVIE & SHINDEN' },
+            { row = 0, col = 4, cols = 4, label = 'OTSUTSUKI' },
+        },
+    },
 }

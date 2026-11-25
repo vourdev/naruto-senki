@@ -140,7 +140,6 @@ public:
 			{"Raido", "NAMIASHI RAIDO"},
 			{"Motoi", "MOTOI"},
 			{"Ibiki", "MORINO IBIKI"},
-			{"MadaraMusou", "MADARA MUSOU"},
 			// Special entities & NPCs
 			{"Dummy", "DUMMY"},
 			{"Tower", "TOWER"},
