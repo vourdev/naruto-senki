@@ -1,6 +1,7 @@
 #include "KTools.h"
 #include "MyUtils/CMD5Checksum.h"
 #include "Utils/Cocos2dxHelper.hpp"
+#include <unordered_set>
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
 #include "../../../cocos2dx/platform/android/jni/JniHelper.h"
 #endif
@@ -185,40 +186,59 @@ void KTools::initTableInDB()
 		}
 	}
 
-	bool isExisted_ = false;
-
-	sql = "select count(*) from  CharRecord";
-	sqlite3_exec(pDB, sql.c_str(), isExisted, &isExisted_, &errorMsg);
-
-	if (!isExisted_)
+	std::unordered_set<string> existingHeroes;
+	char **namesResult = nullptr;
+	int row = 0;
+	int col = 0;
+	if (sqlite3_get_table(pDB, "select name from CharRecord", &namesResult, &row, &col, &errorMsg) == SQLITE_OK && namesResult)
 	{
-		for (size_t i = 0; i < kHeroNum; i++)
+		for (int r = 1; r <= row; ++r)
 		{
-			string name = kHeroList[i];
-			int key = rand() % 50 + 40;
-			encode(name, key);
-
-			string column1DB = "0";
-			key = rand() % 60 + 40;
-			encode(column1DB, key);
-
-			string column2DB = "0";
-			key = rand() % 60 + 40;
-			encode(column2DB, key);
-
-			string column3DB = "";
-			key = rand() % 60 + 40;
-			encode(column3DB, key);
-
-			sql = format("insert into  CharRecord values('{}','{}','{}','{}')", name, column1DB, column2DB, column3DB);
-			sqlite3_exec(pDB, sql.c_str(), nullptr, nullptr, &errorMsg);
-
-			if (errorMsg != nullptr)
+			if (namesResult[r])
 			{
-				CCLOG("exec sql %s failed with mgs: %s", sql.c_str(), errorMsg);
-				sqlite3_close(pDB);
-				return;
+				string decoded = namesResult[r];
+				decode(decoded);
+				existingHeroes.insert(decoded);
 			}
+		}
+		sqlite3_free_table(namesResult);
+	}
+	if (errorMsg)
+	{
+		sqlite3_free(errorMsg);
+		errorMsg = nullptr;
+	}
+
+	for (size_t i = 0; i < kHeroNum; i++)
+	{
+		if (existingHeroes.count(kHeroList[i]))
+			continue;
+
+		string name = kHeroList[i];
+		int key = rand() % 50 + 40;
+		encode(name, key);
+
+		string column1DB = "0";
+		key = rand() % 60 + 40;
+		encode(column1DB, key);
+
+		string column2DB = "0";
+		key = rand() % 60 + 40;
+		encode(column2DB, key);
+
+		string column3DB = "";
+		key = rand() % 60 + 40;
+		encode(column3DB, key);
+
+		sql = format("insert or ignore into CharRecord values('{}','{}','{}','{}')", name, column1DB, column2DB, column3DB);
+		sqlite3_exec(pDB, sql.c_str(), nullptr, nullptr, &errorMsg);
+
+		if (errorMsg != nullptr)
+		{
+			CCLOG("exec sql %s failed with mgs: %s", sql.c_str(), errorMsg);
+			sqlite3_free(errorMsg);
+			sqlite3_close(pDB);
+			return;
 		}
 	}
 
