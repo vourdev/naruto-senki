@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Bikyu</p>
+			<p type="behaviour">Bikyu</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">29</p>
+			<p type="attackRangeY">15</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Guy_Blank</f>
+			<e type="setMove">200</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Guy_Blank</f>
+			<e type="setMove">200</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Guy_Blank</f>
+			<e type="setMove">100</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">360</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Hirudora_Move1</f>
+			<e type="setSound">Audio/GuyV2/NagaMerah.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">70</e>
+			<f>Hirudora_Move2</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">70</e>
+			<f>Hirudora_Move3</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">70</e>
+			<f>Hirudora_Move4</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">70</e>
+			<f>Hirudora_Move1</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">70</e>
+			<f>Hirudora_Move2</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">70</e>
+			<e type="setSound">Audio/Effect/bom.ogg</e>
+			<f>Hirudora_Bom1</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Hirudora_Bom2</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hirudora_Bom3</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hirudora_Bom4</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hirudora_Bom5</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hirudora_Bom6</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hirudora_Bom7</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

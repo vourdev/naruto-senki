@@ -1265,7 +1265,8 @@ void GameLayer::setOugis(CharacterBase *sender)
 		sender->setZOrder(2000);
 
 		string ougisName = ougisChar->getName();
-		if (ougisChar->getName() == HeroEnum::Guy && ougisChar->_skillChangeBuffValue == 17)
+		if (ougisChar->getName() == HeroEnum::Guy &&
+			(ougisChar->_skillChangeBuffValue == 17 || ougisChar->getState() == State::O2ATTACK))
 		{
 			ougisName = "MG";
 		}
