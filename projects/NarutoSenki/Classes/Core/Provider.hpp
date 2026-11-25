@@ -25,6 +25,7 @@
 #include "Shinobi/Minato.hpp"
 // #include "Shinobi/Nagato.hpp"
 #include "Shinobi/Naruto.hpp"
+#include "Shinobi/NarutoKuramaLink.hpp"
 #include "Shinobi/Neji.hpp"
 #include "Shinobi/Orochimaru.hpp"
 #include "Shinobi/Pain.hpp"
@@ -32,6 +33,7 @@
 #include "Shinobi/Sakura.hpp"
 #include "Shinobi/Sasuke.hpp"
 #include "Shinobi/ImmortalSasuke.hpp"
+#include "Shinobi/ShindenSasuke.hpp"
 #include "Shinobi/Shikamaru.hpp"
 #include "Shinobi/Shino.hpp"
 #include "Shinobi/Suigetsu.hpp"
@@ -167,6 +169,7 @@ public:
 		is_or("Naruto", "NarutoHarem") 		is_role(Role::Clone) ptr = new NarutoClone();		else ptr = new Naruto();
 		is_or("RikudoNaruto", "NarutoRikudo") is_role(Role::Clone) ptr = new RikudoNarutoClone(); else ptr = new Naruto();
 		is_or("SageNaruto", "NarutoSage") 	is_role(Role::Clone) ptr = new SageNarutoClone();	else ptr = new Naruto();
+		else if (name == "NarutoKuramaLink" || name == "FinalNaruto" || name == "NarutoRikudou") ptr = new NarutoKuramaLink();
 		is("Neji") 							ptr = new Neji();
 		is("Orochimaru") 					ptr = new Orochimaru();
 		else if (name == "Pain" || name == "Nagato" || name == "DevaPath") ptr = new Pain();
@@ -179,7 +182,8 @@ public:
 		is("Sakura") 						ptr = new Sakura();
 		is("Sanshouuo") 					ptr = new Sanshouuo();
 		is("Saso") 							ptr = new Saso();
-		else if (name == "ImmortalSasuke" || name == "SasukeImmortal" || name == "SasukeRinnegan" || name == "ShindenSasuke") ptr = new ImmortalSasuke();
+		else if (name == "ImmortalSasuke" || name == "SasukeImmortal" || name == "SasukeRinnegan") ptr = new ImmortalSasuke();
+		else if (name == "ShindenSasuke") ptr = new ShindenSasuke();
 		is("Shikamaru") 					ptr = new Shikamaru();
 		is("Shino") 						ptr = new Shino();
 		is("Slug") 							ptr = new Slug();

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -144,7 +144,7 @@
 	<action name="skill02">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">300</p>
+			<p type="attackValue">420</p>
 			<p type="attackRangeX">46</p>
 			<p type="attackRangeY">45</p>
 			<p type="cd">15</p>
@@ -196,7 +196,7 @@
 	<action name="skill03">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">480</p>
+			<p type="attackValue">670</p>
 			<p type="attackRangeX">55</p>
 			<p type="attackRangeY">45</p>
 			<p type="cd">25</p>
@@ -367,7 +367,6 @@
 			<f>SasukeRinnegan_Skill05_26</f>
 			<e type="setSound">Audio/SasukeRinnegan/bcs_skill05.ogg</e>
 			<f>SasukeRinnegan_Skill05_27</f>
-			<e type="setTransform">40</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>

@@ -31,10 +31,13 @@ CURVES = {
     "one_form": (1.25, 1.0, 0.8),
     "two_form_base": (1.15, 1.1, 0.8),
     "two_form_final": (1.4, 1.25, 1.1),
+    "three_form_base": (1.0, 1.0, 1.0),
     "three_form_mid": (1.0, 1.0, 1.0),
     "three_form_final": (1.7, 1.7, 1.4),
 }
 HEROES = {
+    # Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
+    "NarutoKuramaLink": "three_form_base", "FinalNaruto": "three_form_mid", "NarutoRikudou": "three_form_final",
     # one form: strong early, weak late
     "Kurenai": "one_form", "Kabuto": "one_form", "Anko": "one_form", "Ay": "one_form",
     "Mei": "one_form", "Onoki": "one_form", "YugitoEdo": "one_form", "Yagura": "one_form",
@@ -43,9 +46,10 @@ HEROES = {
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "MadaraUchiha": "two_form_base", "MadaraSixPaths": "two_form_final",
     "ObitoUnmask": "two_form_base", "ObitoRikudou": "two_form_final",      # ObitoUnmask -> ObitoRikudou
-    # ImmortalSasuke (stock) -> SasukeRinnegan -> ShindenSasuke (ougi 2 = 12 s Perfect Susanoo
-    # transform using skill11 attacks)
-    "SasukeRinnegan": "three_form_mid", "ShindenSasuke": "three_form_final",
+    # ImmortalSasuke (stock) -> SasukeRinnegan (2-form chain)
+    "SasukeRinnegan": "two_form_final",
+    # ShindenSasuke (standalone Page Extra hero, ougi 2 = 12 s Perfect Susanoo transform using skill11)
+    "ShindenSasuke": "one_form",
     # three forms: weak early, strong late (first two forms are stock)
     "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm
 }

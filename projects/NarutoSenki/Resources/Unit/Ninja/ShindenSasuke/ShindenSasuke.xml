@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <unit>
 	<action name="Idle">
 		<data>
 			<p type="attackType">ShindenSasuke</p>
-			<p type="attackValue">10000</p>
+			<p type="attackValue">6500</p>
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">74</p>
 			<p type="cd">224</p>
@@ -94,7 +94,7 @@
 		</frame>
 	</action>
 	<action name="skill01">
-		<!-- Amenotejikara: pure teleport/swap without Chidori visual or damage -->
+		
 		<data>
 			<p type="attackType">cAttack</p>
 			<p type="attackValue">0</p>
@@ -121,7 +121,7 @@
 	<action name="skill02">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">219</p>
+			<p type="attackValue">160</p>
 			<p type="attackRangeX">15</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">15</p>
@@ -185,7 +185,7 @@
 	<action name="skill03">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">314</p>
+			<p type="attackValue">230</p>
 			<p type="attackRangeX">148</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">25</p>
@@ -234,7 +234,7 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">801</p>
+			<p type="attackValue">470</p>
 			<p type="attackRangeX">260</p>
 			<p type="attackRangeY">148</p>
 			<p type="cd">1</p>
@@ -289,8 +289,7 @@
 		</frame>
 	</action>
 	<action name="skill05">
-		<!-- Ougi 2: full transformation into Perfect Susanoo for 12 s (cBuff 18 + VFX/SFX + full sprite swap),
-		     matching ImmortalSasuke's armor/defense reduction while keeping hitbox & damage handling active. -->
+		
 		<data>
 			<p type="attackType">cBuff</p>
 			<p type="attackValue">0</p>
@@ -367,7 +366,7 @@
 	<action name="skill11">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">1540</p>
+			<p type="attackValue">880</p>
 			<p type="attackRangeX">180</p>
 			<p type="attackRangeY">64</p>
 			<p type="cd">1</p>

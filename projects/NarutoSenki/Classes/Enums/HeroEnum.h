@@ -37,6 +37,9 @@ namespace HeroEnum
 	mk_const(Naruto);
 	mk_const(SageNaruto);
 	mk_const(RikudoNaruto);
+	mk_const(NarutoKuramaLink);
+	mk_const(FinalNaruto);
+	mk_const(NarutoRikudou);
 
 	mk_const(Neji);
 	mk_const(Orochimaru);

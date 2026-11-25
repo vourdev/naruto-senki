@@ -12,7 +12,7 @@ local _None = 'None'
 ns.CharactersLayout = {
     -- Page One: Konoha Shinobi (24 slots: 3 rows x 8 cols = 6 teams of 4)
     -- Row 1: Team 7 (Kakashi) & Team Guy
-    'Naruto',       'Sakura',       'Sai',          'Kakashi',      'Lee',          'Neji',         'Tenten',       'Guy',
+    'NarutoKuramaLink', 'Sakura',   'Sai',          'Kakashi',      'Lee',          'Neji',         'Tenten',       'Guy',
     -- Row 2: Team Asuma (10) & Team Kurenai (8)
     'Shikamaru',    'Ino',          'Choji',        'Asuma',        'Kiba',         'Hinata',       'Shino',        'Kurenai',
     -- Row 3: Hokage & Legendary Sannin
@@ -38,7 +38,7 @@ ns.CharactersLayout = {
     -- Row 1
     'Cee',          'Hayate',       'Iruka',        'Darui',        'Ao',           'Mizuki',       'Aoba',         'Chojuro',
     -- Row 2
-    'Kushimaru',    'Omoi',         'Raido',        'Motoi',        'Ibiki',        'MadaraMusou',  _None,          _None,
+    'Kushimaru',    'Omoi',         'Raido',        'Motoi',        'Ibiki',        'MadaraMusou',  'ShindenSasuke', _None,
     -- Row 3
     _None,          _None,          _None,          _None,          _None,          _None,          _None,          _None,
 }

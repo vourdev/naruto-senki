@@ -22,6 +22,10 @@ public:
 
 	static const char *getTransformTarget(const std::string &currentName)
 	{
+		if (currentName == HeroEnum::NarutoKuramaLink)
+			return HeroEnum::FinalNaruto;
+		if (currentName == HeroEnum::FinalNaruto)
+			return HeroEnum::NarutoRikudou;
 		if (currentName == HeroEnum::Naruto)
 			return HeroEnum::SageNaruto;
 		if (currentName == HeroEnum::SageNaruto)
@@ -30,8 +34,6 @@ public:
 			return HeroEnum::SageJiraiya;
 		if (currentName == HeroEnum::ImmortalSasuke || currentName == "SasukeImmortal")
 			return HeroEnum::SasukeRinnegan;
-		if (currentName == HeroEnum::SasukeRinnegan)
-			return HeroEnum::ShindenSasuke;
 		if (currentName == HeroEnum::Lee)
 			return HeroEnum::RockLee;
 		if (currentName == HeroEnum::RockLee)
@@ -55,12 +57,14 @@ public:
 
 	static const char *getBaseCharacter(const std::string &name)
 	{
+		if (name == HeroEnum::FinalNaruto || name == HeroEnum::NarutoRikudou)
+			return HeroEnum::NarutoKuramaLink;
 		if (name == HeroEnum::SageNaruto || name == HeroEnum::RikudoNaruto)
 			return HeroEnum::Naruto;
 		if (name == HeroEnum::SageJiraiya)
 			return HeroEnum::Jiraiya;
 		// Base Sasuke left the roster: ImmortalSasuke is the selectable form.
-		if (name == HeroEnum::ShindenSasuke || name == HeroEnum::SasukeRinnegan || name == HeroEnum::SasukeImmortal)
+		if (name == HeroEnum::SasukeRinnegan || name == HeroEnum::SasukeImmortal)
 			return HeroEnum::ImmortalSasuke;
 		if (name == HeroEnum::RockLee)
 			return HeroEnum::Lee;
@@ -185,9 +189,13 @@ public:
 			{"Tayuya", true},
 			{"Zetsu", true},
 			{"SasukeRinnegan", false},
-			{"ShindenSasuke", false},
+			{"ShindenSasuke", true},
 			// Base Sasuke left the roster: ImmortalSasuke is selectable with the official SasukeImmortal art
-			{"ImmortalSasuke", true}};
+			{"ImmortalSasuke", true},
+			// Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
+			{"NarutoKuramaLink", true},
+			{"FinalNaruto", false},
+			{"NarutoRikudou", false}};
 		return kCustomHeroes;
 	}
 };
