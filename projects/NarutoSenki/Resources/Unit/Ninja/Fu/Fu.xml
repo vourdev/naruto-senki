@@ -276,6 +276,7 @@
           <p type="attackValue">260</p>
           <p type="attackRangeX">58</p>
           <p type="attackRangeY">38</p>
+          <p type="cd">1</p>
           <p type="combatPoint">4000</p>
      </data>
      <frame><e type="setCommand">setGainCKR</e><e type="setCommand">setGainCKR</e>

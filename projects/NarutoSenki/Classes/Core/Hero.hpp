@@ -441,6 +441,9 @@ public:
 
 		if (getPosition().equals(getSpawnPoint()))
 		{
+			_isHealing = false;
+			_isRestoreScheduled = false;
+			_aiHealState = AIHealState::Normal;
 			CCNotificationCenter::sharedNotificationCenter()->addObserver(this, callfuncO_selector(CharacterBase::acceptAttack), "acceptAttack", nullptr);
 			setOpacity(255);
 			setHPValue(getMaxHP(), false);

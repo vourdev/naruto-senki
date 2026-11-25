@@ -165,7 +165,13 @@ public:
 
 	bool _isGear;
 	bool _isPause;
+	bool _isAutoMode = false;
 	GearLayer *_gearLayer;
+
+	bool isAutoMode() const { return _isAutoMode; }
+	void setAutoMode(bool enabled);
+	void toggleAutoMode();
+	bool isPlayerManualInputBlocked() const;
 
 	void clearAllFlogsMainTarget(CharacterBase *target);
 	void clearAllUnitsMainTarget(CharacterBase *target);

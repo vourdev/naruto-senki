@@ -204,47 +204,49 @@ void TrainingInspectorLayer::setupUI()
 	{
 		float maxDim = std::max(_targetAvatar->getContentSize().width, _targetAvatar->getContentSize().height);
 		if (maxDim > 0.0f)
-			_targetAvatar->setScale(46.0f / maxDim);
-		_targetAvatar->setPosition(Vec2(34.0f, 208.0f));
+			_targetAvatar->setScale(56.0f / maxDim);
+		_targetAvatar->setPosition(Vec2(38.0f, 198.0f));
 		_dialogNode->addChild(_targetAvatar, 5);
 	}
 
-	// Target Name (HD 2x supersampled)
+	// Target Name (HD 2x supersampled, clamped cleanly within left panel)
 	string displayName = targetName;
 	for (auto &c : displayName) c = toupper(c);
-	_targetNameLabel = CCLabelTTF::create(displayName.c_str(), "Fonts/njnaruto.ttf", 26);
-	_targetNameLabel->setScale(0.5f);
+	_targetNameLabel = CCLabelTTF::create(displayName.c_str(), "Fonts/njnaruto.ttf", 30);
+	float nameMaxW = 86.0f;
+	float nameW = _targetNameLabel->getContentSize().width;
+	_targetNameLabel->setScale(nameW > 0.0f ? std::min(0.5f, nameMaxW / nameW) : 0.5f);
 	_targetNameLabel->setColor(ccc3(255, 255, 255));
 	_targetNameLabel->setAnchorPoint(Vec2(0, 0.5f));
-	_targetNameLabel->setPosition(Vec2(60.0f, 222.0f));
+	_targetNameLabel->setPosition(Vec2(72.0f, 217.0f));
 	_dialogNode->addChild(_targetNameLabel, 5);
 
-	// Target Status: "DUMMY ALIVE" (lime green) or "DUMMY DEAD" (HD 2x supersampled)
-	_targetStatusLabel = CCLabelTTF::create("PLAYER ALIVE", "Fonts/njnaruto.ttf", 20);
+	// Target Status: "PLAYER ALIVE" / "RESPAWN IN XS" (HD 2x supersampled)
+	_targetStatusLabel = CCLabelTTF::create("PLAYER ALIVE", "Fonts/njnaruto.ttf", 22);
 	_targetStatusLabel->setScale(0.5f);
 	_targetStatusLabel->setColor(ccc3(118, 224, 40));
 	_targetStatusLabel->setAnchorPoint(Vec2(0, 0.5f));
-	_targetStatusLabel->setPosition(Vec2(60.0f, 208.0f));
+	_targetStatusLabel->setPosition(Vec2(72.0f, 198.0f));
 	_dialogNode->addChild(_targetStatusLabel, 5);
 
 	// Target Level: "LV 6" (HD 2x supersampled)
-	_targetLvLabel = CCLabelTTF::create("LV 6", "Fonts/njnaruto.ttf", 22);
+	_targetLvLabel = CCLabelTTF::create("LV 6", "Fonts/njnaruto.ttf", 24);
 	_targetLvLabel->setScale(0.5f);
 	_targetLvLabel->setColor(ccc3(255, 255, 255));
 	_targetLvLabel->setAnchorPoint(Vec2(0, 0.5f));
-	_targetLvLabel->setPosition(Vec2(60.0f, 194.0f));
+	_targetLvLabel->setPosition(Vec2(72.0f, 178.0f));
 	_dialogNode->addChild(_targetLvLabel, 5);
 
 	// 6 small orange star/square pips next to LV
 	_targetLvStarsNode = Node::create();
-	_targetLvStarsNode->setPosition(Vec2(92.0f, 191.0f));
+	_targetLvStarsNode->setPosition(Vec2(106.0f, 174.5f));
 	_dialogNode->addChild(_targetLvStarsNode, 5);
 
-	// Realtime HP Bar (Width 150px, Height 16px)
+	// Enlarged Realtime HP Bar (Width 150px, Height 20px)
 	float hpBarW = 150.0f;
-	float hpBarH = 16.0f;
+	float hpBarH = 20.0f;
 	float hpBarX = 8.0f;
-	float hpBarY = 162.0f;
+	float hpBarY = 134.0f;
 
 	_hpBarBg = LayerColor::create(ccc4(12, 14, 16, 255), hpBarW, hpBarH);
 	_hpBarBg->setPosition(Vec2(hpBarX, hpBarY));
@@ -269,7 +271,7 @@ void TrainingInspectorLayer::setupUI()
 	_dialogNode->addChild(hpBorderR, 6);
 
 	// Centered HP text (HD 2x supersampled)
-	_hpBarText = CCLabelTTF::create("HP 15500 / 15500", "Fonts/njnaruto.ttf", 20);
+	_hpBarText = CCLabelTTF::create("HP 15500 / 15500", "Fonts/njnaruto.ttf", 22);
 	_hpBarText->setScale(0.5f);
 	_hpBarText->setColor(ccc3(255, 255, 255));
 	_hpBarText->setAnchorPoint(Vec2(0.5f, 0.5f));
@@ -281,18 +283,18 @@ void TrainingInspectorLayer::setupUI()
 	_gearCountLabel->setScale(0.5f);
 	_gearCountLabel->setColor(ccc3(255, 255, 255));
 	_gearCountLabel->setAnchorPoint(Vec2(0, 0.5f));
-	_gearCountLabel->setPosition(Vec2(8.0f, 146.0f));
+	_gearCountLabel->setPosition(Vec2(8.0f, 120.0f));
 	_dialogNode->addChild(_gearCountLabel, 5);
 
 	_tapToRemoveLabel = CCLabelTTF::create("DOUBLE TAP TO REMOVE", "Fonts/njnaruto.ttf", 16);
 	_tapToRemoveLabel->setScale(0.5f);
 	_tapToRemoveLabel->setColor(ccc3(180, 180, 180));
 	_tapToRemoveLabel->setAnchorPoint(Vec2(1, 0.5f));
-	_tapToRemoveLabel->setPosition(Vec2(158.0f, 146.0f));
+	_tapToRemoveLabel->setPosition(Vec2(158.0f, 120.0f));
 	_dialogNode->addChild(_tapToRemoveLabel, 5);
 
 	// Target 3 Gear Slots (Width 44px, Height 42px each)
-	float slotY = 96.0f;
+	float slotY = 69.0f;
 	for (int i = 0; i < 3; ++i)
 	{
 		float slotX = 10.0f + i * 50.0f;
@@ -326,7 +328,7 @@ void TrainingInspectorLayer::setupUI()
 		_slotRects[i] = Rect(_dialogX + slotX, _dialogY + slotY, 44.0f, 42.0f);
 	}
 
-	// Action Buttons: MAX LV and FULL HP side by side
+	// Action Buttons: MAX LV and FULL HP shifted down cleanly
 	_maxLvItem = MenuItemSprite::create(
 		Sprite::create("UI/Training/btn_maxlv.png"),
 		Sprite::create("UI/Training/btn_maxlv2.png"),
@@ -334,7 +336,7 @@ void TrainingInspectorLayer::setupUI()
 	if (_maxLvItem)
 	{
 		_maxLvItem->setScale(74.0f / _maxLvItem->getContentSize().width);
-		_maxLvItem->setPosition(Vec2(44.0f, 79.0f));
+		_maxLvItem->setPosition(Vec2(44.0f, 50.0f));
 	}
 
 	_fullHpItem = MenuItemSprite::create(
@@ -344,7 +346,7 @@ void TrainingInspectorLayer::setupUI()
 	if (_fullHpItem)
 	{
 		_fullHpItem->setScale(74.0f / _fullHpItem->getContentSize().width);
-		_fullHpItem->setPosition(Vec2(122.0f, 79.0f));
+		_fullHpItem->setPosition(Vec2(122.0f, 50.0f));
 	}
 
 	// Action Button: KILL / RESPAWN (proportional size and reduced top gap)
@@ -527,8 +529,8 @@ void TrainingInspectorLayer::updateTargetUI()
 		_targetLvStarsNode->removeAllChildren();
 		for (uint32_t i = 0; i < lv && i < 6; ++i)
 		{
-			LayerColor *pip = LayerColor::create(ccc4(245, 140, 20, 255), 6.0f, 6.0f);
-			pip->setPosition(Vec2(i * 8.0f, 0));
+			LayerColor *pip = LayerColor::create(ccc4(245, 140, 20, 255), 7.0f, 7.0f);
+			pip->setPosition(Vec2(i * 8.5f, 0));
 			_targetLvStarsNode->addChild(pip);
 		}
 	}
@@ -538,7 +540,7 @@ void TrainingInspectorLayer::updateTargetUI()
 	uint32_t maxHP = target->getMaxHP();
 	if (maxHP == 0) maxHP = 15500;
 	float pct = clampf((float)currHP / (float)maxHP, 0.0f, 1.0f);
-	_hpBarFill->setContentSize(CCSize(150.0f * pct, 16.0f));
+	_hpBarFill->setContentSize(CCSize(150.0f * pct, 20.0f));
 	_hpBarText->setString(format("HP {} / {}", currHP, maxHP).c_str());
 
 	// Update Target Gear Slots
@@ -750,13 +752,17 @@ void TrainingInspectorLayer::layoutKillButton()
 {
 	if (!_killItem)
 		return;
-	// Full width of the left column (same span as the MAX LV / FULL HP row: x 7..159) and the
-	// same 6 px gap below that row as between the row and the gear slots above it.
-	const float columnWidth = 152.0f;
-	_killItem->setScale(columnWidth / _killItem->getContentSize().width);
-	const float h = _killItem->getContentSize().height * _killItem->getScale();
-	const float rowBottom = 79.0f - 11.0f; // MAX LV row: centre 79, height 22
-	_killItem->setPosition(Vec2(83.0f, rowBottom - 6.0f - h * 0.5f));
+	// Full left-column width matching MAX LV (x=7..81) + gap (4px) + FULL HP (x=85..159) = 152px
+	const float targetW = 152.0f;
+	const float targetH = 26.0f;
+	const CCSize sz = _killItem->getContentSize();
+	if (sz.width > 0.0f && sz.height > 0.0f)
+	{
+		_killItem->setScaleX(targetW / sz.width);
+		_killItem->setScaleY(targetH / sz.height);
+	}
+	const float rowBottom = 50.0f - 11.0f; // MAX LV row: centre 50, height 22 -> bottom 39
+	_killItem->setPosition(Vec2(83.0f, rowBottom - 5.5f - targetH * 0.5f)); // centre 20.5 (7.5..33.5)
 }
 
 bool TrainingInspectorLayer::isDoubleTap(int key, bool wasEquipped)

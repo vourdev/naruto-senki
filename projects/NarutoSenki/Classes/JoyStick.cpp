@@ -41,8 +41,19 @@ Vec2 JoyStick::getStickCenter()
 	return parent ? parent->convertToWorldSpace(local) : local;
 }
 
+void JoyStick::resetPosition()
+{
+	_direction = Vec2(0.0f, 0.0f);
+	if (_joyStickControl)
+		_joyStickControl->setPosition(_defaultPotion);
+}
+
 bool JoyStick::ccTouchBegan(Touch *touch, Event *event)
 {
+	if (!_delegate || _delegate->isManualInputBlocked())
+	{
+		return false;
+	}
 	Vec2 curPoint = touch->getLocation();
 	Vec2 center = getStickCenter();
 	// default: the bottom-left quarter of the screen. A moved stick also accepts touches
@@ -60,7 +71,7 @@ bool JoyStick::ccTouchBegan(Touch *touch, Event *event)
 
 void JoyStick::ccTouchMoved(Touch *touch, Event *event)
 {
-	if (!_delegate->_isAllButtonLocked)
+	if (_delegate && !_delegate->isManualInputBlocked())
 	{
 		updateDirectionForTouchLocation(touch);
 	}
@@ -68,7 +79,7 @@ void JoyStick::ccTouchMoved(Touch *touch, Event *event)
 
 void JoyStick::ccTouchEnded(Touch *touch, Event *event)
 {
-	if (!_delegate->_isAllButtonLocked)
+	if (_delegate && !_delegate->isManualInputBlocked())
 	{
 		_joyStickControl->setPosition(_defaultPotion);
 		_delegate->JoyStickRelease();

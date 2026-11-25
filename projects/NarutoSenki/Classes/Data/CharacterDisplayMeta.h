@@ -1,0 +1,173 @@
+#pragma once
+#include "Data/CharacterRegistry.h"
+#include <cctype>
+#include <string>
+#include <unordered_map>
+
+/**
+ * Centralized base-character display name metadata shared across HUD notifications
+ * (Has Slain) and UI previews. Resolves transform forms/clones/aliases to their
+ * canonical base character name (e.g. ShindenSasuke -> ImmortalSasuke -> UCHIHA SASUKE).
+ */
+class CharacterDisplayMeta
+{
+public:
+	static std::string resolveCanonicalBase(const std::string &unitId)
+	{
+		if (unitId.empty())
+			return "";
+
+		// Handle aliases/clones not explicitly listed in CharacterRegistry::getBaseCharacter
+		static const std::unordered_map<std::string, const char *> kExtraAliases = {
+			{"NarutoSage", "Naruto"},
+			{"NarutoRikudo", "Naruto"},
+			{"NarutoHarem", "Naruto"},
+			{"NarutoClone", "Naruto"},
+			{"SageNarutoClone", "Naruto"},
+			{"RikudoNarutoClone", "Naruto"},
+			{"JiraiyaSage", "Jiraiya"},
+			{"ETMadara", "MadaraUchiha"},
+			{"Anko3", "Anko"},
+			{"Jugo2", "Jugo"},
+			{"Kimimaro2", "Kimimaro"},
+			{"Dummy1", "Dummy"},
+			{"Dummy2", "Dummy"},
+		};
+		auto aliasIt = kExtraAliases.find(unitId);
+		if (aliasIt != kExtraAliases.end())
+			return aliasIt->second;
+
+		const char *base = CharacterRegistry::getBaseCharacter(unitId);
+		return base ? std::string(base) : unitId;
+	}
+
+	static std::string getBaseDisplayName(const std::string &unitId)
+	{
+		if (unitId.empty())
+			return "";
+
+		std::string canonical = resolveCanonicalBase(unitId);
+
+		static const std::unordered_map<std::string, const char *> kDisplayNames = {
+			// Page 1: Konoha
+			{"Naruto", "UZUMAKI NARUTO"},
+			{"Sakura", "HARUNO SAKURA"},
+			{"Sai", "SAI"},
+			{"Kakashi", "HATAKE KAKASHI"},
+			{"Lee", "ROCK LEE"},
+			{"Neji", "HYUGA NEJI"},
+			{"Tenten", "TENTEN"},
+			{"Guy", "MAITO GAI"},
+			{"Shikamaru", "NARA SHIKAMARU"},
+			{"Ino", "YAMANAKA INO"},
+			{"Choji", "AKIMICHI CHOJI"},
+			{"Asuma", "SARUTOBI ASUMA"},
+			{"Kiba", "INUZUKA KIBA"},
+			{"Hinata", "HYUGA HINATA"},
+			{"HinataWar", "HYUGA HINATA"},
+			{"Shino", "ABURAME SHINO"},
+			{"Kurenai", "YUHI KURENAI"},
+			{"Hashirama", "SENJU HASHIRAMA"},
+			{"Tobirama", "SENJU TOBIRAMA"},
+			{"Hiruzen", "SARUTOBI HIRUZEN"},
+			{"Minato", "NAMIKAZE MINATO"},
+			{"Jiraiya", "JIRAIYA"},
+			{"Tsunade", "TSUNADE"},
+			{"Orochimaru", "OROCHIMARU"},
+			{"Kabuto", "YAKUSHI KABUTO"},
+			// Page 2: Sand, Taka, Akatsuki & Kage
+			{"Gaara", "GAARA"},
+			{"Kankuro", "KANKURO"},
+			{"Temari", "TEMARI"},
+			{"Chiyo", "CHIYO"},
+			{"ImmortalSasuke", "UCHIHA SASUKE"},
+			{"Sasuke", "UCHIHA SASUKE"},
+			{"Suigetsu", "HOZUKI SUIGETSU"},
+			{"Karin", "KARIN"},
+			{"Jugo", "JUGO"},
+			{"Itachi", "UCHIHA ITACHI"},
+			{"Kisame", "HOSHIGAKI KISAME"},
+			{"Deidara", "DEIDARA"},
+			{"Sasori", "SASORI"},
+			{"Kakuzu", "KAKUZU"},
+			{"Hidan", "HIDAN"},
+			{"Konan", "KONAN"},
+			{"Pain", "PAIN"},
+			{"ObitoUnmask", "UCHIHA OBITO"},
+			{"Tobi", "TOBI"},
+			{"Kimimaro", "KIMIMARO"},
+			{"Fuu", "FUU"},
+			{"Anko", "MITARASHI ANKO"},
+			{"Ay", "RAIKAGE A"},
+			{"Mei", "TERUMI MEI"},
+			{"Onoki", "ONOKI"},
+			// Page 3: Edo, Otsutsuki & Sound Four
+			{"MadaraUchiha", "UCHIHA MADARA"},
+			{"YugitoEdo", "NII YUGITO"},
+			{"Yagura", "KARATACHI YAGURA"},
+			{"Toneri", "OTSUTSUKI TONERI"},
+			{"Utakata", "UTAKATA"},
+			{"Mifune", "MIFUNE"},
+			{"Izuna", "UCHIHA IZUNA"},
+			{"Ashura", "OTSUTSUKI ASHURA"},
+			{"Hagoromo", "OTSUTSUKI HAGOROMO"},
+			{"Kaguya", "OTSUTSUKI KAGUYA"},
+			{"Juzo", "BIWA JUZO"},
+			{"Shisui", "UCHIHA SHISUI"},
+			{"Zabuza", "MOMOCHI ZABUZA"},
+			{"Menma", "UZUMAKI MENMA"},
+			{"Dankato", "KATO DAN"},
+			{"Genma", "SHIRANUI GENMA"},
+			{"Danzo", "SHIMURA DANZO"},
+			{"Fu", "YAMANAKA FU"},
+			{"Torune", "ABURAME TORUNE"},
+			{"Jirobo", "JIROBO"},
+			{"Kidomaru", "KIDOMARU"},
+			{"Sakon&Ukon", "SAKON & UKON"},
+			{"Tayuya", "TAYUYA"},
+			{"Zetsu", "ZETSU"},
+			// Page 4: NSWOS 2.01 & Extra
+			{"Cee", "CEE"},
+			{"Hayate", "GEKKO HAYATE"},
+			{"Iruka", "UMINO IRUKA"},
+			{"Darui", "DARUI"},
+			{"Ao", "AO"},
+			{"Mizuki", "MIZUKI"},
+			{"Aoba", "YAMASHIRO AOBA"},
+			{"Chojuro", "CHOJURO"},
+			{"Kushimaru", "KURIARARE KUSHIMARU"},
+			{"Omoi", "OMOI"},
+			{"Raido", "NAMIASHI RAIDO"},
+			{"Motoi", "MOTOI"},
+			{"Ibiki", "MORINO IBIKI"},
+			{"MadaraMusou", "MADARA MUSOU"},
+			// Special entities & NPCs
+			{"Dummy", "DUMMY"},
+			{"Tower", "TOWER"},
+			{"MG", "MECHA NARUTO"},
+		};
+
+		auto it = kDisplayNames.find(canonical);
+		if (it != kDisplayNames.end())
+			return it->second;
+
+		// Dynamic PascalCase fallback for any future character not yet added to table
+		std::string out;
+		for (size_t i = 0; i < canonical.size(); ++i)
+		{
+			char ch = canonical[i];
+			if (ch == '&')
+			{
+				out += " & ";
+				continue;
+			}
+			if (i > 0 && std::isupper(static_cast<unsigned char>(ch)) &&
+				std::islower(static_cast<unsigned char>(canonical[i - 1])))
+			{
+				out += ' ';
+			}
+			out += static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
+		}
+		return out;
+	}
+};

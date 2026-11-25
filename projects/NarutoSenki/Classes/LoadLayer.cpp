@@ -283,7 +283,11 @@ void LoadLayer::perloadCharIMG(const string &name)
 		// ShindenSasuke is the 3rd tier transform form (from SasukeRinnegan).
 		KTools::prepareFileOGG(HeroEnum::ShindenSasuke);
 		toggleCharSheets(HeroEnum::ShindenSasuke, false);
-		// ShindenSasuke ougi 2 summons a walking Susanoo (Kuchiyose)
+		// ShindenSasuke ougi 2 transforms into ShindenSusanoo
+		addSprites(mk_kuchiyose_plist("ShindenSusanoo"));
+	}
+	else if (name == HeroEnum::ShindenSasuke)
+	{
 		addSprites(mk_kuchiyose_plist("ShindenSusanoo"));
 	}
 	else if (name == HeroEnum::Kiba)

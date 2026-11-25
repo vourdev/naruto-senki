@@ -61,7 +61,7 @@ public:
 	ActionButton *gear1Button;
 	ActionButton *gear2Button;
 	ActionButton *gear3Button;
-	Sprite *reportSprite;
+	Node *reportSprite;
 	Sprite *reportSPCSprite;
 
 	int _buffCount = 0;
@@ -118,7 +118,7 @@ public:
 	void JoyStickUpdate(Vec2 direction);
 	Sprite *openingSprite;
 
-	Sprite *createReport(const string &slayer, const string &dead, float &length);
+	Node *createReport(const string &slayer, const string &dead);
 	Sprite *createSPCReport(uint32_t killNum, int num);
 
 	bool getSkillFinish();
@@ -129,6 +129,14 @@ public:
 	void removeOugis();
 
 	bool _isAllButtonLocked;
+	bool isManualInputBlocked() const;
+
+	void initAutoModeButton();
+	void onAutoModeToggle(Ref *sender);
+	void updateAutoButtonState(bool enabled, bool showBanner);
+	void notifySkillUsed(ABType type);
+	void notifyGearUsed(GearType type);
+	void refreshBuffIndicators();
 
 	void addMapIcon();
 
@@ -165,6 +173,9 @@ private:
 	void onExit();
 
 	CCLabelTTF *_practiceAiLabel = nullptr;
+	Menu *_autoMenu = nullptr;
+	MenuItemSprite *_autoMenuItem = nullptr;
+	Node *_buffContainer = nullptr;
 
 	bool _isInitPlayerHud = false;
 	vector<ReportData> _reportListArray;

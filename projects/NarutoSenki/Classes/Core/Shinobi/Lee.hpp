@@ -141,6 +141,9 @@ class Lee : public Hero
 				setBuffEffect("bmBuff");
 			}
 			setTransform();
+			_skillChangeBuffValue = 17;
+			if (isPlayer())
+				upsertActiveBuff("cBuff", resolveBuffIconFrame(1), 0.0f, false);
 
 			if (isPlayer())
 			{

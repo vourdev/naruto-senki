@@ -43,8 +43,8 @@ HEROES = {
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "MadaraUchiha": "two_form_base", "MadaraSixPaths": "two_form_final",
     "ObitoUnmask": "two_form_base", "ObitoRikudou": "two_form_final",      # ObitoUnmask -> ObitoRikudou
-    # ImmortalSasuke (stock) -> SasukeRinnegan -> ShindenSasuke (ougi 2 = walking Susanoo summon,
-    # Kuchiyose/ShindenSusanoo nAttack; not counted here, see AGENTS.md §13)
+    # ImmortalSasuke (stock) -> SasukeRinnegan -> ShindenSasuke (ougi 2 = 12 s Perfect Susanoo
+    # transform using skill11 attacks)
     "SasukeRinnegan": "three_form_mid", "ShindenSasuke": "three_form_final",
     # three forms: weak early, strong late (first two forms are stock)
     "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm
@@ -68,7 +68,9 @@ CD_BOUNDS = {"skill01": (8, 20), "skill02": (10, 25), "skill03": (15, 40)}
 
 # Summons spawned with setClone (walking Kuchiyose units): hero -> unit XML under Unit/.
 # Their damage = nAttack hits x swings during the clone time (one swing per SWING_INTERVAL s).
-CLONE_SUMMONS = {"ShindenSasuke": "Kuchiyose/ShindenSusanoo/ShindenSusanoo.xml"}
+CLONE_SUMMONS = {}
+# Buff-transform forms (e.g. ShindenSasuke skill05 cBuff 18): damage = skill11 hits x swings during attackRangeY s.
+BUFF_TRANSFORM_ATTACK = {"ShindenSasuke": "skill11"}
 SWING_INTERVAL = 1.5
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
 TOLERANCE = 0.25          # within +-25% of the curve target
@@ -85,8 +87,10 @@ def _load(path):
 def _actions(root):
     out = {}
     for a in root.iter("action"):
-        d = a.find("data")
-        p = {x.get("type"): x.text for x in d.findall("p")} if d is not None else {}
+        # Like KTools::readXMLToArray: every child that is not <frame> is the data block
+        # (original XMLs use <data>, some legacy ones <date>).
+        d = next((c for c in a if c.tag != "frame"), None)
+        p = {x.get("type"): x.text for x in d} if d is not None else {}
         out[a.get("name")] = (p, [(e.get("type"), (e.text or "").strip()) for e in a.iter("e")])
     return out
 
@@ -138,6 +142,13 @@ def hero_stats(hero):
         dmg = _num(p.get("attackValue")) * hits
         dmg += sum(summon_damage(x) for t, x in ev if t in ("setMon", "setBullet", "setDMon"))
         dmg += sum(clone_damage(hero, _num(x)) for t, x in ev if t == "setClone")
+        if k == "skill05" and hero in BUFF_TRANSFORM_ATTACK and p.get("attackType") == "cBuff":
+            stay_s = _num(p.get("attackRangeY"))
+            tr_act = acts.get(BUFF_TRANSFORM_ATTACK[hero])
+            if stay_s > 0 and tr_act:
+                tp, tev = tr_act
+                per_swing = _num(tp.get("attackValue")) * sum(1 for t, _ in tev if t == "setAttackBox")
+                dmg += per_swing * max(1, int(stay_s / SWING_INTERVAL))
         stats[k] = {"dmg": dmg, "cd": _num(p.get("cd"))}
     return stats
 

@@ -74,7 +74,7 @@ bool ActionButton::containsTouchLocation(Touch *touch)
 
 bool ActionButton::ccTouchBegan(Touch *touch, Event *event)
 {
-	if (!containsTouchLocation(touch) || _delegate->_isAllButtonLocked)
+	if (!containsTouchLocation(touch) || !_delegate || _delegate->isManualInputBlocked())
 	{
 		return false;
 	}
@@ -85,20 +85,20 @@ bool ActionButton::ccTouchBegan(Touch *touch, Event *event)
 
 void ActionButton::ccTouchEnded(Touch *touch, Event *event)
 {
-	if (_abType == NAttack)
+	if (_abType == NAttack && _delegate)
 		_delegate->attackButtonRelease();
 }
 
 void ActionButton::click()
 {
-	if (_delegate && isCanClick())
+	if (_delegate && !_delegate->isManualInputBlocked() && isCanClick())
 	{
 		if (!_isDoubleSkill)
 		{
 			beganAnimation();
 		}
 
-		if (!_delegate->_isAllButtonLocked)
+		if (!_delegate->isManualInputBlocked())
 		{
 			if (_abType == GearItem)
 			{

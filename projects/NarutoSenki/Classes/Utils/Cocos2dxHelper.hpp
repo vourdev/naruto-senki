@@ -183,7 +183,6 @@ static inline void registerCustomHeroUISprites()
 		addSingleSprite(format("Ougis/{}_CutIn.png", h), format("{}_CutIn.png", h));
 		addSingleSprite(format("Result/{}_small.png", h), format("{}_small.png", h));
 		addSingleSprite(format("Report/{}_rp.png", h), format("{}_rp.png", h));
-		addSingleSprite(format("Report/{}_rpf.png", h), format("{}_rpf.png", h));
 		addSingleSprite(format("Record/{}_full.png", h), format("{}_full.png", h));
 		for (int s = 1; s <= 5; ++s)
 		{
@@ -195,7 +194,6 @@ static inline void registerCustomHeroUISprites()
 		addSingleSprite(format("Record/Sasori_label{}.png", s), format("Sasori_label{}.png", s));
 	}
 	addSingleSprite("Report/Dummy_rp.png", "Dummy_rp.png");
-	addSingleSprite("Report/Dummy_rpf.png", "Dummy_rpf.png");
 	addSingleSprite("UI/MG_avatar.png", "MG_avatar.png");
 	addSingleSprite("UI/MG_skill1_1.png", "MG_skill1_1.png");
 	addSingleSprite("UI/MG_skill2_1.png", "MG_skill2_1.png");
@@ -209,7 +207,6 @@ static inline void registerCustomHeroUISprites()
 	addSingleSprite("Ougis/MG_CutIn.png", "MG_CutIn.png");
 	addSingleSprite("Result/MG_small.png", "MG_small.png");
 	addSingleSprite("Report/MG_rp.png", "MG_rp.png");
-	addSingleSprite("Report/MG_rpf.png", "MG_rpf.png");
 	for (int i = 1; i <= 5; ++i)
 	{
 		addSingleSprite(format("UI/ImmortalSasuke_skill{}.png", i), format("ImmortalSasuke_skill{}.png", i));
@@ -219,7 +216,7 @@ static inline void registerCustomHeroUISprites()
 	addSingleSprite("UI/SasukeImmortal_avatar.png", "SasukeImmortal_avatar.png");
 	addSingleSprite("Select/page_extra_off.png", "page_extra_off.png");
 	addSingleSprite("Select/page_extra_on.png", "page_extra_on.png");
-	addSingleSprite("option.png", "option.png");
+	addSingleSprite("UI/option_btn.png", "option_btn.png");
 	for (int g = 9; g <= 11; ++g)
 	{
 		addSingleSprite(format("Gears/gear_{:02d}.png", g), format("gear_{:02d}.png", g));

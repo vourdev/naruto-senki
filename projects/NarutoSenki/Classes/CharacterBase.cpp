@@ -68,6 +68,8 @@ CharacterBase::CharacterBase()
 	_isHitOne = false;
 	_isCatchOne = false;
 	_isHealing = false;
+	_isRestoreScheduled = false;
+	_aiHealState = AIHealState::Normal;
 	_isVisable = true;
 	_isSticking = false;
 	_isControlled = false;
@@ -292,39 +294,72 @@ void CharacterBase::update(float dt)
 		_dehealBuffEffect->setPositionX(getContentSize().width / 2);
 	}
 
+	if (!_activeBuffs.empty() || _buffsDirty)
+	{
+		bool hudNeedsRefresh = _buffsDirty;
+		_buffsDirty = false;
+		for (auto it = _activeBuffs.begin(); it != _activeBuffs.end();)
+		{
+			bool expired = false;
+			if (it->timed)
+			{
+				const int prevSec = static_cast<int>(ceilf(MAX(0.0f, it->remaining)));
+				it->remaining -= dt;
+				const int nextSec = static_cast<int>(ceilf(MAX(0.0f, it->remaining)));
+				if (prevSec != nextSec)
+					hudNeedsRefresh = true;
+				if (it->remaining <= 0.0f)
+					expired = true;
+			}
+			// Keep HUD indicators strictly synced if an ability cancels/overrides state early
+			if (!expired)
+			{
+				if (it->key == "cBuff" && _skillChangeBuffValue == 0)
+					expired = true;
+				else if (it->key == "stBuff" && _isVisable)
+					expired = true;
+				else if ((it->key == "sBuff" || it->key == "rsBuff" || it->key == "hsBuff" || it->key == "dcBuff") &&
+						 _skillUPBuffValue == 0 && !_skillBuffEffect)
+					expired = true;
+				else if ((it->key == "hBuff" || it->key == "GroupHeal" || it->key == "GroupBuff") &&
+						 _healBuffValue == 0 && !_healBuffEffect)
+					expired = true;
+				else if (it->key == "gear00" && getWalkSpeed() == 224)
+					expired = true;
+			}
+			if (expired)
+			{
+				it = _activeBuffs.erase(it);
+				hudNeedsRefresh = true;
+			}
+			else
+			{
+				++it;
+			}
+		}
+		if (hudNeedsRefresh && isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
+			getGameLayer()->getHudLayer()->refreshBuffIndicators();
+	}
+
 	if (_shadow)
 	{
 		_shadow->setPosition(Vec2(getPositionX(), _originY ? _originY : getPositionY()));
 	}
 
-	if (!_isControlled && _state != State::DEAD)
+	bool inHealZone = (!_isControlled && _state != State::DEAD && isPlayerOrCom() && isNotGuardian() && isInBaseHealZone());
+	_isHealing = inHealZone;
+	if (inHealZone && getHpPercent() < 1.0f)
 	{
-		if (isPlayerOrCom())
+		if (!_isRestoreScheduled)
 		{
-			if (isNotGuardian())
-			{
-				if (isKonohaGroup() && getPositionX() <= 11 * 32)
-				{
-					_isHealing = true;
-					if (getHpPercent() < 1.0f)
-					{
-						scheduleOnce(schedule_selector(CharacterBase::setRestore), 1.0f);
-					}
-				}
-				else if (isAkatsukiGroup() && getPositionX() >= 85 * 32)
-				{
-					_isHealing = true;
-					if (getHpPercent() < 1.0f)
-					{
-						scheduleOnce(schedule_selector(CharacterBase::setRestore), 1.0f);
-					}
-				}
-				else
-				{
-					_isHealing = false;
-				}
-			}
+			_isRestoreScheduled = true;
+			schedule(schedule_selector(CharacterBase::setRestore), 1.0f);
 		}
+	}
+	else if (_isRestoreScheduled)
+	{
+		_isRestoreScheduled = false;
+		unschedule(schedule_selector(CharacterBase::setRestore));
 	}
 
 	if (_state == State::WALK)
@@ -1738,9 +1773,10 @@ void CharacterBase::setItem(ABType type)
 	_isCanItem1 = false;
 	if (isPlayer())
 	{
-		if (_isAI)
+		if (_isAI && getGameLayer() && getGameLayer()->getHudLayer())
 		{
 			getGameLayer()->getHudLayer()->offCoin(to_cstr(50));
+			getGameLayer()->getHudLayer()->notifySkillUsed(Item1);
 		}
 	}
 	else
@@ -1854,6 +1890,9 @@ bool CharacterBase::setGear(GearType type)
 			setSAttackValue3(getSAttackValue3() + 200);
 			break;
 		}
+
+		if (isPlayer() && _isAI && getGameLayer() && getGameLayer()->getHudLayer())
+			getGameLayer()->getHudLayer()->updateGears();
 
 		return true;
 	}
@@ -1998,6 +2037,9 @@ void CharacterBase::useGear(GearType type)
 
 				setSound("Audio/Effect/suzou_effect.ogg");
 				schedule(schedule_selector(CharacterBase::disableGear1), 3.0f);
+				upsertActiveBuff("gear00", "gear_00.png", 6.0f, true);
+				if (isPlayer() && _isAI && getGameLayer() && getGameLayer()->getHudLayer())
+					getGameLayer()->getHudLayer()->notifyGearUsed(GearType::Gear00);
 			}
 		}
 	}
@@ -2006,11 +2048,15 @@ void CharacterBase::useGear(GearType type)
 		_isCanGear03 = false;
 		setMon("Traps");
 		scheduleOnce(schedule_selector(CharacterBase::enableGear03), 15.0f);
+		if (isPlayer() && _isAI && getGameLayer() && getGameLayer()->getHudLayer())
+			getGameLayer()->getHudLayer()->notifyGearUsed(GearType::Gear03);
 	}
 	else if (type == GearType::Gear06)
 	{
 		_isCanGear06 = false;
 		scheduleOnce(schedule_selector(CharacterBase::enableGear06), 15.0f);
+		if (isPlayer() && _isAI && getGameLayer() && getGameLayer()->getHudLayer())
+			getGameLayer()->getHudLayer()->notifyGearUsed(GearType::Gear06);
 
 		if (!_isInvincible && !_isArmored)
 		{
@@ -2075,6 +2121,7 @@ void CharacterBase::disableGear1(float dt)
 		{
 			setWalkSpeed(224);
 		}
+		removeActiveBuff("gear00");
 	}
 }
 
@@ -2124,37 +2171,65 @@ void CharacterBase::minusCoin(uint32_t num)
 
 void CharacterBase::setRestore(float dt)
 {
+	if (_state == State::DEAD || !isInBaseHealZone() || getHpPercent() >= 1.0f)
+	{
+		_isRestoreScheduled = false;
+		unschedule(schedule_selector(CharacterBase::setRestore));
+		if (getHpPercent() >= 1.0f && _aiHealState == AIHealState::Healing)
+		{
+			_aiHealState = AIHealState::Normal;
+			_isHealing = false;
+		}
+		return;
+	}
+
 	if (_hpBar)
 	{
 		increaseHpAndUpdateUI(800);
+		CCLOG("[NARSEN_HEAL] setRestore %s (%s) x=%.0f hp=%u/%u",
+			  getName().c_str(), isKonohaGroup() ? "Konoha" : "Akatsuki",
+			  getPositionX(), getHP(), getMaxHP());
 
-		_healItemEffect = Effect::create("hp_restore", this);
-		if (_healItemEffect)
+		if (!_healItemEffect)
 		{
-			_healItemEffect->setPosition(Vec2(_isFlipped ? getContentSize().width / 2 + 16 : getContentSize().width / 2 - 16,
-											  _height));
-			addChild(_healItemEffect);
+			_healItemEffect = Effect::create("hp_restore", this);
+			if (_healItemEffect)
+			{
+				_healItemEffect->setPosition(Vec2(_isFlipped ? getContentSize().width / 2 + 16 : getContentSize().width / 2 - 16,
+												  _height));
+				addChild(_healItemEffect);
+			}
+		}
+
+		if (getHpPercent() >= 1.0f)
+		{
+			_isRestoreScheduled = false;
+			unschedule(schedule_selector(CharacterBase::setRestore));
+			if (_aiHealState == AIHealState::Healing)
+			{
+				_aiHealState = AIHealState::Normal;
+				_isHealing = false;
+			}
 		}
 	}
 }
 
 void CharacterBase::setRestore2(float dt)
 {
-	if (_hpBar)
+	// Only enforce enemy spawn-fountain hazard; global passive idle regen was removed so Base
+	// healing is handled exclusively by setRestore() inside the friendly Base Heal Zone.
+	if (_hpBar && getGameLayer() && getGameLayer()->currentMap)
 	{
+		float tileW = getGameLayer()->currentMap->getTileSize().width;
+		float mapW = getGameLayer()->currentMap->getMapSize().width * tileW;
 		bool isZone = false;
-		if (isAkatsukiGroup() && getPositionX() <= getGameLayer()->currentMap->getTileSize().width * 2)
+		if (isAkatsukiGroup() && getPositionX() <= tileW * 2)
 			isZone = true;
-		else if (isKonohaGroup() && getPositionX() >= (getGameLayer()->currentMap->getMapSize().width - 2) * getGameLayer()->currentMap->getTileSize().width)
+		else if (isKonohaGroup() && getPositionX() >= mapW - tileW * 2)
 			isZone = true;
 
 		if (isZone)
 			setHPValue(getHP() > 1000 ? getHP() - 1000 : 100);
-
-		if (_state == State::IDLE && getHpPercent() < 1)
-		{
-			increaseHpAndUpdateUI(300);
-		}
 	}
 }
 
@@ -2476,6 +2551,93 @@ void CharacterBase::setCommand(const string &cmd)
 	CommandSystem::invoke(cmd, this);
 }
 
+void CharacterBase::upsertActiveBuff(const std::string &key, const std::string &iconFrame, float duration, bool timed)
+{
+	if (key.empty())
+		return;
+
+	for (auto &b : _activeBuffs)
+	{
+		if (b.key == key)
+		{
+			if (!iconFrame.empty())
+				b.iconFrame = iconFrame;
+			b.duration = duration;
+			b.remaining = duration;
+			b.timed = timed;
+			_buffsDirty = true;
+			if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
+				getGameLayer()->getHudLayer()->refreshBuffIndicators();
+			return;
+		}
+	}
+
+	ActiveBuff entry;
+	entry.key = key;
+	entry.iconFrame = iconFrame;
+	entry.duration = duration;
+	entry.remaining = duration;
+	entry.timed = timed;
+	_activeBuffs.push_back(std::move(entry));
+	_buffsDirty = true;
+
+	if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
+		getGameLayer()->getHudLayer()->refreshBuffIndicators();
+}
+
+void CharacterBase::removeActiveBuff(const std::string &key)
+{
+	if (_activeBuffs.empty())
+		return;
+
+	const size_t before = _activeBuffs.size();
+	std::erase_if(_activeBuffs, [&key](const ActiveBuff &b) { return b.key == key; });
+	if (_activeBuffs.size() != before)
+	{
+		_buffsDirty = false;
+		if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
+			getGameLayer()->getHudLayer()->refreshBuffIndicators();
+	}
+}
+
+void CharacterBase::clearActiveBuffs()
+{
+	if (_activeBuffs.empty())
+		return;
+	_activeBuffs.clear();
+	_buffsDirty = false;
+	if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
+		getGameLayer()->getHudLayer()->refreshBuffIndicators();
+}
+
+std::string CharacterBase::resolveBuffIconFrame(int skillSlot) const
+{
+	const CharacterBase *caster = _master ? _master : this;
+	std::string casterName = caster->_name;
+	if (casterName == HeroEnum::SasukeImmortal)
+		casterName = HeroEnum::ImmortalSasuke;
+
+	int slot = skillSlot;
+	if (slot <= 0)
+		slot = _currentActionSlot > 0 ? _currentActionSlot : (_masterSkillSlot > 0 ? _masterSkillSlot : caster->_currentActionSlot);
+
+	if (slot >= 1 && slot <= 5)
+	{
+		std::string frameName = format("{}_skill{}.png", casterName, slot);
+		if (getSpriteFrame(frameName))
+			return frameName;
+	}
+
+	for (int s = 1; s <= 5; ++s)
+	{
+		std::string frameName = format("{}_skill{}.png", casterName, s);
+		if (getSpriteFrame(frameName))
+			return frameName;
+	}
+
+	return casterName + "_avatar.png";
+}
+
 void CharacterBase::setBuff(int buffValue)
 {
 	float buffStayTime = _attackRangeY;
@@ -2561,7 +2723,8 @@ void CharacterBase::setBuff(int buffValue)
 			}
 		}
 		else if ((getName() == HeroEnum::ImmortalSasuke ||
-				  getName() == HeroEnum::Sasuke) &&
+				  getName() == HeroEnum::Sasuke ||
+				  getName() == HeroEnum::ShindenSasuke) &&
 				 _skillChangeBuffValue == 18)
 		{
 			unschedule(schedule_selector(CharacterBase::resumeAction));
@@ -2658,8 +2821,20 @@ void CharacterBase::setBuff(int buffValue)
 		schedule(schedule_selector(CharacterBase::healBuff), 1);
 	}
 
-	if (isPlayer())
-		getGameLayer()->getHudLayer()->setBuffDisplay(_attackType.c_str(), buffStayTime);
+	if (isPlayer() || (_attackType == "GroupHeal" || _attackType == "GroupBuff"))
+	{
+		float displayDuration = buffStayTime;
+		bool isTimed = buffStayTime > 0.0f;
+		if (_attackType == "hBuff" || _attackType == "GroupHeal" || _attackType == "GroupBuff")
+		{
+			displayDuration = (buffStayTime > 0.0f) ? buffStayTime : ((getName() == HeroEnum::Tsunade) ? 15.0f : 10.0f);
+			isTimed = true;
+		}
+		if (isPlayer())
+		{
+			upsertActiveBuff(_attackType, resolveBuffIconFrame(), displayDuration, isTimed);
+		}
+	}
 }
 
 void CharacterBase::setBuffEffect(const string &type)
@@ -2720,11 +2895,17 @@ void CharacterBase::removeBuffEffect(const string &type)
 	{
 		_healBuffEffect->removeFromParent();
 		_healBuffEffect = nullptr;
+		removeActiveBuff("hBuff");
 	}
 	else if (type == "sBuff" && _skillBuffEffect)
 	{
 		_skillBuffEffect->removeFromParent();
 		_skillBuffEffect = nullptr;
+		removeActiveBuff("sBuff");
+		removeActiveBuff("rsBuff");
+		removeActiveBuff("hsBuff");
+		removeActiveBuff("dcBuff");
+		removeActiveBuff("tBuff");
 	}
 	else if (type == "dhBuff" && _dehealBuffEffect)
 	{
@@ -2785,6 +2966,7 @@ void CharacterBase::disableBuff(float dt)
 		setOpacity(255);
 		setVisible(true);
 		_isVisable = true;
+		removeActiveBuff("stBuff");
 
 		if (_hpBar)
 			_hpBar->setVisible(true);
@@ -2799,7 +2981,9 @@ void CharacterBase::disableBuff(float dt)
 
 void CharacterBase::disableDebuff(float dt)
 {
-	if ((getName() == HeroEnum::ImmortalSasuke || getName() == HeroEnum::Itachi) && _isArmored)
+	if ((getName() == HeroEnum::ImmortalSasuke ||
+		 getName() == HeroEnum::Itachi ||
+		 getName() == HeroEnum::ShindenSasuke) && _isArmored)
 	{
 		return;
 	}
@@ -2831,6 +3015,9 @@ void CharacterBase::healBuff(float dt)
 		removeBuffEffect("hBuff");
 		_healBuffValue = 0;
 		_buffStartTime = 0;
+		removeActiveBuff("hBuff");
+		removeActiveBuff("GroupHeal");
+		removeActiveBuff("GroupBuff");
 		return;
 	}
 
@@ -2848,7 +3035,14 @@ void CharacterBase::healBuff(float dt)
 					hero->increaseHpAndUpdateUI(_healBuffValue);
 
 					if (hero->isPlayer())
+					{
 						getGameLayer()->setHPLose(hero->getHpPercent());
+						if (hero != this)
+						{
+							float rem = MAX(1.0f, (limitTime - (curTime - _buffStartTime)) / 1000.0f);
+							hero->upsertActiveBuff("ally_" + getName(), resolveBuffIconFrame(), MIN(rem, 1.8f), true);
+						}
+					}
 
 					if (hero->_isVisable)
 					{
@@ -2879,6 +3073,11 @@ void CharacterBase::healBuff(float dt)
 				if (abs(sp.x) <= kAttackRange)
 				{
 					hero->increaseAllCkrs(_healBuffValue);
+					if (hero->isPlayer())
+					{
+						float rem = MAX(1.0f, (limitTime - (curTime - _buffStartTime)) / 1000.0f);
+						hero->upsertActiveBuff("ally_" + getName(), resolveBuffIconFrame(), MIN(rem, 1.8f), true);
+					}
 
 					if (hero->_isVisable)
 					{
@@ -3034,6 +3233,10 @@ void CharacterBase::reCatched(float dt)
 void CharacterBase::resumeAction(float dt)
 {
 	_skillChangeBuffValue = 0;
+	removeActiveBuff("cBuff");
+	removeActiveBuff("tBuff");
+	removeActiveBuff("gBuff");
+	removeActiveBuff("nAttackEX");
 }
 
 void CharacterBase::setActionResume()
@@ -3054,6 +3257,8 @@ void CharacterBase::setActionResume2()
 			setHurtAction(createAnimation(hurtArray, 10, false, true));
 		}
 		_skillChangeBuffValue = 0;
+		removeActiveBuff("cBuff");
+		removeActiveBuff("gBuff");
 	}
 }
 
@@ -3104,6 +3309,7 @@ void CharacterBase::setBullet(const string &bulletName)
 	bullet->setID(bulletName, Role::Bullet, _group);
 	bullet->idle();
 	bullet->_master = _master ? _master : this;
+	bullet->_masterSkillSlot = _currentActionSlot ? _currentActionSlot : _masterSkillSlot;
 
 	if (_isFlipped)
 	{
@@ -3263,6 +3469,7 @@ void CharacterBase::setClone(int cloneTime)
 	{
 		clone->setMaster(this);
 	}
+	clone->_masterSkillSlot = _currentActionSlot ? _currentActionSlot : _masterSkillSlot;
 
 	clone->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32), getPositionY() - 1));
 
@@ -3365,6 +3572,7 @@ void CharacterBase::setMon(const string &monFile)
 	{
 		monster->setMaster(this);
 	}
+	monster->_masterSkillSlot = _currentActionSlot ? _currentActionSlot : _masterSkillSlot;
 
 	monster->idle();
 	monster->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32), _originY ? _originY : getPositionY()));
@@ -3851,7 +4059,15 @@ void CharacterBase::setMon(const string &monFile)
 	{
 		monster->setFlipX(_isFlipped);
 		monster->setAnchorPoint(Vec2(0.5f, 0));
-		monster->setPosition(Vec2(141 / 2, -6));
+		if (monster->getName() == "ShindenSusano")
+		{
+			float cx = getContentSize().width > 0.0f ? getContentSize().width * 0.5f : 32.5f;
+			monster->setPosition(Vec2(cx, -10));
+		}
+		else
+		{
+			monster->setPosition(Vec2(141 / 2, -6));
+		}
 		addChild(monster, -1000);
 	}
 	else if (monName == "CircleMark" ||
@@ -4071,10 +4287,13 @@ void CharacterBase::setMonAttack(int skillNum)
 				}
 			}
 			else if (getName() == HeroEnum::Itachi ||
-					 getName() == HeroEnum::ImmortalSasuke)
+					 getName() == HeroEnum::ImmortalSasuke ||
+					 getName() == HeroEnum::ShindenSasuke)
 			{
 				if (_state == State::NATTACK)
 				{
+					if (mo->getName() == "ShindenSusano" && getContentSize().width > 0.0f)
+						mo->setPositionX(getContentSize().width * 0.5f);
 					mo->attack(NAttack);
 				}
 			}
@@ -4086,6 +4305,7 @@ void CharacterBase::setTransform()
 {
 	CCNotificationCenter::sharedNotificationCenter()->removeObserver(this, "acceptAttack");
 	unschedule(schedule_selector(CharacterBase::dehealBuff));
+	clearActiveBuffs();
 
 	if (getName() == HeroEnum::Lee ||
 		getName() == HeroEnum::RockLee)
@@ -4187,6 +4407,7 @@ void CharacterBase::attack(ABType type)
 		nAttack();
 		break;
 	case SKILL1:
+		_currentActionSlot = 1;
 		if (isPlayer())
 		{
 			if (_isControlled)
@@ -4197,9 +4418,15 @@ void CharacterBase::attack(ABType type)
 		_attackType = _sAttackType1;
 		_attackRangeX = _sAttackRangeX1;
 		_attackRangeY = _sAttackRangeY1;
-		sAttack(SKILL1);
+		{
+			bool syncHud = isPlayer() && _isAI && isFreeState() && _isCanSkill1;
+			sAttack(SKILL1);
+			if (syncHud && getGameLayer() && getGameLayer()->getHudLayer())
+				getGameLayer()->getHudLayer()->notifySkillUsed(SKILL1);
+		}
 		break;
 	case SKILL2:
+		_currentActionSlot = 2;
 		if (isPlayer())
 		{
 			if (_isControlled)
@@ -4210,9 +4437,15 @@ void CharacterBase::attack(ABType type)
 		_attackType = _sAttackType2;
 		_attackRangeX = _sAttackRangeX2;
 		_attackRangeY = _sAttackRangeY2;
-		sAttack(SKILL2);
+		{
+			bool syncHud = isPlayer() && _isAI && isFreeState() && _isCanSkill2;
+			sAttack(SKILL2);
+			if (syncHud && getGameLayer() && getGameLayer()->getHudLayer())
+				getGameLayer()->getHudLayer()->notifySkillUsed(SKILL2);
+		}
 		break;
 	case SKILL3:
+		_currentActionSlot = 3;
 		if (isPlayer())
 		{
 			if (_isControlled)
@@ -4223,9 +4456,15 @@ void CharacterBase::attack(ABType type)
 		_attackType = _sAttackType3;
 		_attackRangeX = _sAttackRangeX3;
 		_attackRangeY = _sAttackRangeY3;
-		sAttack(SKILL3);
+		{
+			bool syncHud = isPlayer() && _isAI && isFreeState() && _isCanSkill3;
+			sAttack(SKILL3);
+			if (syncHud && getGameLayer() && getGameLayer()->getHudLayer())
+				getGameLayer()->getHudLayer()->notifySkillUsed(SKILL3);
+		}
 		break;
 	case OUGIS1:
+		_currentActionSlot = 4;
 		if (isNotPlayer() || _isAI)
 		{
 			extern GameMode s_GameMode;
@@ -4245,6 +4484,8 @@ void CharacterBase::attack(ABType type)
 				{
 					_isCanOugis1 = false;
 				}
+				if (isPlayer() && getGameLayer())
+					getGameLayer()->setCKRLose(false);
 			}
 		}
 
@@ -4255,6 +4496,7 @@ void CharacterBase::attack(ABType type)
 		oAttack(OUGIS1);
 		break;
 	case OUGIS2:
+		_currentActionSlot = 5;
 		if (isNotPlayer() || _isAI)
 		{
 			extern GameMode s_GameMode;
@@ -4274,6 +4516,8 @@ void CharacterBase::attack(ABType type)
 				{
 					_isCanOugis2 = false;
 				}
+				if (isPlayer() && getGameLayer())
+					getGameLayer()->setCKRLose(true);
 			}
 		}
 
@@ -4335,6 +4579,7 @@ void CharacterBase::sAttack(ABType type)
 			setOpacity(255);
 			setVisible(true);
 			_isVisable = true;
+			removeActiveBuff("stBuff");
 
 			if (_hpBar)
 				_hpBar->setVisible(true);
@@ -4451,6 +4696,7 @@ void CharacterBase::oAttack(ABType type)
 			setOpacity(255);
 			setVisible(true);
 			_isVisable = true;
+			removeActiveBuff("stBuff");
 
 			if (_hpBar)
 				_hpBar->setVisible(true);
@@ -4540,6 +4786,7 @@ void CharacterBase::idle()
 
 		if (!getGameLayer()->_isAttackButtonRelease &&
 			_isPlayer &&
+			!_isAI &&
 			!_attackType.empty() &&
 			!_isAllAttackLocked)
 		{
@@ -4548,7 +4795,7 @@ void CharacterBase::idle()
 		}
 		else
 		{
-			if (_isPlayer && checkHasMovement())
+			if (_isPlayer && !_isAI && checkHasMovement())
 				return;
 
 			if (_idleAction)
@@ -4597,14 +4844,18 @@ void CharacterBase::walk(Vec2 direction)
 
 		if (getName() == HeroEnum::Itachi ||
 			getName() == HeroEnum::ImmortalSasuke ||
+			getName() == HeroEnum::ShindenSasuke ||
 			getName() == HeroEnum::Chiyo)
 		{
 			for (auto mo : _monsterArray)
 			{
 				if (mo->getName() == "ItachiSusano" ||
-					mo->getName() == "SasukeSusano")
+					mo->getName() == "SasukeSusano" ||
+					mo->getName() == "ShindenSusano")
 				{
 					mo->setFlipX(_isFlipped);
+					if (mo->getName() == "ShindenSusano" && getContentSize().width > 0.0f)
+						mo->setPositionX(getContentSize().width * 0.5f);
 				}
 				else if (mo->getName() == KugutsuEnum::Parents)
 				{
@@ -4998,6 +5249,9 @@ void CharacterBase::dead()
 	_isCatchOne = false;
 	_isSticking = false;
 	_isInvincible = false;
+	_isHealing = false;
+	_isRestoreScheduled = false;
+	_aiHealState = AIHealState::Normal;
 	_startPoint = Vec2(0, 0);
 	_markPoint = Vec2(0, 0);
 
@@ -5006,6 +5260,9 @@ void CharacterBase::dead()
 	setWalkSpeed(224);
 	_originSpeed = 224;
 
+	unschedule(schedule_selector(CharacterBase::setRestore));
+	disableEffect();
+	clearActiveBuffs();
 	unscheduleUpdate();
 
 	if (_isControlled)
@@ -5105,6 +5362,7 @@ void CharacterBase::dead()
 			setOpacity(255);
 			setVisible(true);
 			_isVisable = true;
+			removeActiveBuff("stBuff");
 
 			if (_hpBar)
 				_hpBar->setVisible(true);
@@ -5558,6 +5816,7 @@ bool CharacterBase::stepBack()
 		getPositionX() <= (getGameLayer()->currentMap->getMapSize().width - 2) * getGameLayer()->currentMap->getTileSize().width)
 	{
 		walk(moveDirection);
+
 		return true;
 	}
 	else
@@ -5645,6 +5904,7 @@ bool CharacterBase::stepBack2()
 	{
 		moveDirection = Vec2(1, _diretionY);
 		walk(moveDirection);
+
 		return true;
 	}
 	else
@@ -5689,21 +5949,22 @@ bool CharacterBase::checkRetri()
 		}
 	}
 
-	if (battleCondiction >= 0)
+	if (battleCondiction >= 0 && getGameLayer() && getGameLayer()->currentMap)
 	{
+		float mapW = getGameLayer()->currentMap->getMapSize().width * getGameLayer()->currentMap->getTileSize().width;
 		if (isKonohaGroup())
 		{
-			if (getPositionX() >= getGameLayer()->currentMap->getTileSize().width * 60)
+			if (getPositionX() >= mapW * 0.625f)
 				return false;
 		}
 		else
 		{
-			if (getPositionX() <= getGameLayer()->currentMap->getTileSize().width * 36)
+			if (getPositionX() <= mapW * 0.375f)
 				return false;
 		}
 	}
 
-	if (getHP() < 1500 && !_isControlled)
+	if ((getHP() < 1500 || getHpPercent() < 0.25f) && !_isControlled)
 		return true;
 	return false;
 }
@@ -5721,12 +5982,20 @@ void CharacterBase::changeSide(Vec2 sp)
 		_isFlipped = true;
 	}
 
-	if (getName() == HeroEnum::Itachi || getName() == HeroEnum::ImmortalSasuke)
+	if (getName() == HeroEnum::Itachi ||
+		getName() == HeroEnum::ImmortalSasuke ||
+		getName() == HeroEnum::ShindenSasuke)
 	{
 		for (auto mo : _monsterArray)
 		{
-			if (mo->getName() == "ItachiSusano" || getName() == "SasukeSusano")
+			if (mo->getName() == "ItachiSusano" ||
+				mo->getName() == "SasukeSusano" ||
+				mo->getName() == "ShindenSusano")
+			{
 				mo->_isFlipped = _isFlipped;
+				if (mo->getName() == "ShindenSusano" && getContentSize().width > 0.0f)
+					mo->setPositionX(getContentSize().width * 0.5f);
+			}
 			mo->setFlipX(_isFlipped);
 		}
 	}

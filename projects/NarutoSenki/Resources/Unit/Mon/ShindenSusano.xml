@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ShindenSusano</p>
+			<p type="behaviour">SasukeSusano</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">120</p>
+			<p type="attackRangeY">160</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>ShindenSusanoo_Move_01</f>
+			<e type="setDelay">15</e>
+			<f>ShindenSusanoo_Move_02</f>
+			<e type="setDelay">12</e>
+			<f>ShindenSusanoo_Move_03</f>
+			<e type="setDelay">12</e>
+			<f>ShindenSusanoo_Move_02</f>
+			<e type="setDelay">12</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>ShindenSusanoo_Move_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>ShindenSusanoo_Move_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/ShindenSasuke/Susanoo.ogg</e>
+			<f>ShindenSusanoo_Move_04</f>
+			<e type="setDelay">4</e>
+			<f>ShindenSusanoo_Move_05</f>
+			<e type="setDelay">4</e>
+			<f>ShindenSusanoo_Move_06</f>
+			<e type="setDelay">6</e>
+			<f>ShindenSusanoo_Move_07</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+</unit>

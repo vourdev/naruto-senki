@@ -3,6 +3,7 @@
 #include "HudLayer.h"
 #include "MyUtils/CCShake.h"
 #include "GameMode/GameModeImpl.h"
+#include "UI/HasSlainTemplate.h"
 #include <algorithm>
 
 MiniIcon::MiniIcon()
@@ -387,6 +388,10 @@ void HudLayer::initHeroInterface()
 	{
 		initPracticeOptionButton();
 	}
+	else
+	{
+		initAutoModeButton();
+	}
 
 	hpLabel = CCLabelBMFont::create(currentPlayer->getHP_Value().asString().c_str(), Fonts::Default);
 	hpLabel->setScale(0.35f);
@@ -624,6 +629,7 @@ void HudLayer::initHeroInterface()
 	_isInitPlayerHud = true;
 
 	applyCustomHudLayout();
+	refreshBuffIndicators();
 }
 
 void HudLayer::addMapIcon()
@@ -823,16 +829,19 @@ void HudLayer::setReport(const string &slayer, const string &dead, uint32_t kill
 
 	if (isDisplay)
 	{
-		float length;
-		reportSprite = createReport(slayer, dead, length);
-		reportSprite->setPosition(Vec2(winSize.width / 2 - length / 2, winSize.height - 80));
-		addChild(reportSprite, 500);
-
-		auto su = ScaleBy::create(0.2f, 1.0f);
-		auto delay = DelayTime::create(2.0f);
-		auto call = CallFunc::create(std::bind(&HudLayer::setReportCache, this));
-		auto seq = newSequence(su, su->reverse(), delay, call);
-		reportSprite->runAction(seq);
+		if (reportSprite)
+		{
+			reportSprite->stopAllActions();
+			reportSprite->removeFromParent();
+			reportSprite = nullptr;
+		}
+		auto banner = static_cast<HasSlainTemplate *>(createReport(slayer, dead));
+		reportSprite = banner;
+		if (banner)
+		{
+			addChild(banner, 500);
+			banner->playNotification(std::bind(&HudLayer::setReportCache, this));
+		}
 	}
 
 	_reportListArray.push_back({
@@ -847,23 +856,25 @@ void HudLayer::setReport(const string &slayer, const string &dead, uint32_t kill
 
 void HudLayer::setReportCache()
 {
-	reportSprite->removeFromParent();
+	if (reportSprite)
+	{
+		reportSprite->stopAllActions();
+		reportSprite->removeFromParent();
+		reportSprite = nullptr;
+	}
 
 	for (auto &data : _reportListArray)
 	{
 		if (data.isDisplay) // TODO: Improve performance
 			continue;
 
-		float length;
-		reportSprite = createReport(data.slayer, data.dead, length);
-		reportSprite->setPosition(Vec2(winSize.width / 2 - length / 2, winSize.height - 80));
-		addChild(reportSprite, 500);
-
-		auto su = ScaleBy::create(0.2f, 1.1f);
-		auto delay = DelayTime::create(2.0f);
-		auto call = CallFunc::create(std::bind(&HudLayer::setReportCache, this));
-		auto seq = newSequence(su, su->reverse(), delay, call);
-		reportSprite->runAction(seq);
+		auto banner = static_cast<HasSlainTemplate *>(createReport(data.slayer, data.dead));
+		reportSprite = banner;
+		if (banner)
+		{
+			addChild(banner, 500);
+			banner->playNotification(std::bind(&HudLayer::setReportCache, this));
+		}
 
 		if (data.dead != kRoleTower)
 		{
@@ -929,50 +940,94 @@ void HudLayer::setReportCache()
 
 void HudLayer::setBuffDisplay(const char *buffName, float buffStayTime)
 {
-	// TODO: Display buff sprite
-	return;
+	refreshBuffIndicators();
+}
 
-#if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID || CC_TARGET_PLATFORM == CC_PLATFORM_IOS)
-	float scale = 0.35f;
-#else
-	float scale = 0.40f;
-#endif
-
-	auto buffSprite = Sprite::createWithSpriteFrameName(format("{}_{}.png", getGameLayer()->currentPlayer->getName(), buffName).c_str());
-	if (buffSprite == nullptr)
-		return;
-	buffSprite->setAnchorPoint(Vec2(0, 0));
-	buffSprite->setPosition(Vec2(8, item1Button->getPositionY() + 76 - 28 * _buffCount));
-	if (buffStayTime != 0)
+void HudLayer::refreshBuffIndicators()
+{
+	auto gameLayer = getGameLayer();
+	auto player = gameLayer ? gameLayer->currentPlayer : nullptr;
+	if (!player)
 	{
-		if (_buffCount == 0)
-		{
-			bcdLabel1 = CCLabelBMFont::create(to_cstr(buffStayTime), Fonts::Default);
-			bcdLabel1->setScale(scale);
-			bcdLabel1->setPosition(Vec2(5, 5));
-			bcdLabel1->setAnchorPoint(Vec2(0.5, 0.5));
-			buffSprite->addChild(bcdLabel1);
-			schedule(schedule_selector(HudLayer::updateBuffDisplay), 1.0f);
-		}
-		else
-		{
-			bcdLabel2 = CCLabelBMFont::create(to_cstr(buffStayTime), Fonts::Default);
-			bcdLabel2->setScale(scale);
-			bcdLabel2->setPosition(Vec2(5, 5));
-			bcdLabel2->setAnchorPoint(Vec2(0.5, 0.5));
-			buffSprite->addChild(bcdLabel2);
-			schedule(schedule_selector(HudLayer::updateBuffDisplay2), 1.0f);
-		}
+		if (_buffContainer)
+			_buffContainer->removeAllChildren();
+		return;
 	}
 
-	auto delay = DelayTime::create(buffStayTime - 3);
-	auto call = CallFunc::create(std::bind(&HudLayer::clearBuffDisplay, this, buffSprite));
-	auto seq = newSequence(delay, call);
-	buffSprite->runAction(seq);
-	buffSprite->setTag(0);
+	if (!_buffContainer)
+	{
+		_buffContainer = Node::create();
+		_buffContainer->setAnchorPoint(Vec2(0.0f, 1.0f));
+		_buffContainer->setPosition(Vec2(6.0f, winSize.height - 118.0f));
+		addChild(_buffContainer, 450);
+	}
 
-	addChild(buffSprite, 500);
-	_buffCount++;
+	_buffContainer->removeAllChildren();
+	const auto &buffs = player->getActiveBuffs();
+	if (buffs.empty())
+		return;
+
+	constexpr float kSlotSize = 22.0f;
+	constexpr float kSpacingX = 25.0f;
+	constexpr float kSpacingY = 26.0f;
+	constexpr int kColsPerRow = 6;
+
+	for (size_t i = 0; i < buffs.size(); ++i)
+	{
+		const auto &buff = buffs[i];
+		const int col = static_cast<int>(i % kColsPerRow);
+		const int row = static_cast<int>(i / kColsPerRow);
+
+		auto slotNode = Node::create();
+		slotNode->setContentSize(CCSize(kSlotSize, kSlotSize));
+		slotNode->setAnchorPoint(Vec2(0.0f, 1.0f));
+		slotNode->setPosition(Vec2(col * kSpacingX, -row * kSpacingY));
+
+		// Gold-amber outer frame matching game HUD style + dark inner backing
+		auto frameBorder = LayerColor::create(ccc4(220, 170, 60, 235), kSlotSize, kSlotSize);
+		frameBorder->setPosition(Vec2(0.0f, 0.0f));
+		slotNode->addChild(frameBorder, 0);
+
+		auto innerBg = LayerColor::create(ccc4(18, 22, 30, 230), kSlotSize - 2.0f, kSlotSize - 2.0f);
+		innerBg->setPosition(Vec2(1.0f, 1.0f));
+		slotNode->addChild(innerBg, 1);
+
+		SpriteFrame *iconFrame = !buff.iconFrame.empty() ? getSpriteFrame(buff.iconFrame) : nullptr;
+		if (!iconFrame)
+			iconFrame = getSpriteFrame(player->getName() + "_skill1.png");
+		if (!iconFrame)
+			iconFrame = getSpriteFrame(player->getName() + "_avatar.png");
+
+		if (iconFrame)
+		{
+			auto iconSprite = Sprite::createWithSpriteFrame(iconFrame);
+			const CCSize sz = iconSprite->getContentSize();
+			if (sz.width > 0.0f && sz.height > 0.0f)
+			{
+				const float target = kSlotSize - 3.0f;
+				iconSprite->setScale(MIN(target / sz.width, target / sz.height));
+			}
+			iconSprite->setPosition(Vec2(kSlotSize * 0.5f, kSlotSize * 0.5f));
+			slotNode->addChild(iconSprite, 2);
+		}
+
+		// High-contrast countdown pill ONLY for timed buffs (no ON/OFF badge for untimed stances like Eight Gates Lee)
+		if (buff.timed)
+		{
+			auto timerBg = LayerColor::create(ccc4(0, 0, 0, 200), kSlotSize - 2.0f, 8.5f);
+			timerBg->setPosition(Vec2(1.0f, 1.0f));
+			slotNode->addChild(timerBg, 3);
+
+			std::string labelText = format("{}s", static_cast<int>(ceilf(MAX(0.1f, buff.remaining))));
+			auto timerLabel = CCLabelTTF::create(labelText.c_str(), "Arial", 8);
+			timerLabel->setColor(ccc3(255, 245, 200));
+			timerLabel->setAnchorPoint(Vec2(0.5f, 0.5f));
+			timerLabel->setPosition(Vec2(kSlotSize * 0.5f, 5.2f));
+			slotNode->addChild(timerLabel, 4);
+		}
+
+		_buffContainer->addChild(slotNode);
+	}
 }
 
 void HudLayer::updateBuffDisplay(float dt)
@@ -1138,82 +1193,13 @@ Sprite *HudLayer::createSPCReport(uint32_t killNum, int num)
 	return reportSPCSprite;
 }
 
-static Sprite *createReportSpriteSafe(const string &unitName, const string &suffix, const string &fallbackUnit)
+Node *HudLayer::createReport(const string &slayer, const string &dead)
 {
-	string lookup = unitName;
-	auto frame = getSpriteFrame(lookup + suffix);
-	if (!frame && (lookup == "Dummy1" || lookup == "Dummy2"))
-	{
-		frame = getSpriteFrame("Dummy" + suffix);
-	}
-	if (!frame && !fallbackUnit.empty())
-	{
-		frame = getSpriteFrame(fallbackUnit + suffix);
-	}
-	if (!frame)
-	{
-		frame = getSpriteFrame("Naruto" + suffix);
-	}
-	if (frame)
-	{
-		return Sprite::createWithSpriteFrame(frame);
-	}
-	return Sprite::create();
-}
-
-Sprite *HudLayer::createReport(const string &slayer, const string &dead, float &length)
-{
-	Sprite *reportSprite = Sprite::create();
-
-	Sprite *slain_p = createReportSpriteSafe(slayer, "_rp.png", "Naruto");
-	slain_p->setAnchorPoint(Vec2(0, 0.5f));
-	slain_p->setPosition(Vec2(0, 0));
-	reportSprite->addChild(slain_p);
-
-	Sprite *slain_pf = createReportSpriteSafe(slayer, "_rpf.png", "Naruto");
-	slain_pf->setPosition(Vec2(slain_p->getContentSize().width, 0));
-	slain_pf->setAnchorPoint(Vec2(0, 0.5f));
-	reportSprite->addChild(slain_pf);
-
-	Sprite *slain;
-	if (dead != kRoleTower)
-	{
-		auto slainFrame = getSpriteFrame("slain.png");
-		slain = slainFrame ? Sprite::createWithSpriteFrame(slainFrame) : Sprite::create();
-		reportSprite->addChild(slain);
-	}
-	else
-	{
-		auto destroyFrame = getSpriteFrame("destroy.png");
-		slain = destroyFrame ? Sprite::createWithSpriteFrame(destroyFrame) : Sprite::create();
-		reportSprite->addChild(slain);
-	}
-	slain->setAnchorPoint(Vec2(0, 0.5f));
-	slain->setPosition(Vec2(slain_pf->getPositionX() + slain_pf->getContentSize().width, 0));
-
-	Sprite *death_pf = createReportSpriteSafe(dead, "_rpf.png", dead == kRoleTower ? kRoleTower : "Dummy");
-	death_pf->setAnchorPoint(Vec2(0, 0.5f));
-	death_pf->setPosition(Vec2(slain->getPositionX() + slain->getContentSize().width, 0));
-	reportSprite->addChild(death_pf);
-	Sprite *death_p = nullptr;
-	if (dead != kRoleTower)
-	{
-		death_p = createReportSpriteSafe(dead, "_rp.png", "Dummy");
-		death_p->setAnchorPoint(Vec2(0, 0.5f));
-		death_p->setPosition(Vec2(death_pf->getPositionX() + death_pf->getContentSize().width, 0));
-		reportSprite->addChild(death_p);
-	}
-
-	if (dead != kRoleTower && death_p)
-	{
-		length = slain_p->getContentSize().width + slain_pf->getContentSize().width + slain->getContentSize().width + death_pf->getContentSize().width + death_p->getContentSize().width;
-	}
-	else
-	{
-		length = slain_p->getContentSize().width + slain_pf->getContentSize().width + slain->getContentSize().width + death_pf->getContentSize().width;
-	}
-
-	return reportSprite;
+	HasSlainTemplate::EventData event;
+	event.killerId = slayer;
+	event.targetId = dead;
+	event.isTowerDestroy = (dead == kRoleTower);
+	return HasSlainTemplate::create(event);
 }
 
 void HudLayer::attackButtonClick(ABType type)
@@ -1668,14 +1654,152 @@ void HudLayer::applyCustomHudLayout()
 	applyBtn(item4Button, "it4");
 }
 
+bool HudLayer::isManualInputBlocked() const
+{
+	return _isAllButtonLocked || (getGameLayer() && getGameLayer()->isPlayerManualInputBlocked());
+}
+
+void HudLayer::initAutoModeButton()
+{
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Training)
+		return;
+
+	addSingleSprite("UI/auto_btn_off.png", "auto_btn_off.png");
+	addSingleSprite("UI/auto_btn_on.png", "auto_btn_on.png");
+
+	auto makeFace = [](const char *frameName, bool pressedTint) -> Sprite * {
+		auto frame = getSpriteFrame(frameName);
+		auto sp = frame ? Sprite::createWithSpriteFrame(frame) : Sprite::create();
+		if (sp)
+		{
+			sp->setScale(0.5f);
+			if (pressedTint)
+				sp->setColor(ccc3(210, 210, 210));
+		}
+		return sp;
+	};
+
+	auto normalFace = makeFace("auto_btn_off.png", false);
+	auto selectedFace = makeFace("auto_btn_off.png", true);
+	if (!normalFace)
+		return;
+
+	_autoMenuItem = MenuItemSprite::create(
+		normalFace,
+		selectedFace ? selectedFace : normalFace,
+		nullptr,
+		this,
+		menu_selector(HudLayer::onAutoModeToggle)
+	);
+	_autoMenuItem->setAnchorPoint(Vec2(0.5f, 0.5f));
+	_autoMenuItem->setPosition(Vec2(0.0f, 0.0f));
+
+	if (_autoMenu)
+	{
+		_autoMenu->removeFromParent();
+		_autoMenu = nullptr;
+	}
+
+	// Top bar badge placed cleanly to the left of minimap_bg (minimap_bg width=121, banner y=winHeight-80)
+	_autoMenu = Menu::create(_autoMenuItem, nullptr);
+	_autoMenu->setPosition(Vec2(winSize.width - 156.0f, winSize.height - 16.0f));
+	addChild(_autoMenu, 5000);
+
+	updateAutoButtonState(getGameLayer() && getGameLayer()->isAutoMode(), false);
+}
+
+void HudLayer::onAutoModeToggle(Ref *sender)
+{
+	if (getGameLayer())
+		getGameLayer()->toggleAutoMode();
+}
+
+void HudLayer::updateAutoButtonState(bool enabled, bool showBanner)
+{
+	if (_autoMenuItem)
+	{
+		const char *frameName = enabled ? "auto_btn_on.png" : "auto_btn_off.png";
+		auto frame = getSpriteFrame(frameName);
+		if (frame)
+		{
+			auto norm = Sprite::createWithSpriteFrame(frame);
+			norm->setScale(0.5f);
+			auto sel = Sprite::createWithSpriteFrame(frame);
+			sel->setScale(0.5f);
+			sel->setColor(ccc3(210, 210, 210));
+			_autoMenuItem->setNormalImage(norm);
+			_autoMenuItem->setSelectedImage(sel);
+		}
+	}
+
+	const GLubyte controlOpacity = enabled ? 185 : 255;
+	if (_joyStick) _joyStick->setOpacity(controlOpacity);
+	if (nAttackButton) nAttackButton->setOpacity(controlOpacity);
+	if (skill1Button) skill1Button->setOpacity(controlOpacity);
+	if (skill2Button) skill2Button->setOpacity(controlOpacity);
+	if (skill3Button) skill3Button->setOpacity(controlOpacity);
+	if (skill4Button) skill4Button->setOpacity(controlOpacity);
+	if (skill5Button) skill5Button->setOpacity(controlOpacity);
+	if (item1Button) item1Button->setOpacity(controlOpacity);
+	if (item2Button) item2Button->setOpacity(controlOpacity);
+	if (item3Button) item3Button->setOpacity(controlOpacity);
+	if (item4Button) item4Button->setOpacity(controlOpacity);
+
+	if (showBanner)
+	{
+		constexpr int kAutoToastTag = 9411;
+		removeChildByTag(kAutoToastTag, true);
+
+		auto toast = CCLabelTTF::create(enabled ? "AUTO MODE: ON" : "AUTO MODE: OFF", "Arial", 14);
+		toast->setColor(enabled ? ccc3(130, 255, 160) : ccc3(255, 220, 140));
+		toast->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.72f));
+		toast->setTag(kAutoToastTag);
+		addChild(toast, 5100);
+		toast->runAction(newSequence(
+			DelayTime::create(0.75f),
+			FadeOut::create(0.35f),
+			CallFunc::create([toast]() { toast->removeFromParent(); })
+		));
+	}
+}
+
+void HudLayer::notifySkillUsed(ABType type)
+{
+	ActionButton *btn = nullptr;
+	switch (type)
+	{
+	case SKILL1: btn = skill1Button; break;
+	case SKILL2: btn = skill2Button; break;
+	case SKILL3: btn = skill3Button; break;
+	case Item1:  btn = item1Button;  break;
+	default:     break;
+	}
+	if (btn)
+		btn->beganAnimation();
+}
+
+void HudLayer::notifyGearUsed(GearType type)
+{
+	ActionButton *items[] = { item2Button, item3Button, item4Button };
+	for (auto *btn : items)
+	{
+		if (btn && btn->_gearType == type && btn->isVisible())
+		{
+			btn->beganAnimation();
+			break;
+		}
+	}
+}
+
 void HudLayer::initPracticeOptionButton()
 {
 	auto ws = winSize;
 	auto winWidth = ws.width;
 	auto winHeight = ws.height;
 
-	addSingleSprite("option.png", "option.png");
-	auto frame = getSpriteFrame("option.png");
+	addSingleSprite("UI/option_btn.png", "option_btn.png");
+	auto frame = getSpriteFrame("option_btn.png");
 	Sprite *optNormal = nullptr;
 	Sprite *optSelected = nullptr;
 	if (frame)
@@ -1685,13 +1809,13 @@ void HudLayer::initPracticeOptionButton()
 	}
 	else
 	{
-		optNormal = Sprite::create("option.png");
-		optSelected = Sprite::create("option.png");
+		optNormal = Sprite::create("UI/option_btn.png");
+		optSelected = Sprite::create("UI/option_btn.png");
 	}
 
 	if (!optNormal)
 	{
-		CCLOGERROR("Failed to load option.png for Training mode");
+		CCLOGERROR("Failed to load UI/option_btn.png for Training mode");
 		return;
 	}
 
@@ -1718,7 +1842,7 @@ void HudLayer::initPracticeOptionButton()
 	optionMenuItem->setPosition(Vec2(0, 0));
 
 	optionMenu = Menu::create(optionMenuItem, nullptr);
-	optionMenu->setPosition(Vec2(winWidth - 46.0f, winHeight * 0.52f));
+	optionMenu->setPosition(Vec2(winWidth - 48.0f, winHeight * 0.52f));
 	addChild(optionMenu, 5000);
 }
 
