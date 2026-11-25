@@ -603,6 +603,8 @@ public:
 			for (auto mo : matched)
 			{
 				std::erase(_monsterArray, mo);
+				// a removed node must not stay registered as a notification observer
+				CCNotificationCenter::sharedNotificationCenter()->removeAllObservers(mo);
 				mo->removeFromParent();
 			}
 		}

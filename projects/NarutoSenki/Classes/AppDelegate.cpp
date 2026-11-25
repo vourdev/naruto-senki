@@ -106,7 +106,7 @@ bool AppDelegate::applicationDidFinishLaunching()
 	bool isFullscreen = false;
 	int width = 1280;
 	int height = 720;
-	const char *title = "Naruto Senki";
+	const char *title = "火影战记";
 
 	lua_getL;
 	lua_getglobal(L, "ENABLE_FULL_SCREEN");
