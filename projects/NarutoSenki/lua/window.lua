@@ -2,7 +2,7 @@
 -- Window settings
 --
 
-WINDOW_TITLE        = 'Naruto Senki'
+WINDOW_TITLE        = '火影战记'
 
 ENABLE_FULL_SCREEN  = false -- Windwos OS Only
 

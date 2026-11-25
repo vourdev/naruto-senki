@@ -170,6 +170,9 @@ public:
 
 	bool isAutoMode() const { return _isAutoMode; }
 	void setAutoMode(bool enabled);
+	// Re-apply AUTO mode to the unit the player currently drives after something cleared its AI
+	// (Ino mind control ending, death while controlled, respawn, Random Deathmatch hero swap).
+	void reapplyAutoMode(CharacterBase *unit);
 	void toggleAutoMode();
 	bool isPlayerManualInputBlocked() const;
 

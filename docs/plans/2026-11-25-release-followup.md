@@ -1,151 +1,140 @@
-# Implementation Plan — Release Follow-up (ShindenSasuke standalone, class per unit, base regen, AI)
+# Implementation Plan — Release Follow-up (rev. 2)
 
 Dokumen ini untuk AI agent yang melanjutkan pekerjaan. Baca **seluruhnya** sebelum menyentuh kode.
 
 - Repo: `/Users/zero/Projects/NARSEN/NarutoSenki-Blacksoul` (Cocos2d-x 2.2.6, C++ + Lua 5.1/tolua, build Android ndk-build).
 - Path pendek di bawah relatif ke `projects/NarutoSenki/` (`Classes/`, `Resources/`, `lua/`, `tools/`).
-- **Rules wajib:** `/Users/zero/Projects/NARSEN/AGENTS.md` (di luar git). Terutama §8 (verifikasi), §9 (import + Definition of Done), §12 (pelajaran bug), §13 (balance), §14 (class & AI). Aturan di sana mengalahkan dokumen ini bila bertentangan.
+- **Rules wajib:** `/Users/zero/Projects/NARSEN/AGENTS.md` (di luar git): §8 (verifikasi), §9 (import + Definition of Done), §11 (roster — sudah diperbarui untuk rev. 2), §12 (pelajaran bug), §13 (balance), §14 (class & AI). Rules mengalahkan dokumen ini bila bertentangan.
 - Bahasa user: Indonesia. Laporan akhir dalam Bahasa Indonesia.
 
 ---
 
-## 0. Kondisi awal (per 2026-11-25)
+## 0. Kondisi awal
 
-- `main` = `d032955` (sudah di-push). Berisi: class per hero roster, AI berbasis data (`GenericShinobi`), perbaikan pivot sprite, Training popup (player-only, beli/lepas gear), AUTO/AI mode, ShindenSasuke ougi 2 = **transform Susanoo 12 s** (bukan summon).
-- **Working tree punya pekerjaan BELUM di-commit dari agent lain** (jangan dibuang):
-  1. **ShindenSasuke jadi hero mandiri** (sebagian besar sudah): `Classes/Core/Shinobi/ShindenSasuke.hpp` (baru), Provider/CharacterRegistry/LoadLayer/UnitDefines/basic.lua/SkillLayer.lua/utils.lua, `setTransform` dihapus dari akhir skill05 `SasukeRinnegan.xml`, aset `Select/ShindenSasuke_select.png` + `_font.png`, `balance.py` (ShindenSasuke = `one_form`, SasukeRinnegan = `two_form_final`).
-  2. **Naruto revamp**: `NarutoKuramaLink → FinalNaruto → NarutoRikudou` (unit, Mon, audio, UI, class `NarutoKuramaLink.hpp`). Mengganti `Naruto` di slot roster & `kHeroList`.
-- Status working tree saat ini: unit test 57 OK, `narsen check --all` 0 error, `--strict` ShindenSasuke/SasukeRinnegan/ImmortalSasuke 0 error. **Belum** di-build/diuji emulator.
+`main` berisi (urut): `d032955` release review → `3f41530` ShindenSasuke mandiri + Naruto revamp (`NarutoKuramaLink → FinalNaruto → NarutoRikudou`) → `044a706` kamera drag 2D, roster 5 tab, MadaraMusou dihapus → `9362e51` update sprite/audio ShindenSasuke & SasukeRinnegan → **`fix/review-and-rename`** (rev. 2 ini, lihat §1).
 
-**Langkah pertama wajib:** buat branch `feat/release-followup` dari `main`, lalu commit dua pekerjaan di atas **terpisah** (commit 1: ShindenSasuke standalone; commit 2: Naruto revamp) setelah memastikan masing-masing lolos test/lint. Jangan campur dengan pekerjaan di dokumen ini.
+Sebelum mulai: `git fetch && git checkout main && git pull`, lalu buat branch `feat/release-followup-2`. Agent lain bisa aktif di repo yang sama — selalu `git status` dulu, jangan menimpa perubahan yang belum di-commit milik orang lain, rebase sebelum push.
 
----
+## 1. Sudah dikerjakan di rev. 2 (jangan diulang — cukup diverifikasi)
 
-## 1. Keputusan user (final, jangan diubah)
+| Perubahan | File |
+|---|---|
+| Nama aplikasi **火影战记** (Android launcher, iOS display name, judul jendela desktop/mac) | `proj.android-studio/app/res/values*/strings.xml`, `proj.ios/Info.plist`, `Classes/AppDelegate.cpp`, `proj.mac/AppController.mm`, `lua/window.lua` |
+| Kamera: sumbu Y tidak lagi mengikuti hero (lane bawah sempat keluar layar di map 448–480 px); drag vertikal tetap bisa. Pan hanya oleh jari yang memulai. Overlay redup ougi ikut posisi Y layer | `Classes/GameLayer.cpp` |
+| AUTO mode: hero tidak lagi membeku setelah ganti hero (Random Deathmatch), setelah mind-control Ino berakhir/mati saat dikontrol, saat respawn, dan unit tangkapan Ino milik pemain dijalankan AI | `GameLayer.cpp/.h` (`reapplyAutoMode`), `Core/Shinobi/Ino.hpp`, `CharacterBase.cpp`, `Core/Hero.hpp`, `GameMode/Impl/RandomDeathmatch.hpp` |
+| ShindenSasuke: ougi 2 saat sudah Susanoo tidak lagi menumpuk stat (dulu +5000 DEF & nAttack 1540 permanen); berakhirnya Susanoo hanya menghapus efek Susanoo (bukan semua buff/efek skill) | `Core/Shinobi/Sasuke.hpp` (`_inSusanoo`), `CharacterBase.h` (`removeAllMonAndCleanup` juga melepas observer) |
+| Tombol skill menampilkan cooldown lagi saat pemain dikontrol Ino | `ActionButton.cpp` |
+| Ikon aura GroupBuff tidak dobel pada caster | `CharacterBase.cpp` |
+| Antrian notifikasi kill tidak macet bila banner gagal dibuat | `HudLayer.cpp` |
+| Record menang/waktu tersimpan untuk hero yang ditambahkan setelah instalasi pertama (ShindenSasuke, NarutoKuramaLink, dll.) | `MyUtils/KTools.cpp` (`initTableInDB`) |
+| Sisa MadaraMusou dihapus: Mon `TengaiShinsei`, Projectile `SusanoWaveChop`, cabang kode mati | `Resources/Unit/Mon`, `Resources/Unit/Projectile`, `CharacterBase.cpp` |
+| Kill-feed NarutoKuramaLink = "UZUMAKI NARUTO" (sama dengan layar seleksi) | `Classes/Data/CharacterDisplayMeta.h` |
+| `balance.py` membaca cooldown seperti engine (bilangan bulat) | `tools/balance.py` |
+
+Status rev. 2: unit test 57 OK, `narsen check --all` 0 error, build debug dijalankan (lihat laporan). **Smoke test emulator untuk rev. 2 belum dilakukan** → lakukan sebagai langkah pertama (§3 Bagian 0).
+
+## 2. Keputusan user (final)
 
 | Topik | Keputusan |
 |---|---|
-| ShindenSasuke | **Karakter mandiri** (bisa dipilih), bukan form transform SasukeRinnegan. Ougi 2 tetap transform Susanoo 12 s. |
-| Amenotejikara (S1 SasukeRinnegan, juga S1 ShindenSasuke) | **Murni tukar posisi**: `attackValue 0`, tanpa `setAttackBox`. Disengaja. Balance menganggapnya skill utility (di bawah `UTILITY_FRAC`). Jangan "memperbaiki" damage-nya. |
-| Rantai Sasuke | `ImmortalSasuke → SasukeRinnegan` (2 form). |
+| ShindenSasuke | Hero mandiri; ougi 2 = transform Susanoo 12 s. |
+| Amenotejikara (S1 SasukeRinnegan) | Murni tukar posisi: `attackValue 0`, tanpa `setAttackBox`. Disengaja. |
+| Rantai Sasuke | `ImmortalSasuke → SasukeRinnegan`. |
+| Nama aplikasi | 火影战记 (package `com.blacksoul.narutosenki` tidak diubah). |
 
 ---
 
-## 2. Pekerjaan
+## 3. Pekerjaan
 
-Urutan disarankan: A → B → C → D → E → F → G. Setelah tiap bagian: `luac -p` (Lua yang diubah), unit test, `narsen check --all`, `narsen build --debug`. Commit per bagian.
+Urutan: 0 → A → B → C → D → E → F → G → H. Setelah tiap bagian: `luac -p` (Lua yang diubah), unit test, `./narsen check --all`, `./narsen build --debug`. Commit per bagian.
 
-### A. Selesaikan ShindenSasuke sebagai karakter mandiri
+### Bagian 0. Verifikasi rev. 2 di emulator (wajib dulu)
+- Launcher Android menampilkan **火影战记** (screenshot home/app drawer).
+- Map tinggi (map 6–8, 17–23) dan Training: kamera tidak naik-turun saat hero melompat/terlempar; drag peta horizontal & vertikal lalu kembali mulus; ougi meredupkan seluruh layar.
+- AUTO mode: Random Deathmatch (mati → ganti hero → tetap jalan sendiri), lawan Ino (Shintenshin pada pemain → selesai → AUTO tetap jalan), mati & respawn dengan AUTO.
+- ShindenSasuke: ougi 2 dua kali beruntun → setelah 12 s DEF/nAttack kembali normal (cek di Training inspector HP/serangan); buff heal/chakra lain tetap tampil.
+- Menang dengan ShindenSasuke di atas data lama (install tanpa uninstall) → rekor muncul.
 
-Sisa pekerjaan dari WIP:
-
-1. **Identitas class (AGENTS §14).** Saat ini `ShindenSasuke.hpp` kosong (`class ShindenSasuke : public Sasuke {}`) dan semua logikanya masih di `Sasuke.hpp` (13 referensi `ShindenSasuke`: `setAIHandler(perform_ShindenSasuke)`, `changeAction_/resumeAction_/setActionResume_ShindenSasuke`, `cleanupSusanooState_ShindenSasuke`). Pindahkan logika itu ke `ShindenSasuke.hpp` (override `setID`, `changeAction`, `resumeAction`, `setActionResume`, `attack`, `perform`) supaya Sasuke.hpp hanya berisi keluarga ImmortalSasuke/SasukeRinnegan. Perilaku harus identik.
-2. **Susanoo = transform → hapus sisa summon.** Yang sudah tidak dipakai: class `Classes/Core/Kuchiyose/ShindenSusanoo.hpp`, `SummonEnum::ShindenSusanoo`, mapping `is("ShindenSusanoo")` di `Provider.hpp`, `#include "Kuchiyose/ShindenSusanoo.hpp"` di `Sasuke.hpp`, override `Sasuke::createClone` (komentar "Legacy createClone fallback"), cabang `summonOwnAttack`/`HeroEnum::ShindenSasuke` di `CharacterBase::setClone` (~baris 3509), `Resources/Unit/Kuchiyose/ShindenSusanoo/ShindenSusanoo.xml`.
-   - **Perhatian:** frame `ShindenSusanoo_Move_*` masih dipakai (`ShindenSasuke.xml` baris ~319, ~351, dan `Resources/Unit/Mon/ShindenSusano.xml`) dan dimuat lewat `addSprites(mk_kuchiyose_plist("ShindenSusanoo"))` di `LoadLayer.cpp`. Sesuai AGENTS §12 #4 (self-contained): **vendor** frame tersebut ke shard milik hero (`Unit/Ninja/ShindenSasuke/ShindenSasuke_<N>.plist`, nomor berikutnya tanpa lompatan) memakai `tools/import_lib.py` (`read_sheet` + `pack`, posisi dari `offset`), lalu hapus folder Kuchiyose dan cabang preload/unload `mk_kuchiyose_plist("ShindenSusanoo")` di `LoadLayer.cpp` + `narsen_lint.PRELOAD_EXTRAS`. Verifikasi selisih posisi render 0 px (lihat skrip perbandingan di §5).
-3. **Cek UI art kartu & font** (`Select/ShindenSasuke_select.png`, `_font.png`) terhadap AGENTS §2.B & §4 dan Naruto SoT: mata y≈26–29 di kartu, font 2 baris (kanji `fztc.ttf` gradasi tan + romaji `njnaruto.ttf`), tinggi 58. Buat contact sheet berdampingan dengan Naruto **dan lihat gambarnya**. Perhatian: aset NSWOS `heroHalf/ShindenSasuke.png`, `halfResult/ShindenSasuke_half.png`, `Record/ShindenSasuke_full.png` (234×213 kosong), `Ougis2/ShindenSasuke_CutIn.png` di `raw_assets/nswos_ninja_legends_extracted` **salah label (karakter perempuan lain)** — jangan dipakai.
-4. **Balance.** Sudah `one_form`, HP 6500. Jalankan `python3 tools/balance.py` — semua skill ShindenSasuke harus tanpa tanda `!`. Ougi 2 transform dihitung lewat `BUFF_TRANSFORM_ATTACK` (`skill11` × ayunan selama `attackRangeY` detik).
-5. **AGENTS.md §11** (file di luar repo, edit langsung): ubah baris "ShindenSasuke" → hero mandiri di halaman 4 (slot setelah MadaraMusou), ougi 2 transform Susanoo 12 s, S1 Amenotejikara murni swap; ubah baris "SasukeRinnegan" bahwa rantai berhenti di SasukeRinnegan. Tambah catatan Amenotejikara = swap tanpa damage (disengaja).
-
-**Selesai bila:** `narsen check ShindenSasuke --strict` 0, lint `class` 0 error, emulator: ShindenSasuke bisa dipilih dari halaman 4, S1–S5 + transform Susanoo 12 s jalan, kaki tidak melompat, SasukeRinnegan tidak lagi berubah jadi ShindenSasuke.
+### A. ShindenSasuke — rapikan identitas class & sisa summon
+1. **Identitas class (AGENTS §14):** `ShindenSasuke.hpp` masih kosong; seluruh logika ShindenSasuke (14 referensi) ada di `Core/Shinobi/Sasuke.hpp` (`perform_ShindenSasuke`, `changeAction_/resumeAction_/setActionResume_/cleanupSusanooState_ShindenSasuke`, `_inSusanoo`). Pindahkan ke `ShindenSasuke.hpp` (override `setID`, `perform`, `changeAction`, `resumeAction`, `setActionResume`, `attack`). Perilaku identik.
+2. **Sisa summon Susanoo (tidak dipakai lagi):** class `Core/Kuchiyose/ShindenSusanoo.hpp`, `SummonEnum::ShindenSusanoo`, mapping `is("ShindenSusanoo")` + include di `Provider.hpp` (~111, ~161), include di `Sasuke.hpp:3`, override `Sasuke::createClone` "Legacy createClone fallback", cabang `HeroEnum::ShindenSasuke` di `CharacterBase::setClone` (~3502), `Resources/Unit/Kuchiyose/ShindenSusanoo/ShindenSusanoo.xml`.
+   - **Perhatian:** frame `ShindenSusanoo_Move_*` masih dipakai `ShindenSasuke.xml` (8×) dan `Mon/ShindenSusano.xml` (10×), dimuat lewat `addSprites(mk_kuchiyose_plist("ShindenSusanoo"))` (`LoadLayer.cpp` ~286/~420, mirror `narsen_lint.PRELOAD_EXTRAS` baris ~101). Sesuai AGENTS §12 #4: vendor frame itu ke shard ShindenSasuke berikutnya (nomor tanpa lompatan) dengan `tools/import_lib.py` (`read_sheet` + `pack`, posisi dari `offset`), verifikasi selisih posisi render 0 px, baru hapus folder Kuchiyose + cabang preload/unload + PRELOAD_EXTRAS.
+3. **UI art kartu & font** (`Select/ShindenSasuke_select.png`, `_font.png`, `_half.png`) dicek terhadap AGENTS §2.B/§4 dengan contact sheet berdampingan Naruto (lihat gambarnya). Aset NSWOS ShindenSasuke salah label — jangan dipakai.
+4. `python3 tools/balance.py`: ShindenSasuke (`one_form`) tanpa tanda `!`.
 
 ### B. Class sendiri untuk Guardian Han & Roshi
+- Sekarang `is_or("Roshi", "Han") ptr = new Guardian();` (`Core/Provider.hpp`), class bersama `Core/Guardian/Guardian.hpp`.
+- Buat `Core/Guardian/Han.hpp`, `Roshi.hpp` (`: public Guardian`), petakan masing-masing; pindahkan logika khusus nama (`grep -n '"Han"\|"Roshi"\|HeroEnum::Han\|HeroEnum::Roshi' Classes`) ke class-nya. Perilaku identik.
+- Perluas lint `class` (`tools/narsen_lint.py: lint_classes`) untuk unit `Resources/Unit/Guardian/*`.
+- Uji: mode HardCore 4v4 ("Story"), Han/Roshi muncul, bergerak, menyerang.
 
-- Sekarang: `is_or("Roshi", "Han") ptr = new Guardian();` (`Provider.hpp` ~194), class bersama `Classes/Core/Guardian/Guardian.hpp`.
-- Buat `Classes/Core/Guardian/Han.hpp` dan `Roshi.hpp` (`class Han : public Guardian {}` dst.), petakan masing-masing di Provider. Pindahkan logika khusus nama (cari `HeroEnum::Han`, `"Han"`, `"Roshi"` di `CharacterBase.cpp`, `GameLayer.cpp`, `LoadLayer.cpp`) ke class masing-masing bila ada. Perilaku identik.
-- Perluas lint `class` (`tools/narsen_lint.py: lint_classes`) agar juga mencakup unit di `Resources/Unit/Guardian/*` (wajib class bernama sama, header di `Classes/Core/Guardian/`).
-- **Uji:** mode HardCore 4v4 (kartu "Story"), pastikan Han/Roshi muncul, bergerak, menyerang (`[NARSEN_AI]` hanya mencatat COM hero; tambahkan log debug serupa untuk guardian bila perlu).
+### C. Class untuk summon / monster / peluru berperilaku khusus
+Sudah ber-class: Kuchiyose/Kugutsu (`Core/Kuchiyose/`: Akamaru, Centipede, DogWall, Karasu, Kurama, Mask, Parents, Sanshouuo, Saso, Slug) — mencakup Katsuyu, puppet Kankuro & Chiyo, topeng Kakuzu. **Belum:** semua `Monster` (`Classes/Element.cpp/.h`) dan `Bullet` (`Core/Projectile/Bullet.hpp`) — perilaku dipilih lewat ±180 cabang `monName == "..."` di `CharacterBase::setMon` (termasuk blok attach `ItachiSusano`/`SasukeSusano`/`ShindenSusano`) dan ±8 cabang `bulletName ==` di `CharacterBase::setBullet`.
 
-### C. Class sendiri untuk summon / monster / peluru berperilaku khusus
+Desain (refactor bertahap, perilaku identik):
+1. Hook virtual di `Monster`: `virtual void onSpawn(CharacterBase *caster)` (posisi, anchor, attach, push ke `_monsterArray`, `attack(NAttack)`/`doAI()`); default = cabang `else` sekarang.
+2. `Classes/Core/Mon/<Nama>.hpp` + factory `Core/Mon/MonProvider.hpp` (`create(behaviourKey)`); kunci = `Monster::getBehaviour()` (nama file atau `<p type="behaviour">`, sudah ada).
+3. `setMon`: `MonProvider::create(...)` → `setID` → `onSpawn(this)`; isi cabang dipindah ke class.
+4. Sama untuk Bullet (`Core/Projectile/<Nama>.hpp` + `BulletProvider`, termasuk cabang `Amaterasu` di `Bullet.hpp`).
 
-**Kondisi sekarang.** Kuchiyose/Kugutsu sudah ber-class (`Classes/Core/Kuchiyose/`: Akamaru, Centipede, DogWall, Karasu, Kurama, Mask, Parents, Sanshouuo, Saso, Slug) — mencakup Katsuyu (`Slug`), puppet Kankuro (`Karasu`, `Sanshouuo`, `Saso`), puppet Chiyo (`Parents`), topeng Kakuzu (`Mask`). **Belum:** semua `Monster` (`Classes/Element.cpp/.h`) dan `Bullet` (`Classes/Core/Projectile/Bullet.hpp`) masih satu class generik; perilakunya dipilih lewat ±180 cabang `monName == "..."` di `CharacterBase::setMon` (~baris 3336–3860, termasuk blok attach `ItachiSusano`/`SasukeSusano` setelahnya) dan 9 cabang `bulletName ==` di `CharacterBase::setBullet` (~3306).
+Prioritas (permintaan user):
 
-**Desain (refactor bertahap, perilaku identik):**
-1. Tambah hook virtual di `Monster` (Element.h): `virtual void onSpawn(CharacterBase *caster)` (posisi, anchor, attach ke caster, push ke `_monsterArray`, `attack(NAttack)`/`doAI()`), default = perilaku cabang `else` saat ini.
-2. `Classes/Core/Mon/<Nama>.hpp` per perilaku khusus, + factory `Classes/Core/Mon/MonProvider.hpp`: `Monster *MonProvider::create(const string &behaviour)` → subclass atau `Monster` biasa. Kunci = `Monster::getBehaviour()` (nama file atau `<p type="behaviour">`; sudah ada).
-3. `CharacterBase::setMon`: `auto monster = MonProvider::create(behaviourKeyOf(monFile)); monster->setID(...); monster->onSpawn(this);` — pindahkan isi tiap cabang ke `onSpawn` class terkait. Cabang yang tersisa harus 0 untuk daftar prioritas di bawah.
-4. Sama untuk Bullet: `Classes/Core/Projectile/<Nama>.hpp` + `BulletProvider`, migrasi 9 cabang `setBullet` (+ cabang `Amaterasu` di `Bullet.hpp`).
-
-**Daftar prioritas (permintaan user) — nama unit di XML:**
-
-| Kelompok | Nama Mon/Bullet | Pemilik |
+| Kelompok | Nama di XML | Pemilik |
 |---|---|---|
-| Segel Hiraishin | `SkillEnum::HiraishinMark` | Minato (+`SpcKunai` bullet) |
-| Susano'o | `ItachiSusano`, `SasukeSusano`, `ShindenSusano` (transform ShindenSasuke) | Itachi, ImmortalSasuke, ShindenSasuke |
-| Bayangan Shikamaru | `Kage`, `Kage2`, `KageFeng`, `KageHand`, `KageHands`, trap `KageBom` | Shikamaru, Ibiki (`IbikiKage2`) |
-| Kamui | `Shenwei` (= 神威/Kamui) | Kakashi |
+| Segel Hiraishin | `SkillEnum::HiraishinMark` (+bullet `SpcKunai`) | Minato |
+| Susano'o | `ItachiSusano`, `SasukeSusano`, `ShindenSusano` | Itachi, ImmortalSasuke, ShindenSasuke |
+| Bayangan Shikamaru | `Kage`, `Kage2`, `KageFeng`, `KageHand`, `KageHands`, trap `KageBom`, `IbikiKage2` | Shikamaru, Ibiki |
+| Kamui | `Shenwei` | Kakashi |
 | Pasir Gaara | `Sabaku`, `SandBall`, `SandBox`, `SandHand`, `SandWave` | Gaara |
-| Tinta Sai (tikus/burung/naga) | `Mouse`, `InkBird`, `InkDragon` (+`Snake`, `Tiger`) | Sai |
-| Katsuyu kecil | `SummonEnum::SmallSlug` (Monster dengan `doAI`, maks 3) | Tsunade |
+| Tinta Sai | `Mouse`, `InkBird`, `InkDragon` (+`Snake`, `Tiger`) | Sai |
+| Katsuyu kecil | `SummonEnum::SmallSlug` | Tsunade |
 
-Setelah daftar ini, migrasikan cabang lain bertahap (boleh di PR terpisah; catat sisa di laporan).
+Lint baru `mon-class`: nama prioritas wajib punya class terdaftar di `MonProvider`; cabang `monName == "<nama>"` baru di `setMon` = error. Uji regresi per hero pemilik (screenshot saat cast + 2–3 detik sesudahnya; efek tidak boleh tertinggal).
 
-**Lint:** tambah cek `mon-class`: setiap nama di daftar prioritas wajib punya `Classes/Core/Mon/<Nama>.hpp` terdaftar di `MonProvider`; cabang `monName == "<nama>"` baru di `setMon` = error (tegaskan di AGENTS §14).
+### D. Regen fountain: 800 HP/s normal, 2000 HP/s saat tower sekutu tinggal 1
+- Sekarang: `CharacterBase::setRestore` → `increaseHpAndUpdateUI(800)` tiap 1 s (dijadwalkan dari `CharacterBase::update`, flag `_isRestoreScheduled` — timer sudah benar, pertahankan).
+- Tambah: simpan jumlah tower per kelompok di `GameLayer` (dihitung di `GameLayer::checkTower`, iterasi `_TowerArray`), `setRestore` pakai 2000 bila tower kelompok unit == 1. Mode tanpa tower tetap 800.
+- Bug terkait: di `checkTower` `isBaseDanger` hanya di-set true (tidak pernah reset), hanya untuk COM, dan untuk Akatsuki hanya di HardCore. Tetapkan aturan konsisten (kedua kelompok, semua mode bertower, pemain AUTO juga) dan dokumentasikan.
+- Uji: hancurkan tower sekutu sampai sisa 1 → log `[NARSEN_HEAL]` menunjukkan +2000/detik.
 
-**Uji regresi wajib (emulator):** pakai setiap hero pemilik di Training, pakai semua skill terkait, bandingkan dengan build `main` (screenshot saat cast + 2–3 detik sesudahnya): posisi spawn, attach Susano'o di belakang hero, durasi/hilangnya efek, damage muncul. Tidak boleh ada efek yang tertinggal (lihat AGENTS §12 #2).
+### E. Bot menjaga tower terakhir + bot diam saat diserang di base
+- Sekarang (`CharacterBase.h` `needBackToTowerToRestoreHP`, state `Healing`): bot hanya keluar bila `isBaseDanger && HP >= 45% && checkBase()`; selain itu `idle()` sampai HP penuh, **termasuk saat musuh menyerangnya di base**.
+- Tambah sinyal `GameLayer::isLastTowerUnderAttack(Group)` (tower sekutu tersisa 1 **dan** menerima damage dalam ~3 s terakhir — catat waktu di jalur damage tower, `Core/Tower/Tower.hpp`).
+- Aturan baru: bila `isLastTowerUnderAttack` → bot `Healing` langsung keluar dan bertahan di tower (tanpa syarat HP minimal; boleh Kawarimi/ramen bila kritis). Bila hero musuh menyerang bot di zona heal (dalam ~150 px) → bot melawan, tidak `idle()`.
+- Uji: 3v3 dengan COM sekutu; bot mundur ke fountain dengan HP rendah; musuh serang tower terakhir → bot keluar ≤1 s.
 
-### D. Regen fountain: +800 HP/s normal, +2000 HP/s saat tower sekutu tinggal 1
+### F. Taktik AI
+Helper bersama di `CharacterBase.h` (sejajar `tryUseGear6`, `needBackToDefendTower`), dipakai `GenericShinobi` lalu hero tulisan tangan (minimal Naruto/NarutoKuramaLink, keluarga Sasuke, Itachi, Kakashi):
+1. **Follow-up CC:** target `KNOCKDOWN`/`FLOAT`/`AIRHURT`/`_isSticking` atau baru terkena CC sekutu dalam ~200 px → bot terdekat mengejar dan memakai skill damage terkuat yang siap; jangan buang ougi ke target yang tak bisa kena.
+2. **Kawarimi (Gear06) lebih cerdas:** sekarang hanya "kena hit & HP < 50%". Tambah: CC berat dengan ≥2 musuh dekat, atau HP < 30% saat ditarget ougi; jangan dipakai di fountain/kondisi aman.
+3. **Waspada tower musuh:** jangan mengejar hero musuh di jangkauan tower musuh kecuali minion sekutu sedang ditembak tower atau HP target < ~25%; mundur bila sendirian di bawah tower musuh.
+- Log debug `[NARSEN_AI]` dengan alasan (`followup`, `kawarimi`, `tower-avoid`). Uji 4v4 semua COM ±3 menit, statistik dari logcat, tidak ada bot "bunuh diri" ke tower.
 
-- Sekarang: `CharacterBase::setRestore` (~2172) → `increaseHpAndUpdateUI(800)` per tick, dijadwalkan 1.0 s dari `CharacterBase::update` (~350–362, flag `_isRestoreScheduled`) selama `isInBaseHealZone()`. Timer sudah benar (tidak dobel jadwal) — pertahankan.
-- Tambahkan: jumlah tower sekutu dihitung di `GameLayer::checkTower` (~761: `konohaTowerCount`/`akatsukiTowerCount`, iterasi `_TowerArray`). Simpan sebagai field `GameLayer` (mis. `int towerCount(Group)` atau dua int) yang di-update saat tower hancur; `setRestore` memakai `2000` bila tower kelompok unit == 1, selain itu `800`. Berlaku untuk player dan COM. Mode tanpa tower (Musou/Deathmatch dsb.: `enableKonohaTowers/enableAkatsukiTowers` false) tetap 800.
-- **Catatan bug terkait:** `isBaseDanger` di `checkTower` hanya di-set `true` (tidak pernah di-reset) dan untuk Akatsuki hanya di mode HardCore. Periksa dan perbaiki bila memang tidak disengaja (dokumentasikan keputusannya).
-- **Uji:** Training/3v3 → hancurkan tower sekutu sampai sisa 1 → HP naik 2000/detik di fountain (log `[NARSEN_HEAL]` sudah ada); sebelum itu 800/detik.
+### G. Hapus opsi Preload suara
+- Tombol sudah tidak tampil (`soundMenu` hanya BGM & Voice) tetapi kode masih ada: `pre_btn` & `PauseLayer::onPreload` (`PauseLayer.cpp` ~125–135, ~227–234), deklarasi `PauseLayer.h` ~59, `save.isPreload()` (`lua/utils/save.lua:118`), aset `Resources/Options/preload_on/off.png` (hapus bila tak dipakai di tempat lain).
+- `KTools::prepareFileOGG` (`MyUtils/KTools.cpp`) membaca `isPreload`: tetapkan satu perilaku (rekomendasi: tanpa preload/lazy load = default sekarang), hapus pembacaan `UserDefault`. Suara tetap berbunyi sama.
 
-### E. Bot menjaga tower terakhir (dan bug "bot diam saat isi HP")
-
-- Sekarang (`CharacterBase.h` `needBackToTowerToRestoreHP`, state `AIHealState::Healing`, ~688–717): bot yang sedang regen hanya keluar bila `isBaseDanger && getHpPercent() >= 0.45f && checkBase()`. Di bawah 45% HP bot tetap `idle()` walau tower terakhir diserang → bug yang dilaporkan user.
-- Tambahkan sinyal "tower terakhir sedang diserang": catat waktu terakhir tower menerima damage (di `Tower` — `Classes/Core/Tower/Tower.hpp` — atau di jalur damage `CharacterBase` untuk target tower), expose `GameLayer::isLastTowerUnderAttack(Group)` = tower sekutu tersisa 1 **dan** menerima damage dalam ~3 detik terakhir.
-- Aturan baru: bila `isLastTowerUnderAttack(group)` → bot yang `Healing` **langsung** keluar ke `Normal` dan menuju tower (pakai `needBackToDefendTower`/`checkBase`), tanpa syarat HP minimal (opsional: tetap pakai Kawarimi/ramen bila HP kritis). Regen +2000 (D) membuat bot cepat pulih saat kembali.
-- **Uji:** 3v3 sekutu COM, biarkan bot mundur ke fountain dengan HP rendah, serang tower terakhir sekutu dengan musuh → bot keluar dalam ≤1 detik dan bertarung di tower (log state `[NARSEN_HEAL]` + screenshot).
-
-### F. Peningkatan taktik AI (di `GenericShinobi` + hero tulisan tangan)
-
-Implementasikan sebagai helper bersama di `CharacterBase.h` (sejajar `tryUseGear6`, `needBackToDefendTower`) supaya semua class (GenericShinobi dan hero lama) bisa memakai:
-
-1. **Follow-up CC:** bila target sedang `KNOCKDOWN`/`FLOAT`/`AIRHURT`/`_isSticking` atau terkena CC dari sekutu (hero sekutu dalam radius ~200 px baru saja `attack()` dengan skill), bot terdekat mengejar dan memakai skill damage terkuat yang siap. Hindari membuang ougi ke target yang sedang invincible/knockdown tak bisa kena (aturan `targetOpen` sudah ada di `GenericShinobi::aiEngageHero`).
-2. **Kawarimi (Gear06) lebih cerdas:** `tryUseGear6` sekarang: sedang kena hit + HP < 50%. Tambah: pakai saat terkena CC berat (KNOCKDOWN/FLOAT/AIRHURT) dengan ≥2 musuh dekat, atau HP < 30% saat ditarget ougi; jangan dipakai bila sedang di fountain/aman.
-3. **Waspada tower musuh:** jangan mengejar/menyerang hero musuh yang berada dalam jangkauan tower musuh kecuali ada minion sekutu yang sedang ditembak tower atau HP target < ~25%; mundur bila sendirian di bawah tower musuh. Jangkauan tower: lihat logika serangan di `Classes/Core/Tower/Tower.hpp`.
-
-Terapkan di `GenericShinobi` (otomatis ke 36+ class turunannya) lalu tambahkan pemanggilan helper yang sama di hero tulisan tangan secara bertahap (minimal: Naruto, Sasuke family, Itachi, Kakashi). Debug log `[NARSEN_AI]` (sudah ada untuk pemakaian skill) — tambahkan alasan, mis. `followup`, `kawarimi`, `tower-avoid`.
-
-**Uji:** 4v4 HardCore semua COM, ±3 menit, kumpulkan statistik `adb logcat | grep NARSEN_AI` (jumlah follow-up/kawarimi/tower-avoid per hero), tidak ada crash, bot tidak bunuh diri ke tower musuh (screenshot).
-
-### G. Hapus opsi Preload suara di menu pause
-
-- Tombol sebenarnya sudah tidak tampil (`soundMenu = Menu::create(bgm_btn, voice_btn, nullptr)` di `PauseLayer.cpp` ~237), tapi kode masih ada: `pre_btn` (~227, ~233), `PauseLayer::onPreload` (~125–135), deklarasi di `PauseLayer.h` (~59), `save.isPreload()` di `lua/utils/save.lua:118`.
-- Hapus semua itu dan aset `Resources/Options/preload_on.png`/`preload_off.png` bila tidak dipakai di tempat lain (`grep` dulu).
-- Perilaku suara: `KTools::prepareFileOGG` (`MyUtils/KTools.cpp` ~261) membaca `isPreload`. Tentukan satu perilaku tetap (rekomendasi: **tanpa preload, lazy load** = default saat ini karena `isPreload` default `false`), hapus pembacaan `UserDefault`. Suara harus tetap berbunyi sama.
-- **Uji:** buka menu pause → Options, tidak ada tombol Preload; skill/intro/ougi tetap bersuara (logcat tanpa `NARSEN_WARN Missing audio` baru).
-
-### H. (Ditemukan saat analisa) Record hero baru tidak tersimpan
-
-- `KTools::initTableInDB` (`MyUtils/KTools.cpp` ~200–215) hanya `insert` baris `CharRecord` untuk `kHeroList` **saat tabel masih kosong** (instalasi pertama). Hero yang ditambahkan kemudian (ShindenSasuke, NarutoKuramaLink, dll.) tidak punya baris → `saveSQLite`/`readSQLite` di `GameOver.cpp` (~401–459) dan `KTools.cpp` (~499, ~511) gagal diam-diam (jumlah menang & rekor waktu tidak tersimpan).
-- Perbaiki: setiap start, `insert or ignore` untuk setiap nama di `kHeroList` (nama di-encode sama seperti sekarang). Pastikan tidak mereset data lama.
-- **Uji:** install di atas data lama, menang dengan ShindenSasuke → skor muncul di Hall of Fame / layar skill.
+### H. Temuan review rev. 2 yang belum dikerjakan
+1. **NarutoKuramaLink tanpa suara:** nAttack & skill01–05 tidak punya `setSound`; hurt/dead meminjam `Audio/Naruto/` (terdaftar untuk Naruto, tidak di-preload). NarutoKuramaLink & NarutoRikudou tidak punya `Audio/Ougis/<Hero>_ougis.ogg`. Cari audio dari sumber paket aslinya (lihat commit `3f41530`); bila tidak ada, **tanya user** sebelum meminjam audio hero lain. Daftarkan di `Audio/list.xml` (`src="<Hero>"`).
+2. **Cooldown pecahan:** engine membaca `cd` dengan `uintValue()` (Ashura 18.5/27.5, FinalNaruto 14.5/18.5, HinataWar, Izuna, Kaguya, …) → dibulatkan ke bawah diam-diam. Pilih salah satu: (a) ubah engine ke float (`_sAttackCD1..7` + jadwal `enableSkillN` + tampilan cooldown HUD/ActionButton), atau (b) tambah lint `cd-fraction` (warning) dan bulatkan data. Rekomendasi (b) — lebih kecil risikonya; konfirmasi ke user bila memilih (a).
+3. **Label seksi roster menimpa kartu** ±3 px (`lua/ui/SelectLayer.lua` ~208–238, label baris 1–2 di `rowTop+1..+11`). Geser ke atas; verifikasi screenshot kelima tab.
+4. **Biaya `refreshBuffIndicators`:** membangun ulang semua ikon + label baru tiap detik per buff berwaktu. Perbarui teks label yang ada alih-alih membuat ulang.
+5. **Atlas masih memuat frame MadaraMusou** (`Select.plist`, `UI.plist`) — boleh dibiarkan (atlas asli), catat saja.
 
 ---
 
-## 3. Larangan & catatan
+## 4. Larangan & catatan
+- Jangan ubah perilaku hero lain di luar lingkup bagian terkait (AGENTS §7). Refactor C harus identik perilakunya.
+- Jangan tambah entri `tools/lint_allowlist.toml` untuk hal baru; jangan menulis ke file milik unit lain (§12 #1).
+- Lua hanya API cocos2d-x 2.2 tolua (§12 #9). Error data pakai `Diagnostics::*`.
+- Emulator `Narsen_Test`; jika `screencap` hitam/putih restart dengan `-gpu swiftshader_indirect`; landscape `adb shell settings put system user_rotation 1`; double tap `adb -s <id> shell "input tap X Y; input tap X Y"`; matikan emulator setelah selesai.
 
-- Jangan mengubah perilaku hero lain di luar lingkup bagian terkait (AGENTS §7). Refactor C (Monster/Bullet) harus identik perilakunya.
-- Jangan menambah entri `tools/lint_allowlist.toml` untuk hal baru.
-- Jangan menulis ke file milik unit lain (AGENTS §12 #1).
-- Kode Lua: hanya API cocos2d-x 2.2 tolua (AGENTS §12 #9).
-- Error data pakai `Diagnostics::*` (tampil di release), bukan `CCLOG`.
-- Emulator: `Narsen_Test`. Jika `screencap` hitam/putih, restart dengan `-gpu swiftshader_indirect`. Landscape: `adb shell settings put system user_rotation 1`. Double tap via satu perintah shell device: `adb -s <id> shell "input tap X Y; input tap X Y"`. Matikan emulator setelah selesai (`adb -s <id> emu kill`).
-
-## 4. Verifikasi akhir (wajib, dengan bukti)
-
+## 5. Verifikasi akhir (wajib, dengan bukti)
 1. `python3 -m unittest discover -s projects/NarutoSenki/tools/tests` → OK.
-2. `./narsen check --all` → 0 error; `--strict` untuk ShindenSasuke, SasukeRinnegan, ImmortalSasuke, Han, Roshi.
-3. `luac -p` untuk semua Lua yang diubah.
-4. `./narsen build --debug` sukses.
-5. Emulator, per bagian A–H seperti di atas; logcat bersih dari `NARSEN_ERR|LUA ERROR|FATAL|SIGSEGV`.
-6. Commit per bagian di branch `feat/release-followup`; **jangan merge** sebelum user menyetujui.
+2. `./narsen check --all` → 0 error; `--strict` untuk ShindenSasuke, SasukeRinnegan, ImmortalSasuke, NarutoKuramaLink, FinalNaruto, NarutoRikudou, Han, Roshi.
+3. `luac -p` untuk Lua yang diubah; `./narsen build --debug` sukses.
+4. Emulator per bagian; logcat bersih dari `NARSEN_ERR|LUA ERROR|FATAL|SIGSEGV`.
+5. Commit per bagian; **jangan merge** sebelum user setuju.
 
-## 5. Laporan akhir (format)
-
-A. Masalah yang diselesaikan · B. Root cause · C. File diubah/dibuat/dihapus · D. Daftar class baru (hero, guardian, Mon, Bullet) · E. Perubahan ShindenSasuke · F. Hasil uji per kategori: **PASS / FAILED / NOT TESTED** (jangan tulis PASS tanpa benar-benar diuji di gameplay) · G. Sisa masalah.
-
-### Skrip bantu (contoh)
-
-Perbandingan posisi render engine frame lama vs baru (selisih harus 0 px) — format-2: posisi kiri-bawah rect di sourceSize = `offset + (sourceSize - rect)/2`, ditambah celah transparan bawah. Lihat implementasi `_frame_foot` di `tools/narsen_lint.py` dan test `PivotTest` di `tools/tests/test_import_lib.py`.
+## 6. Laporan akhir
+A. Masalah diselesaikan · B. Root cause · C. File diubah/dibuat/dihapus · D. Class baru (hero, guardian, Mon, Bullet) · E. Perubahan ShindenSasuke · F. Hasil uji per kategori **PASS / FAILED / NOT TESTED** (PASS hanya bila diuji di gameplay) · G. Sisa masalah.

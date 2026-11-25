@@ -153,7 +153,8 @@ def hero_stats(hero):
                 tp, tev = tr_act
                 per_swing = _num(tp.get("attackValue")) * sum(1 for t, _ in tev if t == "setAttackBox")
                 dmg += per_swing * max(1, int(stay_s / SWING_INTERVAL))
-        stats[k] = {"dmg": dmg, "cd": _num(p.get("cd"))}
+        # The engine reads cd with uintValue() (CharacterBase::readData), so "14.5" plays as 14 s.
+        stats[k] = {"dmg": dmg, "cd": float(int(_num(p.get("cd"))))}
     return stats
 
 

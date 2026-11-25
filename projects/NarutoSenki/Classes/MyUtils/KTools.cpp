@@ -1,4 +1,5 @@
 #include "KTools.h"
+#include <set>
 #include "MyUtils/CMD5Checksum.h"
 #include "Utils/Cocos2dxHelper.hpp"
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
@@ -190,10 +191,34 @@ void KTools::initTableInDB()
 	sql = "select count(*) from  CharRecord";
 	sqlite3_exec(pDB, sql.c_str(), isExisted, &isExisted_, &errorMsg);
 
-	if (!isExisted_)
+	// Heroes that already have a record. The table used to be filled only once (fresh install),
+	// so heroes added in later versions had no row and their wins/best time were never saved.
+	std::set<string> recorded;
+	if (isExisted_)
+	{
+		char **rows = nullptr;
+		int rowCount = 0, colCount = 0;
+		if (sqlite3_get_table(pDB, "select name from CharRecord", &rows, &rowCount, &colCount, nullptr) == SQLITE_OK && rows)
+		{
+			for (int r = 1; r <= rowCount; ++r) // row 0 holds the column name
+			{
+				if (!rows[r])
+					continue;
+				string stored = rows[r];
+				if (stored.empty())
+					continue;
+				decode(stored);
+				recorded.insert(stored);
+			}
+			sqlite3_free_table(rows);
+		}
+	}
+
 	{
 		for (size_t i = 0; i < kHeroNum; i++)
 		{
+			if (recorded.count(kHeroList[i]))
+				continue;
 			string name = kHeroList[i];
 			int key = rand() % 50 + 40;
 			encode(name, key);

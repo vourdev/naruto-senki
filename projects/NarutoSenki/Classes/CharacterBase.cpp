@@ -554,6 +554,8 @@ void CharacterBase::acceptAttack(Ref *object)
 									getGameLayer()->currentPlayer = this;
 									getGameLayer()->getHudLayer()->updateSkillButtons();
 									idle();
+									// AUTO mode blocks manual input: let the AI drive the captured unit
+									getGameLayer()->reapplyAutoMode(this);
 								}
 
 								if (isPlayer())
@@ -3073,7 +3075,7 @@ void CharacterBase::healBuff(float dt)
 				if (abs(sp.x) <= kAttackRange)
 				{
 					hero->increaseAllCkrs(_healBuffValue);
-					if (hero->isPlayer())
+					if (hero->isPlayer() && hero != this) // caster already shows its own buff icon
 					{
 						float rem = MAX(1.0f, (limitTime - (curTime - _buffStartTime)) / 1000.0f);
 						hero->upsertActiveBuff("ally_" + getName(), resolveBuffIconFrame(), MIN(rem, 1.8f), true);
@@ -3319,16 +3321,7 @@ void CharacterBase::setBullet(const string &bulletName)
 
 	getGameLayer()->addChild(bullet, -getPositionY());
 
-	if (bulletName == "SusanoWaveChop")
-	{
-		// MadaraMusou's Susanoo body is much wider than a normal shinobi; keep the
-		// wave outside the body so the projectile is visible while it travels.
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -140 : 140),
-								 getPositionY() + getContentSize().height * 0.55f));
-		bullet->attack(NAttack);
-		bullet->setMove(520, 1.2f, false);
-	}
-	else if (bulletName == "PaperSrk")
+	if (bulletName == "PaperSrk")
 	{
 		bullet->setScale(0.8f);
 		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32),
@@ -3630,14 +3623,6 @@ void CharacterBase::setMon(const string &monFile)
 	{
 		monster->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32), _originY ? _originY : getPositionY()));
 		monster->setAnchorPoint(Vec2(0.5, 0.25f));
-		monster->attack(NAttack);
-	}
-	else if (monName == "TengaiShinsei")
-	{
-		monster->setPosition(Vec2(getPositionX() + (_isFlipped ? -320 : 320), getPositionY() - 32));
-		monster->setScale(0.7f);
-		monster->hasArmorBroken = true;
-		_monsterArray.push_back(monster);
 		monster->attack(NAttack);
 	}
 	else if (monName == "SansyoRed")
@@ -5289,6 +5274,7 @@ void CharacterBase::dead()
 		{
 			_isAI = false;
 			getGameLayer()->getHudLayer()->_isAllButtonLocked = false;
+			getGameLayer()->reapplyAutoMode(this);
 		}
 
 		if (_controller->_state != State::DEAD)
