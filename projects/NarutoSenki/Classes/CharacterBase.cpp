@@ -3485,7 +3485,6 @@ void CharacterBase::setClone(int cloneTime)
 
 	clone->setMaxHPValue(getMaxHP(), false);
 	clone->_exp = _exp;
-	const auto summonOwnAttack = clone->getNAttackValue(); // from the summon's own XML
 	clone->setNAttackValue(getNAttackValue());
 	clone->_defense = _defense;
 	clone->_level = _level;
@@ -3503,11 +3502,6 @@ void CharacterBase::setClone(int cloneTime)
 	else if (getName() == HeroEnum::Kakashi)
 	{
 		clone->setNAttackValue(1060);
-	}
-	else if (getName() == HeroEnum::ShindenSasuke)
-	{
-		// Susanoo hits with its own nAttack (Kuchiyose/ShindenSusanoo.xml), not Sasuke's
-		clone->setNAttackValue(summonOwnAttack);
 	}
 
 	if (hasArmorBroken)

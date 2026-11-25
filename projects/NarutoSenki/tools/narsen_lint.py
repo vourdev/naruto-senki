@@ -98,7 +98,6 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "Deidara": [_kuchiyose("Centipede")],
     "Pain": [_ninja("AnimalPath"), _ninja("AsuraPath"), _ninja("NarakaPath"), _ninja("Nagato")],
     "ImmortalSasuke": [("char", "SasukeRinnegan")],
-    "ShindenSasuke": [_kuchiyose("ShindenSusanoo")],
     "Kiba": [_kuchiyose("Akamaru")],
     "Sasori": [_kugutsu("ThirdKazekage")],
     "Minato": [_ninja("MinatoHokage"), _ninja("MinatoEdoKcm"), ("shards", "MinatoEdoKcm", "", ""),
