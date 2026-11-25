@@ -1,5 +1,7 @@
 #include "CharacterBase.h"
 #include "Core/Provider.hpp"
+#include "Core/Mon/MonProvider.hpp"
+#include "Core/Projectile/BulletProvider.hpp"
 #include "HudLayer.h"
 #include "GameLayer.h"
 #include "GameMode/GameModeImpl.h"
@@ -3305,7 +3307,7 @@ void CharacterBase::stopJump(int stopTime)
 
 void CharacterBase::setBullet(const string &bulletName)
 {
-	auto bullet = Bullet::create();
+	auto bullet = BulletProvider::create(bulletName);
 	bullet->setID(bulletName, Role::Bullet, _group);
 	bullet->idle();
 	bullet->_master = _master ? _master : this;
@@ -3318,99 +3320,14 @@ void CharacterBase::setBullet(const string &bulletName)
 	}
 
 	getGameLayer()->addChild(bullet, -getPositionY());
-
-	if (bulletName == "SusanoWaveChop")
-	{
-		// MadaraMusou's Susanoo body is much wider than a normal shinobi; keep the
-		// wave outside the body so the projectile is visible while it travels.
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -140 : 140),
-								 getPositionY() + getContentSize().height * 0.55f));
-		bullet->attack(NAttack);
-		bullet->setMove(520, 1.2f, false);
-	}
-	else if (bulletName == "PaperSrk")
-	{
-		bullet->setScale(0.8f);
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32),
-								 getPositionY() + 52));
-		bullet->attack(NAttack);
-		bullet->setMove(192, 2.0f, false);
-	}
-	else if (bulletName == "PaperSpear")
-	{
-		bullet->setScale(0.8f);
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -68 : 68),
-								 getPositionY() + 42));
-		bullet->attack(NAttack);
-		bullet->setMove(192, 2.0f, false);
-	}
-	else if (bulletName == "HugeSRK")
-	{
-		bullet->setScale(0.8f);
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -76 : 76),
-								 getPositionY() + getHeight() / 2));
-		if (_skillUPBuffValue)
-			bullet->setNAttackValue(bullet->getNAttackValue() + _skillUPBuffValue);
-
-		bullet->scheduleOnce(schedule_selector(Bullet::setAttack), 0.5f);
-		scheduleOnce(schedule_selector(CharacterBase::setBulletGroup), 0.2f);
-		bullet->setEaseIn(224, 5.0f);
-	}
-	else if (bulletName == "FlyKnife" ||
-			 bulletName == "TentenSRK")
-	{
-		bullet->setScale(0.8f);
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32),
-								 getPositionY() + getHeight() / 2));
-
-		bullet->setEaseIn(224, 2.0f);
-		bullet->attack(NAttack);
-	}
-	else if (bulletName == ProjectileEnum::HiraishinKunai ||
-			 bulletName == ProjectileEnum::Shintenshin ||
-			 bulletName == "Shintenshin2")
-	{
-		if (bulletName == ProjectileEnum::HiraishinKunai)
-		{
-			bullet->setScale(0.8f);
-			bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -42 : 42),
-									 getPositionY() + getHeight() / 2));
-		}
-		else
-		{
-			bullet->setAnchorPoint(Vec2(0.5f, 0));
-			bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -42 : 42),
-									 getPositionY()));
-		}
-
-		bullet->_originY = getPositionY();
-		bullet->setEaseIn(196, 2.0f);
-		bullet->attack(NAttack);
-		_monsterArray.push_back(bullet);
-	}
-	else if (bulletName == "Shinkujin1" ||
-			 bulletName == "Shinkujin2")
-	{
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32),
-								 getPositionY() + 20));
-		bullet->attack(NAttack);
-		bullet->setMove(192, 1.5f, false);
-	}
-	else
-	{
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32),
-								 getPositionY() + getContentSize().height / 2));
-
-		bullet->attack(NAttack);
-		bullet->setMove(192, 2.0f, false);
-	}
+	bullet->onSpawn(this);
 }
 
 void CharacterBase::setBulletGroup(float dt)
 {
 	for (int i = 0; i < 2; i++)
 	{
-		auto bullet = Bullet::create();
+		auto bullet = BulletProvider::create("HugeSRK");
 		float rangeX = 0;
 
 		bullet->setID("HugeSRK", Role::Bullet, _group);
@@ -3544,7 +3461,7 @@ void CharacterBase::setMon(const string &monFile)
 {
 	float monsterStayTime = _attackRangeY;
 
-	auto monster = Monster::create();
+	auto monster = MonProvider::create(monFile);
 	monster->setID(monFile, Role::Mon, _group);
 	// Behaviour key (file name, or <p type="behaviour"> for imported/renamed Mons).
 	const string monName = monster->getBehaviour();
@@ -3572,6 +3489,12 @@ void CharacterBase::setMon(const string &monFile)
 	monster->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32), _originY ? _originY : getPositionY()));
 	monster->setFlipX(_isFlipped);
 	monster->_isFlipped = _isFlipped;
+
+	if (monster->hasCustomSpawn())
+	{
+		monster->onSpawn(this);
+		return;
+	}
 
 	if (monName == "FakeDeidara" ||
 		monName == "FakeKisame" ||
@@ -3649,20 +3572,6 @@ void CharacterBase::setMon(const string &monFile)
 		monster->setPosition(Vec2(_isFlipped ? getPositionX() - 48 : getPositionX() + 48, getPositionY() - 32 + 2));
 		monster->attack(NAttack);
 	}
-	else if (monName == SummonEnum::SmallSlug)
-	{
-		if (_monsterArray.size() < 3)
-		{
-			monster->setSkillEffect("smk");
-			_monsterArray.push_back(monster);
-			monster->doAI();
-		}
-		else
-		{
-			monster = nullptr;
-			return;
-		}
-	}
 	else if (monName == "Kuroari")
 	{
 		monster->setSkillEffect("smk");
@@ -3700,8 +3609,7 @@ void CharacterBase::setMon(const string &monFile)
 		monster->attack(NAttack);
 	}
 	else if (monName == "Jibaku" ||
-			 monName == "JibakuEX" ||
-			 monName == "Shenwei")
+			 monName == "JibakuEX")
 	{
 		monster->setPosition(Vec2(getPositionX() + (_isFlipped ? -96 : 96), getPositionY()));
 		_monsterArray.push_back(monster);
@@ -3751,12 +3659,7 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "MadaraYataikuzu" ||
 			 monName == "Yominuma" ||
 			 monName == "Dogs" ||
-			 monName == "SandHand" ||
-			 monName == "KageFeng" ||
 			 monName == "Sanbao" ||
-			 monName == "SandBall" ||
-			 monName == "Sabaku" ||
-			 monName == "SandWave" ||
 			 monName == "Tsukuyomi" ||
 			 monName == "Shark")
 	{
@@ -3779,57 +3682,11 @@ void CharacterBase::setMon(const string &monFile)
 			monster->setVisible(false);
 		}
 	}
-	else if (monName == "Kage")
-	{
-		_isCatchOne = true;
-		monster->setPosition(Vec2(getPositionX() + (_isFlipped ? -getContentSize().width / 2 + 4 : getContentSize().width / 2 - 4), getPositionY()));
-		if (_isFlipped)
-		{
-			monster->setAnchorPoint(Vec2(1, 0));
-		}
-		else
-		{
-			monster->setAnchorPoint(Vec2(0, 0));
-		}
-
-		stopAllActions();
-		_monsterArray.push_back(monster);
-		monster->attack(NAttack);
-		monster->doAI();
-	}
-	else if (monName == "KageHand")
-	{
-		Vec2 dir = Vec2(_isFlipped ? getPositionX() - getContentSize().width : getPositionX() + getContentSize().width, getPositionY());
-		monster->setPosition(dir);
-		stopAllActions();
-
-		if (_master)
-			_master->_monsterArray.push_back(monster);
-		monster->attack(NAttack);
-	}
-	else if (monName == "KageHands")
-	{
-		if (_master)
-			_master->_monsterArray.push_back(monster);
-		monster->setPosition(Vec2(getPositionX(), getPositionY()));
-		monster->setAnchorPoint(Vec2(0.5f, 0.15f));
-		monster->attack(NAttack);
-	}
 	else if (monName == "QuanRen")
 	{
 		monster->setPosition(Vec2(_isFlipped ? getPositionX() - 64 : getPositionX() + 64, _originY));
 		_monsterArray.push_back(monster);
 		monster->attack(NAttack);
-	}
-	else if (monName == "ItachiSusano" ||
-			 monName == "SasukeSusano")
-	{
-		_monsterArray.push_back(monster);
-	}
-	else if (monName == SkillEnum::HiraishinMark)
-	{
-		_monsterArray.push_back(monster);
-		_isCanSkill1 = true;
 	}
 	else if (monName == "CircleMark")
 	{
@@ -3842,12 +3699,6 @@ void CharacterBase::setMon(const string &monFile)
 		{
 			getGameLayer()->getHudLayer()->skill1Button->setLock();
 		}
-	}
-	else if (monName == "InkDragon")
-	{
-		monster->setPosition(Vec2(_isFlipped ? getPositionX() - 128 : getPositionX() + 128, getPositionY()));
-		monster->attack(NAttack);
-		monster->setDirectMove(156, 2.0f, false);
 	}
 	else if (monName == "BugTomado")
 	{
@@ -3921,8 +3772,7 @@ void CharacterBase::setMon(const string &monFile)
 		monster->setPosition(Vec2(getPositionX() + (_isFlipped == true ? -24 : 24), getPositionY()));
 		monster->setEaseIn(224, 1.0f);
 	}
-	else if (monName == "InkBird" ||
-			 monName == "FakeTobirama" ||
+	else if (monName == "FakeTobirama" ||
 			 monName == "TamaBomb" ||
 			 monName == "Shenwei2" ||
 			 monName == "FakeFuu" ||
@@ -3953,7 +3803,6 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "SasukeRinneganBom" ||
 			 monName == "Gokakyu" ||
 			 monName == "SatetsuShigure" ||
-			 monName == "SandBox" ||
 			 monName == "SatetsuKaihou" ||
 			 monName == "ThirdKazekage")
 	{
@@ -3991,7 +3840,6 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "FakeMizuki" ||
 			 monName == "LightningFX" ||
 			 monName == "Lightning" ||
-			 monName == "IbikiKage2" ||
 			 monName == "IronMaiden" ||
 			 monName == "ChainEffect" ||
 			 monName == "KunaiTrap" ||
@@ -4002,7 +3850,6 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "DanzoRoot" ||
 			 monName == "FuKunai" ||
 			 monName == "FuKunaiDamage" ||
-			 monName == "Kage2" ||
 			 monName == "FuStraw" ||
 			 monName == "Kodoku" ||
 			 monName == "Tuji3" ||
@@ -4042,30 +3889,8 @@ void CharacterBase::setMon(const string &monFile)
 		monster->doAI();
 	}
 
-	if (monName == "ItachiSusano")
-	{
-		monster->setFlipX(_isFlipped);
-		monster->setAnchorPoint(Vec2(0.5f, 0));
-		monster->setPosition(Vec2(146 / 2 - 10, -40));
-		addChild(monster, -1000);
-	}
-	else if (monName == "SasukeSusano")
-	{
-		monster->setFlipX(_isFlipped);
-		monster->setAnchorPoint(Vec2(0.5f, 0));
-		if (monster->getName() == "ShindenSusano")
-		{
-			float cx = getContentSize().width > 0.0f ? getContentSize().width * 0.5f : 32.5f;
-			monster->setPosition(Vec2(cx, -10));
-		}
-		else
-		{
-			monster->setPosition(Vec2(141 / 2, -6));
-		}
-		addChild(monster, -1000);
-	}
-	else if (monName == "CircleMark" ||
-			 monName == "Yominuma")
+	if (monName == "CircleMark" ||
+		monName == "Yominuma")
 	{
 		getGameLayer()->addChild(monster, -5000);
 	}
@@ -4077,16 +3902,22 @@ void CharacterBase::setMon(const string &monFile)
 
 void CharacterBase::setMonPer(float dt)
 {
-	auto monster = Monster::create();
+	Monster *monster = nullptr;
 
 	if (getName() == HeroEnum::Deidara)
 	{
+		monster = MonProvider::create("Spider");
 		monster->setID("Spider", Role::Mon, _group);
 	}
 	else if (getName() == HeroEnum::Sai)
 	{
+		monster = MonProvider::create("Mouse");
 		monster->setID("Mouse", Role::Mon, _group);
 		setSound("Audio/Sai/ink_mouse.ogg");
+	}
+	else
+	{
+		return;
 	}
 
 	monster->setMaster(this);

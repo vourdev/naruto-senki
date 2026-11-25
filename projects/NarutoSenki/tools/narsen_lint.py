@@ -1039,6 +1039,59 @@ class Linter:
         self.lint_audio_list(report)
         self.lint_lua_api(report)
         self.lint_classes(report)
+        self.lint_mon_classes(report)
+
+    def lint_mon_classes(self, report: Report):
+        """Priority Mons & Bullets have dedicated Core/Mon|Projectile/<Name>.hpp classes
+        registered in MonProvider/BulletProvider; no migrated branch may remain in setMon/setBullet."""
+        priority_mons = [
+            "HiraishinMark", "ItachiSusano", "SasukeSusano", "ShindenSusano",
+            "Kage", "Kage2", "KageFeng", "KageHand", "KageHands", "KageBom", "IbikiKage2",
+            "Shenwei", "Sabaku", "SandBall", "SandBox", "SandHand", "SandWave",
+            "Mouse", "InkBird", "InkDragon", "Snake", "Tiger", "SmallSlug",
+        ]
+        mon_provider = CLASSES_DIR / "Core" / "Mon" / "MonProvider.hpp"
+        mp_text = _read(mon_provider) if mon_provider.exists() else ""
+        for name in priority_mons:
+            if not (CLASSES_DIR / "Core" / "Mon" / f"{name}.hpp").exists():
+                report.add(name, "mon-class", "error", f"missing Classes/Core/Mon/{name}.hpp")
+            elif f"{name}::create()" not in mp_text:
+                report.add(name, "mon-class", "error", f"{name} not registered in MonProvider.hpp")
+
+        priority_bullets = [
+            "Amaterasu", "HiraishinKunai", "SpcKunai", "PaperSrk", "PaperSpear",
+            "HugeSRK", "FlyKnife", "TentenSRK", "Shintenshin", "Shintenshin2",
+            "Shinkujin1", "Shinkujin2",
+        ]
+        bullet_provider = CLASSES_DIR / "Core" / "Projectile" / "BulletProvider.hpp"
+        bp_text = _read(bullet_provider) if bullet_provider.exists() else ""
+        for name in priority_bullets:
+            if not (CLASSES_DIR / "Core" / "Projectile" / f"{name}.hpp").exists():
+                report.add(name, "mon-class", "error", f"missing Classes/Core/Projectile/{name}.hpp")
+            elif f"{name}::create()" not in bp_text:
+                report.add(name, "mon-class", "error", f"{name} not registered in BulletProvider.hpp")
+
+        cb_path = CLASSES_DIR / "CharacterBase.cpp"
+        if cb_path.exists():
+            cb_text = _read(cb_path)
+            s_mon = cb_text.find("void CharacterBase::setMon(")
+            e_mon = cb_text.find("void CharacterBase::setMonPer(")
+            if s_mon != -1 and e_mon != -1:
+                set_mon_body = cb_text[s_mon:e_mon]
+                migrated_mons = {p.stem for p in (CLASSES_DIR / "Core" / "Mon").glob("*.hpp")
+                                 if p.stem not in ("MonCommon", "MonProvider")}
+                for m in re.finditer(r'monName\s*==\s*(?:"(\w+)"|(?:SkillEnum|SummonEnum)::(\w+))', set_mon_body):
+                    bname = m.group(1) or m.group(2)
+                    if bname in priority_mons or bname in migrated_mons:
+                        report.add(bname, "mon-class", "error",
+                                   f"CharacterBase::setMon still branches on migrated Mon '{bname}'")
+            s_bul = cb_text.find("void CharacterBase::setBullet(")
+            e_bul = cb_text.find("void CharacterBase::setBulletGroup(")
+            if s_bul != -1 and e_bul != -1:
+                set_bul_body = cb_text[s_bul:e_bul]
+                if "bulletName ==" in set_bul_body:
+                    report.add("Bullet", "mon-class", "error",
+                               "CharacterBase::setBullet must dispatch through BulletProvider/onSpawn")
 
     def lint_classes(self, report: Report):
         """Every playable unit, transform form, and guardian has its own C++ class (a form may

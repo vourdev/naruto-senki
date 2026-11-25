@@ -8,7 +8,7 @@ class Bullet : public CharacterBase
 public:
 	CREATE_FUNC(Bullet);
 
-	bool init()
+	bool init() override
 	{
 		RETURN_FALSE_IF(!Sprite::init());
 
@@ -17,7 +17,7 @@ public:
 		return true;
 	}
 
-	void setID(const string &name, Role role, Group group)
+	void setID(const string &name, Role role, Group group) override
 	{
 		clearActionData();
 		setName(name);
@@ -50,13 +50,6 @@ public:
 		readData(tmpData, _nAttackType, tmpValue, _nAttackRangeX, _nAttackRangeY, tmpCD, tmpCombatPoint);
 		setNAttackValue(tmpValue);
 		nattackArray = (CCArray *)(tmpAction->objectAtIndex(1));
-
-		if (getName() == ProjectileEnum::Amaterasu)
-		{
-			// init DeadFrame
-			tmpAction = (CCArray *)(animationArray->objectAtIndex(6));
-			deadArray = (CCArray *)(tmpAction->objectAtIndex(1));
-		}
 
 		initAction();
 	}
@@ -107,34 +100,20 @@ public:
 		attack(NAttack);
 	}
 
+	virtual void onSpawn(CharacterBase *caster)
+	{
+		setPosition(Vec2(caster->getPositionX() + (caster->_isFlipped ? -32 : 32),
+						 caster->getPositionY() + caster->getContentSize().height / 2));
+		attack(NAttack);
+		setMove(192, 2.0f, false);
+	}
+
 protected:
-	void dealloc()
+	void dealloc() override
 	{
 		stopAllActions();
-
-		if (getName() == ProjectileEnum::Amaterasu)
-		{
-			auto call = CallFunc::create(std::bind(&Bullet::removeFromParent, this));
-			auto seq = newSequence(getDeadAction(), call);
-			runAction(seq);
-		}
-		else
-		{
-			if (getName() == ProjectileEnum::HiraishinKunai)
-			{
-				if (_master->getState() == State::SATTACK)
-				{
-					_master->setState(State::NATTACK);
-					_master->_markPoint = Vec2(getPositionX(), _originY);
-					_master->changeAction2();
-					_master->_isCanSkill2 = true;
-					_master->sAttack(SKILL2);
-				}
-			}
-
-			if (_master)
-				_master->removeMon(this);
-			removeFromParent();
-		}
+		if (_master)
+			_master->removeMon(this);
+		removeFromParent();
 	}
 };
