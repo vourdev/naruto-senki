@@ -616,6 +616,16 @@ void GameLayer::initTower()
 		_TowerArray.push_back(tower);
 		i++;
 	}
+
+	_konohaTowerCount = 0;
+	_akatsukiTowerCount = 0;
+	for (auto tower : _TowerArray)
+	{
+		if (tower->isKonohaGroup())
+			_konohaTowerCount++;
+		else
+			_akatsukiTowerCount++;
+	}
 }
 
 void GameLayer::initEffects()
@@ -831,6 +841,14 @@ void GameLayer::removeOugisMark(int type)
 	}
 }
 
+bool GameLayer::hasTowersForGroup(Group group) const
+{
+	auto handler = getGameModeHandler();
+	if (!handler)
+		return false;
+	return group == Group::Konoha ? handler->enableKonohaTowers : handler->enableAkatsukiTowers;
+}
+
 void GameLayer::checkTower()
 {
 	auto handler = getGameModeHandler();
@@ -847,6 +865,9 @@ void GameLayer::checkTower()
 		else
 			akatsukiTowerCount++;
 	}
+
+	_konohaTowerCount = konohaTowerCount;
+	_akatsukiTowerCount = akatsukiTowerCount;
 
 	if (konohaTowerCount == 2)
 	{
@@ -878,21 +899,13 @@ void GameLayer::checkTower()
 		if (hero->isKonohaGroup())
 		{
 			hero->battleCondiction = konohaTowerCount - akatsukiTowerCount;
-			if (konohaTowerCount == 1)
-			{
-				hero->isBaseDanger = true;
-			}
+			hero->isBaseDanger = (konohaTowerCount == 1);
 		}
 		else
 		{
 			hero->battleCondiction = akatsukiTowerCount - konohaTowerCount;
-			if (_isHardCoreGame)
-			{
-				if (akatsukiTowerCount == 1)
-				{
-					hero->isBaseDanger = true;
-				}
-			}
+			// Match Konoha behavior in all tower modes rather than gating Akatsuki base defense on HardCore.
+			hero->isBaseDanger = (akatsukiTowerCount == 1);
 		}
 	}
 

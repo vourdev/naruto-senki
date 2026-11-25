@@ -2187,10 +2187,16 @@ void CharacterBase::setRestore(float dt)
 
 	if (_hpBar)
 	{
-		increaseHpAndUpdateUI(800);
-		CCLOG("[NARSEN_HEAL] setRestore %s (%s) x=%.0f hp=%u/%u",
+		uint32_t healAmount = 800;
+		auto *gl = getGameLayer();
+		if (gl && gl->hasTowersForGroup(getGroup()) && gl->getTowerCount(getGroup()) == 1)
+		{
+			healAmount = 2000;
+		}
+		increaseHpAndUpdateUI(healAmount);
+		CCLOG("[NARSEN_HEAL] setRestore %s (%s) x=%.0f hp=%u/%u heal=%u",
 			  getName().c_str(), isKonohaGroup() ? "Konoha" : "Akatsuki",
-			  getPositionX(), getHP(), getMaxHP());
+			  getPositionX(), getHP(), getMaxHP(), healAmount);
 
 		if (!_healItemEffect)
 		{

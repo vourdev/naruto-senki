@@ -121,6 +121,8 @@ public:
 
 	PROP(bool, _isSkillFinish, SkillFinish);
 	void checkTower();
+	int getTowerCount(Group group) const { return group == Group::Konoha ? _konohaTowerCount : _akatsukiTowerCount; }
+	bool hasTowersForGroup(Group group) const;
 
 	void onPause();
 	void resumeFromPause();
@@ -197,6 +199,8 @@ private:
 	bool _hasPanTouch = false;
 	int _panTouchId = -1;
 	bool _isCameraPanning = false;
+	int _konohaTowerCount = 0;
+	int _akatsukiTowerCount = 0;
 
 	void ccTouchesBegan(CCSet *pTouches, CCEvent *pEvent);
 	void ccTouchesMoved(CCSet *pTouches, CCEvent *pEvent);
