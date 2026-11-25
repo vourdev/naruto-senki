@@ -256,63 +256,9 @@ void KTools::initColumeInDB()
 	}
 }
 
-void KTools::prepareFileOGG(const string &listName, bool unload /* =false */)
+void KTools::prepareFileOGG(const string & /*listName*/, bool /*unload*/)
 {
-	if (!UserDefault::sharedUserDefault()->getBoolForKey("isPreload"))
-	{
-		return;
-	}
-
-	// MD5
-	const string md5Path = "Audio/list.xml";
-	bool isExisted = FileUtils::sharedFileUtils()->isFileExist(md5Path);
-	if (!isExisted)
-	{
-		return;
-	}
-
-	unsigned long nSize;
-	const char *pXmlBuffer = (const char *)FileUtils::sharedFileUtils()->getFileData(md5Path.c_str(), "r", &nSize);
-	if (!pXmlBuffer)
-		return;
-	tinyxml2::XMLDocument doc;
-	// getFileData does not NUL-terminate: always pass the size, or tinyxml2 reads past the buffer
-	auto err = doc.Parse(pXmlBuffer, nSize);
-	delete[] pXmlBuffer;
-
-	auto rootEle = doc.RootElement();
-	if (err || !rootEle)
-	{
-		Diagnostics::logXmlError(md5Path.c_str(), doc.ErrorLineNum(), tinyxml2::XMLDocument::ErrorIDToName(err));
-		return;
-	}
-	auto fileEle = rootEle->FirstChildElement();
-
-	while (fileEle)
-	{
-		auto attr = fileEle->FirstAttribute();
-		const char *rawSoundPath = fileEle->GetText();
-		if (attr && listName == attr->Value() && rawSoundPath)
-		{
-			string soundPath = rawSoundPath;
-			std::replace(soundPath.begin(), soundPath.end(), '\\', '/');
-			if (!FileUtils::sharedFileUtils()->isFileExist(soundPath))
-			{
-				fileEle = fileEle->NextSiblingElement();
-				continue;
-			}
-			if (!unload)
-			{
-				SimpleAudioEngine::sharedEngine()->preloadEffect(soundPath.c_str());
-			}
-			else if (unload)
-			{
-				SimpleAudioEngine::sharedEngine()->unloadEffect(soundPath.c_str());
-			}
-		}
-
-		fileEle = fileEle->NextSiblingElement();
-	}
+	// Sound preloading was removed; effects always lazy-load on demand.
 }
 
 sqlite3 *KTools::prepareTableInDB()
