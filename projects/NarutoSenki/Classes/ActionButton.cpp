@@ -27,6 +27,7 @@ ActionButton::ActionButton()
 	proressblinkSprite = nullptr;
 	progressPointSprite = nullptr;
 	proressblinkMask = nullptr;
+	auraSkillSprite = nullptr;
 	gearSign = nullptr;
 	gearIcon = nullptr;
 }
@@ -356,7 +357,10 @@ void ActionButton::setMarkSprite(const char *mark)
 
 void ActionButton::setOugisMark()
 {
-	ougismarkSprite = Sprite::createWithSpriteFrameName("skill_freeze.png");
+	SpriteFrame *lockFrame = getSpriteFrame("ult_lockEX.png");
+	ougismarkSprite = lockFrame
+		? Sprite::createWithSpriteFrame(lockFrame)
+		: Sprite::createWithSpriteFrameName("skill_freeze.png");
 	ougismarkSprite->setPosition(getPosition());
 	ougismarkSprite->setAnchorPoint(Vec2(0, 0));
 	_delegate->addChild(ougismarkSprite, 500);
@@ -380,7 +384,7 @@ void ActionButton::setOugisMark()
 	lockLabel1->setPosition(Vec2(getPositionX() + getContentSize().width / 2,
 								 getPositionY() + getContentSize().height / 2));
 #endif
-	_delegate->addChild(lockLabel1, 200);
+	_delegate->addChild(lockLabel1, 501);
 }
 
 void ActionButton::setProgressMark()
@@ -448,6 +452,29 @@ void ActionButton::setProgressMark()
 	proressblinkMask->runAction(RepeatForever::create(fd2));
 
 	_delegate->addChild(proressblinkMask, 200);
+
+	if (!auraSkillSprite)
+	{
+		Vector<SpriteFrame *> auraFrames;
+		for (int i = 1; i <= 18; ++i)
+		{
+			if (auto f = getSpriteFrame("nswos_ult_auraSkill_{:02d}.png", i))
+				auraFrames.pushBack(f);
+		}
+		if (!auraFrames.empty())
+		{
+			auraSkillSprite = Sprite::createWithSpriteFrame(auraFrames.at(0));
+			auraSkillSprite->setAnchorPoint(Vec2(0.5f, 0.36f));
+			auto anim = Animation::createWithSpriteFrames(auraFrames, 0.055f);
+			auraSkillSprite->runAction(RepeatForever::create(Animate::create(anim)));
+			_delegate->addChild(auraSkillSprite, -10);
+			syncOugisOverlays();
+		}
+	}
+	else
+	{
+		syncOugisOverlays();
+	}
 
 	if (_abType == OUGIS2)
 	{
@@ -576,6 +603,7 @@ void ActionButton::updateProgressMark()
 				proressblinkSprite->setRotation(-180);
 		}
 	}
+	syncOugisOverlays();
 }
 
 void ActionButton::reset()
@@ -648,6 +676,7 @@ void ActionButton::unLock()
 	}
 
 	_isLock = false;
+	syncOugisOverlays();
 }
 
 void ActionButton::createFreezeAnimation()
@@ -708,6 +737,26 @@ void ActionButton::clearOugisMark()
 		proressblinkMask->removeFromParent();
 		proressblinkMask = nullptr;
 	}
+	if (auraSkillSprite)
+	{
+		auraSkillSprite->removeFromParent();
+		auraSkillSprite = nullptr;
+	}
+}
+
+void ActionButton::syncOugisOverlays()
+{
+	if (!auraSkillSprite)
+		return;
+	const CCSize btnSize = getContentSize();
+	const float btnScale = getScale();
+	auraSkillSprite->setPosition(Vec2(
+		getPositionX() + btnSize.width * btnScale * 0.5f,
+		getPositionY() + btnSize.height * btnScale * 0.5f));
+	auraSkillSprite->setScale(0.68f * btnScale);
+	const bool ready = _delegate && (_abType == OUGIS1 || _abType == OUGIS2) &&
+					   _delegate->getOugisEnable(_abType == OUGIS2) && !_isLock;
+	auraSkillSprite->setVisible(ready);
 }
 
 ActionButton *ActionButton::create(const string &szImage)

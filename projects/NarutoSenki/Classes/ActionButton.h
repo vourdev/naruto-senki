@@ -16,6 +16,7 @@ public:
 	Sprite *proressblinkSprite;
 	Sprite *progressPointSprite;
 	Sprite *proressblinkMask;
+	Sprite *auraSkillSprite;
 	const char *_cost;
 	ClippingNode *clipper;
 	bool _isLock;
@@ -51,6 +52,7 @@ public:
 	void setLock();
 	void unLock();
 	void clearOugisMark();
+	void syncOugisOverlays();
 	void setGearType(GearType type);
 	void clearGearType();
 

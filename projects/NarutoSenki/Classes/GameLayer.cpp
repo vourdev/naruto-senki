@@ -1292,6 +1292,10 @@ void GameLayer::setOugis(CharacterBase *sender)
 		blend = LayerColor::create(ccc4(0, 0, 0, 200), winSize.width, winSize.height);
 		blend->setPosition(Vec2(-getPositionX(), -getPositionY()));
 		addChild(blend, 1000);
+		auto flash = LayerColor::create(ccc4(255, 255, 255, 150), winSize.width, winSize.height);
+		flash->setPosition(Vec2(-getPositionX(), -getPositionY()));
+		addChild(flash, 1001);
+		flash->runAction(newSequence(FadeTo::create(0.15f, 0), CCRemoveSelf::create()));
 		sender->setZOrder(2000);
 
 		string ougisName = ougisChar->getName();
