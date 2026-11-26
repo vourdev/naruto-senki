@@ -19,65 +19,121 @@ HasSlainTemplate *HasSlainTemplate::create(const EventData &data)
 	return nullptr;
 }
 
-Node *HasSlainTemplate::createOutlinedText(const std::string &text, const char *font, int fontSize,
-										   float scale, const ccColor3B &fillColor,
-										   const ccColor3B &outlineColor, float outlinePx)
+SpriteFrame *HasSlainTemplate::resolvePortraitFrame(const std::string &unitId, const std::string &fallbackUnit, bool &isAvatar)
 {
-	static const float kOffsets[8][2] = {
-		{-1.0f, 0.0f}, {1.0f, 0.0f}, {0.0f, -1.0f}, {0.0f, 1.0f},
-		{-0.7f, -0.7f}, {0.7f, -0.7f}, {-0.7f, 0.7f}, {0.7f, 0.7f},
+	isAvatar = false;
+	auto tryLookup = [](const std::string &id, const char *suffix) -> SpriteFrame * {
+		if (id.empty())
+			return nullptr;
+		if (auto frame = getSpriteFrame(id + suffix))
+			return frame;
+		std::string base = CharacterDisplayMeta::resolveCanonicalBase(id);
+		if (!base.empty() && base != id)
+			return getSpriteFrame(base + suffix);
+		return nullptr;
 	};
 
-	auto mainLbl = CCLabelTTF::create(text.c_str(), font, fontSize);
-	const CCSize raw = mainLbl->getContentSize();
-	const float w = raw.width * scale;
-	const float h = raw.height * scale;
-
-	auto holder = Node::create();
-	holder->setContentSize(CCSize(w, h));
-	holder->setAnchorPoint(Vec2(0.0f, 0.5f));
-
-	const float cx = w * 0.5f;
-	const float cy = h * 0.5f;
-
-	for (const auto &off : kOffsets)
+	// Prefer 100x88 HUD avatars so all 111+ characters stay crisp inside the 138px NSWOS ring
+	if (auto frame = tryLookup(unitId, "_avatar.png"))
 	{
-		auto stroke = CCLabelTTF::create(text.c_str(), font, fontSize);
-		stroke->setColor(outlineColor);
-		stroke->setScale(scale);
-		stroke->setAnchorPoint(Vec2(0.5f, 0.5f));
-		stroke->setPosition(Vec2(cx + off[0] * outlinePx, cy + off[1] * outlinePx));
-		holder->addChild(stroke, 0);
+		isAvatar = true;
+		return frame;
 	}
+	if (auto frame = tryLookup(unitId, "_rp.png"))
+		return frame;
 
-	mainLbl->setColor(fillColor);
-	mainLbl->setScale(scale);
-	mainLbl->setAnchorPoint(Vec2(0.5f, 0.5f));
-	mainLbl->setPosition(Vec2(cx, cy));
-	holder->addChild(mainLbl, 1);
+	if (auto frame = tryLookup(fallbackUnit, "_avatar.png"))
+	{
+		isAvatar = true;
+		return frame;
+	}
+	if (auto frame = tryLookup(fallbackUnit, "_rp.png"))
+		return frame;
 
-	return holder;
+	if (auto frame = getSpriteFrame("Naruto_avatar.png"))
+	{
+		isAvatar = true;
+		return frame;
+	}
+	return getSpriteFrame("Naruto_rp.png");
 }
 
-Sprite *HasSlainTemplate::createPortraitSafe(const std::string &unitId, const std::string &fallbackUnit)
+Node *HasSlainTemplate::createCircularPortrait(const std::string &unitId, const std::string &fallbackUnit, float targetSize)
 {
-	SpriteFrame *frame = nullptr;
-	if (!unitId.empty())
-	{
-		frame = getSpriteFrame(unitId + "_rp.png");
-		if (!frame)
-		{
-			std::string base = CharacterDisplayMeta::resolveCanonicalBase(unitId);
-			if (!base.empty() && base != unitId)
-				frame = getSpriteFrame(base + "_rp.png");
-		}
-	}
-	if (!frame && !fallbackUnit.empty())
-		frame = getSpriteFrame(fallbackUnit + "_rp.png");
-	if (!frame)
-		frame = getSpriteFrame("Naruto_rp.png");
+	bool isAvatar = false;
+	SpriteFrame *portraitFrame = resolvePortraitFrame(unitId, fallbackUnit, isAvatar);
+	SpriteFrame *ringFrame = getSpriteFrame("killbanner_rp_ring.png");
+	SpriteFrame *maskFrame = getSpriteFrame("killbanner_rp_mask.png");
 
-	return frame ? Sprite::createWithSpriteFrame(frame) : Sprite::create();
+	auto container = Node::create();
+	container->setContentSize(CCSize(targetSize, targetSize));
+	container->setAnchorPoint(Vec2(0.5f, 0.5f));
+
+	if (!ringFrame || !maskFrame)
+	{
+		if (portraitFrame)
+		{
+			auto fallbackSprite = Sprite::createWithSpriteFrame(portraitFrame);
+			const CCSize sz = fallbackSprite->getContentSize();
+			const float maxDim = std::max(sz.width, sz.height);
+			if (maxDim > 0.0f)
+				fallbackSprite->setScale(targetSize / maxDim);
+			fallbackSprite->setPosition(Vec2(targetSize * 0.5f, targetSize * 0.5f));
+			container->addChild(fallbackSprite, 1);
+		}
+		return container;
+	}
+
+	constexpr float kRingCanvas = 138.0f;
+	const float innerScale = targetSize / kRingCanvas;
+
+	auto inner = Node::create();
+	inner->setContentSize(CCSize(kRingCanvas, kRingCanvas));
+	inner->setAnchorPoint(Vec2(0.5f, 0.5f));
+	inner->setPosition(Vec2(targetSize * 0.5f, targetSize * 0.5f));
+	inner->setScale(innerScale);
+
+	// Solid charcoal circle matches NSWOS _rp.png interior so no portrait corner can look transparent
+	auto darkBacking = Sprite::createWithSpriteFrame(maskFrame);
+	darkBacking->setColor(ccc3(49, 50, 50));
+	darkBacking->setPosition(Vec2(kRingCanvas * 0.5f, kRingCanvas * 0.5f));
+	inner->addChild(darkBacking, 0);
+
+	auto stencil = Sprite::createWithSpriteFrame(maskFrame);
+	stencil->setPosition(Vec2(kRingCanvas * 0.5f, kRingCanvas * 0.5f));
+
+	auto clipper = ClippingNode::create(stencil);
+	clipper->setAlphaThreshold(0.05f);
+	clipper->setPosition(Vec2(0.0f, 0.0f));
+
+	if (portraitFrame)
+	{
+		auto sp = Sprite::createWithSpriteFrame(portraitFrame);
+		const CCSize sz = sp->getContentSize();
+		if (isAvatar && sz.width >= 70.0f && sz.height >= 60.0f)
+		{
+			// 100x88 avatars have a bottom-left HUD arc cutout; zooming 1.82x centered at (60,63)
+			// keeps the head/face centered inside the 120px inner disc and pushes the arc outside the ring.
+			sp->setScale(1.82f);
+			sp->setPosition(Vec2(60.0f, 63.0f));
+		}
+		else
+		{
+			const float maxDim = std::max(sz.width, sz.height);
+			if (maxDim > 0.0f)
+				sp->setScale(124.0f / maxDim);
+			sp->setPosition(Vec2(kRingCanvas * 0.5f, kRingCanvas * 0.5f));
+		}
+		clipper->addChild(sp, 1);
+	}
+	inner->addChild(clipper, 1);
+
+	auto ring = Sprite::createWithSpriteFrame(ringFrame);
+	ring->setPosition(Vec2(kRingCanvas * 0.5f, kRingCanvas * 0.5f));
+	inner->addChild(ring, 2);
+
+	container->addChild(inner, 1);
+	return container;
 }
 
 bool HasSlainTemplate::initWithEvent(const EventData &data)
@@ -88,82 +144,65 @@ bool HasSlainTemplate::initWithEvent(const EventData &data)
 	const auto &style = getStyle();
 	const bool isTower = data.isTowerDestroy || data.targetId == kRoleTower;
 
-	const std::string killerName = CharacterDisplayMeta::getBaseDisplayName(data.killerId);
-	const std::string targetName = CharacterDisplayMeta::getBaseDisplayName(data.targetId);
-	const std::string verbText = isTower ? "HAS DESTROYED" : "HAS SLAIN";
+	Node *killerBadge = createCircularPortrait(data.killerId, "Naruto", style.portraitSize);
 
-	Sprite *killerPortrait = createPortraitSafe(data.killerId, "Naruto");
-	Node *killerLabel = createOutlinedText(
-		killerName, style.fontFamily, style.nameFontSize, style.baseScale,
-		style.killerColor, style.outlineColor, style.outlinePx);
-	Node *verbLabel = createOutlinedText(
-		verbText, style.fontFamily, style.verbFontSize, style.baseScale,
-		isTower ? style.destroyVerbColor : style.slainVerbColor,
-		style.outlineColor, style.outlinePx);
-	Node *targetLabel = createOutlinedText(
-		targetName, style.fontFamily, style.nameFontSize, style.baseScale,
-		style.targetColor, style.outlineColor, style.outlinePx);
+	SpriteFrame *verbFrame = getSpriteFrame(isTower ? "killbanner_destroy.png" : "killbanner_defeat.png");
+	Sprite *verbSprite = verbFrame ? Sprite::createWithSpriteFrame(verbFrame) : Sprite::create();
+	verbSprite->setScale(isTower ? style.destroyScale : style.defeatScale);
+	const float verbW = verbSprite->getContentSize().width * verbSprite->getScaleX();
+	const float verbH = verbSprite->getContentSize().height * verbSprite->getScaleY();
 
-	Sprite *targetPortrait = nullptr;
+	Node *victimBadge = nullptr;
 	if (!isTower)
 	{
-		targetPortrait = createPortraitSafe(data.targetId, "Dummy");
+		victimBadge = createCircularPortrait(data.targetId, "Dummy", style.portraitSize);
 	}
 
-	auto sizePortrait = [&style](Sprite *sp) -> float {
-		if (!sp) return 0.0f;
-		float maxDim = std::max(sp->getContentSize().width, sp->getContentSize().height);
-		if (maxDim > 0.0f)
-			sp->setScale(style.portraitSize / maxDim);
-		return style.portraitSize;
-	};
+	float totalW = style.portraitSize + style.itemGap + verbW;
+	if (victimBadge)
+		totalW += style.itemGap + style.portraitSize;
 
-	const float kpW = sizePortrait(killerPortrait);
-	const float klW = killerLabel->getContentSize().width;
-	const float vlW = verbLabel->getContentSize().width;
-	const float tlW = targetLabel->getContentSize().width;
-	const float tpW = targetPortrait ? sizePortrait(targetPortrait) : 0.0f;
-
-	float totalW = kpW + style.itemGap + klW + style.itemGap + vlW + style.itemGap + tlW;
-	if (targetPortrait)
-		totalW += style.itemGap + tpW;
-
-	const float bannerH = std::max(style.portraitSize, killerLabel->getContentSize().height);
+	const float bannerH = std::max(style.portraitSize, verbH);
 	setContentSize(CCSize(totalW, bannerH));
 	setAnchorPoint(Vec2(0.5f, 0.5f));
 
 	const float cy = bannerH * 0.5f;
-	float cx = 0.0f;
 
-	if (killerPortrait)
+	if (SpriteFrame *bgFrame = getSpriteFrame(isTower ? "killbanner_destroy_bg.png" : "killbanner_defeat_bg.png"))
 	{
-		killerPortrait->setAnchorPoint(Vec2(0.5f, 0.5f));
-		killerPortrait->setPosition(Vec2(cx + kpW * 0.5f, cy));
-		addChild(killerPortrait, 1);
-		cx += kpW + style.itemGap;
+		auto bg = Sprite::createWithSpriteFrame(bgFrame);
+		bg->setPosition(Vec2(totalW * 0.5f, cy));
+		bg->setScaleX(isTower ? style.destroyBgScaleX : style.bgScaleX);
+		bg->setScaleY(style.bgScaleY);
+		addChild(bg, 0);
 	}
 
-	killerLabel->setPosition(Vec2(cx, cy));
-	addChild(killerLabel, 2);
-	cx += klW + style.itemGap;
+	float cx = 0.0f;
+	killerBadge->setPosition(Vec2(cx + style.portraitSize * 0.5f, cy));
+	addChild(killerBadge, 1);
+	cx += style.portraitSize + style.itemGap;
 
-	verbLabel->setPosition(Vec2(cx, cy));
-	addChild(verbLabel, 2);
-	cx += vlW + style.itemGap;
+	verbSprite->setPosition(Vec2(cx + verbW * 0.5f, cy));
+	addChild(verbSprite, 2);
+	cx += verbW;
 
-	targetLabel->setPosition(Vec2(cx, cy));
-	addChild(targetLabel, 2);
-	cx += tlW;
-
-	if (targetPortrait)
+	if (victimBadge)
 	{
 		cx += style.itemGap;
-		targetPortrait->setAnchorPoint(Vec2(0.5f, 0.5f));
-		targetPortrait->setPosition(Vec2(cx + tpW * 0.5f, cy));
-		addChild(targetPortrait, 1);
+		const float victimX = cx + style.portraitSize * 0.5f;
+		victimBadge->setPosition(Vec2(victimX, cy));
+		addChild(victimBadge, 1);
+
+		if (SpriteFrame *slashFrame = getSpriteFrame("killbanner_defeat2.png"))
+		{
+			_victimSlash = Sprite::createWithSpriteFrame(slashFrame);
+			_victimSlash->setPosition(Vec2(victimX, cy));
+			_victimSlash->setScale(style.slashScale * 1.55f);
+			_victimSlash->setOpacity(0);
+			addChild(_victimSlash, 3);
+		}
 	}
 
-	// Keep wide dynamic names clear of the top-left player HUD and top-right minimap
 	if (totalW > style.maxTotalWidth && totalW > 0.0f)
 	{
 		setScale(style.maxTotalWidth / totalW);
@@ -178,6 +217,15 @@ void HasSlainTemplate::playNotification(const std::function<void()> &onComplete)
 	const auto &style = getStyle();
 	const float restScale = getScale();
 	setScale(restScale * style.popStartScale);
+
+	if (_victimSlash)
+	{
+		auto delaySlash = DelayTime::create(style.slashDelay);
+		auto fadeSlash = FadeIn::create(style.slashDuration);
+		auto strikeScale = ScaleTo::create(style.slashDuration, style.slashScale);
+		auto strike = Spawn::createWithTwoActions(fadeSlash, strikeScale);
+		_victimSlash->runAction(newSequence(delaySlash, strike));
+	}
 
 	auto popIn = ScaleTo::create(style.popInDuration, restScale);
 	auto hold = DelayTime::create(style.holdDuration);

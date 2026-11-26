@@ -50,6 +50,7 @@ constexpr const char *kHeroList[] = {
 	"YugitoEdo",
 	"MadaraUchiha",
 	HeroEnum::Yagura,
+	HeroEnum::HanJinchuriki,
 	HeroEnum::Toneri,
 
 	// v1.27 server characters

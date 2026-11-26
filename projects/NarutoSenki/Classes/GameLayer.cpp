@@ -817,27 +817,26 @@ void GameLayer::setCoin(const char *value)
 
 void GameLayer::removeOugisMark(int type)
 {
-	if (type == 1)
+	ActionButton *btn = (type == 1) ? _hudLayer->skill4Button : _hudLayer->skill5Button;
+	if (!btn)
+		return;
+
+	if (btn->lockLabel1)
 	{
-		if (_hudLayer->skill4Button)
-		{
-			if (_hudLayer->skill4Button->lockLabel1)
-			{
-				_hudLayer->skill4Button->lockLabel1->removeFromParent();
-				_hudLayer->skill4Button->lockLabel1 = nullptr;
-			}
-		}
+		btn->lockLabel1->removeFromParent();
+		btn->lockLabel1 = nullptr;
 	}
-	else
+	if (btn->ougismarkSprite)
 	{
-		if (_hudLayer->skill5Button)
-		{
-			if (_hudLayer->skill5Button->lockLabel1)
-			{
-				_hudLayer->skill5Button->lockLabel1->removeFromParent();
-				_hudLayer->skill5Button->lockLabel1 = nullptr;
-			}
-		}
+		btn->ougismarkSprite->setVisible(false);
+		btn->ougismarkSprite->removeFromParentAndCleanup(true);
+		btn->ougismarkSprite = nullptr;
+	}
+	btn->_isMarkVisable = false;
+	if (!btn->clipper)
+	{
+		btn->setProgressMark();
+		btn->updateProgressMark();
 	}
 }
 

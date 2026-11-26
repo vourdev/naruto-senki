@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">HanJinchurikiSansyoGreen</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">SansyoGreen</p>
+		</data>
+		<frame>
+			<f>HanJinchuriki_TF_Shoryu_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>HanJinchuriki_TF_Shoryu_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>HanJinchuriki_TF_Shoryu_14</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">500</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>HanJinchuriki_TF_Shoryu_01</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>HanJinchuriki_TF_Shoryu_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>HanJinchuriki_TF_Shoryu_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>HanJinchuriki_TF_Shoryu_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>HanJinchuriki_TF_Shoryu_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>HanJinchuriki_TF_Shoryu_06</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>HanJinchuriki_TF_Shoryu_07</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>HanJinchuriki_TF_Shoryu_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>HanJinchuriki_TF_Shoryu_09</f>
+			<f>HanJinchuriki_TF_Shoryu_10</f>
+			<f>HanJinchuriki_TF_Shoryu_11</f>
+			<e type="setDelay">30</e>
+			<f>HanJinchuriki_TF_Shoryu_12</f>
+			<f>HanJinchuriki_TF_Shoryu_13</f>
+			<f>HanJinchuriki_TF_Shoryu_14</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

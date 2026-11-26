@@ -105,6 +105,7 @@ public:
 			{"MadaraUchiha", "UCHIHA MADARA"},
 			{"YugitoEdo", "NII YUGITO"},
 			{"Yagura", "KARATACHI YAGURA"},
+			{"HanJinchuriki", "HAN"},
 			{"Toneri", "OTSUTSUKI TONERI"},
 			{"Utakata", "UTAKATA"},
 			{"Mifune", "MIFUNE"},

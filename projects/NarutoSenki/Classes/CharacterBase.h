@@ -513,6 +513,7 @@ protected:
 
 public:
 	bool hasTempAttackValue1() { return getTempAttackValue1() > 0; }
+	virtual float getAttackExtentHalfWidth() { return getContentSize().width / 2; }
 	void addMonEntry(CharacterBase *m) { _monsterArray.push_back(m); }
 	size_t getMonCount() const { return _monsterArray.size(); }
 	CharacterBase *getMonMaster() const { return _master; }

@@ -11,7 +11,7 @@ sys.path.insert(0, str(TOOLS))
 import balance  # noqa: E402
 
 SELECTABLE = ["Kurenai", "Kabuto", "Anko", "Ay", "Mei", "Onoki", "YugitoEdo", "Yagura", "Toneri",
-              "Hashirama", "MadaraUchiha"]
+              "Hashirama", "MadaraUchiha", "HanJinchuriki"]
 
 
 class PowerCurveTest(unittest.TestCase):

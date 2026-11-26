@@ -87,6 +87,7 @@
 #include "Shinobi/Hagoromo.hpp"
 #include "Shinobi/Juzo.hpp"
 #include "Shinobi/Danzo.hpp"
+#include "Shinobi/HanJinchuriki.hpp"
 #include "Shinobi/Torune.hpp"
 #include "Shinobi/Tayuya.hpp"
 #include "Shinobi/Zetsu.hpp"
@@ -246,6 +247,7 @@ public:
 		is("Ibiki")							ptr = new Ibiki();
 		else if (name == "MadaraUchiha" || name == "MadaraSixPaths" || name == "ETMadara") ptr = new MadaraUchiha();
 		is("Yagura") 						ptr = new Yagura();
+		is("HanJinchuriki") 				ptr = new HanJinchuriki();
 		is("ObitoUnmask") 					ptr = new ObitoUnmask();
 		is("ObitoRikudou") 					ptr = new ObitoUnmask(); // transform form of ObitoUnmask: same class
 		is("Toneri") 						ptr = new Toneri();

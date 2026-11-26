@@ -305,11 +305,7 @@ void CharacterBase::update(float dt)
 			bool expired = false;
 			if (it->timed)
 			{
-				const int prevSec = static_cast<int>(ceilf(MAX(0.0f, it->remaining)));
 				it->remaining -= dt;
-				const int nextSec = static_cast<int>(ceilf(MAX(0.0f, it->remaining)));
-				if (prevSec != nextSec)
-					hudNeedsRefresh = true;
 				if (it->remaining <= 0.0f)
 					expired = true;
 			}
@@ -475,7 +471,7 @@ void CharacterBase::acceptAttack(Ref *object)
 				bool isHitX = false;
 				float distanceX = (attacker->getPosition() - getPosition()).x;
 
-				float atkRangeX = attacker->_attackRangeX + attacker->getContentSize().width / 2 + getContentSize().width / 2;
+				float atkRangeX = attacker->_attackRangeX + attacker->getAttackExtentHalfWidth() + getContentSize().width / 2;
 
 				if (!attacker->_isFlipped && distanceX < 0 && -distanceX < atkRangeX)
 				{
@@ -578,7 +574,7 @@ void CharacterBase::acceptAttack(Ref *object)
 
 			float distanceX = (attacker->getPosition() - getPosition()).x;
 
-			float atkRangeX = attacker->_attackRangeX + attacker->getContentSize().width / 2 + getContentSize().width / 2;
+			float atkRangeX = attacker->_attackRangeX + attacker->getAttackExtentHalfWidth() + getContentSize().width / 2;
 
 			if (attacker->_attackType == "aAttack")
 			{
@@ -1775,7 +1771,9 @@ void CharacterBase::setItem(ABType type)
 			}
 		}
 	}
-	_isCanItem1 = false;
+	extern GameMode s_GameMode;
+	const bool noCooldown = (s_GameMode == GameMode::Training && isPlayer());
+	_isCanItem1 = noCooldown;
 	if (isPlayer())
 	{
 		if (_isAI && getGameLayer() && getGameLayer()->getHudLayer())
@@ -1788,7 +1786,8 @@ void CharacterBase::setItem(ABType type)
 	{
 		minusCoin(50);
 	}
-	scheduleOnce(schedule_selector(Hero::enableItem1), 5.0f);
+	if (!noCooldown)
+		scheduleOnce(schedule_selector(Hero::enableItem1), 5.0f);
 
 	if (_hpBar)
 	{
@@ -2011,6 +2010,9 @@ void CharacterBase::useGear(GearType type)
 	if (_isControlled)
 		return;
 
+	extern GameMode s_GameMode;
+	const bool noCooldown = (s_GameMode == GameMode::Training && isPlayer());
+
 	if (type == GearType::Gear00)
 	{
 		if (_state == State::NATTACK ||
@@ -2021,13 +2023,14 @@ void CharacterBase::useGear(GearType type)
 			{
 				setWalkSpeed(320);
 
-				_isCanGear00 = false;
+				_isCanGear00 = noCooldown;
 
 				_speedItemEffect = Effect::create("speedUp", this);
 				if (_speedItemEffect)
 					addChild(_speedItemEffect);
 
-				scheduleOnce(schedule_selector(CharacterBase::enableGear00), 15.0f);
+				if (!noCooldown)
+					scheduleOnce(schedule_selector(CharacterBase::enableGear00), 15.0f);
 				if (isPlayer() || getGroup() == getGameLayer()->currentPlayer->getGroup())
 					setOpacity(150);
 				else
@@ -2050,16 +2053,18 @@ void CharacterBase::useGear(GearType type)
 	}
 	else if (type == GearType::Gear03)
 	{
-		_isCanGear03 = false;
+		_isCanGear03 = noCooldown;
 		setMon("Traps");
-		scheduleOnce(schedule_selector(CharacterBase::enableGear03), 15.0f);
+		if (!noCooldown)
+			scheduleOnce(schedule_selector(CharacterBase::enableGear03), 15.0f);
 		if (isPlayer() && _isAI && getGameLayer() && getGameLayer()->getHudLayer())
 			getGameLayer()->getHudLayer()->notifyGearUsed(GearType::Gear03);
 	}
 	else if (type == GearType::Gear06)
 	{
-		_isCanGear06 = false;
-		scheduleOnce(schedule_selector(CharacterBase::enableGear06), 15.0f);
+		_isCanGear06 = noCooldown;
+		if (!noCooldown)
+			scheduleOnce(schedule_selector(CharacterBase::enableGear06), 15.0f);
 		if (isPlayer() && _isAI && getGameLayer() && getGameLayer()->getHudLayer())
 			getGameLayer()->getHudLayer()->notifyGearUsed(GearType::Gear06);
 
@@ -4421,6 +4426,9 @@ void CharacterBase::sAttack(ABType type)
 				_shadow->setVisible(true);
 		}
 
+		extern GameMode s_GameMode;
+		const bool noCooldown = (s_GameMode == GameMode::Training && isPlayer());
+
 		stopAllActions();
 
 		switch (type)
@@ -4447,9 +4455,9 @@ void CharacterBase::sAttack(ABType type)
 					idle();
 				}
 			}
-			_isCanSkill1 = false;
-
-			scheduleOnce(schedule_selector(CharacterBase::enableSkill1), _sAttackCD1);
+			_isCanSkill1 = noCooldown;
+			if (!noCooldown)
+				scheduleOnce(schedule_selector(CharacterBase::enableSkill1), _sAttackCD1);
 			break;
 		case SKILL2:
 			if (_isCanSkill2)
@@ -4473,10 +4481,9 @@ void CharacterBase::sAttack(ABType type)
 					idle();
 				}
 			}
-
-			_isCanSkill2 = false;
-
-			scheduleOnce(schedule_selector(CharacterBase::enableSkill2), _sAttackCD2);
+			_isCanSkill2 = noCooldown;
+			if (!noCooldown)
+				scheduleOnce(schedule_selector(CharacterBase::enableSkill2), _sAttackCD2);
 
 			break;
 		case SKILL3:
@@ -4501,9 +4508,9 @@ void CharacterBase::sAttack(ABType type)
 					idle();
 				}
 			}
-			_isCanSkill3 = false;
-
-			scheduleOnce(schedule_selector(CharacterBase::enableSkill3), _sAttackCD3);
+			_isCanSkill3 = noCooldown;
+			if (!noCooldown)
+				scheduleOnce(schedule_selector(CharacterBase::enableSkill3), _sAttackCD3);
 			break;
 		default:
 			break;

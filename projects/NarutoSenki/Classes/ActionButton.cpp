@@ -210,8 +210,11 @@ bool ActionButton::isCanClick()
 void ActionButton::beganAnimation(bool isLock)
 {
 	extern GameMode s_GameMode;
-	if (s_GameMode == GameMode::Training && (_abType == SKILL1 || _abType == SKILL2 || _abType == SKILL3))
+	if (s_GameMode == GameMode::Training &&
+		(_abType == SKILL1 || _abType == SKILL2 || _abType == SKILL3 || _abType == Item1 || _abType == GearItem))
 	{
+		if (_isDoubleSkill)
+			clearClick();
 		setTimeCount(0);
 		return;
 	}
@@ -669,20 +672,33 @@ void ActionButton::clearOugisMark()
 {
 	if (ougismarkSprite)
 	{
+		ougismarkSprite->setVisible(false);
 		ougismarkSprite->removeAllChildrenWithCleanup(true);
+		ougismarkSprite->removeFromParentAndCleanup(true);
+		ougismarkSprite = nullptr;
+	}
+	_isMarkVisable = false;
+
+	if (lockLabel1)
+	{
+		lockLabel1->removeFromParentAndCleanup(true);
+		lockLabel1 = nullptr;
 	}
 
 	if (clipper)
 	{
 		clipper->removeFromParent();
+		clipper = nullptr;
 	}
 	if (progressPointSprite)
 	{
 		progressPointSprite->removeFromParent();
+		progressPointSprite = nullptr;
 	}
 	if (proressblinkMask)
 	{
 		proressblinkMask->removeFromParent();
+		proressblinkMask = nullptr;
 	}
 }
 

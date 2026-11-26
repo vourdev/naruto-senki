@@ -4,9 +4,9 @@
 #include <string>
 
 /**
- * Centralized custom template for Has Slain / Tower Destroy kill notifications (Option B:
- * classic floating layout without background container, using unified typography and
- * dynamic base-character names resolved from CharacterDisplayMeta).
+ * NSWOS-style Has Slain / Tower Destroy notification banner:
+ * soft-feathered dark backdrop, circular metallic hero badges clipped via rp_mask,
+ * "Defeated" / "has destroyed the tower." graphics, and animated crimson slash on victim.
  */
 class HasSlainTemplate : public Node
 {
@@ -21,26 +21,23 @@ public:
 
 	struct StyleConfig
 	{
-		const char *fontFamily = "Fonts/njnaruto.ttf";
-		int nameFontSize = 26;          // 2x supersampled (baseScale 0.5 -> ~13pt)
-		int verbFontSize = 22;          // 2x supersampled (baseScale 0.5 -> ~11pt)
-		float baseScale = 0.5f;
+		float portraitSize = 44.0f;     // 138px NSWOS ring scaled cleanly for 320pt HUD
+		float itemGap = 6.0f;
+		float bgScaleX = 0.56f;         // 317px -> ~178pt wide behind hero vs hero banner
+		float bgScaleY = 0.52f;         // 84px -> ~44pt tall
+		float destroyBgScaleX = 0.68f;  // 317px -> ~215pt wide behind tower destroy text
+		float defeatScale = 0.42f;      // 162x40 -> ~68x17pt
+		float destroyScale = 0.35f;     // 436x38 -> ~153x13pt
+		float slashScale = 0.24f;       // 208x208 -> ~50x50pt over victim badge
 
-		ccColor3B killerColor = ccc3(255, 216, 96);      // Warm gold
-		ccColor3B slainVerbColor = ccc3(245, 82, 54);    // Crimson orange
-		ccColor3B destroyVerbColor = ccc3(255, 168, 48); // Amber gold
-		ccColor3B targetColor = ccc3(255, 255, 255);     // Crisp white
-		ccColor3B outlineColor = ccc3(10, 10, 14);
-		float outlinePx = 1.4f;
+		float maxTotalWidth = 250.0f;   // Clamps clear of top-left HUD & top-right minimap
+		float posYOffsetFromTop = 72.0f;
 
-		float portraitSize = 26.0f;
-		float itemGap = 7.0f;
-		float maxTotalWidth = 310.0f;   // Clamps wide names away from corner HUD/minimap
-		float posYOffsetFromTop = 80.0f;
-
-		float popInDuration = 0.18f;
-		float popStartScale = 1.15f;
-		float holdDuration = 2.0f;
+		float popInDuration = 0.16f;
+		float popStartScale = 1.12f;
+		float slashDelay = 0.08f;
+		float slashDuration = 0.12f;
+		float holdDuration = 1.85f;
 	};
 
 	static const StyleConfig &getStyle();
@@ -49,9 +46,9 @@ public:
 	void playNotification(const std::function<void()> &onComplete);
 
 private:
+	Sprite *_victimSlash = nullptr;
+
 	bool initWithEvent(const EventData &data);
-	static Node *createOutlinedText(const std::string &text, const char *font, int fontSize,
-									float scale, const ccColor3B &fillColor,
-									const ccColor3B &outlineColor, float outlinePx);
-	static Sprite *createPortraitSafe(const std::string &unitId, const std::string &fallbackUnit);
+	static SpriteFrame *resolvePortraitFrame(const std::string &unitId, const std::string &fallbackUnit, bool &isAvatar);
+	static Node *createCircularPortrait(const std::string &unitId, const std::string &fallbackUnit, float targetSize);
 };

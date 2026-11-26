@@ -34,6 +34,13 @@ class Sasuke : public Hero
 	}
 
 protected:
+	float getAttackExtentHalfWidth() override
+	{
+		if (getName() == HeroEnum::SasukeRinnegan && _state == State::NATTACK)
+			return 22.0f;
+		return Hero::getAttackExtentHalfWidth();
+	}
+
 	void attack(ABType type) override
 	{
 		if (getName() == HeroEnum::SasukeRinnegan &&
