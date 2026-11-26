@@ -84,8 +84,11 @@ function SelectLayer:init()
     self.pageSpacing = gridWidth + 60
     self._gridRect = {x = gridLeft - u(18), y = gridBottom - u(8), w = gridWidth + u(36), h = gridTop - gridBottom + u(16)}
     local clipper = CCClippingNode:create()
-    local stencil = CCLayerColor:create(ccc4(255, 255, 255, 255), self._gridRect.w, self._gridRect.h)
-    stencil:setPosition(self._gridRect.x, self._gridRect.y)
+    -- the clip window reaches one extra column past each side: cards there are faded to zero by
+    -- updateEdgeFade before they touch the clip edge, so no hard box edge shows while dragging
+    local clipW = gridWidth + 2 * pitch
+    local stencil = CCLayerColor:create(ccc4(255, 255, 255, 255), clipW, self._gridRect.h)
+    stencil:setPosition(gridLeft - pitch, self._gridRect.y)
     clipper:setStencil(stencil)
     self:addChild(clipper, 5)
     self._pageStrip = CCNode:create()
@@ -136,6 +139,12 @@ function SelectLayer:init()
 
     self.selectButtons = selectButtons
     self.selectNameList = selectNameList
+
+    -- soft edges: cards fade out as they slide past the outer columns, so the clip window never
+    -- shows a hard box edge while the list is dragged
+    self._fadeLeft, self._fadeRight, self._fadeW = colX(0), colX(6), pitch
+    self._lastStripX = nil
+    self:scheduleUpdateWithPriorityLua(function() self:updateEdgeFade() end, 0)
     self:setSelectList(table.toCCArray(selectNameList))
 
     local hero = selectNameList[1]
@@ -288,9 +297,31 @@ function SelectLayer:onSwipeTouch(event, x, y)
     return true
 end
 
+function SelectLayer:updateEdgeFade()
+    if not self._pageStrip or not self.selectButtons then return end
+    local stripX = self._pageStrip:getPositionX()
+    if stripX == self._lastStripX then return end
+    self._lastStripX = stripX
+    local function alphaAt(x)
+        local excess = math.max(self._fadeLeft - x, x - self._fadeRight, 0)
+        return math.floor(255 * math.max(0, 1 - excess / self._fadeW) + 0.5)
+    end
+    for _, btn in ipairs(self.selectButtons) do
+        local x = stripX + (btn._page - 1) * self.pageSpacing + btn:getPositionX()
+        btn:setOpacity(alphaAt(x))
+    end
+    -- the cursor blinks through its own fade actions: hide it once its card has mostly faded
+    local cursor = self._selectImg
+    if cursor and cursor:getParent() then
+        local x = stripX + cursor:getParent():getPositionX() + cursor:getPositionX()
+        cursor:setVisible(alphaAt(x) > 90)
+    end
+end
+
 -- The blinking 1P cursor lives on the page of its card so it slides (and clips) with that page.
 function SelectLayer:moveCursor(btn)
     if not btn then return end
+    self._lastStripX = nil -- re-run the edge fade for the cursor's new card
     local page = self.pageLayers[btn._page or 1]
     local key = self:nswosCursorKey()
     if self._selectImg and self._selectImg._key ~= key then

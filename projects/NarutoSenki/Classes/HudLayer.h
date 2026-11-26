@@ -1,4 +1,9 @@
 #pragma once
+#include "cocos-ext.h"
+
+// gap between the attack/skill cluster and the right / bottom screen edges (thumb room)
+constexpr float kHudMarginRight = 16.0f;
+constexpr float kHudMarginBottom = 10.0f;
 #include "ActionButton.h"
 #include "JoyStick.h"
 
@@ -46,7 +51,11 @@ public:
 	ProgressTimer *status_expbar;
 	ProgressTimer *_hpFill = nullptr; // NSWOS HP bar inside status_hpbar
 	Menu *_shopMenu = nullptr;
-	MenuItemSprite *_shopItem = nullptr;
+	MenuItem *_shopItem = nullptr;
+	extension::CCScale9Sprite *_shopBg = nullptr;
+	float _shopLabelW = -1;
+	void layoutShopButton();
+	void updateShopButton(float dt);
 	static constexpr float kHudPanelScale = 0.344f; // NSWOS HUD panel / head canvas scale
 	std::map<ActionButton *, Sprite *> _skillRings;
 	void syncSkillRings();

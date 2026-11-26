@@ -573,6 +573,11 @@ void PauseLayer::onHudReset(Ref *sender)
 		Vec2(sk2Pos.x - skW - 8.0f, sk2Pos.y)
 	};
 
+	// right cluster (attack, skills, items 2-4) keeps the HudLayer thumb margin; joystick and item 1 stay left
+	for (int i = 1; i < kHudItemCount; ++i)
+		if (i != 7)
+			pts[i] = pts[i] + Vec2(-kHudMarginRight, kHudMarginBottom);
+
 	editScale = 1.0f;
 	for (int i = 0; i < kHudItemCount && i < (int)hudHandles.size(); ++i)
 	{

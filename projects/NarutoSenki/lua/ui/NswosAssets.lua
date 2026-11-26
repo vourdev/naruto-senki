@@ -240,7 +240,7 @@ NswosAssets = { K = 0.909091, ratio = {
     ['hero/sel/Zetsu'] = 0.602273,
     ['hud/dead_icon'] = 0.555556,
     ['hud/expbar'] = 0.454721,
-    ['hud/gear_slot'] = 0.546296,
+    ['hud/gear_slot'] = 0.617284,
     ['hud/hpbar'] = 0.454690,
     ['hud/kill_bg'] = 0.910256,
     ['hud/kill_icon'] = 0.555556,

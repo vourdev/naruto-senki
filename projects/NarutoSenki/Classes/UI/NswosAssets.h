@@ -252,7 +252,7 @@ static constexpr Entry kEntries[] = {
 	{"hero/sel/Zetsu", 0.602273f},
 	{"hud/dead_icon", 0.555556f},
 	{"hud/expbar", 0.454721f},
-	{"hud/gear_slot", 0.546296f},
+	{"hud/gear_slot", 0.617284f},
 	{"hud/hpbar", 0.454690f},
 	{"hud/kill_bg", 0.910256f},
 	{"hud/kill_icon", 0.555556f},
