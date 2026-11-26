@@ -1,4 +1,5 @@
 #include "GameOver.h"
+#include "UI/NswosTheme.hpp"
 #include "GameLayer.h"
 #include "Core/Hero.hpp"
 #include "GameMode/GameModeImpl.h"
@@ -19,6 +20,7 @@ GameOver::~GameOver()
 
 bool GameOver::init(RenderTexture *snapshoot)
 {
+	nswos::overrideFrames(); // NSWOS art for this screen's BlackSoul frames
 	RETURN_FALSE_IF(!Layer::init());
 
 	SimpleAudioEngine::sharedEngine()->stopAllEffects();
@@ -34,20 +36,17 @@ bool GameOver::init(RenderTexture *snapshoot)
 	addChild(blend, 1);
 
 	// produce the menu_bar
-	auto menu_bar_b = Sprite::create("menu_bar2.png");
+	auto menu_bar_b = Sprite::create(); // NSWOS: no bars, the title sits over the gold line
 	menu_bar_b->setAnchorPoint(Vec2(0, 0));
-	FULL_SCREEN_SPRITE(menu_bar_b);
+
 	addChild(menu_bar_b, 2);
 
-	auto menu_bar_t = Sprite::create("menu_bar3.png");
-	menu_bar_t->setAnchorPoint(Vec2(0, 0));
-	menu_bar_t->setPosition(Vec2(0, winSize.height - menu_bar_t->getContentSize().height));
-	FULL_SCREEN_SPRITE(menu_bar_t);
+	auto menu_bar_t = nswos::sprite("select/line", 0.465f);
+	menu_bar_t->setPosition(Vec2(winSize.width / 2, winSize.height / 2 + nswos::u(136)));
 	addChild(menu_bar_t, 2);
 
 	auto result_title = Sprite::createWithSpriteFrameName("result_title.png");
-	result_title->setAnchorPoint(Vec2(0, 0));
-	result_title->setPosition(Vec2(2, winSize.height - result_title->getContentSize().height - 2));
+	result_title->setPosition(Vec2(winSize.width / 2, winSize.height / 2 + nswos::u(156)));
 	addChild(result_title, 3);
 
 	result_bg = Sprite::createWithSpriteFrameName("gameover_bg.png");

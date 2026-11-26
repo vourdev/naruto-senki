@@ -1,6 +1,7 @@
 #pragma once
 #include "Defines.h"
 #include "UI/NswosAssets.h"
+#include "UI/NswosFrames.h"
 #include "Utils/CCActionExtensions.hpp"
 
 // NSWOS front-end theme (title, main menu, options, credits).
@@ -94,6 +95,29 @@ static inline MenuItemSprite *imageItem(const string &key, const string &pressed
 	return item;
 }
 
+/** NSWOS text button: smoke strip with a brush caption, `width` x `height` design units. */
+static inline MenuItemSprite *textItem(const char *caption, float width, float height, Ref *target, SEL_MenuHandler selector)
+{
+	auto make = [&](bool pressed) {
+		auto strip = Sprite::create(path("select/button_bg").c_str());
+		const auto size = strip->getContentSize();
+		strip->setScaleX(width / size.width);
+		strip->setScaleY(height / size.height);
+		auto node = Sprite::create();
+		node->setContentSize(CCSize(width, height));
+		strip->setAnchorPoint(Vec2(0, 0));
+		node->addChild(strip);
+		auto label = CCLabelBMFont::create(caption, kFont);
+		label->setScale(MIN(0.42f * K, height * 0.62f / MAX(1.0f, label->getContentSize().height)));
+		label->setPosition(Vec2(width / 2, height / 2 + 1));
+		if (pressed)
+			label->setColor(ccc3(190, 190, 190));
+		node->addChild(label);
+		return node;
+	};
+	return MenuItemSprite::create(make(false), make(true), nullptr, target, selector);
+}
+
 /** Gold leaf back button (NSWOS credits/select), top-left. */
 static inline Menu *backButton(Ref *target, SEL_MenuHandler selector)
 {
@@ -101,5 +125,23 @@ static inline Menu *backButton(Ref *target, SEL_MenuHandler selector)
 	auto menu = Menu::create(item, nullptr);
 	menu->setPosition(Vec2(u(24), winSize.height - u(18)));
 	return menu;
+}
+/**
+ * Re-register BlackSoul frames (pause, confirm dialogs, gear shop, result) with their NSWOS art,
+ * same names and sizes (tools/nswos_overrides.py). addSpriteFrame replaces an existing entry,
+ * so call this after the BlackSoul atlases are loaded (it is cheap and idempotent).
+ */
+static inline void overrideFrames()
+{
+	auto cache = SpriteFrameCache::sharedSpriteFrameCache();
+	for (auto name : NswosFrames::kNames)
+	{
+		auto tex = TextureCache::sharedTextureCache()->addImage(format("UI/NSWOS/frames/{}.png", name).c_str());
+		if (!tex)
+			continue;
+		auto size = tex->getContentSize();
+		cache->addSpriteFrame(SpriteFrame::createWithTexture(tex, CCRect(0, 0, size.width, size.height)),
+							  format("{}.png", name).c_str());
+	}
 }
 } // namespace nswos

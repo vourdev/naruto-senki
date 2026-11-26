@@ -20,6 +20,12 @@ private:
 	inline bool setSelect(GameMode mode);
 	void enterMode(GameMode mode);
 	void showSelection(GameMode mode);
+	void showPage(int page);
+	void onPrevPage(Ref *sender);
+	void onNextPage(Ref *sender);
+	Node *_pages = nullptr;
+	int _page = 0;
+	int _pageCount = 1;
 
 	CCLabelBMFont *menuLabel = nullptr;
 	CCLabelBMFont *descLabel = nullptr;

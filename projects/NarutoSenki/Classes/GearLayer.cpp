@@ -1,4 +1,5 @@
 #include "GearLayer.h"
+#include "UI/NswosTheme.hpp"
 #include "GameLayer.h"
 #include "HudLayer.h"
 #include "Core/Hero.hpp"
@@ -253,6 +254,7 @@ GearLayer::~GearLayer()
 
 bool GearLayer::init(RenderTexture *snapshoot)
 {
+	nswos::overrideFrames(); // NSWOS art for this screen's BlackSoul frames
 	RETURN_FALSE_IF(!Layer::init());
 
 	SimpleAudioEngine::sharedEngine()->stopAllEffects();

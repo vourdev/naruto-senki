@@ -5,10 +5,13 @@ bool JoyStick::init()
 {
 	RETURN_FALSE_IF(!Sprite::init());
 
-	initWithSpriteFrameName("JoyStickBg.png");
+	// NSWOS art when HudLayer registered it (same 80/50 px frames as the BlackSoul ones)
+	auto cache = SpriteFrameCache::sharedSpriteFrameCache();
+	const bool nswos = cache->spriteFrameByName("nswos_JoyStickBg.png") != nullptr;
+	initWithSpriteFrameName(nswos ? "nswos_JoyStickBg.png" : "JoyStickBg.png");
 	setAnchorPoint(Vec2(0, 0));
 
-	_joyStickControl = Sprite::createWithSpriteFrameName("JoyStick.png");
+	_joyStickControl = Sprite::createWithSpriteFrameName(nswos ? "nswos_JoyStick.png" : "JoyStick.png");
 	_joyStickControl->setAnchorPoint(Vec2(0, 0));
 
 	_defaultPotion = Vec2(getContentSize().width / 2 - _joyStickControl->getContentSize().width / 2,

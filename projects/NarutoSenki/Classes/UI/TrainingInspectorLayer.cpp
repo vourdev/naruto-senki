@@ -1,4 +1,5 @@
 #include "TrainingInspectorLayer.h"
+#include "UI/NswosTheme.hpp"
 #include "GameLayer.h"
 #include "HudLayer.h"
 #include "Core/Hero.hpp"
@@ -119,13 +120,13 @@ void TrainingInspectorLayer::setupUI()
 	addChild(_dialogNode, 10);
 
 	// Main dialog dark background box
-	LayerColor *dialogBg = LayerColor::create(ccc4(14, 15, 18, 250), _dialogW, _dialogH);
+	LayerColor *dialogBg = LayerColor::create(ccc4(33, 33, 33, 248), _dialogW, _dialogH);
 	dialogBg->setAnchorPoint(Vec2(0, 0));
 	dialogBg->setPosition(Vec2(0, 0));
 	_dialogNode->addChild(dialogBg, 0);
 
 	// Outer Red Borders
-	ccColor4B redBorder = ccc4(180, 28, 28, 255);
+	ccColor4B redBorder = ccc4(120, 120, 118, 255); // NSWOS gunmetal frame
 	LayerColor *borderTop = LayerColor::create(redBorder, _dialogW, 1.5f);
 	borderTop->setPosition(Vec2(0, _dialogH - 1.5f));
 	_dialogNode->addChild(borderTop, 1);
@@ -142,24 +143,21 @@ void TrainingInspectorLayer::setupUI()
 	borderRight->setPosition(Vec2(_dialogW - 1.5f, 0));
 	_dialogNode->addChild(borderRight, 1);
 
-	// Top Decorative Scroll Header inside the dialog
-	Sprite *scrollBar = Sprite::create("menu_bar3.png");
+	// NSWOS smoke strip header with the screen title in the NSWOS brush font
+	Sprite *scrollBar = Sprite::create(nswos::path("select/button_bg").c_str());
 	if (scrollBar)
 	{
-		scrollBar->setTextureRect(CCRect(0, 0, _dialogW - 3.0f, 22.0f));
+		scrollBar->setScaleX((_dialogW - 3.0f) / scrollBar->getContentSize().width);
+		scrollBar->setScaleY(26.0f / scrollBar->getContentSize().height);
 		scrollBar->setAnchorPoint(Vec2(0, 1));
 		scrollBar->setPosition(Vec2(1.5f, _dialogH - 1.5f));
 		_dialogNode->addChild(scrollBar, 2);
 	}
-
-	Sprite *stitchBar = Sprite::create("menu_bar2.png");
-	if (stitchBar)
-	{
-		stitchBar->setTextureRect(CCRect(0, 0, _dialogW - 3.0f, 14.0f));
-		stitchBar->setAnchorPoint(Vec2(0, 1));
-		stitchBar->setPosition(Vec2(1.5f, _dialogH - 23.5f));
-		_dialogNode->addChild(stitchBar, 2);
-	}
+	auto header = CCLabelBMFont::create("TRAINING", nswos::kFont);
+	header->setScale(0.42f * nswos::K);
+	header->setAnchorPoint(Vec2(0, 0.5f));
+	header->setPosition(Vec2(12.0f, _dialogH - 14.0f));
+	_dialogNode->addChild(header, 3);
 
 	// Close Button ('X' icon) at top-right inside the decorative header
 	MenuItem *closeItem = MenuItemSprite::create(
@@ -177,7 +175,7 @@ void TrainingInspectorLayer::setupUI()
 	}
 
 	// Vertical divider line between left panel and right panel
-	LayerColor *panelDivider = LayerColor::create(ccc4(40, 42, 50, 255), 1.5f, _dialogH - 45.0f);
+	LayerColor *panelDivider = LayerColor::create(ccc4(192, 139, 86, 150), 1.5f, _dialogH - 45.0f);
 	panelDivider->setPosition(Vec2(166.0f, 8.0f));
 	_dialogNode->addChild(panelDivider, 1);
 

@@ -1,6 +1,7 @@
 #include "LoadLayer.h"
 #include "GameMode/GameModeImpl.h"
 #include "UI/OugisCutInTemplate.h"
+#include "UI/NswosTheme.hpp"
 
 LoadLayer::LoadLayer()
 {
@@ -16,45 +17,6 @@ bool LoadLayer::init()
 {
 	if (!Layer::init())
 		return false;
-
-	// produce the menu_bar
-	Sprite *menu_bar_b = Sprite::create("menu_bar2.png");
-	menu_bar_b->setAnchorPoint(Vec2(0, 0));
-	FULL_SCREEN_SPRITE(menu_bar_b);
-	addChild(menu_bar_b, 2);
-
-	Sprite *menu_bar_t = Sprite::create("menu_bar3.png");
-	menu_bar_t->setAnchorPoint(Vec2(0, 0));
-	menu_bar_t->setPosition(Vec2(0, winSize.height - menu_bar_t->getContentSize().height));
-	FULL_SCREEN_SPRITE(menu_bar_t);
-	addChild(menu_bar_t, 2);
-
-	Sprite *loading_title = Sprite::createWithSpriteFrameName("loading_title.png");
-	loading_title->setAnchorPoint(Vec2(0, 0));
-	loading_title->setPosition(Vec2(2, winSize.height - loading_title->getContentSize().height - 2));
-	addChild(loading_title, 3);
-
-	// produce the cloud
-	Sprite *cloud_left = Sprite::createWithSpriteFrameName("cloud.png");
-	cloud_left->setPosition(Vec2(0, 15));
-	cloud_left->setFlipX(true);
-	cloud_left->setFlipY(true);
-	cloud_left->setAnchorPoint(Vec2(0, 0));
-	addChild(cloud_left, 1);
-
-	auto cmv1 = MoveBy::create(1, Vec2(-15, 0));
-	auto cseq1 = RepeatForever::create(newSequence(cmv1, cmv1->reverse()));
-	cloud_left->runAction(cseq1);
-
-	Sprite *cloud_right = Sprite::createWithSpriteFrameName("cloud.png");
-	cloud_right->setPosition(Vec2(winSize.width - cloud_right->getContentSize().width,
-								  winSize.height - (cloud_right->getContentSize().height + 15)));
-	cloud_right->setAnchorPoint(Vec2(0, 0));
-	addChild(cloud_right, 1);
-
-	auto cmv2 = MoveBy::create(1, Vec2(15, 0));
-	auto cseq2 = RepeatForever::create(newSequence(cmv2, cmv2->reverse()));
-	cloud_right->runAction(cseq2);
 
 	const auto &gd = getGameModeHandler()->getGameData();
 	_enableGear = gd.enableGear;
@@ -89,8 +51,7 @@ void LoadLayer::preloadIMG()
 			loadVector.push_back(name);
 		}
 
-		if (i == 0 || (i < count && _enableGear))
-			setLoadingAnimation(name.c_str(), i);
+		(void)count; // NSWOS loading has no team walk animation
 		i++;
 	}
 
@@ -113,18 +74,46 @@ void LoadLayer::preloadIMG()
 	KTools::prepareFileOGG("Effect");
 	KTools::prepareFileOGG("Ougis");
 
+	// NSWOS loading screen (Ninja Legends SelectLayer:onTips): a random cinematic tips image
+	// zooms in from 1.365 to 0.465 (full screen), an English tip at the bottom, the Tomoe
+	// spinner bottom-right.
 	setRand();
-	int num = rand() % 3 + 1;
-	Sprite *tips = Sprite::createWithSpriteFrameName(format("tip{}.png", num).c_str());
-	tips->setPosition(Vec2(winSize.width / 2, winSize.height / 2));
-	addChild(tips);
+	auto tipsImage = nswos::sprite(format("load/tips_{}", rand() % 6 + 1), 1.365f);
+	tipsImage->setPosition(Vec2(winSize.width / 2, winSize.height / 2));
+	tipsImage->runAction(ScaleTo::create(1.6f, nswos::scale(format("load/tips_{}", 1), 0.465f)));
+	addChild(tipsImage);
 
-	Sprite *loading = Sprite::createWithSpriteFrameName("loading_font.png");
-	loading->setPosition(Vec2(winSize.width - 120, 45));
-	auto fade = FadeOut::create(1.0f);
-	auto fadeseq = RepeatForever::create(newSequence(fade, fade->reverse()));
-	addChild(loading);
-	loading->runAction(fadeseq);
+	static const char *kTips[] = {
+		"Tips : Team up with a powerful ninja!",
+		"Tips : Kill flog to get more money",
+		"Tips : Don't forget to use gear",
+		"Tips : Destroy all enemy towers to win the match",
+		"Tips : Choose your best ninja, to defeat very strong enemies",
+		"Tips : Don't fight alone, wait for your teammates and beat it together",
+		"Tips : Time your special attacks carefully for maximum impact.",
+		"Tips : Don't get hit by enemy attacks too often to preserve your life",
+		"Tips : Use combo moves for stronger attacks",
+		"Tips : Keep an eye on the mini-map to stay aware of enemy movements",
+	};
+	auto tip = CCLabelBMFont::create(kTips[rand() % (sizeof(kTips) / sizeof(kTips[0]))], nswos::kFont);
+	tip->setScale(0.335f * nswos::K);
+	tip->setPosition(Vec2(winSize.width / 2, winSize.height / 2 - nswos::u(166)));
+	tip->setOpacity(0);
+	tip->runAction(newSequence(DelayTime::create(1.6f), FadeIn::create(0.5f)));
+	addChild(tip, 2);
+
+	const Vec2 spin(winSize.width - nswos::u(34), nswos::u(60));
+	auto ring1 = nswos::sprite("menu/loading_1", 0.13f);
+	ring1->setPosition(spin);
+	addChild(ring1, 2);
+	auto ring2 = nswos::sprite("menu/loading_2", 0.13f);
+	ring2->setPosition(spin);
+	ring2->runAction(RepeatForever::create(RotateBy::create(2.0f, 196)));
+	addChild(ring2, 2);
+	auto tomoe = nswos::sprite("menu/loading_3", 0.11f);
+	tomoe->setPosition(spin);
+	tomoe->runAction(RepeatForever::create(RotateBy::create(2.0f, -196)));
+	addChild(tomoe, 2);
 
 	scheduleOnce(schedule_selector(LoadLayer::playBGM), 1.0f);
 	scheduleOnce(schedule_selector(LoadLayer::onLoadFinish), 3.0f);

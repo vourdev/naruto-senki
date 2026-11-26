@@ -1,6 +1,7 @@
 #include "Core/Hero.hpp"
 #include "GameLayer.h"
 #include "HudLayer.h"
+#include "UI/NswosTheme.hpp"
 #include "MyUtils/CCShake.h"
 #include "GameMode/GameModeImpl.h"
 #include "UI/HasSlainTemplate.h"
@@ -177,6 +178,22 @@ bool HudLayer::init()
 	{
 		addSprites("Ougis2.plist");
 	}
+	nswos::overrideFrames();
+
+	// NSWOS HUD buttons, registered at the 1x size of the BlackSoul frames they replace
+	for (auto file : {"n_attack", "joy_bg", "joy", "item1"})
+	{
+		auto tex = TextureCache::sharedTextureCache()->addImage(format("UI/NSWOS/hud/{}_1x.png", file).c_str());
+		if (!tex)
+			continue;
+		const char *name = is_same(file, "n_attack") ? "nswos_n_attack.png" : is_same(file, "joy_bg") ? "nswos_JoyStickBg.png"
+													 : is_same(file, "joy")	  ? "nswos_JoyStick.png"
+																			  : "nswos_item1.png";
+		auto size = tex->getContentSize();
+		SpriteFrameCache::sharedSpriteFrameCache()->addSpriteFrame(
+			SpriteFrame::createWithTexture(tex, CCRect(0, 0, size.width, size.height)), name);
+	}
+
 	texUI = TextureCache::sharedTextureCache()->addImage("UI.png");
 	// TODO: Remove batch node when upgrading to cocos2d-x V4
 	uiBatch = SpriteBatchNode::createWithTexture(texUI);
@@ -197,6 +214,13 @@ void HudLayer::JoyStickUpdate(Vec2 direction)
 
 void HudLayer::initGearButton(const string &charName)
 {
+	// NSWOS head (aligned with the status panel) when the hero has one, else the old avatar
+	if (FileUtils::sharedFileUtils()->isFileExist(nswos::path("hero/head/" + charName)))
+	{
+		applyGearImage(Sprite::create(nswos::path("hero/head/" + charName).c_str()), true);
+		return;
+	}
+
 	SpriteFrame *frame = nullptr;
 	const char *suffixes[] = {
 		"_avatar.png", "_avator.png", "_avatar", "_avator",
@@ -219,31 +243,48 @@ void HudLayer::initGearButton(const string &charName)
 		CCLOGERROR("No avatar sprite frame available");
 		return;
 	}
+	applyGearImage(Sprite::createWithSpriteFrame(frame), false);
+}
 
-	auto avatarSprite = Sprite::createWithSpriteFrame(frame);
-	gearMenuSprite = MenuItemSprite::create(avatarSprite, nullptr, nullptr, this, menu_selector(HudLayer::gearButtonClick));
-	if (gearMenuSprite == nullptr)
-	{
-		CCLOGERROR("Failed to create gearMenuSprite for %s", charName.c_str());
+void HudLayer::applyGearImage(Sprite *image, bool isHead)
+{
+	if (!image)
 		return;
+	if (!gearMenuSprite)
+	{
+		gearMenuSprite = MenuItemSprite::create(image, nullptr, nullptr, this, menu_selector(HudLayer::gearButtonClick));
+		if (!gearMenuSprite)
+			return;
+		gearMenuSprite->setAnchorPoint(Vec2(0, 0));
+		gearMenu = Menu::create(gearMenuSprite, nullptr);
+		gearMenu->setTouchPriority(10);
+		addChild(gearMenu, 100);
 	}
-
-	if (gearMenu)
-		gearMenu->removeFromParent();
-	gearMenuSprite->setAnchorPoint(Vec2(0, 0));
-	gearMenu = Menu::create(gearMenuSprite, nullptr);
-	gearMenu->setPosition(Vec2(0, winSize.height - gearMenuSprite->getContentSize().height));
-	gearMenu->setTouchPriority(10);
-	addChild(gearMenu, 100);
+	else
+	{
+		gearMenuSprite->setNormalImage(image);
+	}
+	// the head canvas covers the whole status panel (scaled like it); avatars keep their 1x size
+	// heads are stored like the panel (same canvas, same NSWOS scale), so they share its scale
+	const float scale = isHead ? nswos::scale("hud/panel", kHudPanelScale) : 1.0f;
+	gearMenuSprite->setScale(scale);
+	gearMenu->setPosition(Vec2(0, winSize.height - image->getContentSize().height * scale));
 }
 
 void HudLayer::setGearAvatar(const string &frameName)
 {
 	if (!gearMenuSprite)
 		return;
+	// "<Hero>_avatar.png" -> NSWOS head of <Hero> when there is one
+	auto hero = frameName.substr(0, frameName.find("_av"));
+	if (FileUtils::sharedFileUtils()->isFileExist(nswos::path("hero/head/" + hero)))
+	{
+		applyGearImage(Sprite::create(nswos::path("hero/head/" + hero).c_str()), true);
+		return;
+	}
 	auto frame = getSpriteFrame(frameName);
 	if (frame)
-		gearMenuSprite->setNormalImage(Sprite::createWithSpriteFrame(frame));
+		applyGearImage(Sprite::createWithSpriteFrame(frame), false);
 }
 
 void HudLayer::setSkillIcon(int index, const string &frameName)
@@ -316,32 +357,47 @@ void HudLayer::initHeroInterface()
 	// set relative position in large screen and small screen
 	_joyStick->setPosition(Vec2(mScaleX * 28, mScaleY * 16));
 	_joyStick->setDelegate(this);
-	uiBatch->addChild(_joyStick);
+	addChild(_joyStick, 5); // NSWOS joystick art is not on the UI.png batch texture
 #endif
 
-	// produce status bar
-	status_bar = Sprite::createWithSpriteFrameName("status_bar_bg.png");
-	status_bar->setAnchorPoint(Vec2(0, 0));
-	status_bar->setPosition(Vec2(0, winHeight - status_bar->getContentSize().height));
-	uiBatch->addChild(status_bar);
+	// NSWOS status panel: flame ornament with HP / EXP bars, hero head on the left (gear button).
+	// Panel raw coordinates (748x206 canvas) map to the screen with panelK, top-left anchored.
+	status_bar = nswos::sprite("hud/panel", kHudPanelScale);
+	status_bar->setAnchorPoint(Vec2(0, 1));
+	status_bar->setPosition(Vec2(0, winHeight));
+	addChild(status_bar, 30);
+	const float panelK = kHudPanelScale * nswos::K;
+	auto panelPoint = [&](float x, float y) { return Vec2(x * panelK, winHeight - y * panelK); };
 
-	status_hpbar = Sprite::createWithSpriteFrameName("status_hpbar.png");
-	status_hpbar->setPosition(Vec2(53, winHeight - 54));
-	addChild(status_hpbar, 40);
+	auto makeBar = [&](const char *key, float x0, float x1, float yc, float h) {
+		auto bar = ProgressTimer::create(nswos::sprite(key, 1.0f));
+		bar->setType(kCCProgressTimerTypeBar);
+		bar->setMidpoint(Vec2(0, 0.5f));
+		bar->setBarChangeRate(Vec2(1, 0));
+		bar->setAnchorPoint(Vec2(0, 0.5f));
+		bar->setPosition(panelPoint(x0, yc));
+		bar->setScaleX((x1 - x0) * panelK / bar->getContentSize().width);
+		bar->setScaleY(h * panelK / bar->getContentSize().height);
+		bar->setPercentage(100);
+		return bar;
+	};
 
-	status_hpMark = Sprite::createWithSpriteFrameName("status_hpMark.png");
-	status_hpMark->setAnchorPoint(Vec2(0, 0));
-	status_hpMark->setPosition(Vec2(54, winHeight - 105));
+	// HP: status_hpbar stays a node other code hides/shows (setOpacity) on death and respawn
+	status_hpbar = Sprite::create();
+	status_hpbar->setCascadeOpacityEnabled(true);
+	addChild(status_hpbar, 31);
+	_hpFill = makeBar("hud/hpbar", 288, 706, 88.5f, 13);
+	status_hpbar->addChild(_hpFill);
+
+	status_hpMark = Sprite::create(); // the old HP dial mark has no NSWOS counterpart
 	addChild(status_hpMark, 45);
 
-	Sprite *tmpSprite = Sprite::createWithSpriteFrameName("status_ckrbar.png");
-	status_expbar = ProgressTimer::create(tmpSprite);
-	status_expbar->setType(kCCProgressTimerTypeRadial);
+	status_expbar = makeBar("hud/expbar", 252, 596, 122.5f, 13);
 	status_expbar->setPercentage(0);
-	status_expbar->setReverseDirection(true);
-	status_expbar->setPosition(Vec2(54, winHeight - 54));
-	addChild(status_expbar, 50);
-	MenuItem *menu_button = MenuItemSprite::create(Sprite::createWithSpriteFrameName("minimap_bg.png"), nullptr, nullptr, this, menu_selector(HudLayer::pauseButtonClick));
+	addChild(status_expbar, 31);
+
+	MenuItem *menu_button = MenuItemSprite::create(Sprite::create(nswos::path("hud/minimap").c_str()), nullptr, nullptr, this, menu_selector(HudLayer::pauseButtonClick));
+	menu_button->setScale(nswos::scale("hud/minimap", 0.42f));
 	menu_button->setAnchorPoint(Vec2(1, 1));
 	pauseNenu = Menu::create(menu_button, nullptr);
 	pauseNenu->setPosition(Vec2(winWidth, winHeight));
@@ -375,28 +431,25 @@ void HudLayer::initHeroInterface()
 	AkaLabel = CCLabelBMFont::create("0", Fonts::Red);
 	AkaLabel->setScale(0.35f);
 
-	if (getGameLayer()->playerGroup == Group::Konoha)
-	{
-		KonoLabel->setAnchorPoint(Vec2(1, 1));
-		AkaLabel->setAnchorPoint(Vec2(0, 1));
-		KonoLabel->setPosition(Vec2(winWidth - 42, winHeight - 46));
-		AkaLabel->setPosition(Vec2(winWidth - 32, winHeight - 46));
-	}
-	else
-	{
-		AkaLabel->setAnchorPoint(Vec2(1, 1));
-		KonoLabel->setAnchorPoint(Vec2(0, 1));
-		AkaLabel->setPosition(Vec2(winWidth - 42, winHeight - 46));
-		KonoLabel->setPosition(Vec2(winWidth - 32, winHeight - 46));
-	}
-
+	// NSWOS score bar at the top centre: Konoha (blue) left, Akatsuki (red) right, like the art
+	auto killBg = nswos::sprite("hud/kill_bg", 0.5f);
+	killBg->setPosition(Vec2(winWidth / 2, winHeight - killBg->boundingBox().size.height / 2));
+	addChild(killBg, 4999);
+	const float scoreY = killBg->getPositionY() + 6;
+	KonoLabel->setAnchorPoint(Vec2(1, 0.5f));
+	AkaLabel->setAnchorPoint(Vec2(0, 0.5f));
+	KonoLabel->setPosition(Vec2(winWidth / 2 - 9, scoreY));
+	AkaLabel->setPosition(Vec2(winWidth / 2 + 9, scoreY));
 	addChild(KonoLabel, 5000);
 	addChild(AkaLabel, 5000);
 	auto hengLabel = CCLabelBMFont::create(":", Fonts::Default);
-	hengLabel->setScale(0.5f);
-	hengLabel->setAnchorPoint(Vec2(0.5f, 1));
-	hengLabel->setPosition(Vec2(winWidth - 37, KonoLabel->getPositionY() + 2));
+	hengLabel->setScale(0.45f);
+	hengLabel->setPosition(Vec2(winWidth / 2, scoreY + 1));
 	addChild(hengLabel, 5000);
+
+	auto timeBg = nswos::sprite("hud/time_bg", 0.45f);
+	timeBg->setPosition(Vec2(winWidth / 2, killBg->getPositionY() - killBg->boundingBox().size.height / 2 - 6));
+	addChild(timeBg, 4999);
 
 	auto currentPlayer = getGameLayer()->currentPlayer;
 	auto currCharName = currentPlayer->getName();
@@ -413,9 +466,9 @@ void HudLayer::initHeroInterface()
 	}
 
 	hpLabel = CCLabelBMFont::create(currentPlayer->getHP_Value().asString().c_str(), Fonts::Default);
-	hpLabel->setScale(0.35f);
-	hpLabel->setPosition(Vec2(0, winHeight - 54));
-	hpLabel->setAnchorPoint(Vec2(0, 0));
+	hpLabel->setScale(0.3f);
+	hpLabel->setAnchorPoint(Vec2(1, 0.5f));
+	hpLabel->setPosition(panelPoint(700, 88.5f) + Vec2(0, 1));
 
 	addChild(hpLabel, 5000);
 
@@ -425,26 +478,28 @@ void HudLayer::initHeroInterface()
 	if (exp < 0)
 		exp = 0;
 	expLabel = CCLabelBMFont::create(format("{}%", exp).c_str(), Fonts::Default);
-	expLabel->setScale(0.35f);
-	expLabel->setPosition(Vec2(94, winHeight - 54));
-	expLabel->setAnchorPoint(Vec2(0.5f, 0));
+	expLabel->setScale(0.26f);
+	expLabel->setAnchorPoint(Vec2(1, 0.5f));
+	expLabel->setPosition(panelPoint(590, 122.5f) + Vec2(0, 1));
 
 	addChild(expLabel, 5000);
 
 	gameClock = CCLabelBMFont::create("00:00", Fonts::Default);
-	gameClock->setAnchorPoint(Vec2(0.5f, 0));
-	gameClock->setScale(0.4f);
-	gameClock->setPosition(Vec2(mScaleX * 25, 0));
+	gameClock->setAnchorPoint(Vec2(0.5f, 0.5f));
+	gameClock->setScale(0.32f);
+	gameClock->setPosition(timeBg->getPosition() + Vec2(0, 1));
 	addChild(gameClock, 5000);
 
 	coinLabel = CCLabelBMFont::create(currentPlayer->getCoin_Value().asString().c_str(), Fonts::Arial);
-	coinLabel->setAnchorPoint(Vec2(0, 0));
-	coinLabel->setPosition(Vec2(121, winHeight - 61));
+	coinLabel->setAnchorPoint(Vec2(0, 0.5f));
+	coinLabel->setScale(0.8f);
+	coinLabel->setColor(nswos::kGold);
+	coinLabel->setPosition(panelPoint(205, 154));
 
 	addChild(coinLabel, 5000);
 
 	// init NATTACK Button
-	nAttackButton = ActionButton::create("n_attack.png");
+	nAttackButton = ActionButton::create(getSpriteFrame("nswos_n_attack.png") ? "nswos_n_attack.png" : "n_attack.png");
 	nAttackButton->setDelegate(this);
 	nAttackButton->setABType(NAttack);
 	addActionButton(nAttackButton);
@@ -477,7 +532,7 @@ void HudLayer::initHeroInterface()
 	addActionButton(skill5Button);
 
 	// init Item
-	item1Button = ActionButton::create("item1.png");
+	item1Button = ActionButton::create(getSpriteFrame("nswos_item1.png") ? "nswos_item1.png" : "item1.png");
 	if (getGameLayer()->_isHardCoreGame)
 	{
 		item1Button->setCD(5000);
@@ -659,6 +714,7 @@ void HudLayer::initHeroInterface()
 	_isInitPlayerHud = true;
 
 	applyCustomHudLayout();
+	syncSkillRings();
 	refreshBuffIndicators();
 	schedule(schedule_selector(HudLayer::updateBuffTimers), 0.0f);
 }
@@ -744,8 +800,11 @@ void HudLayer::setHPLose(float percent)
 	if (!status_hpbar)
 		return;
 
-	RotateTo *ra = RotateTo::create(0.2f, -((1 - percent) * 180), -((1 - percent) * 180));
-	status_hpbar->runAction(ra);
+	if (_hpFill)
+	{
+		_hpFill->stopAllActions();
+		_hpFill->runAction(ProgressTo::create(0.2f, MAX(0.0f, MIN(1.0f, percent)) * 100));
+	}
 
 	if (getGameLayer() && getGameLayer()->currentPlayer && hpLabel)
 	{
@@ -789,9 +848,7 @@ void HudLayer::setEXPLose()
 	if (Percent > 100)
 		Percent = 100;
 
-	// RotateTo* ra=RotateTo::create(0.2f,((1-Percent/100)*90),((1-Percent/100)*90));
-	// status_expbar->runAction(ra);
-	status_expbar->setPercentage((1 + Percent / 100) * 50);
+	status_expbar->setPercentage(MAX(0.0f, Percent));
 
 	if (exp >= 2500)
 	{
@@ -1593,6 +1650,27 @@ void HudLayer::applyCustomHudLayout()
 	applyBtn(item2Button, "it2");
 	applyBtn(item3Button, "it3");
 	applyBtn(item4Button, "it4");
+	syncSkillRings();
+}
+
+// NSWOS black bevel ring over the BlackSoul skill icons; follows the button position and scale
+void HudLayer::syncSkillRings()
+{
+	for (auto btn : {skill1Button, skill2Button, skill3Button, skill4Button, skill5Button})
+	{
+		if (!btn)
+			continue;
+		auto &ring = _skillRings[btn];
+		if (!ring)
+		{
+			ring = nswos::sprite("hud/skill_ring", 0.30f);
+			addChild(ring, 60);
+		}
+		const auto size = btn->getContentSize();
+		ring->setScale(nswos::scale("hud/skill_ring", 0.30f) * btn->getScale() * size.width / 44.0f);
+		ring->setPosition(btn->getPosition() + Vec2(size.width * btn->getScale() / 2, size.height * btn->getScale() / 2));
+		ring->setVisible(btn->isVisible());
+	}
 }
 
 bool HudLayer::isManualInputBlocked() const

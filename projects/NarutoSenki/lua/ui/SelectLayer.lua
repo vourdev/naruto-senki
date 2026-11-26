@@ -1,6 +1,8 @@
 --
 -- SelectLayer
 --
+local u = nswos.u
+
 function SelectLayer:init()
     log('Initial SelectLayer...')
 
@@ -54,115 +56,33 @@ function SelectLayer:init()
     -- end
 
     local width, height = display.width, display.height
-
-    local bg_src = (self.enableCustomSelect or self.mode == GameMode.Training or self.isMusouMode) and 'red_bg.png' or 'blue_bg.png'
-    local bgSprite = display.newSprite(bg_src, 0, 0)
-    bgSprite:setAnchorPoint(0, 0)
-    bgSprite:fullScreen()
-    self:addChild(bgSprite, -5)
-
-    -- produce groud
-    local gold_left = display.newSprite('#gold_left.png', 0, 20)
-    gold_left:setAnchorPoint(0, 0)
-    self:addChild(gold_left, 1)
-
-    local gold_right = display.newSprite('#gold_right.png')
-    gold_right:setAnchorPoint(0, 1)
-    gold_right:setPosition(width - gold_right:getContentSize().width - 20,
-                           height - 20)
-    self:addChild(gold_right, 1)
-
-    -- produce the cloud
-    local cloud_left = display.newSprite('#cloud.png', 0, 15)
-    cloud_left:setAnchorPoint(0, 0)
-    cloud_left:setFlipX(true)
-    cloud_left:setFlipY(true)
-    self:addChild(cloud_left, 2)
-
-    local cmv1 = CCMoveBy:create(1, CCPoint(-15, 0))
-    local cseq1 = CCRepeatForever:create(
-                      transition.sequence({cmv1, cmv1:reverse()}))
-    cloud_left:runAction(cseq1)
-
-    local cloud_right = display.newSprite('#cloud.png')
-    cloud_right:setAnchorPoint(0, 0)
-    cloud_right:setPosition(width - cloud_right:getContentSize().width, 15)
-    cloud_right:setFlipY(true)
-    self:addChild(cloud_right, 2)
-
-    local cmv2 = CCMoveBy:create(1, CCPoint(15, 0))
-    local cseq2 = CCRepeatForever:create(
-                      transition.sequence({cmv2, cmv2:reverse()}))
-    cloud_right:runAction(cseq2)
-
-    local cloud_top = display.newSprite('#cloud_top.png')
-    cloud_top:setAnchorPoint(0.5, 0)
-    cloud_top:setPosition(width / 2,
-                          height - (cloud_top:getContentSize().height + 12))
-    self:addChild(cloud_top, 1)
-
-    -- produce the menu_bar
-    local menu_bar_b = display.newSprite('menu_bar2.png')
-    menu_bar_b:setAnchorPoint(0, 0)
-    menu_bar_b:fullScreen()
-    self:addChild(menu_bar_b, 2)
-
-    local menu_bar_t = display.newSprite('menu_bar3.png')
-    menu_bar_t:setAnchorPoint(0, 0)
-    menu_bar_t:setPosition(0, height - menu_bar_t:getContentSize().height)
-    menu_bar_t:fullScreen()
-    self:addChild(menu_bar_t, 2)
-
-    local modeTitles = {
-        [GameMode.Classic] = '3 VS 3',
-        [GameMode.FourVsFour] = '4 VS 4',
-        [GameMode.OneVsOne] = '1 VS 1',
-        [GameMode.Clone] = 'CLONE',
-        [GameMode.Deathmatch] = 'SHOGI 2V2',
-        [GameMode.RandomDeathmatch] = 'RANDOM 3V3',
-        [GameMode.Boss] = 'BOSS',
-        [GameMode.Training] = 'TRAINING',
-        [GameMode.HardCore_4Vs4] = 'HARDCORE 4V4',
-        [GameMode.Musou] = 'MUSOU',
-    }
-    local titleStr = modeTitles[self.mode] or 'SELECT'
-    local select_title = CCLabelBMFont:create(titleStr, 'Fonts/1.fnt')
-    select_title:setAnchorPoint(0, 0.5)
-    select_title:setScale(0.46)
-    select_title:setPosition(8, height - 12)
-    self:addChild(select_title, 5)
+    self:buildNswosChrome()
 
     self.currentPage = 1
     local selectNameList = {}
     local selectButtons = {}
 
-    local charactersList = ns.CharactersLayout
+    -- NSWOS grid (Ninja Legends SelectLayer.lua, 3v3 screen): heroes in roster order without
+    -- empty slots or group labels, 7 columns x 3 rows per page, 46-unit pitch
+    local charactersList = {}
+    for _, name in ipairs(ns.CharactersLayout) do
+        if name ~= SelectButton.Char_None then charactersList[#charactersList + 1] = name end
+    end
+    local perPage = 21
+    self.pageNum = math.max(1, math.ceil(#charactersList / perPage))
 
-    local gridWidth = 7 * 27 + 8 + 35
-    local rightBound = width - 110
-    local leftBound = math.min(220, math.max(175, rightBound - gridWidth - 28))
-    local gridStartX = leftBound + math.max(0, (rightBound - leftBound - gridWidth) / 2)
-
-    local rowPitch = 73
-    local gridHeight = 2 * rowPitch + 65
-    local bottomBound = 48
-    local topBound = height - 32
-    local gridBottomY = bottomBound + (topBound - bottomBound - gridHeight) / 2 - 4
-    local row0Y = gridBottomY + 2 * rowPitch
-
-    -- Page category title centered in the top bar over the roster grid
-    local initialTitle = (ns.RosterPages and ns.RosterPages[1] and ns.RosterPages[1].title) or ''
-    local pageTitleLabel = CCLabelBMFont:create(initialTitle, 'Fonts/1.fnt')
-    pageTitleLabel:setAnchorPoint(0.5, 0.5)
-    pageTitleLabel:setScale(0.36)
-    pageTitleLabel:setPosition(gridStartX + gridWidth / 2, height - 12)
-    self:addChild(pageTitleLabel, 5)
-    self._pageTitleLabel = pageTitleLabel
+    local cellW = NswosSelect.cell()
+    local pitch = u(46)
+    local function colX(col) return display.cx - u(161.5) + col * pitch end
+    local row0Y = u(136)
+    local gridLeft, gridRight = colX(0) - cellW / 2, colX(6) + cellW / 2
+    local gridTop, gridBottom = row0Y + cellW / 2 + 6, row0Y - 2 * pitch - cellW / 2 - 6
+    local gridWidth = gridRight - gridLeft
 
     -- All pages sit side by side on one horizontal strip inside a clipping window around the grid.
     -- Dragging the strip shows the neighbouring page sliding in; releasing snaps to the nearest page.
     self.pageSpacing = gridWidth + 60
-    self._gridRect = {x = gridStartX - 8, y = gridBottomY - 6, w = gridWidth + 16, h = gridHeight + 22}
+    self._gridRect = {x = gridLeft - 10, y = gridBottom, w = gridWidth + 20, h = gridTop - gridBottom}
     local clipper = CCClippingNode:create()
     local stencil = CCLayerColor:create(ccc4(255, 255, 255, 255), self._gridRect.w, self._gridRect.h)
     stencil:setPosition(self._gridRect.x, self._gridRect.y)
@@ -178,25 +98,20 @@ function SelectLayer:init()
         table.insert(self.pageLayers, pageLayer)
     end
 
-    for i = 1, self.pageNum * 24 do
+    for i = 1, self.pageNum * perPage do
         local charName = charactersList[i] or SelectButton.Char_None
 
         selectNameList[#selectNameList + 1] = charName
 
         local idx = i - 1
-        local Column = idx % 8
-        local Row = toint((idx % 24) / 8)
-        local Page = toint(idx / 24)
+        local Column = idx % 7
+        local Row = toint((idx % perPage) / 7)
+        local Page = toint(idx / perPage)
 
-        local select_btn = SelectButton:create(charName .. '_select.png')
+        local select_btn = NswosSelect.createButton(charName)
         select_btn._selectLayer = self
         select_btn._charName = charName
-        --           -- LAYOUT --
-        -- --- LEFT (4) ---    --- RIGHT (4) ---
-        -- 0, 1, 2, 3       gap       4, 5, 6, 7
-        local groupPadding = toint(Column / 4) * 8
-        select_btn:setPosition(CCPoint(gridStartX + Column * 27 + groupPadding,
-                                       row0Y - (rowPitch * Row)))
+        select_btn:setPosition(CCPoint(colX(Column), row0Y - (pitch * Row)))
 
         select_btn._page = Page + 1
         self.pageLayers[Page + 1]:addWidget(select_btn)
@@ -204,59 +119,9 @@ function SelectLayer:init()
         selectButtons[#selectButtons + 1] = select_btn
     end
 
-    -- Section category labels per page (Team 7, Team Guy, Akatsuki, Underrated/Rare, Extra, etc.)
-    if ns.RosterPages then
-        for pIdx, pageMeta in ipairs(ns.RosterPages) do
-            local pageLayer = self.pageLayers[pIdx]
-            if pageLayer and pageMeta.sections then
-                for _, sec in ipairs(pageMeta.sections) do
-                    local startCol = sec.col or 0
-                    local endCol = startCol + (sec.cols or 4) - 1
-                    local x0 = gridStartX + startCol * 27 + toint(startCol / 4) * 8
-                    local x1 = gridStartX + endCol * 27 + toint(endCol / 4) * 8 + 35
-                    local secW = math.max(35, x1 - x0)
-                    local secY = row0Y - (rowPitch * (sec.row or 0)) + 65 + 1
-
-                    local accent = CCLayerColor:create(
-                        pageMeta.isExtra and ccc4(230, 178, 56, 170) or ccc4(255, 220, 140, 110),
-                        secW, 1)
-                    accent:setPosition(x0, secY)
-                    pageLayer:addChild(accent, 4)
-
-                    local lbl = CCLabelTTF:create(sec.label or '', 'Arial', 14)
-                    lbl:setScale(0.5)
-                    lbl:setAnchorPoint(0, 0)
-                    lbl:setColor(pageMeta.isExtra and ccc3(255, 222, 120) or ccc3(248, 236, 200))
-
-                    local pillW = math.min(secW, lbl:getContentSize().width * 0.5 + 6)
-                    local pill = CCLayerColor:create(ccc4(18, 6, 6, 185), pillW, 9)
-                    pill:setPosition(x0, secY + 1)
-                    pageLayer:addChild(pill, 4)
-
-                    lbl:setPosition(x0 + 3, secY + 1)
-                    pageLayer:addChild(lbl, 5)
-                end
-            end
-        end
-    end
-
-    -- Page tabs 1..N under the grid
-    for i = 1, self.pageNum do
-        local p = i
-        local offName = (i == self.pageNum) and '#page_extra_off.png' or ('#page' .. i .. '_off.png')
-        local onName = (i == self.pageNum) and '#page_extra_on.png' or ('#page' .. i .. '_on.png')
-        local pageBtn = ui.newImageMenuItem({
-            image = offName,
-            imageSelected = onName,
-            listener = function() self:onPageButtonClick(p) end
-        })
-        pageBtn:setScale(0.78)
-        self.pageButtons[i] = pageBtn
-    end
-    local pageMenu = ui.newMenu(self.pageButtons)
-    pageMenu:alignItemsHorizontallyWithPadding(4)
-    pageMenu:setPosition(gridStartX + gridWidth / 2, gridBottomY - 22)
-    self:addChild(pageMenu, 10)
+    -- NSWOS page arrows beside the grid (the old 1..4 / EXTRA tabs are gone)
+    self.pageButtons = {}
+    self:buildPageArrows(self._gridRect.x - 8, self._gridRect.x + self._gridRect.w + 8, row0Y - pitch)
 
     local swipeLayer = CCLayer:create()
     swipeLayer:setTouchEnabled(true)
@@ -272,30 +137,8 @@ function SelectLayer:init()
     self.selectNameList = selectNameList
     self:setSelectList(table.toCCArray(selectNameList))
 
-    -- Unknown enemy/mystery character silhouette on bottom-right (Image 3)
-    if display.newSpriteFrame('unknown_half.png') then
-        local unknownHalf = display.newSprite('#unknown_half.png')
-        unknownHalf:setAnchorPoint(1, 0)
-        unknownHalf:setScale(0.26)
-        unknownHalf:setPosition(width - 4, 14)
-        self:addChild(unknownHalf, 1)
-        self._unknownHalf = unknownHalf
-    end
-
     local hero = selectNameList[1]
-    if hero then
-        local heroHalfImage
-        if display.newSpriteFrame(hero .. '_half.png') then
-            heroHalfImage = display.newSprite('#' .. hero .. '_half.png', 28, 12)
-        else
-            heroHalfImage = display.newSprite()
-        end
-        heroHalfImage:setAnchorPoint(0, 0)
-        self:addChild(heroHalfImage, 1)
-
-        self._heroHalfImage = heroHalfImage
-        self:updatePreviewLabel(hero)
-    end
+    if hero then self:showPreview(hero, false) end
 
     local selectBtn = selectButtons[1]
     self:moveCursor(selectBtn)
@@ -307,134 +150,29 @@ function SelectLayer:init()
         end
     end
 
-    local ranking_btn = ui.newImageMenuItem({
-        image = '#ranking_btn.png',
-        listener = handler(self, SelectLayer.onRankingButtonClick)
+    -- SKILL / UNDO (BlackSoul features, NSWOS text buttons) and the NSWOS START brush
+    local sideMenu = ui.newMenu({
+        NswosSelect.textButton('SKILL', handler(self, SelectLayer.onSkillMenuButtonClick)),
+        NswosSelect.textButton('UNDO', function() self:onUndoSelect() end),
     })
-    ranking_btn:setAnchorPoint(1, 0.5)
-    local menu3 = ui.newMenu({ranking_btn})
-    menu3:setPosition(width - 15, height - 34)
-    self:addChild(menu3, 5)
+    sideMenu:alignItemsVerticallyWithPadding(6)
+    sideMenu:setPosition(width - 52, 150)
+    self:addChild(sideMenu, 10)
 
-    local undo_btn = ui.newImageMenuItem({
-        image = '#undo.png',
-        listener = function() self:onUndoSelect() end
-    })
-    undo_btn:setScale(0.9)
-    local undoMenu = ui.newMenu({undo_btn})
-    undoMenu:setPosition(width - 42, 174)
-    self:addChild(undoMenu, 10)
-
-    local return_btn = ui.newImageMenuItem({
-        image = '#return_btn.png',
-        listener = backToStartMenu
-    })
-    local returnMenu = ui.newMenu({return_btn})
-    returnMenu:setPosition(width - 42, 134)
-    self:addChild(returnMenu, 10)
-
-    local skill_btn = ui.newImageMenuItem({
-        image = '#skill_btn.png',
-        listener = handler(self, SelectLayer.onSkillMenuButtonClick)
-    })
-    local menu2 = ui.newMenu({skill_btn})
-    menu2:setAnchorPoint(0, 0)
-    menu2:setPosition(width - 42, 92)
-    self:addChild(menu2, 10)
-
-    local start_btn = ui.newImageMenuItem({
-        image = '#start_btn.png',
-        -- open map selection after character selection
-        listener = function() self:showMapSelect() end
-    })
-    local menu = ui.newMenu({start_btn})
-    menu:setAnchorPoint(0, 0)
-    menu:setPosition(width - 42, 38)
-    self:addChild(menu, 10)
+    local start = nswos.imageItem('select/start', 0.48, function() self:showMapSelect() end)
+    local startMenu = ui.newMenu({start})
+    startMenu:setPosition(width - 86, 42)
+    local slide = CCMoveBy:create(1, CCPoint(-u(20), 0))
+    startMenu:runAction(CCRepeatForever:create(transition.sequence({slide, slide:reverse()})))
+    self:addChild(startMenu, 10)
 
     if save.isBGM() then audio.playMusic(ns.music.SELECT_MUSIC, true) end
 end
 
 function SelectLayer:initCustomSelectMode()
     log('Initial Custom Select Mode...')
-    local teamSelector = display.newLayer()
-    -- local uiLayer = TouchGroup:create()
-    -- teamSelector:addChild(uiLayer, 5)
-
-    -- local hardcore_switch_btn = CheckBox:create()
-    -- hardcore_switch_btn:loadTextures( -- load textures
-    -- "check_bg.png", "check_bg.png", "check.png", "", "", ns.UITexType.Local)
-    -- -- "", -- backGround
-    -- -- "", -- backGroundSelected
-    -- -- "", -- cross
-    -- -- "", -- backGroundDisabled
-    -- -- "", -- frontCrossDisabled
-    -- -- ns.UITexType.Plist)
-    -- hardcore_switch_btn:setPosition(
-    --     CCPoint(text:getContentSize().width + 5, 260))
-    -- hardcore_switch_btn:setScale(0.4)
-    -- hardcore_switch_btn:addEventListenerCheckBox(
-    --     function(_, event)
-    --         self.enableHardCore = event == ns.CheckBoxEventType.selected
-    --         -- log('Is enable hardcore [ %s ]', tostring(self.enableHardCore))
-    --     end)
-    -- uiLayer:addWidget(hardcore_switch_btn)
-
-    local teamBg = display.newSprite('#team_bg.png', 0, 185)
-    teamBg:setAnchorPoint(0, 0)
-    teamSelector:addChild(teamBg)
-
-    -- init com selector 1
-    local comSelector1 = display.newSprite('#unknow_select.png', 2, 194)
-    comSelector1:setAnchorPoint(0, 0)
-    teamSelector:addChild(comSelector1)
-    self._comSelector1 = comSelector1
-
-    self._comLabel1 = display.newSprite('#com_label.png')
-    self._comLabel1:setPosition(comSelector1:getPositionX() +
-                                    comSelector1:getContentSize().width + 2 + 18,
-                                comSelector1:getPositionY() +
-                                    comSelector1:getContentSize().height / 2)
-    teamSelector:addChild(self._comLabel1)
-
-    -- init com selector 2
-    if self.is3v3Mode or self.is4v4Mode then
-        local comSelector2 = display.newSprite('#unknow_select.png')
-        comSelector2:setAnchorPoint(0, 0)
-        comSelector2:setPosition(comSelector1:getPositionX() +
-                                     comSelector1:getContentSize().width + 40,
-                                 comSelector1:getPositionY())
-        teamSelector:addChild(comSelector2)
-
-        self._comLabel2 = display.newSprite('#com_label.png')
-        self._comLabel2:setPosition(comSelector2:getPositionX() +
-                                        comSelector2:getContentSize().width + 2 + 18,
-                                    comSelector2:getPositionY() +
-                                        comSelector2:getContentSize().height / 2)
-        teamSelector:addChild(self._comLabel2)
-        self._comSelector2 = comSelector2
-    end
-
-    -- init com selector 3
-    if self.is4v4Mode then
-        local comSelector3 = display.newSprite('#unknow_select.png')
-        comSelector3:setAnchorPoint(0, 0)
-        local comSelector2 = self._comSelector2
-        comSelector3:setPosition(comSelector2:getPositionX() +
-                                     comSelector2:getContentSize().width + 40,
-                                 comSelector2:getPositionY())
-        teamSelector:addChild(comSelector3)
-
-        self._comLabel3 = display.newSprite('#com_label.png')
-        self._comLabel3:setPosition(comSelector3:getPositionX() +
-                                        comSelector3:getContentSize().width + 3 +
-                                        18, comSelector3:getPositionY() +
-                                        comSelector3:getContentSize().height / 3)
-        teamSelector:addChild(self._comLabel3)
-        self._comSelector3 = comSelector3
-    end
-
-    self:addChild(teamSelector, 50)
+    local slots = (self.is4v4Mode and 3) or (self.is3v3Mode and 2) or 1
+    self:buildNswosTeamBar(slots)
 end
 
 function SelectLayer:onQuestBtn()
@@ -551,30 +289,25 @@ end
 function SelectLayer:moveCursor(btn)
     if not btn then return end
     local page = self.pageLayers[btn._page or 1]
+    local key = self:nswosCursorKey()
+    if self._selectImg and self._selectImg._key ~= key then
+        self._selectImg:removeFromParent()
+        self._selectImg = nil
+    end
     if not self._selectImg then
-        local selectImg = display.newSprite('#1p.png')
-        selectImg:setAnchorPoint(0, 0)
-        selectImg:runAction(CCRepeatForever:create(CCBlink:create(0.6, 1)))
-        page:addChild(selectImg, 500)
-        self._selectImg = selectImg
+        self._selectImg = self:createCursor(key)
+        page:addChild(self._selectImg, 500)
     elseif self._selectImg:getParent() ~= page then
         self._selectImg:retain()
         self._selectImg:removeFromParentAndCleanup(false)
         page:addChild(self._selectImg, 500)
         self._selectImg:release()
     end
-    self._selectImg:setPosition(CCPoint(btn:getPositionX() - 2, btn:getPositionY() - 2))
+    self._selectImg:setPosition(CCPoint(btn:getPositionX(), btn:getPositionY()))
 end
 
 function SelectLayer:updatePreviewLabel(heroId)
-    if self._heroName then
-        self._heroName:removeFromParent()
-        self._heroName = nil
-    end
-    local label = HeroPreviewLabel.create(heroId)
-    label:setPosition(HeroPreviewLabel.Style.posX, HeroPreviewLabel.Style.posY)
-    self:addChild(label, 5)
-    self._heroName = label
+    self:showPreview(heroId, false)
 end
 
 function SelectLayer:setSelected(btn)
@@ -592,6 +325,7 @@ function SelectLayer:setSelected(btn)
             self:setSelectHero(btn._charName)
             self._playerSelect = self.selectHero
             table.insert(self._pickStack, btn)
+            self:moveCursor(btn) -- custom select: the cursor turns into the green COM brackets
 
             if not self.enableCustomSelect then
                 if self._selectImg then
@@ -605,35 +339,16 @@ function SelectLayer:setSelected(btn)
             end
         end
 
-        if self._heroHalfImage then self._heroHalfImage:removeFromParent() end
-        local charName = '#' .. btn._charName
-
-        if display.newSpriteFrame(btn._charName .. '_half.png') then
-            self._heroHalfImage = display.newSprite(charName .. '_half.png', 28, 12)
-        else
-            self._heroHalfImage = display.newSprite()
-        end
-        self._heroHalfImage:setAnchorPoint(CCPoint(0, 0))
-        self:addChild(self._heroHalfImage, 1)
-
-        self:updatePreviewLabel(btn._charName)
+        self:showPreview(btn._charName, btn._clickTime < 2)
     elseif not self._com1Select then
-        if self._comSelector1 then
-            self._comSelector1:setDisplayFrame(
-                display.newSpriteFrame(self.selectHero .. '_small.png'))
-        end
+        NswosSelect.setSlotHero(self._comSelector1, self.selectHero)
 
         if btn._clickTime >= 2 then
             self._com1Select = self.selectHero
             self:setCom1Select(self._com1Select)
             table.insert(self._pickStack, btn)
 
-            if self._comLabel1 then
-                self._comLabel1:stopAllActions()
-                self._comLabel1:setOpacity(255)
-                self._comLabel1:setDisplayFrame(
-                    display.newSpriteFrame('com_label2.png'))
-            end
+            NswosSelect.setComLabel(self._comLabel1, true)
 
             if self.is1v1Mode or self.is2v2Mode then
                 if self._selectImg then
@@ -645,22 +360,14 @@ function SelectLayer:setSelected(btn)
             end
         end
     elseif not self._com2Select then
-        if self._comSelector2 then
-            self._comSelector2:setDisplayFrame(
-                display.newSpriteFrame(self.selectHero .. '_small.png'))
-        end
+        NswosSelect.setSlotHero(self._comSelector2, self.selectHero)
 
         if btn._clickTime >= 2 then
             self._com2Select = self.selectHero
             self:setCom2Select(self._com2Select)
             table.insert(self._pickStack, btn)
 
-            if self._comLabel2 then
-                self._comLabel2:stopAllActions()
-                self._comLabel2:setOpacity(255)
-                self._comLabel2:setDisplayFrame(
-                    display.newSpriteFrame('com_label2.png'))
-            end
+            NswosSelect.setComLabel(self._comLabel2, true)
 
             if self.is3v3Mode then
                 if self._selectImg then
@@ -672,22 +379,14 @@ function SelectLayer:setSelected(btn)
             end
         end
     elseif not self._com3Select then
-        if self._comSelector3 then
-            self._comSelector3:setDisplayFrame(
-                display.newSpriteFrame(self.selectHero .. '_small.png'))
-        end
+        NswosSelect.setSlotHero(self._comSelector3, self.selectHero)
 
         if btn._clickTime >= 2 then
             self._com3Select = self.selectHero
             self:setCom3Select(self._com3Select)
             table.insert(self._pickStack, btn)
 
-            if self._comLabel3 then
-                self._comLabel3:stopAllActions()
-                self._comLabel3:setOpacity(255)
-                self._comLabel3:setDisplayFrame(
-                    display.newSpriteFrame('com_label2.png'))
-            end
+            NswosSelect.setComLabel(self._comLabel3, true)
 
             if self._selectImg then
                 self._selectImg:removeFromParent()
@@ -756,16 +455,9 @@ end
 -- (this also clears the hover preview of a slot that was never confirmed).
 function SelectLayer:refreshTeamSlots()
     for n = 1, 3 do
-        local selector, label = self['_comSelector' .. n], self['_comLabel' .. n]
         local picked = self['_com' .. n .. 'Select']
-        if selector then
-            selector:setDisplayFrame(display.newSpriteFrame(picked and (picked .. '_small.png') or 'unknow_select.png'))
-        end
-        if label then
-            label:stopAllActions()
-            label:setOpacity(255)
-            label:setDisplayFrame(display.newSpriteFrame(picked and 'com_label2.png' or 'com_label.png'))
-        end
+        NswosSelect.setSlotHero(self['_comSelector' .. n], picked)
+        NswosSelect.setComLabel(self['_comLabel' .. n], picked ~= nil)
     end
     -- blinking indicator on active waiting slot
     if self.enableCustomSelect and self._playerSelect then
@@ -781,42 +473,6 @@ function SelectLayer:refreshTeamSlots()
     end
 end
 
-local function createGoldStageFrame(w, h)
-    local node = CCNode:create()
-    node:setContentSize(CCSize(w, h))
-
-    local fill = CCLayerColor:create(ccc4(34, 8, 8, 238), w, h)
-    node:addChild(fill, 0)
-
-    local gold = ccc4(230, 178, 56, 255)
-    local b = 2.5
-    local topB = CCLayerColor:create(gold, w, b)
-    topB:setPosition(0, h - b)
-    node:addChild(topB, 2)
-    local botB = CCLayerColor:create(gold, w, b)
-    botB:setPosition(0, 0)
-    node:addChild(botB, 2)
-    local leftB = CCLayerColor:create(gold, b, h)
-    leftB:setPosition(0, 0)
-    node:addChild(leftB, 2)
-    local rightB = CCLayerColor:create(gold, b, h)
-    rightB:setPosition(w - b, 0)
-    node:addChild(rightB, 2)
-
-    -- Signature corner square caps from NARSEN Stage UI
-    local c = 6
-    local corners = {
-        {-2, -2}, {w - c + 2, -2},
-        {-2, h - c + 2}, {w - c + 2, h - c + 2}
-    }
-    for _, pos in ipairs(corners) do
-        local cap = CCLayerColor:create(gold, c, c)
-        cap:setPosition(pos[1], pos[2])
-        node:addChild(cap, 3)
-    end
-    return node
-end
-
 function SelectLayer:showMapSelect()
     if self._mapSelectLayer then return end
 
@@ -827,6 +483,9 @@ function SelectLayer:showMapSelect()
 
     audio.playSound(ns.menu.SELECT_SOUND)
 
+    -- NSWOS stage select: big preview, name bar between two toad statues, 10 x 4 icon grid,
+    -- "Select Stage" brush title, bamboo on both sides. Tap an icon to preview it, tap the
+    -- previewed icon again to stamp the paw seal and start the battle.
     local width, height = display.width, display.height
     local layer = CCLayer:create()
     layer:setTouchEnabled(true)
@@ -835,46 +494,6 @@ function SelectLayer:showMapSelect()
     end, false, -190, true)
     self:addChild(layer, 1000)
     self._mapSelectLayer = layer
-
-    -- Matching Red Stage Theme Chrome (Image 2)
-    local bg = display.newSprite('red_bg.png', 0, 0)
-    bg:setAnchorPoint(0, 0)
-    bg:fullScreen()
-    layer:addChild(bg, -5)
-
-    local gold_top = display.newSprite('#gold_right.png')
-    gold_top:setAnchorPoint(0, 1)
-    gold_top:setPosition(width - gold_top:getContentSize().width - 20, height - 18)
-    layer:addChild(gold_top, 1)
-
-    local cloud_left = display.newSprite('#cloud.png', 0, 14)
-    cloud_left:setAnchorPoint(0, 0)
-    cloud_left:setFlipX(true)
-    cloud_left:setFlipY(true)
-    layer:addChild(cloud_left, 2)
-
-    local cloud_right = display.newSprite('#cloud.png')
-    cloud_right:setAnchorPoint(0, 0)
-    cloud_right:setPosition(width - cloud_right:getContentSize().width, 14)
-    cloud_right:setFlipY(true)
-    layer:addChild(cloud_right, 2)
-
-    local menu_bar_b = display.newSprite('menu_bar2.png')
-    menu_bar_b:setAnchorPoint(0, 0)
-    menu_bar_b:fullScreen()
-    layer:addChild(menu_bar_b, 2)
-
-    local menu_bar_t = display.newSprite('menu_bar3.png')
-    menu_bar_t:setAnchorPoint(0, 0)
-    menu_bar_t:setPosition(0, height - menu_bar_t:getContentSize().height)
-    menu_bar_t:fullScreen()
-    layer:addChild(menu_bar_t, 2)
-
-    local stageTitle = CCLabelBMFont:create("STAGE", "Fonts/1.fnt")
-    stageTitle:setAnchorPoint(0, 0.5)
-    stageTitle:setScale(0.46)
-    stageTitle:setPosition(8, height - 12)
-    layer:addChild(stageTitle, 5)
 
     local mapNames = {
         [0]  = "RANDOM STAGE",
@@ -903,279 +522,189 @@ function SelectLayer:showMapSelect()
         [23] = "SHINOBI WAR"
     }
 
-    local selectedId = 1
-    self:setSelectMap(selectedId)
+    layer:addChild(nswos.cover('map/bg'), -5)
 
-    -- Left 2x4 Golden Thumbnail Frame
-    local leftX = math.max(36, width * 0.065)
-    local leftY = 56
-    local leftW = math.min(206, width * 0.34)
-    local leftH = 218
-    local leftFrame = createGoldStageFrame(leftW, leftH)
-    leftFrame:setPosition(leftX, leftY)
-    layer:addChild(leftFrame, 4)
+    local leafL = nswos.sprite('map/leaf', 0.42)
+    leafL:setAnchorPoint(0, 0.5)
+    leafL:setPosition(0, height * 0.58)
+    layer:addChild(leafL, 1)
+    local leafR = nswos.sprite('map/leaf', 0.42)
+    leafR:setFlipX(true)
+    leafR:setAnchorPoint(1, 0.5)
+    leafR:setPosition(width, height * 0.58)
+    layer:addChild(leafR, 1)
 
-    -- Right Large Preview Frame
-    local rightX = leftX + leftW + 20
-    local maxRightW = width - rightX - 24
-    local rightH = math.min(186, maxRightW * 128 / 246)
-    local rightW = rightH * 246 / 128
-    local rightY = 62
-    local rightFrame = createGoldStageFrame(rightW, rightH)
-    rightFrame:setPosition(rightX, rightY)
-    layer:addChild(rightFrame, 4)
+    -- grid: 10 columns x 4 rows, scaled down on narrow screens
+    local k = math.min(1, (width - 16) / 549)
+    local cols, rows = 10, 4
+    local pitchX, pitchY = 55 * k, 25 * k
+    local iconW, iconH = 53.4 * k, 23.1 * k
+    local gridW = pitchX * (cols - 1)
+    local gridTopY = 125 * k + 12
+    local function cellPos(i)
+        local c, r = (i - 1) % cols, math.floor((i - 1) / cols)
+        return display.cx - gridW / 2 + c * pitchX, gridTopY - r * pitchY
+    end
 
-    -- Stage Name Label above Right Preview Frame
-    local selectedLabel = CCLabelBMFont:create(mapNames[selectedId], "Fonts/1.fnt")
-    selectedLabel:setAnchorPoint(0, 0)
-    selectedLabel:setScale(0.42)
-    selectedLabel:setPosition(rightX + 4, rightY + rightH + 10)
+    -- preview with name bar and toads
+    local previewW, previewH = 420 * k, 139 * k
+    local previewY = gridTopY + iconH / 2 + 14 * k + previewH / 2
+    local nameBar = nswos.sprite('map/name_bg', 0.40)
+    nameBar:setScale(nswos.scale('map/name_bg', 0.40) * k * 398 / 361)
+    nameBar:setPosition(display.cx, gridTopY + iconH / 2 + 10 * k)
+    layer:addChild(nameBar, 4)
+    local frogL = nswos.sprite('map/frog1', 0.25)
+    frogL:setScale(frogL:getScale() * k)
+    frogL:setPosition(display.cx - 214 * k, nameBar:getPositionY() + 3 * k)
+    layer:addChild(frogL, 5)
+    local frogR = nswos.sprite('map/frog2', 0.25)
+    frogR:setScale(frogR:getScale() * k)
+    frogR:setPosition(display.cx + 224 * k, nameBar:getPositionY() + 1 * k)
+    layer:addChild(frogR, 5)
+
+    local selectedLabel = CCLabelBMFont:create('', 'Fonts/nswos_serif.fnt')
+    selectedLabel:setScale(0.42 * nswos.K * k)
+    selectedLabel:setPosition(display.cx, nameBar:getPositionY() - 1)
     layer:addChild(selectedLabel, 6)
 
-    -- Large Preview Sprite inside Right Frame
-    local previewPad = 3
     local bigPreview = display.newSprite('Maps/preview_bg1.png')
-    bigPreview:setAnchorPoint(0.5, 0.5)
-    bigPreview:setPosition(rightX + rightW / 2, rightY + rightH / 2)
-    layer:addChild(bigPreview, 5)
+    bigPreview:setPosition(display.cx, previewY)
+    layer:addChild(bigPreview, 3)
+    -- soft dark edges like the NSWOS preview
+    local edgeL = CCLayerGradient:create(ccc4(0, 0, 0, 150), ccc4(0, 0, 0, 0), CCPoint(1, 0))
+    edgeL:setContentSize(CCSize(22 * k, previewH))
+    edgeL:setPosition(display.cx - previewW / 2, previewY - previewH / 2)
+    layer:addChild(edgeL, 3)
+    local edgeR = CCLayerGradient:create(ccc4(0, 0, 0, 150), ccc4(0, 0, 0, 0), CCPoint(-1, 0))
+    edgeR:setContentSize(CCSize(22 * k, previewH))
+    edgeR:setPosition(display.cx + previewW / 2 - 22 * k, previewY - previewH / 2)
+    layer:addChild(edgeR, 3)
 
-    local function applyBigPreview(mapId)
-        local path = (mapId == 0) and 'Maps/preview_bg1.png' or string.format('Maps/preview_bg%d.png', mapId)
+    local title = nswos.sprite('map/title', 0.40)
+    title:setScale(title:getScale() * k)
+    title:setPosition(display.cx - 210 * k, previewY + previewH / 2 - 18 * k)
+    layer:addChild(title, 6)
+
+    -- centre crop of a map preview to the given aspect (no stretching)
+    local function croppedFrame(path, aspect)
         local tex = CCTextureCache:sharedTextureCache():addImage(path)
-        if tex then
-            local sz = tex:getContentSize()
-            local rect = CCRect(0, 0, sz.width, sz.height)
-            bigPreview:setDisplayFrame(CCSpriteFrame:createWithTexture(tex, rect))
-            bigPreview:setScaleX((rightW - previewPad * 2) / sz.width)
-            bigPreview:setScaleY((rightH - previewPad * 2) / sz.height)
-        end
-        selectedLabel:setString(mapNames[mapId] or string.format("STAGE %d", mapId))
+        if not tex then return nil, 1 end
+        local sz = tex:getContentSize()
+        local w, h = sz.width, sz.width / aspect
+        if h > sz.height then h, w = sz.height, sz.height * aspect end
+        return CCSpriteFrame:createWithTexture(tex, CCRect((sz.width - w) / 2, (sz.height - h) / 2, w, h)), w
     end
-    applyBigPreview(selectedId)
-
-    -- Paginated 2x4 grid pages (Pages 1-3: 1..8, 9..16, 17..23 + Random 0)
-    local stagePages = {
-        {1, 2, 3, 4, 5, 6, 7, 8},
-        {9, 10, 11, 12, 13, 14, 15, 16},
-        {17, 18, 19, 20, 21, 22, 23, 0}
-    }
-
-    -- Stage pages sit side by side on one strip inside a clipping window over the left frame.
-    -- Dragging slides the neighbouring page in; release snaps to the nearest page (same feel as hero select).
-    local stagePageNum = #stagePages
-    local stagePageSpacing = leftW + 40
-    local currentStagePage = 1
-    local pageMenus = {}
-    local pageMenuButtons = {}
-
-    local stageClipper = CCClippingNode:create()
-    local stageStencil = CCLayerColor:create(ccc4(255, 255, 255, 255), leftW, leftH)
-    stageStencil:setPosition(leftX, leftY)
-    stageClipper:setStencil(stageStencil)
-    layer:addChild(stageClipper, 6)
-    local stageStrip = CCNode:create()
-    stageClipper:addChild(stageStrip)
-
-    local selectorSprite = display.newSprite('#selector_map.png')
-    selectorSprite:setVisible(false)
-    stageStrip:addChild(selectorSprite, 8)
-
-    local cellPad = 8
-    local cellGapX = 6
-    local cellGapY = 5
-    local cellW = (leftW - cellPad * 2 - cellGapX) / 2
-    local cellH = (leftH - cellPad * 2 - cellGapY * 3) / 4
-
-    local selW = selectorSprite:getContentSize().width
-    local selH = selectorSprite:getContentSize().height
-
-    local cellPositions = {}
-    local function moveSelectorTo(mapId)
-        local info = cellPositions[mapId]
-        if not info then
-            selectorSprite:setVisible(false)
-            return
-        end
-        selectorSprite:setVisible(true)
-        selectorSprite:setPosition(info.x + (info.page - 1) * stagePageSpacing, info.y)
-        if selW > 0 and selH > 0 then
-            selectorSprite:setScaleX((cellW + 8) / selW)
-            selectorSprite:setScaleY((cellH + 8) / selH)
-        end
+    local function previewPath(mapId)
+        return (mapId == 0) and 'Maps/preview_bg1.png' or string.format('Maps/preview_bg%d.png', mapId)
     end
 
-    local stageSwipe = {consumed = false}
-    for pIdx = 1, stagePageNum do
-        local container = CCNode:create()
-        container:setPosition((pIdx - 1) * stagePageSpacing, 0)
-        stageStrip:addChild(container, 6)
-
-        local pageMenu = CCMenu:create()
-        pageMenu:setPosition(0, 0)
-        pageMenu:setTouchPriority(-200)
-        container:addChild(pageMenu, 2)
-        pageMenus[pIdx] = pageMenu
-
-        for slot = 1, 8 do
-            local mapId = stagePages[pIdx][slot]
-            local sIdx = slot - 1
-            local col = sIdx % 2
-            local row = math.floor(sIdx / 2)
-            local cx = leftX + cellPad + col * (cellW + cellGapX) + cellW / 2
-            local cy = leftY + leftH - cellPad - row * (cellH + cellGapY) - cellH / 2
-            cellPositions[mapId] = {page = pIdx, x = cx, y = cy}
-
-            local thumbPath = (mapId == 0) and 'Maps/preview_bg1.png' or string.format('Maps/preview_bg%d.png', mapId)
-            local normSpr = display.newSprite(thumbPath)
-            local nSz = normSpr:getContentSize()
-            normSpr:setScaleX(cellW / math.max(1, nSz.width))
-            normSpr:setScaleY(cellH / math.max(1, nSz.height))
-
-            if mapId == 0 then
-                local rndLbl = CCLabelBMFont:create("RANDOM", "Fonts/1.fnt")
-                rndLbl:setScale(0.65)
-                rndLbl:setPosition(nSz.width / 2, nSz.height / 2)
-                normSpr:addChild(rndLbl, 5)
-            end
-
-            local item = CCMenuItemSprite:create(normSpr, normSpr)
-            item:setContentSize(CCSize(cellW, cellH))
-            normSpr:setAnchorPoint(0.5, 0.5)
-            normSpr:setPosition(cellW / 2, cellH / 2)
-            item:setPosition(cx, cy)
-            item:registerScriptTapHandler(function()
-                if stageSwipe.consumed then return end -- finger was dragging the pages
-                audio.playSound(ns.menu.SELECT_SOUND)
-                selectedId = mapId
-                self:setSelectMap(selectedId)
-                applyBigPreview(selectedId)
-                moveSelectorTo(mapId)
-            end)
-            pageMenu:addChild(item)
+    local selectedId = 1
+    local function applyBigPreview(mapId)
+        local frame, w = croppedFrame(previewPath(mapId), previewW / previewH)
+        if frame then
+            bigPreview:setDisplayFrame(frame)
+            bigPreview:setScale(previewW / w)
+            bigPreview:setColor(mapId == 0 and ccc3(90, 90, 90) or ccc3(255, 255, 255))
         end
+        -- NSWOS shows stage names in title case ("Hidden Leaf Forest")
+        local name = (mapNames[mapId] or string.format('STAGE %d', mapId)):lower()
+        selectedLabel:setString((name:gsub("(%a)([%w']*)", function(a, b) return a:upper() .. b end)))
     end
 
-    -- only the page in view takes taps: cells of other pages sit (clipped) under the big preview
-    local function refreshStageMenus(sliding)
-        for pIdx = 1, stagePageNum do
-            pageMenus[pIdx]:setEnabled(pIdx == currentStagePage and not sliding)
-        end
-    end
+    -- icons: maps 1..23, then RANDOM, then empty NSWOS slots
+    local order = {}
+    for id = 1, 23 do order[#order + 1] = id end
+    order[#order + 1] = 0
 
-    local function showStagePage(targetPage, animated)
-        targetPage = math.max(1, math.min(stagePageNum, targetPage))
-        currentStagePage = targetPage
-        for pIdx = 1, stagePageNum do
-            if pIdx == targetPage then pageMenuButtons[pIdx]:selected() else pageMenuButtons[pIdx]:unselected() end
-        end
-        local target = CCPoint(-(targetPage - 1) * stagePageSpacing, 0)
-        stageStrip:stopAllActions()
-        if animated then
-            refreshStageMenus(true)
-            stageStrip:runAction(transition.sequence({
-                CCEaseSineOut:create(CCMoveTo:create(0.25, target)),
-                CCCallFunc:create(function() refreshStageMenus(false) end)
-            }))
-        else
-            stageStrip:setPosition(target)
-            refreshStageMenus(false)
-        end
-    end
+    local selector = nswos.sprite('map/btn', 0.25)
+    selector:setScale(selector:getScale() * k * 1.02)
+    layer:addChild(selector, 8)
+    selector:runAction(CCRepeatForever:create(transition.sequence({CCFadeTo:create(0.45, 140), CCFadeTo:create(0.45, 255)})))
 
-    for i = 1, stagePageNum do
-        local p = i
-        local pageBtn = ui.newImageMenuItem({
-            image = '#page' .. tostring(i) .. '_off.png',
-            imageSelected = '#page' .. tostring(i) .. '_on.png',
-            listener = function()
-                audio.playSound(ns.menu.SELECT_SOUND)
-                showStagePage(p, true)
-            end
-        })
-        pageMenuButtons[i] = pageBtn
-    end
-    local pageMenu = ui.newMenu(pageMenuButtons)
-    pageMenu:alignItemsHorizontallyWithPadding(22)
-    pageMenu:setPosition(leftX + leftW / 2, 32)
-    pageMenu:setTouchPriority(-200)
-    layer:addChild(pageMenu, 10)
-
-    -- swipe: runs before the cell menus (-200) and never swallows, so plain taps still select
-    local swipeLayer = CCLayer:create()
-    swipeLayer:setTouchEnabled(true)
-    swipeLayer:registerScriptTouchHandler(function(event, x, y)
-        if event == 'began' then
-            if x < leftX or x > leftX + leftW or y < leftY or y > leftY + leftH then return false end
-            stageSwipe.startX = x
-            stageSwipe.baseX = -(currentStagePage - 1) * stagePageSpacing
-            stageSwipe.active = false
-            stageSwipe.consumed = false
-            return true
-        end
-        local dx = x - (stageSwipe.startX or x)
-        if event == 'moved' then
-            if not stageSwipe.active and math.abs(dx) > 10 then
-                stageSwipe.active = true
-                stageSwipe.consumed = true
-                stageStrip:stopAllActions()
-            end
-            if stageSwipe.active then
-                if (currentStagePage == 1 and dx > 0) or (currentStagePage == stagePageNum and dx < 0) then
-                    dx = dx * 0.3 -- rubber band past the first / last page
-                end
-                stageStrip:setPositionX(stageSwipe.baseX + dx)
-            end
-        elseif stageSwipe.active then -- ended / cancelled
-            stageSwipe.active = false
-            local target = currentStagePage
-            if dx < -stagePageSpacing * 0.2 then
-                target = target + 1
-            elseif dx > stagePageSpacing * 0.2 then
-                target = target - 1
-            end
-            target = math.max(1, math.min(stagePageNum, target))
-            if target ~= currentStagePage then audio.playSound(ns.menu.SELECT_SOUND) end
-            showStagePage(target, true)
-        end
-        return true
-    end, false, -210, false)
-    layer:addChild(swipeLayer, 9)
-
-    showStagePage(1, false)
-    moveSelectorTo(selectedId)
-
-    -- Return & Start buttons on bottom-right matching Image 2
-    local actionMenu
-    local returnBtn = ui.newImageMenuItem({
-        image = '#return_btn.png',
-        listener = function()
-            audio.playSound('Audio/Menu/cancel.ogg')
-            if self._mapSelectLayer then
-                self._mapSelectLayer:removeFromParentAndCleanup(true)
-                self._mapSelectLayer = nil
-            end
-        end
-    })
-    local startBtn = ui.newImageMenuItem({
-        image = '#start_btn.png',
-        listener = function()
-            if self._isStartingGame then return end
-            self._isStartingGame = true
-            if actionMenu then actionMenu:setEnabled(false) end
+    local actionMenu -- forward declaration: the item callbacks disable it while starting
+    local function startGame()
+        if self._isStartingGame then return end
+        self._isStartingGame = true
+        if actionMenu then actionMenu:setEnabled(false) end
+        local seal = nswos.sprite('select/picked', 0.5, display.cx + previewW / 2 - 40 * k, previewY - 8 * k)
+        local base = seal:getScale() * k
+        seal:setScale(base * 2.2)
+        seal:setOpacity(0)
+        layer:addChild(seal, 9)
+        seal:runAction(CCSpawn:createWithTwoActions(CCFadeIn:create(0.15), CCEaseBackOut:create(CCScaleTo:create(0.25, base))))
+        audio.playSound('Audio/Menu/confirm2.ogg')
+        self:performWithDelay(function()
             -- confirm.ogg is played by C++ SelectLayer::onGameStart
             if self._mapSelectLayer then
                 self._mapSelectLayer:removeFromParentAndCleanup(true)
                 self._mapSelectLayer = nil
             end
             self:onGameStart()
+        end, 0.7)
+    end
+
+    local items = {}
+    for i = 1, cols * rows do
+        local x, y = cellPos(i)
+        local mapId = order[i]
+        local icon
+        if mapId ~= nil then
+            local frame, w = croppedFrame(previewPath(mapId), 2.2)
+            icon = CCSprite:createWithSpriteFrame(frame)
+            icon:setScale(iconW / w)
+            if mapId == 0 then
+                icon:setColor(ccc3(90, 90, 90))
+                local q = CCLabelBMFont:create('RANDOM', nswos.FONT)
+                q:setScale(0.6)
+                q:setPosition(icon:getContentSize().width / 2, icon:getContentSize().height / 2)
+                icon:addChild(q)
+            end
+            local border = CCLayerColor:create(ccc4(150, 150, 150, 255), icon:getContentSize().width + 3, icon:getContentSize().height + 3)
+            border:setPosition(-1.5, -1.5)
+            icon:addChild(border, -1)
+        else
+            icon = nswos.sprite('map/none', 0.25)
+            icon:setScale(iconW / icon:getContentSize().width)
         end
-    })
-    returnBtn:setPosition(width - 44, 82)
-    startBtn:setPosition(width - 44, 34)
-    actionMenu = ui.newMenu({returnBtn, startBtn})
+        local item = CCMenuItemSprite:create(icon, icon)
+        item:setContentSize(CCSize(iconW, iconH))
+        icon:setAnchorPoint(0.5, 0.5)
+        icon:setPosition(iconW / 2, iconH / 2)
+        item:setPosition(x, y)
+        if mapId ~= nil then
+            item:registerScriptTapHandler(function()
+                if mapId == selectedId then
+                    startGame()
+                    return
+                end
+                audio.playSound(ns.menu.SELECT_SOUND)
+                selectedId = mapId
+                self:setSelectMap(selectedId)
+                applyBigPreview(selectedId)
+                selector:setPosition(x, y)
+            end)
+        end
+        items[#items + 1] = item
+    end
+
+    local back = nswos.imageItem('menu/back_btn', 0.10, function()
+        audio.playSound('Audio/Menu/cancel.ogg')
+        if self._mapSelectLayer then
+            self._mapSelectLayer:removeFromParentAndCleanup(true)
+            self._mapSelectLayer = nil
+        end
+    end)
+    back:setPosition(u(18), height - u(14))
+    items[#items + 1] = back
+
+    actionMenu = ui.newMenu(items)
     actionMenu:setPosition(0, 0)
     actionMenu:setTouchPriority(-205)
-    layer:addChild(actionMenu, 20)
+    layer:addChild(actionMenu, 7)
+
+    self:setSelectMap(selectedId)
+    applyBigPreview(selectedId)
+    selector:setPosition(cellPos(1))
 end
 
 function backToStartMenu()

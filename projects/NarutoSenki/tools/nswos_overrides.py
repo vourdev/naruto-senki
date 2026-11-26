@@ -1,0 +1,214 @@
+"""NSWOS art for BlackSoul UI frames that layouts address by name and size.
+
+Pause, options, confirm dialogs, gear shop, result screen and training popup place their
+sprites from the BlackSoul frame sizes, so the NSWOS art is fitted into a canvas of exactly the
+original size:
+  - atlas frames  -> Resources/UI/NSWOS/frames/<frame>.png, re-registered under the same frame
+                     name at runtime (nswos::overrideFrames, list in Classes/UI/NswosFrames.h);
+  - loose files   -> overwritten in place (same size, so code using them is unchanged).
+Captions without NSWOS art are rendered with the NSWOS brush BMFont (Fonts/nswos_1.fnt).
+"""
+
+from __future__ import annotations
+
+import re
+from functools import lru_cache
+from pathlib import Path
+
+from PIL import Image
+
+TOOLS_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = TOOLS_DIR.parent
+RESOURCES = PROJECT_ROOT / "Resources"
+WORKSPACE = PROJECT_ROOT.parent.parent.parent
+S1 = WORKSPACE / "raw_assets" / "nswos_1.0.2_extracted" / "Standalone_PNG" / "UI"
+P1 = WORKSPACE / "raw_assets" / "nswos_1.0.2_extracted" / "Sliced_Sprites" / "UI" / "Plist"
+NLS = WORKSPACE / "raw_assets" / "nswos_ninja_legends_extracted" / "Sliced_Sprites"
+NLP = WORKSPACE / "raw_assets" / "nswos_ninja_legends_extracted" / "Standalone_PNG"
+OUT = RESOURCES / "UI" / "NSWOS" / "frames"
+
+
+# ---------- BMFont text ----------
+@lru_cache(maxsize=None)
+def _font():
+    fnt = (RESOURCES / "Fonts" / "nswos_1.fnt").read_text(encoding="utf-8", errors="replace")
+    page = Image.open(RESOURCES / "Fonts" / "nswos_1.png").convert("RGBA")
+    chars = {}
+    for m in re.finditer(r"char id=(\d+)\s+x=(\d+)\s+y=(\d+)\s+width=(\d+)\s+height=(\d+)\s+"
+                         r"xoffset=(-?\d+)\s+yoffset=(-?\d+)\s+xadvance=(\d+)", fnt):
+        cid, x, y, w, h, xo, yo, adv = map(int, m.groups())
+        chars[chr(cid)] = (page.crop((x, y, x + w, y + h)), xo, yo, adv)
+    line = int(re.search(r"lineHeight=(\d+)", fnt).group(1))
+    return chars, line
+
+
+def text(caption: str) -> Image.Image:
+    chars, line = _font()
+    width = sum(chars.get(c, chars.get(" ", (None, 0, 0, line // 3)))[3] for c in caption) + 4
+    img = Image.new("RGBA", (max(1, width), line + 8), (0, 0, 0, 0))
+    x = 2
+    for c in caption:
+        glyph = chars.get(c)
+        if glyph is None:
+            x += line // 3
+            continue
+        g, xo, yo, adv = glyph
+        if g.width and g.height:
+            img.alpha_composite(g, (x + xo, max(0, yo)))
+        x += adv
+    return img.crop(img.getbbox()) if img.getbbox() else img
+
+
+# ---------- fitting ----------
+def contain(img: Image.Image, size, fill=0.92) -> Image.Image:
+    w, h = size
+    s = min(w * fill / img.width, h * fill / img.height)
+    im = img.resize((max(1, round(img.width * s)), max(1, round(img.height * s))), Image.Resampling.LANCZOS)
+    out = Image.new("RGBA", size, (0, 0, 0, 0))
+    out.alpha_composite(im, ((w - im.width) // 2, (h - im.height) // 2))
+    return out
+
+
+def cover(img: Image.Image, size) -> Image.Image:
+    w, h = size
+    s = max(w / img.width, h / img.height)
+    im = img.resize((max(1, round(img.width * s)), max(1, round(img.height * s))), Image.Resampling.LANCZOS)
+    left, top = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((left, top, left + w, top + h))
+
+
+def nine(img: Image.Image, size, border: int) -> Image.Image:
+    """9-slice scale (corners kept, edges and centre stretched); border in source pixels."""
+    w, h = size
+    b = border
+    k = min(1.0, w / (2.5 * b), h / (2.5 * b))  # shrink the corners for very small targets
+    src = img if k == 1.0 else img.resize((max(1, round(img.width * k)), max(1, round(img.height * k))), Image.Resampling.LANCZOS)
+    b = max(1, round(b * k))
+    sw, sh = src.size
+    out = Image.new("RGBA", size, (0, 0, 0, 0))
+    xs, ys = [0, b, sw - b, sw], [0, b, sh - b, sh]
+    dx, dy = [0, b, w - b, w], [0, b, h - b, h]
+    for i in range(3):
+        for j in range(3):
+            piece = src.crop((xs[i], ys[j], xs[i + 1], ys[j + 1]))
+            tw, th = dx[i + 1] - dx[i], dy[j + 1] - dy[j]
+            if tw > 0 and th > 0 and piece.width and piece.height:
+                out.alpha_composite(piece.resize((tw, th), Image.Resampling.LANCZOS), (dx[i], dy[j]))
+    return out
+
+
+def dim(img: Image.Image, factor=0.72) -> Image.Image:
+    r, g, b, a = img.split()
+    r, g, b = (ch.point(lambda v: int(v * factor)) for ch in (r, g, b))
+    return Image.merge("RGBA", (r, g, b, a))
+
+
+def text_button(caption: str, size, pressed=False) -> Image.Image:
+    strip = Image.open(NLP / "UI" / "startMenu" / "button_bg.png").convert("RGBA")
+    out = strip.resize(size, Image.Resampling.LANCZOS)
+    out.alpha_composite(contain(text(caption), size, fill=0.62))
+    return dim(out) if pressed else out
+
+
+def caption(caption_text: str, size) -> Image.Image:
+    return contain(text(caption_text), size, fill=0.95)
+
+
+def panel(size) -> Image.Image:
+    return nine(Image.open(P1 / "UIPause" / "notif_bg2.png").convert("RGBA"), size, 46)
+
+
+def art(path: Path):
+    return Image.open(path).convert("RGBA")
+
+
+# ---------- what is replaced ----------
+def _rank(letter):
+    # the rank letters keep their aspect; cropped to the glyphs so they fill the frame height
+    def make(size):
+        im = art(P1 / "Rank" / f"rank_{letter}.png")
+        return contain(im.crop(im.getbbox()), size, fill=1.0)
+    return make
+
+
+FRAME_OVERRIDES = {
+    # pause / confirm dialogs
+    "resume": lambda s: contain(art(P1 / "UIPause" / "btn_resume.png"), s),
+    "btm": lambda s: contain(art(P1 / "UIPause" / "btn_tomenu.png"), s),
+    "confirm_bg": panel,
+    "confirm_title": lambda s: caption("DO YOU CONFIRM", s),
+    "surrender_text": lambda s: caption("Surrender this match?", s),
+    "btm_text": lambda s: caption("Return to Main Menu?", s),
+    "yes_btn1": lambda s: contain(art(P1 / "UIPause" / "btn_yes1.png"), s),
+    "yes_btn2": lambda s: contain(art(P1 / "UIPause" / "btn_yes2.png"), s),
+    "no_btn1": lambda s: contain(art(P1 / "UIPause" / "btn_no1.png"), s),
+    "no_btn2": lambda s: contain(art(P1 / "UIPause" / "btn_no2.png"), s),
+    "close_btn1": lambda s: contain(art(NLS / "Result" / "close_btn1.png").crop((0, 2, 61, 56)), s, fill=0.95),
+    "close_btn2": lambda s: dim(contain(art(NLS / "Result" / "close_btn2.png").crop((0, 2, 61, 56)), s, fill=0.95)),
+    # gear shop
+    "gears_bg": panel,
+    "gearBuy_btn": lambda s: contain(art(S1 / "GearUI" / "gear_buy.png"), s, fill=1.0),
+    "gearBuy_btn2": lambda s: dim(contain(art(S1 / "GearUI" / "gear_buy.png"), s, fill=1.0)),
+    # result
+    "result_title": lambda s: caption("RESULT", s),
+    "gameover_bg": lambda s: cover(art(P1 / "Rank" / "gameover_bg.png") if (P1 / "Rank" / "gameover_bg.png").exists()
+                                   else art(S1 / "InGame" / "gameover_bg.png"), s),
+    "list_bg": lambda s: nine(art(S1 / "InGame" / "listBg_mode1.png"), s, 40),
+    "time_bg": lambda s: nine(art(S1 / "InGame" / "time_bg.png"), s, 12),
+    "coin_bg": lambda s: nine(art(S1 / "InGame" / "time_bg.png"), s, 12),
+    "result_C": _rank("C"), "result_B": _rank("B"), "result_A": _rank("A"), "result_S": _rank("S"),
+    "result_SS": _rank("SS"), "result_SSS": _rank("SSS"), "result_SSSR": _rank("SSSR"),
+    "result_Defeat": lambda s: contain(art(P1 / "Rank" / "res_defeat.png"), s, fill=1.0),
+}
+
+LOOSE_OVERRIDES = {
+    "Options/options_btn.png": lambda s: contain(art(S1 / "MainMenu" / "menu02_button.png"), s, fill=1.0),
+    "Options/custom_hud_btn.png": lambda s: caption("CUSTOM HUD", s),
+    "Options/options_title.png": lambda s: caption("OPTIONS", s),
+    "UI/Training/btn_maxlv.png": lambda s: text_button("MAX LV", s),
+    "UI/Training/btn_maxlv2.png": lambda s: text_button("MAX LV", s, True),
+    "UI/Training/btn_fullhp.png": lambda s: text_button("FULL HP", s),
+    "UI/Training/btn_fullhp2.png": lambda s: text_button("FULL HP", s, True),
+    "UI/Training/btn_kill.png": lambda s: text_button("KILL", s),
+    "UI/Training/btn_kill2.png": lambda s: text_button("KILL", s, True),
+    "UI/Training/btn_respawn.png": lambda s: text_button("RESPAWN", s),
+    "UI/Training/btn_respawn2.png": lambda s: text_button("RESPAWN", s, True),
+    "UI/option_btn.png": lambda s: text_button("OPTION", s),
+    "UI/auto_btn_on.png": lambda s: text_button("AUTO ON", s),
+    "UI/auto_btn_off.png": lambda s: text_button("AUTO OFF", s, True),
+}
+
+
+def frame_sizes() -> dict[str, tuple[int, int]]:
+    import sys
+    sys.path.insert(0, str(TOOLS_DIR))
+    import import_lib
+    sizes = {}
+    for plist in sorted(RESOURCES.glob("*.plist")):
+        try:
+            frames = import_lib.read_sheet(plist)
+        except Exception:
+            continue
+        for name in FRAME_OVERRIDES:
+            if name in frames and name not in sizes:
+                sizes[name] = (int(frames[name].src_w), int(frames[name].src_h))
+    return sizes
+
+
+def build() -> list[str]:
+    OUT.mkdir(parents=True, exist_ok=True)
+    names = []
+    sizes = frame_sizes()
+    for name, make in FRAME_OVERRIDES.items():
+        if name not in sizes:
+            print(f"[NSWOS_UI] frame {name} not found in BlackSoul atlases, skipped")
+            continue
+        make(sizes[name]).save(OUT / f"{name}.png", optimize=True)
+        names.append(name)
+    for rel, make in LOOSE_OVERRIDES.items():
+        path = RESOURCES / rel
+        if not path.exists():
+            print(f"[NSWOS_UI] {rel} missing, skipped")
+            continue
+        make(Image.open(path).size).save(path, optimize=True)
+    return names

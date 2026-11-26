@@ -35,30 +35,22 @@ bool GameModeLayer::init()
 {
 	SimpleAudioEngine::sharedEngine()->playBackgroundMusic("Audio/Music/gamemode_music.ogg", true);
 
-	// NSWOS-style mode select: gamemode background with drifting fog, "Game Mode Select" title
-	// sliding in, the selected mode's caption on the left and the NSWOS mode cards on the right.
+	// NSWOS mode select (reference screenshots): 4 big cards per page, page arrows on both sides,
+	// leaf back button top-left, no title / caption.
 	const float w = winSize.width, h = winSize.height;
 
 	addChild(nswos::cover("mode/bg"), -100);
 	nswos::addFogs(this, -99, -98);
 
-	auto title = nswos::sprite("mode/title", 0.375f);
-	title->setAnchorPoint(Vec2(0, 0));
-	const float titleW = title->boundingBox().size.width;
-	title->setPosition(Vec2(-titleW, u(248)));
-	title->runAction(MoveTo::create(1.0f, Vec2(u(2), u(248))));
-	addChild(title, 3);
-
 	initModeData();
 
-	// cards: fill the space right of the caption column, two rows
-	const float left = titleW + 14, right = w - 12, top = h - 16, bottom = 16, gap = 8;
-	const float maxCardH = (top - bottom - gap) / 2;
-	const float cardW = std::min((right - left - gap * (kColumns - 1)) / kColumns, maxCardH * kCardAspect);
-	const float cardH = cardW / kCardAspect;
-	const float gridW = cardW * kColumns + gap * (kColumns - 1);
-	const float x0 = left + (right - left - gridW) / 2 + cardW / 2;
-	const float yTop = h / 2 + (cardH + gap) / 2;
+	const float pitch = 143.6f, cardH0 = 194.0f;
+	const float k = MIN(1.0f, (w - 80) / (3 * pitch + cardH0 * kCardAspect));
+	const float cardH = cardH0 * k;
+	const float cy = h / 2 - 2;
+
+	_pages = Node::create();
+	addChild(_pages, 4);
 
 	int index = 0;
 	for (const auto &card : kCards)
@@ -68,13 +60,15 @@ bool GameModeLayer::init()
 		btn->setDelegate(this);
 		cardScale = cardH / btn->getContentSize().height;
 		btn->setScale(cardScale);
-		btn->setPosition(Vec2(x0 + (index % kColumns) * (cardW + gap), yTop - (index / kColumns) * (cardH + gap)));
+		const int page = index / 4, slot = index % 4;
+		btn->setPosition(Vec2(page * w + w / 2 + (slot - 1.5f) * pitch * k, cy));
 		btn->setOpacity(0);
-		btn->runAction(newSequence(DelayTime::create(0.05f * index), FadeIn::create(0.3f)));
+		btn->runAction(newSequence(DelayTime::create(0.06f * slot), FadeIn::create(0.3f)));
 		menuButtons[card.mode] = btn;
-		addChild(btn, 4);
+		_pages->addChild(btn, 4);
 		index++;
 	}
+	_pageCount = (index + 3) / 4;
 
 	for (size_t i = 0; i < menuButtons.size(); i++)
 	{
@@ -85,22 +79,20 @@ bool GameModeLayer::init()
 		}
 	}
 
-	// selected mode caption (left column)
-	menuLabel = CCLabelBMFont::create("3 VS 3", nswos::kFont);
-	menuLabel->setAnchorPoint(Vec2(0, 0.5f));
-	menuLabel->setScale(0.7f * nswos::K);
-	menuLabel->setPosition(Vec2(u(16), h / 2 + 6));
-	addChild(menuLabel, 5);
-
-	descLabel = CCLabelBMFont::create("", nswos::kFont);
-	descLabel->setAnchorPoint(Vec2(0, 0.5f));
-	descLabel->setScale(0.34f * nswos::K);
-	descLabel->setColor(nswos::kGold);
-	descLabel->setPosition(Vec2(u(18), h / 2 - 14));
-	addChild(descLabel, 5);
+	auto arrowL = nswos::imageItem("select/arrow_l", "select/arrow_l", 0.07f, this, menu_selector(GameModeLayer::onPrevPage));
+	auto arrowR = nswos::imageItem("select/arrow_r", "select/arrow_r", 0.07f, this, menu_selector(GameModeLayer::onNextPage));
+	const float arrowDx = 2 * pitch * k + 6;
+	arrowL->setPosition(Vec2(w / 2 - arrowDx - 8, cy));
+	arrowR->setPosition(Vec2(w / 2 + arrowDx + 8, cy));
+	auto arrows = Menu::create(arrowL, arrowR, nullptr);
+	arrows->setPosition(Vec2(0, 0));
+	addChild(arrows, 15);
+	auto bobL = MoveBy::create(1, Vec2(-6, 0));
+	arrowL->runAction(RepeatForever::create(newSequence(bobL, bobL->reverse())));
+	auto bobR = MoveBy::create(1, Vec2(6, 0));
+	arrowR->runAction(RepeatForever::create(newSequence(bobR, bobR->reverse())));
 
 	auto back = nswos::backButton(this, menu_selector(GameModeLayer::backToMenu));
-	back->setPosition(Vec2(u(30), u(30)));
 	addChild(back, 15);
 
 	// default highlight on 3 VS 3 (first tap still selects, second tap enters)
@@ -109,20 +101,35 @@ bool GameModeLayer::init()
 	return Layer::init();
 }
 
+void GameModeLayer::showPage(int page)
+{
+	_page = (page + _pageCount) % _pageCount;
+	_pages->stopAllActions();
+	_pages->runAction(CCEaseSineOut::create(MoveTo::create(0.3f, Vec2(-_page * winSize.width, 0))));
+}
+
+void GameModeLayer::onPrevPage(Ref *sender)
+{
+	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
+	showPage(_page - 1);
+}
+
+void GameModeLayer::onNextPage(Ref *sender)
+{
+	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
+	showPage(_page + 1);
+}
+
 void GameModeLayer::showSelection(GameMode mode)
 {
 	auto btn = menuButtons[(size_t)mode];
 	if (!btn)
 		return;
 
-	const auto &data = modes[(size_t)mode];
-	menuLabel->setString(data.title.c_str());
-	descLabel->setString(data.description.c_str());
-
 	if (!selectionFrame)
 	{
 		selectionFrame = Sprite::create(nswos::path("mode/frame").c_str());
-		addChild(selectionFrame, 10);
+		_pages->addChild(selectionFrame, 10);
 	}
 	// the selected card grows a little; frame and cards share a scale (same ratio of their NSWOS art)
 	constexpr float kSelectedGrow = 1.06f;
@@ -130,9 +137,9 @@ void GameModeLayer::showSelection(GameMode mode)
 		if (other && other != btn)
 		{
 			other->runAction(ScaleTo::create(0.12f, cardScale));
-			reorderChild(other, 4);
+			_pages->reorderChild(other, 4);
 		}
-	reorderChild(btn, 5);
+	_pages->reorderChild(btn, 5);
 	btn->runAction(ScaleTo::create(0.12f, cardScale * kSelectedGrow));
 	selectionFrame->setScale(cardScale * kSelectedGrow);
 	selectionFrame->setPosition(btn->getPosition());

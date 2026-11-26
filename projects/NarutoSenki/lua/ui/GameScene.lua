@@ -50,11 +50,8 @@ function GameScene:onLogo()
 
     audio.playSound(ns.menu.MENU_INTRO)
 
-    -- blood moon backdrop; tapping it counts the cheat taps
-    local bg = nswos.imageItem('title/logo_bg1', 0.40, handler(self, GameScene.onLogoClick), 'title/logo_bg1')
-    local bgMenu = ui.newMenu({bg})
-    bgMenu:setPosition(cx - u(8), u(180))
-    layer:addChild(bgMenu)
+    -- blood moon backdrop (not interactive: only taps on the logo count as cheat taps)
+    layer:addChild(nswos.sprite('title/logo_bg1', 0.40, cx - u(8), u(180)))
 
     local function drift(key, scale, x, distance)
         local cloud = nswos.sprite(key, scale, cx + u(x), u(180))
@@ -117,7 +114,8 @@ function GameScene:onFinish()
     audio.playMusic(ns.music.INTRO_MUSIC, true)
 
     self:performWithDelay(function()
-        local logo = nswos.sprite('title/logo', 0.86, cx + u(LOGO_X), u(LOGO_Y))
+        -- the logo is the cheat button (7 taps), as on the old BlackSoul title
+        local logo = nswos.imageItem('title/logo', 0.86, handler(self, GameScene.onLogoClick), 'title/logo')
         logo:setOpacity(0)
         logo:runAction(CCFadeIn:create(0.8))
         local s = function(v) return nswos.scale('title/logo', v) end
@@ -126,7 +124,9 @@ function GameScene:onFinish()
             CCScaleTo:create(0.1, s(LOGO_SCALE))
         }))
         if self.cheats >= CHEAT_TAPS then logo:setColor(ccc3(255, 90, 90)) end
-        layer:addChild(logo)
+        self.logoMenu = ui.newMenu({logo})
+        self.logoMenu:setPosition(cx + u(LOGO_X), u(LOGO_Y))
+        layer:addChild(self.logoMenu)
         self.logo = logo
     end, 0.5)
 
@@ -162,7 +162,8 @@ function GameScene:onPush()
         if self.logo then
             local blur = nswos.sprite('title/logo_blur', LOGO_SCALE, cx + u(LOGO_X), u(LOGO_Y))
             if self.cheats >= CHEAT_TAPS then blur:setColor(ccc3(255, 90, 90)) end
-            self.logo:removeFromParent()
+            self.logoMenu:removeFromParent()
+            self.logoMenu = nil
             self.logo = blur
             layer:addChild(blur)
             blur:runAction(CCFadeOut:create(1.0))

@@ -12,6 +12,7 @@ nswos = {}
 
 nswos.K = NswosAssets.K
 nswos.FONT = 'Fonts/nswos_1.fnt'
+nswos.GOLD = ccc3(192, 139, 86)
 
 --- NSWOS design units -> BlackSoul design units
 function nswos.u(v) return v * nswos.K end
@@ -40,6 +41,20 @@ function nswos.cover(key)
     local size = sprite:getContentSize()
     sprite:setScale(math.max(display.width / size.width, display.height / size.height))
     return sprite
+end
+
+--- black and white fog bands drifting across the screen (NSWOS main menu, 130 s each way)
+function nswos.addFogs(parent, zBlack, zWhite)
+    local u = nswos.u
+    local black = nswos.sprite('menu/black_fog', 1.0, display.cx - u(1667), display.cy - u(96))
+    local m1 = CCMoveBy:create(130, CCPoint(u(3260), 0))
+    black:runAction(CCRepeatForever:create(transition.sequence({m1, m1:reverse()})))
+    parent:addChild(black, zBlack)
+    local white = nswos.sprite('menu/white_fog', 1.0, display.cx - u(1667), display.cy)
+    white:setOpacity(200)
+    local m2 = CCMoveBy:create(130, CCPoint(u(3260), 0))
+    white:runAction(CCRepeatForever:create(transition.sequence({m2, m2:reverse()})))
+    parent:addChild(white, zWhite)
 end
 
 --- menu item whose touch area matches the drawn (scaled) art
