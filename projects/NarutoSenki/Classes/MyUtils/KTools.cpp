@@ -1,6 +1,7 @@
 #include "KTools.h"
 #include "MyUtils/CMD5Checksum.h"
 #include "Utils/Cocos2dxHelper.hpp"
+#include "UI/NswosTheme.hpp"
 #include <unordered_set>
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
 #include "../../../cocos2dx/platform/android/jni/JniHelper.h"
@@ -499,10 +500,28 @@ bool CCTips::init(const char *tips)
 	RETURN_FALSE_IF(!Sprite::init());
 
 	setAnchorPoint(Vec2(0.5, 0.5));
+	setCascadeOpacityEnabled(true);
 	auto strings = CCDictionary::createWithContentsOfFile("Config/strings.xml");
 	const char *reply = ((CCString *)strings->objectForKey(tips))->m_sString.c_str();
 
-	CCLabelTTF *tipLabel = CCLabelTTF::create(reply, FONT_NAME, 12);
+	auto tipLabel = CCLabelBMFont::create(reply, nswos::kFont);
+	const float txtScale = 0.26f * nswos::K;
+	tipLabel->setScale(txtScale);
+	tipLabel->setColor(nswos::kColorWarmGold);
+
+	const float padX = 14.0f;
+	const float w = MAX(120.0f, tipLabel->getContentSize().width * txtScale + padX * 2.0f);
+	const float h = 20.0f;
+	auto bg = LayerColor::create(ccc4(18, 18, 24, 232), w, h);
+	bg->ignoreAnchorPointForPosition(false);
+	bg->setAnchorPoint(Vec2(0.5f, 0.5f));
+	bg->setPosition(Vec2(0, 0));
+	auto rim = nswos::kColorGoldRim;
+	auto topLine = LayerColor::create(rim, w, 1.0f); topLine->setPosition(Vec2(0, h - 1.0f)); bg->addChild(topLine, 1);
+	auto botLine = LayerColor::create(rim, w, 1.0f); botLine->setPosition(Vec2(0, 0)); bg->addChild(botLine, 1);
+	addChild(bg, 4999);
+
+	tipLabel->setPosition(Vec2(0, 0));
 	addChild(tipLabel, 5000);
 	setPosition(Vec2(winSize.width / 2, 50));
 	auto call = CallFunc::create(std::bind(&CCTips::onDestroy, this));

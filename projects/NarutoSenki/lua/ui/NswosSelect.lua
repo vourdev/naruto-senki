@@ -7,21 +7,31 @@ local u = nswos.u
 local TEX_LOCAL = UI_TEX_TYPE_LOCAL or 0
 
 NswosSelect = {
-    SEL_SCALE = 0.27,          -- diamond buttons
+    SEL_SCALE = 0.33,          -- diamond buttons
     COLS = 8,
     ROWS = 3,
     GROUP_GAP = 8,             -- gap between the 4+4 column groups
-    ROW_PITCH = 52,            -- room for the section labels above each row
+    ROW_PITCH = 54,            -- room for the section labels above each row
 }
 
 -- diamond size and column pitch in BlackSoul design units
 function NswosSelect.cell()
-    return 176 * NswosSelect.SEL_SCALE * nswos.K, u(46)
+    return 176 * NswosSelect.SEL_SCALE * nswos.K, u(54)
+end
+
+-- symmetric left (1P preview) and right (COM unknown) centres around the centred 7x3 grid
+function NswosSelect.sideCenters()
+    local cellW, pitch = NswosSelect.cell()
+    local gridHalfW = 3 * pitch + cellW / 2
+    local leftX = math.max(u(80), (display.cx - gridHalfW) * 0.5)
+    local rightX = display.width - leftX
+    return leftX, rightX
 end
 
 --- background, drifting clouds, title, 1P / COM marks, mystery COM silhouette, back button
 function SelectLayer:buildNswosChrome()
     local width, height = display.width, display.height
+    local leftX, rightX = NswosSelect.sideCenters()
     self:addChild(nswos.cover('select/bg'), -5)
 
     local cloudOne = nswos.sprite('select/cloud_one', 0.72)
@@ -44,18 +54,18 @@ function SelectLayer:buildNswosChrome()
     self:addChild(nswos.sprite('select/title', 0.315, display.cx, display.cy + u(158)), 1)
 
     local p1 = nswos.sprite('select/1p_font', 0.35)
-    p1:setAnchorPoint(0, 0)
-    p1:setPosition(u(77), u(266))
+    p1:setAnchorPoint(0.5, 0.5)
+    p1:setPosition(leftX, u(276))
     self:addChild(p1, 2)
 
     local com = nswos.sprite('select/com_font', 0.35)
-    com:setAnchorPoint(0, 0)
-    com:setPosition(width - u(130), u(266))
-    self:addChild(com, 1)
+    com:setAnchorPoint(0.5, 0.5)
+    com:setPosition(rightX, u(276))
+    self:addChild(com, 2)
 
     local unknown = nswos.sprite('select/unknown', 0.366)
-    unknown:setAnchorPoint(0, 0)
-    unknown:setPosition(width - u(320), -u(29))
+    unknown:setAnchorPoint(0.5, 0)
+    unknown:setPosition(rightX, -u(20))
     self:addChild(unknown, 1)
     self._unknownHalf = unknown
 
@@ -64,9 +74,12 @@ function SelectLayer:buildNswosChrome()
     self:addChild(back, 10)
 end
 
---- NSWOS text button: smoke strip + brush caption
+--- NSWOS text button: smoke strip + brush caption (user-preferred NSWOS style)
 function NswosSelect.textButton(caption, listener)
-    local item = nswos.imageItem('select/button_bg', 0.14, listener)
+    local item = nswos.imageItem('select/button_bg', 0.14, function(...)
+        nswos.playUiSfx(caption == 'UNDO' and 'cancel' or 'click')
+        if listener then return listener(...) end
+    end)
     local label = CCLabelBMFont:create(caption, nswos.FONT)
     local size = item:getContentSize()
     label:setPosition(size.width / 2, size.height / 2)
@@ -78,7 +91,8 @@ end
 --- page arrows on both sides of the grid, bobbing like NSWOS
 function SelectLayer:buildPageArrows(leftX, rightX, y)
     local function arrow(key, x, dx, step)
-        local menu = ui.newMenu({nswos.imageItem(key, 0.055, function()
+        local menu = ui.newMenu({nswos.imageItem(key, 0.068, function()
+            nswos.playUiSfx('page')
             local target = self.currentPage + step
             if target < 1 then target = self.pageNum elseif target > self.pageNum then target = 1 end
             self:onPageButtonClick(target)
@@ -97,18 +111,24 @@ function SelectLayer:showPreview(hero, animated)
     if self._heroHalfImage then self._heroHalfImage:removeFromParent() end
     if self._heroName then self._heroName:removeFromParent() self._heroName = nil end
 
+    local leftX = NswosSelect.sideCenters()
     local key = 'hero/half/' .. tostring(hero)
     local image
     if NswosAssets.ratio[key] then
         image = nswos.sprite(key, 0.358)
-        image:setAnchorPoint(0, 0)
-        image:setPosition(-u(116), -u(27))
+        image:setAnchorPoint(0.514, 0)
+        image:setPosition(leftX, -u(20))
     elseif hero and display.newSpriteFrame(hero .. '_half.png') then
-        -- no NSWOS art: the BlackSoul bust, sized like the NSWOS figure
+        -- no NSWOS art: the BlackSoul bust, sized like the NSWOS figure with soft bottom fade
         image = display.newSprite('#' .. hero .. '_half.png')
         image:setAnchorPoint(0.5, 0)
-        image:setScale(math.min(1.25, 250 / image:getContentSize().height))
-        image:setPosition(u(110), 0)
+        local sc = math.min(1.25, 245 / image:getContentSize().height)
+        image:setScale(sc)
+        image:setPosition(leftX, 0)
+        local fade = CCLayerGradient:create(ccc4(16, 10, 10, 235), ccc4(16, 10, 10, 0), CCPoint(0, 1))
+        fade:setContentSize(CCSize(image:getContentSize().width, 28 / sc))
+        fade:setPosition(0, 0)
+        image:addChild(fade, 1)
     else
         image = display.newSprite()
     end
@@ -122,8 +142,8 @@ function SelectLayer:showPreview(hero, animated)
         }))
 
         if not self._circleAnimating then
-            local circle = nswos.sprite('select/circle', 0.45, u(92), u(154))
-            self:addChild(circle, 1)
+            local circle = nswos.sprite('select/circle', 0.45, leftX, u(150))
+            self:addChild(circle, 0)
             self._circleAnimating = true
             circle:runAction(transition.sequence({
                 CCRotateBy:create(0.5, 140),
@@ -133,8 +153,8 @@ function SelectLayer:showPreview(hero, animated)
                 end)
             }))
         end
-        local circle2 = nswos.sprite('select/circle2', 0.66, u(92), u(154))
-        self:addChild(circle2, 1)
+        local circle2 = nswos.sprite('select/circle2', 0.66, leftX, u(150))
+        self:addChild(circle2, 0)
         circle2:runAction(transition.sequence({CCDelayTime:create(0.5), CCCallFunc:create(function()
             circle2:removeFromParent()
         end)}))
@@ -143,17 +163,19 @@ function SelectLayer:showPreview(hero, animated)
     self:showHeroName(hero, animated and 0.4 or 0)
 end
 
---- hero name in the NSWOS brush font, family name above given name ("UZUMAKI / NARUTO")
+--- hero name in the NSWOS brush font, family name above given name ("Uzumaki / Naruto")
 function SelectLayer:showHeroName(hero, delay)
+    local leftX = NswosSelect.sideCenters()
     local _, latin = HeroDisplayConfig.resolve(hero)
     latin = latin or tostring(hero)
+    latin = latin:lower():gsub("(%a)([%w']*)", function(a, b) return a:upper() .. b end)
     local text = latin:gsub(' ', '\n', 1)
     local label = CCLabelBMFont:create(text, 'Fonts/nswos_heroname.fnt', 600, 1)
     label:setAnchorPoint(0.5, 0.5)
-    label:setPosition(u(97), u(80))
-    local base = 0.42 * nswos.K
+    label:setPosition(leftX, u(74))
+    local base = 0.29 * nswos.K
     local width = label:getContentSize().width * base
-    if width > 170 then base = base * 170 / width end
+    if width > 115 then base = base * 115 / width end
     label:setScale(base)
     self:addChild(label, 6)
     self._heroName = label
@@ -174,7 +196,7 @@ function SelectLayer:nswosCursorKey()
 end
 
 function SelectLayer:createCursor(key)
-    local cursor = nswos.sprite(key, 0.255)
+    local cursor = nswos.sprite(key, 0.312)
     local fade = CCFadeIn:create(0.6)
     cursor:runAction(CCRepeatForever:create(transition.sequence({fade, fade:reverse()})))
     cursor._key = key
@@ -197,21 +219,16 @@ end
 --- team bar (custom select): slots for the COM team mates under "Team Select"
 function SelectLayer:buildNswosTeamBar(slots)
     local bar = display.newLayer()
-    local cx, y = display.cx, 218
-    bar:addChild(nswos.sprite('select/team_bg', 0.225, cx, y))
-    bar:addChild(nswos.sprite('select/team_font', 0.26, cx, y + 30))
-    local pitch = 46
+    local cellW = NswosSelect.cell()
+    local cx, y = display.cx, u(152) + cellW / 2 + u(38)
+    bar:addChild(nswos.sprite('select/team_bg', 0.28, cx, y))
+    bar:addChild(nswos.sprite('select/team_font', 0.32, cx, y + u(32)))
+    local pitch = u(54)
     for n = 1, slots do
         local x = cx + (n - (slots + 1) / 2) * pitch
-        local slot = nswos.sprite('hero/sel/None', 0.22, x, y - 2)
+        local slot = nswos.sprite('hero/sel/None', 0.275, x, y - u(1))
         bar:addChild(slot)
         self['_comSelector' .. n] = slot
-
-        local label = CCLabelBMFont:create('COM', nswos.FONT)
-        label:setScale(0.26 * nswos.K)
-        label:setPosition(x, y - 24)
-        bar:addChild(label)
-        self['_comLabel' .. n] = label
     end
     self:addChild(bar, 50)
 end
@@ -225,7 +242,7 @@ function NswosSelect.setSlotHero(slot, hero)
         slot:setTexture(tex)
         local size = tex:getContentSize()
         slot:setTextureRect(CCRect(0, 0, size.width, size.height))
-        slot:setScale(nswos.scale(key, 0.22))
+        slot:setScale(nswos.scale(key, 0.275))
     end
 end
 

@@ -72,10 +72,9 @@ function SelectLayer:init()
     local perPage = 21
     self.pageNum = math.max(1, math.ceil(#charactersList / perPage))
 
-    local cellW = NswosSelect.cell()
-    local pitch = u(46)
-    local function colX(col) return display.cx - u(161.5) + col * pitch end
-    local row0Y = u(136)
+    local cellW, pitch = NswosSelect.cell()
+    local function colX(col) return display.cx + (col - 3) * pitch end
+    local row0Y = self.enableCustomSelect and u(152) or u(188)
     local gridLeft, gridRight = colX(0) - cellW / 2, colX(6) + cellW / 2
     local gridTop, gridBottom = row0Y + cellW / 2 + 6, row0Y - 2 * pitch - cellW / 2 - 6
     local gridWidth = gridRight - gridLeft
@@ -83,7 +82,7 @@ function SelectLayer:init()
     -- All pages sit side by side on one horizontal strip inside a clipping window around the grid.
     -- Dragging the strip shows the neighbouring page sliding in; releasing snaps to the nearest page.
     self.pageSpacing = gridWidth + 60
-    self._gridRect = {x = gridLeft - 10, y = gridBottom, w = gridWidth + 20, h = gridTop - gridBottom}
+    self._gridRect = {x = gridLeft - u(18), y = gridBottom - u(8), w = gridWidth + u(36), h = gridTop - gridBottom + u(16)}
     local clipper = CCClippingNode:create()
     local stencil = CCLayerColor:create(ccc4(255, 255, 255, 255), self._gridRect.w, self._gridRect.h)
     stencil:setPosition(self._gridRect.x, self._gridRect.y)
@@ -120,9 +119,10 @@ function SelectLayer:init()
         selectButtons[#selectButtons + 1] = select_btn
     end
 
-    -- NSWOS page arrows beside the grid (the old 1..4 / EXTRA tabs are gone)
+    -- NSWOS page arrows beside the grid, symmetric around display.cx
     self.pageButtons = {}
-    self:buildPageArrows(self._gridRect.x - 8, self._gridRect.x + self._gridRect.w + 8, row0Y - pitch)
+    local arrowOffset = 3 * pitch + cellW / 2 + u(18)
+    self:buildPageArrows(display.cx - arrowOffset, display.cx + arrowOffset, row0Y - pitch)
 
     local swipeLayer = CCLayer:create()
     swipeLayer:setTouchEnabled(true)
@@ -151,19 +151,19 @@ function SelectLayer:init()
         end
     end
 
-    -- SKILL / UNDO (BlackSoul features, NSWOS text buttons) and the NSWOS START brush
-    local sideMenu = ui.newMenu({
-        NswosSelect.textButton('SKILL', handler(self, SelectLayer.onSkillMenuButtonClick)),
-        NswosSelect.textButton('UNDO', function() self:onUndoSelect() end),
-    })
-    sideMenu:alignItemsVerticallyWithPadding(6)
-    sideMenu:setPosition(width - 52, 150)
-    self:addChild(sideMenu, 10)
+    -- SKILL (top-right symmetric to Back), UNDO (bottom-right above START), and NSWOS START brush
+    local skillMenu = ui.newMenu({NswosSelect.textButton('DETAIL', handler(self, SelectLayer.onSkillMenuButtonClick))})
+    skillMenu:setPosition(width - u(38), height - u(18))
+    self:addChild(skillMenu, 10)
+
+    local undoMenu = ui.newMenu({NswosSelect.textButton('UNDO', function() self:onUndoSelect() end)})
+    undoMenu:setPosition(width - u(38), u(78))
+    self:addChild(undoMenu, 10)
 
     local start = nswos.imageItem('select/start', 0.48, function() self:showMapSelect() end)
     local startMenu = ui.newMenu({start})
-    startMenu:setPosition(width - 86, 42)
-    local slide = CCMoveBy:create(1, CCPoint(-u(20), 0))
+    startMenu:setPosition(width - u(76), u(34))
+    local slide = CCMoveBy:create(1, CCPoint(-u(16), 0))
     startMenu:runAction(CCRepeatForever:create(transition.sequence({slide, slide:reverse()})))
     self:addChild(startMenu, 10)
 
@@ -187,6 +187,7 @@ function SelectLayer:onRankingButtonClick()
 end
 
 function SelectLayer:onSkillMenuButtonClick()
+    nswos.playUiSfx('click')
     local scene = CCScene:create()
     local skillLayer = SkillLayer:create(self)
     scene:addChild(skillLayer)
@@ -196,7 +197,7 @@ end
 
 function SelectLayer:onPageButtonClick(index)
     if index == self.currentPage then return end
-    audio.playSound(ns.menu.SELECT_SOUND)
+    nswos.playUiSfx('page')
     self:showPage(index, true)
 end
 
@@ -258,7 +259,7 @@ function SelectLayer:onSwipeTouch(event, x, y)
 
     local dx = x - (self._swipeStartX or x)
     if event == 'moved' then
-        if not self._swiping and math.abs(dx) > 10 then
+        if not self._swiping and math.abs(dx) > u(6) then
             self._swiping = true
             self._swipeConsumed = true -- the card under the finger must not be clicked on release
             self._pageStrip:stopAllActions()
@@ -274,13 +275,14 @@ function SelectLayer:onSwipeTouch(event, x, y)
     elseif self._swiping then -- ended / cancelled
         self._swiping = false
         local target = self.currentPage
-        if dx < -self.pageSpacing * 0.2 then
+        local threshold = math.min(u(36), self.pageSpacing * 0.12)
+        if dx < -threshold then
             target = target + 1
-        elseif dx > self.pageSpacing * 0.2 then
+        elseif dx > threshold then
             target = target - 1
         end
         target = math.max(1, math.min(self.pageNum, target))
-        if target ~= self.currentPage then audio.playSound(ns.menu.SELECT_SOUND) end
+        if target ~= self.currentPage then nswos.playUiSfx('page') end
         self:showPage(target, true)
     end
     return true
@@ -426,7 +428,8 @@ function SelectLayer:onUndoSelect()
     else
         return
     end
-    audio.playSound('Audio/Menu/cancel.ogg')
+    audio.stopAllSounds()
+    nswos.playUiSfx('cancel')
 
     if slot == 0 then
         self._playerSelect = nil
@@ -482,7 +485,7 @@ function SelectLayer:showMapSelect()
         self._playerSelect = self.selectHero
     end
 
-    audio.playSound(ns.menu.SELECT_SOUND)
+    nswos.playUiSfx('popup_open')
 
     -- NSWOS stage select: big preview, name bar between two toad statues, 10 x 4 icon grid,
     -- "Select Stage" brush title, bamboo on both sides. Tap an icon to preview it, tap the
@@ -498,29 +501,36 @@ function SelectLayer:showMapSelect()
 
     local mapNames = {
         [0]  = "RANDOM STAGE",
-        [1]  = "KONOHA FOREST",
-        [2]  = "VALLEY OF END",
-        [3]  = "RAIN VILLAGE",
-        [4]  = "SAND DESERT",
-        [5]  = "CHUUNIN ARENA",
-        [6]  = "SHINOBI FOREST",
-        [7]  = "MAGMA ROOTS",
-        [8]  = "RUINED VILLAGE",
-        [9]  = "SNOW COUNTRY",
-        [10] = "MISTY BRIDGE",
-        [11] = "LAVA CAVERN",
-        [12] = "TENCHI BRIDGE",
-        [13] = "CLOUD PEAK",
-        [14] = "MOON NIGHT",
-        [15] = "SACRED TREE",
-        [16] = "DESTROYED LEAF",
-        [17] = "MOONLIT FOREST",
-        [18] = "LAVA FIELD",
-        [19] = "HIDDEN FALLS",
-        [20] = "LAND OF SNOW",
-        [21] = "KAGUYA REALM",
-        [22] = "STONE ARENA",
-        [23] = "SHINOBI WAR"
+        [1]  = "HIDDEN LEAF FOREST",
+        [2]  = "FOREST OF QUIET MOVEMENT",
+        [3]  = "MOONLIGHT FOREST",
+        [4]  = "SUNAGAKURE DESERT",
+        [5]  = "GREAT STONE CRAGS",
+        [6]  = "TRAINING FIELD",
+        [7]  = "CRACKED EARTH BATTLEFIELD",
+        [8]  = "WASTELAND FRONTIER",
+        [9]  = "DARK NIGHT FOREST",
+        [10] = "VALLEY OF THE END",
+        [11] = "BLAZING MAGMA ROOTS",
+        [12] = "MIST BATTLEFIELD",
+        [13] = "CRIMSON MAGMA CAVE",
+        [14] = "HIDDEN RAIN FALLS",
+        [15] = "SACRED GOD TREE ROOTS",
+        [16] = "RUINED KONOHA GATE",
+        [17] = "CAVE ABOVE THE FOREST OF QUIET",
+        [18] = "SHATTERED WAR ZONE",
+        [19] = "DESTROYED KONOHA STREET",
+        [20] = "SUNNY KONOHA ROAD",
+        [21] = "LAND OF IRON SNOWFIELD",
+        [22] = "BRIDGE OVER MIST",
+        [23] = "TWILIGHT FOREST HILL",
+        [24] = "STORMY BATTLEFIELD",
+        [25] = "TSUKUYOMI CRIMSON SHRINE",
+        [26] = "INFINITE TSUKUYOMI DESERT",
+        [27] = "VOLCANIC WASTELAND",
+        [28] = "MOONLIT RUINS",
+        [29] = "RUINED STONE COURTYARD",
+        [30] = "KAGUYA ICE DIMENSION"
     }
 
     layer:addChild(nswos.cover('map/bg'), -5)
@@ -547,12 +557,12 @@ function SelectLayer:showMapSelect()
         return display.cx - gridW / 2 + c * pitchX, gridTopY - r * pitchY
     end
 
-    -- preview with name bar and toads
-    local previewW, previewH = 420 * k, 139 * k
-    local previewY = gridTopY + iconH / 2 + 14 * k + previewH / 2
+    -- preview with name bar and toads (NSWOS map*_preview.png already has soft outer glow)
+    local previewW, previewH = 420 * k, 154 * k
+    local previewY = gridTopY + iconH / 2 + 16 * k + previewH / 2
     local nameBar = nswos.sprite('map/name_bg', 0.40)
     nameBar:setScale(nswos.scale('map/name_bg', 0.40) * k * 398 / 361)
-    nameBar:setPosition(display.cx, gridTopY + iconH / 2 + 10 * k)
+    nameBar:setPosition(display.cx, gridTopY + iconH / 2 + 14 * k)
     layer:addChild(nameBar, 4)
     local frogL = nswos.sprite('map/frog1', 0.25)
     frogL:setScale(frogL:getScale() * k)
@@ -563,58 +573,59 @@ function SelectLayer:showMapSelect()
     frogR:setPosition(display.cx + 224 * k, nameBar:getPositionY() + 1 * k)
     layer:addChild(frogR, 5)
 
-    local selectedLabel = CCLabelBMFont:create('', 'Fonts/nswos_serif.fnt')
-    selectedLabel:setScale(0.42 * nswos.K * k)
-    selectedLabel:setPosition(display.cx, nameBar:getPositionY() - 1)
+    local selectedLabel = CCLabelBMFont:create('', 'Fonts/nswos_reggae.fnt')
+    selectedLabel:setScale(nswos.textScale('Fonts/nswos_serif.fnt', 9.5) * k)
+    selectedLabel:setPosition(display.cx, nameBar:getPositionY())
     layer:addChild(selectedLabel, 6)
 
-    local bigPreview = display.newSprite('Maps/preview_bg1.png')
+    local bigPreview = nswos.sprite('map/preview_1', 0.72)
     bigPreview:setPosition(display.cx, previewY)
     layer:addChild(bigPreview, 3)
-    -- soft dark edges like the NSWOS preview
-    local edgeL = CCLayerGradient:create(ccc4(0, 0, 0, 150), ccc4(0, 0, 0, 0), CCPoint(1, 0))
-    edgeL:setContentSize(CCSize(22 * k, previewH))
-    edgeL:setPosition(display.cx - previewW / 2, previewY - previewH / 2)
-    layer:addChild(edgeL, 3)
-    local edgeR = CCLayerGradient:create(ccc4(0, 0, 0, 150), ccc4(0, 0, 0, 0), CCPoint(-1, 0))
-    edgeR:setContentSize(CCSize(22 * k, previewH))
-    edgeR:setPosition(display.cx + previewW / 2 - 22 * k, previewY - previewH / 2)
-    layer:addChild(edgeR, 3)
 
     local title = nswos.sprite('map/title', 0.40)
     title:setScale(title:getScale() * k)
-    title:setPosition(display.cx - 210 * k, previewY + previewH / 2 - 18 * k)
+    -- top-left corner of the preview, fully on screen
+    title:setAnchorPoint(0, 1)
+    title:setPosition(display.cx - previewW / 2 - 26 * k, previewY + previewH / 2 - 4)
     layer:addChild(title, 6)
 
-    -- centre crop of a map preview to the given aspect (no stretching)
-    local function croppedFrame(path, aspect)
-        local tex = CCTextureCache:sharedTextureCache():addImage(path)
-        if not tex then return nil, 1 end
-        local sz = tex:getContentSize()
-        local w, h = sz.width, sz.width / aspect
-        if h > sz.height then h, w = sz.height, sz.height * aspect end
-        return CCSpriteFrame:createWithTexture(tex, CCRect((sz.width - w) / 2, (sz.height - h) / 2, w, h)), w
-    end
-    local function previewPath(mapId)
-        return (mapId == 0) and 'Maps/preview_bg1.png' or string.format('Maps/preview_bg%d.png', mapId)
+    local function previewKey(mapId)
+        return (mapId == 0) and 'map/preview_1' or string.format('map/preview_%d', mapId)
     end
 
     local selectedId = 1
-    local function applyBigPreview(mapId)
-        local frame, w = croppedFrame(previewPath(mapId), previewW / previewH)
-        if frame then
-            bigPreview:setDisplayFrame(frame)
-            bigPreview:setScale(previewW / w)
+    local function applyBigPreview(mapId, animated)
+        local key = previewKey(mapId)
+        local tex = CCTextureCache:sharedTextureCache():addImage(nswos.path(key))
+        if tex then
+            local sz = tex:getContentSize()
+            bigPreview:setTexture(tex)
+            bigPreview:setTextureRect(CCRect(0, 0, sz.width, sz.height))
+            local targetScale = previewW / sz.width
+            bigPreview:stopAllActions()
+            if animated then
+                bigPreview:setScale(targetScale * 0.96)
+                bigPreview:setOpacity(170)
+                bigPreview:runAction(CCSpawn:createWithTwoActions(
+                    CCFadeIn:create(0.18),
+                    CCEaseSineOut:create(CCScaleTo:create(0.18, targetScale))
+                ))
+            else
+                bigPreview:setScale(targetScale)
+                bigPreview:setOpacity(255)
+            end
             bigPreview:setColor(mapId == 0 and ccc3(90, 90, 90) or ccc3(255, 255, 255))
         end
-        -- NSWOS shows stage names in title case ("Hidden Leaf Forest")
+        -- NSWOS shows stage names in title case ("Hidden Leaf Forest", "Cave Above the Forest of Quiet")
         local name = (mapNames[mapId] or string.format('STAGE %d', mapId)):lower()
-        selectedLabel:setString((name:gsub("(%a)([%w']*)", function(a, b) return a:upper() .. b end)))
+        name = name:gsub("(%a)([%w']*)", function(a, b) return a:upper() .. b end)
+        name = name:gsub(" Of ", " of "):gsub(" The ", " the ")
+        selectedLabel:setString(name)
     end
 
-    -- icons: maps 1..23, then RANDOM, then empty NSWOS slots
+    -- icons: maps 1..30 fill rows 1..3, RANDOM at slot 31, remaining slots are NSWOS none.png
     local order = {}
-    for id = 1, 23 do order[#order + 1] = id end
+    for id = 1, 30 do order[#order + 1] = id end
     order[#order + 1] = 0
 
     local selector = nswos.sprite('map/btn', 0.25)
@@ -627,15 +638,15 @@ function SelectLayer:showMapSelect()
         if self._isStartingGame then return end
         self._isStartingGame = true
         if actionMenu then actionMenu:setEnabled(false) end
-        local seal = nswos.sprite('select/picked', 0.5, display.cx + previewW / 2 - 40 * k, previewY - 8 * k)
+        local seal = nswos.sprite('select/picked', 0.56, display.cx + previewW / 2 - 44 * k, previewY - previewH / 2 + 40 * k)
         local base = seal:getScale() * k
         seal:setScale(base * 2.2)
         seal:setOpacity(0)
         layer:addChild(seal, 9)
         seal:runAction(CCSpawn:createWithTwoActions(CCFadeIn:create(0.15), CCEaseBackOut:create(CCScaleTo:create(0.25, base))))
-        audio.playSound('Audio/Menu/confirm2.ogg')
+        nswos.playUiSfx('confirm_seal')
         self:performWithDelay(function()
-            -- confirm.ogg is played by C++ SelectLayer::onGameStart
+            -- confirm_seal already played cleanly; transition into LoadLayer without duplicate overlap
             if self._mapSelectLayer then
                 self._mapSelectLayer:removeFromParentAndCleanup(true)
                 self._mapSelectLayer = nil
@@ -650,19 +661,16 @@ function SelectLayer:showMapSelect()
         local mapId = order[i]
         local icon
         if mapId ~= nil then
-            local frame, w = croppedFrame(previewPath(mapId), 2.2)
-            icon = CCSprite:createWithSpriteFrame(frame)
-            icon:setScale(iconW / w)
+            local ikey = (mapId == 0) and 'map/icon_1' or string.format('map/icon_%d', mapId)
+            icon = nswos.sprite(ikey, 0.25)
+            icon:setScale(iconW / icon:getContentSize().width)
             if mapId == 0 then
                 icon:setColor(ccc3(90, 90, 90))
                 local q = CCLabelBMFont:create('RANDOM', nswos.FONT)
-                q:setScale(0.6)
+                q:setScale(0.55 * icon:getContentSize().width / 220)
                 q:setPosition(icon:getContentSize().width / 2, icon:getContentSize().height / 2)
                 icon:addChild(q)
             end
-            local border = CCLayerColor:create(ccc4(150, 150, 150, 255), icon:getContentSize().width + 3, icon:getContentSize().height + 3)
-            border:setPosition(-1.5, -1.5)
-            icon:addChild(border, -1)
         else
             icon = nswos.sprite('map/none', 0.25)
             icon:setScale(iconW / icon:getContentSize().width)
@@ -678,10 +686,10 @@ function SelectLayer:showMapSelect()
                     startGame()
                     return
                 end
-                audio.playSound(ns.menu.SELECT_SOUND)
+                nswos.playUiSfx('click')
                 selectedId = mapId
                 self:setSelectMap(selectedId)
-                applyBigPreview(selectedId)
+                applyBigPreview(selectedId, true)
                 selector:setPosition(x, y)
             end)
         end
@@ -694,7 +702,7 @@ function SelectLayer:showMapSelect()
     layer:addChild(actionMenu, 7)
 
     self:setSelectMap(selectedId)
-    applyBigPreview(selectedId)
+    applyBigPreview(selectedId, false)
     selector:setPosition(cellPos(1))
 end
 
@@ -702,7 +710,8 @@ function backToStartMenu()
     -- hardware back while the stage select is open closes it (NSWOS has no back button there)
     local layer = _G.currentSelectLayer
     if layer and not tolua.isnull(layer) and layer._mapSelectLayer then
-        audio.playSound('Audio/Menu/cancel.ogg')
+        audio.stopAllSounds()
+        nswos.playUiSfx('cancel')
         layer._mapSelectLayer:removeFromParentAndCleanup(true)
         layer._mapSelectLayer = nil
         layer:setKeypadEnabled(true) -- C++ keyBackClicked disabled it before calling us
@@ -711,7 +720,8 @@ function backToStartMenu()
     log('back to main menu')
 
     _G.mode = nil
-    audio.playSound('Audio/Menu/cancel.ogg')
+    audio.stopAllSounds()
+    nswos.playUiSfx('cancel')
     local menuScene = CCScene:create()
     local menuLayer = StartMenu:create()
 

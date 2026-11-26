@@ -37,7 +37,6 @@ void SelectLayer::onGameStart()
 	setKeypadEnabled(false);
 
 	SimpleAudioEngine::sharedEngine()->stopBackgroundMusic(true);
-	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
 
 	Scene *loadScene = Scene::create();
 	LoadLayer *loadLayer = LoadLayer::create();
