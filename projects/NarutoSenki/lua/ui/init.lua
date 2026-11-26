@@ -27,6 +27,7 @@
     -> ...
 ]]
 
+require 'ui.nswos'
 require 'ui.GameScene'
 
 require 'ui.SelectButton'

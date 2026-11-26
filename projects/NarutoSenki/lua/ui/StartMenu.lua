@@ -84,7 +84,7 @@ function enterSelectLayer(gameMode, enableCustomSelect)
     hook.registerInitHandlerOnly(selectLayer)
 
     selectScene:addChild(selectLayer)
-    director.replaceSceneWithFade(selectScene, 1.25)
+    director.replaceSceneWithBrush(selectScene, 1.0)
 end
 
 function onGameOver()
