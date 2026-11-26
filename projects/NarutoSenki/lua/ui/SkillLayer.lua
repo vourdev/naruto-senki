@@ -130,15 +130,21 @@ function SkillLayer:initInterface()
 
     self:trySetCharacterChangeButton(self.selectHero)
 
-    local headerY = L.cardTop - 22
-    local rankCaption = label('RANK', nswos.FONT, T.heading, nswos.COLORS.text, 0)
-    rankCaption:setPosition(L.cardLeft + 26, headerY)
+    -- header band of the card art (top ~26 units): "RANK" + badge left, FORM button right
+    local headerY = L.cardTop - 14
+    local rankCaption = label('RANK', nswos.FONT, 11, nswos.COLORS.text, 0)
+    rankCaption:setPosition(L.cardLeft + 24, headerY)
     self:addChild(rankCaption, 11)
+    -- visible box of the rank letters inside their 260 x 112 art (left, right)
+    local RANK_BOX = {C = {89, 174}, B = {65, 176}, A = {85, 177}, S = {65, 161}, SS = {49, 189}, SSS = {28, 211}}
     local rankBadge = display.newSprite(nswos.path('result/rank_' .. rankKey))
     if rankBadge and rankBadge:getContentSize().height > 0 then
-        rankBadge:setAnchorPoint(0, 0.5)
-        rankBadge:setScale(26 / rankBadge:getContentSize().height)
-        rankBadge:setPosition(L.cardLeft + 26 + rankCaption:getContentSize().width * rankCaption:getScale() + 8, headerY)
+        local box = RANK_BOX[rankKey] or {0, 260}
+        local sz = rankBadge:getContentSize()
+        local k = sz.width / 260
+        rankBadge:setAnchorPoint(box[1] * k / sz.width, 0.5)
+        rankBadge:setScale(15 / sz.height)
+        rankBadge:setPosition(L.cardLeft + 24 + rankCaption:getContentSize().width * rankCaption:getScale() + 5, headerY)
         self:addChild(rankBadge, 11)
     end
 
@@ -152,7 +158,7 @@ function SkillLayer:initInterface()
     self._heroFull:setAnchorPoint(0.5, 0)
     local portraitBot = L.trayY + SKILL_ICON / 2 + 6
     self._heroFull:setPosition(L.cardCX, portraitBot)
-    local portH = (headerY - 14) - portraitBot
+    local portH = (L.cardTop - 30) - portraitBot
     local fullH = math.max(1, self._heroFull:getContentSize().height)
     self._heroFull:setScale(math.min(1.15, (portH + 18) / fullH))
 
@@ -454,13 +460,13 @@ function SkillLayer:trySetCharacterChangeButton(name, level)
         local formItem = nswos.makeButton({
             caption = (level == 1) and 'FORM' or ('FORM ' .. level),
             variant = 'form',
-            width = 72,
-            height = 24,
+            width = 64,
+            height = 19,
             sfx = 'form',
             listener = handler(self, SkillLayer.onChangeBtn)
         })
         self.changemenu = ui.newMenu({formItem})
-        self.changemenu:setPosition(self.L.cardRight - 48, self.L.cardTop - 22)
+        self.changemenu:setPosition(self.L.cardRight - 54, self.L.cardTop - 14)
         self:addChild(self.changemenu, 15)
     end
 end

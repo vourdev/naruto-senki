@@ -768,11 +768,10 @@ void GameLayer::ccTouchesMoved(CCSet *pTouches, CCEvent *pEvent)
 	float minX = 0.0f, maxX = 0.0f, minY = 0.0f, maxY = 0.0f;
 	computeCameraBounds(this, minX, maxX, minY, maxY);
 
-	// X pans around the followed hero; Y pans up from the ground-lane view (see updateViewPoint).
-	Vec2 target = Vec2(basePos.x, minY) + _cameraPanOffset - delta * 1.25f;
+	// Horizontal panning only: the camera stays on the ground lane (see updateViewPoint).
+	Vec2 target = Vec2(basePos.x, minY) + _cameraPanOffset - Vec2(delta.x * 1.25f, 0);
 	target.x = clampf(target.x, minX, maxX);
-	target.y = clampf(target.y, minY, maxY);
-	_cameraPanOffset = target - Vec2(basePos.x, minY);
+	_cameraPanOffset = Vec2(target.x - basePos.x, 0);
 }
 
 void GameLayer::ccTouchesEnded(CCSet *pTouches, CCEvent *pEvent)
