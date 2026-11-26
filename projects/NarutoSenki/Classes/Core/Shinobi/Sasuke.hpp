@@ -756,6 +756,9 @@ protected:
 		}
 	}
 
+protected:
+	bool _inSusanoo = false; // ShindenSasuke ougi 2 transform active
+
 private:
 	string _originNAttackType;
 };

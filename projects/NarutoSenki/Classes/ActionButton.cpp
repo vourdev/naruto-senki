@@ -91,7 +91,10 @@ void ActionButton::ccTouchEnded(Touch *touch, Event *event)
 
 void ActionButton::click()
 {
-	if (_delegate && !_delegate->isManualInputBlocked() && isCanClick())
+	// Touches are already rejected while manual input is blocked (ccTouchBegan). click() is also
+	// called by the engine for a mind-controlled player (CharacterBase::attack) only to start the
+	// cooldown display, so the cooldown animation must not depend on the input block.
+	if (_delegate && isCanClick())
 	{
 		if (!_isDoubleSkill)
 		{

@@ -107,7 +107,11 @@ void BattleRuntimeSystem::updateViewPoint(GameLayer *layer) const
 	float minX = 0.0f, maxX = 0.0f, minY = 0.0f, maxY = 0.0f;
 	GameLayer::computeCameraBounds(layer, minX, maxX, minY, maxY);
 	float x = clampf(playerPoint.x, minX, maxX);
-	float y = clampf(playerPoint.y, minY, maxY);
+	// Vertically the camera stays on the ground lane (bottom of the map) like the original game;
+	// only a manual drag (pan offset) moves it up. Following the hero's Y made the lane bottom drop
+	// off screen on 448-480 px maps whenever the hero walked high or was knocked into the air.
+	float panY = layer->ougisChar ? 0.0f : layer->_cameraPanOffset.y;
+	float y = clampf(minY + panY, minY, maxY);
 	layer->setPosition(Vec2(winSize.width * 0.5f - x, winSize.height * 0.5f - y));
 }
 
@@ -668,7 +672,9 @@ static Touch *findPanTouch(CCSet *pTouches, int panTouchId)
 		if (t && t->getID() == panTouchId)
 			return t;
 	}
-	return pTouches->count() == 1 ? static_cast<Touch *>(pTouches->anyObject()) : nullptr;
+	// Only the finger that started the pan may move or end it (a second finger lifting or moving
+	// alone must not end the pan or make the camera jump).
+	return nullptr;
 }
 
 void GameLayer::updateViewPoint(float dt)
@@ -754,10 +760,11 @@ void GameLayer::ccTouchesMoved(CCSet *pTouches, CCEvent *pEvent)
 	float minX = 0.0f, maxX = 0.0f, minY = 0.0f, maxY = 0.0f;
 	computeCameraBounds(this, minX, maxX, minY, maxY);
 
-	Vec2 target = basePos + _cameraPanOffset - delta * 1.25f;
+	// X pans around the followed hero; Y pans up from the ground-lane view (see updateViewPoint).
+	Vec2 target = Vec2(basePos.x, minY) + _cameraPanOffset - delta * 1.25f;
 	target.x = clampf(target.x, minX, maxX);
 	target.y = clampf(target.y, minY, maxY);
-	_cameraPanOffset = target - basePos;
+	_cameraPanOffset = target - Vec2(basePos.x, minY);
 }
 
 void GameLayer::ccTouchesEnded(CCSet *pTouches, CCEvent *pEvent)
@@ -996,6 +1003,15 @@ void GameLayer::setAutoMode(bool enabled)
 
 	if (_hudLayer)
 		_hudLayer->updateAutoButtonState(_isAutoMode, changed);
+}
+
+void GameLayer::reapplyAutoMode(CharacterBase *unit)
+{
+	if (!_isAutoMode || !unit || unit != currentPlayer || unit->getState() == State::DEAD)
+		return;
+	unit->_isAI = true;
+	unit->unschedule(schedule_selector(CharacterBase::setAI));
+	unit->doAI();
 }
 
 void GameLayer::toggleAutoMode()
@@ -1259,7 +1275,7 @@ void GameLayer::setOugis(CharacterBase *sender)
 		updateViewPoint(0.01f);
 
 		blend = LayerColor::create(ccc4(0, 0, 0, 200), winSize.width, winSize.height);
-		blend->setPosition(Vec2(-getPositionX(), 0));
+		blend->setPosition(Vec2(-getPositionX(), -getPositionY()));
 		addChild(blend, 1000);
 		sender->setZOrder(2000);
 

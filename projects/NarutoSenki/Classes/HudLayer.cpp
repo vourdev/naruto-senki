@@ -849,6 +849,12 @@ void HudLayer::setReport(const string &slayer, const string &dead, uint32_t kill
 			addChild(banner, 500);
 			banner->playNotification(std::bind(&HudLayer::setReportCache, this));
 		}
+		else
+		{
+			// The queue only advances from the banner's end callback: without a banner, advance it
+			// on the next frame so later kill reports are not blocked forever.
+			runAction(CallFunc::create(std::bind(&HudLayer::setReportCache, this)));
+		}
 	}
 
 	_reportListArray.push_back({
@@ -881,6 +887,10 @@ void HudLayer::setReportCache()
 		{
 			addChild(banner, 500);
 			banner->playNotification(std::bind(&HudLayer::setReportCache, this));
+		}
+		else
+		{
+			runAction(CallFunc::create(std::bind(&HudLayer::setReportCache, this)));
 		}
 
 		if (data.dead != kRoleTower)

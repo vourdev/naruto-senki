@@ -179,6 +179,7 @@ class Ino : public Hero
 					hero->_isAI = false;
 					hero->unschedule(schedule_selector(Ino::setAI));
 					getGameLayer()->getHudLayer()->_isAllButtonLocked = false;
+					getGameLayer()->reapplyAutoMode(hero);
 				}
 				if (isPlayer())
 				{
@@ -219,6 +220,7 @@ class Ino : public Hero
 					hero->unschedule(schedule_selector(Ino::setAI));
 					hero->_isAI = false;
 					getGameLayer()->getHudLayer()->_isAllButtonLocked = false;
+					getGameLayer()->reapplyAutoMode(hero);
 				}
 				if (isPlayer())
 				{

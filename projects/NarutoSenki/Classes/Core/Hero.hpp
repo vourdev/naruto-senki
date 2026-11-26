@@ -506,6 +506,10 @@ public:
 				{
 					doAI();
 				}
+				else
+				{
+					getGameLayer()->reapplyAutoMode(this);
+				}
 				getGameLayer()->getHudLayer()->status_hpbar->setOpacity(255);
 				getGameLayer()->setHPLose(getHpPercent());
 			}

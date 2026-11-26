@@ -51,6 +51,7 @@ public:
 		static const std::unordered_map<std::string, const char *> kDisplayNames = {
 			// Page 1: Konoha
 			{"Naruto", "UZUMAKI NARUTO"},
+			{"NarutoKuramaLink", "UZUMAKI NARUTO"}, // same label as lua/class/HeroDisplayConfig.lua
 			{"Sakura", "HARUNO SAKURA"},
 			{"Sai", "SAI"},
 			{"Kakashi", "HATAKE KAKASHI"},

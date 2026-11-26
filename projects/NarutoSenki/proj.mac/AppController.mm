@@ -32,7 +32,7 @@ static AppDelegate s_sharedApplication;
 
 	[window setContentView:glView];
 	[window becomeFirstResponder];
-	[window setTitle:@"Naruto Senki"];
+	[window setTitle:@"火影战记"];
 	[window makeKeyAndOrderFront:self];
 	[window center];
 	[window setAcceptsMouseMovedEvents:YES];

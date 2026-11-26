@@ -228,6 +228,7 @@ public:
 				hudLayer->status_hpbar->setOpacity(255);
 				hudLayer->status_expbar->setOpacity(255);
 				hudLayer->setHPLose(newChar->getHpPercent());
+				gameLayer->reapplyAutoMode(newChar);
 			}
 			else if (newChar->isCom())
 			{

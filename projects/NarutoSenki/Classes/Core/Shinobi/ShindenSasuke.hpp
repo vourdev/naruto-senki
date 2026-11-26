@@ -16,8 +16,12 @@ class ShindenSasuke : public Sasuke
 
 	void changeAction() override
 	{
-		if (_skillChangeBuffValue == 18)
+		// Re-casting ougi 2 while already in Susanoo only refreshes the duration (setBuff
+		// reschedules resumeAction): applying the stats twice saved the Susanoo attack as the
+		// "original" normal attack and stacked +5000 DEF for the rest of the match.
+		if (_skillChangeBuffValue == 18 && !_inSusanoo)
 		{
+			_inSusanoo = true;
 			setIdleAction(createAnimation(skillSPC4Array, 5, true, false));
 			setWalkAction(createAnimation(skillSPC3Array, 10, true, false));
 			setNAttackAction(createAnimation(skillSPC2Array, 10, false, true));
@@ -121,17 +125,10 @@ private:
 		_nAttackRangeX = 10;
 		_nAttackRangeY = 16;
 
-		removeBuffEffect("all");
-
-		if (hasMonsterArrayAny())
-		{
-			for (auto mo : _monsterArray)
-			{
-				CCNotificationCenter::sharedNotificationCenter()->removeAllObservers(mo);
-				mo->removeFromParent();
-			}
-			_monsterArray.clear();
-		}
+		// Only the Susanoo's own visuals: other buffs (heal/skill) and skill effects cast during
+		// the transform keep running and end through their own logic.
+		removeBuffEffect("sBuff");
+		removeAllMonAndCleanup("ShindenSusano");
 
 		if (_hpBar)
 		{
@@ -141,5 +138,6 @@ private:
 		}
 
 		_skillChangeBuffValue = 0;
+		_inSusanoo = false;
 	}
 };
