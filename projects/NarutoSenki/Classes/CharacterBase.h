@@ -807,10 +807,20 @@ protected:
 	bool needBackToDefendTower(bool isNeedBack = true) {
 		auto *gl = getGameLayer();
 		bool urgentLastTower = gl && gl->isLastTowerUnderAttack(getGroup());
-		if ((urgentLastTower || (isBaseDanger && checkBase())) && !_isControlled && isNeedBack)
+		bool baseInvaded = isBaseDanger && checkBase();
+		if ((urgentLastTower || baseInvaded) && !_isControlled && isNeedBack)
 		{
 			bool needBack = false;
-			if (isAkatsukiGroup())
+			float towerX = (urgentLastTower && !baseInvaded) ? gl->getFrontTowerX(getGroup()) : -1;
+			if (towerX >= 0)
+			{
+				// Defend at the last tower, not at the fountain line behind it: only come back when
+				// pushed too far ahead of it, otherwise stay and fight the attackers there.
+				constexpr float kDefendLeash = 160;
+				needBack = isAkatsukiGroup() ? getPositionX() < towerX - kDefendLeash
+											 : getPositionX() > towerX + kDefendLeash;
+			}
+			else if (isAkatsukiGroup())
 			{
 				if (getPositionX() < 85 * 32)
 					needBack = true;

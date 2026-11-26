@@ -3981,7 +3981,7 @@ void CharacterBase::setTrap(const string &trapName)
 			{
 				if (z == 0)
 				{
-					auto trap = Bullet::create();
+					auto trap = BulletProvider::create(trapName);
 					trap->_master = this;
 					trap->setID(trapName, Role::Mon, _group);
 					trap->setAnchorPoint(Vec2(0.5, 0));
@@ -3995,7 +3995,7 @@ void CharacterBase::setTrap(const string &trapName)
 				{
 					for (int i = 0; i < 3; i++)
 					{
-						auto trap = Bullet::create();
+						auto trap = BulletProvider::create(trapName);
 						trap->_master = this;
 						trap->setID(trapName, Role::Mon, _group);
 						trap->setAnchorPoint(Vec2(0.5, 0));
@@ -4008,7 +4008,7 @@ void CharacterBase::setTrap(const string &trapName)
 				}
 				else if (z == 2)
 				{
-					auto trap = Bullet::create();
+					auto trap = BulletProvider::create(trapName);
 					trap->_master = this;
 					trap->setID(trapName, Role::Mon, _group);
 					trap->setAnchorPoint(Vec2(0.5, 0));
@@ -4028,7 +4028,7 @@ void CharacterBase::setTrap(const string &trapName)
 				{
 					for (int i = 0; i < 3; i++)
 					{
-						auto trap = Bullet::create();
+						auto trap = BulletProvider::create(trapName);
 						trap->_master = this;
 						trap->setID(trapName, Role::Mon, _group);
 						trap->setPosition(Vec2(getPositionX() + (_isFlipped ? -112 : 112), getPositionY() + (48 - i * 24)));
@@ -4042,7 +4042,7 @@ void CharacterBase::setTrap(const string &trapName)
 				{
 					for (int i = 0; i < 2; i++)
 					{
-						auto trap = Bullet::create();
+						auto trap = BulletProvider::create(trapName);
 						trap->_master = this;
 						trap->setID(trapName, Role::Mon, _group);
 						trap->setPosition(Vec2(getPositionX() + (_isFlipped ? -80 : 80), getPositionY() + (32 - i * 24)));
@@ -4054,7 +4054,7 @@ void CharacterBase::setTrap(const string &trapName)
 				}
 				else
 				{
-					auto trap = Bullet::create();
+					auto trap = BulletProvider::create(trapName);
 					trap->_master = this;
 					trap->setID(trapName, Role::Mon, _group);
 					trap->setPosition(Vec2(getPositionX() + (_isFlipped ? -48 : 48), getPositionY() + 22));

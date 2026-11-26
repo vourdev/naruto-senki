@@ -881,6 +881,21 @@ bool GameLayer::isLastTowerUnderAttack(Group group) const
 	return std::chrono::duration<float>(std::chrono::steady_clock::now() - last).count() <= 3.0f;
 }
 
+float GameLayer::getFrontTowerX(Group group) const
+{
+	float x = -1;
+	for (auto tower : _TowerArray)
+	{
+		if (tower->getGroup() != group || tower->getState() == State::DEAD)
+			continue;
+		float tx = tower->getPositionX();
+		// Konoha pushes right, Akatsuki pushes left: the front tower is the one nearest the enemy.
+		if (x < 0 || (group == Group::Konoha ? tx > x : tx < x))
+			x = tx;
+	}
+	return x;
+}
+
 void GameLayer::checkTower()
 {
 	auto handler = getGameModeHandler();
