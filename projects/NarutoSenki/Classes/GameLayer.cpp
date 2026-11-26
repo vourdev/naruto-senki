@@ -620,6 +620,16 @@ void GameLayer::initTower()
 		_TowerArray.push_back(tower);
 		i++;
 	}
+
+	_konohaTowerCount = 0;
+	_akatsukiTowerCount = 0;
+	for (auto tower : _TowerArray)
+	{
+		if (tower->isKonohaGroup())
+			_konohaTowerCount++;
+		else
+			_akatsukiTowerCount++;
+	}
 }
 
 void GameLayer::initEffects()
@@ -814,28 +824,61 @@ void GameLayer::setCoin(const char *value)
 
 void GameLayer::removeOugisMark(int type)
 {
-	if (type == 1)
+	ActionButton *btn = (type == 1) ? _hudLayer->skill4Button : _hudLayer->skill5Button;
+	if (!btn)
+		return;
+
+	if (btn->lockLabel1)
 	{
-		if (_hudLayer->skill4Button)
-		{
-			if (_hudLayer->skill4Button->lockLabel1)
-			{
-				_hudLayer->skill4Button->lockLabel1->removeFromParent();
-				_hudLayer->skill4Button->lockLabel1 = nullptr;
-			}
-		}
+		btn->lockLabel1->removeFromParent();
+		btn->lockLabel1 = nullptr;
+	}
+	if (btn->ougismarkSprite)
+	{
+		btn->ougismarkSprite->setVisible(false);
+		btn->ougismarkSprite->removeFromParentAndCleanup(true);
+		btn->ougismarkSprite = nullptr;
+	}
+	btn->_isMarkVisable = false;
+	if (!btn->clipper)
+	{
+		btn->setProgressMark();
+		btn->updateProgressMark();
+	}
+}
+
+bool GameLayer::hasTowersForGroup(Group group) const
+{
+	auto handler = getGameModeHandler();
+	if (!handler)
+		return false;
+	return group == Group::Konoha ? handler->enableKonohaTowers : handler->enableAkatsukiTowers;
+}
+
+void GameLayer::recordTowerDamage(Group group)
+{
+	auto now = std::chrono::steady_clock::now();
+	if (group == Group::Konoha)
+	{
+		_lastKonohaTowerHit = now;
+		_hasKonohaTowerHit = true;
 	}
 	else
 	{
-		if (_hudLayer->skill5Button)
-		{
-			if (_hudLayer->skill5Button->lockLabel1)
-			{
-				_hudLayer->skill5Button->lockLabel1->removeFromParent();
-				_hudLayer->skill5Button->lockLabel1 = nullptr;
-			}
-		}
+		_lastAkatsukiTowerHit = now;
+		_hasAkatsukiTowerHit = true;
 	}
+}
+
+bool GameLayer::isLastTowerUnderAttack(Group group) const
+{
+	if (!hasTowersForGroup(group) || getTowerCount(group) != 1)
+		return false;
+	bool hasHit = (group == Group::Konoha) ? _hasKonohaTowerHit : _hasAkatsukiTowerHit;
+	if (!hasHit)
+		return false;
+	auto last = (group == Group::Konoha) ? _lastKonohaTowerHit : _lastAkatsukiTowerHit;
+	return std::chrono::duration<float>(std::chrono::steady_clock::now() - last).count() <= 3.0f;
 }
 
 void GameLayer::checkTower()
@@ -854,6 +897,9 @@ void GameLayer::checkTower()
 		else
 			akatsukiTowerCount++;
 	}
+
+	_konohaTowerCount = konohaTowerCount;
+	_akatsukiTowerCount = akatsukiTowerCount;
 
 	if (konohaTowerCount == 2)
 	{
@@ -885,21 +931,13 @@ void GameLayer::checkTower()
 		if (hero->isKonohaGroup())
 		{
 			hero->battleCondiction = konohaTowerCount - akatsukiTowerCount;
-			if (konohaTowerCount == 1)
-			{
-				hero->isBaseDanger = true;
-			}
+			hero->isBaseDanger = (konohaTowerCount == 1);
 		}
 		else
 		{
 			hero->battleCondiction = akatsukiTowerCount - konohaTowerCount;
-			if (_isHardCoreGame)
-			{
-				if (akatsukiTowerCount == 1)
-				{
-					hero->isBaseDanger = true;
-				}
-			}
+			// Match Konoha behavior in all tower modes rather than gating Akatsuki base defense on HardCore.
+			hero->isBaseDanger = (akatsukiTowerCount == 1);
 		}
 	}
 
@@ -1242,7 +1280,8 @@ void GameLayer::setOugis(CharacterBase *sender)
 		sender->setZOrder(2000);
 
 		string ougisName = ougisChar->getName();
-		if (ougisChar->getName() == HeroEnum::Guy && ougisChar->_skillChangeBuffValue == 17)
+		if (ougisChar->getName() == HeroEnum::Guy &&
+			(ougisChar->_skillChangeBuffValue == 17 || ougisChar->getState() == State::O2ATTACK))
 		{
 			ougisName = "MG";
 		}

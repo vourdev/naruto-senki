@@ -2,6 +2,67 @@
 #include "Defines.h"
 #include "HudLayer.h"
 #include "LoadLayer.h"
+#include <unordered_map>
+
+string Monster::peekBehaviour(const string &monFile)
+{
+	static std::unordered_map<string, string> cache;
+	auto it = cache.find(monFile);
+	if (it != cache.end())
+		return it->second;
+
+	string behaviour = monFile;
+	auto filePath = format("Unit/Mon/{}.xml", monFile);
+	unsigned long nSize = 0;
+	const char *pXmlBuffer = reinterpret_cast<const char *>(FileUtils::sharedFileUtils()->getFileData(filePath.c_str(), "r", &nSize));
+	if (pXmlBuffer)
+	{
+		tinyxml2::XMLDocument doc;
+		auto err = doc.Parse(pXmlBuffer, nSize);
+		delete[] pXmlBuffer;
+		if (!err)
+		{
+			if (auto *root = doc.RootElement())
+			{
+				if (auto *firstAction = root->FirstChildElement("action"))
+				{
+					if (auto *dataEle = firstAction->FirstChildElement("data"))
+					{
+						for (auto *p = dataEle->FirstChildElement(); p; p = p->NextSiblingElement())
+						{
+							if (auto *attr = p->FirstAttribute())
+							{
+								if (is_same(attr->Value(), "behaviour"))
+								{
+									const char *txt = p->GetText();
+									if (txt && txt[0] != '\0')
+										behaviour = txt;
+									break;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	cache[monFile] = behaviour;
+	return behaviour;
+}
+
+void Monster::onSpawn(CharacterBase *caster)
+{
+	caster->addMonEntry(this);
+	doAI();
+	getGameLayer()->addChild(this, -getPositionY());
+}
+
+bool Monster::shouldReturnAfterNAttack()
+{
+	return getName() != SkillEnum::FutonSRK &&
+		   getName() != SkillEnum::FutonSRK2 &&
+		   getName() != SkillEnum::Kubi;
+}
 
 Monster::Monster()
 {
@@ -99,18 +160,7 @@ void Monster::initAction()
 	setWalkAction(createAnimation(walkArray, 10, true, false));
 	setDeadAction(createAnimation(deadArray, 10, false, false));
 
-	if (getName() == SkillEnum::Kage ||
-		getName() == SkillEnum::KageHand ||
-		getName() == SkillEnum::FutonSRK ||
-		getName() == SkillEnum::FutonSRK2 ||
-		getName() == SkillEnum::Kubi)
-	{
-		setNAttackAction(createAnimation(nattackArray, 10, false, false));
-	}
-	else
-	{
-		setNAttackAction(createAnimation(nattackArray, 10, false, true));
-	}
+	setNAttackAction(createAnimation(nattackArray, 10, false, shouldReturnAfterNAttack()));
 }
 
 void Monster::setHPbar()
@@ -173,40 +223,8 @@ void Monster::changeHPbar()
 void Monster::setAI(float dt)
 {
 	auto charName = getName();
-	if (charName == SkillEnum::Kage)
-	{
-		for (auto hero : getGameLayer()->_CharacterArray)
-		{
-			if (getGroup() != hero->getGroup() &&
-				hero->getState() != State::DEAD &&
-				hero->getState() != State::O2ATTACK &&
-				!hero->_isInvincible &&
-				!hero->_isArmored &&
-				hero->_isVisable)
-			{
-				Vec2 sp = hero->getPosition() - getPosition();
-				float distanceY = hero->_originY ? abs(getPositionY() - hero->_originY) : abs(sp.y);
-				float distanceX = _isFlipped ? hero->getPositionX() - getPositionX() + getContentSize().width : hero->getPositionX() - getPositionX() - getContentSize().width;
-				if (abs(distanceX) < 32 && distanceY < 48)
-				{
-					// if (_monsterArray.empty())
-					// {
-					setMon(SkillEnum::KageHand);
-					unschedule(schedule_selector(CharacterBase::setAI));
-					// }
-					return; // Need to return because _monsterArray is always empty
-				}
-			}
-		}
-		return;
-	}
-	else if (charName == SkillEnum::Mouse)
-	{
-		if (notFindHero(0))
-			_mainTarget = nullptr;
-	}
-	else if (charName == SkillEnum::Spider ||
-			 charName == SkillEnum::ClayBird)
+	if (charName == SkillEnum::Spider ||
+		charName == SkillEnum::ClayBird)
 	{
 		if (notFindHero(0))
 		{
@@ -289,11 +307,7 @@ void Monster::setAI(float dt)
 			{
 				changeSide(sp);
 				attack(NAttack);
-
-				if (charName != SummonEnum::SmallSlug)
-				{
-					unschedule(schedule_selector(CharacterBase::setAI));
-				}
+				unschedule(schedule_selector(CharacterBase::setAI));
 			}
 		}
 	}
@@ -325,47 +339,10 @@ void Monster::dealloc()
 		runAction(seq);
 		return;
 	}
-	if (getName() == SkillEnum::HiraishinMark)
-	{
-		_master->_isCanSkill1 = false;
-		_master->setActionResume();
-		_master->scheduleOnce(schedule_selector(CharacterBase::enableSkill1), _sAttackCD1);
 
-		if (_master->isPlayer())
-		{
-			auto frame = getSpriteFrame("Minato_skill1.png");
-			getGameLayer()->getHudLayer()->skill1Button->setDisplayFrame(frame);
-			getGameLayer()->getHudLayer()->skill1Button->_clickNum++;
-			getGameLayer()->clearDoubleClick();
-		}
-
-		_master->removeAllMonAndCleanup(SkillEnum::HiraishinMark);
-
-		return;
-	}
-
-	if (getName() == SummonEnum::SmallSlug)
-	{
-		if (_secmaster)
-			_secmaster->removeMon(this);
-	}
-	else
-	{
-		if (_master)
-			_master->removeMon(this);
-	}
-
-	if (getName() == SkillEnum::KageHand || getName() == SkillEnum::Kage)
-	{
-		auto call = CallFunc::create(std::bind(&Monster::setResume, this));
-		auto call2 = CallFunc::create(std::bind(&Monster::removeFromParent, this));
-		auto seq = newSequence(getDeadAction(), call, call2);
-		runAction(seq);
-	}
-	else
-	{
-		removeFromParent();
-	}
+	if (_master)
+		_master->removeMon(this);
+	removeFromParent();
 }
 
 void Monster::setDirectMove(int length, float delay, bool isReverse)

@@ -1,7 +1,7 @@
 #include "KTools.h"
-#include <set>
 #include "MyUtils/CMD5Checksum.h"
 #include "Utils/Cocos2dxHelper.hpp"
+#include <unordered_set>
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
 #include "../../../cocos2dx/platform/android/jni/JniHelper.h"
 #endif
@@ -186,64 +186,59 @@ void KTools::initTableInDB()
 		}
 	}
 
-	bool isExisted_ = false;
-
-	sql = "select count(*) from  CharRecord";
-	sqlite3_exec(pDB, sql.c_str(), isExisted, &isExisted_, &errorMsg);
-
-	// Heroes that already have a record. The table used to be filled only once (fresh install),
-	// so heroes added in later versions had no row and their wins/best time were never saved.
-	std::set<string> recorded;
-	if (isExisted_)
+	std::unordered_set<string> existingHeroes;
+	char **namesResult = nullptr;
+	int row = 0;
+	int col = 0;
+	if (sqlite3_get_table(pDB, "select name from CharRecord", &namesResult, &row, &col, &errorMsg) == SQLITE_OK && namesResult)
 	{
-		char **rows = nullptr;
-		int rowCount = 0, colCount = 0;
-		if (sqlite3_get_table(pDB, "select name from CharRecord", &rows, &rowCount, &colCount, nullptr) == SQLITE_OK && rows)
+		for (int r = 1; r <= row; ++r)
 		{
-			for (int r = 1; r <= rowCount; ++r) // row 0 holds the column name
+			if (namesResult[r])
 			{
-				if (!rows[r])
-					continue;
-				string stored = rows[r];
-				if (stored.empty())
-					continue;
-				decode(stored);
-				recorded.insert(stored);
+				string decoded = namesResult[r];
+				decode(decoded);
+				existingHeroes.insert(decoded);
 			}
-			sqlite3_free_table(rows);
 		}
+		sqlite3_free_table(namesResult);
+	}
+	if (errorMsg)
+	{
+		sqlite3_free(errorMsg);
+		errorMsg = nullptr;
 	}
 
+	for (size_t i = 0; i < kHeroNum; i++)
 	{
-		for (size_t i = 0; i < kHeroNum; i++)
+		if (existingHeroes.count(kHeroList[i]))
+			continue;
+
+		string name = kHeroList[i];
+		int key = rand() % 50 + 40;
+		encode(name, key);
+
+		string column1DB = "0";
+		key = rand() % 60 + 40;
+		encode(column1DB, key);
+
+		string column2DB = "0";
+		key = rand() % 60 + 40;
+		encode(column2DB, key);
+
+		string column3DB = "";
+		key = rand() % 60 + 40;
+		encode(column3DB, key);
+
+		sql = format("insert or ignore into CharRecord values('{}','{}','{}','{}')", name, column1DB, column2DB, column3DB);
+		sqlite3_exec(pDB, sql.c_str(), nullptr, nullptr, &errorMsg);
+
+		if (errorMsg != nullptr)
 		{
-			if (recorded.count(kHeroList[i]))
-				continue;
-			string name = kHeroList[i];
-			int key = rand() % 50 + 40;
-			encode(name, key);
-
-			string column1DB = "0";
-			key = rand() % 60 + 40;
-			encode(column1DB, key);
-
-			string column2DB = "0";
-			key = rand() % 60 + 40;
-			encode(column2DB, key);
-
-			string column3DB = "";
-			key = rand() % 60 + 40;
-			encode(column3DB, key);
-
-			sql = format("insert into  CharRecord values('{}','{}','{}','{}')", name, column1DB, column2DB, column3DB);
-			sqlite3_exec(pDB, sql.c_str(), nullptr, nullptr, &errorMsg);
-
-			if (errorMsg != nullptr)
-			{
-				CCLOG("exec sql %s failed with mgs: %s", sql.c_str(), errorMsg);
-				sqlite3_close(pDB);
-				return;
-			}
+			CCLOG("exec sql %s failed with mgs: %s", sql.c_str(), errorMsg);
+			sqlite3_free(errorMsg);
+			sqlite3_close(pDB);
+			return;
 		}
 	}
 
@@ -281,63 +276,9 @@ void KTools::initColumeInDB()
 	}
 }
 
-void KTools::prepareFileOGG(const string &listName, bool unload /* =false */)
+void KTools::prepareFileOGG(const string & /*listName*/, bool /*unload*/)
 {
-	if (!UserDefault::sharedUserDefault()->getBoolForKey("isPreload"))
-	{
-		return;
-	}
-
-	// MD5
-	const string md5Path = "Audio/list.xml";
-	bool isExisted = FileUtils::sharedFileUtils()->isFileExist(md5Path);
-	if (!isExisted)
-	{
-		return;
-	}
-
-	unsigned long nSize;
-	const char *pXmlBuffer = (const char *)FileUtils::sharedFileUtils()->getFileData(md5Path.c_str(), "r", &nSize);
-	if (!pXmlBuffer)
-		return;
-	tinyxml2::XMLDocument doc;
-	// getFileData does not NUL-terminate: always pass the size, or tinyxml2 reads past the buffer
-	auto err = doc.Parse(pXmlBuffer, nSize);
-	delete[] pXmlBuffer;
-
-	auto rootEle = doc.RootElement();
-	if (err || !rootEle)
-	{
-		Diagnostics::logXmlError(md5Path.c_str(), doc.ErrorLineNum(), tinyxml2::XMLDocument::ErrorIDToName(err));
-		return;
-	}
-	auto fileEle = rootEle->FirstChildElement();
-
-	while (fileEle)
-	{
-		auto attr = fileEle->FirstAttribute();
-		const char *rawSoundPath = fileEle->GetText();
-		if (attr && listName == attr->Value() && rawSoundPath)
-		{
-			string soundPath = rawSoundPath;
-			std::replace(soundPath.begin(), soundPath.end(), '\\', '/');
-			if (!FileUtils::sharedFileUtils()->isFileExist(soundPath))
-			{
-				fileEle = fileEle->NextSiblingElement();
-				continue;
-			}
-			if (!unload)
-			{
-				SimpleAudioEngine::sharedEngine()->preloadEffect(soundPath.c_str());
-			}
-			else if (unload)
-			{
-				SimpleAudioEngine::sharedEngine()->unloadEffect(soundPath.c_str());
-			}
-		}
-
-		fileEle = fileEle->NextSiblingElement();
-	}
+	// Sound preloading was removed; effects always lazy-load on demand.
 }
 
 sqlite3 *KTools::prepareTableInDB()

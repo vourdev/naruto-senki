@@ -33,8 +33,8 @@ ns.CharactersLayout = {
     'Ay',           'Mei',          'Onoki',        'Mifune',       'MadaraUchiha', 'Izuna',        'Shisui',       'Zabuza',
     -- Row 2: Jinchuriki (4-col) | Root & Special (4-col)
     'YugitoEdo',    'Yagura',       'Utakata',      'Fuu',          'Danzo',        'Fu',           'Torune',       'Anko',
-    -- Row 3: Sound Five
-    'Kimimaro',     'Jirobo',       'Kidomaru',     'Sakon&Ukon',   'Tayuya',       _None,          _None,          _None,
+    -- Row 3: Sound Five & Jinchuriki Han
+    'Kimimaro',     'Jirobo',       'Kidomaru',     'Sakon&Ukon',   'Tayuya',       'HanJinchuriki', _None,         _None,
 
     -- Page 4: Underrated / Rare Shinobi (15 + 9 '?')
     -- Row 1: Konoha Rare
@@ -85,6 +85,7 @@ ns.RosterPages = {
             { row = 1, col = 0, cols = 4, label = 'JINCHURIKI' },
             { row = 1, col = 4, cols = 4, label = 'ROOT' },
             { row = 2, col = 0, cols = 5, label = 'SOUND FIVE' },
+            { row = 2, col = 5, cols = 1, label = 'FIVE TAILS' },
         },
     },
     {

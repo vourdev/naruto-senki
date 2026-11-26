@@ -29,10 +29,11 @@ protected:
 		tryBuyGear(GearType::Gear06, GearType::Gear01, GearType::Gear02);
 
 		if (needBackToTowerToRestoreHP() ||
-			needBackToDefendTower())
+			needBackToDefendTower() ||
+			retreatIfAloneUnderEnemyTower())
 			return;
 
-		if (_mainTarget && _mainTarget->isNotFlog() && aiEngageHero())
+		if (_mainTarget && _mainTarget->isNotFlog() && !shouldAvoidEnemyTower(_mainTarget) && aiEngageHero())
 			return;
 
 		aiFarmLane();
@@ -117,6 +118,9 @@ protected:
 			return true;
 		}
 
+		if (tryFollowUpTarget(_mainTarget))
+			return true;
+
 		bool targetOpen = _mainTarget->getDEF() < 5000 && !_skillChangeBuffValue;
 
 		// buffs / summons first, from mid range (skip while a stance buff is already running)
@@ -165,7 +169,7 @@ protected:
 			changeSide(sp);
 			attack(OUGIS2);
 		}
-		else if (_isCanOugis1 && !_isControlled && targetOpen)
+		else if (_isCanOugis1 && !_isControlled && targetOpen && isTargetSafeForOugi(_mainTarget))
 		{
 			if (checkMove(32, 32))
 				return true;

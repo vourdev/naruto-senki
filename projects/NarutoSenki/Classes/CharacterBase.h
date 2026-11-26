@@ -134,6 +134,7 @@ public:
 	int					battleCondiction;
 	// True is only has one tower, false otherwise
 	bool				isBaseDanger;
+	int					_aiTowerLogTick = 0;
 
 
 	HPBar*				_hpBar;
@@ -512,6 +513,10 @@ protected:
 
 public:
 	bool hasTempAttackValue1() { return getTempAttackValue1() > 0; }
+	virtual float getAttackExtentHalfWidth() { return getContentSize().width / 2; }
+	void addMonEntry(CharacterBase *m) { _monsterArray.push_back(m); }
+	size_t getMonCount() const { return _monsterArray.size(); }
+	CharacterBase *getMonMaster() const { return _master; }
 	// UI
 	void updateHpBar();
 	void updateDataByLVOnly();
@@ -648,19 +653,16 @@ protected:
 				setGear(gear3);
 		}
 	}
-	void tryUseGear6() {
-		if (_isCanGear06)
-		{
-			if ((_state == State::FLOAT ||
-				 _state == State::AIRHURT ||
-				 _state == State::HURT ||
-				 _state == State::KNOCKDOWN) &&
-				getHpPercent() < 0.5 && !_isArmored && !_isInvincible)
-			{
-				useGear(GearType::Gear06);
-			}
-		}
-	}
+	void tryUseGear6();
+	int countNearbyEnemyHeroes(float radiusX = 180.0f);
+	bool isThreatenedByEnemyOugi(float radiusX = 240.0f);
+	bool hasAlliedFlogNearPoint(const Vec2 &pos, float radius = 180.0f);
+	bool isUnderEnemyTower(const Vec2 &pos, float rangeX = 140.0f, bool *outHasAlliedMinion = nullptr);
+	bool shouldAvoidEnemyTower(CharacterBase *target);
+	bool retreatIfAloneUnderEnemyTower();
+	static bool isTargetSafeForOugi(CharacterBase *target);
+	bool hasFollowUpOpportunity(CharacterBase *target);
+	bool tryFollowUpTarget(CharacterBase *target, float chaseRange = 260.0f);
 	bool isInBaseXRange(float konohaTiles, float akatsukiTiles)
 	{
 		auto layer = getGameLayer();
@@ -683,6 +685,27 @@ protected:
 			{
 				_aiHealState = AIHealState::Normal;
 				_isHealing = false;
+			}
+			return false;
+		}
+
+		// Urgent defense: when our last tower is actively under attack, stop healing/retreating
+		// regardless of current HP (and pop Ramen if critical) so bots defend the core immediately.
+		auto *gl = getGameLayer();
+		if (gl && gl->isLastTowerUnderAttack(getGroup()))
+		{
+			if (getHpPercent() < 0.25f && _isCanItem1 && getCoin() >= 50 && !_isArmored)
+				setItem(Item1);
+			if (_aiHealState != AIHealState::Normal)
+			{
+				CCLOG("[NARSEN_HEAL] %s (%s) %s -> Normal (last tower under attack) at x=%.0f hp=%u/%u",
+					  getName().c_str(), isKonohaGroup() ? "Konoha" : "Akatsuki",
+					  _aiHealState == AIHealState::Healing ? "Healing" : "Retreating",
+					  getPositionX(), getHP(), getMaxHP());
+				_aiHealState = AIHealState::Normal;
+				_isHealing = false;
+				if (_isCanGear00 && !_isArmored)
+					useGear(GearType::Gear00);
 			}
 			return false;
 		}
@@ -782,7 +805,9 @@ protected:
 		return false;
 	}
 	bool needBackToDefendTower(bool isNeedBack = true) {
-		if (isBaseDanger && checkBase() && !_isControlled && isNeedBack)
+		auto *gl = getGameLayer();
+		bool urgentLastTower = gl && gl->isLastTowerUnderAttack(getGroup());
+		if ((urgentLastTower || (isBaseDanger && checkBase())) && !_isControlled && isNeedBack)
 		{
 			bool needBack = false;
 			if (isAkatsukiGroup())

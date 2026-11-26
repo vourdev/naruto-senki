@@ -9,14 +9,17 @@ public:
 	Monster();
 	~Monster();
 
-	bool init();
-	void initAction();
-	void setID(const string &name, Role role, Group group);
-	void setHPbar();
-	void changeHPbar();
+	bool init() override;
+	virtual void initAction();
+	void setID(const string &name, Role role, Group group) override;
+	void setHPbar() override;
+	void changeHPbar() override;
 	void setDirectMove(int length, float delay, bool isReverse);
 	void setEaseIn(int length, float delay);
 	void setDirectMoveBy(int length, float delay);
+
+	virtual void onSpawn(CharacterBase *caster);
+	virtual bool hasCustomSpawn() const { return false; }
 
 	CREATE_FUNC(Monster);
 
@@ -25,14 +28,16 @@ public:
 	// (ObitoRikudouTuji) declares the original one in its Idle data:
 	//   <p type="behaviour">Tuji</p>     or   <p type="behaviour">Effect</p>
 	const string &getBehaviour() const { return _behaviour; }
+	static string peekBehaviour(const string &monFile);
 
 private:
 	string _behaviour;
 
 protected:
-	void dealloc();
-	void setAI(float dt);
+	void dealloc() override;
+	void setAI(float dt) override;
 	void setResume();
+	virtual bool shouldReturnAfterNAttack();
 };
 
 #include "Core/Tower/Tower.hpp"

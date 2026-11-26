@@ -87,6 +87,7 @@
 #include "Shinobi/Hagoromo.hpp"
 #include "Shinobi/Juzo.hpp"
 #include "Shinobi/Danzo.hpp"
+#include "Shinobi/HanJinchuriki.hpp"
 #include "Shinobi/Torune.hpp"
 #include "Shinobi/Tayuya.hpp"
 #include "Shinobi/Zetsu.hpp"
@@ -99,6 +100,8 @@
 // Guardian
 // Han, Roshi
 #include "Guardian/Guardian.hpp"
+#include "Guardian/Han.hpp"
+#include "Guardian/Roshi.hpp"
 
 // Jutsu
 
@@ -108,7 +111,6 @@
 #include "Kuchiyose/DogWall.hpp"
 #include "Kuchiyose/Karasu.hpp"
 #include "Kuchiyose/Kurama.hpp"
-#include "Kuchiyose/ShindenSusanoo.hpp"
 #include "Kuchiyose/Mask.hpp"
 #include "Kuchiyose/Parents.hpp"
 #include "Kuchiyose/Sanshouuo.hpp"
@@ -158,7 +160,6 @@ public:
 		is("Kisame") 						ptr = new Kisame();
 		is("Konan") 						ptr = new Konan();
 		is("Kurama") 						ptr = new Kurama();
-		is("ShindenSusanoo") 				ptr = new ShindenSusanoo();
 		else if (name == "Lee" || name == "RockLee") ptr = new Lee();
 		else if (name == "Guy") ptr = new Guy();
 		is("MaskFuton") 					ptr = new Mask();
@@ -190,7 +191,8 @@ public:
 		is("Tenten") 						ptr = new Tenten();
 		is("Tobirama") 						ptr = new Tobirama();
 		is("Tsunade") 						ptr = new Tsunade();
-		is_or("Roshi", "Han")				ptr = new Guardian();
+		is("Han")							ptr = new Han();
+		is("Roshi")							ptr = new Roshi();
 		is("Sasori") 						ptr = new Sasori();
 		is("Temari") 						ptr = new Temari();
 		is("Fuu") 							ptr = new Fuu();
@@ -245,6 +247,7 @@ public:
 		is("Ibiki")							ptr = new Ibiki();
 		else if (name == "MadaraUchiha" || name == "MadaraSixPaths" || name == "ETMadara") ptr = new MadaraUchiha();
 		is("Yagura") 						ptr = new Yagura();
+		is("HanJinchuriki") 				ptr = new HanJinchuriki();
 		is("ObitoUnmask") 					ptr = new ObitoUnmask();
 		is("ObitoRikudou") 					ptr = new ObitoUnmask(); // transform form of ObitoUnmask: same class
 		is("Toneri") 						ptr = new Toneri();

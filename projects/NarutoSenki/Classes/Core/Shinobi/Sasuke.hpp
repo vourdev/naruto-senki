@@ -1,6 +1,5 @@
 #pragma once
 #include "Hero.hpp"
-#include "Kuchiyose/ShindenSusanoo.hpp"
 
 class Sasuke : public Hero
 {
@@ -8,40 +7,38 @@ class Sasuke : public Hero
 	{
 		Hero::setID(name, role, group);
 
-		match_char_exp4(HeroEnum::Sasuke, setAIHandler(Sasuke::perform),
+		match_char_exp3(HeroEnum::Sasuke, setAIHandler(Sasuke::perform),
 						HeroEnum::ImmortalSasuke, setAIHandler(Sasuke::perform_SasukeImmortal),
-						HeroEnum::SasukeRinnegan, setAIHandler(Sasuke::perform_SasukeRinnegan),
-						HeroEnum::ShindenSasuke, setAIHandler(Sasuke::perform_ShindenSasuke));
-	}
-
-	// Legacy createClone fallback (ShindenSasuke ougi 2 now transforms into ShindenSusano form).
-	Hero *createClone(int cloneTime) override
-	{
-		return Hero::createClone(cloneTime);
+						HeroEnum::SasukeRinnegan, setAIHandler(Sasuke::perform_SasukeRinnegan));
 	}
 
 	void changeAction() override
 	{
-		match_char_exp4(HeroEnum::Sasuke, changeAction_Sasuke(),
+		match_char_exp3(HeroEnum::Sasuke, changeAction_Sasuke(),
 						HeroEnum::ImmortalSasuke, changeAction_SasukeImmortal(),
-						HeroEnum::SasukeRinnegan, changeAction_SasukeRinnegan(),
-						HeroEnum::ShindenSasuke, changeAction_ShindenSasuke());
+						HeroEnum::SasukeRinnegan, changeAction_SasukeRinnegan());
 	}
 
 	void resumeAction(float dt) override
 	{
-		match_char_exp4(HeroEnum::Sasuke, resumeAction_Sasuke(dt),
+		match_char_exp3(HeroEnum::Sasuke, resumeAction_Sasuke(dt),
 						HeroEnum::ImmortalSasuke, resumeAction_SasukeImmortal(dt),
-						HeroEnum::SasukeRinnegan, resumeAction_SasukeRinnegan(dt),
-						HeroEnum::ShindenSasuke, resumeAction_ShindenSasuke(dt));
+						HeroEnum::SasukeRinnegan, resumeAction_SasukeRinnegan(dt));
 	}
 
 	void setActionResume() override
 	{
-		match_char_exp4(HeroEnum::Sasuke, setActionResume_Sasuke(),
+		match_char_exp3(HeroEnum::Sasuke, setActionResume_Sasuke(),
 						HeroEnum::ImmortalSasuke, setActionResume_SasukeImmortal(),
-						HeroEnum::SasukeRinnegan, setActionResume_SasukeRinnegan(),
-						HeroEnum::ShindenSasuke, setActionResume_ShindenSasuke());
+						HeroEnum::SasukeRinnegan, setActionResume_SasukeRinnegan());
+	}
+
+protected:
+	float getAttackExtentHalfWidth() override
+	{
+		if (getName() == HeroEnum::SasukeRinnegan && _state == State::NATTACK)
+			return 22.0f;
+		return Hero::getAttackExtentHalfWidth();
 	}
 
 	void attack(ABType type) override
@@ -75,11 +72,15 @@ class Sasuke : public Hero
 		tryBuyGear(GearType::Gear06, GearType::Gear01, GearType::Gear02);
 
 		if (needBackToTowerToRestoreHP() ||
-			needBackToDefendTower())
+			needBackToDefendTower() ||
+			retreatIfAloneUnderEnemyTower())
 			return;
 
-		if (_mainTarget && _mainTarget->isNotFlog())
+		if (_mainTarget && _mainTarget->isNotFlog() && !shouldAvoidEnemyTower(_mainTarget))
 		{
+			if (tryFollowUpTarget(_mainTarget))
+				return;
+
 			Vec2 moveDirection;
 			Vec2 sp = getDistanceToTarget();
 
@@ -325,11 +326,15 @@ class Sasuke : public Hero
 		tryBuyGear(GearType::Gear06, GearType::Gear01, GearType::Gear02);
 
 		if (needBackToTowerToRestoreHP() ||
-			needBackToDefendTower())
+			needBackToDefendTower() ||
+			retreatIfAloneUnderEnemyTower())
 			return;
 
-		if (_mainTarget && _mainTarget->isNotFlog())
+		if (_mainTarget && _mainTarget->isNotFlog() && !shouldAvoidEnemyTower(_mainTarget))
 		{
+			if (tryFollowUpTarget(_mainTarget))
+				return;
+
 			Vec2 moveDirection;
 			Vec2 sp = getDistanceToTarget();
 
@@ -603,137 +608,8 @@ class Sasuke : public Hero
 		}
 	}
 
-	// ShindenSasuke Susanoo transformation (12 s, full-body sprite swap + ImmortalSasuke defense parity + tBuff VFX)
-	inline void changeAction_ShindenSasuke()
-	{
-		// Re-casting ougi 2 while already in Susanoo only refreshes the duration (setBuff
-		// reschedules resumeAction): applying the stats twice saved the Susanoo attack as the
-		// "original" normal attack and stacked +5000 DEF for the rest of the match.
-		if (_skillChangeBuffValue == 18 && !_inSusanoo)
-		{
-			_inSusanoo = true;
-			setIdleAction(createAnimation(skillSPC4Array, 5, true, false));
-			setWalkAction(createAnimation(skillSPC3Array, 10, true, false));
-			setNAttackAction(createAnimation(skillSPC2Array, 10, false, true));
-			setWalkSpeed(128);
-			_originSpeed = 128;
-
-			setTempAttackValue1(getNAttackValue());
-			setNAttackValue(getSpcAttackValue2() ? getSpcAttackValue2() : 1540);
-
-			_nAttackRangeX = 180;
-			_nAttackRangeY = 64;
-
-			// Keep _isVisable = true and hitbox active so incoming attacks still process damage & reduction.
-			_defense += 5000;
-			_isArmored = true;
-			_isOnlySkillLocked = true;
-
-			lockOugisButtons();
-			setBuffEffect("tBuff");
-
-			if (_hpBar)
-				_hpBar->setVisible(false);
-		}
-	}
-
-	inline void cleanupSusanooState_ShindenSasuke()
-	{
-		setIdleAction(createAnimation(idleArray, 5, true, false));
-		setWalkAction(createAnimation(walkArray, 10, true, false));
-		setNAttackAction(createAnimation(nattackArray, 10, false, true));
-
-		_isOnlySkillLocked = false;
-		unlockOugisButtons();
-
-		setWalkSpeed(224);
-		_originSpeed = 224;
-		if (hasTempAttackValue1())
-		{
-			setNAttackValue(getTempAttackValue1());
-			setTempAttackValue1(0);
-		}
-		resetDefenseValue(5000);
-		_isArmored = false;
-
-		_nAttackRangeX = 10;
-		_nAttackRangeY = 16;
-
-		// Only the Susanoo's own visuals: other buffs (heal/skill) and skill effects cast during
-		// the transform keep running and end through their own logic.
-		removeBuffEffect("sBuff");
-		removeAllMonAndCleanup("ShindenSusano");
-
-		if (_hpBar)
-		{
-			_hpBar->setVisible(true);
-			updateHpBar();
-			updateHpBarPosition(0);
-		}
-
-		_skillChangeBuffValue = 0;
-		_inSusanoo = false;
-	}
-
-	inline void resumeAction_ShindenSasuke(float dt)
-	{
-		if (_skillChangeBuffValue == 18)
-		{
-			cleanupSusanooState_ShindenSasuke();
-
-			if (_state != State::DEAD)
-			{
-				setSkillEffect("smk2");
-				setSkillEffect("pscreen");
-				setSound("Audio/Effect/break_sound.ogg");
-
-				CharacterBase::resumeAction(dt);
-				if (_state != State::DEAD)
-				{
-					_state = State::WALK;
-					idle();
-				}
-				return;
-			}
-		}
-		CharacterBase::resumeAction(dt);
-	}
-
-	inline void setActionResume_ShindenSasuke()
-	{
-		if (_skillChangeBuffValue == 18)
-		{
-			unschedule(schedule_selector(CharacterBase::resumeAction));
-			cleanupSusanooState_ShindenSasuke();
-		}
-	}
-
+protected:
 	// Sasuke Rinnegan
-
-	// Plays like SasukeRinnegan (Chidori Teleport, Katon, Amaterasu, Chibaku), with ougi 2 Susanoo
-	// transform only cast with an enemy hero within reach (and never while already in Susanoo).
-	void perform_ShindenSasuke()
-	{
-		_mainTarget = nullptr;
-		findHeroHalf();
-		bool canSummon = _isCanOugis2;
-		if (canSummon && !_isArmored && _mainTarget && _mainTarget->isNotFlog() && isFreeState() && !_isControlled &&
-			getGameLayer()->_isOugis2Game)
-		{
-			Vec2 sp = getDistanceToTarget();
-			if (abs(sp.x) < 300 && abs(sp.y) < 64)
-			{
-				changeSide(sp);
-				attack(OUGIS2);
-				return;
-			}
-		}
-		_isCanOugis2 = false; // keep ougi 2 for when a hero is in reach
-		perform_SasukeRinnegan();
-		if (canSummon && !_isCanOugis2)
-			_isCanOugis2 = true;
-	}
-
 	void perform_SasukeRinnegan()
 	{
 		_mainTarget = nullptr;
@@ -743,11 +619,15 @@ class Sasuke : public Hero
 		tryBuyGear(GearType::Gear06, GearType::Gear01, GearType::Gear02);
 
 		if (needBackToTowerToRestoreHP() ||
-			needBackToDefendTower())
+			needBackToDefendTower() ||
+			retreatIfAloneUnderEnemyTower())
 			return;
 
-		if (_mainTarget && _mainTarget->isNotFlog())
+		if (_mainTarget && _mainTarget->isNotFlog() && !shouldAvoidEnemyTower(_mainTarget))
 		{
+			if (tryFollowUpTarget(_mainTarget))
+				return;
+
 			Vec2 moveDirection;
 			Vec2 sp = getDistanceToTarget();
 
@@ -876,7 +756,9 @@ class Sasuke : public Hero
 		}
 	}
 
+protected:
+	bool _inSusanoo = false; // ShindenSasuke ougi 2 transform active
+
 private:
 	string _originNAttackType;
-	bool _inSusanoo = false; // ShindenSasuke ougi 2 transform active
 };

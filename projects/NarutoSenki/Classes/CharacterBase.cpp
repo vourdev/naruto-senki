@@ -1,5 +1,7 @@
 #include "CharacterBase.h"
 #include "Core/Provider.hpp"
+#include "Core/Mon/MonProvider.hpp"
+#include "Core/Projectile/BulletProvider.hpp"
 #include "HudLayer.h"
 #include "GameLayer.h"
 #include "GameMode/GameModeImpl.h"
@@ -303,11 +305,7 @@ void CharacterBase::update(float dt)
 			bool expired = false;
 			if (it->timed)
 			{
-				const int prevSec = static_cast<int>(ceilf(MAX(0.0f, it->remaining)));
 				it->remaining -= dt;
-				const int nextSec = static_cast<int>(ceilf(MAX(0.0f, it->remaining)));
-				if (prevSec != nextSec)
-					hudNeedsRefresh = true;
 				if (it->remaining <= 0.0f)
 					expired = true;
 			}
@@ -473,7 +471,7 @@ void CharacterBase::acceptAttack(Ref *object)
 				bool isHitX = false;
 				float distanceX = (attacker->getPosition() - getPosition()).x;
 
-				float atkRangeX = attacker->_attackRangeX + attacker->getContentSize().width / 2 + getContentSize().width / 2;
+				float atkRangeX = attacker->_attackRangeX + attacker->getAttackExtentHalfWidth() + getContentSize().width / 2;
 
 				if (!attacker->_isFlipped && distanceX < 0 && -distanceX < atkRangeX)
 				{
@@ -578,7 +576,7 @@ void CharacterBase::acceptAttack(Ref *object)
 
 			float distanceX = (attacker->getPosition() - getPosition()).x;
 
-			float atkRangeX = attacker->_attackRangeX + attacker->getContentSize().width / 2 + getContentSize().width / 2;
+			float atkRangeX = attacker->_attackRangeX + attacker->getAttackExtentHalfWidth() + getContentSize().width / 2;
 
 			if (attacker->_attackType == "aAttack")
 			{
@@ -1390,6 +1388,9 @@ void CharacterBase::setDamage(CharacterBase *attacker, const string &effectType,
 {
 	if (isTower())
 	{
+		if (auto *gl = getGameLayer())
+			gl->recordTowerDamage(getGroup());
+
 		if (_hpBar)
 			_hpBar->setVisible(true);
 
@@ -1772,7 +1773,9 @@ void CharacterBase::setItem(ABType type)
 			}
 		}
 	}
-	_isCanItem1 = false;
+	extern GameMode s_GameMode;
+	const bool noCooldown = (s_GameMode == GameMode::Training && isPlayer());
+	_isCanItem1 = noCooldown;
 	if (isPlayer())
 	{
 		if (_isAI && getGameLayer() && getGameLayer()->getHudLayer())
@@ -1785,7 +1788,8 @@ void CharacterBase::setItem(ABType type)
 	{
 		minusCoin(50);
 	}
-	scheduleOnce(schedule_selector(Hero::enableItem1), 5.0f);
+	if (!noCooldown)
+		scheduleOnce(schedule_selector(Hero::enableItem1), 5.0f);
 
 	if (_hpBar)
 	{
@@ -2008,6 +2012,9 @@ void CharacterBase::useGear(GearType type)
 	if (_isControlled)
 		return;
 
+	extern GameMode s_GameMode;
+	const bool noCooldown = (s_GameMode == GameMode::Training && isPlayer());
+
 	if (type == GearType::Gear00)
 	{
 		if (_state == State::NATTACK ||
@@ -2018,13 +2025,14 @@ void CharacterBase::useGear(GearType type)
 			{
 				setWalkSpeed(320);
 
-				_isCanGear00 = false;
+				_isCanGear00 = noCooldown;
 
 				_speedItemEffect = Effect::create("speedUp", this);
 				if (_speedItemEffect)
 					addChild(_speedItemEffect);
 
-				scheduleOnce(schedule_selector(CharacterBase::enableGear00), 15.0f);
+				if (!noCooldown)
+					scheduleOnce(schedule_selector(CharacterBase::enableGear00), 15.0f);
 				if (isPlayer() || getGroup() == getGameLayer()->currentPlayer->getGroup())
 					setOpacity(150);
 				else
@@ -2047,16 +2055,18 @@ void CharacterBase::useGear(GearType type)
 	}
 	else if (type == GearType::Gear03)
 	{
-		_isCanGear03 = false;
+		_isCanGear03 = noCooldown;
 		setMon("Traps");
-		scheduleOnce(schedule_selector(CharacterBase::enableGear03), 15.0f);
+		if (!noCooldown)
+			scheduleOnce(schedule_selector(CharacterBase::enableGear03), 15.0f);
 		if (isPlayer() && _isAI && getGameLayer() && getGameLayer()->getHudLayer())
 			getGameLayer()->getHudLayer()->notifyGearUsed(GearType::Gear03);
 	}
 	else if (type == GearType::Gear06)
 	{
-		_isCanGear06 = false;
-		scheduleOnce(schedule_selector(CharacterBase::enableGear06), 15.0f);
+		_isCanGear06 = noCooldown;
+		if (!noCooldown)
+			scheduleOnce(schedule_selector(CharacterBase::enableGear06), 15.0f);
 		if (isPlayer() && _isAI && getGameLayer() && getGameLayer()->getHudLayer())
 			getGameLayer()->getHudLayer()->notifyGearUsed(GearType::Gear06);
 
@@ -2187,10 +2197,16 @@ void CharacterBase::setRestore(float dt)
 
 	if (_hpBar)
 	{
-		increaseHpAndUpdateUI(800);
-		CCLOG("[NARSEN_HEAL] setRestore %s (%s) x=%.0f hp=%u/%u",
+		uint32_t healAmount = 800;
+		auto *gl = getGameLayer();
+		if (gl && gl->hasTowersForGroup(getGroup()) && gl->getTowerCount(getGroup()) == 1)
+		{
+			healAmount = 2000;
+		}
+		increaseHpAndUpdateUI(healAmount);
+		CCLOG("[NARSEN_HEAL] setRestore %s (%s) x=%.0f hp=%u/%u heal=%u",
 			  getName().c_str(), isKonohaGroup() ? "Konoha" : "Akatsuki",
-			  getPositionX(), getHP(), getMaxHP());
+			  getPositionX(), getHP(), getMaxHP(), healAmount);
 
 		if (!_healItemEffect)
 		{
@@ -3307,7 +3323,7 @@ void CharacterBase::stopJump(int stopTime)
 
 void CharacterBase::setBullet(const string &bulletName)
 {
-	auto bullet = Bullet::create();
+	auto bullet = BulletProvider::create(bulletName);
 	bullet->setID(bulletName, Role::Bullet, _group);
 	bullet->idle();
 	bullet->_master = _master ? _master : this;
@@ -3320,90 +3336,14 @@ void CharacterBase::setBullet(const string &bulletName)
 	}
 
 	getGameLayer()->addChild(bullet, -getPositionY());
-
-	if (bulletName == "PaperSrk")
-	{
-		bullet->setScale(0.8f);
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32),
-								 getPositionY() + 52));
-		bullet->attack(NAttack);
-		bullet->setMove(192, 2.0f, false);
-	}
-	else if (bulletName == "PaperSpear")
-	{
-		bullet->setScale(0.8f);
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -68 : 68),
-								 getPositionY() + 42));
-		bullet->attack(NAttack);
-		bullet->setMove(192, 2.0f, false);
-	}
-	else if (bulletName == "HugeSRK")
-	{
-		bullet->setScale(0.8f);
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -76 : 76),
-								 getPositionY() + getHeight() / 2));
-		if (_skillUPBuffValue)
-			bullet->setNAttackValue(bullet->getNAttackValue() + _skillUPBuffValue);
-
-		bullet->scheduleOnce(schedule_selector(Bullet::setAttack), 0.5f);
-		scheduleOnce(schedule_selector(CharacterBase::setBulletGroup), 0.2f);
-		bullet->setEaseIn(224, 5.0f);
-	}
-	else if (bulletName == "FlyKnife" ||
-			 bulletName == "TentenSRK")
-	{
-		bullet->setScale(0.8f);
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32),
-								 getPositionY() + getHeight() / 2));
-
-		bullet->setEaseIn(224, 2.0f);
-		bullet->attack(NAttack);
-	}
-	else if (bulletName == ProjectileEnum::HiraishinKunai ||
-			 bulletName == ProjectileEnum::Shintenshin ||
-			 bulletName == "Shintenshin2")
-	{
-		if (bulletName == ProjectileEnum::HiraishinKunai)
-		{
-			bullet->setScale(0.8f);
-			bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -42 : 42),
-									 getPositionY() + getHeight() / 2));
-		}
-		else
-		{
-			bullet->setAnchorPoint(Vec2(0.5f, 0));
-			bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -42 : 42),
-									 getPositionY()));
-		}
-
-		bullet->_originY = getPositionY();
-		bullet->setEaseIn(196, 2.0f);
-		bullet->attack(NAttack);
-		_monsterArray.push_back(bullet);
-	}
-	else if (bulletName == "Shinkujin1" ||
-			 bulletName == "Shinkujin2")
-	{
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32),
-								 getPositionY() + 20));
-		bullet->attack(NAttack);
-		bullet->setMove(192, 1.5f, false);
-	}
-	else
-	{
-		bullet->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32),
-								 getPositionY() + getContentSize().height / 2));
-
-		bullet->attack(NAttack);
-		bullet->setMove(192, 2.0f, false);
-	}
+	bullet->onSpawn(this);
 }
 
 void CharacterBase::setBulletGroup(float dt)
 {
 	for (int i = 0; i < 2; i++)
 	{
-		auto bullet = Bullet::create();
+		auto bullet = BulletProvider::create("HugeSRK");
 		float rangeX = 0;
 
 		bullet->setID("HugeSRK", Role::Bullet, _group);
@@ -3478,7 +3418,6 @@ void CharacterBase::setClone(int cloneTime)
 
 	clone->setMaxHPValue(getMaxHP(), false);
 	clone->_exp = _exp;
-	const auto summonOwnAttack = clone->getNAttackValue(); // from the summon's own XML
 	clone->setNAttackValue(getNAttackValue());
 	clone->_defense = _defense;
 	clone->_level = _level;
@@ -3496,11 +3435,6 @@ void CharacterBase::setClone(int cloneTime)
 	else if (getName() == HeroEnum::Kakashi)
 	{
 		clone->setNAttackValue(1060);
-	}
-	else if (getName() == HeroEnum::ShindenSasuke)
-	{
-		// Susanoo hits with its own nAttack (Kuchiyose/ShindenSusanoo.xml), not Sasuke's
-		clone->setNAttackValue(summonOwnAttack);
 	}
 
 	if (hasArmorBroken)
@@ -3543,7 +3477,7 @@ void CharacterBase::setMon(const string &monFile)
 {
 	float monsterStayTime = _attackRangeY;
 
-	auto monster = Monster::create();
+	auto monster = MonProvider::create(monFile);
 	monster->setID(monFile, Role::Mon, _group);
 	// Behaviour key (file name, or <p type="behaviour"> for imported/renamed Mons).
 	const string monName = monster->getBehaviour();
@@ -3571,6 +3505,12 @@ void CharacterBase::setMon(const string &monFile)
 	monster->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32), _originY ? _originY : getPositionY()));
 	monster->setFlipX(_isFlipped);
 	monster->_isFlipped = _isFlipped;
+
+	if (monster->hasCustomSpawn())
+	{
+		monster->onSpawn(this);
+		return;
+	}
 
 	if (monName == "FakeDeidara" ||
 		monName == "FakeKisame" ||
@@ -3640,20 +3580,6 @@ void CharacterBase::setMon(const string &monFile)
 		monster->setPosition(Vec2(_isFlipped ? getPositionX() - 48 : getPositionX() + 48, getPositionY() - 32 + 2));
 		monster->attack(NAttack);
 	}
-	else if (monName == SummonEnum::SmallSlug)
-	{
-		if (_monsterArray.size() < 3)
-		{
-			monster->setSkillEffect("smk");
-			_monsterArray.push_back(monster);
-			monster->doAI();
-		}
-		else
-		{
-			monster = nullptr;
-			return;
-		}
-	}
 	else if (monName == "Kuroari")
 	{
 		monster->setSkillEffect("smk");
@@ -3691,8 +3617,7 @@ void CharacterBase::setMon(const string &monFile)
 		monster->attack(NAttack);
 	}
 	else if (monName == "Jibaku" ||
-			 monName == "JibakuEX" ||
-			 monName == "Shenwei")
+			 monName == "JibakuEX")
 	{
 		monster->setPosition(Vec2(getPositionX() + (_isFlipped ? -96 : 96), getPositionY()));
 		_monsterArray.push_back(monster);
@@ -3742,12 +3667,7 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "MadaraYataikuzu" ||
 			 monName == "Yominuma" ||
 			 monName == "Dogs" ||
-			 monName == "SandHand" ||
-			 monName == "KageFeng" ||
 			 monName == "Sanbao" ||
-			 monName == "SandBall" ||
-			 monName == "Sabaku" ||
-			 monName == "SandWave" ||
 			 monName == "Tsukuyomi" ||
 			 monName == "Shark")
 	{
@@ -3770,57 +3690,11 @@ void CharacterBase::setMon(const string &monFile)
 			monster->setVisible(false);
 		}
 	}
-	else if (monName == "Kage")
-	{
-		_isCatchOne = true;
-		monster->setPosition(Vec2(getPositionX() + (_isFlipped ? -getContentSize().width / 2 + 4 : getContentSize().width / 2 - 4), getPositionY()));
-		if (_isFlipped)
-		{
-			monster->setAnchorPoint(Vec2(1, 0));
-		}
-		else
-		{
-			monster->setAnchorPoint(Vec2(0, 0));
-		}
-
-		stopAllActions();
-		_monsterArray.push_back(monster);
-		monster->attack(NAttack);
-		monster->doAI();
-	}
-	else if (monName == "KageHand")
-	{
-		Vec2 dir = Vec2(_isFlipped ? getPositionX() - getContentSize().width : getPositionX() + getContentSize().width, getPositionY());
-		monster->setPosition(dir);
-		stopAllActions();
-
-		if (_master)
-			_master->_monsterArray.push_back(monster);
-		monster->attack(NAttack);
-	}
-	else if (monName == "KageHands")
-	{
-		if (_master)
-			_master->_monsterArray.push_back(monster);
-		monster->setPosition(Vec2(getPositionX(), getPositionY()));
-		monster->setAnchorPoint(Vec2(0.5f, 0.15f));
-		monster->attack(NAttack);
-	}
 	else if (monName == "QuanRen")
 	{
 		monster->setPosition(Vec2(_isFlipped ? getPositionX() - 64 : getPositionX() + 64, _originY));
 		_monsterArray.push_back(monster);
 		monster->attack(NAttack);
-	}
-	else if (monName == "ItachiSusano" ||
-			 monName == "SasukeSusano")
-	{
-		_monsterArray.push_back(monster);
-	}
-	else if (monName == SkillEnum::HiraishinMark)
-	{
-		_monsterArray.push_back(monster);
-		_isCanSkill1 = true;
 	}
 	else if (monName == "CircleMark")
 	{
@@ -3833,12 +3707,6 @@ void CharacterBase::setMon(const string &monFile)
 		{
 			getGameLayer()->getHudLayer()->skill1Button->setLock();
 		}
-	}
-	else if (monName == "InkDragon")
-	{
-		monster->setPosition(Vec2(_isFlipped ? getPositionX() - 128 : getPositionX() + 128, getPositionY()));
-		monster->attack(NAttack);
-		monster->setDirectMove(156, 2.0f, false);
 	}
 	else if (monName == "BugTomado")
 	{
@@ -3912,8 +3780,7 @@ void CharacterBase::setMon(const string &monFile)
 		monster->setPosition(Vec2(getPositionX() + (_isFlipped == true ? -24 : 24), getPositionY()));
 		monster->setEaseIn(224, 1.0f);
 	}
-	else if (monName == "InkBird" ||
-			 monName == "FakeTobirama" ||
+	else if (monName == "FakeTobirama" ||
 			 monName == "TamaBomb" ||
 			 monName == "Shenwei2" ||
 			 monName == "FakeFuu" ||
@@ -3944,7 +3811,6 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "SasukeRinneganBom" ||
 			 monName == "Gokakyu" ||
 			 monName == "SatetsuShigure" ||
-			 monName == "SandBox" ||
 			 monName == "SatetsuKaihou" ||
 			 monName == "ThirdKazekage")
 	{
@@ -3982,7 +3848,6 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "FakeMizuki" ||
 			 monName == "LightningFX" ||
 			 monName == "Lightning" ||
-			 monName == "IbikiKage2" ||
 			 monName == "IronMaiden" ||
 			 monName == "ChainEffect" ||
 			 monName == "KunaiTrap" ||
@@ -3993,7 +3858,6 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "DanzoRoot" ||
 			 monName == "FuKunai" ||
 			 monName == "FuKunaiDamage" ||
-			 monName == "Kage2" ||
 			 monName == "FuStraw" ||
 			 monName == "Kodoku" ||
 			 monName == "Tuji3" ||
@@ -4033,30 +3897,8 @@ void CharacterBase::setMon(const string &monFile)
 		monster->doAI();
 	}
 
-	if (monName == "ItachiSusano")
-	{
-		monster->setFlipX(_isFlipped);
-		monster->setAnchorPoint(Vec2(0.5f, 0));
-		monster->setPosition(Vec2(146 / 2 - 10, -40));
-		addChild(monster, -1000);
-	}
-	else if (monName == "SasukeSusano")
-	{
-		monster->setFlipX(_isFlipped);
-		monster->setAnchorPoint(Vec2(0.5f, 0));
-		if (monster->getName() == "ShindenSusano")
-		{
-			float cx = getContentSize().width > 0.0f ? getContentSize().width * 0.5f : 32.5f;
-			monster->setPosition(Vec2(cx, -10));
-		}
-		else
-		{
-			monster->setPosition(Vec2(141 / 2, -6));
-		}
-		addChild(monster, -1000);
-	}
-	else if (monName == "CircleMark" ||
-			 monName == "Yominuma")
+	if (monName == "CircleMark" ||
+		monName == "Yominuma")
 	{
 		getGameLayer()->addChild(monster, -5000);
 	}
@@ -4068,16 +3910,22 @@ void CharacterBase::setMon(const string &monFile)
 
 void CharacterBase::setMonPer(float dt)
 {
-	auto monster = Monster::create();
+	Monster *monster = nullptr;
 
 	if (getName() == HeroEnum::Deidara)
 	{
+		monster = MonProvider::create("Spider");
 		monster->setID("Spider", Role::Mon, _group);
 	}
 	else if (getName() == HeroEnum::Sai)
 	{
+		monster = MonProvider::create("Mouse");
 		monster->setID("Mouse", Role::Mon, _group);
 		setSound("Audio/Sai/ink_mouse.ogg");
+	}
+	else
+	{
+		return;
 	}
 
 	monster->setMaster(this);
@@ -4572,6 +4420,9 @@ void CharacterBase::sAttack(ABType type)
 				_shadow->setVisible(true);
 		}
 
+		extern GameMode s_GameMode;
+		const bool noCooldown = (s_GameMode == GameMode::Training && isPlayer());
+
 		stopAllActions();
 
 		switch (type)
@@ -4598,9 +4449,9 @@ void CharacterBase::sAttack(ABType type)
 					idle();
 				}
 			}
-			_isCanSkill1 = false;
-
-			scheduleOnce(schedule_selector(CharacterBase::enableSkill1), _sAttackCD1);
+			_isCanSkill1 = noCooldown;
+			if (!noCooldown)
+				scheduleOnce(schedule_selector(CharacterBase::enableSkill1), _sAttackCD1);
 			break;
 		case SKILL2:
 			if (_isCanSkill2)
@@ -4624,10 +4475,9 @@ void CharacterBase::sAttack(ABType type)
 					idle();
 				}
 			}
-
-			_isCanSkill2 = false;
-
-			scheduleOnce(schedule_selector(CharacterBase::enableSkill2), _sAttackCD2);
+			_isCanSkill2 = noCooldown;
+			if (!noCooldown)
+				scheduleOnce(schedule_selector(CharacterBase::enableSkill2), _sAttackCD2);
 
 			break;
 		case SKILL3:
@@ -4652,9 +4502,9 @@ void CharacterBase::sAttack(ABType type)
 					idle();
 				}
 			}
-			_isCanSkill3 = false;
-
-			scheduleOnce(schedule_selector(CharacterBase::enableSkill3), _sAttackCD3);
+			_isCanSkill3 = noCooldown;
+			if (!noCooldown)
+				scheduleOnce(schedule_selector(CharacterBase::enableSkill3), _sAttackCD3);
 			break;
 		default:
 			break;
@@ -5897,6 +5747,247 @@ bool CharacterBase::stepBack2()
 	{
 		return false;
 	}
+}
+
+int CharacterBase::countNearbyEnemyHeroes(float radiusX)
+{
+	auto *gl = getGameLayer();
+	if (!gl)
+		return 0;
+	int count = 0;
+	for (auto *unit : gl->_CharacterArray)
+	{
+		if (unit && unit->_state != State::DEAD && unit->getGroup() != _group &&
+			unit->isNotFlog() && unit->isNotTower() &&
+			fabsf(unit->getPositionX() - getPositionX()) <= radiusX &&
+			fabsf(unit->getPositionY() - getPositionY()) <= 96.0f)
+		{
+			++count;
+		}
+	}
+	return count;
+}
+
+bool CharacterBase::isThreatenedByEnemyOugi(float radiusX)
+{
+	auto *gl = getGameLayer();
+	if (!gl)
+		return false;
+	for (auto *unit : gl->_CharacterArray)
+	{
+		if (unit && unit->_state != State::DEAD && unit->getGroup() != _group &&
+			unit->isNotFlog() &&
+			(unit->_state == State::OATTACK || unit->_state == State::O2ATTACK) &&
+			fabsf(unit->getPositionX() - getPositionX()) <= radiusX &&
+			fabsf(unit->getPositionY() - getPositionY()) <= 96.0f)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+void CharacterBase::tryUseGear6()
+{
+	if (!_isCanGear06 || _isArmored || _isInvincible || isInBaseHealZone())
+		return;
+	if (countNearbyEnemyHeroes(260.0f) == 0)
+		return;
+
+	bool inHurtOrCC = (_state == State::FLOAT || _state == State::AIRHURT ||
+					   _state == State::HURT || _state == State::KNOCKDOWN);
+	bool heavyCC = (_state == State::FLOAT || _state == State::AIRHURT || _state == State::KNOCKDOWN);
+
+	if (inHurtOrCC && getHpPercent() < 0.5f)
+	{
+		CCLOG("[NARSEN_AI] %s uses Gear06 [kawarimi:low-hp]", getName().c_str());
+		useGear(GearType::Gear06);
+	}
+	else if (heavyCC && countNearbyEnemyHeroes(180.0f) >= 2)
+	{
+		CCLOG("[NARSEN_AI] %s uses Gear06 [kawarimi:crowd-cc]", getName().c_str());
+		useGear(GearType::Gear06);
+	}
+	else if (getHpPercent() < 0.30f && isThreatenedByEnemyOugi(240.0f))
+	{
+		CCLOG("[NARSEN_AI] %s uses Gear06 [kawarimi:ougi-dodge]", getName().c_str());
+		useGear(GearType::Gear06);
+	}
+}
+
+bool CharacterBase::hasAlliedFlogNearPoint(const Vec2 &pos, float radius)
+{
+	auto *gl = getGameLayer();
+	if (!gl)
+		return false;
+	const auto &flogs = isKonohaGroup() ? gl->_KonohaFlogArray : gl->_AkatsukiFlogArray;
+	for (auto *flog : flogs)
+	{
+		if (flog && flog->_state != State::DEAD &&
+			fabsf(flog->getPositionX() - pos.x) <= radius &&
+			fabsf(flog->getPositionY() - pos.y) <= 96.0f)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CharacterBase::isUnderEnemyTower(const Vec2 &pos, float rangeX, bool *outHasAlliedMinion)
+{
+	auto *gl = getGameLayer();
+	if (!gl)
+		return false;
+	for (auto *tower : gl->_TowerArray)
+	{
+		if (!tower || tower->_state == State::DEAD || tower->getGroup() == _group)
+			continue;
+		if (fabsf(pos.x - tower->getPositionX()) <= rangeX)
+		{
+			if (outHasAlliedMinion)
+				*outHasAlliedMinion = hasAlliedFlogNearPoint(tower->getPosition(), 180.0f);
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CharacterBase::shouldAvoidEnemyTower(CharacterBase *target)
+{
+	if (!target || target->isTower() || _isArmored || target->getHpPercent() < 0.25f)
+		return false;
+	bool hasMinion = false;
+	if (isUnderEnemyTower(target->getPosition(), 150.0f, &hasMinion) && !hasMinion)
+	{
+		if ((_aiTowerLogTick++ % 15) == 0)
+		{
+			CCLOG("[NARSEN_AI] %s avoids %s under enemy tower [tower-avoid]",
+				  getName().c_str(), target->getName().c_str());
+		}
+		return true;
+	}
+	return false;
+}
+
+bool CharacterBase::retreatIfAloneUnderEnemyTower()
+{
+	if (_isArmored || _isControlled)
+		return false;
+	bool hasMinion = false;
+	if (isUnderEnemyTower(getPosition(), 140.0f, &hasMinion) && !hasMinion)
+	{
+		if (_mainTarget && _mainTarget->isNotFlog() && _mainTarget->getHpPercent() < 0.25f)
+			return false;
+		if ((_aiTowerLogTick++ % 15) == 0)
+		{
+			CCLOG("[NARSEN_AI] %s retreats alone from enemy tower [tower-avoid]", getName().c_str());
+		}
+		if (isFreeState())
+			stepBack();
+		return true;
+	}
+	return false;
+}
+
+bool CharacterBase::isTargetSafeForOugi(CharacterBase *target)
+{
+	return target && !target->_isInvincible && !target->_isArmored &&
+		   target->getState() != State::KNOCKDOWN && !target->_isSticking && target->getDEF() < 5000;
+}
+
+bool CharacterBase::hasFollowUpOpportunity(CharacterBase *target)
+{
+	if (!target || target->_state == State::DEAD || !target->isNotFlog() || target->isTower())
+		return false;
+
+	bool targetCC = (target->_state == State::FLOAT || target->_state == State::AIRHURT ||
+					 target->_state == State::KNOCKDOWN || target->_isSticking || target->_isCatchOne);
+	bool allySkillNear = false;
+	auto *gl = getGameLayer();
+	if (gl)
+	{
+		float myDist = fabsf(getPositionX() - target->getPositionX());
+		for (auto *ally : gl->_CharacterArray)
+		{
+			if (!ally || ally == this || ally->_state == State::DEAD ||
+				ally->getGroup() != _group || !ally->isNotFlog() || ally->isTower())
+				continue;
+			if (!ally->_isControlled && ally->isFreeState() &&
+				fabsf(ally->getPositionX() - target->getPositionX()) + 16.0f < myDist)
+			{
+				return false;
+			}
+			if ((ally->_state == State::SATTACK || ally->_state == State::OATTACK || ally->_state == State::O2ATTACK) &&
+				fabsf(ally->getPositionX() - target->getPositionX()) <= 200.0f &&
+				fabsf(ally->getPositionY() - target->getPositionY()) <= 96.0f)
+			{
+				allySkillNear = true;
+			}
+		}
+	}
+	return targetCC || allySkillNear;
+}
+
+bool CharacterBase::tryFollowUpTarget(CharacterBase *target, float chaseRange)
+{
+	if (!isFreeState() || _isControlled || !hasFollowUpOpportunity(target) || shouldAvoidEnemyTower(target))
+		return false;
+
+	Vec2 sp = target->_originY
+				  ? Vec2(target->getPositionX(), target->_originY) - getPosition()
+				  : target->getPosition() - getPosition();
+	if (fabsf(sp.x) > chaseRange || fabsf(sp.y) > 96.0f)
+		return false;
+
+	auto isDamageSkill = [](uint32_t val, const string &type) -> bool {
+		if (val == 0 || type == "Summon")
+			return false;
+		if (type.size() >= 4 && type.compare(type.size() - 4, 4, "Buff") == 0)
+			return false;
+		return true;
+	};
+
+	ABType bestBtn = NAttack;
+	uint32_t bestDmg = 0;
+	int bestReach = 96;
+	auto *gl = getGameLayer();
+	bool safeOugi = isTargetSafeForOugi(target);
+
+	auto consider = [&](ABType btn, bool ready, uint32_t val, int reach, const string &type) {
+		if (!ready || !isDamageSkill(val, type))
+			return;
+		if (val > bestDmg)
+		{
+			bestDmg = val;
+			bestBtn = btn;
+			bestReach = std::max(96, reach);
+		}
+	};
+
+	if (target->getDEF() < 5000 && !_isArmored)
+	{
+		if (safeOugi && gl && gl->_isOugis2Game)
+			consider(OUGIS2, _isCanOugis2, getSAttackValue5(), _sAttackRangeX5, _sAttackType5);
+		if (safeOugi)
+			consider(OUGIS1, _isCanOugis1, getSAttackValue4(), _sAttackRangeX4, _sAttackType4);
+		consider(SKILL3, _isCanSkill3, getSAttackValue3(), _sAttackRangeX3, _sAttackType3);
+		consider(SKILL2, _isCanSkill2, getSAttackValue2(), _sAttackRangeX2, _sAttackType2);
+		consider(SKILL1, _isCanSkill1, getSAttackValue1(), _sAttackRangeX1, _sAttackType1);
+	}
+
+	if (bestDmg == 0)
+		return false;
+
+	if (fabsf(sp.x) > bestReach || fabsf(sp.y) > 48.0f)
+	{
+		walk(sp.getNormalized());
+		return true;
+	}
+
+	changeSide(sp);
+	attack(bestBtn);
+	CCLOG("[NARSEN_AI] %s follow-up skill dmg=%u [followup]", getName().c_str(), bestDmg);
+	return true;
 }
 
 // [For AI] 检查角色是否需要使用【拉面】回血，若血量低于界限，则返回true

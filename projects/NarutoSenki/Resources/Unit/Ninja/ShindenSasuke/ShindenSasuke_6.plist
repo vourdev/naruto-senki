@@ -7,7 +7,7 @@
 		<key>ShindenSusanoo_Move_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{209,269},{232,290}}</string>
+			<string>{{209,1},{232,290}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -20,7 +20,7 @@
 		<key>ShindenSusanoo_Move_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1163,1},{172,280}}</string>
+			<string>{{443,1},{172,280}}</string>
 			<key>offset</key>
 			<string>{6,0}</string>
 			<key>rotated</key>
@@ -33,7 +33,7 @@
 		<key>ShindenSusanoo_Move_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{847,245},{172,280}}</string>
+			<string>{{617,1},{172,280}}</string>
 			<key>offset</key>
 			<string>{6,-1}</string>
 			<key>rotated</key>
@@ -46,9 +46,9 @@
 		<key>ShindenSusanoo_Move_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,269},{206,375}}</string>
+			<string>{{1,1},{206,375}}</string>
 			<key>offset</key>
-			<string>{1,1}</string>
+			<string>{1,0.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -59,9 +59,9 @@
 		<key>ShindenSusanoo_Move_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{847,1},{314,242}}</string>
+			<string>{{451,378},{314,242}}</string>
 			<key>offset</key>
-			<string>{-0.5,-18}</string>
+			<string>{0,-18}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -72,9 +72,9 @@
 		<key>ShindenSusanoo_Move_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{451,1},{394,267}}</string>
+			<string>{{791,1},{394,267}}</string>
 			<key>offset</key>
-			<string>{-3,-13}</string>
+			<string>{-3,-13.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -85,13 +85,13 @@
 		<key>ShindenSusanoo_Move_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1},{448,266}}</string>
+			<string>{{1,378},{448,262}}</string>
 			<key>offset</key>
-			<string>{0,-10}</string>
+			<string>{0,-7}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{1,27},{448,266}}</string>
+			<string>{{1,26},{448,262}}</string>
 			<key>sourceSize</key>
 			<string>{450,300}</string>
 		</dict>
@@ -101,11 +101,11 @@
 		<key>format</key>
 		<integer>2</integer>
 		<key>realTextureFileName</key>
-		<string>ShindenSusanoo.png</string>
+		<string>ShindenSasuke_6.png</string>
 		<key>size</key>
-		<string>{1337,646}</string>
+		<string>{1186,641}</string>
 		<key>textureFileName</key>
-		<string>ShindenSusanoo.png</string>
+		<string>ShindenSasuke_6.png</string>
 	</dict>
 </dict>
 </plist>

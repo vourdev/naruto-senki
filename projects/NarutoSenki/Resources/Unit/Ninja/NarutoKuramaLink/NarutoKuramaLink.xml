@@ -44,7 +44,7 @@
 			<e type="setMove">32</e>
 			<f>NarutoKuramaLink_Hurt_01</f>
 			<f>NarutoKuramaLink_Hurt_02</f>
-			<e type="setSound">Audio/Naruto/naruto_hurt.ogg</e>
+			<e type="setSound">Audio/NarutoKuramaLink/hurt.ogg</e>
 		</frame>
 	</action>
 	<action name="AirHurt">
@@ -78,7 +78,7 @@
 			<f>NarutoKuramaLink_KnockDown_01</f>
 			<f>NarutoKuramaLink_KnockDown_02</f>
 			<f>NarutoKuramaLink_KnockDown_03</f>
-			<e type="setSound">Audio/Naruto/naruto_dead.ogg</e>
+			<e type="setSound">Audio/NarutoKuramaLink/dead.ogg</e>
 		</frame>
 	</action>
 	<action name="nAttack">
@@ -93,12 +93,16 @@
 			<f>NarutoKuramaLink_NAttack_01</f>
 			<f>NarutoKuramaLink_NAttack_02</f>
 			<f>NarutoKuramaLink_NAttack_03</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
 			<f>NarutoKuramaLink_NAttack_04</f>
 			<f>NarutoKuramaLink_NAttack_05</f>
 			<f>NarutoKuramaLink_NAttack_06</f>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
 			<f>NarutoKuramaLink_NAttack_07</f>
 			<f>NarutoKuramaLink_NAttack_08</f>
+			<e type="setSound">Audio/NarutoKuramaLink/na.ogg</e>
 			<f>NarutoKuramaLink_NAttack_09</f>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
 			<e type="setAttackBox">a_hit</e>
 			<f>NarutoKuramaLink_NAttack_10</f>
 			<e type="setAttackBox">a_hit</e>
@@ -106,9 +110,11 @@
 			<e type="setAttackBox">a_hit</e>
 			<f>NarutoKuramaLink_NAttack_11</f>
 			<f>NarutoKuramaLink_NAttack_12</f>
+			<e type="setSound">Audio/NarutoKuramaLink/kurama_combo.ogg</e>
 			<f>NarutoKuramaLink_NAttack_13</f>
 			<e type="setAttackBox">a_hit</e>
 			<f>NarutoKuramaLink_NAttack_14</f>
+			<e type="setSound">Audio/Effect/damage_rasen.ogg</e>
 			<e type="setAttackBox">a_hit</e>
 			<f>NarutoKuramaLink_NAttack_15</f>
 			<e type="setAttackBox">a_hit</e>
@@ -124,9 +130,11 @@
 			<p type="cd">8</p>
 		</data>
 		<frame>
+			<e type="setSound">Audio/NarutoKuramaLink/skill1.ogg</e>
 			<f>NarutoKuramaLink_Skill01_01</f>
 			<f>NarutoKuramaLink_Skill01_02</f>
 			<f>NarutoKuramaLink_Skill01_03</f>
+			<e type="setSound">Audio/Effect/rasen.ogg</e>
 			<e type="setAttackBox">a_hit</e>
 			<f>NarutoKuramaLink_Skill01_04</f>
 			<e type="setAttackBox">a_hit</e>
@@ -142,6 +150,7 @@
 			<f>NarutoKuramaLink_Skill01_10</f>
 			<f>NarutoKuramaLink_Skill01_11</f>
 			<f>NarutoKuramaLink_Skill01_12</f>
+			<e type="setSound">Audio/Effect/damage_rasen.ogg</e>
 			<f>NarutoKuramaLink_Skill01_13</f>
 			<e type="setAttackBox">f_hit</e>
 			<f>NarutoKuramaLink_Skill01_14</f>
@@ -167,14 +176,18 @@
 			<f>NarutoKuramaLink_Skill02_01</f>
 			<f>NarutoKuramaLink_Skill02_02</f>
 			<f>NarutoKuramaLink_Skill02_03</f>
+			<e type="setSound">Audio/NarutoKuramaLink/skill2.ogg</e>
+			<e type="setSound">Audio/Effect/hiraishin_effect.ogg</e>
 			<f>NarutoKuramaLink_Skill02_04</f>
 			<f>NarutoKuramaLink_Skill02_05</f>
+			<e type="setSound">Audio/NarutoKuramaLink/flash.ogg</e>
 			<f>NarutoKuramaLink_Skill02_06</f>
 			<f>NarutoKuramaLink_Skill02_07</f>
 			<f>NarutoKuramaLink_Skill02_08</f>
 			<e type="setAttackBox">o2_hit</e>
 			<e type="setAttackBox">o2_hit</e>
 			<f>NarutoKuramaLink_Skill02_09</f>
+			<e type="setSound">Audio/Effect/bom4.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKuramaLink_Skill02_10</f>
 			<e type="setAttackBox">ac_hit</e>
@@ -201,6 +214,7 @@
 			<f>NarutoKuramaLink_Skill03_01</f>
 			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_02</f>
+			<e type="setSound">Audio/Effect/rasen.ogg</e>
 			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_03</f>
 			<e type="setDelay">-1</e>
@@ -209,6 +223,7 @@
 			<f>NarutoKuramaLink_Skill03_05</f>
 			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_06</f>
+			<e type="setSound">Audio/NarutoKuramaLink/skill3.ogg</e>
 			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_07</f>
 			<e type="setDelay">-1</e>
@@ -226,6 +241,7 @@
 			<f>NarutoKuramaLink_Skill03_14</f>
 			<e type="setMove">9</e>
 			<f>NarutoKuramaLink_Skill03_15</f>
+			<e type="setSound">Audio/Effect/bom4.ogg</e>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setAttackBox">a_hit</e>
 			<f>NarutoKuramaLink_Skill03_16</f>
@@ -287,10 +303,12 @@
 			<p type="cd">1</p>
 		</data>
 		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<f>NarutoKuramaLink_Skill04_01</f>
 			<f>NarutoKuramaLink_Skill04_02</f>
 			<f>NarutoKuramaLink_Skill04_03</f>
 			<f>NarutoKuramaLink_Skill04_04</f>
+			<e type="setSound">Audio/NarutoKuramaLink/skill4.ogg</e>
 			<e type="setAttackBox">a_hit</e>
 			<f>NarutoKuramaLink_Skill04_05</f>
 			<e type="setAttackBox">a_hit</e>
@@ -306,12 +324,14 @@
 			<f>NarutoKuramaLink_Skill04_12</f>
 			<f>NarutoKuramaLink_Skill04_13</f>
 			<f>NarutoKuramaLink_Skill04_14</f>
+			<e type="setSound">Audio/Effect/rasen.ogg</e>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKuramaLink_Skill04_15</f>
 			<e type="setAttackBox">o2_hit</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKuramaLink_Skill04_16</f>
+			<e type="setSound">Audio/Effect/bom2.ogg</e>
 			<e type="setAttackBox">o2_hit</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKuramaLink_Skill04_17</f>
@@ -351,6 +371,7 @@
 			<p type="cd">1</p>
 		</data>
 		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<f>NarutoKuramaLink_Skill05_01</f>
 			<f>NarutoKuramaLink_Skill05_02</f>
 			<f>NarutoKuramaLink_Skill05_03</f>
@@ -359,6 +380,7 @@
 			<f>NarutoKuramaLink_Skill05_06</f>
 			<f>NarutoKuramaLink_Skill05_07</f>
 			<f>NarutoKuramaLink_Skill05_08</f>
+			<e type="setSound">Audio/NarutoKuramaLink/skill5.ogg</e>
 			<f>NarutoKuramaLink_Skill05_09</f>
 			<f>NarutoKuramaLink_Skill05_10</f>
 			<f>NarutoKuramaLink_Skill05_11</f>
@@ -366,6 +388,7 @@
 			<f>NarutoKuramaLink_Skill05_13</f>
 			<f>NarutoKuramaLink_Skill05_14</f>
 			<f>NarutoKuramaLink_Skill05_15</f>
+			<e type="setSound">Audio/Effect/weishoupao.ogg</e>
 			<f>NarutoKuramaLink_Skill05_16</f>
 			<f>NarutoKuramaLink_Skill05_17</f>
 			<f>NarutoKuramaLink_Skill05_18</f>
@@ -380,6 +403,7 @@
 			<f>NarutoKuramaLink_Skill05_27</f>
 			<f>NarutoKuramaLink_Skill05_28</f>
 			<f>NarutoKuramaLink_Skill05_29</f>
+			<e type="setSound">Audio/Effect/bom3.ogg</e>
 			<e type="setAttackBox">f_hit</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKuramaLink_Skill05_30</f>

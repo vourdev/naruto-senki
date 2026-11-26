@@ -122,20 +122,6 @@ void PauseLayer::onVoice(Ref *sender)
 	}
 }
 
-void PauseLayer::onPreload(Ref *sender)
-{
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isPreload") == true)
-	{
-		UserDefault::sharedUserDefault()->setBoolForKey("isPreload", false);
-		pre_btn->selected();
-	}
-	else
-	{
-		UserDefault::sharedUserDefault()->setBoolForKey("isPreload", true);
-		pre_btn->unselected();
-	}
-}
-
 void PauseLayer::onResume(Ref *sender)
 {
 	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM"))
@@ -224,14 +210,11 @@ void PauseLayer::onOptions(Ref *sender)
 
 	bgm_btn = MenuItemSprite::create(Sprite::create("Options/bgm_on.png"), Sprite::create("Options/bgm_off.png"), nullptr, this, menu_selector(PauseLayer::onBGM));
 	voice_btn = MenuItemSprite::create(Sprite::create("Options/voice_on.png"), Sprite::create("Options/voice_off.png"), nullptr, this, menu_selector(PauseLayer::onVoice));
-	pre_btn = MenuItemSprite::create(Sprite::create("Options/preload_on.png"), Sprite::create("Options/preload_off.png"), nullptr, this, menu_selector(PauseLayer::onPreload));
 
 	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM") == false)
 		bgm_btn->selected();
 	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice") == false)
 		voice_btn->selected();
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isPreload") == false)
-		pre_btn->selected();
 
 	soundMenu = Menu::create(bgm_btn, voice_btn, nullptr);
 	soundMenu->alignItemsHorizontallyWithPadding(28);
@@ -254,13 +237,12 @@ void PauseLayer::onOptions(Ref *sender)
 		ai_opt_btn->setScale(0.52f);
 		ai_opt_btn->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.26f));
 
-		preMenu = Menu::create(pre_btn, ai_opt_btn, closeBtn, nullptr);
+		preMenu = Menu::create(ai_opt_btn, closeBtn, nullptr);
 	}
 	else
 	{
-		preMenu = Menu::create(pre_btn, closeBtn, nullptr);
+		preMenu = Menu::create(closeBtn, nullptr);
 	}
-	pre_btn->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.38f));
 	preMenu->setPosition(Vec2(0, 0));
 	optionsLayer->addChild(preMenu, 5);
 }
@@ -318,7 +300,6 @@ void PauseLayer::onOptionsClose(Ref *sender)
 	}
 	bgm_btn = nullptr;
 	voice_btn = nullptr;
-	pre_btn = nullptr;
 	ai_opt_label = nullptr;
 	soundMenu = nullptr;
 	preMenu = nullptr;

@@ -1,5 +1,6 @@
 #pragma once
 #include "Hero.hpp"
+#include "Core/Mon/KageBom.hpp"
 
 class Shikamaru : public Hero
 {
@@ -173,13 +174,9 @@ class Shikamaru : public Hero
 					float atkRangeX = kAttackRange;
 					if (abs(distanceX) <= atkRangeX)
 					{
-						auto trap = Monster::create();
-						trap->setMaster(this);
+						auto trap = KageBom::create();
 						trap->setID(trapType, Role::Mon, getGroup());
-						trap->setPosition(Vec2(hero->getPositionX(), hero->getPositionY()));
-						trap->idle();
-						trap->attack(NAttack);
-						getGameLayer()->addChild(trap, -trap->getPositionY());
+						trap->spawnTrapOnTarget(this, hero);
 					}
 				}
 			}

@@ -12,11 +12,15 @@ class Itachi : public Hero
 		tryBuyGear(GearType::Gear06, GearType::Gear02, GearType::Gear05);
 
 		if (needBackToTowerToRestoreHP() ||
-			needBackToDefendTower())
+			needBackToDefendTower() ||
+			retreatIfAloneUnderEnemyTower())
 			return;
 
-		if (_mainTarget && _mainTarget->isNotFlog())
+		if (_mainTarget && _mainTarget->isNotFlog() && !shouldAvoidEnemyTower(_mainTarget))
 		{
+			if (tryFollowUpTarget(_mainTarget))
+				return;
+
 			Vec2 moveDirection;
 			Vec2 sp = getDistanceToTarget();
 

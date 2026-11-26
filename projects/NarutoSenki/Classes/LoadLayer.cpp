@@ -281,10 +281,6 @@ void LoadLayer::perloadCharIMG(const string &name)
 		KTools::prepareFileOGG(HeroEnum::SasukeRinnegan);
 		toggleCharSheets(HeroEnum::SasukeRinnegan, false);
 	}
-	else if (name == HeroEnum::ShindenSasuke)
-	{
-		addSprites(mk_kuchiyose_plist("ShindenSusanoo"));
-	}
 	else if (name == HeroEnum::Kiba)
 	{
 		addSprites(mk_kuchiyose_plist("Akamaru"));
@@ -417,7 +413,6 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 	{
 		KTools::prepareFileOGG(HeroEnum::ShindenSasuke, true);
 		toggleCharSheets(HeroEnum::ShindenSasuke, true);
-		removeSprites(mk_kuchiyose_plist("ShindenSusanoo"));
 	}
 	else if (name == HeroEnum::Pain)
 	{

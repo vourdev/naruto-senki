@@ -72,7 +72,7 @@
 		<data>
 			<p type="attackType">nAttack</p>
 			<p type="attackValue">60</p>
-			<p type="attackRangeX">0</p>
+			<p type="attackRangeX">16</p>
 			<p type="attackRangeY">16</p>
 			<p type="cd">0</p>
 		</data>
@@ -429,7 +429,7 @@
 		<data>
 			<p type="attackType">nAttack</p>
 			<p type="attackValue">120</p>
-			<p type="attackRangeX">64</p>
+			<p type="attackRangeX">56</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">0</p>
 		</data>

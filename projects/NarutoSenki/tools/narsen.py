@@ -103,10 +103,15 @@ def cmd_check(args) -> int:
     hero = getattr(args, "hero", None)
     heroes = None if (getattr(args, "all", False) or hero in (None, "--all")) else [hero]
     if heroes:
-        ninja = RESOURCES_DIR / "Unit" / "Ninja"
-        match = [d.name for d in ninja.iterdir() if d.is_dir() and d.name.lower() == hero.lower()]
+        match = []
+        for sub in ("Ninja", "Guardian", "Kuchiyose", "Kugutsu"):
+            dsub = RESOURCES_DIR / "Unit" / sub
+            if dsub.is_dir():
+                match = [d.name for d in dsub.iterdir() if d.is_dir() and d.name.lower() == hero.lower()]
+                if match:
+                    break
         if not match:
-            print(f"[NARSEN_ERR] Hero '{hero}' not found in {ninja}")
+            print(f"[NARSEN_ERR] Unit '{hero}' not found under {RESOURCES_DIR / 'Unit'}")
             return 1
         heroes = match
     return narsen_lint.run(heroes, strict=getattr(args, "strict", False), as_json=getattr(args, "json", False),

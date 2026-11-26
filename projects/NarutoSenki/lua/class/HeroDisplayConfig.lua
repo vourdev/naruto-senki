@@ -99,6 +99,7 @@ HeroDisplayConfig.Entries = {
     MadaraUchiha   = { kanji = '宇智波斑',   name = 'UCHIHA MADARA' },
     YugitoEdo      = { kanji = '二位由木人', name = 'NII YUGITO' },
     Yagura         = { kanji = '枸橘矢仓',   name = 'KARATACHI YAGURA' },
+    HanJinchuriki  = { kanji = '汉',         name = 'HAN' },
     Toneri         = { kanji = '大筒木舍人', name = 'OTSUTSUKI TONERI' },
     Utakata        = { kanji = '泡沫',       name = 'UTAKATA' },
     Mifune         = { kanji = '三船',       name = 'MIFUNE' },

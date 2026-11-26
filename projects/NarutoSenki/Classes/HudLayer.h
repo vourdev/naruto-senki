@@ -137,6 +137,7 @@ public:
 	void notifySkillUsed(ABType type);
 	void notifyGearUsed(GearType type);
 	void refreshBuffIndicators();
+	void updateBuffTimers(float dt);
 
 	void addMapIcon();
 
@@ -172,10 +173,18 @@ private:
 	void onEnter();
 	void onExit();
 
+	struct BuffSlotUI
+	{
+		ProgressTimer *progress = nullptr;
+		CCLabelBMFont *label = nullptr;
+		int lastSec = -1;
+	};
+
 	CCLabelTTF *_practiceAiLabel = nullptr;
 	Menu *_autoMenu = nullptr;
 	MenuItemSprite *_autoMenuItem = nullptr;
 	Node *_buffContainer = nullptr;
+	std::vector<BuffSlotUI> _buffSlots;
 
 	bool _isInitPlayerHud = false;
 	vector<ReportData> _reportListArray;

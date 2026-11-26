@@ -158,6 +158,16 @@ bool HudLayer::init()
 
 	addSprites("UI.plist");
 	registerCustomHeroUISprites();
+	static const char *kKillBannerFiles[] = {
+		"defeat_bg.png", "destroy_bg.png", "defeat.png", "defeat2.png",
+		"destroy.png", "rp_ring.png", "rp_mask.png",
+		"DoubleKill.png", "TripleKill.png", "KillingSpree.png", "Dominating.png",
+		"Rampage.png", "Unstoppable.png", "GodLike.png", "HolyShit.png", "MonsterKill.png",
+	};
+	for (const char *fn : kKillBannerFiles)
+	{
+		addSingleSprite(format("UI/KillBanner/{}", fn), format("killbanner_{}", fn));
+	}
 	texUI = TextureCache::sharedTextureCache()->addImage("UI.png");
 	// TODO: Remove batch node when upgrading to cocos2d-x V4
 	uiBatch = SpriteBatchNode::createWithTexture(texUI);
@@ -553,8 +563,19 @@ void HudLayer::initHeroInterface()
 	skill1Button->setMarkSprite("skill_freeze.png");
 	skill2Button->setMarkSprite("skill_freeze.png");
 	skill3Button->setMarkSprite("skill_freeze.png");
-	skill4Button->setOugisMark();
-	skill5Button->setOugisMark();
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Training)
+	{
+		skill4Button->_isMarkVisable = false;
+		skill5Button->_isMarkVisable = false;
+		skill4Button->setProgressMark();
+		skill5Button->setProgressMark();
+	}
+	else
+	{
+		skill4Button->setOugisMark();
+		skill5Button->setOugisMark();
+	}
 
 	item1Button->setMarkSprite("skill_freeze.png");
 	item2Button->setMarkSprite("skill_freeze.png");
@@ -630,6 +651,7 @@ void HudLayer::initHeroInterface()
 
 	applyCustomHudLayout();
 	refreshBuffIndicators();
+	schedule(schedule_selector(HudLayer::updateBuffTimers), 0.0f);
 }
 
 void HudLayer::addMapIcon()
@@ -725,44 +747,29 @@ void HudLayer::setHPLose(float percent)
 
 void HudLayer::setCKRLose(bool isCRK2)
 {
-	if (!isCRK2)
+	ActionButton *btn = isCRK2 ? skill5Button : skill4Button;
+	if (!btn)
+		return;
+
+	if (btn->lockLabel1)
 	{
-		if (skill4Button)
-		{
-			if (skill4Button->lockLabel1)
-			{
-				skill4Button->ougismarkSprite->setVisible(false);
-				skill4Button->_isMarkVisable = false;
-				auto su = ScaleBy::create(0.2f, 1.1f);
-				auto call = CallFunc::create(std::bind(&ActionButton::setProgressMark, skill4Button));
-				auto seq = newSequence(su, su->reverse(), call);
-				skill4Button->runAction(seq);
-			}
-			else
-			{
-				skill4Button->updateProgressMark();
-			}
-		}
+		if (btn->ougismarkSprite)
+			btn->ougismarkSprite->setVisible(false);
+		btn->_isMarkVisable = false;
+		auto su = ScaleBy::create(0.2f, 1.1f);
+		auto call = CallFunc::create(std::bind(&ActionButton::setProgressMark, btn));
+		auto seq = newSequence(su, su->reverse(), call);
+		btn->runAction(seq);
+		return;
 	}
-	else
-	{
-		if (skill5Button)
-		{
-			if (skill5Button->lockLabel1)
-			{
-				skill5Button->ougismarkSprite->setVisible(false);
-				skill5Button->_isMarkVisable = false;
-				auto su = ScaleBy::create(0.2f, 1.1f);
-				auto call = CallFunc::create(std::bind(&ActionButton::setProgressMark, skill5Button));
-				auto seq = newSequence(su, su->reverse(), call);
-				skill5Button->runAction(seq);
-			}
-			else
-			{
-				skill5Button->updateProgressMark();
-			}
-		}
-	}
+
+	if (btn->ougismarkSprite)
+		btn->ougismarkSprite->setVisible(false);
+	btn->_isMarkVisable = false;
+
+	if (!btn->clipper)
+		btn->setProgressMark();
+	btn->updateProgressMark();
 }
 
 void HudLayer::setEXPLose()
@@ -908,7 +915,7 @@ void HudLayer::setReportCache()
 					reportSPCSprite->removeFromParent();
 				}
 				reportSPCSprite = createSPCReport(data.kills, num2);
-				reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 115));
+				reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 118));
 				addChild(reportSPCSprite, 500);
 				auto fn = FadeIn::create(0.8f);
 				auto mv = MoveBy::create(0.8f, Vec2(0, 10));
@@ -927,7 +934,7 @@ void HudLayer::setReportCache()
 				}
 				reportSPCSprite = createSPCReport(data.kills, num2);
 				reportSPCSprite->setScale(2.0);
-				reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 105));
+				reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 112));
 				addChild(reportSPCSprite, 500);
 				auto st = ScaleTo::create(0.8f, 1.0f, 1.0f);
 				auto call2 = CallFunc::create(std::bind(&HudLayer::stopSPCReport, this));
@@ -955,6 +962,8 @@ void HudLayer::setBuffDisplay(const char *buffName, float buffStayTime)
 
 void HudLayer::refreshBuffIndicators()
 {
+	_buffSlots.clear();
+
 	auto gameLayer = getGameLayer();
 	auto player = gameLayer ? gameLayer->currentPlayer : nullptr;
 	if (!player)
@@ -977,9 +986,9 @@ void HudLayer::refreshBuffIndicators()
 	if (buffs.empty())
 		return;
 
-	constexpr float kSlotSize = 22.0f;
-	constexpr float kSpacingX = 25.0f;
-	constexpr float kSpacingY = 26.0f;
+	constexpr float kSlotSize = 26.0f;
+	constexpr float kSpacingX = 29.0f;
+	constexpr float kSpacingY = 29.0f;
 	constexpr int kColsPerRow = 6;
 
 	for (size_t i = 0; i < buffs.size(); ++i)
@@ -993,50 +1002,107 @@ void HudLayer::refreshBuffIndicators()
 		slotNode->setAnchorPoint(Vec2(0.0f, 1.0f));
 		slotNode->setPosition(Vec2(col * kSpacingX, -row * kSpacingY));
 
-		// Gold-amber outer frame matching game HUD style + dark inner backing
-		auto frameBorder = LayerColor::create(ccc4(220, 170, 60, 235), kSlotSize, kSlotSize);
-		frameBorder->setPosition(Vec2(0.0f, 0.0f));
-		slotNode->addChild(frameBorder, 0);
-
-		auto innerBg = LayerColor::create(ccc4(18, 22, 30, 230), kSlotSize - 2.0f, kSlotSize - 2.0f);
-		innerBg->setPosition(Vec2(1.0f, 1.0f));
-		slotNode->addChild(innerBg, 1);
-
 		SpriteFrame *iconFrame = !buff.iconFrame.empty() ? getSpriteFrame(buff.iconFrame) : nullptr;
 		if (!iconFrame)
 			iconFrame = getSpriteFrame(player->getName() + "_skill1.png");
 		if (!iconFrame)
 			iconFrame = getSpriteFrame(player->getName() + "_avatar.png");
 
+		auto stencil = Sprite::createWithSpriteFrameName("skill_freeze.png");
+		const CCSize stencilSize = stencil->getContentSize();
+		const float circleScale = (stencilSize.width > 0.0f) ? (kSlotSize / stencilSize.width) : 1.0f;
+		stencil->setAnchorPoint(Vec2(0.5f, 0.5f));
+		stencil->setPosition(Vec2(kSlotSize * 0.5f, kSlotSize * 0.5f));
+		stencil->setScale(circleScale);
+
+		auto clipper = ClippingNode::create(stencil);
+		clipper->setAlphaThreshold(0.05f);
+		clipper->setPosition(Vec2(0.0f, 0.0f));
+
+		auto darkBg = Sprite::createWithSpriteFrameName("skill_freeze.png");
+		darkBg->setAnchorPoint(Vec2(0.5f, 0.5f));
+		darkBg->setPosition(Vec2(kSlotSize * 0.5f, kSlotSize * 0.5f));
+		darkBg->setScale(circleScale);
+		darkBg->setColor(ccc3(20, 24, 32));
+		darkBg->setOpacity(200);
+		clipper->addChild(darkBg, 0);
+
 		if (iconFrame)
 		{
 			auto iconSprite = Sprite::createWithSpriteFrame(iconFrame);
 			const CCSize sz = iconSprite->getContentSize();
 			if (sz.width > 0.0f && sz.height > 0.0f)
-			{
-				const float target = kSlotSize - 3.0f;
-				iconSprite->setScale(MIN(target / sz.width, target / sz.height));
-			}
+				iconSprite->setScale(MIN(kSlotSize / sz.width, kSlotSize / sz.height));
 			iconSprite->setPosition(Vec2(kSlotSize * 0.5f, kSlotSize * 0.5f));
-			slotNode->addChild(iconSprite, 2);
+			clipper->addChild(iconSprite, 1);
 		}
+		slotNode->addChild(clipper, 1);
 
-		// High-contrast countdown pill ONLY for timed buffs (no ON/OFF badge for untimed stances like Eight Gates Lee)
-		if (buff.timed)
+		BuffSlotUI slotUI;
+		if (buff.timed && buff.duration > 0.0f)
 		{
-			auto timerBg = LayerColor::create(ccc4(0, 0, 0, 200), kSlotSize - 2.0f, 8.5f);
-			timerBg->setPosition(Vec2(1.0f, 1.0f));
-			slotNode->addChild(timerBg, 3);
+			auto freezeSprite = Sprite::createWithSpriteFrameName("skill_freeze.png");
+			auto progress = ProgressTimer::create(freezeSprite);
+			progress->setType(kCCProgressTimerTypeRadial);
+			progress->setReverseDirection(true);
+			progress->setAnchorPoint(Vec2(0.5f, 0.5f));
+			progress->setPosition(Vec2(kSlotSize * 0.5f, kSlotSize * 0.5f));
+			progress->setScale(circleScale);
+			progress->setPercentage(clampf((buff.remaining / buff.duration) * 100.0f, 0.0f, 100.0f));
+			slotNode->addChild(progress, 2);
 
-			std::string labelText = format("{}s", static_cast<int>(ceilf(MAX(0.1f, buff.remaining))));
-			auto timerLabel = CCLabelTTF::create(labelText.c_str(), "Arial", 8);
-			timerLabel->setColor(ccc3(255, 245, 200));
-			timerLabel->setAnchorPoint(Vec2(0.5f, 0.5f));
-			timerLabel->setPosition(Vec2(kSlotSize * 0.5f, 5.2f));
-			slotNode->addChild(timerLabel, 4);
+			const int sec = static_cast<int>(ceilf(MAX(0.1f, buff.remaining)));
+			auto label = CCLabelBMFont::create(to_cstr(sec), Fonts::Default);
+			label->setAnchorPoint(Vec2(0.5f, 0.5f));
+			label->setScale(0.26f);
+			label->setPosition(Vec2(kSlotSize * 0.5f, kSlotSize * 0.5f));
+			slotNode->addChild(label, 3);
+
+			slotUI.progress = progress;
+			slotUI.label = label;
+			slotUI.lastSec = sec;
 		}
-
+		_buffSlots.push_back(slotUI);
 		_buffContainer->addChild(slotNode);
+	}
+}
+
+void HudLayer::updateBuffTimers(float dt)
+{
+	if (_buffSlots.empty())
+		return;
+
+	auto gameLayer = getGameLayer();
+	auto player = gameLayer ? gameLayer->currentPlayer : nullptr;
+	if (!player)
+		return;
+
+	const auto &buffs = player->getActiveBuffs();
+	if (buffs.size() != _buffSlots.size())
+	{
+		refreshBuffIndicators();
+		return;
+	}
+
+	for (size_t i = 0; i < buffs.size(); ++i)
+	{
+		const auto &buff = buffs[i];
+		auto &slot = _buffSlots[i];
+		if (!buff.timed || buff.duration <= 0.0f)
+			continue;
+
+		if (slot.progress)
+			slot.progress->setPercentage(clampf((buff.remaining / buff.duration) * 100.0f, 0.0f, 100.0f));
+
+		if (slot.label)
+		{
+			const int sec = static_cast<int>(ceilf(MAX(0.1f, buff.remaining)));
+			if (sec != slot.lastSec)
+			{
+				slot.lastSec = sec;
+				slot.label->setString(to_cstr(sec));
+			}
+		}
 	}
 }
 
@@ -1111,7 +1177,7 @@ void HudLayer::stopSPCReport()
 	{
 		reportSPCSprite->stopAllActions();
 		unschedule(schedule_selector(HudLayer::updateSPCReprot));
-		reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 105));
+		reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 112));
 		reportSPCSprite->setScale(1.0f);
 		auto delay = DelayTime::create(1.6f);
 		auto call = CallFunc::create(std::bind(&HudLayer::clearSPCReport, this));
@@ -1123,82 +1189,63 @@ void HudLayer::updateSPCReprot(float dt)
 {
 	if (reportSPCSprite)
 	{
-		reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 105));
+		reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 112));
 	}
+}
+
+static Sprite *createStreakBannerSprite(const char *nswosFrame, const char *legacyFrame)
+{
+	SpriteFrame *frame = getSpriteFrame(nswosFrame);
+	if (!frame)
+		frame = getSpriteFrame(legacyFrame);
+	return frame ? Sprite::createWithSpriteFrame(frame) : Sprite::create();
 }
 
 Sprite *HudLayer::createSPCReport(uint32_t killNum, int num)
 {
-	bool isBrocast = false;
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-	{
-		isBrocast = true;
-	}
+	const bool isVoice = UserDefault::sharedUserDefault()->getBoolForKey("isVoice");
 
+	struct StreakTier
+	{
+		const char *nswosFrame;
+		const char *legacyFrame;
+		const char *audio;
+	};
+
+	const StreakTier *tier = nullptr;
 	if (num == 1)
 	{
-		if (killNum < 10)
-		{
-			reportSPCSprite = Sprite::createWithSpriteFrameName("DoubleKill_rpf.png");
-			if (isBrocast)
-				SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/kill2_1.ogg");
-		}
-		else if (killNum < 20)
-		{
-			reportSPCSprite = Sprite::createWithSpriteFrameName("KillingSpree_rpf.png");
-			if (isBrocast)
-				SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/kill2_2.ogg");
-		}
-		else if (killNum < 30)
-		{
-			reportSPCSprite = Sprite::createWithSpriteFrameName("Unstoppable_rpf.png");
-			if (isBrocast)
-				SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/kill2_3.ogg");
-		}
-		else
-		{
-			reportSPCSprite = Sprite::createWithSpriteFrameName("GodLike_rpf.png");
-			if (isBrocast)
-				SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/kill2_4.ogg");
-		}
+		static const StreakTier kDoubleTiers[] = {
+			{"killbanner_DoubleKill.png", "DoubleKill_rpf.png", "Audio/Menu/kill2_1.ogg"},
+			{"killbanner_KillingSpree.png", "KillingSpree_rpf.png", "Audio/Menu/kill2_2.ogg"},
+			{"killbanner_Unstoppable.png", "Unstoppable_rpf.png", "Audio/Menu/kill2_3.ogg"},
+			{"killbanner_GodLike.png", "GodLike_rpf.png", "Audio/Menu/kill2_4.ogg"},
+		};
+		const int idx = (killNum < 10) ? 0 : (killNum < 20) ? 1 : (killNum < 30) ? 2 : 3;
+		tier = &kDoubleTiers[idx];
 	}
 	else if (num == 2)
 	{
-		if (killNum < 10)
-		{
-			reportSPCSprite = Sprite::createWithSpriteFrameName("TripleKill_rpf.png");
-			if (isBrocast)
-				SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/kill3_1.ogg");
-		}
-		else if (killNum < 20)
-		{
-			reportSPCSprite = Sprite::createWithSpriteFrameName("Dominating_rpf.png");
-			if (isBrocast)
-				SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/kill3_2.ogg");
-		}
-		else if (killNum < 30)
-		{
-			reportSPCSprite = Sprite::createWithSpriteFrameName("Rampage_rpf.png");
-			if (isBrocast)
-				SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/kill3_3.ogg");
-		}
-		else if (killNum >= 30)
-		{
-			reportSPCSprite = Sprite::createWithSpriteFrameName("HolyShit_rpf.png");
-			if (isBrocast)
-				SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/kill3_4.ogg");
-		}
+		static const StreakTier kTripleTiers[] = {
+			{"killbanner_TripleKill.png", "TripleKill_rpf.png", "Audio/Menu/kill3_1.ogg"},
+			{"killbanner_Dominating.png", "Dominating_rpf.png", "Audio/Menu/kill3_2.ogg"},
+			{"killbanner_Rampage.png", "Rampage_rpf.png", "Audio/Menu/kill3_3.ogg"},
+			{"killbanner_HolyShit.png", "HolyShit_rpf.png", "Audio/Menu/kill3_4.ogg"},
+		};
+		const int idx = (killNum < 10) ? 0 : (killNum < 20) ? 1 : (killNum < 30) ? 2 : 3;
+		tier = &kTripleTiers[idx];
 	}
 	else
 	{
-		reportSPCSprite = Sprite::createWithSpriteFrameName("MonsterKill_rpf.png");
-		if (isBrocast)
-			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/kill4.ogg");
+		static const StreakTier kMonsterTier = {
+			"killbanner_MonsterKill.png", "MonsterKill_rpf.png", "Audio/Menu/kill4.ogg"
+		};
+		tier = &kMonsterTier;
 	}
 
-	// a missing frame used to return nullptr here and crash setReportCache() on a triple kill
-	if (!reportSPCSprite)
-		reportSPCSprite = Sprite::create();
+	reportSPCSprite = createStreakBannerSprite(tier->nswosFrame, tier->legacyFrame);
+	if (isVoice && tier->audio)
+		SimpleAudioEngine::sharedEngine()->playEffect(tier->audio);
 
 	return reportSPCSprite;
 }
