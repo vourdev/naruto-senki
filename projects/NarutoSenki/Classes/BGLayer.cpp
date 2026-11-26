@@ -2,11 +2,12 @@
 
 void BGLayer::initBg(int mapId)
 {
-	bgMap = Sprite::create(GetMapBgPath(mapId));
-	if (!bgMap)
+	const auto path = GetMapBgPath(mapId);
+	if (!FileUtils::sharedFileUtils()->isFileExist(path))
 	{
-		bgMap = Sprite::create(GetMapBgPath(1));
+		return;
 	}
+	bgMap = Sprite::create(path);
 	if (bgMap)
 	{
 		bgMap->setAnchorPoint(Vec2(0, 0));

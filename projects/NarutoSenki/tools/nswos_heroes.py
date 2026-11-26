@@ -232,3 +232,41 @@ def battle_units() -> list[str]:
         if form not in units:
             units.append(form)
     return units
+
+
+def small_portrait(hero: str) -> Image.Image | None:
+    """Uniform 72x72 NSWOS square close-up portrait for GameOver scoreboard rows."""
+    from PIL import ImageDraw
+    base_hero = FORM_BASE.get(hero, hero)
+    sel_img = None
+    p = nswos_art(hero, "SelectButton") or nswos_art(base_hero, "SelectButton")
+    if p is not None:
+        sel_img = Image.open(p).convert("RGBA")
+    else:
+        half = bs_frame(f"{hero}_half", ("Select",)) or bs_frame(f"{base_hero}_half", ("Select",))
+        face = None
+        if half is not None:
+            face = locate_face(hero, half) or (locate_face(base_hero, half) if base_hero != hero else None)
+        if half is not None and face is not None:
+            sel_img = framed_face("SelectButton", half, face)
+
+    if sel_img is not None:
+        # Clean inscribed square (46, 42, 130, 126) inside the 176x176 diamond free of diagonal bevels
+        crop = sel_img.crop((46, 42, 130, 126)).resize((72, 72), Image.Resampling.LANCZOS)
+    else:
+        av = bs_frame(f"{hero}_small", ("Result",)) or bs_frame(f"{hero}_avatar", ("UI",))
+        if av is None:
+            return None
+        w, h = av.size
+        if (w, h) == (100, 88):
+            crop = av.crop((20, 4, 86, 70)).resize((72, 72), Image.Resampling.LANCZOS)
+        else:
+            side = min(w, h)
+            crop = av.crop(((w - side) // 2, 0, (w - side) // 2 + side, side)).resize((72, 72), Image.Resampling.LANCZOS)
+
+    out = Image.new("RGBA", (72, 72), (20, 20, 26, 255))
+    out.alpha_composite(crop)
+    d = ImageDraw.Draw(out)
+    d.rectangle((0, 0, 71, 71), outline=(145, 118, 74, 235), width=2)
+    d.rectangle((2, 2, 69, 69), outline=(28, 24, 30, 220), width=1)
+    return out

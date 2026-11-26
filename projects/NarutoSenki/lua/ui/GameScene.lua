@@ -51,10 +51,14 @@ function GameScene:init()
 end
 
 function GameScene:onLogo()
+    if self._introLogoShown then return end
+    self._introLogoShown = true
     local layer = self.introLayer
     local cx, top = display.cx, display.height
 
-    audio.playSound(ns.menu.MENU_INTRO)
+    if not save or not save.isVoice or save.isVoice() then
+        audio.playSound(ns.menu.MENU_INTRO)
+    end
 
     -- blood moon backdrop (not interactive: only taps on the logo count as cheat taps)
     layer:addChild(nswos.sprite('title/logo_bg1', 0.40, cx - u(8), u(180)))
@@ -157,8 +161,9 @@ function GameScene:onPush()
 
     tools.initSqliteDB()
 
+    audio.stopAllSounds()
     audio.stopMusic(true)
-    audio.playSound(ns.menu.CONFIRM)
+    nswos.playUiSfx('confirm')
 
     local layer = self.introLayer
     local cx, cy = display.cx, display.cy

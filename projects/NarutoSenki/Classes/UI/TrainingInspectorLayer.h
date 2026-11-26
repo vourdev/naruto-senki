@@ -56,19 +56,19 @@ private:
 
 	// Left Panel (Target / Dummy Inspector)
 	Sprite *_targetAvatar = nullptr;
-	CCLabelTTF *_targetNameLabel = nullptr;
-	CCLabelTTF *_targetStatusLabel = nullptr;
-	CCLabelTTF *_targetLvLabel = nullptr;
+	CCLabelBMFont *_targetNameLabel = nullptr;
+	CCLabelBMFont *_targetStatusLabel = nullptr;
+	CCLabelBMFont *_targetLvLabel = nullptr;
 	Node *_targetLvStarsNode = nullptr;
 
 	// HP Bar
 	LayerColor *_hpBarBg = nullptr;
 	LayerColor *_hpBarFill = nullptr;
-	CCLabelTTF *_hpBarText = nullptr;
+	CCLabelBMFont *_hpBarText = nullptr;
 
 	// Target Gear Slots
-	CCLabelTTF *_gearCountLabel = nullptr;
-	CCLabelTTF *_tapToRemoveLabel = nullptr;
+	CCLabelBMFont *_gearCountLabel = nullptr;
+	CCLabelBMFont *_tapToRemoveLabel = nullptr;
 	Sprite *_gearSlots[3] = { nullptr, nullptr, nullptr };
 	Sprite *_gearIcons[3] = { nullptr, nullptr, nullptr };
 	Sprite *_gearBorders[3] = { nullptr, nullptr, nullptr };
@@ -91,9 +91,9 @@ private:
 
 	// Selected gear detail
 	int _selectedGearIndex = 10; // Default to Smoke Bomb (index 10) as in screenshot
-	CCLabelTTF *_gearTitleLabel = nullptr;
-	CCLabelTTF *_gearTagLabel = nullptr;
-	CCLabelTTF *_gearDescLabel = nullptr;
+	CCLabelBMFont *_gearTitleLabel = nullptr;
+	CCLabelBMFont *_gearTagLabel = nullptr;
+	CCLabelBMFont *_gearDescLabel = nullptr;
 
 	// Touch tracking
 	Vec2 _touchStart;
@@ -106,6 +106,6 @@ private:
 	static constexpr double kDoubleTapMs = 320.0;
 
 	// Gold & feedback
-	CCLabelTTF *_goldLabel = nullptr;
-	CCLabelTTF *_feedbackLabel = nullptr;
+	CCLabelBMFont *_goldLabel = nullptr;
+	CCLabelBMFont *_feedbackLabel = nullptr;
 };

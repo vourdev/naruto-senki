@@ -23,8 +23,8 @@ public:
 	CCLabelBMFont *coinLabel = nullptr;
 
 	Sprite *gearDetail = nullptr;
-	CCLabelTTF *gearTitleLabel = nullptr;
-	CCLabelTTF *gearDescLabel = nullptr;
+	CCLabelBMFont *gearTitleLabel = nullptr;
+	CCLabelBMFont *gearDescLabel = nullptr;
 	Sprite *gears_bg = nullptr;
 
 	ScrewLayer *_screwLayer = nullptr;

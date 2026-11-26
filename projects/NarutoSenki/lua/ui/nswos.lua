@@ -12,7 +12,108 @@ nswos = {}
 
 nswos.K = NswosAssets.K
 nswos.FONT = 'Fonts/nswos_1.fnt'
+nswos.FONT_SERIF = 'Fonts/nswos_serif.fnt'
 nswos.GOLD = ccc3(192, 139, 86)
+nswos.COLORS = {
+    text = ccc3(246, 242, 232),
+    muted = ccc3(185, 175, 155),
+    gold = ccc3(242, 212, 120),
+    rim = ccc4(200, 164, 93, 230),
+}
+
+local _sfxLastTime = {}
+local SFX_MAP = {
+    click = 'Audio/Menu/select.ogg',
+    hover = 'Audio/Menu/page_music.ogg',
+    page = 'Audio/Menu/page_music.ogg',
+    mode = 'Audio/Menu/select2.ogg',
+    skill = 'Audio/Menu/select3.ogg',
+    confirm = 'Audio/Menu/confirm.ogg',
+    confirm_seal = 'Audio/Menu/confirm2.ogg',
+    cancel = 'Audio/Menu/cancel.ogg',
+    close = 'Audio/Menu/cancel.ogg',
+    popup_open = 'Audio/Menu/notif_music.ogg',
+    form = 'Audio/Menu/chang_btn.ogg',
+    error = 'Audio/Menu/failed_btn.ogg',
+}
+
+function nswos.playUiSfx(kind)
+    if save and save.isVoice and not save.isVoice() then return end
+    local path = SFX_MAP[kind] or SFX_MAP.click
+    local now = os.clock()
+    if _sfxLastTime[path] and (now - _sfxLastTime[path]) < 0.08 then return end
+    _sfxLastTime[path] = now
+    audio.playSound(path)
+end
+
+function nswos.makeButton(opts)
+    local caption = opts.caption or ''
+    local variant = opts.variant or 'secondary'
+    local w = opts.width or 72
+    local h = opts.height or 20
+    local font = opts.font or nswos.FONT
+
+    local spriteKeys = {
+        primary = 'buttons/primary',
+        secondary = 'buttons/secondary',
+        tertiary = 'buttons/tertiary',
+        danger = 'buttons/danger',
+        icon = 'buttons/icon',
+        form = 'buttons/form',
+    }
+    local txtColors = {
+        primary = ccc3(252, 246, 232),
+        secondary = ccc3(246, 242, 232),
+        tertiary = ccc3(228, 224, 214),
+        danger = ccc3(252, 242, 236),
+        icon = ccc3(242, 212, 120),
+        form = ccc3(252, 246, 232),
+    }
+    local skey = spriteKeys[variant] or 'buttons/secondary'
+    local baseCol = txtColors[variant] or ccc3(246, 242, 232)
+
+    local function buildFace(state)
+        local txtCol = baseCol
+        local box = display.newSprite()
+        box:setContentSize(CCSize(w, h))
+        box:setAnchorPoint(CCPoint(0.5, 0.5))
+        local plate = display.newSprite(nswos.path(skey))
+        if plate and plate:getContentSize().width > 0 then
+            local psz = plate:getContentSize()
+            plate:setScaleX(w / psz.width)
+            plate:setScaleY(h / psz.height)
+            plate:setPosition(w / 2, h / 2)
+            if state == 1 then
+                plate:setColor(ccc3(205, 190, 175))
+            elseif state == 2 then
+                plate:setColor(ccc3(120, 120, 120))
+                plate:setOpacity(150)
+                txtCol = ccc3(145, 145, 145)
+            end
+            box:addChild(plate, 0)
+        end
+        local lbl = CCLabelBMFont:create(caption, font)
+        lbl:setColor(txtCol)
+        local lw = math.max(1, lbl:getContentSize().width)
+        local lh = math.max(1, lbl:getContentSize().height)
+        local innerW = (variant == 'icon') and (w * 0.62) or ((variant == 'form') and (w * 0.68) or (w * 0.72))
+        local sc = math.min(0.30 * nswos.K, (h * 0.58) / lh, innerW / lw)
+        lbl:setScale(sc)
+        lbl:setPosition(w / 2, h / 2 + 0.5)
+        box:addChild(lbl, 2)
+        return box
+    end
+
+    local item = CCMenuItemSprite:create(buildFace(0), buildFace(1), buildFace(2))
+    item:registerScriptTapHandler(function()
+        if item.isEnabled and not item:isEnabled() then return end
+        if opts.sfx ~= false then
+            nswos.playUiSfx(opts.sfx or 'click')
+        end
+        if opts.listener then opts.listener() end
+    end)
+    return item
+end
 
 --- NSWOS design units -> BlackSoul design units
 function nswos.u(v) return v * nswos.K end

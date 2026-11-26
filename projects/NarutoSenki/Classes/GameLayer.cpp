@@ -1386,7 +1386,7 @@ int GameLayer::getMapCount()
 	auto fileUtils = FileUtils::sharedFileUtils();
 	while (fileUtils->isFileExist(format("Maps/{}.tmx", index++).c_str()))
 		mapCount++;
-	const int kMaxStandardMaps = 23;
+	const int kMaxStandardMaps = 30;
 	mapCount = std::min(mapCount, kMaxStandardMaps);
 	CCLOG("===== Found %d maps (capped to %d) =====", mapCount, kMaxStandardMaps);
 	return mapCount;

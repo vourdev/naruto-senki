@@ -75,6 +75,7 @@ bool TrainingInspectorLayer::init(RenderTexture *snapshoot)
 		return false;
 
 	SimpleAudioEngine::sharedEngine()->stopAllEffects();
+	nswos::playUiSfx(nswos::UiSfx::PopupOpen);
 
 	// Preload all 15 gear frames into sprite frame cache if needed
 	for (int g = 0; g < kTotalGears; ++g)
@@ -109,7 +110,6 @@ bool TrainingInspectorLayer::init(RenderTexture *snapshoot)
 
 void TrainingInspectorLayer::setupUI()
 {
-	// Proportional dialog dimensions matching the reference mockup (aspect ratio ~1.61)
 	_dialogW = 454.0f;
 	_dialogH = 282.0f;
 	_dialogX = (winSize.width - _dialogW) * 0.5f;
@@ -119,65 +119,41 @@ void TrainingInspectorLayer::setupUI()
 	_dialogNode->setPosition(Vec2(_dialogX, _dialogY));
 	addChild(_dialogNode, 10);
 
-	// Main dialog dark background box
-	LayerColor *dialogBg = LayerColor::create(ccc4(33, 33, 33, 248), _dialogW, _dialogH);
-	dialogBg->setAnchorPoint(Vec2(0, 0));
-	dialogBg->setPosition(Vec2(0, 0));
-	_dialogNode->addChild(dialogBg, 0);
+	constexpr const char *kUiFont = nswos::kFont;
 
-	// Outer Red Borders
-	ccColor4B redBorder = ccc4(120, 120, 118, 255); // NSWOS gunmetal frame
-	LayerColor *borderTop = LayerColor::create(redBorder, _dialogW, 1.5f);
-	borderTop->setPosition(Vec2(0, _dialogH - 1.5f));
-	_dialogNode->addChild(borderTop, 1);
-
-	LayerColor *borderBottom = LayerColor::create(redBorder, _dialogW, 1.5f);
-	borderBottom->setPosition(Vec2(0, 0));
-	_dialogNode->addChild(borderBottom, 1);
-
-	LayerColor *borderLeft = LayerColor::create(redBorder, 1.5f, _dialogH);
-	borderLeft->setPosition(Vec2(0, 0));
-	_dialogNode->addChild(borderLeft, 1);
-
-	LayerColor *borderRight = LayerColor::create(redBorder, 1.5f, _dialogH);
-	borderRight->setPosition(Vec2(_dialogW - 1.5f, 0));
-	_dialogNode->addChild(borderRight, 1);
-
-	// NSWOS smoke strip header with the screen title in the NSWOS brush font
-	Sprite *scrollBar = Sprite::create(nswos::path("select/button_bg").c_str());
-	if (scrollBar)
+	// ChatGPT 1-theme NSWOS dark charcoal/crimson/antique-gold panel
+	Sprite *panelBg = Sprite::create(nswos::path("training/panel_bg").c_str());
+	if (panelBg && panelBg->getContentSize().width > 0)
 	{
-		scrollBar->setScaleX((_dialogW - 3.0f) / scrollBar->getContentSize().width);
-		scrollBar->setScaleY(26.0f / scrollBar->getContentSize().height);
-		scrollBar->setAnchorPoint(Vec2(0, 1));
-		scrollBar->setPosition(Vec2(1.5f, _dialogH - 1.5f));
-		_dialogNode->addChild(scrollBar, 2);
+		panelBg->setAnchorPoint(Vec2(0, 0));
+		panelBg->setPosition(Vec2(0, 0));
+		panelBg->setScaleX(_dialogW / panelBg->getContentSize().width);
+		panelBg->setScaleY(_dialogH / panelBg->getContentSize().height);
+		_dialogNode->addChild(panelBg, 0);
 	}
-	auto header = CCLabelBMFont::create("TRAINING", nswos::kFont);
-	header->setScale(0.42f * nswos::K);
-	header->setAnchorPoint(Vec2(0, 0.5f));
-	header->setPosition(Vec2(12.0f, _dialogH - 14.0f));
-	_dialogNode->addChild(header, 3);
+	else
+	{
+		LayerColor *fallback = LayerColor::create(ccc4(20, 20, 26, 248), _dialogW, _dialogH);
+		_dialogNode->addChild(fallback, 0);
+	}
 
-	// Close Button ('X' icon) at top-right inside the decorative header
-	MenuItem *closeItem = MenuItemSprite::create(
-		Sprite::createWithSpriteFrameName("close_btn1.png"),
-		Sprite::createWithSpriteFrameName("close_btn2.png"),
-		this, menu_selector(TrainingInspectorLayer::onCloseClicked));
+	auto header = CCLabelBMFont::create("TRAINING", nswos::kFont);
+	header->setScale(0.38f * nswos::K);
+	header->setColor(ccc3(244, 236, 218));
+	header->setAnchorPoint(Vec2(0, 0.5f));
+	header->setPosition(Vec2(14.0f, _dialogH - 17.0f));
+	_dialogNode->addChild(header, 5);
+
+	// Crisp NSWOS 'X' icon close button top-right inside header bar
+	auto closeItem = nswos::makeButton("X", nswos::ButtonVariant::Icon, 20.0f, 18.0f,
+									   this, menu_selector(TrainingInspectorLayer::onCloseClicked));
 	if (closeItem)
 	{
-		closeItem->setScale(0.85f);
-		closeItem->setPosition(Vec2(_dialogW - 18.0f, _dialogH - 18.0f));
-
+		closeItem->setPosition(Vec2(_dialogW - 18.0f, _dialogH - 17.0f));
 		Menu *topMenu = Menu::create(closeItem, nullptr);
 		topMenu->setPosition(Vec2(0, 0));
 		_dialogNode->addChild(topMenu, 50);
 	}
-
-	// Vertical divider line between left panel and right panel
-	LayerColor *panelDivider = LayerColor::create(ccc4(192, 139, 86, 150), 1.5f, _dialogH - 45.0f);
-	panelDivider->setPosition(Vec2(166.0f, 8.0f));
-	_dialogNode->addChild(panelDivider, 1);
 
 	// ==================== LEFT PANEL: TARGET (DUMMY) INSPECTOR ====================
 	auto target = getTarget();
@@ -202,100 +178,100 @@ void TrainingInspectorLayer::setupUI()
 	{
 		float maxDim = std::max(_targetAvatar->getContentSize().width, _targetAvatar->getContentSize().height);
 		if (maxDim > 0.0f)
-			_targetAvatar->setScale(56.0f / maxDim);
-		_targetAvatar->setPosition(Vec2(38.0f, 198.0f));
+			_targetAvatar->setScale(52.0f / maxDim);
+		_targetAvatar->setPosition(Vec2(37.0f, 204.0f));
 		_dialogNode->addChild(_targetAvatar, 5);
 	}
 
-	// Target Name (HD 2x supersampled, clamped cleanly within left panel)
+	// Target Name (clean NSWOS serif, clamped cleanly inside left column [10..172])
 	string displayName = targetName;
 	for (auto &c : displayName) c = toupper(c);
-	_targetNameLabel = CCLabelTTF::create(displayName.c_str(), "Fonts/njnaruto.ttf", 30);
-	float nameMaxW = 86.0f;
+	_targetNameLabel = CCLabelBMFont::create(displayName.c_str(), kUiFont);
+	float nameMaxW = 94.0f;
 	float nameW = _targetNameLabel->getContentSize().width;
-	_targetNameLabel->setScale(nameW > 0.0f ? std::min(0.5f, nameMaxW / nameW) : 0.5f);
-	_targetNameLabel->setColor(ccc3(255, 255, 255));
+	_targetNameLabel->setScale(nameW > 0.0f ? std::min(0.24f * nswos::K, nameMaxW / nameW) : 0.24f * nswos::K);
+	_targetNameLabel->setColor(ccc3(244, 240, 230));
 	_targetNameLabel->setAnchorPoint(Vec2(0, 0.5f));
-	_targetNameLabel->setPosition(Vec2(72.0f, 217.0f));
+	_targetNameLabel->setPosition(Vec2(70.0f, 222.0f));
 	_dialogNode->addChild(_targetNameLabel, 5);
 
-	// Target Status: "PLAYER ALIVE" / "RESPAWN IN XS" (HD 2x supersampled)
-	_targetStatusLabel = CCLabelTTF::create("PLAYER ALIVE", "Fonts/njnaruto.ttf", 22);
-	_targetStatusLabel->setScale(0.5f);
-	_targetStatusLabel->setColor(ccc3(118, 224, 40));
+	// Target Status: "PLAYER ALIVE" / "RESPAWN IN XS"
+	_targetStatusLabel = CCLabelBMFont::create("PLAYER ALIVE", kUiFont);
+	_targetStatusLabel->setScale(0.20f * nswos::K);
+	_targetStatusLabel->setColor(ccc3(115, 220, 145));
 	_targetStatusLabel->setAnchorPoint(Vec2(0, 0.5f));
-	_targetStatusLabel->setPosition(Vec2(72.0f, 198.0f));
+	_targetStatusLabel->setPosition(Vec2(70.0f, 204.0f));
 	_dialogNode->addChild(_targetStatusLabel, 5);
 
-	// Target Level: "LV 6" (HD 2x supersampled)
-	_targetLvLabel = CCLabelTTF::create("LV 6", "Fonts/njnaruto.ttf", 24);
-	_targetLvLabel->setScale(0.5f);
-	_targetLvLabel->setColor(ccc3(255, 255, 255));
+	// Target Level: "LV 6"
+	_targetLvLabel = CCLabelBMFont::create("LV 6", kUiFont);
+	_targetLvLabel->setScale(0.21f * nswos::K);
+	_targetLvLabel->setColor(ccc3(240, 212, 130));
 	_targetLvLabel->setAnchorPoint(Vec2(0, 0.5f));
-	_targetLvLabel->setPosition(Vec2(72.0f, 178.0f));
+	_targetLvLabel->setPosition(Vec2(70.0f, 185.0f));
 	_dialogNode->addChild(_targetLvLabel, 5);
 
-	// 6 small orange star/square pips next to LV
+	// 6 small antique-gold pips next to LV
 	_targetLvStarsNode = Node::create();
-	_targetLvStarsNode->setPosition(Vec2(106.0f, 174.5f));
+	_targetLvStarsNode->setPosition(Vec2(102.0f, 181.5f));
 	_dialogNode->addChild(_targetLvStarsNode, 5);
 
-	// Enlarged Realtime HP Bar (Width 150px, Height 20px)
-	float hpBarW = 150.0f;
-	float hpBarH = 20.0f;
-	float hpBarX = 8.0f;
-	float hpBarY = 134.0f;
+	// Realtime HP Bar (Width 154px, Height 18px, crisp gold border)
+	float hpBarW = 154.0f;
+	float hpBarH = 18.0f;
+	float hpBarX = 11.0f;
+	float hpBarY = 142.0f;
 
-	_hpBarBg = LayerColor::create(ccc4(12, 14, 16, 255), hpBarW, hpBarH);
+	_hpBarBg = LayerColor::create(ccc4(14, 15, 20, 255), hpBarW, hpBarH);
 	_hpBarBg->setPosition(Vec2(hpBarX, hpBarY));
 	_dialogNode->addChild(_hpBarBg, 4);
 
-	_hpBarFill = LayerColor::create(ccc4(65, 195, 80, 255), hpBarW, hpBarH);
+	_hpBarFill = LayerColor::create(ccc4(65, 185, 95, 255), hpBarW, hpBarH);
 	_hpBarFill->setPosition(Vec2(hpBarX, hpBarY));
 	_dialogNode->addChild(_hpBarFill, 5);
 
-	// 1px border around HP bar
-	LayerColor *hpBorderTop = LayerColor::create(ccc4(35, 38, 45, 255), hpBarW, 1.0f);
+	ccColor4B hpBorderCol = ccc4(185, 152, 88, 200);
+	LayerColor *hpBorderTop = LayerColor::create(hpBorderCol, hpBarW, 1.0f);
 	hpBorderTop->setPosition(Vec2(hpBarX, hpBarY + hpBarH - 1.0f));
 	_dialogNode->addChild(hpBorderTop, 6);
-	LayerColor *hpBorderBot = LayerColor::create(ccc4(35, 38, 45, 255), hpBarW, 1.0f);
+	LayerColor *hpBorderBot = LayerColor::create(hpBorderCol, hpBarW, 1.0f);
 	hpBorderBot->setPosition(Vec2(hpBarX, hpBarY));
 	_dialogNode->addChild(hpBorderBot, 6);
-	LayerColor *hpBorderL = LayerColor::create(ccc4(35, 38, 45, 255), 1.0f, hpBarH);
+	LayerColor *hpBorderL = LayerColor::create(hpBorderCol, 1.0f, hpBarH);
 	hpBorderL->setPosition(Vec2(hpBarX, hpBarY));
 	_dialogNode->addChild(hpBorderL, 6);
-	LayerColor *hpBorderR = LayerColor::create(ccc4(35, 38, 45, 255), 1.0f, hpBarH);
+	LayerColor *hpBorderR = LayerColor::create(hpBorderCol, 1.0f, hpBarH);
 	hpBorderR->setPosition(Vec2(hpBarX + hpBarW - 1.0f, hpBarY));
 	_dialogNode->addChild(hpBorderR, 6);
 
-	// Centered HP text (HD 2x supersampled)
-	_hpBarText = CCLabelTTF::create("HP 15500 / 15500", "Fonts/njnaruto.ttf", 22);
-	_hpBarText->setScale(0.5f);
-	_hpBarText->setColor(ccc3(255, 255, 255));
+	// Centered HP text
+	_hpBarText = CCLabelBMFont::create("HP 15500 / 15500", kUiFont);
+	_hpBarText->setScale(0.20f * nswos::K);
+	_hpBarText->setColor(ccc3(250, 248, 242));
 	_hpBarText->setAnchorPoint(Vec2(0.5f, 0.5f));
 	_hpBarText->setPosition(Vec2(hpBarX + hpBarW * 0.5f, hpBarY + hpBarH * 0.5f));
 	_dialogNode->addChild(_hpBarText, 7);
 
 	// Target Gears Header
-	_gearCountLabel = CCLabelTTF::create("GEAR 0/3", "Fonts/njnaruto.ttf", 20);
-	_gearCountLabel->setScale(0.5f);
-	_gearCountLabel->setColor(ccc3(255, 255, 255));
+	_gearCountLabel = CCLabelBMFont::create("GEAR 0/3", kUiFont);
+	_gearCountLabel->setScale(0.18f * nswos::K);
+	_gearCountLabel->setColor(ccc3(235, 230, 215));
 	_gearCountLabel->setAnchorPoint(Vec2(0, 0.5f));
-	_gearCountLabel->setPosition(Vec2(8.0f, 120.0f));
+	_gearCountLabel->setPosition(Vec2(11.0f, 126.0f));
 	_dialogNode->addChild(_gearCountLabel, 5);
 
-	_tapToRemoveLabel = CCLabelTTF::create("DOUBLE TAP TO REMOVE", "Fonts/njnaruto.ttf", 16);
-	_tapToRemoveLabel->setScale(0.5f);
-	_tapToRemoveLabel->setColor(ccc3(180, 180, 180));
+	_tapToRemoveLabel = CCLabelBMFont::create("DOUBLE TAP TO REMOVE", kUiFont);
+	_tapToRemoveLabel->setScale(0.145f * nswos::K);
+	_tapToRemoveLabel->setColor(ccc3(185, 175, 155));
 	_tapToRemoveLabel->setAnchorPoint(Vec2(1, 0.5f));
-	_tapToRemoveLabel->setPosition(Vec2(158.0f, 120.0f));
+	_tapToRemoveLabel->setPosition(Vec2(165.0f, 126.0f));
 	_dialogNode->addChild(_tapToRemoveLabel, 5);
 
 	// Target 3 Gear Slots (Width 44px, Height 42px each)
-	float slotY = 69.0f;
+	float slotY = 74.0f;
 	for (int i = 0; i < 3; ++i)
 	{
-		float slotX = 10.0f + i * 50.0f;
+		float slotX = 13.0f + i * 52.0f;
 		_gearSlots[i] = Sprite::create("UI/Training/gearbg.png");
 		if (!_gearSlots[i])
 			_gearSlots[i] = Sprite::create("UI/gearbg.png");
@@ -326,48 +302,32 @@ void TrainingInspectorLayer::setupUI()
 		_slotRects[i] = Rect(_dialogX + slotX, _dialogY + slotY, 44.0f, 42.0f);
 	}
 
-	// Action Buttons: MAX LV and FULL HP shifted down cleanly
-	_maxLvItem = MenuItemSprite::create(
-		Sprite::create("UI/Training/btn_maxlv.png"),
-		Sprite::create("UI/Training/btn_maxlv2.png"),
-		this, menu_selector(TrainingInspectorLayer::onMaxLvClicked));
-	if (_maxLvItem)
-	{
-		_maxLvItem->setScale(74.0f / _maxLvItem->getContentSize().width);
-		_maxLvItem->setPosition(Vec2(44.0f, 50.0f));
-	}
+	// Standardized NSWOS action buttons
+	_maxLvItem = nswos::makeButton("MAX LV", nswos::ButtonVariant::Secondary, 74.0f, 22.0f,
+								   this, menu_selector(TrainingInspectorLayer::onMaxLvClicked));
+	_maxLvItem->setPosition(Vec2(48.0f, 52.0f));
 
-	_fullHpItem = MenuItemSprite::create(
-		Sprite::create("UI/Training/btn_fullhp.png"),
-		Sprite::create("UI/Training/btn_fullhp2.png"),
-		this, menu_selector(TrainingInspectorLayer::onFullHpClicked));
-	if (_fullHpItem)
-	{
-		_fullHpItem->setScale(74.0f / _fullHpItem->getContentSize().width);
-		_fullHpItem->setPosition(Vec2(122.0f, 50.0f));
-	}
+	_fullHpItem = nswos::makeButton("FULL HP", nswos::ButtonVariant::Secondary, 74.0f, 22.0f,
+									this, menu_selector(TrainingInspectorLayer::onFullHpClicked));
+	_fullHpItem->setPosition(Vec2(128.0f, 52.0f));
 
-	// Action Button: KILL / RESPAWN (proportional size and reduced top gap)
 	bool isAlive = (target && target->getState() != State::DEAD);
 	_wasTargetAlive = isAlive;
-
-	const char *killNormal = isAlive ? "UI/Training/btn_kill.png" : "UI/Training/btn_respawn.png";
-	const char *killPressed = isAlive ? "UI/Training/btn_kill2.png" : "UI/Training/btn_respawn2.png";
-	_killItem = MenuItemSprite::create(
-		Sprite::create(killNormal),
-		Sprite::create(killPressed),
-		this, menu_selector(TrainingInspectorLayer::onKillOrRespawnClicked));
+	const nswos::ButtonVariant krVariant = isAlive ? nswos::ButtonVariant::Danger : nswos::ButtonVariant::Primary;
+	const char *krTitle = isAlive ? "KILL" : "RESPAWN";
+	_killItem = nswos::makeButton(krTitle, krVariant, 154.0f, 24.0f,
+								  this, menu_selector(TrainingInspectorLayer::onKillOrRespawnClicked));
 	layoutKillButton();
 
 	_actionMenu = Menu::create(_maxLvItem, _fullHpItem, _killItem, nullptr);
 	_actionMenu->setPosition(Vec2(0, 0));
 	_dialogNode->addChild(_actionMenu, 20);
 
-	// ==================== RIGHT PANEL: 15 GEAR GRID ====================
-	float gridStartX = 178.0f;
-	float gridStartY = 194.0f;
-	float stepX = 52.0f;
-	float stepY = 48.0f;
+	// ==================== RIGHT PANEL: 15 GEAR GRID (right of divider at x=178.2) ====================
+	float gridStartX = 191.0f;
+	float gridStartY = 195.0f;
+	float stepX = 50.0f;
+	float stepY = 47.0f;
 
 	for (int i = 0; i < kTotalGears; ++i)
 	{
@@ -419,40 +379,41 @@ void TrainingInspectorLayer::setupUI()
 	}
 
 	// ==================== DETAIL PANEL (BOTTOM RIGHT) ====================
-	_gearTitleLabel = CCLabelTTF::create("SMOKE BOMB", "Fonts/njnaruto.ttf", 28);
-	_gearTitleLabel->setScale(0.5f);
-	_gearTitleLabel->setColor(ccc3(255, 228, 110)); // Cream yellow
+	_gearTitleLabel = CCLabelBMFont::create("SMOKE BOMB", kUiFont);
+	_gearTitleLabel->setScale(0.24f * nswos::K);
+	_gearTitleLabel->setColor(ccc3(242, 212, 120));
 	_gearTitleLabel->setAnchorPoint(Vec2(0, 0.5f));
-	_gearTitleLabel->setPosition(Vec2(178.0f, 74.0f));
+	_gearTitleLabel->setPosition(Vec2(191.0f, 75.0f));
 	_dialogNode->addChild(_gearTitleLabel, 10);
 
-	_gearTagLabel = CCLabelTTF::create("ACTIVE", "Fonts/njnaruto.ttf", 22);
-	_gearTagLabel->setScale(0.5f);
-	_gearTagLabel->setColor(ccc3(56, 192, 232)); // Bright cyan
+	_gearTagLabel = CCLabelBMFont::create("ACTIVE", kUiFont);
+	_gearTagLabel->setScale(0.20f * nswos::K);
+	_gearTagLabel->setColor(ccc3(110, 205, 232));
 	_gearTagLabel->setAnchorPoint(Vec2(1, 0.5f));
-	_gearTagLabel->setPosition(Vec2(430.0f, 74.0f));
+	_gearTagLabel->setPosition(Vec2(435.0f, 75.0f));
 	_dialogNode->addChild(_gearTagLabel, 10);
 
-	// Crisp HD description text: 2x supersampled (504x96 at 22pt scaled down to 252x48)
-	_gearDescLabel = CCLabelTTF::create("", "Fonts/arial.ttf", 22, CCSize(504, 96), kCCTextAlignmentLeft);
-	_gearDescLabel->setScale(0.5f);
-	_gearDescLabel->setColor(ccc3(220, 222, 228));
+	// Crisp NSWOS serif description text wrapped cleanly to right panel width
+	const float descScale = 0.20f * nswos::K;
+	_gearDescLabel = CCLabelBMFont::create("", nswos::kFontSerif, 244.0f / descScale, kCCTextAlignmentLeft);
+	_gearDescLabel->setScale(descScale);
+	_gearDescLabel->setColor(ccc3(226, 224, 218));
 	_gearDescLabel->setAnchorPoint(Vec2(0, 1.0f));
-	_gearDescLabel->setPosition(Vec2(178.0f, 62.0f));
+	_gearDescLabel->setPosition(Vec2(191.0f, 63.0f));
 	_dialogNode->addChild(_gearDescLabel, 10);
 
-	// Player gold (top-right of the gear grid) and transient purchase feedback
-	_goldLabel = CCLabelTTF::create("GOLD: 0", "Fonts/njnaruto.ttf", 22);
-	_goldLabel->setScale(0.5f);
-	_goldLabel->setColor(ccc3(255, 205, 60));
+	// Player gold (top-right inside header bar) and transient purchase feedback
+	_goldLabel = CCLabelBMFont::create("GOLD: 0", kUiFont);
+	_goldLabel->setScale(0.24f * nswos::K);
+	_goldLabel->setColor(ccc3(240, 205, 110));
 	_goldLabel->setAnchorPoint(Vec2(1, 0.5f));
-	_goldLabel->setPosition(Vec2(_dialogW - 40.0f, _dialogH - 12.0f));
+	_goldLabel->setPosition(Vec2(_dialogW - 36.0f, _dialogH - 17.0f));
 	_dialogNode->addChild(_goldLabel, 60);
 
-	_feedbackLabel = CCLabelTTF::create("", "Fonts/njnaruto.ttf", 22);
-	_feedbackLabel->setScale(0.5f);
+	_feedbackLabel = CCLabelBMFont::create("", kUiFont);
+	_feedbackLabel->setScale(0.19f * nswos::K);
 	_feedbackLabel->setAnchorPoint(Vec2(1, 0.5f));
-	_feedbackLabel->setPosition(Vec2(430.0f, 88.0f));
+	_feedbackLabel->setPosition(Vec2(435.0f, 92.0f));
 	_feedbackLabel->setOpacity(0);
 	_dialogNode->addChild(_feedbackLabel, 60);
 
@@ -505,16 +466,10 @@ void TrainingInspectorLayer::updateTargetUI()
 	if (_killItem && _wasTargetAlive != isAlive)
 	{
 		_wasTargetAlive = isAlive;
-		if (isAlive)
-		{
-			_killItem->setNormalImage(Sprite::create("UI/Training/btn_kill.png"));
-			_killItem->setSelectedImage(Sprite::create("UI/Training/btn_kill2.png"));
-		}
-		else
-		{
-			_killItem->setNormalImage(Sprite::create("UI/Training/btn_respawn.png"));
-			_killItem->setSelectedImage(Sprite::create("UI/Training/btn_respawn2.png"));
-		}
+		const nswos::ButtonVariant krVariant = isAlive ? nswos::ButtonVariant::Danger : nswos::ButtonVariant::Primary;
+		const char *krTitle = isAlive ? "KILL" : "RESPAWN";
+		_killItem->setNormalImage(nswos::makeButtonFace(krTitle, krVariant, 154.0f, 24.0f, 0));
+		_killItem->setSelectedImage(nswos::makeButtonFace(krTitle, krVariant, 154.0f, 24.0f, 1));
 		layoutKillButton();
 	}
 
@@ -538,7 +493,7 @@ void TrainingInspectorLayer::updateTargetUI()
 	uint32_t maxHP = target->getMaxHP();
 	if (maxHP == 0) maxHP = 15500;
 	float pct = clampf((float)currHP / (float)maxHP, 0.0f, 1.0f);
-	_hpBarFill->setContentSize(CCSize(150.0f * pct, 20.0f));
+	_hpBarFill->setContentSize(CCSize(154.0f * pct, 18.0f));
 	_hpBarText->setString(format("HP {} / {}", currHP, maxHP).c_str());
 
 	// Update Target Gear Slots
@@ -599,10 +554,10 @@ void TrainingInspectorLayer::updateGearGridUI()
 	// Position selection box over the selected gear
 	int col = _selectedGearIndex % 5;
 	int row = _selectedGearIndex / 5;
-	float gridStartX = 178.0f;
-	float gridStartY = 194.0f;
-	float stepX = 52.0f;
-	float stepY = 48.0f;
+	float gridStartX = 191.0f;
+	float gridStartY = 195.0f;
+	float stepX = 50.0f;
+	float stepY = 47.0f;
 
 	if (_selectionBox)
 	{
@@ -641,10 +596,7 @@ void TrainingInspectorLayer::updateSelectedGearDetail()
 
 void TrainingInspectorLayer::onMaxLvClicked(Ref *sender)
 {
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-	{
-		SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
-	}
+	nswos::playUiSfx(nswos::UiSfx::Confirm);
 
 	auto target = getTarget();
 	if (target)
@@ -664,10 +616,7 @@ void TrainingInspectorLayer::onMaxLvClicked(Ref *sender)
 
 void TrainingInspectorLayer::onFullHpClicked(Ref *sender)
 {
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-	{
-		SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
-	}
+	nswos::playUiSfx(nswos::UiSfx::Confirm);
 
 	auto target = getTarget();
 	if (target)
@@ -685,19 +634,13 @@ void TrainingInspectorLayer::onKillOrRespawnClicked(Ref *sender)
 
 	if (target->getState() != State::DEAD)
 	{
-		if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-		{
-			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
-		}
+		nswos::playUiSfx(nswos::UiSfx::Confirm);
 		target->dead();
 		updateTargetUI();
 	}
 	else
 	{
-		if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-		{
-			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
-		}
+		nswos::playUiSfx(nswos::UiSfx::Confirm);
 		target->unschedule(schedule_selector(Hero::reborn));
 		target->reborn(0.0f);
 		target->setHPValue(target->getMaxHP());
@@ -708,10 +651,7 @@ void TrainingInspectorLayer::onKillOrRespawnClicked(Ref *sender)
 
 void TrainingInspectorLayer::onCloseClicked(Ref *sender)
 {
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-	{
-		SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/cancel.ogg");
-	}
+	nswos::playUiSfx(nswos::UiSfx::PopupClose);
 
 	if (getGameLayer() && getGameLayer()->getHudLayer())
 	{
@@ -750,17 +690,8 @@ void TrainingInspectorLayer::layoutKillButton()
 {
 	if (!_killItem)
 		return;
-	// Full left-column width matching MAX LV (x=7..81) + gap (4px) + FULL HP (x=85..159) = 152px
-	const float targetW = 152.0f;
-	const float targetH = 26.0f;
-	const CCSize sz = _killItem->getContentSize();
-	if (sz.width > 0.0f && sz.height > 0.0f)
-	{
-		_killItem->setScaleX(targetW / sz.width);
-		_killItem->setScaleY(targetH / sz.height);
-	}
-	const float rowBottom = 50.0f - 11.0f; // MAX LV row: centre 50, height 22 -> bottom 39
-	_killItem->setPosition(Vec2(83.0f, rowBottom - 5.5f - targetH * 0.5f)); // centre 20.5 (7.5..33.5)
+	_killItem->setScale(1.0f);
+	_killItem->setPosition(Vec2(88.0f, 23.0f));
 }
 
 bool TrainingInspectorLayer::isDoubleTap(int key, bool wasEquipped)
@@ -799,23 +730,20 @@ void TrainingInspectorLayer::refreshAfterGearChange(CharacterBase *target)
 
 void TrainingInspectorLayer::tryBuyGear(CharacterBase *target, GearType type)
 {
-	const bool voice = UserDefault::sharedUserDefault()->getBoolForKey("isVoice");
 	auto &gears = target->getGearArray();
 	if (std::find(gears.begin(), gears.end(), type) != gears.end())
 		return; // already equipped: a single tap only selects it
 	if (gears.size() >= 3)
 	{
 		showFeedback("GEAR SLOTS FULL", ccc3(240, 90, 60));
-		if (voice)
-			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/cancel.ogg");
+		nswos::playUiSfx(nswos::UiSfx::Error);
 		return;
 	}
 	const uint32_t cost = gearCost(static_cast<int>(type));
 	if (target->getCoin() < cost)
 	{
 		showFeedback(format("NOT ENOUGH GOLD ({})", cost).c_str(), ccc3(240, 90, 60));
-		if (voice)
-			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/cancel.ogg");
+		nswos::playUiSfx(nswos::UiSfx::Error);
 		return;
 	}
 	// Existing gear system: CharacterBase::setGear charges the coin (HudLayer::offCoin for the
@@ -823,8 +751,7 @@ void TrainingInspectorLayer::tryBuyGear(CharacterBase *target, GearType type)
 	if (target->setGear(type))
 	{
 		showFeedback(format("BOUGHT  -{}", cost).c_str(), ccc3(118, 224, 40));
-		if (voice)
-			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
+		nswos::playUiSfx(nswos::UiSfx::Confirm);
 		refreshAfterGearChange(target);
 	}
 }
@@ -835,8 +762,7 @@ void TrainingInspectorLayer::removeGearWithRefund(CharacterBase *target, GearTyp
 	if (target->removeGear(type, true))
 	{
 		showFeedback(format("REMOVED  +{}", gearCost(static_cast<int>(type))).c_str(), ccc3(255, 205, 60));
-		if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/cancel.ogg");
+		nswos::playUiSfx(nswos::UiSfx::Cancel);
 		refreshAfterGearChange(target);
 	}
 }

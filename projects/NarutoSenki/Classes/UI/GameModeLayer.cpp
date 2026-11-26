@@ -110,13 +110,13 @@ void GameModeLayer::showPage(int page)
 
 void GameModeLayer::onPrevPage(Ref *sender)
 {
-	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
+	nswos::playUiSfx(nswos::UiSfx::Hover);
 	showPage(_page - 1);
 }
 
 void GameModeLayer::onNextPage(Ref *sender)
 {
-	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
+	nswos::playUiSfx(nswos::UiSfx::Hover);
 	showPage(_page + 1);
 }
 
@@ -150,7 +150,7 @@ void GameModeLayer::showSelection(GameMode mode)
 
 void GameModeLayer::backToMenu(Ref *sender)
 {
-	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/cancel.ogg");
+	nswos::playUiSfx(nswos::UiSfx::Cancel);
 	SimpleAudioEngine::sharedEngine()->playBackgroundMusic(MENU_MUSIC, true);
 
 	auto menuScene = Scene::create();
@@ -203,7 +203,7 @@ void GameModeLayer::selectMode(GameMode mode)
 	setSelect(mode);
 	showSelection(mode);
 
-	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
+	nswos::playUiSfx(nswos::UiSfx::Click);
 }
 
 void GameModeLayer::enterMode(GameMode mode)
@@ -211,7 +211,7 @@ void GameModeLayer::enterMode(GameMode mode)
 	if (modes.at(mode).isLocked)
 		return;
 
-	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
+	nswos::playUiSfx(nswos::UiSfx::Confirm);
 
 	for (size_t i = 0; i < modes.size(); i++)
 		modes.at(i).isLocked = true;

@@ -1756,8 +1756,9 @@ void HudLayer::updateAutoButtonState(bool enabled, bool showBanner)
 		constexpr int kAutoToastTag = 9411;
 		removeChildByTag(kAutoToastTag, true);
 
-		auto toast = CCLabelTTF::create(enabled ? "AUTO MODE: ON" : "AUTO MODE: OFF", "Arial", 14);
-		toast->setColor(enabled ? ccc3(130, 255, 160) : ccc3(255, 220, 140));
+		auto toast = CCLabelBMFont::create(enabled ? "AUTO MODE: ON" : "AUTO MODE: OFF", nswos::kFont);
+		toast->setScale(0.46f * nswos::K);
+		toast->setColor(enabled ? ccc3(160, 240, 170) : ccc3(235, 195, 120));
 		toast->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.72f));
 		toast->setTag(kAutoToastTag);
 		addChild(toast, 5100);

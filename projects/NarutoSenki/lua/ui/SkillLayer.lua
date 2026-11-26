@@ -52,6 +52,7 @@ function SkillLayer:create(selectLayer) return SkillLayer.new(selectLayer) end
 function SkillLayer:init()
     log('Initial SkillLayer')
     nswos.overrideFrames() -- NSWOS rank cards (skill_bg1..6)
+    nswos.playUiSfx('popup_open')
 
     -- NSWOS chrome: drifting fog, title text over the gold line, leaf back button
     nswos.addFogs(self, -3, -2)
@@ -65,6 +66,11 @@ function SkillLayer:init()
     back:setPosition(nswos.u(24), display.height - nswos.u(18))
     self:addChild(back, 5)
 
+    self._activeSkillSlot = nil
+    self._skillHighlight = nil
+    self._skillTipTag = nil
+    self._skillHintLabel = nil
+
     return true
 end
 
@@ -77,78 +83,84 @@ function SkillLayer:initInterface()
 
     local winNum = tools.readWinNumFromSQL(self.selectHero)
 
-    local rank_src
+    local rankKey
     local isBlink = false
     local skillbg_src
     if winNum >= 300 then
         skillbg_src = 'skill_bg6.png'
-        rank_src = 'rank_sss.png'
+        rankKey = 'SSS'
         isBlink = true
     elseif winNum >= 200 then
         skillbg_src = 'skill_bg5.png'
-        rank_src = 'rank_ss.png'
+        rankKey = 'SS'
         isBlink = true
     elseif winNum >= 100 then
         skillbg_src = 'skill_bg4.png'
-        rank_src = 'rank_s.png'
+        rankKey = 'S'
         isBlink = true
     elseif winNum >= 50 then
         skillbg_src = 'skill_bg3.png'
-        rank_src = 'rank_a.png'
+        rankKey = 'A'
     elseif winNum >= 25 then
         skillbg_src = 'skill_bg2.png'
-        rank_src = 'rank_b.png'
+        rankKey = 'B'
     else
         skillbg_src = 'skill_bg1.png'
-        rank_src = 'rank_c.png'
+        rankKey = 'C'
     end
 
-    local skill_bg = display.newSprite('#' .. skillbg_src, display.cx,
-                                       display.cy)
+    local cardW, cardH = 234, 252
+    local skill_bg = nswos.sprite('record/card_bg', 0.215, display.cx, display.cy)
+    if skill_bg then
+        local sz = skill_bg:getContentSize()
+        skill_bg:setScaleX(cardW / sz.width)
+        skill_bg:setScaleY(cardH / sz.height)
+    else
+        skill_bg = display.newSprite('#' .. skillbg_src, display.cx, display.cy)
+    end
     self:addChild(skill_bg, 2)
     self.bgSprite = skill_bg
 
+    local cardLeft = display.cx - cardW / 2
+    local cardRight = display.cx + cardW / 2
+    local cardBot = display.cy - cardH / 2
+    local cardTop = display.cy + cardH / 2
+
     self:trySetCharacterChangeButton(self.selectHero)
 
-    local goldBG = display.newSprite('#gold_bg.png')
-    goldBG:setAnchorPoint(0.5, 0)
-    goldBG:setPosition(display.cx + skill_bg:getContentSize().width / 4 + 25,
-                       display.cy + skill_bg:getContentSize().width / 2 - 74)
-    self:addChild(goldBG, 9)
+    -- Top-left header: crisp NSWOS RANK label + Rank emblem closely grouped
+    local headerY = cardTop - 16
+    local rankCaption = CCLabelBMFont:create('RANK', nswos.FONT)
+    rankCaption:setColor(nswos.COLORS.text)
+    rankCaption:setScale(0.30 * nswos.K)
+    rankCaption:setAnchorPoint(0, 0.5)
+    rankCaption:setPosition(cardLeft + 24, headerY)
+    self:addChild(rankCaption, 11)
 
-    local coinsNum = tools.readCoinFromSQL()
-    self.coinLabel = CCLabelBMFont:create(tostring(coinsNum), 'Fonts/1.fnt')
-    self.coinLabel:setScale(0.3)
-    self.coinLabel:setAnchorPoint(0.5, 0)
-    self.coinLabel:setPosition(goldBG:getPositionX() -
-                                   goldBG:getContentSize().width / 2 + 40,
-                               goldBG:getPositionY() + 4)
-    self:addChild(self.coinLabel, 15)
-
-    local bondBG = display.newSprite('#golds_1.png')
-    bondBG:setAnchorPoint(0.5, 0)
-    bondBG:setPosition(
-        goldBG:getPositionX() - goldBG:getContentSize().width / 2 + 15,
-        goldBG:getPositionY() + 4)
-    self:addChild(bondBG, 15)
-
-    local bondBG2 = display.newSprite('#golds_2.png')
-    local bonds = display.newProgressTimer(bondBG2, display.PROGRESS_TIMER_BAR)
-    self.bonds = bonds
-    bonds:setAnchorPoint(0.5, 0)
-    -- bonds:setMidpoint(CCPoint(0, 0)) -- is default value
-    bonds:setBarChangeRate(CCPoint(0, 1))
-
-    if coinsNum >= 99999 then
-        bonds:setPercentage(100)
-    elseif coinsNum >= 80000 then
-        bonds:setPercentage(coinsNum / 1000)
+    local rankBadge = display.newSprite(nswos.path('result/rank_' .. rankKey))
+    if rankBadge and rankBadge:getContentSize().height > 0 then
+        rankBadge:setAnchorPoint(0, 0.5)
+        rankBadge:setScale(22 / rankBadge:getContentSize().height)
+        rankBadge:setPosition(cardLeft + 62, headerY)
+        self:addChild(rankBadge, 11)
     end
 
-    bonds:setPosition(
-        goldBG:getPositionX() - goldBG:getContentSize().width / 2 + 15,
-        goldBG:getPositionY() + 4)
-    self:addChild(bonds, 20)
+    -- Top-right header: clean borderless Gold coin emblem + right-aligned serif/brush numeral
+    local coinsNum = tools.readCoinFromSQL()
+    self.coinLabel = CCLabelBMFont:create(tostring(coinsNum), nswos.FONT)
+    self.coinLabel:setColor(nswos.COLORS.gold)
+    self.coinLabel:setScale(0.28 * nswos.K)
+    self.coinLabel:setAnchorPoint(1, 0.5)
+    self.coinLabel:setPosition(cardRight - 22, headerY)
+    self:addChild(self.coinLabel, 11)
+
+    local coinW = self.coinLabel:getContentSize().width * (0.28 * nswos.K)
+    local coinIcon = display.newSprite(nswos.path('record/icon_coin'))
+    if coinIcon and coinIcon:getContentSize().width > 0 then
+        coinIcon:setScale(14 / coinIcon:getContentSize().width)
+        coinIcon:setPosition(cardRight - 22 - coinW - 11, headerY)
+        self:addChild(coinIcon, 11)
+    end
 
     local imgPath
     if table.has(useFull2ImageList, self.selectHero) and winNum >= 100 then
@@ -158,13 +170,24 @@ function SkillLayer:initInterface()
     end
     self._heroFull = display.newSprite(imgPath)
     self._heroFull:setAnchorPoint(0.5, 0)
-    self._heroFull:setPosition(display.cx, display.cy -
-                                   skill_bg:getContentSize().height / 2 + 23)
-    self:addChild(self._heroFull, 5)
+    self._heroFull:setPosition(display.cx, cardBot + 46)
+
+    -- Clip portrait cleanly inside the crimson center between top bar and bottom skill dock + soft bottom vignette
+    local clipH = cardH - 76
+    local clipStencil = CCLayerColor:create(ccc4(255, 255, 255, 255), cardW - 6, clipH)
+    clipStencil:setAnchorPoint(0, 0)
+    clipStencil:setPosition(cardLeft + 3, cardBot + 46)
+    local portraitClipper = CCClippingNode:create()
+    portraitClipper:setStencil(clipStencil)
+    portraitClipper:addChild(self._heroFull)
+    local portFade = CCLayerGradient:create(ccc4(18, 12, 16, 225), ccc4(18, 12, 16, 0), CCPoint(0, 1))
+    portFade:setContentSize(CCSize(cardW - 6, 36))
+    portFade:setPosition(cardLeft + 3, cardBot + 46)
+    portraitClipper:addChild(portFade, 3)
+    self:addChild(portraitClipper, 4)
 
     if isBlink then
-        local blink = display.newSprite('#skill_blink6.png', display.cx,
-                                        display.cy)
+        local blink = display.newSprite('#skill_blink6.png', display.cx, display.cy)
         self:addChild(blink, 9)
 
         local tempArray = CCArray:create()
@@ -182,64 +205,80 @@ function SkillLayer:initInterface()
             })))
     end
 
-    local frameSprite = display.newSprite('#skill_frame.png', display.cx,
-                                          display.cy)
-    self:addChild(frameSprite, 10)
+    -- Character Info Plaques (Play Time & Bonds) using ChatGPT-generated ninja banner plate
+    local plaqueW, plaqueH = 110, 23
+    local plaqueY = cardBot + 50
+    local function makeStatPlaque(xPos, iconKey, heading, valueText)
+        local card = display.newSprite()
+        card:setContentSize(CCSize(plaqueW, plaqueH))
+        card:setAnchorPoint(CCPoint(0, 0))
+        card:setPosition(xPos, plaqueY)
+        self:addChild(card, 6)
 
-    local rankSprite = display.newSprite('#' .. rank_src)
-    rankSprite:setAnchorPoint(0, 0)
-    rankSprite:setPosition(skill_bg:getPositionX() -
-                               skill_bg:getContentSize().width / 2 + 5,
-                           skill_bg:getPositionY() +
-                               skill_bg:getContentSize().height / 2 - 20)
-    self:addChild(rankSprite, 11)
+        local bg = display.newSprite(nswos.path('record/stat_bg'))
+        if bg and bg:getContentSize().width > 0 then
+            local bsz = bg:getContentSize()
+            bg:setScaleX(plaqueW / bsz.width)
+            bg:setScaleY(plaqueH / bsz.height)
+            bg:setPosition(plaqueW / 2, plaqueH / 2)
+            card:addChild(bg, 0)
+        end
 
-    local detailBG1 = display.newSprite('#detail_bg.png')
-    detailBG1:setAnchorPoint(0, 0)
-    detailBG1:setPosition(skill_bg:getPositionX() -
-                              skill_bg:getContentSize().width / 2 + 8,
-                          skill_bg:getPositionY() -
-                              skill_bg:getContentSize().height / 2 + 74)
-    self:addChild(detailBG1, 5)
+        local ic = display.newSprite(nswos.path(iconKey))
+        if ic and ic:getContentSize().width > 0 then
+            ic:setScale(12 / ic:getContentSize().width)
+            ic:setPosition(22, plaqueH / 2)
+            card:addChild(ic, 2)
+        end
+        local hdr = CCLabelBMFont:create(heading, nswos.FONT)
+        hdr:setColor(nswos.COLORS.gold)
+        hdr:setScale(0.155 * nswos.K)
+        hdr:setAnchorPoint(0, 0.5)
+        hdr:setPosition(32, plaqueH - 7)
+        card:addChild(hdr, 2)
 
-    local recordTime = tools.readRecordTimeFromSQL(self.selectHero)
-    local bestLabel
-    if recordTime == '' then
-        bestLabel = CCLabelBMFont:create('00:00:00', 'Fonts/1.fnt')
-    else
-        bestLabel = CCLabelBMFont:create(recordTime, 'Fonts/1.fnt')
+        local val = CCLabelBMFont:create(valueText, nswos.FONT)
+        val:setColor(nswos.COLORS.text)
+        val:setScale(0.195 * nswos.K)
+        val:setAnchorPoint(0, 0.5)
+        val:setPosition(32, 7.5)
+        card:addChild(val, 2)
     end
 
-    bestLabel:setScale(0.3)
-    bestLabel:setAnchorPoint(0, 0)
-    bestLabel:setPosition(detailBG1:getPositionX() + 8,
-                          detailBG1:getPositionY() + 7)
-    self:addChild(bestLabel, 6)
+    local recordTime = tools.readRecordTimeFromSQL(self.selectHero)
+    makeStatPlaque(cardLeft + 5, 'record/icon_time', 'BEST TIME', recordTime == '' and '00:00:00' or recordTime)
+    makeStatPlaque(cardRight - 5 - plaqueW, 'record/icon_bonds', 'BONDS', tostring(winNum) .. ' WINS')
 
-    local detailBG2 = display.newSprite('#detail_bg.png')
-    detailBG2:setAnchorPoint(0, 0)
-    detailBG2:setPosition(skill_bg:getPositionX() +
-                              skill_bg:getContentSize().width / 2 -
-                              detailBG2:getContentSize().width - 8,
-                          skill_bg:getPositionY() -
-                              skill_bg:getContentSize().height / 2 + 74)
-    self:addChild(detailBG2, 5)
-
-    local recordLabel = CCLabelBMFont:create(winNum .. ' bonds', 'Fonts/1.fnt')
-    recordLabel:setScale(0.3)
-    recordLabel:setAnchorPoint(0, 0)
-    recordLabel:setPosition(detailBG2:getPositionX() + 12,
-                            detailBG2:getPositionY() + 7)
-    self:addChild(recordLabel, 6)
+    -- Bottom skill tooltip strip below card (ChatGPT ninja info plate)
+    local tipBarW, tipBarH = cardW, 20
+    local tipBar = display.newSprite(nswos.path('record/tip_bg'))
+    if tipBar and tipBar:getContentSize().width > 0 then
+        local tsz = tipBar:getContentSize()
+        tipBar:setScaleX(tipBarW / tsz.width)
+        tipBar:setScaleY(tipBarH / tsz.height)
+        tipBar:setPosition(display.cx, cardBot - 13)
+        self:addChild(tipBar, 10)
+    end
+    self._skillHintLabel = CCLabelBMFont:create('Tap a skill icon to inspect', nswos.FONT)
+    self._skillHintLabel:setColor(nswos.COLORS.muted)
+    self._skillHintLabel:setScale(0.20 * nswos.K)
+    self._skillHintLabel:setPosition(display.cx, cardBot - 13)
+    self:addChild(self._skillHintLabel, 12)
 
     self:updateSkillGroup()
     self:scheduleUpdateWithPriorityLua(handler(self, SkillLayer.update), 0)
 end
 
 function SkillLayer:onChangeBtn()
-    audio.playSound('Audio/Menu/chang_btn.ogg')
-    self.skillGroup:removeFromParent()
-    self.changemenu:removeFromParent()
+    if self.skillGroup then self.skillGroup:removeFromParent(); self.skillGroup = nil end
+    if self._ringLayer then self._ringLayer:removeFromParent(); self._ringLayer = nil end
+    if self._skillHighlight then self._skillHighlight:removeFromParent(); self._skillHighlight = nil end
+    if self._skillExplain then self._skillExplain:removeFromParent(); self._skillExplain = nil end
+    if self._clipper then self._clipper:removeFromParent(); self._clipper = nil end
+    if self._skillTipTag then self._skillTipTag:removeFromParent(); self._skillTipTag = nil end
+    if self._skillHintLabel then self._skillHintLabel:setVisible(true) end
+    self._activeSkillSlot = nil
+    if self.changemenu then self.changemenu:removeFromParent(); self.changemenu = nil end
 
     local selectedHeroName = transformList[self.selectHero]
     if selectedHeroName then self.selectHero = selectedHeroName end
@@ -256,38 +295,80 @@ function SkillLayer:onChangeBtn()
 end
 
 function SkillLayer:updateSkillGroup()
-    self.skillGroup = TouchGroup:create()
+    if self._ringLayer then self._ringLayer:removeFromParent() end
+    self._ringLayer = display.newLayer()
+    self:addChild(self._ringLayer, 510)
 
+    local trayY = display.cy - 126 + 27
+    local menuItems = {}
     for i = 1, 5 do
-        local skill_btn = SelectButton:create(
-                              self.selectHero .. '_skill' .. i .. '.png')
-
-        if i == 4 then
-            skill_btn._isUnlock = true
-        elseif i == 5 then
-            skill_btn._isCanBuy2 = false
-            skill_btn._isUnlock = true
+        local slot = i
+        local frameName = self.selectHero .. '_skill' .. i .. '.png'
+        if not display.newSpriteFrame(frameName) then
+            frameName = 'None_select.png'
         end
+        local norm = display.newSprite('#' .. frameName)
+        local sel = display.newSprite('#' .. frameName)
+        sel:setColor(ccc3(210, 210, 210))
+        local item = CCMenuItemSprite:create(norm, sel, nil)
+        item:registerScriptTapHandler(function()
+            self:setSkillExplain(slot + 2)
+        end)
+        local iw = math.max(1, norm:getContentSize().width)
+        item:setScale(30 / iw)
+        local ox = (i - 3) * 40
+        item:setPosition(display.cx + ox, trayY)
+        menuItems[#menuItems + 1] = item
 
-        skill_btn:setPosition(CCPoint((i - 1) * 46, 0))
-        skill_btn._btnType = i + 2
-
-        skill_btn._selectLayer = self._selectLayer
-        skill_btn._skillLayer = self
-        self.skillGroup:addWidget(skill_btn)
+        -- Subtle bezel distinguishing Skill 1-3 vs Ougi 1-2
+        local ringKey = (i >= 4) and 'record/ougi_ring' or 'record/skill_ring'
+        local ring = display.newSprite(nswos.path(ringKey))
+        if ring and ring:getContentSize().width > 0 then
+            ring:setScale(33 / ring:getContentSize().width)
+            ring:setPosition(display.cx + ox, trayY)
+            self._ringLayer:addChild(ring, 1)
+        end
     end
 
-    self.skillGroup:setPosition(self.bgSprite:getPositionX() -
-                                    self.bgSprite:getContentSize().width / 2 + 2,
-                                60)
+    self.skillGroup = ui.newMenu(menuItems)
+    self.skillGroup:setPosition(0, 0)
     self:addChild(self.skillGroup, 500)
 end
 
 function SkillLayer:setSkillExplain(buttonType)
     log(string.format('[SkillLayer] setSkillExplain: hero=%s, buttonType=%s', tostring(self.selectHero), tostring(buttonType)))
-    audio.playSound('Audio/Menu/select.ogg')
+    nswos.playUiSfx('skill')
     if self._skillExplain then self._skillExplain:removeFromParent(); self._skillExplain = nil end
     if self._clipper then self._clipper:removeFromParent(); self._clipper = nil end
+    if self._skillTipTag then self._skillTipTag:removeFromParent(); self._skillTipTag = nil end
+
+    local slotIdx = math.max(1, math.min(5, (buttonType or 3) - 2))
+    self._activeSkillSlot = slotIdx
+    if self._skillHintLabel then self._skillHintLabel:setVisible(false) end
+
+    -- Highlight ring over active tapped skill icon
+    if not self._skillHighlight then
+        self._skillHighlight = display.newSprite(nswos.path('record/skill_selected'))
+        if self._skillHighlight then
+            self._skillHighlight:setScale(38 / self._skillHighlight:getContentSize().width)
+            local p = CCFadeTo:create(0.65, 165)
+            self._skillHighlight:runAction(CCRepeatForever:create(transition.sequence({p, CCFadeTo:create(0.65, 255)})))
+            self:addChild(self._skillHighlight, 520)
+        end
+    end
+    if self._skillHighlight then
+        self._skillHighlight:setPosition(display.cx + (slotIdx - 3) * 40, display.cy - 126 + 27)
+    end
+
+    -- Slot label tag ("SKILL 1..3" / "OUGI 1..2") inside bottom tooltip bar
+    local tagStr = (slotIdx <= 3) and ('SKILL ' .. slotIdx) or ('OUGI ' .. (slotIdx - 3))
+    local tagLbl = CCLabelBMFont:create(tagStr, nswos.FONT)
+    tagLbl:setColor((slotIdx >= 4) and nswos.COLORS.gold or nswos.COLORS.text)
+    tagLbl:setScale(0.20 * nswos.K)
+    tagLbl:setAnchorPoint(0, 0.5)
+    tagLbl:setPosition(display.cx - 117 + 8, display.cy - 126 - 13)
+    self._skillTipTag = tagLbl
+    self:addChild(tagLbl, 610)
 
     local imgPath
     if buttonType == SelectButton.Type.Unlock1 then
@@ -321,24 +402,29 @@ function SkillLayer:setSkillExplain(buttonType)
         sprite = display.newSprite('Record/' .. imgPath)
     end
 
-    log(string.format('[SkillLayer] imgPath=%s, sprite=%s', tostring(imgPath), tostring(sprite ~= nil)))
-    if not sprite then return end
-
-    local clipper = CCClippingNode:create()
-    local stencil = display.newSprite('#clipperMask.png')
-    if stencil then
-        stencil:setAnchorPoint(0, 0)
-        clipper:setStencil(stencil)
-        clipper:setAlphaThreshold(0.05)
+    if not sprite then
+        local noDesc = CCLabelBMFont:create(self.selectHero .. ' - ' .. tagStr, nswos.FONT)
+        noDesc:setColor(nswos.COLORS.text)
+        noDesc:setScale(0.20 * nswos.K)
+        noDesc:setAnchorPoint(0, 0.5)
+        noDesc:setPosition(display.cx - 117 + 58, display.cy - 126 - 13)
+        self._skillExplain = noDesc
+        self:addChild(noDesc, 610)
+        return
     end
 
-    self._skillExplain = sprite
-    self._skillExplain:setAnchorPoint(0, 0)
-    self._skillExplain:setPositionX(10)
+    local clipper = CCClippingNode:create()
+    local clipW = 172
+    local stencil = CCLayerColor:create(ccc4(255, 255, 255, 255), clipW, 20)
+    stencil:setAnchorPoint(0, 0)
+    stencil:setPosition(0, 0)
+    clipper:setStencil(stencil)
 
-    clipper:setPosition(display.cx - self.bgSprite:getContentSize().width / 2 +
-                            2, display.cy -
-                            self.bgSprite:getContentSize().height / 2 + 4)
+    self._skillExplain = sprite
+    self._skillExplain:setAnchorPoint(0, 0.5)
+    self._skillExplain:setPosition(4, 10)
+
+    clipper:setPosition(display.cx - 117 + 54, display.cy - 126 - 23)
     clipper:addChild(self._skillExplain)
 
     self._clipper = clipper
@@ -346,14 +432,14 @@ function SkillLayer:setSkillExplain(buttonType)
 end
 
 function SkillLayer:update(dt)
-    if not self._skillExplain or not self._autoMove then return end
+    if not self._skillExplain or not self._autoMove or self._clipper == nil then return end
 
     local lableX = self._skillExplain:getContentSize().width
 
     if self._skillExplain:getPositionX() >= -lableX then
         self._skillExplain:setPositionX(self._skillExplain:getPositionX() - 0.6)
     else
-        self._skillExplain:setPositionX(320)
+        self._skillExplain:setPositionX(176)
     end
 end
 
@@ -362,9 +448,13 @@ function SkillLayer:onCancel()
     self._buyLayer = nil
     self._fengSprite = nil
     self._fengSprite2 = nil
+    self._ringLayer = nil
+    self._skillHighlight = nil
+    self._skillTipTag = nil
+    self._skillHintLabel = nil
 
     self:removeFromParent()
-    audio.playSound('Audio/Menu/cancel.ogg')
+    nswos.playUiSfx('cancel')
 
     director.popScene()
 end
@@ -375,20 +465,16 @@ function SkillLayer:trySetCharacterChangeButton(name, level)
     if not name or level < 1 then return end
 
     if transformList[name] ~= nil then
-        local index = level == 1 and '' or level
-
-        local change_bt = ui.newImageMenuItem({
-            image = display.newSprite('#change_btn' .. index .. '.png'),
+        local formItem = nswos.makeButton({
+            caption = (level == 1) and 'FORM' or ('FORM ' .. level),
+            variant = 'form',
+            width = 66,
+            height = 20,
+            sfx = 'form',
             listener = handler(self, SkillLayer.onChangeBtn)
         })
-        self.changemenu = ui.newMenu({change_bt})
-        self.changemenu:setPosition(display.cx, display.cy -
-                                        self.bgSprite:getContentSize().height /
-                                        2 + 120)
-        local fd = CCFadeOut:create(1.0)
-        local seq = CCRepeatForever:create(
-                        transition.sequence({fd, fd:reverse()}))
-        change_bt:runAction(seq)
+        self.changemenu = ui.newMenu({formItem})
+        self.changemenu:setPosition(display.cx + 117 - 42, display.cy + 126 - 42)
         self:addChild(self.changemenu, 15)
     end
 end

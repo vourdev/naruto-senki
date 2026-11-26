@@ -164,14 +164,14 @@ void StartMenu::showItem(int index)
 void StartMenu::onArrowUp(Ref *sender)
 {
 	(void)sender;
-	playEffect(SELECT_SOUND);
+	nswos::playUiSfx(nswos::UiSfx::Hover);
 	showItem(_current - 1);
 }
 
 void StartMenu::onArrowDown(Ref *sender)
 {
 	(void)sender;
-	playEffect(SELECT_SOUND);
+	nswos::playUiSfx(nswos::UiSfx::Hover);
 	showItem(_current + 1);
 }
 
@@ -181,7 +181,8 @@ void StartMenu::onMenuItem(Ref *sender)
 		return;
 
 	const int index = static_cast<Node *>(sender)->getTag();
-	playEffect(kEntries[index].sound);
+	if (index != Options)
+		playEffect(kEntries[index].sound);
 
 	switch (index)
 	{
@@ -214,6 +215,7 @@ void StartMenu::openOptions()
 	if (_optionsLayer)
 		return;
 
+	nswos::playUiSfx(nswos::UiSfx::PopupOpen);
 	const float cx = winSize.width / 2, cy = winSize.height / 2;
 	_optionsLayer = LayerColor::create(nswos::kDim);
 	addChild(_optionsLayer, kOptionsZ);
@@ -223,18 +225,23 @@ void StartMenu::openOptions()
 	_optionsLayer->addChild(panel);
 
 	auto title = CCLabelBMFont::create("OPTIONS", nswos::kFont);
-	title->setScale(0.5f * nswos::K);
-	title->setPosition(Vec2(cx, cy + 30));
+	title->setColor(nswos::kColorWarmGold);
+	title->setScale(0.42f * nswos::K);
+	title->setPosition(Vec2(cx, cy + 32));
 	_optionsLayer->addChild(title);
 
 	_musicToggle = nswos::imageItem("options/music_on", "options/music_on", 0.60f, this, menu_selector(StartMenu::onToggleMusic));
-	_musicToggle->setPosition(Vec2(cx, cy + 5));
+	_musicToggle->setPosition(Vec2(cx, cy + 8));
 	_voiceToggle = nswos::imageItem("options/voice_on", "options/voice_on", 0.60f, this, menu_selector(StartMenu::onToggleVoice));
-	_voiceToggle->setPosition(Vec2(cx, cy - 19));
+	_voiceToggle->setPosition(Vec2(cx, cy - 14));
 	refreshOptionToggles();
 
+	auto closeBtn = nswos::makeButton("Return", nswos::ButtonVariant::Tertiary, 84.0f, 20.0f,
+									  this, menu_selector(StartMenu::onOptionsOutside));
+	closeBtn->setPosition(Vec2(cx, cy - 38));
+
 	// Taps on the panel do nothing; taps outside it close the panel.
-	// itemForTouch returns the first match in child order: toggles, then the panel, then outside.
+	// itemForTouch returns the first match in child order: toggles/closeBtn, then the panel, then outside.
 	auto panelBlock = MenuItem::create();
 	panelBlock->setContentSize(panel->boundingBox().size);
 	panelBlock->setPosition(Vec2(cx, cy));
@@ -242,7 +249,7 @@ void StartMenu::openOptions()
 	outside->setContentSize(winSize);
 	outside->setPosition(Vec2(cx, cy));
 
-	auto menu = Menu::create(_musicToggle, _voiceToggle, panelBlock, outside, nullptr);
+	auto menu = Menu::create(_musicToggle, _voiceToggle, closeBtn, panelBlock, outside, nullptr);
 	menu->setPosition(Vec2(0, 0));
 	_optionsLayer->addChild(menu);
 
@@ -255,7 +262,7 @@ void StartMenu::openOptions()
 void StartMenu::onOptionsOutside(Ref *sender)
 {
 	(void)sender;
-	playEffect("Audio/Menu/cancel.ogg");
+	nswos::playUiSfx(nswos::UiSfx::PopupClose);
 	closeOptions();
 }
 
@@ -293,7 +300,7 @@ void StartMenu::onToggleMusic(Ref *sender)
 		SimpleAudioEngine::sharedEngine()->playBackgroundMusic(MENU_MUSIC, true);
 	else
 		SimpleAudioEngine::sharedEngine()->stopBackgroundMusic();
-	playEffect(SELECT_SOUND);
+	nswos::playUiSfx(nswos::UiSfx::Click);
 	refreshOptionToggles();
 }
 
@@ -303,7 +310,7 @@ void StartMenu::onToggleVoice(Ref *sender)
 	auto ud = UserDefault::sharedUserDefault();
 	ud->setBoolForKey("isVoice", !ud->getBoolForKey("isVoice"));
 	ud->flush();
-	playEffect(SELECT_SOUND);
+	nswos::playUiSfx(nswos::UiSfx::Click);
 	refreshOptionToggles();
 }
 

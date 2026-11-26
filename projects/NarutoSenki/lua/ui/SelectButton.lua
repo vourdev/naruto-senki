@@ -86,7 +86,7 @@ function SelectButton:click()
     end
 
     if self._charName == SelectButton.Char_None2 then
-        -- tools.setTip('LimitedChar')
+        nswos.playUiSfx('error')
         local tip = CCTips:create('LimitedChar')
         self._selectLayer:addChild(tip, 5000)
     elseif self._charName ~= SelectButton.Char_None and self._isAviable and
@@ -94,8 +94,6 @@ function SelectButton:click()
         audio.stopAllSounds()
 
         if not self._selectLayer then
-            -- audio.playSound(ns.menu.SELECT_SOUND)
-            -- self._selectLayer:setSelected(self)
             log('SelectLayer can not be nil')
             return
         end
@@ -113,17 +111,16 @@ function SelectButton:click()
             log('Click character ' .. self._charName)
 
             if save.isVoice() then
-                audio.stopAllSounds()
                 local introPath = fmt('Audio/Intro/%s.ogg', self._charName)
                 if tools.fileExists(introPath) then
                     audio.playSound(introPath)
                 end
             end
-            audio.playSound(ns.menu.SELECT_SOUND)
+            nswos.playUiSfx('click')
         elseif self._clickTime == 1 then
             log('Selected character ' .. self._charName)
 
-            audio.playSound('Audio/Menu/confirm2.ogg')
+            nswos.playUiSfx('confirm_seal')
             self._isAviable = false
             self:spriteToGrey()
             self:getParent():reorderChild(self, 500)

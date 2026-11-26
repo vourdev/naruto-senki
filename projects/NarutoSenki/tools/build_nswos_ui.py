@@ -98,15 +98,15 @@ MANIFEST: dict[str, tuple[Path, float, float]] = {
     "select/line": (S1 / "SelectLayer" / "line.png", 0.465, DENSITY),
     "select/1p_font": (S1 / "SelectLayer" / "1p_font.png", 0.35, DENSITY),
     "select/com_font": (S1 / "SelectLayer" / "com_font.png", 0.35, DENSITY),
-    "select/1p_select": (S1 / "SelectLayer" / "1p_select.png", 0.255, DENSITY),
-    "select/com_select": (S1 / "SelectLayer" / "com_select.png", 0.255, DENSITY),
+    "select/1p_select": (S1 / "SelectLayer" / "1p_select.png", 0.312, DENSITY),
+    "select/com_select": (S1 / "SelectLayer" / "com_select.png", 0.312, DENSITY),
     "select/circle": (S1 / "SelectLayer" / "Circle.png", 0.45, DENSITY),
     "select/circle2": (S1 / "SelectLayer" / "Circle2.png", 0.66, DENSITY),
-    "select/arrow_l": (S1 / "SelectLayer" / "arrowPage_L.png", 0.055, DENSITY),
-    "select/arrow_r": (S1 / "SelectLayer" / "arrowPage_R.png", 0.055, DENSITY),
+    "select/arrow_l": (S1 / "SelectLayer" / "arrowPage_L.png", 0.068, DENSITY),
+    "select/arrow_r": (S1 / "SelectLayer" / "arrowPage_R.png", 0.068, DENSITY),
     "select/start": (S1 / "SelectLayer" / "start.png", 0.48, DENSITY),
-    "select/team_bg": (S1 / "SelectLayer" / "team_bg.png", 0.225, DENSITY),
-    "select/team_font": (S1 / "SelectLayer" / "teamSelect_font.png", 0.26, DENSITY),
+    "select/team_bg": (S1 / "SelectLayer" / "team_bg.png", 0.28, DENSITY),
+    "select/team_font": (S1 / "SelectLayer" / "teamSelect_font.png", 0.32, DENSITY),
     "select/unknown": (S1 / "SelectLayer" / "unknow_chara.png", 0.366, DENSITY),
     "select/picked": (S1 / "SelectLayer" / "selected.png", 0.27, DENSITY),
     "select/cloud_one": (SL / "UI" / "selectLayer" / "images" / "cloud_one.png", 0.72, DENSITY),
@@ -123,10 +123,33 @@ MANIFEST: dict[str, tuple[Path, float, float]] = {
     "map/frog1": (N1 / "Standalone_PNG" / "Maps" / "Select" / "frog1.png", 0.25, DENSITY),
     "map/frog2": (N1 / "Standalone_PNG" / "Maps" / "Select" / "frog2.png", 0.25, DENSITY),
     "map/none": (N1 / "Standalone_PNG" / "Maps" / "Select" / "none.png", 0.25, DENSITY),
+    **{f"map/preview_{i}": (N1 / "Standalone_PNG" / "Maps" / "Select" / f"map{i}_preview.png", 0.72, 1.5) for i in range(1, 31)},
+    **{f"map/icon_{i}": (N1 / "Standalone_PNG" / "Maps" / "Select" / f"map{i}_icon.png", 0.25, DENSITY) for i in range(1, 31)},
+    # battle result / record screen
+    "result/bg": (S1 / "InGame" / "gameover_bg.png", 0.76, DENSITY),
+    **{f"result/list_{m}": (S1 / "InGame" / f"listBg_mode{m}.png", 0.76, DENSITY) for m in range(1, 5)},
+    "result/kill_icon": (S1 / "InGame" / "totalKill_icon.png", 0.45, DENSITY),
+    "result/dead_icon": (S1 / "InGame" / "totalDead_icon.png", 0.45, DENSITY),
+    "result/frog_icon": (S1 / "InGame" / "totalFrog_icon.png", 0.45, DENSITY),
+    "result/time_bg": (S1 / "InGame" / "time_bg.png", 0.76, DENSITY),
+    "result/victory": (P1 / "Rank" / "rank_victory.png", 0.50, DENSITY),
+    "result/defeat": (P1 / "Rank" / "res_defeat.png", 0.52, DENSITY),
+    **{f"result/rank_{r}": (P1 / "Rank" / f"rank_{r}.png", 0.40, DENSITY) for r in ("C", "B", "A", "S", "SR", "SS", "SSR", "SSS", "SSSR")},
+    # ChatGPT 1-theme NSWOS panels, buttons, and stat/tooltip banners
+    "training/panel_bg": (WORKSPACE / "raw_assets" / "branding" / "training_panel_bg.png", 0.314, DENSITY),
+    "record/card_bg": (WORKSPACE / "raw_assets" / "branding" / "skill_record_bg.png", 0.215, DENSITY),
+    "record/stat_bg": (WORKSPACE / "raw_assets" / "branding" / "record_stat_bg.png", 0.60, DENSITY),
+    "record/tip_bg": (WORKSPACE / "raw_assets" / "branding" / "record_tip_bg.png", 0.60, DENSITY),
+    "buttons/primary": (WORKSPACE / "raw_assets" / "branding" / "btn_primary.png", 0.60, DENSITY),
+    "buttons/secondary": (WORKSPACE / "raw_assets" / "branding" / "btn_secondary.png", 0.60, DENSITY),
+    "buttons/danger": (WORKSPACE / "raw_assets" / "branding" / "btn_danger.png", 0.60, DENSITY),
+    "buttons/tertiary": (WORKSPACE / "raw_assets" / "branding" / "btn_tertiary.png", 0.60, DENSITY),
+    "buttons/icon": (WORKSPACE / "raw_assets" / "branding" / "btn_icon.png", 0.60, DENSITY),
+    "buttons/form": (WORKSPACE / "raw_assets" / "branding" / "btn_form.png", 0.60, DENSITY),
 }
 
 # per-hero select art (diamond button + full-body preview), see tools/nswos_heroes.py
-HERO_SEL_SCALE = 0.27   # NSWOS SelectButton scale on the 3v3 select screen
+HERO_SEL_SCALE = 0.33   # NSWOS SelectButton scale on the 3v3 select screen
 HERO_HALF_SCALE = 0.358  # NSWOS HeroHalf scale on the 3v3 select screen
 HERO_HALF_DENSITY = 1.5
 HUD_PANEL_SCALE = 0.344   # HUD panel / head canvas (748 px wide -> 234 BlackSoul units)
@@ -225,7 +248,7 @@ def build_user_cards() -> dict[str, float]:
 def copy_font() -> None:
     n1_fonts = N1 / "_raw_assets" / "Fonts"
     for folder, src, dst in ((FONT_SRC, "1", "nswos_1"), (FONT_SRC, "heroname", "nswos_heroname"),
-                             (n1_fonts, "serif", "nswos_serif")):
+                             (n1_fonts, "serif", "nswos_serif"), (n1_fonts, "reggae", "nswos_reggae")):
         fnt = (folder / f"{src}.fnt").read_text(encoding="utf-8", errors="replace")
         fnt = fnt.replace(f'file="{src}.png"', f'file="{dst}.png"')
         (RESOURCES / "Fonts" / f"{dst}.fnt").write_text(fnt, encoding="utf-8")
@@ -321,16 +344,85 @@ def build_heroes() -> dict[str, float]:
                 canvas.save(half_src)
             if half_src is not None:
                 ratios[f"hero/half/{hero}"] = store(f"hero/half/{hero}", half_src, HERO_HALF_SCALE, HERO_HALF_DENSITY)
-        # HUD heads, aligned with the HUD panel canvas (same size and scale)
+        # HUD heads & uniform 72x72 result small portraits
         for unit in H.battle_units():
             head = H.head_canvas(unit)
             if head is None:
                 print(f"[NSWOS_UI] {unit}: no head art, HUD keeps the avatar")
-                continue
-            hp = Path(tmp) / f"{unit}_head.png"
-            head.save(hp)
-            ratios[f"hero/head/{unit}"] = store(f"hero/head/{unit}", hp, HUD_PANEL_SCALE, DENSITY)
+            else:
+                hp = Path(tmp) / f"{unit}_head.png"
+                head.save(hp)
+                ratios[f"hero/head/{unit}"] = store(f"hero/head/{unit}", hp, HUD_PANEL_SCALE, DENSITY)
+            sm = H.small_portrait(unit)
+            if sm is not None:
+                out_sm = OUT_DIR / "result" / "small" / f"{unit}.png"
+                out_sm.parent.mkdir(parents=True, exist_ok=True)
+                sm.save(out_sm, optimize=True)
+                ratios[f"result/small/{unit}"] = 1.0
     return ratios
+
+
+def build_record_ui() -> dict[str, float]:
+    """Crisp 2x/4x-supersampled NSWOS Skill Preview rings, selection highlight, and stat icons."""
+    from PIL import ImageDraw
+    rec_dir = OUT_DIR / "record"
+    rec_dir.mkdir(parents=True, exist_ok=True)
+
+    def make_ring(size: int, outer_col, inner_col, stroke_w: int, halo_col=None) -> Image.Image:
+        aa = 4
+        sz = size * aa
+        im = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        cx = cy = sz // 2
+        if halo_col is not None:
+            r0 = sz // 2 - 4
+            d.ellipse((cx - r0, cy - r0, cx + r0, cy + r0), outline=halo_col, width=stroke_w * aa + 8)
+        r1 = sz // 2 - 8
+        d.ellipse((cx - r1, cy - r1, cx + r1, cy + r1), outline=outer_col, width=stroke_w * aa)
+        r2 = r1 - stroke_w * aa - 4
+        d.ellipse((cx - r2, cy - r2, cx + r2, cy + r2), outline=inner_col, width=max(2, aa))
+        return im.resize((size, size), Image.Resampling.LANCZOS)
+
+    # Normal skill bezel, Ougi ultimate crimson-gold bezel, and active gold selection halo
+    make_ring(96, (125, 118, 108, 225), (36, 36, 44, 210), 3).save(rec_dir / "skill_ring.png", optimize=True)
+    make_ring(96, (218, 174, 92, 245), (156, 36, 42, 235), 4, (140, 26, 34, 115)).save(rec_dir / "ougi_ring.png", optimize=True)
+    make_ring(108, (255, 222, 128, 255), (210, 152, 62, 240), 4, (255, 198, 92, 110)).save(rec_dir / "skill_selected.png", optimize=True)
+
+    # 48x48 supersampled icons (clock, flame-bond crest, coin)
+    # 1) Time / Clock
+    clk = Image.new("RGBA", (192, 192), (0, 0, 0, 0))
+    dc = ImageDraw.Draw(clk)
+    dc.ellipse((24, 24, 168, 168), fill=(26, 26, 34, 220), outline=(212, 174, 96, 255), width=10)
+    dc.ellipse((38, 38, 154, 154), outline=(140, 114, 68, 160), width=4)
+    dc.line((96, 96, 96, 52), fill=(246, 232, 196, 255), width=10)
+    dc.line((96, 96, 130, 108), fill=(218, 174, 92, 255), width=10)
+    dc.ellipse((88, 88, 104, 104), fill=(255, 225, 145, 255))
+    clk.resize((48, 48), Image.Resampling.LANCZOS).save(rec_dir / "icon_time.png", optimize=True)
+
+    # 2) Bonds / Crest shield
+    bnd = Image.new("RGBA", (192, 192), (0, 0, 0, 0))
+    db = ImageDraw.Draw(bnd)
+    db.polygon([(96, 20), (164, 96), (96, 172), (28, 96)], fill=(128, 28, 34, 235), outline=(218, 178, 98, 255))
+    db.line([(96, 20), (164, 96), (96, 172), (28, 96), (96, 20)], fill=(218, 178, 98, 255), width=10)
+    db.polygon([(96, 52), (132, 96), (96, 140), (60, 96)], fill=(238, 198, 118, 240))
+    bnd.resize((48, 48), Image.Resampling.LANCZOS).save(rec_dir / "icon_bonds.png", optimize=True)
+
+    # 3) Gold coin
+    cn = Image.new("RGBA", (192, 192), (0, 0, 0, 0))
+    dg = ImageDraw.Draw(cn)
+    dg.ellipse((22, 22, 170, 170), fill=(196, 146, 54, 255), outline=(248, 218, 128, 255), width=10)
+    dg.ellipse((38, 38, 154, 154), fill=(166, 116, 36, 255), outline=(245, 205, 110, 220), width=5)
+    dg.rectangle((78, 78, 114, 114), fill=(28, 24, 30, 245), outline=(245, 210, 118, 255), width=6)
+    cn.resize((48, 48), Image.Resampling.LANCZOS).save(rec_dir / "icon_coin.png", optimize=True)
+
+    return {
+        "record/skill_ring": 1.0,
+        "record/ougi_ring": 1.0,
+        "record/skill_selected": 1.0,
+        "record/icon_time": 1.0,
+        "record/icon_bonds": 1.0,
+        "record/icon_coin": 1.0,
+    }
 
 
 def write_tables(ratios: dict[str, float]) -> None:
@@ -367,6 +459,7 @@ def main() -> int:
         ratios["title/studio"] = store("title/studio", STUDIO_SPLASH, 320 / 939 / K, 1.5)
     ratios.update(build_heroes())
     ratios.update(build_hud())
+    ratios.update(build_record_ui())
     import nswos_overrides
     frame_names = nswos_overrides.build()
     hdr = ["// Generated by tools/build_nswos_ui.py (tools/nswos_overrides.py). Do not edit.",

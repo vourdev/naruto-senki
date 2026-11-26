@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.9" tiledversion="1.9.2" orientation="orthogonal" renderorder="right-down" width="96" height="15" tilewidth="32" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="16">
- <tileset firstgid="1" name="tile" tilewidth="32" tileheight="32" tilecount="1440" columns="96">
-  <image source="tile7.png" width="3072" height="480"/>
+ <tileset firstgid="1" name="tile" tilewidth="32" tileheight="32" tilecount="1440" columns="48">
+  <image source="tile7.png" width="1536" height="960" />
  </tileset>
  <layer id="4" name="floor" width="96" height="15">
   <data encoding="base64" compression="gzip">
@@ -9,42 +9,42 @@
   </data>
  </layer>
  <objectgroup id="2" name="object" locked="1">
-  <object id="1" name="SpawnPoint01" x="352" y="320" width="32" height="32"/>
-  <object id="2" name="SpawnPoint02" x="352" y="416" width="32" height="32"/>
-  <object id="3" name="SpawnPoint03" x="304" y="368" width="32" height="32"/>
-  <object id="4" name="SpawnPoint04" x="2688" y="320" width="32" height="32"/>
-  <object id="5" name="SpawnPoint05" x="2736" y="368" width="32" height="32"/>
-  <object id="6" name="SpawnPoint06" x="2688" y="416" width="32" height="32"/>
+  <object id="1" name="SpawnPoint01" x="352" y="320" width="32" height="32" />
+  <object id="2" name="SpawnPoint02" x="352" y="416" width="32" height="32" />
+  <object id="3" name="SpawnPoint03" x="304" y="368" width="32" height="32" />
+  <object id="4" name="SpawnPoint04" x="2688" y="320" width="32" height="32" />
+  <object id="5" name="SpawnPoint05" x="2736" y="368" width="32" height="32" />
+  <object id="6" name="SpawnPoint06" x="2688" y="416" width="32" height="32" />
  </objectgroup>
  <objectgroup id="3" name="meta" locked="1">
   <object id="7" name="KonohaTower2" x="1056" y="300" width="96" height="128">
    <properties>
-    <property name="Collidable" value="true"/>
+    <property name="Collidable" value="true" />
    </properties>
   </object>
   <object id="8" name="KonohaTower1" x="544" y="300" width="96" height="128">
    <properties>
-    <property name="Collidable" value="true"/>
+    <property name="Collidable" value="true" />
    </properties>
   </object>
   <object id="9" name="KonohaCenter" x="160" y="300" width="96" height="128">
    <properties>
-    <property name="Collidable" value="true"/>
+    <property name="Collidable" value="true" />
    </properties>
   </object>
   <object id="10" name="AkatsukiTower2" x="1920" y="300" width="96" height="128">
    <properties>
-    <property name="Collidable" value="true"/>
+    <property name="Collidable" value="true" />
    </properties>
   </object>
   <object id="11" name="AkatsukiTower1" x="2432" y="300" width="96" height="128">
    <properties>
-    <property name="Collidable" value="true"/>
+    <property name="Collidable" value="true" />
    </properties>
   </object>
   <object id="12" name="AkatsukiCenter" x="2816" y="300" width="96" height="128">
    <properties>
-    <property name="Collidable" value="true"/>
+    <property name="Collidable" value="true" />
    </properties>
   </object>
  </objectgroup>

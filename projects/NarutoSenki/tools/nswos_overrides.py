@@ -97,6 +97,48 @@ def nine(img: Image.Image, size, border: int) -> Image.Image:
     return out
 
 
+@lru_cache(maxsize=None)
+def _serif_font():
+    fnt = (RESOURCES / "Fonts" / "nswos_serif.fnt").read_text(encoding="utf-8", errors="replace")
+    page = Image.open(RESOURCES / "Fonts" / "nswos_serif.png").convert("RGBA")
+    chars = {}
+    for m in re.finditer(r"char id=(\d+)\s+x=(\d+)\s+y=(\d+)\s+width=(\d+)\s+height=(\d+)\s+"
+                         r"xoffset=(-?\d+)\s+yoffset=(-?\d+)\s+xadvance=(\d+)", fnt):
+        cid, x, y, w, h, xo, yo, adv = map(int, m.groups())
+        chars[chr(cid)] = (page.crop((x, y, x + w, y + h)), xo, yo, adv)
+    line = int(re.search(r"lineHeight=(\d+)", fnt).group(1))
+    return chars, line
+
+
+def serif_text(caption_str: str) -> Image.Image:
+    chars, line = _serif_font()
+    width = sum(chars.get(c, chars.get(" ", (None, 0, 0, line // 3)))[3] for c in caption_str) + 4
+    img = Image.new("RGBA", (max(1, width), line + 8), (0, 0, 0, 0))
+    x = 2
+    for c in caption_str:
+        glyph = chars.get(c)
+        if glyph is None:
+            x += line // 3
+            continue
+        g, xo, yo, adv = glyph
+        if g.width and g.height:
+            img.alpha_composite(g, (x + xo, max(0, yo)))
+        x += adv
+    return img.crop(img.getbbox()) if img.getbbox() else img
+
+
+def pill_button(caption_str: str, size, pressed=False, fill=(28, 28, 36, 238), border=(200, 164, 93, 230)) -> Image.Image:
+    """Clean NSWOS bordered pill button with centered serif typography."""
+    from PIL import ImageDraw
+    w, h = size
+    bg_col = (min(255, fill[0] + 24), min(255, fill[1] + 18), min(255, fill[2] + 16), fill[3]) if pressed else fill
+    out = Image.new("RGBA", size, bg_col)
+    d = ImageDraw.Draw(out)
+    d.rectangle((0, 0, w - 1, h - 1), outline=border, width=1)
+    out.alpha_composite(contain(serif_text(caption_str), size, fill=0.62))
+    return dim(out, 0.85) if pressed else out
+
+
 def dim(img: Image.Image, factor=0.72) -> Image.Image:
     r, g, b, a = img.split()
     r, g, b = (ch.point(lambda v: int(v * factor)) for ch in (r, g, b))
@@ -135,26 +177,51 @@ RANK_TINTS = {1: (70, 150, 70), 2: (175, 175, 180), 3: (214, 168, 60), 4: (200, 
 
 
 def record_card(rank):
-    """Record screen card: NSWOS crimson smoke tinted with the rank colour, charcoal bands
-    (top/bottom 22 px like the BlackSoul card), gunmetal frame with a gold inner line."""
+    """Record screen card: ChatGPT-generated dark NSWOS frame with subtle gold filigree and crimson smoke."""
     def make(size):
+        src = WORKSPACE / "raw_assets" / "branding" / "skill_record_bg.png"
+        if src.exists():
+            return Image.open(src).convert("RGBA").resize(size, Image.Resampling.LANCZOS)
         w, h = size
         smoke = cover(art(S1 / "Background" / "select_bg.png").crop((300, 0, 1300, 898)), size)
         tint = Image.new("RGBA", size, RANK_TINTS[rank] + (255,))
-        card = Image.blend(smoke, tint, 0.38)
-        from PIL import ImageDraw
-        d = ImageDraw.Draw(card)
-        d.rectangle((0, 0, w - 1, 21), fill=(33, 33, 33, 255))
-        d.rectangle((0, h - 22, w - 1, h - 1), fill=(33, 33, 33, 255))
-        d.line((0, 22, w, 22), fill=(192, 139, 86, 255), width=1)
-        d.line((0, h - 23, w, h - 23), fill=(192, 139, 86, 255), width=1)
-        d.rectangle((0, 0, w - 1, h - 1), outline=(120, 120, 118, 255), width=2)
-        return card
+        return Image.blend(smoke, tint, 0.35)
     return make
+
+
+def record_frame(size):
+    """Transparent overlay when skill_record_bg already provides the antique gold frame."""
+    return Image.new("RGBA", size, (0, 0, 0, 0))
+
+
+def record_pill(size):
+    """Sleek dark charcoal pill with crisp 1px antique gold border."""
+    w, h = size
+    out = Image.new("RGBA", size, (18, 18, 24, 218))
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(out)
+    d.rectangle((0, 0, w - 1, h - 1), outline=(200, 164, 93, 215), width=1)
+    return out
+
+
+def training_gear_slot(size):
+    """Dark obsidian gear slot square with subtle antique gold/bronze rim for TrainingInspector."""
+    w, h = size
+    out = Image.new("RGBA", size, (22, 22, 28, 240))
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(out)
+    d.rectangle((0, 0, w - 1, h - 1), outline=(145, 118, 72, 220), width=2)
+    d.rectangle((2, 2, w - 3, h - 3), outline=(42, 42, 52, 200), width=1)
+    return out
 
 
 FRAME_OVERRIDES = {
     **{f"skill_bg{i}": record_card(i) for i in range(1, 7)},
+    "skill_frame": record_frame,
+    "detail_bg": record_pill,
+    "gold_bg": record_pill,
+    "change_btn": lambda s: pill_button("FORM", s, False, fill=(104, 26, 30, 235), border=(212, 174, 96, 240)),
+    "change_btn2": lambda s: pill_button("FORM", s, True, fill=(104, 26, 30, 235), border=(212, 174, 96, 240)),
     # pause / confirm dialogs
     "resume": lambda s: contain(art(P1 / "UIPause" / "btn_resume.png"), s),
     "btm": lambda s: contain(art(P1 / "UIPause" / "btn_tomenu.png"), s),
@@ -196,6 +263,7 @@ LOOSE_OVERRIDES = {
     "UI/Training/btn_kill2.png": lambda s: text_button("KILL", s, True),
     "UI/Training/btn_respawn.png": lambda s: text_button("RESPAWN", s),
     "UI/Training/btn_respawn2.png": lambda s: text_button("RESPAWN", s, True),
+    "UI/Training/gearbg.png": training_gear_slot,
     "UI/option_btn.png": lambda s: text_button("OPTION", s),
     "UI/auto_btn_on.png": lambda s: text_button("AUTO ON", s),
     "UI/auto_btn_off.png": lambda s: text_button("AUTO OFF", s, True),

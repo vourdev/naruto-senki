@@ -77,9 +77,9 @@ GearType GearButton::getBtnType()
 
 void GearButton::click()
 {
-	if (_delegate->currentGear != _gearType && UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
+	if (_delegate->currentGear != _gearType)
 	{
-		SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
+		nswos::playUiSfx(nswos::UiSfx::Click);
 	}
 
 	if (_btnType == GearButtonType::Sell)
@@ -87,10 +87,7 @@ void GearButton::click()
 		// Player tapped an equipped gear: sell and refund!
 		if (getGameLayer() && getGameLayer()->currentPlayer && getGameLayer()->currentPlayer->removeGear(_gearType, true))
 		{
-			if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-			{
-				SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
-			}
+			nswos::playUiSfx(nswos::UiSfx::Confirm);
 			_delegate->updatePlayerGear();
 			return;
 		}
@@ -258,6 +255,7 @@ bool GearLayer::init(RenderTexture *snapshoot)
 	RETURN_FALSE_IF(!Layer::init());
 
 	SimpleAudioEngine::sharedEngine()->stopAllEffects();
+	nswos::playUiSfx(nswos::UiSfx::PopupOpen);
 
 	Texture2D *bgTexture = snapshoot->getSprite()->getTexture();
 	Sprite *bg = Sprite::createWithTexture(bgTexture);
@@ -277,7 +275,9 @@ bool GearLayer::init(RenderTexture *snapshoot)
 	gears_bg->setScaleY(1.04f);
 	gears_layer->addChild(gears_bg, 1);
 
-	coinLabel = CCLabelBMFont::create("0", Fonts::Arial);
+	coinLabel = CCLabelBMFont::create("0", nswos::kFont);
+	coinLabel->setScale(0.26f * nswos::K);
+	coinLabel->setColor(nswos::kColorWarmGold);
 	coinLabel->setAnchorPoint(Vec2(0, 0));
 	coinLabel->setPosition(Vec2(gears_bg->getPositionX() + 2, 58));
 	gears_layer->addChild(coinLabel, 2);
@@ -315,24 +315,26 @@ bool GearLayer::init(RenderTexture *snapshoot)
 	addChild(gearDetail, 600);
 
 	float detailCenterX = gears_bg->getPositionX() + gears_bg->getContentSize().width / 2 - 54;
-	gearTitleLabel = CCLabelTTF::create("", "Arial", 18, CCSize(148, 0), kCCTextAlignmentCenter);
-	gearTitleLabel->setColor(ccc3(255, 216, 96));
-	gearTitleLabel->setScale(0.48f);
+	const float titleScale = 0.27f * nswos::K;
+	const float descScale = 0.20f * nswos::K;
+	gearTitleLabel = CCLabelBMFont::create("", nswos::kFont, 148.0f / titleScale, kCCTextAlignmentCenter);
+	gearTitleLabel->setColor(nswos::kColorWarmGold);
+	gearTitleLabel->setScale(titleScale);
 	gearTitleLabel->setAnchorPoint(Vec2(0.5f, 1));
 	gearTitleLabel->setPosition(Vec2(detailCenterX, 214));
 	addChild(gearTitleLabel, 601);
 
-	gearDescLabel = CCLabelTTF::create("", "Arial", 16, CCSize(152, 0), kCCTextAlignmentLeft);
-	gearDescLabel->setColor(ccc3(240, 240, 240));
-	gearDescLabel->setScale(0.45f);
+	gearDescLabel = CCLabelBMFont::create("", nswos::kFontSerif, 146.0f / descScale, kCCTextAlignmentLeft);
+	gearDescLabel->setColor(nswos::kColorText);
+	gearDescLabel->setScale(descScale);
 	gearDescLabel->setAnchorPoint(Vec2(0.5f, 1));
 	gearDescLabel->setPosition(Vec2(detailCenterX, 194));
 	addChild(gearDescLabel, 601);
 
 	updateGearDetail(GearType::Gear00);
 
-	MenuItem *buy_btn = MenuItemSprite::create(Sprite::createWithSpriteFrameName("gearBuy_btn.png"),
-											   Sprite::createWithSpriteFrameName("gearBuy_btn2.png"), this, menu_selector(GearLayer::onGearBuy));
+	auto buy_btn = nswos::makeButton("BUY", nswos::ButtonVariant::Primary, 66.0f, 20.0f,
+									this, menu_selector(GearLayer::onGearBuy));
 	Menu *gearMenu = Menu::create(buy_btn, nullptr);
 	gearMenu->setPosition(Vec2(gears_bg->getPositionX() + 78, 65));
 	addChild(gearMenu, 600);
@@ -340,8 +342,8 @@ bool GearLayer::init(RenderTexture *snapshoot)
 	clipper->addChild(_screwLayer);
 	addChild(clipper, 600);
 
-	MenuItem *btm_btn = MenuItemSprite::create(Sprite::createWithSpriteFrameName("close_btn1.png"),
-											   Sprite::createWithSpriteFrameName("close_btn2.png"), this, menu_selector(GearLayer::onResume));
+	auto btm_btn = nswos::makeButton("X", nswos::ButtonVariant::Icon, 18.0f, 16.0f,
+									this, menu_selector(GearLayer::onResume));
 	Menu *overMenu = Menu::create(btm_btn, nullptr);
 	overMenu->setPosition(Vec2(winSize.width / 2 + gears_bg->getContentSize().width / 2 - 12, winSize.height / 2 + gears_bg->getContentSize().height / 2 - 20));
 	addChild(overMenu, 600);
@@ -359,6 +361,7 @@ void GearLayer::confirmPurchase()
 
 void GearLayer::onResume(Ref *sender)
 {
+	nswos::playUiSfx(nswos::UiSfx::PopupClose);
 	getGameLayer()->getHudLayer()->updateGears();
 	Director::sharedDirector()->popScene();
 
@@ -367,14 +370,14 @@ void GearLayer::onResume(Ref *sender)
 
 void GearLayer::onGearBuy(Ref *sender)
 {
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
-	{
-		SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
-	}
-
 	if (getGameLayer()->currentPlayer->setGear(currentGear))
 	{
+		nswos::playUiSfx(nswos::UiSfx::Confirm);
 		updatePlayerGear();
+	}
+	else
+	{
+		nswos::playUiSfx(nswos::UiSfx::Error);
 	}
 }
 
