@@ -322,5 +322,6 @@ NswosAssets = { K = 0.909091, ratio = {
     ['title/mugen'] = 0.418056,
     ['title/start'] = 1.000000,
     ['title/start_blur'] = 1.000000,
+    ['title/studio'] = 0.511337,
 } }
 NswosAssets.frames = {'skill_bg1', 'skill_bg2', 'skill_bg3', 'skill_bg4', 'skill_bg5', 'skill_bg6', 'resume', 'btm', 'confirm_bg', 'confirm_title', 'surrender_text', 'btm_text', 'yes_btn1', 'yes_btn2', 'no_btn1', 'no_btn2', 'close_btn1', 'close_btn2', 'gears_bg', 'gearBuy_btn', 'gearBuy_btn2', 'result_title', 'gameover_bg', 'list_bg', 'time_bg', 'coin_bg', 'result_C', 'result_B', 'result_A', 'result_S', 'result_SS', 'result_SSS', 'result_SSSR', 'result_Defeat'}

@@ -134,6 +134,8 @@ HUD_PANEL_SCALE = 0.344   # HUD panel / head canvas (748 px wide -> 234 BlackSou
 BRANDING = WORKSPACE / "raw_assets" / "branding"
 NSWOS_CARD = (328, 496)  # size of the NSWOS mode cards; user cards are normalised to it
 # user-made mode cards (no NSWOS equivalent): key -> source
+# studio splash shown before the title (user art, black background)
+STUDIO_SPLASH = BRANDING / "studio_splash.png"
 USER_CARDS = {
     "mode/card_training": BRANDING / "mode_training_src.png",
     "mode/card_boss": BRANDING / "mode_boss.png",
@@ -361,6 +363,8 @@ def main() -> int:
     ratios["title/logo"] = build_logo()
     ratios["title/logo_blur"] = ratios["title/logo"]
     ratios.update(build_user_cards())
+    if STUDIO_SPLASH.exists():
+        ratios["title/studio"] = store("title/studio", STUDIO_SPLASH, 320 / 939 / K, 1.5)
     ratios.update(build_heroes())
     ratios.update(build_hud())
     import nswos_overrides

@@ -30,7 +30,13 @@ function GameScene:init()
 
     self.introLayer = display.newLayer()
 
-    local studio = display.newSprite('zakume.png', display.cx, display.cy)
+    -- studio splash (user art when present, else the old zakume.png)
+    local studio
+    if NswosAssets.ratio['title/studio'] then
+        studio = nswos.sprite('title/studio', 320 / 939 / nswos.K, display.cx, display.cy)
+    else
+        studio = display.newSprite('zakume.png', display.cx, display.cy)
+    end
     studio:setOpacity(0)
     studio:runAction(transition.sequence({
         CCFadeIn:create(2.0), CCDelayTime:create(1.5), CCFadeOut:create(1.5),
