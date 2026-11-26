@@ -1,5 +1,6 @@
 #include "LoadLayer.h"
 #include "GameMode/GameModeImpl.h"
+#include "UI/OugisCutInTemplate.h"
 
 LoadLayer::LoadLayer()
 {
@@ -192,6 +193,7 @@ static void toggleCharSheets(const string &heroName, bool unload)
 void LoadLayer::perloadCharIMG(const string &name)
 {
 	Texture2D::PVRImagesHavePremultipliedAlpha(true);
+	OugisCutInTemplate::preloadForHero(name);
 
 	auto path = format("Unit/Ninja/{}/{}_Skill.plist", name, name);
 	if (FileUtils::sharedFileUtils()->isFileExist(path.c_str()))

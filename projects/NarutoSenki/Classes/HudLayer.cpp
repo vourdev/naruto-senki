@@ -4,6 +4,7 @@
 #include "MyUtils/CCShake.h"
 #include "GameMode/GameModeImpl.h"
 #include "UI/HasSlainTemplate.h"
+#include "UI/OugisCutInTemplate.h"
 #include <algorithm>
 
 MiniIcon::MiniIcon()
@@ -167,6 +168,14 @@ bool HudLayer::init()
 	for (const char *fn : kKillBannerFiles)
 	{
 		addSingleSprite(format("UI/KillBanner/{}", fn), format("killbanner_{}", fn));
+	}
+	addSprites("UI/Ultimate/Ultimate.plist");
+	addSprites("UI/Ultimate/SkillAura.plist");
+	addSingleSprite("UI/Ultimate/cut_mask.png", "ult_cut_mask.png");
+	addSingleSprite("UI/Ultimate/lockEX.png", "ult_lockEX.png");
+	if (!getSpriteFrame("Itachi_CutIn.png") && FileUtils::sharedFileUtils()->isFileExist("Ougis2.plist"))
+	{
+		addSprites("Ougis2.plist");
 	}
 	texUI = TextureCache::sharedTextureCache()->addImage("UI.png");
 	// TODO: Remove batch node when upgrading to cocos2d-x V4
@@ -1347,140 +1356,11 @@ void HudLayer::setOugis(const string &name, Group group)
 		}
 
 		ougisLayer = Layer::create();
-		int startPosY = 0;
-		int startPosX = 0;
-		int endPosX = 0;
-		Sprite *CutBg;
-		const char *cutPath1;
-		const char *cutPath2;
-		if (getGameLayer()->playerGroup == Group::Konoha)
+		const bool isAllySide = (group == getGameLayer()->playerGroup);
+		if (auto cutInView = OugisCutInTemplate::create(name, group, isAllySide))
 		{
-			cutPath1 = "CutBg.png";
-			cutPath2 = "CutBg2.png";
+			ougisLayer->addChild(cutInView);
 		}
-		else
-		{
-			cutPath1 = "CutBg2.png";
-			cutPath2 = "CutBg.png";
-		}
-
-		bool isKonohaGroup = group == Group::Konoha;
-		if (isKonohaGroup)
-		{
-			startPosY = 0;
-			startPosX = -48;
-			endPosX = 0;
-			CutBg = Sprite::createWithSpriteFrameName(cutPath1);
-			CutBg->setAnchorPoint(Vec2(0, 0));
-		}
-		else
-		{
-			startPosY = winSize.height / 2;
-			startPosX = winSize.width + 48;
-			endPosX = winSize.width;
-			CutBg = Sprite::createWithSpriteFrameName(cutPath2);
-			CutBg->setFlipX(true);
-			CutBg->setAnchorPoint(Vec2(1, 0.5f));
-		}
-
-		CutBg->setPosition(Vec2(startPosX, startPosY));
-		CutBg->runAction(MoveTo::create(0.3f, Vec2(endPosX, startPosY)));
-		ougisLayer->addChild(CutBg);
-
-		Vector<SpriteFrame *> spriteFrames;
-		for (int i = 1; i <= 8; i++)
-		{
-			auto frame = getSpriteFrame("CutLine_{:02d}.png", i);
-			spriteFrames.pushBack(frame);
-		}
-
-		auto tempAnimation = Animation::createWithSpriteFrames(spriteFrames, 0.1f);
-		auto tempAction = Animate::create(tempAnimation);
-
-		Sprite *CutLine = Sprite::createWithSpriteFrameName("CutLine_01.png");
-		if (isKonohaGroup)
-		{
-			CutLine->setAnchorPoint(Vec2(0, 0));
-			CutLine->setPosition(Vec2(-48, 0));
-			CutLine->runAction(tempAction);
-			CutLine->runAction(MoveTo::create(0.3f, Vec2(0, 0)));
-		}
-		else
-		{
-			CutLine->setFlipX(true);
-			CutLine->setAnchorPoint(Vec2(1, 0.5f));
-			CutLine->setPosition(Vec2(winSize.width + 48, winSize.height / 2));
-			CutLine->runAction(tempAction);
-			CutLine->runAction(MoveTo::create(0.3f, Vec2(winSize.width, winSize.height / 2)));
-		}
-
-		ougisLayer->addChild(CutLine);
-
-		Sprite *CutLineUP = Sprite::createWithSpriteFrameName("CutLineUP.png");
-		if (isKonohaGroup)
-		{
-			CutLineUP->setAnchorPoint(Vec2(0, 0));
-			CutLineUP->setPosition(Vec2(-48, 2));
-			CutLineUP->runAction(MoveTo::create(0.3f, Vec2(-1, 1)));
-		}
-		else
-		{
-			CutLineUP->setFlipX(true);
-			CutLineUP->setAnchorPoint(Vec2(1, 0.5f));
-			CutLineUP->setPosition(Vec2(winSize.width + 48, winSize.height / 2 + 2));
-			CutLineUP->runAction(MoveTo::create(0.3f, Vec2(winSize.width + 1, winSize.height / 2 + 1)));
-		}
-
-		ougisLayer->addChild(CutLineUP);
-
-		string cutName = name;
-		// Own CutIn first (ImmortalSasuke/SasukeRinnegan ship their own art); alias is a fallback.
-		if ((cutName == HeroEnum::ImmortalSasuke || cutName == HeroEnum::SasukeRinnegan) &&
-			!getSpriteFrame(format("{}_CutIn.png", cutName)))
-			cutName = HeroEnum::SasukeImmortal;
-		else if (cutName == HeroEnum::SageNaruto)
-			cutName = HeroEnum::NarutoSage;
-		else if (cutName == HeroEnum::RikudoNaruto)
-			cutName = HeroEnum::NarutoRikudo;
-		else if (cutName == HeroEnum::SageJiraiya)
-			cutName = HeroEnum::JiraiyaSage;
-
-		SpriteFrame *cutInFrame = getSpriteFrame(format("{}_CutIn.png", cutName));
-		if (!cutInFrame)
-		{
-			cutInFrame = getSpriteFrame("Naruto_CutIn.png");
-		}
-		Sprite *CutIn = cutInFrame ? Sprite::createWithSpriteFrame(cutInFrame) : Sprite::create();
-		if (isKonohaGroup)
-		{
-			CutIn->setAnchorPoint(Vec2(0, 0));
-			CutIn->setPosition(Vec2(-200, 10));
-			CutIn->runAction(MoveTo::create(0.3f, Vec2(0, 10)));
-		}
-		else
-		{
-			CutIn->setAnchorPoint(Vec2(1, 0));
-			CutIn->setPosition(Vec2(winSize.width + 200, winSize.height / 2 + 10 - CutBg->getContentSize().height / 2));
-			CutIn->runAction(MoveTo::create(0.3f, Vec2(winSize.width, winSize.height / 2 + 10 - CutBg->getContentSize().height / 2)));
-		}
-		ougisLayer->addChild(CutIn);
-
-		Sprite *CutLineDown = Sprite::createWithSpriteFrameName("CutLineDown.png");
-		if (isKonohaGroup)
-		{
-			CutLineDown->setAnchorPoint(Vec2(0, 0));
-			CutLineDown->setPosition(Vec2(-48, 0));
-			CutLineDown->runAction(MoveTo::create(0.3f, Vec2(0, 0)));
-		}
-		else
-		{
-			CutLineDown->setFlipX(true);
-			CutLineDown->setAnchorPoint(Vec2(1, 0));
-			CutLineDown->setPosition(Vec2(winSize.width + 48, winSize.height / 2 - CutBg->getContentSize().height / 2));
-			CutLineDown->runAction(MoveTo::create(0.3f, Vec2(winSize.width, winSize.height / 2 - CutBg->getContentSize().height / 2)));
-		}
-
-		ougisLayer->addChild(CutLineDown);
 
 		ougisLayer->setPosition(Vec2(0, 0));
 		addChild(ougisLayer, -100);
@@ -1705,6 +1585,10 @@ void HudLayer::applyCustomHudLayout()
 	applyBtn(skill3Button, "sk3");
 	applyBtn(skill4Button, "sk4");
 	applyBtn(skill5Button, "sk5");
+	if (skill4Button)
+		skill4Button->syncOugisOverlays();
+	if (skill5Button)
+		skill5Button->syncOugisOverlays();
 	applyBtn(item1Button, "it1");
 	applyBtn(item2Button, "it2");
 	applyBtn(item3Button, "it3");

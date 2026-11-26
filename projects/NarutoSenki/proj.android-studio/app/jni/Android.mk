@@ -34,6 +34,7 @@ LOCAL_SRC_FILES := narutosenki/main.cpp \
 		../../../Classes/MyUtils/MD5ChecksumDefines.cpp \
 		../../../Classes/UI/GameModeLayer.cpp \
 		../../../Classes/UI/HasSlainTemplate.cpp \
+		../../../Classes/UI/OugisCutInTemplate.cpp \
 		../../../Classes/UI/TrainingInspectorLayer.cpp \
         ../../../../../external/sqlite3/src/sqlite3.c \
 
