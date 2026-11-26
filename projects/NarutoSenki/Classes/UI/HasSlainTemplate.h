@@ -28,7 +28,7 @@ public:
 		float destroyBgScaleX = 0.68f;  // 317px -> ~215pt wide behind tower destroy text
 		float defeatScale = 0.42f;      // 162x40 -> ~68x17pt
 		float destroyScale = 0.35f;     // 436x38 -> ~153x13pt
-		float slashScale = 0.24f;       // 208x208 -> ~50x50pt over victim badge
+		float slashScale = 0.18f;       // 208x208 -> ~37x37pt, inside the 44pt victim badge
 
 		float maxTotalWidth = 250.0f;   // Clamps clear of top-left HUD & top-right minimap
 		float posYOffsetFromTop = 72.0f;

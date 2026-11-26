@@ -28,13 +28,15 @@ public:
 	CCLabelBMFont *gearDescLabel = nullptr;
 	CCLabelBMFont *gearTagLabel = nullptr;
 
-	// NSWOS shop layout (design units, relative to the panel's bottom-left)
-	static constexpr float kCellW = 42, kCellH = 40;
-	static constexpr float kPitchX = 52, kPitchY = 54;
-	static constexpr float kGridX = 22, kGridTop = 206;
-	static constexpr float kEquipY = 30;
+	// NSWOS shop layout (art coordinates of UI/GearUI/gear_bg, 629 x 441)
+	static constexpr float kShopScale = 0.544f;
+	static constexpr float kRowPitch = 112.0f;
+	static constexpr float kIconD = 40.0f;  // list icon diameter, design units
+	static constexpr float kEquipD = 27.0f; // equipped slot icon diameter
 	static int priceOf(GearType type);
 	void highlight(GearButton *btn);
+	bool isInList(const Vec2 &p) const;
+	Vec2 pt(float x, float y) const;
 	Sprite *gears_bg = nullptr;
 
 	ScrewLayer *_screwLayer = nullptr;
@@ -48,6 +50,8 @@ public:
 
 private:
 	Vec2 _panelOrigin = Vec2(0, 0);
+	float _k = 1.0f;
+	CCRect _listRect;
 	float _detailCenterX = 0;
 	Sprite *_selection = nullptr;
 	CCLabelBMFont *_goldTag = nullptr;
@@ -64,6 +68,7 @@ public:
 	GearType _gearType;
 	GearButtonType _btnType;
 	Sprite *soIcon;
+	Sprite *_icon = nullptr;
 	PROP(GearLayer *, _delegate, Delegate);
 
 	CCRect getRect();
@@ -92,6 +97,7 @@ public:
 	bool init();
 
 	float prePosY;
+	float minY = 0, maxY = 0;
 	int totalRow;
 	int gearNum;
 	Sprite *screwBar;

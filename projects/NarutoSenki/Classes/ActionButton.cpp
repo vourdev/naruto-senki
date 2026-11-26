@@ -271,11 +271,26 @@ void ActionButton::beganAnimation(bool isLock)
 void ActionButton::setGearType(GearType type)
 {
 	clearGearType();
-	auto icon = Sprite::createWithSpriteFrameName(format("gear_{:02d}.png", (int)type).c_str());
+	Sprite *icon = nullptr;
+	if (_abType == GearBtn)
+	{
+		// HUD gear slot: NSWOS small gear art, drawn at full opacity inside the (invisible) button
+		icon = Sprite::create(format("UI/NSWOS/hud/smallgear_{:02d}.png", (int)type).c_str());
+		if (icon)
+		{
+			icon->setScale(getContentSize().height * 1.15f / icon->getContentSize().height);
+			icon->setCascadeOpacityEnabled(false);
+		}
+	}
+	if (!icon)
+	{
+		icon = Sprite::createWithSpriteFrameName(format("gear_{:02d}.png", (int)type).c_str());
+		if (icon)
+			icon->setScale(0.85f);
+	}
 	if (icon)
 	{
-		icon->setScale(0.85f);
-		icon->setPosition(Vec2(18, 18));
+		icon->setPosition(Vec2(getContentSize().width / 2, getContentSize().height / 2));
 		addChild(icon);
 		gearIcon = icon;
 	}

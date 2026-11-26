@@ -258,6 +258,15 @@ def copy_font() -> None:
 RECORD_INFO_BOX = (214, 120)  # design units, lua/ui/SkillLayer.lua info box
 
 
+def clean_black_margin(src: Path) -> Path:
+    """Copy of an opaque ChatGPT plate with the black margin outside its frame made transparent."""
+    import tempfile
+    im = card_alpha(Image.open(src))
+    out = Path(tempfile.gettempdir()) / f"nswos_clean_{src.name}"
+    im.save(out)
+    return out
+
+
 def build_record_box() -> dict[str, float]:
     """Record info box: the record tip frame 9-sliced (corners kept) to the box size."""
     import nswos_overrides
@@ -266,13 +275,70 @@ def build_record_box() -> dict[str, float]:
     if not src.exists():
         return {}
     w, h = (round(v * DENSITY) for v in RECORD_INFO_BOX)
-    card = Image.open(src).convert("RGBA")
+    card = card_alpha(Image.open(src))
     card = card.resize((card.width // 3, card.height // 3), Image.Resampling.LANCZOS)  # ~400 px: corners ~55 px
     box = nswos_overrides.nine(card, (w, h), 56)
     out = OUT_DIR / "record" / "info_box.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     box.save(out, optimize=True)
     return {"record/info_box": 1.0 / DENSITY}
+
+
+SHOP_SCALE = 0.544  # NSWOS gear shop panel scale (from the NSWOS screenshot, 240/441 of 352)
+
+
+def build_shop() -> dict[str, float]:
+    """NSWOS gear shop art: panel, Buy button, round gear icons (price baked in) and the small
+    gear icons shown in the HUD gear slots. Gears 09-11 exist only in BlackSoul: their round
+    icons reuse an NSWOS ring of the same price with the BlackSoul icon inside."""
+    import tempfile
+    from PIL import ImageDraw
+    g = S1 / "GearUI"
+    ratios = {"shop/bg": store("shop/bg", g / "gear_bg.png", SHOP_SCALE, DENSITY),
+              "shop/buy": store("shop/buy", g / "gear_buy.png", SHOP_SCALE, DENSITY)}
+    with tempfile.TemporaryDirectory() as tmp:
+        for i in range(12):
+            src = g / f"gear_{i:02d}.png"
+            if not src.exists():
+                ring = Image.open(g / ("gear_06.png" if i % 3 == 0 else "gear_07.png")).convert("RGBA")
+                w, h = ring.size
+                inner = Image.new("L", ring.size, 0)
+                ImageDraw.Draw(inner).ellipse((14, 10, w - 14, h * 0.72), fill=255)
+                core = Image.new("RGBA", ring.size, (0, 0, 0, 0))
+                # dark disc behind the icon so the ring art below it does not show through
+                ImageDraw.Draw(core).ellipse((14, 10, w - 14, h * 0.72), fill=(30, 40, 30, 255))
+                icon = Image.open(RESOURCES / "Gears" / f"gear_{i:02d}.png").convert("RGBA")
+                icon = icon.resize((70, 70), Image.Resampling.LANCZOS)
+                core.alpha_composite(icon, ((w - 70) // 2, 14))
+                ring.paste(core, (0, 0), inner)
+                src = Path(tmp) / f"gear_{i:02d}.png"
+                ring.save(src)
+            ratios[f"shop/gear_{i:02d}"] = store(f"shop/gear_{i:02d}", src, SHOP_SCALE * 0.6, DENSITY)
+
+            small = g / f"smallgear_{i:02d}.png"
+            if not small.exists():
+                im = Image.open(RESOURCES / "Gears" / f"gear_{i:02d}.png").convert("RGBA")
+                canvas = Image.new("RGBA", (50, 42), (0, 0, 0, 0))
+                im = im.resize((40, 40), Image.Resampling.LANCZOS)
+                canvas.alpha_composite(im, (5, 1))
+                small = Path(tmp) / f"small_{i:02d}.png"
+                canvas.save(small)
+            ratios[f"hud/smallgear_{i:02d}"] = store(f"hud/smallgear_{i:02d}", small, 0.30, DENSITY)
+
+        # HUD gear slot: slanted grey cell matching the dark strip under the EXP bar
+        sw, sh, slant = 108, 60, 14
+        slot = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+        d = ImageDraw.Draw(slot)
+        poly = [(slant + 2, 2), (sw - 2, 2), (sw - slant - 2, sh - 2), (2, sh - 2)]
+        d.polygon(poly, fill=(60, 60, 62, 235), outline=(110, 110, 112, 255))
+        sp = Path(tmp) / "slot.png"
+        slot.save(sp)
+        ratios["hud/gear_slot"] = store("hud/gear_slot", sp, 0.30, DENSITY)
+    ig = S1 / "InGame"
+    for key, name, sc in (("hud/kill_icon", "kill_icon", 0.30), ("hud/dead_icon", "dead_icon", 0.30),
+                          ("hud/shop_icon", "shop_icon", 0.36)):
+        ratios[key] = store(key, ig / f"{name}.png", sc, DENSITY)
+    return ratios
 
 
 def build_hud() -> dict[str, float]:
@@ -471,6 +537,10 @@ def main() -> int:
         return 1
     if OUT_DIR.exists():
         shutil.rmtree(OUT_DIR)
+    card_src = BRANDING / "skill_record_bg.png"
+    if "record/card_bg" in MANIFEST and card_src.exists():
+        _, sc, dens = MANIFEST["record/card_bg"]
+        MANIFEST["record/card_bg"] = (clean_black_margin(card_src), sc, dens)
     ratios = {key: store(key, *spec) for key, spec in MANIFEST.items()}
     ratios["title/logo"] = build_logo()
     ratios["title/logo_blur"] = ratios["title/logo"]
@@ -480,6 +550,7 @@ def main() -> int:
     ratios.update(build_heroes())
     ratios.update(build_hud())
     ratios.update(build_record_box())
+    ratios.update(build_shop())
     ratios.update(build_record_ui())
     import nswos_overrides
     frame_names = nswos_overrides.build()

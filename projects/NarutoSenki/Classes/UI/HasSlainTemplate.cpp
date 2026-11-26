@@ -197,7 +197,7 @@ bool HasSlainTemplate::initWithEvent(const EventData &data)
 		{
 			_victimSlash = Sprite::createWithSpriteFrame(slashFrame);
 			_victimSlash->setPosition(Vec2(victimX, cy));
-			_victimSlash->setScale(style.slashScale * 1.55f);
+			_victimSlash->setScale(style.slashScale * 1.3f);
 			_victimSlash->setOpacity(0);
 			addChild(_victimSlash, 3);
 		}

@@ -45,6 +45,8 @@ public:
 	Sprite *status_hpMark;
 	ProgressTimer *status_expbar;
 	ProgressTimer *_hpFill = nullptr; // NSWOS HP bar inside status_hpbar
+	Menu *_shopMenu = nullptr;
+	MenuItemSprite *_shopItem = nullptr;
 	static constexpr float kHudPanelScale = 0.344f; // NSWOS HUD panel / head canvas scale
 	std::map<ActionButton *, Sprite *> _skillRings;
 	void syncSkillRings();
