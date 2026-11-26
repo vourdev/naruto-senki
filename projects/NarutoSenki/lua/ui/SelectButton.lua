@@ -135,11 +135,16 @@ function SelectButton:click()
 end
 
 function SelectButton:spriteToGrey()
-    -- local black = display.newSprite('#Black_select.png')
     local black = ImageView:create()
-    black:loadTexture('Black_select.png', UI_TEX_TYPE_PLIST)
-    black:setAnchorPoint(CCPoint(0.5, 0.5))
-    black:setPosition(CCPoint(17, 32))
+    if self._nswos then
+        -- NSWOS: red paw seal over the picked diamond
+        black:loadTexture(nswos.path('select/picked'), UI_TEX_TYPE_LOCAL or 0)
+        black:setPosition(CCPoint(0, 0)) -- widget children are placed from its centre
+    else
+        black:loadTexture('Black_select.png', UI_TEX_TYPE_PLIST)
+        black:setAnchorPoint(CCPoint(0.5, 0.5))
+        black:setPosition(CCPoint(17, 32))
+    end
     self:addChild(black)
     self._greyMask = black
 end

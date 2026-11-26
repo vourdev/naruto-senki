@@ -6,96 +6,54 @@
 #include "MyUtils/CCStrokeLabel.h"
 #include "MyUtils/CCScrewLayer.h"
 
-// declare menuButton
-enum class MenuButtonType
-{
-	Custom,
-	Training,
-	Exit,
-	Credits,
-	HardCore
-};
-
-class StartMenu;
-
-class MenuButton : public Sprite, public CCTouchDelegate
-{
-public:
-	bool _isTop;
-	bool _isBottom;
-	float prePosY;
-	MenuButtonType _type;
-	PROP(StartMenu *, _startMenu, Delegate);
-
-	bool init(const char *szImage);
-	CCRect getRect();
-	void setBtnType(MenuButtonType type);
-	MenuButtonType getBtnType();
-	void playSound();
-
-	static MenuButton *create(const char *szImage);
-
-protected:
-	void onEnter();
-	void onExit();
-	bool ccTouchBegan(Touch *touch, Event *event);
-	void ccTouchMoved(Touch *touch, Event *event);
-	void ccTouchEnded(Touch *touch, Event *event);
-
-	inline bool containsTouchLocation(Touch *touch);
-};
-
+// Main menu, NSWOS style: one menu item at a time (Free Battle / Options / Credits / Exit)
+// switched with the gold arrows, hero silhouettes, drifting fog and a pulsing red flare.
+// Layout and timings follow NSWOS Ninja Legends lua/ui/MainMenu.lua (see Classes/UI/NswosTheme.hpp).
 class StartMenu : public Layer
 {
 public:
-	StartMenu();
-
 	bool init();
 
-	void onTrainingCallBack();
-	void onHardCoreOn(Ref *sender);
-	void onHardCoreOff(Ref *sender);
-	void onHardLayerCallBack();
-
-	void enterCustomMode();
-	void enterTrainingMode();
-	void enterSelectLayer();
-
+	void onTrainingCallBack(); // "Free Battle": game mode select
 	void onCreditsCallBack();
 	void onExitCallBack();
-
-	void onNewsBtn(Ref *sender);
-	void onLoginBtn(Ref *sender);
-
-	void scrollMenu(int posY);
-	Sprite *menuText;
-
-	Layer *hardCoreLayer;
-
-	bool isClockwise;
-	bool isDrag;
-	bool isScrolling;
-
-	MenuItem *login_btn;
-	void setNotice();
-
-	Layer *notice_layer;
-	void update(float dt);
-	CCLabelTTF *noticeLabel;
-
 	void keyBackClicked();
 
 	void setCheats(int cheats);
 
-	static const int _pos01 = 48;
-	static const int _pos02 = 92;
-	static const int _pos03 = 150;
-
 	CREATE_FUNC(StartMenu);
 
 private:
+	enum Item
+	{
+		FreeBattle,
+		Options,
+		Credits,
+		Exit,
+		ItemCount
+	};
+
 	void onEnter();
 	void onExit();
 
-	vector<MenuButton *> _menuArray;
+	void onMenuItem(Ref *sender);
+	void onArrowUp(Ref *sender);
+	void onArrowDown(Ref *sender);
+	void showItem(int index);
+
+	void openOptions();
+	void closeOptions();
+	void onOptionsOutside(Ref *sender);
+	void onToggleMusic(Ref *sender);
+	void onToggleVoice(Ref *sender);
+	void refreshOptionToggles();
+
+	MenuItemSprite *_items[ItemCount] = {};
+	CCLabelBMFont *_labels[ItemCount] = {};
+	int _current = FreeBattle;
+	bool _leaving = false;
+
+	LayerColor *_optionsLayer = nullptr;
+	MenuItemSprite *_musicToggle = nullptr;
+	MenuItemSprite *_voiceToggle = nullptr;
 };

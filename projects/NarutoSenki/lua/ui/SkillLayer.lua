@@ -51,76 +51,19 @@ function SkillLayer:create(selectLayer) return SkillLayer.new(selectLayer) end
 
 function SkillLayer:init()
     log('Initial SkillLayer')
+    nswos.overrideFrames() -- NSWOS rank cards (skill_bg1..6)
 
-    -- produce groud
-    local gold_left = display.newSprite('#gold_left.png')
-    gold_left:setAnchorPoint(0, 0)
-    gold_left:setPosition(0, 20)
-    self:addChild(gold_left, 1)
+    -- NSWOS chrome: drifting fog, title text over the gold line, leaf back button
+    nswos.addFogs(self, -3, -2)
+    self:addChild(nswos.sprite('select/line', 0.465, display.cx, display.cy + nswos.u(136)), 3)
+    local title = CCLabelBMFont:create('RECORD', nswos.FONT)
+    title:setScale(0.62 * nswos.K)
+    title:setPosition(display.cx, display.cy + nswos.u(156))
+    self:addChild(title, 3)
 
-    local gold_right = display.newSprite('#gold_right.png')
-    gold_right:setAnchorPoint(0, 1)
-    gold_right:setPosition(display.width - gold_right:getContentSize().width -
-                               20, display.height - 20)
-    self:addChild(gold_right, 1)
-
-    -- produce the cloud
-    local cloud_left = display.newSprite('#cloud.png')
-    cloud_left:setPosition(0, 15)
-    cloud_left:setFlipX(true)
-    cloud_left:setFlipY(true)
-    cloud_left:setAnchorPoint(0, 0)
-    self:addChild(cloud_left, 2)
-
-    local cmv1 = CCMoveBy:create(1, CCPoint(-15, 0))
-    local cseq1 = CCRepeatForever:create(
-                      transition.sequence({cmv1, cmv1:reverse()}))
-    cloud_left:runAction(cseq1)
-
-    local cloud_right = display.newSprite('#cloud.png')
-    cloud_right:setPosition(display.width - cloud_right:getContentSize().width,
-                            15)
-    cloud_right:setFlipY(true)
-    cloud_right:setAnchorPoint(0, 0)
-    self:addChild(cloud_right, 2)
-
-    local cmv2 = CCMoveBy:create(1, CCPoint(15, 0))
-    local cseq2 = CCRepeatForever:create(
-                      transition.sequence({cmv2, cmv2:reverse()}))
-    cloud_right:runAction(cseq2)
-
-    local cloud_top = display.newSprite('#cloud_top.png')
-    cloud_top:setPosition(display.cx, display.height -
-                              (cloud_top:getContentSize().height + 12))
-    cloud_top:setAnchorPoint(0.5, 0)
-    self:addChild(cloud_top, 1)
-
-    -- produce the menu_bar
-    local menu_bar_b = display.newSprite('menu_bar2.png')
-    menu_bar_b:setAnchorPoint(0, 0)
-    menu_bar_b:fullScreen()
-    self:addChild(menu_bar_b, 2)
-
-    local menu_bar_t = display.newSprite('menu_bar3.png')
-    menu_bar_t:setAnchorPoint(0, 0)
-    menu_bar_t:setPosition(0,
-                           display.height - menu_bar_t:getContentSize().height)
-    menu_bar_t:fullScreen()
-    self:addChild(menu_bar_t, 2)
-
-    local record_title = display.newSprite('#record_title.png')
-    record_title:setAnchorPoint(0, 0)
-    record_title:setPosition(2, display.height -
-                                 record_title:getContentSize().height - 2)
-    self:addChild(record_title, 3)
-
-    local start_bt = ui.newImageMenuItem({
-        image = display.newSprite('#return_btn.png'),
-        listener = handler(self, SkillLayer.onCancel)
-    })
-    local menu = ui.newMenu({start_bt})
-    menu:setPosition(display.width - 38, 86)
-    self:addChild(menu, 5)
+    local back = ui.newMenu({nswos.imageItem('menu/back_btn', 0.12, handler(self, SkillLayer.onCancel))})
+    back:setPosition(nswos.u(24), display.height - nswos.u(18))
+    self:addChild(back, 5)
 
     return true
 end
@@ -129,9 +72,7 @@ function SkillLayer:initInterface()
     if self._selectLayer then self.selectHero = self._selectLayer.selectHero end
     log(string.format('[SkillLayer] initInterface: selectHero=%s', tostring(self.selectHero)))
 
-    local bgSprite = display.newSprite('blue_bg.png', 0, 0)
-    bgSprite:fullScreen()
-    bgSprite:setAnchorPoint(0, 0)
+    local bgSprite = nswos.cover('menu/menu_bg')
     self:addChild(bgSprite, -5)
 
     local winNum = tools.readWinNumFromSQL(self.selectHero)

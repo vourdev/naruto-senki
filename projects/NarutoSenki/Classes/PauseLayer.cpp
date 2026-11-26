@@ -1,4 +1,5 @@
 #include "PauseLayer.h"
+#include "UI/NswosTheme.hpp"
 #include "GameLayer.h"
 #include "HudLayer.h"
 #include "GameMode/Impl/Training.hpp"
@@ -17,6 +18,7 @@ static constexpr float kHudScaleStep = 0.1f;
 
 bool PauseLayer::init(RenderTexture *snapshoot)
 {
+	nswos::overrideFrames(); // NSWOS art for this screen's BlackSoul frames
 	if (!Layer::init())
 		return false;
 
@@ -34,53 +36,43 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 	addChild(blend, 1);
 
 	// produce the menu_bar
-	menu_bar_b = Sprite::create("menu_bar2.png");
+	menu_bar_b = Sprite::create(); // NSWOS: no bars, the title sits over the gold line
 	menu_bar_b->setAnchorPoint(Vec2(0, 0));
-	FULL_SCREEN_SPRITE(menu_bar_b);
+
 	addChild(menu_bar_b, 2);
 
-	menu_bar_t = Sprite::create("menu_bar3.png");
-	menu_bar_t->setAnchorPoint(Vec2(0, 0));
-	menu_bar_t->setPosition(Vec2(0, winSize.height - menu_bar_t->getContentSize().height));
-	FULL_SCREEN_SPRITE(menu_bar_t);
+	menu_bar_t = nswos::sprite("select/line", 0.465f);
+	menu_bar_t->setPosition(Vec2(winSize.width / 2, winSize.height / 2 + nswos::u(136)));
 	addChild(menu_bar_t, 2);
 
-	pauseTitle = CCLabelBMFont::create("PAUSE", Fonts::Default);
-	pauseTitle->setAnchorPoint(Vec2(0.0f, 0.5f));
-	pauseTitle->setScale(0.46f);
-	pauseTitle->setPosition(Vec2(8, winSize.height - 12.0f));
+	pauseTitle = CCLabelBMFont::create("PAUSE", nswos::kFont);
+	pauseTitle->setScale(0.62f * nswos::K);
+	pauseTitle->setPosition(Vec2(winSize.width / 2, winSize.height / 2 + nswos::u(156)));
 	addChild(pauseTitle, 5);
 
 	float cx = winSize.width * 0.5f;
 	float cy = winSize.height;
 
-	MenuItem *resume_btn = MenuItemSprite::create(Sprite::createWithSpriteFrameName("resume.png"), nullptr, nullptr, this, menu_selector(PauseLayer::onResume));
-	resume_btn->setPosition(Vec2(cx, cy * 0.72f));
-
-	MenuItem *btm_btn = MenuItemSprite::create(Sprite::createWithSpriteFrameName("btm.png"), nullptr, nullptr, this, menu_selector(PauseLayer::onBackToMenu));
-	btm_btn->setPosition(Vec2(cx, cy * 0.57f));
-
-	// Options/*.png are bold all-caps art drawn bigger than resume.png/btm.png: scale them to the
-	// cap height of "Back to Menu" (~16px).
-	auto optSpr = Sprite::create("Options/options_btn.png");
-	MenuItem *opt_btn = MenuItemSprite::create(optSpr, nullptr, nullptr, this, menu_selector(PauseLayer::onOptions));
-	opt_btn->setScale(0.75f);
-	opt_btn->setPosition(Vec2(cx, cy * 0.44f));
-
-	auto customHudSpr = Sprite::create("Options/custom_hud_btn.png");
-	MenuItem *customHud_btn = MenuItemSprite::create(customHudSpr, nullptr, nullptr, this, menu_selector(PauseLayer::onCustomHud));
-	customHud_btn->setScale(0.62f);
-	customHud_btn->setPosition(Vec2(cx, cy * 0.32f));
+	// NSWOS pause: a column of smoke-strip text buttons under the PAUSE title
+	const float btnW = 190, btnH = 30;
+	MenuItem *resume_btn = nswos::textItem("RESUME", btnW, btnH, this, menu_selector(PauseLayer::onResume));
+	resume_btn->setPosition(Vec2(cx, cy * 0.70f));
+	MenuItem *btm_btn = nswos::textItem("MAIN MENU", btnW, btnH, this, menu_selector(PauseLayer::onBackToMenu));
+	btm_btn->setPosition(Vec2(cx, cy * 0.58f));
+	MenuItem *opt_btn = nswos::textItem("OPTIONS", btnW, btnH, this, menu_selector(PauseLayer::onOptions));
+	opt_btn->setPosition(Vec2(cx, cy * 0.46f));
+	MenuItem *customHud_btn = nswos::textItem("CUSTOM HUD", btnW, btnH, this, menu_selector(PauseLayer::onCustomHud));
+	customHud_btn->setPosition(Vec2(cx, cy * 0.34f));
 
 	if (s_GameMode == GameMode::Training)
 	{
 		auto training = dynamic_cast<ModeTraining *>(getGameModeHandler());
 		bool isAI = training ? training->dummyAIEnabled : false;
-		ai_label = CCLabelBMFont::create(isAI ? "COM AI: ON" : "COM AI: OFF", Fonts::Default);
+		ai_label = CCLabelBMFont::create(isAI ? "COM AI: ON" : "COM AI: OFF", nswos::kFont);
 		ai_label->setColor(isAI ? ccc3(255, 120, 120) : ccc3(180, 180, 180));
 		auto ai_btn = CCMenuItemLabel::create(ai_label, this, menu_selector(PauseLayer::onToggleAI));
-		ai_btn->setScale(0.50f);
-		ai_btn->setPosition(Vec2(cx, cy * 0.20f));
+		ai_btn->setScale(0.42f * nswos::K);
+		ai_btn->setPosition(Vec2(cx, cy * 0.22f));
 
 		pauseMenu = Menu::create(resume_btn, btm_btn, opt_btn, customHud_btn, ai_btn, nullptr);
 	}
@@ -200,16 +192,26 @@ void PauseLayer::onOptions(Ref *sender)
 	optionsLayer = LayerColor::create(ccc4(0, 0, 0, 175), winSize.width, winSize.height);
 	addChild(optionsLayer, 550);
 
-	auto optTitle = Sprite::create("Options/options_title.png");
-	if (optTitle)
-	{
-		optTitle->setScale(0.55f);
-		optTitle->setPosition(Vec2(winSize.width * 0.5f, winSize.height - 58));
-		optionsLayer->addChild(optTitle, 2);
-	}
+	// NSWOS options panel (same art as the main menu Options panel)
+	if (pauseTitle) pauseTitle->setVisible(false);
+	const float cx = winSize.width * 0.5f, cy = winSize.height * 0.5f;
+	auto panel = nswos::sprite("options/panel", 0.62f);
+	panel->setPosition(Vec2(cx, cy + 8));
+	optionsLayer->addChild(panel, 1);
+	auto optTitle = CCLabelBMFont::create("OPTIONS", nswos::kFont);
+	optTitle->setScale(0.5f * nswos::K);
+	optTitle->setPosition(Vec2(cx, cy + 42));
+	optionsLayer->addChild(optTitle, 2);
 
-	bgm_btn = MenuItemSprite::create(Sprite::create("Options/bgm_on.png"), Sprite::create("Options/bgm_off.png"), nullptr, this, menu_selector(PauseLayer::onBGM));
-	voice_btn = MenuItemSprite::create(Sprite::create("Options/voice_on.png"), Sprite::create("Options/voice_off.png"), nullptr, this, menu_selector(PauseLayer::onVoice));
+	auto toggle = [this](const char *on, const char *off, SEL_MenuHandler sel) {
+		auto normal = Sprite::create(nswos::path(on).c_str());
+		auto selected = Sprite::create(nswos::path(off).c_str());
+		auto item = MenuItemSprite::create(normal, selected, nullptr, this, sel);
+		item->setScale(nswos::scale(on, 0.66f));
+		return item;
+	};
+	bgm_btn = toggle("options/music_on", "options/music_off", menu_selector(PauseLayer::onBGM));
+	voice_btn = toggle("options/voice_on", "options/voice_off", menu_selector(PauseLayer::onVoice));
 
 	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM") == false)
 		bgm_btn->selected();
@@ -217,25 +219,22 @@ void PauseLayer::onOptions(Ref *sender)
 		voice_btn->selected();
 
 	soundMenu = Menu::create(bgm_btn, voice_btn, nullptr);
-	soundMenu->alignItemsHorizontallyWithPadding(28);
-	soundMenu->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.56f));
+	soundMenu->alignItemsVerticallyWithPadding(8);
+	soundMenu->setPosition(Vec2(cx, cy + 6));
 	optionsLayer->addChild(soundMenu, 5);
 
-	auto backLbl = CCLabelBMFont::create("RETURN", Fonts::Default);
-	backLbl->setColor(ccc3(255, 210, 90));
-	auto closeBtn = CCMenuItemLabel::create(backLbl, this, menu_selector(PauseLayer::onOptionsClose));
-	closeBtn->setScale(0.52f);
-	closeBtn->setPosition(Vec2(winSize.width * 0.5f, 44));
+	auto closeBtn = nswos::textItem("RETURN", 150, 26, this, menu_selector(PauseLayer::onOptionsClose));
+	closeBtn->setPosition(Vec2(cx, 40));
 
 	if (s_GameMode == GameMode::Training)
 	{
 		auto training = dynamic_cast<ModeTraining *>(getGameModeHandler());
 		bool isAI = training ? training->dummyAIEnabled : false;
-		ai_opt_label = CCLabelBMFont::create(isAI ? "COM AI: ON" : "COM AI: OFF", Fonts::Default);
+		ai_opt_label = CCLabelBMFont::create(isAI ? "COM AI: ON" : "COM AI: OFF", nswos::kFont);
 		ai_opt_label->setColor(isAI ? ccc3(255, 120, 120) : ccc3(180, 180, 180));
 		auto ai_opt_btn = CCMenuItemLabel::create(ai_opt_label, this, menu_selector(PauseLayer::onToggleAI));
-		ai_opt_btn->setScale(0.52f);
-		ai_opt_btn->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.26f));
+		ai_opt_btn->setScale(0.4f * nswos::K);
+		ai_opt_btn->setPosition(Vec2(cx, cy - 46));
 
 		preMenu = Menu::create(ai_opt_btn, closeBtn, nullptr);
 	}
@@ -305,6 +304,7 @@ void PauseLayer::onOptionsClose(Ref *sender)
 	preMenu = nullptr;
 	if (pauseMenu) pauseMenu->setVisible(true);
 	if (surrender_text) surrender_text->setVisible(true);
+	if (pauseTitle) pauseTitle->setVisible(true);
 }
 
 void PauseLayer::onCustomHud(Ref *sender)

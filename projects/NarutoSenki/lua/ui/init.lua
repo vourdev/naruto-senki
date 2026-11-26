@@ -27,6 +27,7 @@
     -> ...
 ]]
 
+require 'ui.nswos'
 require 'ui.GameScene'
 
 require 'ui.SelectButton'
@@ -36,4 +37,5 @@ require 'ui.StartMenu'
 require 'ui.CreditLayer'
 require 'ui.HeroPreviewLabel'
 require 'ui.SelectLayer'
+require 'ui.NswosSelect'
 require 'ui.SkillLayer'

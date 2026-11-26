@@ -2,182 +2,73 @@
 #include "UI/GameModeLayer.h"
 #include "UI/ModeMenuButton.hpp"
 #include "Constants/UiFlowKeys.hpp"
+#include "UI/NswosTheme.hpp"
 
 extern const GameData kDefaultGameData;
+
+namespace
+{
+using nswos::u;
+
+struct ModeCard
+{
+	GameMode mode;
+	const char *image;
+};
+
+// 2 rows x 4: versus modes on top, special modes below.
+const ModeCard kCards[] = {
+	{GameMode::OneVsOne, "mode/card_1v1"},
+	{GameMode::Deathmatch, "mode/card_2v2"},
+	{GameMode::Classic, "mode/card_3v3"},
+	{GameMode::HardCore_4Vs4, "mode/card_4v4"},
+	{GameMode::Training, "mode/card_training"},
+	{GameMode::Boss, "mode/card_boss"},
+	{GameMode::Clone, "mode/card_clone"},
+	{GameMode::Musou, "mode/card_musou"},
+};
+constexpr int kColumns = 4;
+constexpr float kCardAspect = 328.0f / 496.0f;
+} // namespace
 
 bool GameModeLayer::init()
 {
 	SimpleAudioEngine::sharedEngine()->playBackgroundMusic("Audio/Music/gamemode_music.ogg", true);
 
-	auto bgSprite = Sprite::create("red_bg.png");
-	FULL_SCREEN_SPRITE(bgSprite);
-	bgSprite->setAnchorPoint(Vec2(0, 0));
-	bgSprite->setPosition(Vec2(0, 0));
-	addChild(bgSprite, -100);
+	// NSWOS mode select (reference screenshots): 4 big cards per page, page arrows on both sides,
+	// leaf back button top-left, no title / caption.
+	const float w = winSize.width, h = winSize.height;
 
-	// menu bars
-	auto menu_bar_b = Sprite::create("menu_bar2.png");
-	menu_bar_b->setAnchorPoint(Vec2(0, 0));
-	FULL_SCREEN_SPRITE(menu_bar_b);
-	addChild(menu_bar_b, 2);
-
-	auto menu_bar_t = Sprite::create("menu_bar3.png");
-	menu_bar_t->setAnchorPoint(Vec2(0, 0));
-	menu_bar_t->setPosition(Vec2(0, winSize.height - menu_bar_t->getContentSize().height));
-	FULL_SCREEN_SPRITE(menu_bar_t);
-	addChild(menu_bar_t, 2);
-
-	// Title label "GAME MODE" (Impact BMFont matching original header style)
-	auto modemenu_title = CCLabelBMFont::create("GAME MODE", Fonts::Default);
-	modemenu_title->setAnchorPoint(Vec2(0.0f, 0.5f));
-	modemenu_title->setScale(0.46f);
-	modemenu_title->setPosition(Vec2(8, winSize.height - 12.0f));
-	addChild(modemenu_title, 5);
-
-	// Japanese clouds decoration: Top-Right corner (in front of top bar corner, behind cards)
-	auto cloudTopRight = Sprite::createWithSpriteFrameName("cloud.png");
-	if (cloudTopRight)
-	{
-		cloudTopRight->setAnchorPoint(Vec2(1.0f, 1.0f));
-		cloudTopRight->setPosition(Vec2(winSize.width + 4.0f, winSize.height + 4.0f));
-		cloudTopRight->setScale(0.76f);
-		addChild(cloudTopRight, 3);
-
-		auto cmv2 = MoveBy::create(1.2f, Vec2(15.0f, 0.0f));
-		auto cseq2 = RepeatForever::create(Sequence::create(cmv2, cmv2->reverse(), nullptr));
-		cloudTopRight->runAction(cseq2);
-	}
-
-	// Japanese clouds decoration: Bottom-Left corner (behind bottom bar & cards)
-	auto cloudBottomLeft = Sprite::createWithSpriteFrameName("cloud.png");
-	if (cloudBottomLeft)
-	{
-		cloudBottomLeft->setAnchorPoint(Vec2(0.0f, 0.0f));
-		cloudBottomLeft->setPosition(Vec2(-4.0f, 0.0f));
-		cloudBottomLeft->setScale(0.78f);
-		cloudBottomLeft->setFlipX(true);
-		cloudBottomLeft->setFlipY(true);
-		addChild(cloudBottomLeft, 1);
-
-		auto cmv1 = MoveBy::create(1.2f, Vec2(-15.0f, 0.0f));
-		auto cseq1 = RepeatForever::create(Sequence::create(cmv1, cmv1->reverse(), nullptr));
-		cloudBottomLeft->runAction(cseq1);
-	}
+	addChild(nswos::cover("mode/bg"), -100);
+	nswos::addFogs(this, -99, -98);
 
 	initModeData();
 
-	// Big Cards Layout across 5 columns with parallel slant alignment
-	const float centerY = (19.0f + (winSize.height - 25.0f)) / 2.0f; // Centered between bottom (19px) and top (25px) bars
-	const float cardScale = std::min(0.49f, (winSize.width - 65.0f) / 1180.0f);
-	const float gapY = 6.0f;
-	const float gapX = 7.0f;
-	const float slantSlope = 0.131f;
-	const float colEffectiveW = 208.0f * cardScale;
-	const float colSpacing = colEffectiveW + gapX;
-	const float totalW = (4.0f * colSpacing) + colEffectiveW;
-	const float usableWidth = winSize.width - 44.0f;
-	const float startX = (usableWidth - totalW) / 2.0f + (colEffectiveW * 0.5f);
+	const float pitch = 143.6f, cardH0 = 194.0f;
+	const float k = MIN(1.0f, (w - 80) / (3 * pitch + cardH0 * kCardAspect));
+	const float cardH = cardH0 * k;
+	const float cy = h / 2 - 2;
 
-	const float hCol0 = 147.0f * cardScale;
-	const float hCol4 = 228.0f * cardScale;
-	const float dy0 = hCol0 + gapY;
-	const float slantX0 = dy0 * slantSlope;
-	const float dy4 = (hCol4 + gapY) * 0.5f;
-	const float slantX4 = dy4 * slantSlope;
+	_pages = Node::create();
+	addChild(_pages, 4);
 
-	// Col 0: Horizontal Stack (1 VS 1, 3 VS 3, Training) aligned to match the card slant
-	const float cx0 = startX;
-
-	// 1 VS 1
+	int index = 0;
+	for (const auto &card : kCards)
 	{
-		auto mode_btn = ModeMenuButton::create("GameMode/1.png");
-		mode_btn->mode = GameMode::OneVsOne;
-		mode_btn->setDelegate(this);
-		mode_btn->setScale(cardScale);
-		mode_btn->setPosition(Vec2(cx0 + slantX0, centerY + dy0));
-		menuButtons[GameMode::OneVsOne] = mode_btn;
-		addChild(mode_btn, 4);
+		auto btn = ModeMenuButton::create(nswos::path(card.image));
+		btn->mode = card.mode;
+		btn->setDelegate(this);
+		cardScale = cardH / btn->getContentSize().height;
+		btn->setScale(cardScale);
+		const int page = index / 4, slot = index % 4;
+		btn->setPosition(Vec2(page * w + w / 2 + (slot - 1.5f) * pitch * k, cy));
+		btn->setOpacity(0);
+		btn->runAction(newSequence(DelayTime::create(0.06f * slot), FadeIn::create(0.3f)));
+		menuButtons[card.mode] = btn;
+		_pages->addChild(btn, 4);
+		index++;
 	}
-
-	// 3 VS 3
-	{
-		auto mode_btn = ModeMenuButton::create("GameMode/2.png");
-		mode_btn->mode = GameMode::Classic;
-		mode_btn->setDelegate(this);
-		mode_btn->setScale(cardScale);
-		mode_btn->setPosition(Vec2(cx0, centerY));
-		menuButtons[GameMode::Classic] = mode_btn;
-		addChild(mode_btn, 4);
-	}
-
-	// Training
-	{
-		auto mode_btn = ModeMenuButton::create("GameMode/3.png");
-		mode_btn->mode = GameMode::Training;
-		mode_btn->setDelegate(this);
-		mode_btn->setScale(cardScale);
-		mode_btn->setPosition(Vec2(cx0 - slantX0, centerY - dy0));
-		menuButtons[GameMode::Training] = mode_btn;
-		addChild(mode_btn, 4);
-	}
-
-	// Col 1: Card 4 (Story)
-	const float cx1 = startX + colSpacing;
-	{
-		auto mode_btn = ModeMenuButton::create("GameMode/4.png");
-		mode_btn->mode = GameMode::HardCore_4Vs4;
-		mode_btn->setDelegate(this);
-		mode_btn->setScale(cardScale);
-		mode_btn->setPosition(Vec2(cx1, centerY));
-		menuButtons[GameMode::HardCore_4Vs4] = mode_btn;
-		addChild(mode_btn, 4);
-	}
-
-	// Col 2: Card 5 (Boss)
-	const float cx2 = startX + (2.0f * colSpacing);
-	{
-		auto mode_btn = ModeMenuButton::create("GameMode/5.png");
-		mode_btn->mode = GameMode::Boss;
-		mode_btn->setDelegate(this);
-		mode_btn->setScale(cardScale);
-		mode_btn->setPosition(Vec2(cx2, centerY));
-		menuButtons[GameMode::Boss] = mode_btn;
-		addChild(mode_btn, 4);
-	}
-
-	// Col 3: Card 6 (Clone)
-	const float cx3 = startX + (3.0f * colSpacing);
-	{
-		auto mode_btn = ModeMenuButton::create("GameMode/6.png");
-		mode_btn->mode = GameMode::Clone;
-		mode_btn->setDelegate(this);
-		mode_btn->setScale(cardScale);
-		mode_btn->setPosition(Vec2(cx3, centerY));
-		menuButtons[GameMode::Clone] = mode_btn;
-		addChild(mode_btn, 4);
-	}
-
-	// Col 4: Square Stack (Shogi & Musou) aligned to match the card slant
-	const float cx4 = startX + (4.0f * colSpacing);
-	{
-		// Shogi / 2v2 Tower Survival
-		auto mode_btn7 = ModeMenuButton::create("GameMode/7.png");
-		mode_btn7->mode = GameMode::Deathmatch;
-		mode_btn7->setDelegate(this);
-		mode_btn7->setScale(cardScale);
-		mode_btn7->setPosition(Vec2(cx4 + slantX4, centerY + dy4));
-		menuButtons[GameMode::Deathmatch] = mode_btn7;
-		addChild(mode_btn7, 4);
-
-		// Musou / wave survival
-		auto mode_btn8 = ModeMenuButton::create("GameMode/8.png");
-		mode_btn8->mode = GameMode::Musou;
-		mode_btn8->setDelegate(this);
-		mode_btn8->setScale(cardScale);
-		mode_btn8->setPosition(Vec2(cx4 - slantX4, centerY - dy4));
-		menuButtons[GameMode::Musou] = mode_btn8;
-		addChild(mode_btn8, 4);
-	}
+	_pageCount = (index + 3) / 4;
 
 	for (size_t i = 0; i < menuButtons.size(); i++)
 	{
@@ -188,39 +79,73 @@ bool GameModeLayer::init()
 		}
 	}
 
-	menuLabel = CCLabelBMFont::create("3 VS 3", Fonts::Default);
-	menuLabel->setAnchorPoint(Vec2(0.0f, 0.5f));
-	menuLabel->setScale(0.34f);
-	menuLabel->setPosition(Vec2(10, 9.5f));
-	addChild(menuLabel, 5);
+	auto arrowL = nswos::imageItem("select/arrow_l", "select/arrow_l", 0.07f, this, menu_selector(GameModeLayer::onPrevPage));
+	auto arrowR = nswos::imageItem("select/arrow_r", "select/arrow_r", 0.07f, this, menu_selector(GameModeLayer::onNextPage));
+	const float arrowDx = 2 * pitch * k + 6;
+	arrowL->setPosition(Vec2(w / 2 - arrowDx - 8, cy));
+	arrowR->setPosition(Vec2(w / 2 + arrowDx + 8, cy));
+	auto arrows = Menu::create(arrowL, arrowR, nullptr);
+	arrows->setPosition(Vec2(0, 0));
+	addChild(arrows, 15);
+	auto bobL = MoveBy::create(1, Vec2(-6, 0));
+	arrowL->runAction(RepeatForever::create(newSequence(bobL, bobL->reverse())));
+	auto bobR = MoveBy::create(1, Vec2(6, 0));
+	arrowR->runAction(RepeatForever::create(newSequence(bobR, bobR->reverse())));
 
-	// Return button (above Option at bottom right, above bottom bar)
-	auto return_img = MenuItemSprite::create(Sprite::create("UI/return_btn.png"), nullptr, nullptr, this, menu_selector(GameModeLayer::backToMenu));
-	Menu *return_btn = Menu::create(return_img, nullptr);
-	return_btn->setAnchorPoint(Vec2(1, 0.5f));
-	return_btn->setPosition(winSize.width - 42, 84);
-	addChild(return_btn, 15);
+	auto back = nswos::backButton(this, menu_selector(GameModeLayer::backToMenu));
+	addChild(back, 15);
 
-	// Option button (bottom right corner, cleanly above bottom bar)
-	auto option_img = MenuItemSprite::create(Sprite::create("UI/option_btn.png"), nullptr, nullptr, this, nullptr);
-	Menu *option_btn = Menu::create(option_img, nullptr);
-	option_btn->setAnchorPoint(Vec2(1, 0.5f));
-	option_btn->setPosition(winSize.width - 42, 44);
-	addChild(option_btn, 15);
-
-	// Initialize default golden selection on 3 VS 3
-	auto defaultBtn = menuButtons[GameMode::Classic];
-	if (defaultBtn)
-	{
-		selectionFrame = Sprite::create("GameMode/Frame_1.png");
-		selectionFrame->setScale(defaultBtn->getScale());
-		selectionFrame->setPosition(defaultBtn->getPosition());
-		auto pulse = RepeatForever::create(Sequence::create(FadeTo::create(0.45f, 90), FadeTo::create(0.45f, 255), nullptr));
-		selectionFrame->runAction(pulse);
-		addChild(selectionFrame, 10);
-	}
+	// default highlight on 3 VS 3 (first tap still selects, second tap enters)
+	showSelection(GameMode::Classic);
 
 	return Layer::init();
+}
+
+void GameModeLayer::showPage(int page)
+{
+	_page = (page + _pageCount) % _pageCount;
+	_pages->stopAllActions();
+	_pages->runAction(CCEaseSineOut::create(MoveTo::create(0.3f, Vec2(-_page * winSize.width, 0))));
+}
+
+void GameModeLayer::onPrevPage(Ref *sender)
+{
+	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
+	showPage(_page - 1);
+}
+
+void GameModeLayer::onNextPage(Ref *sender)
+{
+	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
+	showPage(_page + 1);
+}
+
+void GameModeLayer::showSelection(GameMode mode)
+{
+	auto btn = menuButtons[(size_t)mode];
+	if (!btn)
+		return;
+
+	if (!selectionFrame)
+	{
+		selectionFrame = Sprite::create(nswos::path("mode/frame").c_str());
+		_pages->addChild(selectionFrame, 10);
+	}
+	// the selected card grows a little; frame and cards share a scale (same ratio of their NSWOS art)
+	constexpr float kSelectedGrow = 1.06f;
+	for (auto other : menuButtons)
+		if (other && other != btn)
+		{
+			other->runAction(ScaleTo::create(0.12f, cardScale));
+			_pages->reorderChild(other, 4);
+		}
+	_pages->reorderChild(btn, 5);
+	btn->runAction(ScaleTo::create(0.12f, cardScale * kSelectedGrow));
+	selectionFrame->setScale(cardScale * kSelectedGrow);
+	selectionFrame->setPosition(btn->getPosition());
+	selectionFrame->stopAllActions();
+	selectionFrame->setOpacity(255);
+	selectionFrame->runAction(RepeatForever::create(newSequence(FadeTo::create(0.45f, 90), FadeTo::create(0.45f, 255))));
 }
 
 void GameModeLayer::backToMenu(Ref *sender)
@@ -239,10 +164,10 @@ void GameModeLayer::initModeData()
 	modes[GameMode::OneVsOne] = {"1 VS 1", ""};
 	modes[GameMode::Classic] = {"3 VS 3", ""};
 	modes[GameMode::FourVsFour] = {"4 VS 4", ""};
-	modes[GameMode::HardCore_4Vs4] = {"Story", ""};
+	modes[GameMode::HardCore_4Vs4] = {"4 VS 4", "HardCore"};
 	modes[GameMode::Boss] = {"Boss", ""};
-	modes[GameMode::Clone] = {"Clone", ""};
-	modes[GameMode::Deathmatch] = {"Shogi", ""};
+	modes[GameMode::Clone] = {"VS Clone", ""};
+	modes[GameMode::Deathmatch] = {"2 VS 2", "Deathmatch"};
 	modes[GameMode::RandomDeathmatch] = {"Random 3v3", ""};
 	modes[GameMode::Training] = {"Training", ""};
 	modes[GameMode::Musou] = {"Musou", "Wave Survival"};
@@ -276,44 +201,7 @@ void GameModeLayer::selectMode(GameMode mode)
 
 	// First click: select and highlight this mode
 	setSelect(mode);
-
-	auto data = modes[(size_t)mode];
-	string label = data.title;
-	if (data.description.size() > 0)
-	{
-		label += " | ";
-		label += data.description;
-	}
-	menuLabel->setString(label.c_str());
-
-	// Update selection frame
-	const char *framePath = "GameMode/Frame_1.png";
-	if (mode == GameMode::OneVsOne || mode == GameMode::Classic || mode == GameMode::FourVsFour || mode == GameMode::Training)
-		framePath = "GameMode/Frame_1.png";
-	else if (mode == GameMode::HardCore_4Vs4 || mode == GameMode::Boss || mode == GameMode::Clone)
-		framePath = "GameMode/Frame_2.png";
-	else if (mode == GameMode::Deathmatch || mode == GameMode::RandomDeathmatch || mode == GameMode::Musou)
-		framePath = "GameMode/Frame_3.png";
-
-	auto btn = menuButtons[(size_t)mode];
-	if (btn)
-	{
-		if (!selectionFrame)
-		{
-			selectionFrame = Sprite::create(framePath);
-			addChild(selectionFrame, 10);
-		}
-		else
-		{
-			selectionFrame->initWithFile(framePath);
-		}
-		selectionFrame->setScale(btn->getScale());
-		selectionFrame->setPosition(btn->getPosition());
-		selectionFrame->setVisible(true);
-		selectionFrame->stopAllActions();
-		auto pulse = RepeatForever::create(Sequence::create(FadeTo::create(0.45f, 90), FadeTo::create(0.45f, 255), nullptr));
-		selectionFrame->runAction(pulse);
-	}
+	showSelection(mode);
 
 	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
 }

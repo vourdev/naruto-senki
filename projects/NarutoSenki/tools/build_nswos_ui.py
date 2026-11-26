@@ -1,0 +1,387 @@
+#!/usr/bin/env python3
+"""Build the NSWOS-style front-end UI assets (title, main menu, options, credits, loading).
+
+NSWOS lays its UI out on a 640x352 design (FIXED_HEIGHT) and draws high-resolution art at a
+per-sprite scale (e.g. backgrounds at 0.40). BlackSoul's design is 570x320, so every NSWOS
+coordinate and scale is multiplied by K = 320/352.
+
+Each asset is stored at DENSITY x its on-screen size (2x keeps it sharp on 1080p+ phones and
+inside the 2048 texture limit). Very wide, soft assets (fog, brush) use a lower density.
+The stored/raw ratio of every asset is written to:
+  - lua/ui/NswosAssets.lua          (used by lua/ui/nswos.lua)
+  - Classes/UI/NswosAssets.h        (used by Classes/UI/NswosTheme.hpp)
+so runtime code only states the NSWOS scale it wants (nswos.scale(name, 0.40)).
+
+Run:  python3 tools/build_nswos_ui.py         (from projects/NarutoSenki)
+"""
+
+from __future__ import annotations
+
+import shutil
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageFilter
+
+TOOLS_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = TOOLS_DIR.parent
+RESOURCES = PROJECT_ROOT / "Resources"
+OUT_DIR = RESOURCES / "UI" / "NSWOS"
+WORKSPACE = PROJECT_ROOT.parent.parent.parent
+N1 = WORKSPACE / "raw_assets" / "nswos_1.0.2_extracted"
+NL = WORKSPACE / "raw_assets" / "nswos_ninja_legends_extracted"
+
+K = 320.0 / 352.0
+DENSITY = 2.0
+MAX_TEXTURE = 2048
+
+S1 = N1 / "Standalone_PNG" / "UI"
+P1 = N1 / "Sliced_Sprites" / "UI" / "Plist"
+SL = NL / "Standalone_PNG"
+
+# key: (source, largest NSWOS scale the asset is drawn at, density)
+MANIFEST: dict[str, tuple[Path, float, float]] = {
+    # title
+    "title/logo_bg1": (SL / "Logo" / "logo_bg1.png", 0.40, DENSITY),
+    "title/logo_bg2": (SL / "Logo" / "logo_bg2.png", 0.40, DENSITY),
+    "title/cloud_l": (SL / "Logo" / "cLogo_l.png", 0.40, DENSITY),
+    "title/cloud_r": (SL / "Logo" / "cLogo_r.png", 0.40, DENSITY),
+    "title/mugen": (SL / "Logo" / "mugen.png", 0.23, DENSITY),
+    "title/start": (SL / "Logo" / "start.png", 0.86, DENSITY),
+    "title/start_blur": (SL / "Logo" / "start_blur.png", 0.96, DENSITY),
+    # shared front-end chrome
+    "menu/menu_bg": (S1 / "Background" / "menu_bg.png", 0.40, DENSITY),
+    "menu/siluet_1": (S1 / "MainMenu" / "siluet_1.png", 0.378, DENSITY),
+    "menu/siluet_2": (S1 / "MainMenu" / "siluet_2.png", 0.378, DENSITY),
+    "menu/red_flare": (S1 / "MainMenu" / "redFlare.png", 0.60, DENSITY),
+    "menu/title_main": (S1 / "MainMenu" / "MainMenu_text.png", 0.375, DENSITY),
+    "menu/menu01": (S1 / "MainMenu" / "menu01_button.png", 0.655, DENSITY),
+    "menu/menu02": (S1 / "MainMenu" / "menu02_button.png", 0.655, DENSITY),
+    "menu/menu03": (S1 / "MainMenu" / "menu03_button.png", 0.655, DENSITY),
+    "menu/menu04": (S1 / "MainMenu" / "menu04_button.png", 0.655, DENSITY),
+    "menu/arrow_up": (SL / "UI" / "startMenu" / "arrowUp.png", 0.51, DENSITY),
+    "menu/arrow_up_touch": (SL / "UI" / "startMenu" / "arrowUp_touch.png", 0.51, DENSITY),
+    "menu/arrow_down": (SL / "UI" / "startMenu" / "arrowDown.png", 0.51, DENSITY),
+    "menu/arrow_down_touch": (SL / "UI" / "startMenu" / "arrowDown_touch.png", 0.51, DENSITY),
+    "menu/coming_soon": (S1 / "MainMenu" / "comingSoon.png", 0.40, DENSITY),
+    "menu/back_btn": (SL / "UI" / "selectLayer" / "images" / "back_btn.png", 0.12, DENSITY),
+    "menu/black_fog": (S1 / "Logo" / "black_fog.png", 1.0, 0.5),
+    "menu/white_fog": (S1 / "Logo" / "white_fog.png", 1.1, 0.5),
+    "menu/brush": (S1 / "MainMenu" / "brush.png", 0.62, 1.0),
+    "menu/leaf_1": (SL / "UI" / "startMenu" / "leaf_1.png", 0.30, DENSITY),
+    "menu/leaf_2": (SL / "UI" / "startMenu" / "leaf_2.png", 0.26, DENSITY),
+    "menu/leaf_3": (SL / "UI" / "startMenu" / "leaf_3.png", 0.22, DENSITY),
+    "menu/leaf_6": (SL / "UI" / "startMenu" / "leaf_6.png", 0.26, DENSITY),
+    # loading spinner
+    "menu/loading_1": (S1 / "Logo" / "loading_1.png", 0.13, DENSITY),
+    "menu/loading_2": (S1 / "Logo" / "loading_2.png", 0.13, DENSITY),
+    "menu/loading_3": (S1 / "Logo" / "loading_3.png", 0.11, DENSITY),
+    # options panel (NSWOS pause assets)
+    "options/panel": (P1 / "UIPause" / "notif_bg.png", 0.55, DENSITY),
+    "options/music_on": (P1 / "UIPause" / "btn_music1.png", 0.60, DENSITY),
+    "options/music_off": (P1 / "UIPause" / "btn_music2.png", 0.60, DENSITY),
+    "options/voice_on": (P1 / "UIPause" / "btn_voice1.png", 0.60, DENSITY),
+    "options/voice_off": (P1 / "UIPause" / "btn_voice2.png", 0.60, DENSITY),
+    # game mode select
+    "mode/bg": (S1 / "Background" / "gamemode_bg.png", 1.0, DENSITY),
+    "mode/title": (SL / "UI" / "startMenu" / "gameMode.png", 0.375, DENSITY),
+    "mode/frame": (S1 / "GameMode" / "mode_img.png", 0.32, DENSITY),
+    "mode/card_1v1": (S1 / "GameMode" / "1.png", 0.32, DENSITY),
+    "mode/card_2v2": (S1 / "GameMode" / "2.png", 0.32, DENSITY),
+    "mode/card_3v3": (S1 / "GameMode" / "3.png", 0.32, DENSITY),
+    "mode/card_4v4": (S1 / "GameMode" / "4.png", 0.32, DENSITY),
+    "mode/card_clone": (S1 / "GameMode" / "5.png", 0.32, DENSITY),
+    "mode/card_musou": (S1 / "GameMode" / "6.png", 0.32, DENSITY),
+    # character select (layout: Ninja Legends lua/ui/SelectLayer.lua)
+    "select/bg": (S1 / "Background" / "select_bg.png", 0.40, DENSITY),
+    "select/title": (S1 / "SelectLayer" / "selectChar_tittle.png", 0.315, DENSITY),
+    "select/line": (S1 / "SelectLayer" / "line.png", 0.465, DENSITY),
+    "select/1p_font": (S1 / "SelectLayer" / "1p_font.png", 0.35, DENSITY),
+    "select/com_font": (S1 / "SelectLayer" / "com_font.png", 0.35, DENSITY),
+    "select/1p_select": (S1 / "SelectLayer" / "1p_select.png", 0.255, DENSITY),
+    "select/com_select": (S1 / "SelectLayer" / "com_select.png", 0.255, DENSITY),
+    "select/circle": (S1 / "SelectLayer" / "Circle.png", 0.45, DENSITY),
+    "select/circle2": (S1 / "SelectLayer" / "Circle2.png", 0.66, DENSITY),
+    "select/arrow_l": (S1 / "SelectLayer" / "arrowPage_L.png", 0.055, DENSITY),
+    "select/arrow_r": (S1 / "SelectLayer" / "arrowPage_R.png", 0.055, DENSITY),
+    "select/start": (S1 / "SelectLayer" / "start.png", 0.48, DENSITY),
+    "select/team_bg": (S1 / "SelectLayer" / "team_bg.png", 0.225, DENSITY),
+    "select/team_font": (S1 / "SelectLayer" / "teamSelect_font.png", 0.26, DENSITY),
+    "select/unknown": (S1 / "SelectLayer" / "unknow_chara.png", 0.366, DENSITY),
+    "select/picked": (S1 / "SelectLayer" / "selected.png", 0.27, DENSITY),
+    "select/cloud_one": (SL / "UI" / "selectLayer" / "images" / "cloud_one.png", 0.72, DENSITY),
+    "select/cloud_two": (SL / "UI" / "selectLayer" / "images" / "cloud_two.png", 0.72, DENSITY),
+    "select/button_bg": (SL / "UI" / "startMenu" / "button_bg.png", 0.14, DENSITY),
+    "hero/sel/None": (S1 / "SelectButton" / "None.png", 0.27, DENSITY),
+    **{f"load/tips_{i}": (S1 / "Background" / f"tips_{i}.png", 0.465, 1.5) for i in range(1, 7)},
+    # stage select (layout from the NSWOS reference screenshots)
+    "map/bg": (N1 / "Standalone_PNG" / "Maps" / "Select" / "mapSelect_bg.png", 0.40, DENSITY),
+    "map/name_bg": (N1 / "Standalone_PNG" / "Maps" / "Select" / "mapName_bg.png", 0.40, DENSITY),
+    "map/btn": (N1 / "Standalone_PNG" / "Maps" / "Select" / "mapBtn.png", 0.25, DENSITY),
+    "map/leaf": (N1 / "Standalone_PNG" / "Maps" / "Select" / "leaf.png", 0.42, DENSITY),
+    "map/title": (N1 / "Standalone_PNG" / "Maps" / "Select" / "ss_font.png", 0.40, DENSITY),
+    "map/frog1": (N1 / "Standalone_PNG" / "Maps" / "Select" / "frog1.png", 0.25, DENSITY),
+    "map/frog2": (N1 / "Standalone_PNG" / "Maps" / "Select" / "frog2.png", 0.25, DENSITY),
+    "map/none": (N1 / "Standalone_PNG" / "Maps" / "Select" / "none.png", 0.25, DENSITY),
+}
+
+# per-hero select art (diamond button + full-body preview), see tools/nswos_heroes.py
+HERO_SEL_SCALE = 0.27   # NSWOS SelectButton scale on the 3v3 select screen
+HERO_HALF_SCALE = 0.358  # NSWOS HeroHalf scale on the 3v3 select screen
+HERO_HALF_DENSITY = 1.5
+HUD_PANEL_SCALE = 0.344   # HUD panel / head canvas (748 px wide -> 234 BlackSoul units)
+
+BRANDING = WORKSPACE / "raw_assets" / "branding"
+NSWOS_CARD = (328, 496)  # size of the NSWOS mode cards; user cards are normalised to it
+# user-made mode cards (no NSWOS equivalent): key -> source
+# studio splash shown before the title (user art, black background)
+STUDIO_SPLASH = BRANDING / "studio_splash.png"
+USER_CARDS = {
+    "mode/card_training": BRANDING / "mode_training_src.png",
+    "mode/card_boss": BRANDING / "mode_boss.png",
+}
+
+# Game logo (火影战记), user-provided: raw_assets/branding/logo_title.png (transparent).
+# Falls back to the old BlackSoul logo. It is fitted into the box the NSWOS logo art occupies.
+LOGO_SOURCES = [BRANDING / "logo_title.png", RESOURCES / "logo.png"]
+LOGO_BOX = (355.0, 161.0)  # NSWOS logo art at scale 0.40, in BlackSoul design units
+
+FONT_SRC = NL / "_raw_assets" / "Fonts"
+FRAME_NAMES: list[str] = []
+
+
+def store(key: str, src: Path, nswos_scale: float, density: float) -> float:
+    im = Image.open(src).convert("RGBA")
+    ratio = min(1.0, nswos_scale * K * density)
+    w, h = max(1, round(im.width * ratio)), max(1, round(im.height * ratio))
+    if max(w, h) > MAX_TEXTURE:
+        raise SystemExit(f"[NSWOS_UI] {key}: {w}x{h} exceeds {MAX_TEXTURE}; lower its density")
+    if (w, h) != im.size:
+        im = im.resize((w, h), Image.Resampling.LANCZOS)
+    out = OUT_DIR / f"{key}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out, optimize=True)
+    return w / Image.open(src).width
+
+
+def build_logo() -> float:
+    src = next(p for p in LOGO_SOURCES if p.exists())
+    im = Image.open(src).convert("RGBA")
+    bbox = im.getbbox()
+    if bbox:
+        im = im.crop(bbox)
+    display_h = min(LOGO_BOX[1], LOGO_BOX[0] * im.height / im.width)
+    ratio = min(1.0, display_h * DENSITY / im.height)
+    im = im.resize((round(im.width * ratio), round(im.height * ratio)), Image.Resampling.LANCZOS)
+    pad = 24
+    canvas = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
+    canvas.alpha_composite(im, (pad, pad))
+    (OUT_DIR / "title").mkdir(parents=True, exist_ok=True)
+    canvas.save(OUT_DIR / "title" / "logo.png", optimize=True)
+    canvas.filter(ImageFilter.GaussianBlur(6)).save(OUT_DIR / "title" / "logo_blur.png", optimize=True)
+    print(f"[NSWOS_UI] logo from {src.relative_to(WORKSPACE)} -> {canvas.size}")
+    # NSWOS draws its logo at scale 0.40 (bouncing to 0.43). Pick the ratio so that
+    # nswos.scale('title/logo', 0.40) shows the logo art display_h units tall.
+    return im.height * 0.40 * K / display_h
+
+
+def card_alpha(im: Image.Image) -> Image.Image:
+    """Make the solid black outside a card's rounded frame transparent (flood fill from the edges)."""
+    im = im.convert("RGBA")
+    if im.getchannel("A").getextrema()[0] < 255:
+        return im  # already has transparency
+    w, h = im.size
+    dark = im.convert("L").point(lambda v: 255 if v <= 10 else 0)
+    from PIL import ImageDraw
+    for seed in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]:
+        if dark.getpixel(seed) == 255:
+            ImageDraw.floodfill(dark, seed, 128)
+    outside = dark.point(lambda v: 255 if v == 128 else 0).filter(ImageFilter.MaxFilter(3))
+    alpha = Image.eval(outside, lambda v: 255 - v).filter(ImageFilter.GaussianBlur(0.8))
+    im.putalpha(alpha)
+    return im
+
+
+def build_user_cards() -> dict[str, float]:
+    """Trim, fit to the NSWOS card size and store like the NSWOS cards (ratio relative to 328 px)."""
+    import tempfile
+    ratios = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for key, src in USER_CARDS.items():
+            if not src.exists():
+                print(f"[NSWOS_UI] {key}: {src.name} missing, card skipped")
+                continue
+            im = card_alpha(Image.open(src))
+            bbox = im.getbbox()
+            if bbox:
+                im = im.crop(bbox)
+            im = im.resize(NSWOS_CARD, Image.Resampling.LANCZOS)
+            norm = Path(tmp) / f"{key.replace('/', '_')}.png"
+            im.save(norm)
+            ratios[key] = store(key, norm, 0.32, DENSITY)
+    return ratios
+
+
+def copy_font() -> None:
+    n1_fonts = N1 / "_raw_assets" / "Fonts"
+    for folder, src, dst in ((FONT_SRC, "1", "nswos_1"), (FONT_SRC, "heroname", "nswos_heroname"),
+                             (n1_fonts, "serif", "nswos_serif")):
+        fnt = (folder / f"{src}.fnt").read_text(encoding="utf-8", errors="replace")
+        fnt = fnt.replace(f'file="{src}.png"', f'file="{dst}.png"')
+        (RESOURCES / "Fonts" / f"{dst}.fnt").write_text(fnt, encoding="utf-8")
+        shutil.copyfile(folder / f"{src}.png", RESOURCES / "Fonts" / f"{dst}.png")
+
+
+def build_hud() -> dict[str, float]:
+    """Battle HUD art. Layout-bound buttons (attack, joystick, item 1) are written at the exact
+    1x size of the BlackSoul frames they replace (HUD layout and saved custom HUD positions use
+    those sizes); decorative parts use the usual 2x density and the ratio table."""
+    import tempfile
+    ig, ui, mp = S1 / "InGame", P1 / "UI", P1 / "Map"
+    ratios = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        panel = Image.new("RGBA", (748, 206), (0, 0, 0, 0))
+        for layer in ("exp_bg", "hp_bg", "lifeBar"):
+            panel.alpha_composite(Image.open(ig / f"{layer}.png").convert("RGBA"))
+        pp = Path(tmp) / "panel.png"
+        panel.save(pp)
+        ratios["hud/panel"] = store("hud/panel", pp, HUD_PANEL_SCALE, DENSITY)
+        for key, src, scale in (("hud/hpbar", ig / "hpbar.png", 0.25), ("hud/expbar", ig / "expbar.png", 0.25),
+                                ("hud/kill_bg", ig / "kill_bg.png", 0.5), ("hud/time_bg", ig / "time_bg.png", 0.45),
+                                ("hud/minimap", mp / "minimap_bg.png", 0.42)):
+            ratios[key] = store(key, src, scale, DENSITY)
+
+        # black bevel ring of the NSWOS skill buttons, laid over the BlackSoul skill icons
+        btn = Image.open(S1 / "SkillButton" / "Naruto_skill1.png").convert("RGBA")
+        w, h = btn.size
+        ring = btn.copy()
+        alpha = ring.getchannel("A")  # a copy: edit it, then put it back
+        a = alpha.load()
+        for y in range(h):
+            for x in range(w):
+                if (x - w / 2) ** 2 + (y - h / 2) ** 2 < (w * 0.40) ** 2:
+                    a[x, y] = 0
+        ring.putalpha(alpha)
+        rp = Path(tmp) / "ring.png"
+        ring.save(rp)
+        ratios["hud/skill_ring"] = store("hud/skill_ring", rp, 0.25, DENSITY)
+
+    out = OUT_DIR / "hud"
+    out.mkdir(parents=True, exist_ok=True)
+    def exact(src, size, name, crop=False):
+        im = Image.open(src).convert("RGBA")
+        if crop and im.getbbox():
+            im = im.crop(im.getbbox())
+        im.resize(size, Image.Resampling.LANCZOS).save(out / name, optimize=True)
+    exact(S1 / "SkillButton" / "n_attack.png", (55, 55), "n_attack_1x.png")
+    exact(ui / "JoyStickBg.png", (80, 80), "joy_bg_1x.png", crop=True)
+    # the knob keeps its NSWOS size relative to the base (ball ~1/3 of it) inside the 50 px frame
+    knob = Image.open(ui / "JoyStick.png").convert("RGBA")
+    ball = knob.crop(knob.getbbox())
+    bg_box = Image.open(ui / "JoyStickBg.png").convert("RGBA").getbbox()
+    ball_px = round(80 * ball.width / (bg_box[2] - bg_box[0]))
+    frame = Image.new("RGBA", (50, 50), (0, 0, 0, 0))
+    b = ball.resize((ball_px, ball_px), Image.Resampling.LANCZOS)
+    frame.alpha_composite(b, ((50 - ball_px) // 2, (50 - ball_px) // 2))
+    frame.save(out / "joy_1x.png", optimize=True)
+    exact(ui / "item1.png", (44, 44), "item1_1x.png", crop=True)
+    return ratios
+
+
+def build_heroes() -> dict[str, float]:
+    """Diamond select button for every selectable hero, NSWOS full-body preview where it exists."""
+    import tempfile
+    import nswos_heroes as H
+    ratios = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for hero in H.roster():
+            src = H.nswos_art(hero, "SelectButton")
+            if src is None:
+                half = H.bs_frame(f"{hero}_half", ("Select",))
+                face = H.locate_face(hero, half) if half is not None else None
+                if face is None:
+                    print(f"[NSWOS_UI] {hero}: no half/avatar, diamond skipped")
+                    continue
+                src = Path(tmp) / f"{hero}_sel.png"
+                H.framed_face("SelectButton", half, face).save(src)
+            raw_w = Image.open(src).width
+            ratios[f"hero/sel/{hero}"] = store(f"hero/sel/{hero}", src, HERO_SEL_SCALE, DENSITY) * (raw_w / 176)
+            half_src = H.nswos_art(hero, "HeroHalf")
+            if half_src is not None and half_src.parent == H.USER_HEROES:
+                # user art: trim and place like the NSWOS figures (1226x886 canvas, figure
+                # 795 px tall standing on the bottom edge, centred on x=630)
+                im = Image.open(half_src).convert("RGBA")
+                if im.getbbox():
+                    im = im.crop(im.getbbox())
+                k = 795 / im.height
+                im = im.resize((max(1, round(im.width * k)), 795), Image.Resampling.LANCZOS)
+                canvas = Image.new("RGBA", (1226, 886), (0, 0, 0, 0))
+                canvas.alpha_composite(im, (max(0, 630 - im.width // 2), 886 - 795))
+                half_src = Path(tmp) / f"{hero}_userhalf.png"
+                canvas.save(half_src)
+            if half_src is not None:
+                ratios[f"hero/half/{hero}"] = store(f"hero/half/{hero}", half_src, HERO_HALF_SCALE, HERO_HALF_DENSITY)
+        # HUD heads, aligned with the HUD panel canvas (same size and scale)
+        for unit in H.battle_units():
+            head = H.head_canvas(unit)
+            if head is None:
+                print(f"[NSWOS_UI] {unit}: no head art, HUD keeps the avatar")
+                continue
+            hp = Path(tmp) / f"{unit}_head.png"
+            head.save(hp)
+            ratios[f"hero/head/{unit}"] = store(f"hero/head/{unit}", hp, HUD_PANEL_SCALE, DENSITY)
+    return ratios
+
+
+def write_tables(ratios: dict[str, float]) -> None:
+    lua = ["-- Generated by tools/build_nswos_ui.py. Do not edit.",
+           "-- stored/raw size ratio of every NSWOS UI asset (see lua/ui/nswos.lua).",
+           f"NswosAssets = {{ K = {K:.6f}, ratio = {{"]
+    lua += [f"    ['{k}'] = {v:.6f}," for k, v in sorted(ratios.items())]
+    lua += ["} }", "NswosAssets.frames = {" + ", ".join(f"'{n}'" for n in FRAME_NAMES) + "}", ""]
+    (PROJECT_ROOT / "lua" / "ui" / "NswosAssets.lua").write_text("\n".join(lua), encoding="utf-8")
+
+    cpp = ["// Generated by tools/build_nswos_ui.py. Do not edit.",
+           "// stored/raw size ratio of every NSWOS UI asset (see Classes/UI/NswosTheme.hpp).",
+           "#pragma once", "", "namespace NswosAssets", "{",
+           f"static constexpr float K = {K:.6f}f;", "",
+           "struct Entry", "{", "\tconst char *key;", "\tfloat ratio;", "};", "",
+           "static constexpr Entry kEntries[] = {"]
+    cpp += [f'\t{{"{k}", {v:.6f}f}},' for k, v in sorted(ratios.items())]
+    cpp += ["};", "} // namespace NswosAssets", ""]
+    (PROJECT_ROOT / "Classes" / "UI" / "NswosAssets.h").write_text("\n".join(cpp), encoding="utf-8")
+
+
+def main() -> int:
+    missing = [str(src) for src, _, _ in MANIFEST.values() if not src.exists()]
+    if missing:
+        print("[NSWOS_UI] missing sources:\n  " + "\n  ".join(missing))
+        return 1
+    if OUT_DIR.exists():
+        shutil.rmtree(OUT_DIR)
+    ratios = {key: store(key, *spec) for key, spec in MANIFEST.items()}
+    ratios["title/logo"] = build_logo()
+    ratios["title/logo_blur"] = ratios["title/logo"]
+    ratios.update(build_user_cards())
+    if STUDIO_SPLASH.exists():
+        ratios["title/studio"] = store("title/studio", STUDIO_SPLASH, 320 / 939 / K, 1.5)
+    ratios.update(build_heroes())
+    ratios.update(build_hud())
+    import nswos_overrides
+    frame_names = nswos_overrides.build()
+    hdr = ["// Generated by tools/build_nswos_ui.py (tools/nswos_overrides.py). Do not edit.",
+           "// BlackSoul frames re-registered with NSWOS art (Resources/UI/NSWOS/frames/<name>.png).",
+           "#pragma once", "", "namespace NswosFrames", "{", "static constexpr const char *kNames[] = {"]
+    hdr += [f'\t"{n}",' for n in frame_names] + ["};", "} // namespace NswosFrames", ""]
+    (PROJECT_ROOT / "Classes" / "UI" / "NswosFrames.h").write_text("\n".join(hdr), encoding="utf-8")
+    global FRAME_NAMES
+    FRAME_NAMES = frame_names
+    copy_font()
+    write_tables(ratios)
+    total = sum(p.stat().st_size for p in OUT_DIR.rglob("*.png"))
+    print(f"[NSWOS_UI] {len(ratios)} assets -> {OUT_DIR.relative_to(PROJECT_ROOT)} ({total / 1e6:.1f} MB)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

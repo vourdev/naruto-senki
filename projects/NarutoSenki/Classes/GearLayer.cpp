@@ -1,4 +1,5 @@
 #include "GearLayer.h"
+#include "UI/NswosTheme.hpp"
 #include "GameLayer.h"
 #include "HudLayer.h"
 #include "Core/Hero.hpp"
@@ -253,6 +254,7 @@ GearLayer::~GearLayer()
 
 bool GearLayer::init(RenderTexture *snapshoot)
 {
+	nswos::overrideFrames(); // NSWOS art for this screen's BlackSoul frames
 	RETURN_FALSE_IF(!Layer::init());
 
 	SimpleAudioEngine::sharedEngine()->stopAllEffects();
@@ -270,6 +272,9 @@ bool GearLayer::init(RenderTexture *snapshoot)
 
 	gears_bg = Sprite::createWithSpriteFrameName("gears_bg.png");
 	gears_bg->setPosition(Vec2(winSize.width / 2, winSize.height / 2 - 12));
+	// the NSWOS panel has a solid frame: widen it so the gear list sits inside the frame
+	gears_bg->setScaleX(1.08f);
+	gears_bg->setScaleY(1.04f);
 	gears_layer->addChild(gears_bg, 1);
 
 	coinLabel = CCLabelBMFont::create("0", Fonts::Arial);
