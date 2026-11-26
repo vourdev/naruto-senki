@@ -27,8 +27,8 @@ std::string OugisCutInTemplate::resolveNswosAlias(const std::string &heroName)
 		{"Fu", "Fuu"},
 		{"YugitoEdo", "Yugito"},
 		{"HanJinchuriki", "Han"},
-		{"NarutoSage", "Naruto"},
-		{"SageNaruto", "Naruto"},
+		{"NarutoSage", "SageNaruto"},
+		{"NarutoRikudo", "NarutoRikudou"},
 		{"SasukeImmortal", "ImmortalSasuke"},
 	};
 	auto it = kAliases.find(heroName);
