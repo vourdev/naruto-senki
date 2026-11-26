@@ -135,6 +135,20 @@ def _interior(kind: str) -> tuple[Image.Image, Image.Image]:
             d = ImageChops.difference(im, none.convert("RGB")).convert("L").point(lambda v: 255 if v > 18 else 0)
             mask = ImageChops.lighter(mask, d)
     mask = mask.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
+    # Fill any interior holes (where all reference heroes happened to match None.png)
+    from collections import deque
+    arr = np.asarray(mask, dtype=np.uint8)
+    h, w = arr.shape
+    ext = np.zeros((h, w), dtype=bool)
+    q = deque([(0, 0)])
+    ext[0, 0] = True
+    while q:
+        y, x = q.popleft()
+        for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+            if 0 <= ny < h and 0 <= nx < w and not ext[ny, nx] and arr[ny, nx] < 128:
+                ext[ny, nx] = True
+                q.append((ny, nx))
+    mask = Image.fromarray(np.where(ext, 0, 255).astype(np.uint8), "L")
     return none, mask
 
 
@@ -152,6 +166,7 @@ def framed_face(kind: str, half: Image.Image, face: tuple[float, float, float, f
 
 
 USER_HEROES = WORKSPACE / "raw_assets" / "branding" / "heroes"
+USER_FACE_REFS = WORKSPACE / "raw_assets" / "branding" / "face_refs"
 
 
 def nswos_art(hero: str, kind: str) -> Path | None:
@@ -193,20 +208,48 @@ FORM_BASE = {"SageNaruto": "Naruto", "RikudoNaruto": "Naruto", "SageJiraiya": "J
              "RockLee": "Lee", "DanzoAwakened": "Danzo"}
 
 
+@lru_cache(maxsize=1)
+def load_user_faces() -> dict[str, tuple[float, float, float]]:
+    p = TOOLS_DIR / "user_hero_faces.json"
+    if not p.exists():
+        return {}
+    raw = json.loads(p.read_text(encoding="utf-8"))
+    return {k: (float(v[0]), float(v[1]), float(v[2])) for k, v in raw.items()}
+
+
+def user_hero_face(hero: str) -> tuple[Image.Image, tuple[float, float, float, float]] | None:
+    face_ref = USER_FACE_REFS / f"{hero}.png"
+    p = face_ref if face_ref.exists() else USER_HEROES / f"{hero}.png"
+    if not p.exists():
+        return None
+    faces = load_user_faces()
+    if hero not in faces:
+        return None
+    im = Image.open(p).convert("RGBA")
+    if im.getbbox():
+        im = im.crop(im.getbbox())
+    ex, ey, s = faces[hero]
+    return im, (ex, ey, s, 1.0)
+
+
 def head_canvas(hero: str) -> Image.Image | None:
-    if hero in FORM_BASE and nswos_art(hero, "HeroHead") is None and bs_frame(f"{hero}_half", ("Select",)) is None:
+    if hero in FORM_BASE and nswos_art(hero, "HeroHead") is None and user_hero_face(hero) is None and bs_frame(f"{hero}_half", ("Select",)) is None:
         return head_canvas(FORM_BASE[hero])
-    """NSWOS HeroHead when the hero has one, else the face of the BlackSoul half portrait
+    """NSWOS HeroHead when the hero has one, else the face of the user/BlackSoul half portrait
     cut out into the same canvas region (fading out towards the HP bars)."""
     p = nswos_art(hero, "HeroHead")
     if p is not None:
         return Image.open(p).convert("RGBA")
-    half = bs_frame(f"{hero}_half", ("Select",))
-    if half is None:
-        return None
-    face = locate_face(hero, half) if hero not in FORM_BASE else locate_face(FORM_BASE[hero], half)
-    if face is None:
-        return None
+    user_res = user_hero_face(hero)
+    if user_res is not None:
+        half, face = user_res
+    else:
+        half = bs_frame(f"{hero}_half", ("Select",))
+        if half is None:
+            return None
+        face = locate_face(hero, half) if hero not in FORM_BASE else locate_face(FORM_BASE[hero], half)
+        if face is None:
+            return None
     k = HEAD_SCALE / face[2]
     art = half.resize((max(1, round(half.width * k)), max(1, round(half.height * k))), Image.Resampling.LANCZOS)
     canvas = Image.new("RGBA", HEAD_CANVAS, (0, 0, 0, 0))
@@ -243,12 +286,16 @@ def small_portrait(hero: str) -> Image.Image | None:
     if p is not None:
         sel_img = Image.open(p).convert("RGBA")
     else:
-        half = bs_frame(f"{hero}_half", ("Select",)) or bs_frame(f"{base_hero}_half", ("Select",))
-        face = None
-        if half is not None:
-            face = locate_face(hero, half) or (locate_face(base_hero, half) if base_hero != hero else None)
-        if half is not None and face is not None:
-            sel_img = framed_face("SelectButton", half, face)
+        user_res = user_hero_face(hero) or (user_hero_face(base_hero) if base_hero != hero else None)
+        if user_res is not None:
+            sel_img = framed_face("SelectButton", *user_res)
+        else:
+            half = bs_frame(f"{hero}_half", ("Select",)) or bs_frame(f"{base_hero}_half", ("Select",))
+            face = None
+            if half is not None:
+                face = locate_face(hero, half) or (locate_face(base_hero, half) if base_hero != hero else None)
+            if half is not None and face is not None:
+                sel_img = framed_face("SelectButton", half, face)
 
     if sel_img is not None:
         # Clean inscribed square (46, 42, 130, 126) inside the 176x176 diamond free of diagonal bevels

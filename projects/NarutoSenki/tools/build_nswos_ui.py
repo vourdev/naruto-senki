@@ -392,7 +392,7 @@ def build_hud() -> dict[str, float]:
 
 
 def build_heroes() -> dict[str, float]:
-    """Diamond select button for every selectable hero, NSWOS full-body preview where it exists."""
+    """Diamond select button for every selectable hero, NSWOS full-body preview across all battle units."""
     import tempfile
     import nswos_heroes as H
     ratios = {}
@@ -400,32 +400,39 @@ def build_heroes() -> dict[str, float]:
         for hero in H.roster():
             src = H.nswos_art(hero, "SelectButton")
             if src is None:
-                half = H.bs_frame(f"{hero}_half", ("Select",))
-                face = H.locate_face(hero, half) if half is not None else None
-                if face is None:
-                    print(f"[NSWOS_UI] {hero}: no half/avatar, diamond skipped")
-                    continue
-                src = Path(tmp) / f"{hero}_sel.png"
-                H.framed_face("SelectButton", half, face).save(src)
+                user_res = H.user_hero_face(hero)
+                if user_res is not None:
+                    uhalf, uface = user_res
+                    src = Path(tmp) / f"{hero}_sel.png"
+                    H.framed_face("SelectButton", uhalf, uface).save(src)
+                else:
+                    half = H.bs_frame(f"{hero}_half", ("Select",))
+                    face = H.locate_face(hero, half) if half is not None else None
+                    if face is None:
+                        print(f"[NSWOS_UI] {hero}: no half/avatar, diamond skipped")
+                        continue
+                    src = Path(tmp) / f"{hero}_sel.png"
+                    H.framed_face("SelectButton", half, face).save(src)
             raw_w = Image.open(src).width
             ratios[f"hero/sel/{hero}"] = store(f"hero/sel/{hero}", src, HERO_SEL_SCALE, DENSITY) * (raw_w / 176)
-            half_src = H.nswos_art(hero, "HeroHalf")
+        # NSWOS full-body preview (HeroHalf), HUD heads & uniform 72x72 result small portraits for all battle units
+        for unit in H.battle_units():
+            half_src = H.nswos_art(unit, "HeroHalf")
             if half_src is not None and half_src.parent == H.USER_HEROES:
-                # user art: trim and place like the NSWOS figures (1226x886 canvas, figure
-                # 795 px tall standing on the bottom edge, centred on x=630)
+                # user art: trim and place cleanly inside the NSWOS 1226x886 canvas
                 im = Image.open(half_src).convert("RGBA")
                 if im.getbbox():
                     im = im.crop(im.getbbox())
-                k = 795 / im.height
-                im = im.resize((max(1, round(im.width * k)), 795), Image.Resampling.LANCZOS)
+                k = min(795 / im.height, 1140 / im.width)
+                nw, nh_px = max(1, round(im.width * k)), max(1, round(im.height * k))
+                im = im.resize((nw, nh_px), Image.Resampling.LANCZOS)
                 canvas = Image.new("RGBA", (1226, 886), (0, 0, 0, 0))
-                canvas.alpha_composite(im, (max(0, 630 - im.width // 2), 886 - 795))
-                half_src = Path(tmp) / f"{hero}_userhalf.png"
+                px = max(0, min(1226 - nw, 630 - nw // 2))
+                canvas.alpha_composite(im, (px, 886 - nh_px))
+                half_src = Path(tmp) / f"{unit}_userhalf.png"
                 canvas.save(half_src)
             if half_src is not None:
-                ratios[f"hero/half/{hero}"] = store(f"hero/half/{hero}", half_src, HERO_HALF_SCALE, HERO_HALF_DENSITY)
-        # HUD heads & uniform 72x72 result small portraits
-        for unit in H.battle_units():
+                ratios[f"hero/half/{unit}"] = store(f"hero/half/{unit}", half_src, HERO_HALF_SCALE, HERO_HALF_DENSITY)
             head = H.head_canvas(unit)
             if head is None:
                 print(f"[NSWOS_UI] {unit}: no head art, HUD keeps the avatar")

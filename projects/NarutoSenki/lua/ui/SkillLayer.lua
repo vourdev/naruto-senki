@@ -152,30 +152,64 @@ function SkillLayer:initInterface()
         self:addChild(rankBadge, 11)
     end
 
-    local imgPath
-    if table.has(useFull2ImageList, self.selectHero) and winNum >= 100 then
-        imgPath = '#' .. self.selectHero .. '_full2.png'
-    else
-        imgPath = '#' .. self.selectHero .. '_full.png'
-    end
-    self._heroFull = display.newSprite(imgPath)
-    self._heroFull:setAnchorPoint(0.5, 0)
     local portraitBot = L.trayY + SKILL_ICON / 2 + 6
-    self._heroFull:setPosition(L.cardCX, portraitBot)
     local portH = (L.cardTop - 30) - portraitBot
-    local fullH = math.max(1, self._heroFull:getContentSize().height)
-    self._heroFull:setScale(math.min(1.15, (portH + 18) / fullH))
-
     local clipStencil = CCLayerColor:create(ccc4(255, 255, 255, 255), CARD_W - 8, portH)
     clipStencil:setPosition(L.cardLeft + 4, portraitBot)
     local portraitClipper = CCClippingNode:create()
     portraitClipper:setStencil(clipStencil)
-    portraitClipper:addChild(self._heroFull)
     local portFade = CCLayerGradient:create(ccc4(18, 12, 16, 230), ccc4(18, 12, 16, 0), CCPoint(0, 1))
     portFade:setContentSize(CCSize(CARD_W - 8, 30))
     portFade:setPosition(L.cardLeft + 4, portraitBot)
     portraitClipper:addChild(portFade, 3)
     self:addChild(portraitClipper, 4)
+    self._portraitClipper = portraitClipper
+
+    local function applyCardPortrait(hero)
+        if self._heroFull then
+            self._heroFull:removeFromParent()
+            self._heroFull = nil
+        end
+        local HALF_ALIAS = {
+            NarutoSage = 'SageNaruto',
+            NarutoRikudo = 'NarutoRikudou',
+            JiraiyaSage = 'SageJiraiya',
+            SasukeImmortal = 'ImmortalSasuke',
+            HokageMinato = 'MinatoHokage',
+        }
+        local uiName = HALF_ALIAS[hero] or hero
+        local key = 'hero/half/' .. tostring(uiName)
+        if NswosAssets and NswosAssets.ratio and NswosAssets.ratio[key] then
+            local sp = nswos.sprite(key, 1.0)
+            if sp then
+                local sz = sp:getContentSize()
+                sp:setAnchorPoint(0.5, 1)
+                sp:setPosition(L.cardCX, L.cardTop - 22)
+                local targetH = portH * 1.48
+                sp:setScale(math.min(targetH / math.max(1, sz.height), (CARD_W - 12) / math.max(1, sz.width * 0.72)))
+                self._portraitClipper:addChild(sp, 1)
+                self._heroFull = sp
+                return
+            end
+        end
+        local imgPath
+        if table.has(useFull2ImageList, hero) and winNum >= 100 then
+            imgPath = '#' .. hero .. '_full2.png'
+        else
+            imgPath = '#' .. hero .. '_full.png'
+        end
+        local sp = display.newSprite(imgPath)
+        if sp then
+            sp:setAnchorPoint(0.5, 0)
+            sp:setPosition(L.cardCX, portraitBot)
+            local fullH = math.max(1, sp:getContentSize().height)
+            sp:setScale(math.min(1.15, (portH + 18) / fullH))
+            self._portraitClipper:addChild(sp, 1)
+            self._heroFull = sp
+        end
+    end
+    self._applyCardPortrait = applyCardPortrait
+    applyCardPortrait(self.selectHero)
 
     if isBlink then
         local blink = display.newSprite('#skill_blink6.png', L.cardCX, L.cardCY)
@@ -284,12 +318,8 @@ function SkillLayer:onChangeBtn()
     self.selectHero = selectedHeroName
     self:trySetCharacterChangeButton(selectedHeroName, self._formLevel)
 
-    local fullFrame = display.newSpriteFrame(self.selectHero .. '_full.png')
-    if not fullFrame then
-        fullFrame = display.newSpriteFrame(self.selectHero .. '_full')
-    end
-    if fullFrame then
-        self._heroFull:setDisplayFrame(fullFrame)
+    if self._applyCardPortrait then
+        self._applyCardPortrait(self.selectHero)
     end
     if self._nameLabel then
         local _, latin = HeroDisplayConfig.resolve(self.selectHero)
