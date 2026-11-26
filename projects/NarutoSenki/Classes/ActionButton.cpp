@@ -385,6 +385,11 @@ void ActionButton::setOugisMark()
 
 void ActionButton::setProgressMark()
 {
+	// Called both from removeOugisMark and from the setCKRLose unlock animation: build the
+	// overlay once, a second call would orphan a blinking copy on the HUD.
+	if (clipper)
+		return;
+
 	clipper = ClippingNode::create();
 	auto stencil = Sprite::createWithSpriteFrameName("icon_bg1.png");
 	stencil->setAnchorPoint(Vec2(0, 0));

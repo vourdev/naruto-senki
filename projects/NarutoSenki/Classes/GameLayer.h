@@ -126,6 +126,8 @@ public:
 	bool hasTowersForGroup(Group group) const;
 	void recordTowerDamage(Group group);
 	bool isLastTowerUnderAttack(Group group) const;
+	/** X of the group's frontmost standing tower (the last one when only one is left); -1 if none. */
+	float getFrontTowerX(Group group) const;
 
 	void onPause();
 	void resumeFromPause();

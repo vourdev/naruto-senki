@@ -29,7 +29,8 @@ class ShindenSasuke : public Sasuke
 			_originSpeed = 128;
 
 			setTempAttackValue1(getNAttackValue());
-			setNAttackValue(getSpcAttackValue2() ? getSpcAttackValue2() : 1540);
+			_susanooAttack = getSpcAttackValue2() ? getSpcAttackValue2() : 1540;
+			setNAttackValue(_susanooAttack);
 
 			_nAttackRangeX = 180;
 			_nAttackRangeY = 64;
@@ -116,7 +117,9 @@ private:
 		_originSpeed = 224;
 		if (hasTempAttackValue1())
 		{
-			setNAttackValue(getTempAttackValue1());
+			// Keep level-up bonuses gained while in Susanoo (they were added to the Susanoo value).
+			int gained = MAX(0, (int)getNAttackValue() - _susanooAttack);
+			setNAttackValue(getTempAttackValue1() + gained);
 			setTempAttackValue1(0);
 		}
 		resetDefenseValue(5000);
@@ -140,4 +143,6 @@ private:
 		_skillChangeBuffValue = 0;
 		_inSusanoo = false;
 	}
+
+	int _susanooAttack = 0;
 };

@@ -8,6 +8,12 @@ class HanJinchuriki : public GenericShinobi
 	{
 		if (type == NAttack && _skillChangeBuffValue == 17 && !_spcAttackType1.empty())
 		{
+			// Only start a blast from a free state: writing the attack values while a skill is
+			// still playing would turn that skill's remaining hits into stance hits.
+			if (_state != State::IDLE && _state != State::WALK)
+				return;
+			if (isPlayer() && !getGameLayer()->getSkillFinish() && !_isOnlySkillLocked)
+				return;
 			_attackValue = getSpcAttackValue1() ? getSpcAttackValue1() : getNAttackValue();
 			_attackType = _spcAttackType1;
 			_attackRangeX = _spcAttackRangeX1;
@@ -28,6 +34,8 @@ class HanJinchuriki : public GenericShinobi
 
 	void setActionResume() override
 	{
+		// A pending stance timer would end a stance recast after respawn too early.
+		unschedule(schedule_selector(CharacterBase::resumeAction));
 		restoreBaseActions();
 	}
 
