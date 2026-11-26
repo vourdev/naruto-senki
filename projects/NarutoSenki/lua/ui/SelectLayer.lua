@@ -7,6 +7,7 @@ function SelectLayer:init()
     log('Initial SelectLayer...')
 
     self.mode = _G.mode
+    _G.currentSelectLayer = self
     self.enableCustomSelect = _G.enableCustomSelect
 
     self.is1v1Mode = (self.mode == GameMode.OneVsOne)
@@ -687,16 +688,6 @@ function SelectLayer:showMapSelect()
         items[#items + 1] = item
     end
 
-    local back = nswos.imageItem('menu/back_btn', 0.10, function()
-        audio.playSound('Audio/Menu/cancel.ogg')
-        if self._mapSelectLayer then
-            self._mapSelectLayer:removeFromParentAndCleanup(true)
-            self._mapSelectLayer = nil
-        end
-    end)
-    back:setPosition(u(18), height - u(14))
-    items[#items + 1] = back
-
     actionMenu = ui.newMenu(items)
     actionMenu:setPosition(0, 0)
     actionMenu:setTouchPriority(-205)
@@ -708,6 +699,15 @@ function SelectLayer:showMapSelect()
 end
 
 function backToStartMenu()
+    -- hardware back while the stage select is open closes it (NSWOS has no back button there)
+    local layer = _G.currentSelectLayer
+    if layer and not tolua.isnull(layer) and layer._mapSelectLayer then
+        audio.playSound('Audio/Menu/cancel.ogg')
+        layer._mapSelectLayer:removeFromParentAndCleanup(true)
+        layer._mapSelectLayer = nil
+        layer:setKeypadEnabled(true) -- C++ keyBackClicked disabled it before calling us
+        return
+    end
     log('back to main menu')
 
     _G.mode = nil

@@ -51,6 +51,7 @@ function SkillLayer:create(selectLayer) return SkillLayer.new(selectLayer) end
 
 function SkillLayer:init()
     log('Initial SkillLayer')
+    nswos.overrideFrames() -- NSWOS rank cards (skill_bg1..6)
 
     -- NSWOS chrome: drifting fog, title text over the gold line, leaf back button
     nswos.addFogs(self, -3, -2)

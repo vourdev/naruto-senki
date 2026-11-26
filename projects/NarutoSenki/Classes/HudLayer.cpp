@@ -1473,28 +1473,14 @@ void HudLayer::updateSkillButtons()
 	if (charName.length() == 0)
 		return;
 
-	// update avator
-	string uiCharName = charName;
-	SpriteFrame *avatarFrame = nullptr;
-	const char *suffixes[] = {
-		"_avatar.png", "_avator.png", "_avatar", "_avator",
-		"_select_s.png", "_small.png", "_select.png"
-	};
-	for (auto suffix : suffixes)
-	{
-		avatarFrame = getSpriteFrame(uiCharName + suffix);
-		if (avatarFrame) break;
-	}
-	if (!avatarFrame)
-		avatarFrame = getSpriteFrame("Naruto_avatar.png");
-	if (avatarFrame && gearMenuSprite)
-		gearMenuSprite->setNormalImage(Sprite::createWithSpriteFrame(avatarFrame));
+	// update the gear button: NSWOS head of the new form, else its avatar
+	initGearButton(charName);
 
 	auto cache = SpriteFrameCache::sharedSpriteFrameCache();
 	SpriteFrame *frame;
 
 #define updateButtonInfo(index)                                                    \
-	frame = getSpriteFrame(uiCharName + "_skill" #index ".png");                   \
+	frame = getSpriteFrame(charName + "_skill" #index ".png");                   \
 	if (skill##index##Button)                                                      \
 	{                                                                              \
 		if (frame != nullptr)                                                      \
@@ -1525,7 +1511,7 @@ void HudLayer::updateSkillButtons()
 	}
 
 #define updateOugiButtonInfo(index)                                                \
-	frame = getSpriteFrame(uiCharName + "_skill" #index ".png");                   \
+	frame = getSpriteFrame(charName + "_skill" #index ".png");                   \
 	if (skill##index##Button)                                                      \
 	{                                                                              \
 		if (frame != nullptr)                                                      \

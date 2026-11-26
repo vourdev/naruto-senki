@@ -56,6 +56,7 @@ NswosAssets = { K = 0.909091, ratio = {
     ['hero/head/Chojuro'] = 0.625668,
     ['hero/head/Dankato'] = 0.625668,
     ['hero/head/Danzo'] = 0.625668,
+    ['hero/head/DanzoAwakened'] = 0.625668,
     ['hero/head/Darui'] = 0.625668,
     ['hero/head/Deidara'] = 0.625668,
     ['hero/head/FinalNaruto'] = 0.625668,
@@ -117,7 +118,11 @@ NswosAssets = { K = 0.909091, ratio = {
     ['hero/head/Orochimaru'] = 0.625668,
     ['hero/head/Pain'] = 0.625668,
     ['hero/head/Raido'] = 0.625668,
+    ['hero/head/RikudoNaruto'] = 0.625668,
+    ['hero/head/RockLee'] = 0.625668,
     ['hero/head/SageHashirama'] = 0.625668,
+    ['hero/head/SageJiraiya'] = 0.625668,
+    ['hero/head/SageNaruto'] = 0.625668,
     ['hero/head/Sai'] = 0.625668,
     ['hero/head/Sakon&Ukon'] = 0.625668,
     ['hero/head/Sakura'] = 0.625668,
@@ -318,3 +323,4 @@ NswosAssets = { K = 0.909091, ratio = {
     ['title/start'] = 1.000000,
     ['title/start_blur'] = 1.000000,
 } }
+NswosAssets.frames = {'skill_bg1', 'skill_bg2', 'skill_bg3', 'skill_bg4', 'skill_bg5', 'skill_bg6', 'resume', 'btm', 'confirm_bg', 'confirm_title', 'surrender_text', 'btm_text', 'yes_btn1', 'yes_btn2', 'no_btn1', 'no_btn2', 'close_btn1', 'close_btn2', 'gears_bg', 'gearBuy_btn', 'gearBuy_btn2', 'result_title', 'gameover_bg', 'list_bg', 'time_bg', 'coin_bg', 'result_C', 'result_B', 'result_A', 'result_S', 'result_SS', 'result_SSS', 'result_SSSR', 'result_Defeat'}

@@ -131,7 +131,30 @@ def _rank(letter):
     return make
 
 
+RANK_TINTS = {1: (70, 150, 70), 2: (175, 175, 180), 3: (214, 168, 60), 4: (200, 40, 40), 5: (170, 120, 60), 6: (110, 50, 170)}
+
+
+def record_card(rank):
+    """Record screen card: NSWOS crimson smoke tinted with the rank colour, charcoal bands
+    (top/bottom 22 px like the BlackSoul card), gunmetal frame with a gold inner line."""
+    def make(size):
+        w, h = size
+        smoke = cover(art(S1 / "Background" / "select_bg.png").crop((300, 0, 1300, 898)), size)
+        tint = Image.new("RGBA", size, RANK_TINTS[rank] + (255,))
+        card = Image.blend(smoke, tint, 0.38)
+        from PIL import ImageDraw
+        d = ImageDraw.Draw(card)
+        d.rectangle((0, 0, w - 1, 21), fill=(33, 33, 33, 255))
+        d.rectangle((0, h - 22, w - 1, h - 1), fill=(33, 33, 33, 255))
+        d.line((0, 22, w, 22), fill=(192, 139, 86, 255), width=1)
+        d.line((0, h - 23, w, h - 23), fill=(192, 139, 86, 255), width=1)
+        d.rectangle((0, 0, w - 1, h - 1), outline=(120, 120, 118, 255), width=2)
+        return card
+    return make
+
+
 FRAME_OVERRIDES = {
+    **{f"skill_bg{i}": record_card(i) for i in range(1, 7)},
     # pause / confirm dialogs
     "resume": lambda s: contain(art(P1 / "UIPause" / "btn_resume.png"), s),
     "btm": lambda s: contain(art(P1 / "UIPause" / "btn_tomenu.png"), s),

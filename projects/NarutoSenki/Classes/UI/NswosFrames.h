@@ -5,6 +5,12 @@
 namespace NswosFrames
 {
 static constexpr const char *kNames[] = {
+	"skill_bg1",
+	"skill_bg2",
+	"skill_bg3",
+	"skill_bg4",
+	"skill_bg5",
+	"skill_bg6",
 	"resume",
 	"btm",
 	"confirm_bg",

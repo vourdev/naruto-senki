@@ -85,6 +85,18 @@ function nswos.leaf(parent, key, nswosScale, x, y, delay, duration, distance)
     return leaf
 end
 
+--- re-register BlackSoul frames with their NSWOS art (Lua mirror of nswos::overrideFrames)
+function nswos.overrideFrames()
+    local cache = CCSpriteFrameCache:sharedSpriteFrameCache()
+    for _, name in ipairs(NswosAssets.frames or {}) do
+        local tex = CCTextureCache:sharedTextureCache():addImage('UI/NSWOS/frames/' .. name .. '.png')
+        if tex then
+            local size = tex:getContentSize()
+            cache:addSpriteFrame(CCSpriteFrame:createWithTexture(tex, CCRect(0, 0, size.width, size.height)), name .. '.png')
+        end
+    end
+end
+
 --- NSWOS scene change: an ink brush sweeps over the new scene while it fades in
 function director.replaceSceneWithBrush(scene, time)
     if scene == nil or type(time) ~= 'number' or time <= 0 then return end

@@ -151,7 +151,14 @@ def framed_face(kind: str, half: Image.Image, face: tuple[float, float, float, f
     return out
 
 
+USER_HEROES = WORKSPACE / "raw_assets" / "branding" / "heroes"
+
+
 def nswos_art(hero: str, kind: str) -> Path | None:
+    # user-made full-body art (same framing as NSWOS HeroHalf) for heroes NSWOS does not have
+    user = USER_HEROES / f"{hero}.png"
+    if kind == "HeroHalf" and user.exists():
+        return user
     name = HERO_MAP.get(hero)
     if not name:
         return None
@@ -181,7 +188,14 @@ HEAD_EYES = (118.0, 98.0)  # measured on NSWOS Naruto_head
 HEAD_SCALE = 1.5           # canvas px per avatar px
 
 
+# forms without any UI art of their own use the head of their base character
+FORM_BASE = {"SageNaruto": "Naruto", "RikudoNaruto": "Naruto", "SageJiraiya": "Jiraiya",
+             "RockLee": "Lee", "DanzoAwakened": "Danzo"}
+
+
 def head_canvas(hero: str) -> Image.Image | None:
+    if hero in FORM_BASE and nswos_art(hero, "HeroHead") is None and bs_frame(f"{hero}_half", ("Select",)) is None:
+        return head_canvas(FORM_BASE[hero])
     """NSWOS HeroHead when the hero has one, else the face of the BlackSoul half portrait
     cut out into the same canvas region (fading out towards the HP bars)."""
     p = nswos_art(hero, "HeroHead")
@@ -190,7 +204,7 @@ def head_canvas(hero: str) -> Image.Image | None:
     half = bs_frame(f"{hero}_half", ("Select",))
     if half is None:
         return None
-    face = locate_face(hero, half)
+    face = locate_face(hero, half) if hero not in FORM_BASE else locate_face(FORM_BASE[hero], half)
     if face is None:
         return None
     k = HEAD_SCALE / face[2]
