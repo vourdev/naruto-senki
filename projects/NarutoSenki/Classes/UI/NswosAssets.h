@@ -376,6 +376,7 @@ static constexpr Entry kEntries[] = {
 	{"record/icon_bonds", 1.000000f},
 	{"record/icon_coin", 1.000000f},
 	{"record/icon_time", 1.000000f},
+	{"record/info_box", 0.500000f},
 	{"record/ougi_ring", 1.000000f},
 	{"record/skill_ring", 1.000000f},
 	{"record/skill_selected", 1.000000f},

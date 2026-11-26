@@ -1608,10 +1608,23 @@ void HudLayer::applyCustomHudLayout()
 	if (globalScale < 0.5f || globalScale > 2.0f)
 		globalScale = 1.0f;
 
-	auto applyBtn = [ud, globalScale](Node *node, const char *key) {
+	// Positions were saved for the screen width at save time. Buttons on the right half keep
+	// their distance to the right edge (screen width changes, e.g. after the fullscreen update).
+	// Old saves have no hud_ref_w: the default attack button sits 60 units from the right edge.
+	float refW = ud->getFloatForKey("hud_ref_w", -1.0f);
+	if (refW <= 0)
+	{
+		const float natkX = ud->getFloatForKey("hud_natk_x", -1.0f);
+		refW = natkX >= 0 ? natkX + 60.0f : winSize.width;
+	}
+	const float shiftX = winSize.width - refW;
+
+	auto applyBtn = [ud, globalScale, refW, shiftX](Node *node, const char *key) {
 		if (!node)
 			return;
 		float x = ud->getFloatForKey(format("hud_{}_x", key).c_str(), -1.0f);
+		if (x >= refW / 2)
+			x += shiftX;
 		float y = ud->getFloatForKey(format("hud_{}_y", key).c_str(), -1.0f);
 		if (x >= 0.0f && y >= 0.0f)
 			node->setPosition(Vec2(x, y));

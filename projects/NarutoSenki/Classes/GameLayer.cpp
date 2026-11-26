@@ -543,14 +543,22 @@ void GameLayer::addFlog(float dt)
 	}
 }
 
+// NSWOS maps 1..30 each have their own tower art (tools/import_nswos_towers.py);
+// other maps fall back to the 5 legacy tower sets.
+int GameLayer::getTowerSheetId() const
+{
+	if (FileUtils::sharedFileUtils()->isFileExist(format("Unit/Tower/Tower{}.plist", mapId)))
+		return mapId;
+	return ((mapId - 1) % 5) + 1;
+}
+
 void GameLayer::initTower()
 {
 	auto handler = getGameModeHandler();
 	if (!handler->enableKonohaTowers && !handler->enableAkatsukiTowers)
 		return;
 
-	int towerId = ((mapId - 1) % 5) + 1;
-	addSprites(format("Unit/Tower/Tower{}.plist", towerId));
+	addSprites(format("Unit/Tower/Tower{}.plist", getTowerSheetId()));
 
 	TMXObjectGroup *metaGroup = currentMap->objectGroupNamed("meta");
 	if (!metaGroup || !metaGroup->getObjects())
@@ -1211,8 +1219,7 @@ void GameLayer::onLeft()
 	LoadLayer::unloadAllCharsIMG(_CharacterArray);
 	if (getGameModeHandler()->enableKonohaTowers || getGameModeHandler()->enableAkatsukiTowers)
 	{
-		int towerId = ((mapId - 1) % 5) + 1;
-		removeSprites(format("Unit/Tower/Tower{}.plist", towerId));
+		removeSprites(format("Unit/Tower/Tower{}.plist", getTowerSheetId()));
 	}
 
 	if (_isHardCoreGame)

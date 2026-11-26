@@ -364,6 +364,7 @@ NswosAssets = { K = 0.909091, ratio = {
     ['record/icon_bonds'] = 1.000000,
     ['record/icon_coin'] = 1.000000,
     ['record/icon_time'] = 1.000000,
+    ['record/info_box'] = 0.500000,
     ['record/ougi_ring'] = 1.000000,
     ['record/skill_ring'] = 1.000000,
     ['record/skill_selected'] = 1.000000,

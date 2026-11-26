@@ -3,6 +3,7 @@
 
 class GameLayer;
 class ScrewLayer;
+class GearButton;
 
 enum class GearButtonType : uint8_t
 {
@@ -25,6 +26,15 @@ public:
 	Sprite *gearDetail = nullptr;
 	CCLabelBMFont *gearTitleLabel = nullptr;
 	CCLabelBMFont *gearDescLabel = nullptr;
+	CCLabelBMFont *gearTagLabel = nullptr;
+
+	// NSWOS shop layout (design units, relative to the panel's bottom-left)
+	static constexpr float kCellW = 42, kCellH = 40;
+	static constexpr float kPitchX = 52, kPitchY = 54;
+	static constexpr float kGridX = 22, kGridTop = 206;
+	static constexpr float kEquipY = 30;
+	static int priceOf(GearType type);
+	void highlight(GearButton *btn);
 	Sprite *gears_bg = nullptr;
 
 	ScrewLayer *_screwLayer = nullptr;
@@ -37,6 +47,10 @@ public:
 	static GearLayer *create(RenderTexture *snapshoot);
 
 private:
+	Vec2 _panelOrigin = Vec2(0, 0);
+	float _detailCenterX = 0;
+	Sprite *_selection = nullptr;
+	CCLabelBMFont *_goldTag = nullptr;
 	void onResume(Ref *sender);
 	void onGearBuy(Ref *sender);
 };

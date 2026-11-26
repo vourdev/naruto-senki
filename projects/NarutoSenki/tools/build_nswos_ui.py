@@ -255,6 +255,26 @@ def copy_font() -> None:
         shutil.copyfile(folder / f"{src}.png", RESOURCES / "Fonts" / f"{dst}.png")
 
 
+RECORD_INFO_BOX = (214, 120)  # design units, lua/ui/SkillLayer.lua info box
+
+
+def build_record_box() -> dict[str, float]:
+    """Record info box: the record tip frame 9-sliced (corners kept) to the box size."""
+    import nswos_overrides
+    # same art as the character card (gold corner ornaments, dark crimson smoke), 9-sliced
+    src = BRANDING / "skill_record_bg.png"
+    if not src.exists():
+        return {}
+    w, h = (round(v * DENSITY) for v in RECORD_INFO_BOX)
+    card = Image.open(src).convert("RGBA")
+    card = card.resize((card.width // 3, card.height // 3), Image.Resampling.LANCZOS)  # ~400 px: corners ~55 px
+    box = nswos_overrides.nine(card, (w, h), 56)
+    out = OUT_DIR / "record" / "info_box.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    box.save(out, optimize=True)
+    return {"record/info_box": 1.0 / DENSITY}
+
+
 def build_hud() -> dict[str, float]:
     """Battle HUD art. Layout-bound buttons (attack, joystick, item 1) are written at the exact
     1x size of the BlackSoul frames they replace (HUD layout and saved custom HUD positions use
@@ -459,6 +479,7 @@ def main() -> int:
         ratios["title/studio"] = store("title/studio", STUDIO_SPLASH, 320 / 939 / K, 1.5)
     ratios.update(build_heroes())
     ratios.update(build_hud())
+    ratios.update(build_record_box())
     ratios.update(build_record_ui())
     import nswos_overrides
     frame_names = nswos_overrides.build()

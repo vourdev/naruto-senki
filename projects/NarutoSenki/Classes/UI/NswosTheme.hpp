@@ -33,6 +33,31 @@ static constexpr const char *kFont = "Fonts/nswos_1.fnt";
 static constexpr const char *kFontSerif = "Fonts/nswos_serif.fnt";
 static constexpr const char *kFontReggae = "Fonts/nswos_reggae.fnt";
 
+// Typography tokens: text heights in design units (320 px screen height). On a 1080p phone
+// one unit is ~3.4 px, so Body (11) renders ~38 px tall. Use textScale() to apply them.
+namespace type
+{
+static constexpr float Title = 16.0f;   // dialog titles
+static constexpr float Heading = 13.5f; // menu rows, item names
+static constexpr float Body = 11.0f;    // descriptions, values
+static constexpr float Caption = 9.0f;  // hints, small labels
+static constexpr float Button = 12.0f;  // button captions (capped by the button height)
+} // namespace type
+
+/** Scale that makes a BMFont line `heightUnits` tall (fonts differ in their line height). */
+static inline float textScale(const char *font, float heightUnits)
+{
+	string f = font ? font : "";
+	float lineHeight = 34.0f; // nswos_1 / 1.fnt
+	if (f.find("serif") != string::npos)
+		lineHeight = 50.0f;
+	else if (f.find("reggae") != string::npos)
+		lineHeight = 72.0f;
+	else if (f.find("heroname") != string::npos)
+		lineHeight = 75.0f;
+	return heightUnits / lineHeight;
+}
+
 /** NSWOS design units -> BlackSoul design units. */
 static inline float u(float nswosUnits) { return nswosUnits * K; }
 
@@ -49,6 +74,18 @@ static inline float ratio(const string &key)
 
 /** Runtime scale that draws `key` at the size NSWOS draws its source art at `nswosScale`. */
 static inline float scale(const string &key, float nswosScale) { return nswosScale * K / ratio(key); }
+
+/** NSWOS dialog panel (notif_bg art) stretched to `width` x `height` design units. */
+static inline Sprite *panelSized(float width, float height)
+{
+	auto s = Sprite::create(path("options/panel").c_str());
+	if (s)
+	{
+		s->setScaleX(width / s->getContentSize().width);
+		s->setScaleY(height / s->getContentSize().height);
+	}
+	return s;
+}
 
 static inline Sprite *sprite(const string &key, float nswosScale)
 {
@@ -263,8 +300,8 @@ static inline Node *makeButtonFace(const char *caption, ButtonVariant variant, f
 	auto lbl = CCLabelBMFont::create(caption, font);
 	lbl->setColor(textCol);
 	const float innerW = (variant == ButtonVariant::Icon) ? (width * 0.62f) : (width * 0.72f);
-	const float targetScale = MIN(0.30f * K, MIN((height * 0.58f) / MAX(1.0f, lbl->getContentSize().height),
-												 innerW / MAX(1.0f, lbl->getContentSize().width)));
+	const float targetScale = MIN(textScale(font, type::Button), MIN((height * 0.62f) / MAX(1.0f, lbl->getContentSize().height),
+																	innerW / MAX(1.0f, lbl->getContentSize().width)));
 	lbl->setScale(targetScale);
 	lbl->setPosition(Vec2(width * 0.5f, height * 0.5f + 0.5f));
 	box->addChild(lbl, 2);
@@ -293,7 +330,7 @@ static inline Layer *createConfirmDialog(const char *line1Text, const char *line
 	auto dim = LayerColor::create(ccc4(0, 0, 0, 145), winSize.width, winSize.height);
 	layer->addChild(dim, 0);
 
-	auto bg = sprite("options/panel", 0.60f);
+	auto bg = panelSized(300.0f, 128.0f);
 	if (bg)
 	{
 		bg->setPosition(Vec2(cx, cy));
@@ -302,21 +339,21 @@ static inline Layer *createConfirmDialog(const char *line1Text, const char *line
 
 	auto l1 = CCLabelBMFont::create(line1Text, kFont);
 	l1->setColor(kColorText);
-	l1->setScale(0.32f * K);
-	l1->setPosition(Vec2(cx, cy + 28.0f));
+	l1->setScale(textScale(kFont, type::Title));
+	l1->setPosition(Vec2(cx, cy + 34.0f));
 	layer->addChild(l1, 2);
 
 	auto l2 = CCLabelBMFont::create(line2Text, kFont);
 	l2->setColor(kColorWarmGold);
-	l2->setScale(0.24f * K);
+	l2->setScale(textScale(kFont, type::Body));
 	l2->setPosition(Vec2(cx, cy + 12.0f));
 	layer->addChild(l2, 2);
 
-	auto yesBtn = makeButton("Yes", ButtonVariant::Primary, 82.0f, 21.0f, target, onYes);
-	yesBtn->setPosition(Vec2(cx - 48.0f, cy - 22.0f));
+	auto yesBtn = makeButton("Yes", ButtonVariant::Primary, 100.0f, 26.0f, target, onYes);
+	yesBtn->setPosition(Vec2(cx - 58.0f, cy - 26.0f));
 
-	auto noBtn = makeButton("No", ButtonVariant::Tertiary, 82.0f, 21.0f, target, onNo);
-	noBtn->setPosition(Vec2(cx + 48.0f, cy - 22.0f));
+	auto noBtn = makeButton("No", ButtonVariant::Tertiary, 100.0f, 26.0f, target, onNo);
+	noBtn->setPosition(Vec2(cx + 58.0f, cy - 26.0f));
 
 	auto confirmMenu = Menu::create(yesBtn, noBtn, nullptr);
 	confirmMenu->setPosition(Vec2(0, 0));

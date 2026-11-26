@@ -47,26 +47,49 @@ void GearButton::setBtnType(GearType type, GearButtonType btnType, bool isBuyed)
 {
 	_gearType = type;
 	_btnType = btnType;
+	soIcon = nullptr;
+
+	// NSWOS gear cell (same art as the Training popup): slot, icon, price under the slot
+	setContentSize(CCSize(GearLayer::kCellW, GearLayer::kCellH));
+	auto slot = Sprite::create("UI/Training/gearbg.png");
+	if (slot)
+	{
+		slot->setScaleX(GearLayer::kCellW / slot->getContentSize().width);
+		slot->setScaleY(GearLayer::kCellH / slot->getContentSize().height);
+		slot->setAnchorPoint(Vec2(0, 0));
+		addChild(slot, 0);
+	}
+	if (auto icon = Sprite::createWithSpriteFrameName(format("gear_{:02d}.png", (int)_gearType).c_str()))
+	{
+		icon->setScale((GearLayer::kCellH - 8) / MAX(icon->getContentSize().width, icon->getContentSize().height));
+		icon->setPosition(Vec2(GearLayer::kCellW / 2, GearLayer::kCellH / 2));
+		addChild(icon, 1);
+	}
 
 	if (_btnType == GearButtonType::Buy)
 	{
-		Sprite *gearIcon = Sprite::createWithSpriteFrameName(format("gear_{:02d}.png", (int)_gearType).c_str());
-		gearIcon->setPosition(Vec2(20, 30));
-		addChild(gearIcon);
-	}
-	else
-	{
-		Sprite *gearIcon = Sprite::createWithSpriteFrameName(format("gear_{:02d}.png", (int)_gearType).c_str());
-		gearIcon->setScale(0.75f);
-		addChild(gearIcon);
+		auto price = CCLabelBMFont::create(to_cstr(GearLayer::priceOf(_gearType)), nswos::kFont);
+		price->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption));
+		price->setColor(nswos::kColorWarmGold);
+		price->setPosition(Vec2(GearLayer::kCellW / 2, -6));
+		addChild(price, 2);
 	}
 
 	if (isBuyed)
 	{
 		_isBuyed = true;
-		soIcon = Sprite::createWithSpriteFrameName("gear_so.png");
-		soIcon->setPosition(Vec2(getContentSize().width / 2, getContentSize().height / 2));
-		addChild(soIcon);
+		// owned: dimmed cell with an OWNED tag (soIcon also blocks touches, see ccTouchBegan)
+		soIcon = Sprite::create();
+		soIcon->setContentSize(getContentSize());
+		auto shade = LayerColor::create(ccc4(0, 0, 0, 150), GearLayer::kCellW, GearLayer::kCellH);
+		soIcon->addChild(shade);
+		auto tag = CCLabelBMFont::create("OWNED", nswos::kFont);
+		tag->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption));
+		tag->setColor(nswos::kColorSuccess);
+		tag->setPosition(Vec2(GearLayer::kCellW / 2, GearLayer::kCellH / 2));
+		soIcon->addChild(tag);
+		soIcon->setAnchorPoint(Vec2(0, 0));
+		addChild(soIcon, 3);
 	}
 }
 
@@ -98,9 +121,8 @@ void GearButton::click()
 		_delegate->currentGear = _gearType;
 	}
 
-	auto frame = getSpriteFrame("gearDetail_{:02d}.png", (int)_gearType);
-	_delegate->gearDetail->setDisplayFrame(frame);
 	_delegate->updateGearDetail(_gearType);
+	_delegate->highlight(this);
 }
 
 bool GearButton::ccTouchBegan(Touch *touch, Event *event)
@@ -246,7 +268,15 @@ GearLayer::GearLayer()
 
 GearLayer::~GearLayer()
 {
+	if (_screwLayer)
+		_screwLayer->release();
 	getGameLayer()->_isGear = false;
+}
+
+int GearLayer::priceOf(GearType type)
+{
+	// active gears (first of each row of three) cost 500, passive ones 1000 (CharacterBase::setGear)
+	return (static_cast<int>(type) % 3 == 0) ? 500 : 1000;
 }
 
 bool GearLayer::init(RenderTexture *snapshoot)
@@ -263,36 +293,7 @@ bool GearLayer::init(RenderTexture *snapshoot)
 	bg->setFlipY(true);
 	addChild(bg, 0);
 
-	Layer *blend = LayerColor::create(ccc4(0, 0, 0, 150), winSize.width, winSize.height);
-	addChild(blend, 1);
-
-	Layer *gears_layer = Layer::create();
-
-	gears_bg = Sprite::createWithSpriteFrameName("gears_bg.png");
-	gears_bg->setPosition(Vec2(winSize.width / 2, winSize.height / 2 - 12));
-	// the NSWOS panel has a solid frame: widen it so the gear list sits inside the frame
-	gears_bg->setScaleX(1.08f);
-	gears_bg->setScaleY(1.04f);
-	gears_layer->addChild(gears_bg, 1);
-
-	coinLabel = CCLabelBMFont::create("0", nswos::kFont);
-	coinLabel->setScale(0.26f * nswos::K);
-	coinLabel->setColor(nswos::kColorWarmGold);
-	coinLabel->setAnchorPoint(Vec2(0, 0));
-	coinLabel->setPosition(Vec2(gears_bg->getPositionX() + 2, 58));
-	gears_layer->addChild(coinLabel, 2);
-
-	addChild(gears_layer, 10);
-
-	ClippingNode *clipper = ClippingNode::create();
-	Node *stencil = Sprite::createWithSpriteFrameName("screwMask.png");
-	stencil->setAnchorPoint(Vec2(0, 0));
-	clipper->setStencil(stencil);
-
-	_screwLayer = ScrewLayer::create();
-	_screwLayer->setAnchorPoint(Vec2(0, 0));
-	_screwLayer->setPositionY(76);
-	_screwLayer->gearNum = 12;
+	addChild(LayerColor::create(ccc4(0, 0, 0, 160), winSize.width, winSize.height), 1);
 
 	for (int g = 9; g <= 11; ++g)
 	{
@@ -303,52 +304,116 @@ bool GearLayer::init(RenderTexture *snapshoot)
 		}
 	}
 
-	_screwLayer->screwBar = Sprite::createWithSpriteFrameName("screwBar.png");
-	_screwLayer->screwBar->setAnchorPoint(Vec2(0.5f, 0));
-	_screwLayer->screwBar->setPosition(Vec2(gears_bg->getPositionX() + 25, 126));
-	addChild(_screwLayer->screwBar, 600);
+	// NSWOS shop panel: [grid 4x3 | detail], equipped slots along the bottom
+	const float cx = winSize.width / 2, cy = winSize.height / 2;
+	const float pw = 470, ph = 296;
+	_panelOrigin = Vec2(cx - pw / 2, cy - ph / 2);
+	gears_bg = nswos::panelSized(pw, ph);
+	gears_bg->setPosition(Vec2(cx, cy));
+	addChild(gears_bg, 2);
 
-	gearDetail = Sprite::createWithSpriteFrameName("gearDetail_00.png");
-	gearDetail->setAnchorPoint(Vec2(0.5f, 1));
-	gearDetail->setPosition(Vec2(gears_bg->getPositionX() + gears_bg->getContentSize().width / 2 - 54, 210));
-	gearDetail->setVisible(false);
-	addChild(gearDetail, 600);
+	auto title = CCLabelBMFont::create("NINJA GEAR", nswos::kFont);
+	title->setScale(nswos::textScale(nswos::kFont, nswos::type::Title));
+	title->setAnchorPoint(Vec2(0, 0.5f));
+	title->setPosition(_panelOrigin + Vec2(20, ph - 22));
+	addChild(title, 5);
 
-	float detailCenterX = gears_bg->getPositionX() + gears_bg->getContentSize().width / 2 - 54;
-	const float titleScale = 0.27f * nswos::K;
-	const float descScale = 0.20f * nswos::K;
-	gearTitleLabel = CCLabelBMFont::create("", nswos::kFont, 148.0f / titleScale, kCCTextAlignmentCenter);
+	coinLabel = CCLabelBMFont::create("0", nswos::kFont);
+	coinLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Heading));
+	coinLabel->setColor(nswos::kColorWarmGold);
+	coinLabel->setAnchorPoint(Vec2(1, 0.5f));
+	coinLabel->setPosition(_panelOrigin + Vec2(pw - 52, ph - 22));
+	addChild(coinLabel, 5);
+	auto goldTag = CCLabelBMFont::create("GOLD", nswos::kFont);
+	goldTag->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption));
+	goldTag->setColor(nswos::kColorMuted);
+	goldTag->setAnchorPoint(Vec2(1, 0.5f));
+	goldTag->setPosition(coinLabel->getPosition() + Vec2(-70, 0));
+	addChild(goldTag, 5);
+	_goldTag = goldTag;
+
+	auto closeBtn = nswos::makeButton("X", nswos::ButtonVariant::Icon, 26.0f, 24.0f, this, menu_selector(GearLayer::onResume));
+	closeBtn->setPosition(_panelOrigin + Vec2(pw - 24, ph - 22));
+
+	auto divider = LayerColor::create(ccc4(192, 139, 86, 150), 1.5f, ph - 64);
+	divider->setPosition(_panelOrigin + Vec2(kGridX + 4 * kPitchX + 8, 20));
+	addChild(divider, 4);
+
+	// detail column
+	const float detailX = kGridX + 4 * kPitchX + 20;
+	const float detailW = pw - detailX - 18;
+	_detailCenterX = _panelOrigin.x + detailX + detailW / 2;
+	gearTitleLabel = CCLabelBMFont::create("", nswos::kFont, detailW, kCCTextAlignmentCenter);
 	gearTitleLabel->setColor(nswos::kColorWarmGold);
-	gearTitleLabel->setScale(titleScale);
+	gearTitleLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Heading));
 	gearTitleLabel->setAnchorPoint(Vec2(0.5f, 1));
-	gearTitleLabel->setPosition(Vec2(detailCenterX, 214));
-	addChild(gearTitleLabel, 601);
+	gearTitleLabel->setPosition(Vec2(_detailCenterX, _panelOrigin.y + ph - 48));
+	addChild(gearTitleLabel, 5);
 
-	gearDescLabel = CCLabelBMFont::create("", nswos::kFontSerif, 146.0f / descScale, kCCTextAlignmentLeft);
+	gearTagLabel = CCLabelBMFont::create("", nswos::kFont);
+	gearTagLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption));
+	gearTagLabel->setPosition(Vec2(_detailCenterX, _panelOrigin.y + ph - 72));
+	addChild(gearTagLabel, 5);
+
+	gearDescLabel = CCLabelBMFont::create("", nswos::kFontSerif, detailW, kCCTextAlignmentCenter);
 	gearDescLabel->setColor(nswos::kColorText);
-	gearDescLabel->setScale(descScale);
+	gearDescLabel->setScale(nswos::textScale(nswos::kFontSerif, nswos::type::Body));
 	gearDescLabel->setAnchorPoint(Vec2(0.5f, 1));
-	gearDescLabel->setPosition(Vec2(detailCenterX, 194));
-	addChild(gearDescLabel, 601);
+	gearDescLabel->setPosition(Vec2(_detailCenterX, _panelOrigin.y + ph - 86));
+	addChild(gearDescLabel, 5);
 
-	updateGearDetail(GearType::Gear00);
+	auto buyBtn = nswos::makeButton("BUY", nswos::ButtonVariant::Primary, 120.0f, 28.0f, this, menu_selector(GearLayer::onGearBuy));
+	buyBtn->setPosition(Vec2(_detailCenterX, _panelOrigin.y + kEquipY + 14));
+	auto menu = Menu::create(buyBtn, closeBtn, nullptr);
+	menu->setPosition(Vec2(0, 0));
+	addChild(menu, 6);
 
-	auto buy_btn = nswos::makeButton("BUY", nswos::ButtonVariant::Primary, 66.0f, 20.0f,
-									this, menu_selector(GearLayer::onGearBuy));
-	Menu *gearMenu = Menu::create(buy_btn, nullptr);
-	gearMenu->setPosition(Vec2(gears_bg->getPositionX() + 78, 65));
-	addChild(gearMenu, 600);
-	clipper->setPosition(Vec2(gears_bg->getPositionX() - gears_bg->getContentSize().width / 2 + 4, 85));
-	clipper->addChild(_screwLayer);
-	addChild(clipper, 600);
+	// equipped row (tap to sell)
+	auto equipped = CCLabelBMFont::create("EQUIPPED  (tap to sell)", nswos::kFont);
+	equipped->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption));
+	equipped->setColor(nswos::kColorMuted);
+	equipped->setAnchorPoint(Vec2(0, 0.5f));
+	equipped->setPosition(_panelOrigin + Vec2(kGridX, kEquipY + kCellH + 10));
+	addChild(equipped, 5);
+	for (int i = 0; i < 3; i++)
+	{
+		auto slot = Sprite::create("UI/Training/gearbg.png");
+		if (!slot)
+			continue;
+		slot->setScaleX(kCellW / slot->getContentSize().width);
+		slot->setScaleY(kCellH / slot->getContentSize().height);
+		slot->setAnchorPoint(Vec2(0, 0));
+		slot->setOpacity(150);
+		slot->setPosition(_panelOrigin + Vec2(kGridX + i * kPitchX, kEquipY));
+		addChild(slot, 5);
+	}
 
-	auto btm_btn = nswos::makeButton("X", nswos::ButtonVariant::Icon, 18.0f, 16.0f,
-									this, menu_selector(GearLayer::onResume));
-	Menu *overMenu = Menu::create(btm_btn, nullptr);
-	overMenu->setPosition(Vec2(winSize.width / 2 + gears_bg->getContentSize().width / 2 - 12, winSize.height / 2 + gears_bg->getContentSize().height / 2 - 20));
-	addChild(overMenu, 600);
+	_selection = Sprite::create("UI/Training/gear_border_selected.png");
+	if (!_selection)
+		_selection = Sprite::create("UI/Training/gear_border_orange.png");
+	_selection->setAnchorPoint(Vec2(0, 0));
+	_selection->setScaleX((kCellW + 4) / _selection->getContentSize().width);
+	_selection->setScaleY((kCellH + 4) / _selection->getContentSize().height);
+	_selection->runAction(RepeatForever::create(newSequence(FadeTo::create(0.45f, 120), FadeTo::create(0.45f, 255))));
+	addChild(_selection, 8);
 
+	// kept for the ScrewLayer API (button list); the grid no longer scrolls
+	_screwLayer = ScrewLayer::create();
+	_screwLayer->gearNum = 12;
+	_screwLayer->screwBar = nullptr;
+	_screwLayer->retain();
+
+	gearDetail = nullptr;
+	updatePlayerGear();
 	return true;
+}
+
+void GearLayer::highlight(GearButton *btn)
+{
+	if (!_selection || !btn)
+		return;
+	_selection->setVisible(true);
+	_selection->setPosition(btn->getPosition() + Vec2(-2, -2));
 }
 
 void GearLayer::confirmPurchase()
@@ -378,6 +443,9 @@ void GearLayer::onGearBuy(Ref *sender)
 	else
 	{
 		nswos::playUiSfx(nswos::UiSfx::Error);
+		gearTagLabel->stopAllActions();
+		gearTagLabel->setString(getGameLayer()->currentPlayer->getGearArray().size() >= 3 ? "GEAR SLOTS FULL" : "NOT ENOUGH GOLD");
+		gearTagLabel->setColor(ccc3(255, 110, 100));
 	}
 }
 
@@ -389,54 +457,36 @@ void GearLayer::updatePlayerGear()
 		currentGear_layer = nullptr;
 	}
 
-	if (getGameLayer()->currentPlayer->getGearArray().size() > 0)
+	currentGear_layer = Layer::create();
+	int i = 0;
+	for (auto gear : getGameLayer()->currentPlayer->getGearArray())
 	{
-		currentGear_layer = Layer::create();
-		currentGear_layer->setAnchorPoint(Vec2(0, 0));
-		int i = 0;
-		for (auto gear : getGameLayer()->currentPlayer->getGearArray())
-		{
-			GearButton *btn = GearButton::create("");
-			btn->setBtnType(gear, GearButtonType::Sell, false);
-			btn->setPositionX(13 + i * 34);
-			btn->setDelegate(this);
-			currentGear_layer->addChild(btn);
-			i++;
-		}
-		currentGear_layer->setPosition(Vec2(gears_bg->getPositionX() - gears_bg->getContentSize().width / 2 + 8, 64));
-		addChild(currentGear_layer, 800);
+		GearButton *btn = GearButton::create("");
+		btn->setBtnType(gear, GearButtonType::Sell, false);
+		btn->setPosition(_panelOrigin + Vec2(kGridX + i * kPitchX, kEquipY));
+		btn->setDelegate(this);
+		currentGear_layer->addChild(btn);
+		i++;
 	}
+	addChild(currentGear_layer, 7);
 
 	coinLabel->setString(to_cstr(getGameLayer()->currentPlayer->getCoin()));
+	_goldTag->setPosition(coinLabel->getPosition() + Vec2(-coinLabel->boundingBox().size.width - 6, 0));
 	updateGearList();
 }
 
 void GearLayer::updateGearList()
 {
 	auto &gearBtns = _screwLayer->getGearBtnArray();
-	if (!gearBtns.empty())
-	{
-		for (auto btn : gearBtns)
-			btn->removeFromParent();
-		gearBtns.clear();
-	}
+	for (auto btn : gearBtns)
+		btn->removeFromParent();
+	gearBtns.clear();
 
 	currentGear = GearType::None;
-	_screwLayer->totalRow = 4;
+	GearButton *first = nullptr;
 	for (uint8_t i = 0; i < _screwLayer->gearNum; i++)
 	{
-		int row = floor(i / 3.0f);
-		int column = abs(3 * row - i);
-
-		GearButton *btn;
-		if (column >= 1)
-		{
-			btn = GearButton::create("value_1000.png");
-		}
-		else
-		{
-			btn = GearButton::create("value_500.png");
-		}
+		const int row = i / 4, column = i % 4;
 
 		bool isBuyed = false;
 		for (auto gear : getGameLayer()->currentPlayer->getGearArray())
@@ -445,31 +495,30 @@ void GearLayer::updateGearList()
 				isBuyed = true;
 		}
 
-		if (currentGear == GearType::None && !isBuyed)
-		{
-			currentGear = GearType(i);
-			auto frame = getSpriteFrame("gearDetail_{:02d}.png", i);
-			gearDetail->setDisplayFrame(frame);
-			updateGearDetail(currentGear);
-		}
-
-		btn->setPosition(Vec2(6 + column * 46, -row * 60));
-		btn->setAnchorPoint(Vec2(0, 0));
+		GearButton *btn = GearButton::create("");
 		btn->setBtnType(GearType(i), GearButtonType::Buy, isBuyed);
 		btn->setDelegate(this);
-
+		btn->setPosition(_panelOrigin + Vec2(kGridX + column * kPitchX, kGridTop - row * kPitchY));
+		addChild(btn, 6);
 		gearBtns.push_back(btn);
-		_screwLayer->addChild(btn);
+
+		if (!first && !isBuyed)
+		{
+			first = btn;
+			currentGear = GearType(i);
+		}
 	}
-	if (currentGear == GearType::None)
-	{
-		updateGearDetail(GearType::None);
-	}
+
+	updateGearDetail(currentGear);
+	if (first)
+		highlight(first);
+	else if (_selection)
+		_selection->setVisible(false);
 }
 
 void GearLayer::updateGearDetail(GearType type)
 {
-	if (!gearTitleLabel || !gearDescLabel)
+	if (!gearTitleLabel || !gearDescLabel || !gearTagLabel)
 		return;
 
 	static const char *kGearTitles[] = {
@@ -504,13 +553,19 @@ void GearLayer::updateGearDetail(GearType type)
 	int idx = static_cast<int>(type);
 	if (idx >= 0 && idx < 12)
 	{
+		string desc = kGearDescs[idx];
+		const auto colon = desc.find("): ");
+		const bool active = desc.rfind("Active", 0) == 0;
 		gearTitleLabel->setString(kGearTitles[idx]);
-		gearDescLabel->setString(kGearDescs[idx]);
+		gearDescLabel->setString(colon != string::npos ? desc.substr(colon + 3).c_str() : desc.c_str());
+		gearTagLabel->setString(format("{}  -  {} GOLD", active ? "ACTIVE" : "PASSIVE", priceOf(type)).c_str());
+		gearTagLabel->setColor(active ? nswos::kColorCyan : nswos::kColorSuccess);
 	}
 	else
 	{
 		gearTitleLabel->setString("All Sold Out");
 		gearDescLabel->setString("You already own all gears in this battle.");
+		gearTagLabel->setString("");
 	}
 }
 

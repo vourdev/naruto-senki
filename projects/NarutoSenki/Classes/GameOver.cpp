@@ -219,7 +219,7 @@ void GameOver::listResult()
 		return listBot + (237.0f - yTop) * s;
 	};
 
-	const float rowFontScale = (maxTeam == 4 ? 0.16f : 0.18f) * nswos::K;
+	const float rowFontScale = nswos::textScale(kResultFont, maxTeam == 4 ? 9.5f : 10.5f);
 	const float gearTarget = (maxTeam == 4 ? 13.0f : 14.0f) * s;
 	const float gearXs[3] = {listLeft + 161.5f * s, listLeft + 180.5f * s, listLeft + 199.5f * s};
 
@@ -331,7 +331,7 @@ void GameOver::listResult()
 	auto clockStr = format("Time : {}", tempTime);
 	auto gameClock = CCLabelBMFont::create(clockStr.c_str(), kResultFont);
 	gameClock->setColor(ccc3(245, 242, 234));
-	gameClock->setScale(0.24f * nswos::K);
+	gameClock->setScale(nswos::textScale(kResultFont, nswos::type::Heading));
 	gameClock->setPosition(Vec2(rightCX, timeCenterY));
 	addChild(gameClock, 7);
 
@@ -379,13 +379,13 @@ void GameOver::listResult()
 
 		auto rewardLabel = CCLabelBMFont::create(to_cstr(rewardNum), kResultFont);
 		rewardLabel->setColor(ccc3(245, 242, 234));
-		rewardLabel->setScale(0.24f * nswos::K);
+		rewardLabel->setScale(nswos::textScale(kResultFont, nswos::type::Heading));
 		rewardLabel->setPosition(Vec2(rightCX - 28.0f * s, coinCenterY));
 		addChild(rewardLabel, 7);
 
 		auto extraLabel = CCLabelBMFont::create(extraCoin, kResultFont);
 		extraLabel->setColor(ccc3(245, 212, 120));
-		extraLabel->setScale(0.24f * nswos::K);
+		extraLabel->setScale(nswos::textScale(kResultFont, nswos::type::Heading));
 		extraLabel->setPosition(Vec2(rightCX + 32.0f * s, coinCenterY));
 		addChild(extraLabel, 7);
 	}
@@ -526,7 +526,7 @@ void GameOver::listResult()
 	version->setAnchorPoint(Vec2(1, 0));
 	version->setColor(ccc3(210, 210, 210));
 	version->setPosition(Vec2(winSize.width - 10, 8));
-	version->setScale(0.22f * nswos::K);
+	version->setScale(nswos::textScale(kResultFont, nswos::type::Caption));
 	addChild(version, 5);
 
 	getGameLayer()->_isSurrender = false;

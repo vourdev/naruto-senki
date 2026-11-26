@@ -152,7 +152,7 @@ function SelectLayer:init()
     end
 
     -- SKILL (top-right symmetric to Back), UNDO (bottom-right above START), and NSWOS START brush
-    local skillMenu = ui.newMenu({NswosSelect.textButton('SKILL', handler(self, SelectLayer.onSkillMenuButtonClick))})
+    local skillMenu = ui.newMenu({NswosSelect.textButton('DETAIL', handler(self, SelectLayer.onSkillMenuButtonClick))})
     skillMenu:setPosition(width - u(38), height - u(18))
     self:addChild(skillMenu, 10)
 
@@ -574,7 +574,7 @@ function SelectLayer:showMapSelect()
     layer:addChild(frogR, 5)
 
     local selectedLabel = CCLabelBMFont:create('', 'Fonts/nswos_reggae.fnt')
-    selectedLabel:setScale(0.175 * nswos.K * k)
+    selectedLabel:setScale(nswos.textScale('Fonts/nswos_serif.fnt', 9.5) * k)
     selectedLabel:setPosition(display.cx, nameBar:getPositionY())
     layer:addChild(selectedLabel, 6)
 
@@ -584,7 +584,9 @@ function SelectLayer:showMapSelect()
 
     local title = nswos.sprite('map/title', 0.40)
     title:setScale(title:getScale() * k)
-    title:setPosition(display.cx - 208 * k, previewY + previewH / 2 - 20 * k)
+    -- top-left corner of the preview, fully on screen
+    title:setAnchorPoint(0, 1)
+    title:setPosition(display.cx - previewW / 2 - 26 * k, previewY + previewH / 2 - 4)
     layer:addChild(title, 6)
 
     local function previewKey(mapId)

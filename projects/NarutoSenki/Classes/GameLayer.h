@@ -122,6 +122,7 @@ public:
 
 	PROP(bool, _isSkillFinish, SkillFinish);
 	void checkTower();
+	int getTowerSheetId() const;
 	int getTowerCount(Group group) const { return group == Group::Konoha ? _konohaTowerCount : _akatsukiTowerCount; }
 	bool hasTowersForGroup(Group group) const;
 	void recordTowerDamage(Group group);

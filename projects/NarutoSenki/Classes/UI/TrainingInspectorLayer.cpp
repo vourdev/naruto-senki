@@ -138,7 +138,7 @@ void TrainingInspectorLayer::setupUI()
 	}
 
 	auto header = CCLabelBMFont::create("TRAINING", nswos::kFont);
-	header->setScale(0.38f * nswos::K);
+	header->setScale(nswos::textScale(nswos::kFont, nswos::type::Heading));
 	header->setColor(ccc3(244, 236, 218));
 	header->setAnchorPoint(Vec2(0, 0.5f));
 	header->setPosition(Vec2(14.0f, _dialogH - 17.0f));
@@ -189,7 +189,7 @@ void TrainingInspectorLayer::setupUI()
 	_targetNameLabel = CCLabelBMFont::create(displayName.c_str(), kUiFont);
 	float nameMaxW = 94.0f;
 	float nameW = _targetNameLabel->getContentSize().width;
-	_targetNameLabel->setScale(nameW > 0.0f ? std::min(0.24f * nswos::K, nameMaxW / nameW) : 0.24f * nswos::K);
+	_targetNameLabel->setScale(nameW > 0.0f ? std::min(nswos::textScale(kUiFont, 10.0f), nameMaxW / nameW) : nswos::textScale(kUiFont, 10.0f));
 	_targetNameLabel->setColor(ccc3(244, 240, 230));
 	_targetNameLabel->setAnchorPoint(Vec2(0, 0.5f));
 	_targetNameLabel->setPosition(Vec2(70.0f, 222.0f));
@@ -197,7 +197,7 @@ void TrainingInspectorLayer::setupUI()
 
 	// Target Status: "PLAYER ALIVE" / "RESPAWN IN XS"
 	_targetStatusLabel = CCLabelBMFont::create("PLAYER ALIVE", kUiFont);
-	_targetStatusLabel->setScale(0.20f * nswos::K);
+	_targetStatusLabel->setScale(nswos::textScale(nswos::kFont, 8.5f));
 	_targetStatusLabel->setColor(ccc3(115, 220, 145));
 	_targetStatusLabel->setAnchorPoint(Vec2(0, 0.5f));
 	_targetStatusLabel->setPosition(Vec2(70.0f, 204.0f));
@@ -205,7 +205,7 @@ void TrainingInspectorLayer::setupUI()
 
 	// Target Level: "LV 6"
 	_targetLvLabel = CCLabelBMFont::create("LV 6", kUiFont);
-	_targetLvLabel->setScale(0.21f * nswos::K);
+	_targetLvLabel->setScale(nswos::textScale(nswos::kFont, 9.5f));
 	_targetLvLabel->setColor(ccc3(240, 212, 130));
 	_targetLvLabel->setAnchorPoint(Vec2(0, 0.5f));
 	_targetLvLabel->setPosition(Vec2(70.0f, 185.0f));
@@ -246,7 +246,7 @@ void TrainingInspectorLayer::setupUI()
 
 	// Centered HP text
 	_hpBarText = CCLabelBMFont::create("HP 15500 / 15500", kUiFont);
-	_hpBarText->setScale(0.20f * nswos::K);
+	_hpBarText->setScale(nswos::textScale(nswos::kFont, 9.0f));
 	_hpBarText->setColor(ccc3(250, 248, 242));
 	_hpBarText->setAnchorPoint(Vec2(0.5f, 0.5f));
 	_hpBarText->setPosition(Vec2(hpBarX + hpBarW * 0.5f, hpBarY + hpBarH * 0.5f));
@@ -254,14 +254,14 @@ void TrainingInspectorLayer::setupUI()
 
 	// Target Gears Header
 	_gearCountLabel = CCLabelBMFont::create("GEAR 0/3", kUiFont);
-	_gearCountLabel->setScale(0.18f * nswos::K);
+	_gearCountLabel->setScale(nswos::textScale(nswos::kFont, 8.5f));
 	_gearCountLabel->setColor(ccc3(235, 230, 215));
 	_gearCountLabel->setAnchorPoint(Vec2(0, 0.5f));
 	_gearCountLabel->setPosition(Vec2(11.0f, 126.0f));
 	_dialogNode->addChild(_gearCountLabel, 5);
 
 	_tapToRemoveLabel = CCLabelBMFont::create("DOUBLE TAP TO REMOVE", kUiFont);
-	_tapToRemoveLabel->setScale(0.145f * nswos::K);
+	_tapToRemoveLabel->setScale(nswos::textScale(nswos::kFont, 7.0f));
 	_tapToRemoveLabel->setColor(ccc3(185, 175, 155));
 	_tapToRemoveLabel->setAnchorPoint(Vec2(1, 0.5f));
 	_tapToRemoveLabel->setPosition(Vec2(165.0f, 126.0f));
@@ -380,22 +380,22 @@ void TrainingInspectorLayer::setupUI()
 
 	// ==================== DETAIL PANEL (BOTTOM RIGHT) ====================
 	_gearTitleLabel = CCLabelBMFont::create("SMOKE BOMB", kUiFont);
-	_gearTitleLabel->setScale(0.24f * nswos::K);
+	_gearTitleLabel->setScale(nswos::textScale(nswos::kFont, 11.0f));
 	_gearTitleLabel->setColor(ccc3(242, 212, 120));
 	_gearTitleLabel->setAnchorPoint(Vec2(0, 0.5f));
 	_gearTitleLabel->setPosition(Vec2(191.0f, 75.0f));
 	_dialogNode->addChild(_gearTitleLabel, 10);
 
 	_gearTagLabel = CCLabelBMFont::create("ACTIVE", kUiFont);
-	_gearTagLabel->setScale(0.20f * nswos::K);
+	_gearTagLabel->setScale(nswos::textScale(nswos::kFont, 9.0f));
 	_gearTagLabel->setColor(ccc3(110, 205, 232));
 	_gearTagLabel->setAnchorPoint(Vec2(1, 0.5f));
 	_gearTagLabel->setPosition(Vec2(435.0f, 75.0f));
 	_dialogNode->addChild(_gearTagLabel, 10);
 
 	// Crisp NSWOS serif description text wrapped cleanly to right panel width
-	const float descScale = 0.20f * nswos::K;
-	_gearDescLabel = CCLabelBMFont::create("", nswos::kFontSerif, 244.0f / descScale, kCCTextAlignmentLeft);
+	const float descScale = nswos::textScale(nswos::kFontSerif, 10.5f);
+	_gearDescLabel = CCLabelBMFont::create("", nswos::kFontSerif, 244.0f, kCCTextAlignmentLeft);
 	_gearDescLabel->setScale(descScale);
 	_gearDescLabel->setColor(ccc3(226, 224, 218));
 	_gearDescLabel->setAnchorPoint(Vec2(0, 1.0f));
@@ -404,14 +404,14 @@ void TrainingInspectorLayer::setupUI()
 
 	// Player gold (top-right inside header bar) and transient purchase feedback
 	_goldLabel = CCLabelBMFont::create("GOLD: 0", kUiFont);
-	_goldLabel->setScale(0.24f * nswos::K);
+	_goldLabel->setScale(nswos::textScale(nswos::kFont, 10.5f));
 	_goldLabel->setColor(ccc3(240, 205, 110));
 	_goldLabel->setAnchorPoint(Vec2(1, 0.5f));
 	_goldLabel->setPosition(Vec2(_dialogW - 36.0f, _dialogH - 17.0f));
 	_dialogNode->addChild(_goldLabel, 60);
 
 	_feedbackLabel = CCLabelBMFont::create("", kUiFont);
-	_feedbackLabel->setScale(0.19f * nswos::K);
+	_feedbackLabel->setScale(nswos::textScale(nswos::kFont, 9.0f));
 	_feedbackLabel->setAnchorPoint(Vec2(1, 0.5f));
 	_feedbackLabel->setPosition(Vec2(435.0f, 92.0f));
 	_feedbackLabel->setOpacity(0);

@@ -97,7 +97,7 @@ function nswos.makeButton(opts)
         local lw = math.max(1, lbl:getContentSize().width)
         local lh = math.max(1, lbl:getContentSize().height)
         local innerW = (variant == 'icon') and (w * 0.62) or ((variant == 'form') and (w * 0.68) or (w * 0.72))
-        local sc = math.min(0.30 * nswos.K, (h * 0.58) / lh, innerW / lw)
+        local sc = math.min(nswos.textScale(font, nswos.TYPE.button), (h * 0.62) / lh, innerW / lw)
         lbl:setScale(sc)
         lbl:setPosition(w / 2, h / 2 + 0.5)
         box:addChild(lbl, 2)
@@ -113,6 +113,20 @@ function nswos.makeButton(opts)
         if opts.listener then opts.listener() end
     end)
     return item
+end
+
+-- Typography tokens (mirror of nswos::type in Classes/UI/NswosTheme.hpp): text heights in
+-- design units (320 px screen height, ~3.4 px per unit on a 1080p phone)
+nswos.TYPE = {title = 16, heading = 13.5, body = 11, caption = 9, button = 12}
+
+--- scale that makes a BMFont line `heightUnits` tall
+function nswos.textScale(font, heightUnits)
+    local f = font or ''
+    local lineHeight = 34
+    if f:find('serif') then lineHeight = 50
+    elseif f:find('reggae') then lineHeight = 72
+    elseif f:find('heroname') then lineHeight = 75 end
+    return heightUnits / lineHeight
 end
 
 --- NSWOS design units -> BlackSoul design units

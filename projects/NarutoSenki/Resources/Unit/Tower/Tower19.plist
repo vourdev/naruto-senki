@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>frames</key>
+	<dict>
+		<key>htower</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{155,125}}</string>
+			<key>offset</key>
+			<string>{0,15}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{155,125}}</string>
+			<key>sourceSize</key>
+			<string>{155,125}</string>
+		</dict>
+		<key>tower</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,214},{155,125}}</string>
+			<key>offset</key>
+			<string>{0,15}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{155,125}}</string>
+			<key>sourceSize</key>
+			<string>{155,125}</string>
+		</dict>
+	</dict>
+	<key>metadata</key>
+	<dict>
+		<key>format</key>
+		<integer>2</integer>
+		<key>realTextureFileName</key>
+		<string>Tower19.png</string>
+		<key>size</key>
+		<string>{128,256}</string>
+		<key>smartupdate</key>
+		<string>$TexturePacker:SmartUpdate:739d8ef19419571b289d82a1cc8bd990$</string>
+		<key>textureFileName</key>
+		<string>Tower19.png</string>
+	</dict>
+</dict>
+</plist>

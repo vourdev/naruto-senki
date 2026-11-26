@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>frames</key>
+	<dict>
+		<key>htower</key>
+		<dict>
+			<key>frame</key>
+			<string>{{4,4},{169,120}}</string>
+			<key>offset</key>
+			<string>{0,16}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{169,120}}</string>
+			<key>sourceSize</key>
+			<string>{169,120}</string>
+		</dict>
+		<key>tower</key>
+		<dict>
+			<key>frame</key>
+			<string>{{4,132},{135,148}}</string>
+			<key>offset</key>
+			<string>{0,16}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{135,148}}</string>
+			<key>sourceSize</key>
+			<string>{135,148}</string>
+		</dict>
+	</dict>
+	<key>metadata</key>
+	<dict>
+		<key>format</key>
+		<integer>2</integer>
+		<key>pixelFormat</key>
+		<string>RGBA8888</string>
+		<key>premultiplyAlpha</key>
+		<false/>
+		<key>realTextureFileName</key>
+		<string>Tower17.png</string>
+		<key>size</key>
+		<string>{177,284}</string>
+		<key>textureFileName</key>
+		<string>Tower17.png</string>
+	</dict>
+</dict>
+</plist>
