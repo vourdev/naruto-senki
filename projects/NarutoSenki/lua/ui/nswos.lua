@@ -97,7 +97,13 @@ function nswos.makeButton(opts)
         local lw = math.max(1, lbl:getContentSize().width)
         local lh = math.max(1, lbl:getContentSize().height)
         local innerW = (variant == 'icon') and (w * 0.62) or ((variant == 'form') and (w * 0.56) or (w * 0.72))
-        local sc = math.min(nswos.textScale(font, nswos.TYPE.button), (h * 0.62) / lh, innerW / lw)
+        local sc
+        if opts.textHeight then
+            -- fixed caption size: buttons of one family keep identical text whatever the caption
+            sc = nswos.textScale(font, opts.textHeight)
+        else
+            sc = math.min(nswos.textScale(font, nswos.TYPE.button), (h * 0.62) / lh, innerW / lw)
+        end
         lbl:setScale(sc)
         lbl:setPosition(w / 2, h / 2 + 0.5)
         box:addChild(lbl, 2)

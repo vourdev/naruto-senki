@@ -39,6 +39,7 @@ function SkillLayer:ctor(selectLayer)
     self.coinLabel = nil
     self._heroFull = nil
     self.changemenu = nil
+    self._formLevel = 1
     self.skillGroup = nil
     self.bgSprite = nil
     self.bonds = nil
@@ -128,6 +129,8 @@ function SkillLayer:initInterface()
     self:addChild(skill_bg, 2)
     self.bgSprite = skill_bg
 
+    self._baseHero = self.selectHero
+    self._formLevel = 1
     self:trySetCharacterChangeButton(self.selectHero)
 
     -- header band of the card art (top ~26 units): "RANK" + badge left, FORM button right
@@ -142,7 +145,8 @@ function SkillLayer:initInterface()
         local box = RANK_BOX[rankKey] or {0, 260}
         local sz = rankBadge:getContentSize()
         local k = sz.width / 260
-        rankBadge:setAnchorPoint(box[1] * k / sz.width, 0.5)
+        -- letters occupy rows 20..102 of the 112 px art: anchor on their visual centre
+        rankBadge:setAnchorPoint(box[1] * k / sz.width, 1 - 61 / 112)
         rankBadge:setScale(15 / sz.height)
         rankBadge:setPosition(L.cardLeft + 24 + rankCaption:getContentSize().width * rankCaption:getScale() + 5, headerY)
         self:addChild(rankBadge, 11)
@@ -269,9 +273,16 @@ function SkillLayer:onChangeBtn()
     self._activeSkillSlot = nil
     if self.changemenu then self.changemenu:removeFromParent(); self.changemenu = nil end
 
+    -- FORM cycles base -> each transform -> back to base
     local selectedHeroName = transformList[self.selectHero]
-    if selectedHeroName then self.selectHero = selectedHeroName end
-    self:trySetCharacterChangeButton(selectedHeroName, 2)
+    if selectedHeroName then
+        self._formLevel = (self._formLevel or 1) + 1
+    else
+        selectedHeroName = self._baseHero or self.selectHero
+        self._formLevel = 1
+    end
+    self.selectHero = selectedHeroName
+    self:trySetCharacterChangeButton(selectedHeroName, self._formLevel)
 
     local fullFrame = display.newSpriteFrame(self.selectHero .. '_full.png')
     if not fullFrame then
@@ -456,17 +467,19 @@ function SkillLayer:trySetCharacterChangeButton(name, level)
     if not level then level = 1 end
     if not name or level < 1 then return end
 
-    if transformList[name] ~= nil then
+    if transformList[name] ~= nil or level > 1 then
         local formItem = nswos.makeButton({
-            caption = (level == 1) and 'FORM' or ('FORM ' .. level),
+            caption = 'FORM ' .. level,
             variant = 'form',
             width = 64,
             height = 19,
+            textHeight = 10,
             sfx = 'form',
             listener = handler(self, SkillLayer.onChangeBtn)
         })
         self.changemenu = ui.newMenu({formItem})
-        self.changemenu:setPosition(self.L.cardRight - 54, self.L.cardTop - 14)
+        -- mirror of the RANK caption: same header line, same 24-unit inset from the card edge
+        self.changemenu:setPosition(self.L.cardRight - 24 - 32, self.L.cardTop - 14)
         self:addChild(self.changemenu, 15)
     end
 end

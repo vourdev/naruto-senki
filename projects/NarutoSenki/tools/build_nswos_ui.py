@@ -325,15 +325,9 @@ def build_shop() -> dict[str, float]:
                 canvas.save(small)
             ratios[f"hud/smallgear_{i:02d}"] = store(f"hud/smallgear_{i:02d}", small, 0.30, DENSITY)
 
-        # HUD gear slot: slanted grey cell matching the dark strip under the EXP bar
-        sw, sh, slant = 108, 60, 14
-        slot = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
-        d = ImageDraw.Draw(slot)
-        poly = [(slant + 2, 2), (sw - 2, 2), (sw - slant - 2, sh - 2), (2, sh - 2)]
-        d.polygon(poly, fill=(60, 60, 62, 235), outline=(110, 110, 112, 255))
-        sp = Path(tmp) / "slot.png"
-        slot.save(sp)
-        ratios["hud/gear_slot"] = store("hud/gear_slot", sp, 0.30, DENSITY)
+        # HUD gear slot: the NSWOS slanted gear slot (UI plist gearbg, 81 x 34)
+        sp = P1 / "UI" / "gearbg.png"
+        ratios["hud/gear_slot"] = store("hud/gear_slot", sp, 0.66 * 0.344, 3.0)
     ig = S1 / "InGame"
     for key, name, sc in (("hud/kill_icon", "kill_icon", 0.30), ("hud/dead_icon", "dead_icon", 0.30),
                           ("hud/shop_icon", "shop_icon", 0.36)):

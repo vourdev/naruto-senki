@@ -1,6 +1,7 @@
 #include "Core/Hero.hpp"
 #include "GameLayer.h"
 #include "HudLayer.h"
+#include "cocos-ext.h"
 #include "UI/NswosTheme.hpp"
 #include "MyUtils/CCShake.h"
 #include "GameMode/GameModeImpl.h"
@@ -431,22 +432,24 @@ void HudLayer::initHeroInterface()
 	killLabel->setPosition(Vec2(winWidth - 104, rowY));
 	addChild(killLabel, 5001);
 
-	auto shopNormal = nswos::sprite("hud/shop_icon", 0.36f);
-	auto shopPressed = nswos::sprite("hud/shop_icon", 0.36f);
-	shopNormal->setScaleX(shopNormal->getScaleX() * 1.35f);
-	shopPressed->setScaleX(shopPressed->getScaleX() * 1.35f);
-	shopPressed->setColor(ccc3(180, 180, 180));
-	shopNormal->setAnchorPoint(Vec2(0, 0));
-	shopPressed->setAnchorPoint(Vec2(0, 0));
-	auto shopItem = MenuItemSprite::create(shopNormal, shopPressed, this, menu_selector(HudLayer::gearButtonClick));
-	shopItem->setContentSize(shopNormal->boundingBox().size);
-	shopItem->setAnchorPoint(Vec2(1, 1));
-	shopItem->setPosition(Vec2(winWidth - 6, rowY - 10));
-	_shopMenu = Menu::create(shopItem, nullptr);
+	// gold / shop button: NSWOS shop_icon art 9-sliced so its width follows the gold amount
+	_shopItem = MenuItem::create(this, menu_selector(HudLayer::gearButtonClick));
+	_shopItem->setAnchorPoint(Vec2(1, 1));
+	_shopItem->setPosition(Vec2(winWidth - 6, rowY - 9));
+	{
+		// stored art 89 x 41: money bag inside the left cap (34 px), rim caps 10/9 px
+		auto probe = Sprite::create(nswos::path("hud/shop_icon").c_str());
+		const auto sz = probe->getContentSize();
+		const float k = sz.height / 41.0f;
+		_shopBg = extension::CCScale9Sprite::create(nswos::path("hud/shop_icon").c_str(),
+			CCRect(0, 0, sz.width, sz.height), CCRect(34 * k, 9 * k, sz.width - 44 * k, sz.height - 18 * k));
+		_shopBg->setAnchorPoint(Vec2(0, 0));
+		_shopItem->addChild(_shopBg);
+	}
+	_shopMenu = Menu::create(_shopItem, nullptr);
 	_shopMenu->setPosition(Vec2(0, 0));
 	_shopMenu->setTouchPriority(10);
 	addChild(_shopMenu, 5000);
-	_shopItem = shopItem;
 
 	KonoLabel = CCLabelBMFont::create("0", Fonts::Blue);
 	KonoLabel->setScale(0.35f);
@@ -503,16 +506,14 @@ void HudLayer::initHeroInterface()
 
 	addChild(expLabel, 5000);
 
-	// gold in the shop button (label kept as coinLabel: setCoin/offCoin update it)
+	// gold in the shop button (label kept as coinLabel: game modes and setCoin/offCoin update it)
 	coinLabel = CCLabelBMFont::create(currentPlayer->getCoin_Value().asString().c_str(), nswos::kFont);
-	coinLabel->setScale(nswos::textScale(nswos::kFont, 9.5f));
+	coinLabel->setScale(nswos::textScale(nswos::kFont, 12.5f));
 	coinLabel->setAnchorPoint(Vec2(1, 0.5f));
-	{
-		// right-aligned in the dark field right of the money bag, so 4-5 digit gold still fits
-		const auto box = _shopItem->boundingBox();
-		coinLabel->setPosition(Vec2(box.getMaxX() - box.size.width * 0.10f, box.getMidY()));
-	}
 	addChild(coinLabel, 5001);
+	_shopLabelW = -1;
+	layoutShopButton();
+	schedule(schedule_selector(HudLayer::updateShopButton), 0.1f);
 
 	// init NATTACK Button
 	nAttackButton = ActionButton::create(getSpriteFrame("nswos_n_attack.png") ? "nswos_n_attack.png" : "n_attack.png");
@@ -608,6 +609,11 @@ void HudLayer::initHeroInterface()
 	else
 		item3Button->setPosition(Vec2(skill1Button->getPositionX() - skill1Button->getContentSize().width - 8, 2));
 	item4Button->setPosition(Vec2(skill2Button->getPositionX() - skill2Button->getContentSize().width - 8, skill2Button->getPositionY()));
+	// thumb room: the whole right cluster moves off the right and bottom edges
+	for (Node *btn : {(Node *)nAttackButton, (Node *)skill1Button, (Node *)skill2Button, (Node *)skill3Button,
+					  (Node *)skill4Button, (Node *)skill5Button, (Node *)item2Button, (Node *)item3Button, (Node *)item4Button})
+		if (btn)
+			btn->setPosition(btn->getPosition() + Vec2(-kHudMarginRight, kHudMarginBottom));
 #else
 	float width = skill1Button->getContentSize().width;
 
@@ -756,15 +762,17 @@ void HudLayer::updateGears()
 {
 	if (!gear1Button && !gear2Button && !gear3Button)
 	{
-		// three slanted slots in the dark strip under the EXP bar (NSWOS panel art)
+		// three NSWOS slanted gear slots right under the EXP bar (measured on the NSWOS HUD:
+		// panel art x 233..394, centre y 152, slot 51 x 21.5 art px)
 		const float panelK = kHudPanelScale * nswos::K;
-		const float slotXs[3] = {222.0f, 286.0f, 350.0f};
-		const float slotY = 156.0f;
+		const float slotXs[3] = {260.0f, 314.0f, 368.0f};
+		const float slotY = 152.0f;
 		ActionButton **btns[3] = {&gear1Button, &gear2Button, &gear3Button};
 		for (int i = 0; i < 3; i++)
 		{
 			const Vec2 c(slotXs[i] * panelK, winSize.height - slotY * panelK);
 			auto slot = nswos::sprite("hud/gear_slot", 0.30f);
+			slot->setScale(51.0f * panelK / slot->getContentSize().width);
 			slot->setPosition(c);
 			addChild(slot, 199);
 
@@ -773,7 +781,7 @@ void HudLayer::updateGears()
 			btn->setCD(15000);
 			btn->setABType(GearBtn);
 			btn->_gearType = GearType::None;
-			const float s = 14.0f / btn->getContentSize().height;
+			const float s = 9.0f / btn->getContentSize().height;
 			btn->setScale(s);
 			btn->setOpacity(0); // the slot art is the empty state
 			btn->setPosition(c - Vec2(btn->getContentSize().width * s / 2, btn->getContentSize().height * s / 2));
@@ -889,6 +897,32 @@ void HudLayer::setTowerState(int charId)
 			mi->updateState();
 		}
 	}
+}
+
+void HudLayer::updateShopButton(float dt)
+{
+	layoutShopButton();
+}
+
+void HudLayer::layoutShopButton()
+{
+	if (!_shopItem || !_shopBg || !coinLabel)
+		return;
+	const float labelW = coinLabel->getContentSize().width * coinLabel->getScaleX();
+	if (labelW == _shopLabelW)
+		return;
+	_shopLabelW = labelW;
+	// NSWOS gold button: 27 units tall, money bag on the left, gold amount fills the rest
+	const float h = 27.0f;
+	const float native = _shopBg->getOriginalSize().height;
+	const float sc = h / native;
+	const float bagW = 34.0f * sc * (native / 41.0f) + 2.0f, padR = 9.0f;
+	const float w = MAX(70.0f, bagW + labelW + padR);
+	_shopBg->setPreferredSize(CCSize(w / sc, native));
+	_shopBg->setScale(sc);
+	_shopItem->setContentSize(CCSize(w, h));
+	const auto box = _shopItem->boundingBox();
+	coinLabel->setPosition(Vec2(box.getMaxX() - padR, box.getMidY()));
 }
 
 void HudLayer::setCoin(const char *value)
@@ -1638,7 +1672,7 @@ void HudLayer::applyCustomHudLayout()
 	}
 	const float shiftX = winSize.width - refW;
 
-	auto applyBtn = [ud, globalScale, refW, shiftX](Node *node, const char *key) {
+	auto applyBtn = [this, ud, globalScale, refW, shiftX](Node *node, const char *key) {
 		if (!node)
 			return;
 		float x = ud->getFloatForKey(format("hud_{}_x", key).c_str(), -1.0f);
@@ -1651,6 +1685,15 @@ void HudLayer::applyCustomHudLayout()
 		if (scale < 0.5f || scale > 2.0f)
 			scale = 1.0f;
 		node->setScale(scale);
+		// keep buttons clear of the right / bottom edges (saves made before the margin existed)
+		if (node != _joyStick)
+		{
+			const float w = node->getContentSize().width * scale;
+			Vec2 p = node->getPosition();
+			p.x = MIN(p.x, winSize.width - kHudMarginRight - w);
+			p.y = MAX(p.y, kHudMarginBottom);
+			node->setPosition(p);
+		}
 	};
 
 	applyBtn(_joyStick, "joy");
