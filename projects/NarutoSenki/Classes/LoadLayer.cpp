@@ -303,6 +303,12 @@ void LoadLayer::perloadCharIMG(const string &name)
 		addSprites("Unit/Ninja/MadaraSixPaths/MadaraSixPaths_Skill.plist");
 		toggleSkillAtlasShards(HeroEnum::MadaraSixPaths, false);
 	}
+	else if (name == HeroEnum::NarutoHokage)
+	{
+		// NarutoHokage -> NarutoBaryon (setTransform at the end of skill05)
+		toggleCharSheets(HeroEnum::NarutoBaryon, false);
+		KTools::prepareFileOGG(HeroEnum::NarutoBaryon);
+	}
 	else if (name == HeroEnum::Hashirama)
 	{
 		// Hashirama -> SageHashirama (setTransform in skill05)
@@ -450,6 +456,13 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		}
 		toggleSkillAtlasShards(HeroEnum::MadaraUchiha, true);
 		toggleSkillAtlasShards(HeroEnum::MadaraSixPaths, true);
+	}
+	else if (name == HeroEnum::NarutoHokage || name == HeroEnum::NarutoBaryon)
+	{
+		toggleCharSheets(HeroEnum::NarutoHokage, true);
+		toggleCharSheets(HeroEnum::NarutoBaryon, true);
+		KTools::prepareFileOGG(HeroEnum::NarutoHokage, true);
+		KTools::prepareFileOGG(HeroEnum::NarutoBaryon, true);
 	}
 	else if (name == HeroEnum::Hashirama || name == HeroEnum::SageHashirama)
 	{

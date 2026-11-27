@@ -46,7 +46,7 @@ ns.CharactersLayout = {
 
     -- Page 5: EXTRA — Movie, Shinden & Mythical / Otsutsuki (6 + 18 '?')
     -- Row 1: Movie & Shinden (left) | Otsutsuki / Mythical (right)
-    'Toneri',       'Menma',        'ShindenSasuke', _None,         'Kaguya',       'Hagoromo',     'Ashura',       _None,
+    'Toneri',       'Menma',        'ShindenSasuke', 'NarutoHokage', 'Kaguya',       'Hagoromo',     'Ashura',       _None,
     -- Row 2: Empty '?' slots
     _None,          _None,          _None,          _None,          _None,          _None,          _None,          _None,
     -- Row 3: Empty '?' slots

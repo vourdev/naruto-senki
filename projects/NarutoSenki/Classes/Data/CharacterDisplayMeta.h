@@ -95,6 +95,8 @@ public:
 			{"Konan", "KONAN"},
 			{"Pain", "PAIN"},
 			{"ObitoZetsu", "UCHIHA OBITO"},
+			{"NarutoHokage", "UZUMAKI NARUTO"},
+			{"NarutoBaryon", "UZUMAKI NARUTO"},
 			{"Tobi", "TOBI"},
 			{"Kimimaro", "KIMIMARO"},
 			{"Fuu", "FUU"},

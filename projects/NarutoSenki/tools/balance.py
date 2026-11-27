@@ -44,7 +44,8 @@ HEROES = {
     "Toneri": "one_form", "HanJinchuriki": "one_form",
     "ObitoZetsu": "one_form",
     "Deidara": "one_form",
-    "Itachi": "one_form",                  # kit replaced by Itachi ET (2026-11-27)                 # kit replaced by Deidara ET (2026-11-27)              # replaced ObitoUnmask/ObitoRikudou (2026-11-27)
+    "Itachi": "one_form",
+    "NarutoHokage": "two_form_base", "NarutoBaryon": "two_form_final",   # NarutoHokage -> NarutoBaryon                  # kit replaced by Itachi ET (2026-11-27)                 # kit replaced by Deidara ET (2026-11-27)              # replaced ObitoUnmask/ObitoRikudou (2026-11-27)
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "MadaraUchiha": "two_form_base", "MadaraSixPaths": "two_form_final",

@@ -34,6 +34,7 @@
 #include "Shinobi/Sasuke.hpp"
 #include "Shinobi/ImmortalSasuke.hpp"
 #include "Shinobi/ShindenSasuke.hpp"
+#include "Shinobi/NarutoHokage.hpp"
 #include "Shinobi/Shikamaru.hpp"
 #include "Shinobi/Shino.hpp"
 #include "Shinobi/Suigetsu.hpp"
@@ -237,6 +238,8 @@ public:
 		is("Iruka")							ptr = new Iruka();
 		is("Darui")							ptr = new Darui();
 		is("Ao")							ptr = new Ao();
+		is("NarutoHokage")					ptr = new NarutoHokage();
+		is("NarutoBaryon")					ptr = new NarutoHokage(); // transform form of NarutoHokage: same class
 		is("ObitoZetsu")						ptr = new ObitoZetsu();
 		is("Mizuki")							ptr = new Mizuki();
 		is("Aoba")							ptr = new Aoba();

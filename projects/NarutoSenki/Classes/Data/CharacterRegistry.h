@@ -50,6 +50,8 @@ public:
 			return HeroEnum::SageHashirama;
 		if (currentName == HeroEnum::Danzo)
 			return HeroEnum::DanzoAwakened;
+		if (currentName == HeroEnum::NarutoHokage)
+			return HeroEnum::NarutoBaryon;
 		return nullptr;
 	}
 
@@ -76,6 +78,8 @@ public:
 			return HeroEnum::Hashirama;
 		if (name == HeroEnum::DanzoAwakened)
 			return HeroEnum::Danzo;
+		if (name == HeroEnum::NarutoBaryon)
+			return HeroEnum::NarutoHokage;
 		return name.c_str();
 	}
 
@@ -162,6 +166,8 @@ public:
 			{"Iruka", true},
 			{"Darui", true},
 			{"Ao", true},
+			{"NarutoHokage", true}, // Adult Naruto; ougi 2 ends with the Kurama transform into NarutoBaryon
+			{"NarutoBaryon", false},
 			{"ObitoZetsu", true}, // replaced ObitoUnmask/ObitoRikudou (package "Obito Under Zetsu Control")
 			{"Mizuki", true},
 			{"Aoba", true},
