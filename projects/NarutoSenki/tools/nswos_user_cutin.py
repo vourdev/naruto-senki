@@ -21,29 +21,51 @@ PROJECT_ROOT = TOOLS_DIR.parent
 OUT = PROJECT_ROOT / "Resources" / "OugisNSWOS"
 USER_HEROES = PROJECT_ROOT.parent.parent.parent / "raw_assets" / "branding" / "heroes"
 SIZE = (467, 360)
-EYES = (300.0, 135.0)   # eye centre in the official NSWOS CutIns
-SCALE = 1.6             # CutIn px per avatar px (official face width ~75 px)
+EYES = (268.0, 128.0)   # eye centre in the official NSWOS CutIns
+SCALE = 1.62             # CutIn px per avatar px (official face width ~75 px)
 
 
 def silhouette() -> Image.Image:
-    """Diagonal left edge from (30, 70) to (205, 360), everything right of it, soft edge."""
+    """Diagonal left edge from (25, 62) to (205, 360), everything right of it, soft edge."""
     m = Image.new("L", SIZE, 0)
-    ImageDraw.Draw(m).polygon([(30, 0), (467, 0), (467, 360), (205, 360), (30, 70)], fill=255)
+    ImageDraw.Draw(m).polygon([(25, 0), (467, 0), (467, 360), (205, 360), (25, 62)], fill=255)
     return m.filter(ImageFilter.GaussianBlur(1.2))
 
 
-def build(hero: str) -> Path:
-    faces = json.loads((TOOLS_DIR / "user_hero_faces.json").read_text(encoding="utf-8"))
-    ex, ey, s = faces[hero][:3]
-    art = Image.open(USER_HEROES / f"{hero}.png").convert("RGBA")
+def render_portrait(art: Image.Image, ex: float, ey: float, s: float, scale_mult: float = 1.0) -> Image.Image:
+    art = art.convert("RGBA")
     if art.getbbox():
         art = art.crop(art.getbbox())
-    k = SCALE / s
-    art = art.resize((max(1, round(art.width * k)), max(1, round(art.height * k))), Image.Resampling.LANCZOS)
+    w0, h0 = art.size
+    k = (SCALE * scale_mult) / s
+    top_y = EYES[1] - ey * k
+    bot_y = top_y + h0 * k
+    if bot_y < SIZE[1]:
+        shift = min(SIZE[1] - bot_y, max(0.0, 28.0 - top_y))
+        top_y += shift
+        bot_y = top_y + h0 * k
+    if bot_y < SIZE[1]:
+        anchor_y = max(4.0, top_y)
+        zoom = min(1.38, (SIZE[1] - anchor_y) / max(1.0, (bot_y - anchor_y)))
+        k *= zoom
+        top_y = anchor_y
+    rw, rh = max(1, round(w0 * k)), max(1, round(h0 * k))
+    resized = art.resize((rw, rh), Image.Resampling.LANCZOS)
+    px = round(EYES[0] - ex * k)
+    if px + rw > SIZE[0]:
+        px -= min(px + rw - SIZE[0], max(0, round(px + ex * k - 235)))
     layer = Image.new("RGBA", SIZE, (0, 0, 0, 0))
-    layer.paste(art, (round(EYES[0] - ex * k), round(EYES[1] - ey * k)), art)
+    layer.paste(resized, (px, round(top_y)), resized)
     alpha = Image.composite(layer.getchannel("A"), Image.new("L", SIZE, 0), silhouette())
     layer.putalpha(alpha)
+    return layer
+
+
+def build(hero: str, scale_mult: float = 1.0) -> Path:
+    faces = json.loads((TOOLS_DIR / "user_hero_faces.json").read_text(encoding="utf-8"))
+    ex, ey, s = faces[hero][:3]
+    art = Image.open(USER_HEROES / f"{hero}.png")
+    layer = render_portrait(art, ex, ey, s, scale_mult=scale_mult)
     dst = OUT / f"{hero}_CutIn.png"
     layer.save(dst, optimize=True)
     return dst

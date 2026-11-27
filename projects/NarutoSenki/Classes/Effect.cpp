@@ -108,16 +108,16 @@ bool Effect::init(const string &name, CharacterBase *attacker)
 		}
 		return false;
 	}
-	else if (name == "sharingan" || name == "sharingan2" || name == "sharingan3")
+	else if (name == "sharingan" || name == "sharingan2" || name == "sharingan3" || name == "sharingan4")
 	{
 		auto frame = getSpriteFrame(name);
 		if (frame)
 		{
 			initWithSpriteFrame(frame);
 			setPosition(Vec2(at->getPositionX() + (at->_isFlipped ? -32 : 32), at->getPositionY() + at->getContentSize().height));
-			auto rt = RotateBy::create(0.3f, 180, 180);
-			auto su = ScaleBy::create(0.2f, 1.6f);
-			runAction(newSequence(rt, su, CallFunc::create(std::bind(&Effect::removeEffect, this))));
+			auto rt = RotateBy::create(0.35f, 360.0f);
+			auto su = ScaleBy::create(0.35f, 1.5f);
+			runAction(newSequence(Spawn::createWithTwoActions(rt, su), CallFunc::create(std::bind(&Effect::removeEffect, this))));
 			return true;
 		}
 	}

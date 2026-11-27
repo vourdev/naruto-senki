@@ -115,6 +115,8 @@ private:
 		   });
 		on(Command::findTarget, [](CharacterBase *thiz)
 		   {
+			   thiz->_markPoint = Vec2(0, 0);
+			   thiz->_startPoint = Vec2(0, 0);
 			   if (thiz->notFindHero(0))
 			   {
 				   if (thiz->notFindFlog(0) ||
@@ -275,7 +277,6 @@ private:
 				   Vec2 targetPos(target->getPositionX(), target->_originY ? target->_originY : target->getPositionY());
 
 				   thiz->setSkillEffect("Hiraishin2");
-				   thiz->setSkillEffect("pscreen");
 				   target->setSkillEffect("Hiraishin2");
 
 				   thiz->_originY = 0;
@@ -304,7 +305,6 @@ private:
 				   Vec2 destPos(thiz->getPositionX() + dx, myPos.y);
 
 				   thiz->setSkillEffect("Hiraishin2");
-				   thiz->setSkillEffect("pscreen");
 
 				   thiz->_originY = 0;
 				   thiz->setPosition(destPos);

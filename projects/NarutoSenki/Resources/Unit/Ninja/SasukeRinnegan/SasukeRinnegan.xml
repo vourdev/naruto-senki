@@ -132,7 +132,6 @@
 			<e type="setSound">Audio/SasukeRinnegan/srg.mp3</e>
 			<f>SasukeRinnegan_G01_G01_Skill03_001</f>
 			<f>SasukeRinnegan_G01_G01_Skill03_002</f>
-			<e type="setSkillEffect">pscreen</e>
 			<e type="setSound">Audio/SasukeRinnegan/EffectPiuw.mp3</e>
 			<f>SasukeRinnegan_G01_G01_Skill03_003</f>
 			<e type="setCommand">findTarget</e>
@@ -146,7 +145,7 @@
 		<data>
 			<p type="attackType">cAttack</p>
 			<p type="attackValue">360</p>
-			<p type="attackRangeX">30</p>
+			<p type="attackRangeX">48</p>
 			<p type="attackRangeY">40</p>
 			<p type="cd">15</p>
 		</data>
@@ -161,6 +160,8 @@
 			<f>SasukeRinnegan_Skill01_07</f>
 			<f>SasukeRinnegan_Skill01_08</f>
 			<f>SasukeRinnegan_Skill01_09</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
 			<e type="setSound">Audio/SasukeRinnegan/Skill01_03_SHARINGANaura.ogg</e>
 			<e type="setAttackBox">c_hit</e>
 			<f>SasukeRinnegan_Skill01_10</f>

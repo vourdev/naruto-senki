@@ -176,6 +176,7 @@
 			<e type="setSound">Audio/ImmortalSasuke/ImmortalSasuke_skill3.ogg</e>
 			<f>ImmortalSasuke_Skill03_01</f>
 			<f>ImmortalSasuke_Skill03_02</f>
+			<e type="setSkillEffect">sharingan4</e>
 			<e type="setSound">Audio/Effect/srg2.ogg</e>
 			<f>ImmortalSasuke_Skill03_03</f>
 			<e type="setDelay">10</e>
