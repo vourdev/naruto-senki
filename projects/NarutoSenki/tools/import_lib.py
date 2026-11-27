@@ -336,6 +336,7 @@ class UnitSpec:
     max_actions: int | None = None
     stats_from: str | None = None
     append_events: list[tuple[str, str, str]] = field(default_factory=list)  # (action, type, value)
+    prefer_sheet: str | None = None   # among the unit's own sheets, those whose path contains this win
 
 
 class Importer:
@@ -376,6 +377,25 @@ class Importer:
                 for n, f in read_sheet(pl).items():
                     self._pack_frames.setdefault(n, f)
         return self._pack_frames
+
+    def unit_frames(self, u: UnitSpec) -> dict[str, FrameImg]:
+        """Frames of the sheets in the unit's own folder (the package folder its XML sits under).
+        Forms of one package often reuse frame names (Naruto_Idle_01 in both Hokage and Baryon):
+        each unit must take its own. --prefer-sheet orders same-named frames inside the unit."""
+        cache = self.__dict__.setdefault("_unit_frames", {})
+        if u.name in cache:
+            return cache[u.name]
+        rel = u.src_xml.resolve().relative_to(self.src.resolve()) if u.src_xml.is_absolute() else u.src_xml
+        top = self.src / rel.parts[0] if len(rel.parts) > 1 else self.src
+        sheets = [p for p in self.pack_sheets if top in p.parents]
+        if u.prefer_sheet:
+            sheets.sort(key=lambda p: u.prefer_sheet not in str(p.relative_to(self.src)))
+        frames: dict[str, FrameImg] = {}
+        for pl in sheets:
+            for n, f in read_sheet(pl).items():
+                frames.setdefault(n, f)
+        cache[u.name] = frames
+        return frames
 
     def resource_frame(self, name: str, hint_hero: str | None = None) -> FrameImg | None:
         owners = L.global_frame_owners(str(self.res)).get(name, set())
@@ -471,7 +491,7 @@ class Importer:
                     img = graft["frames"].get(name)
                     new = f"{u.name}_G{graft['slot']}_{name.split('_', 1)[-1]}"
                 else:
-                    img = self.pack_frames().get(name) or self.resource_frame(name)
+                    img = self.unit_frames(u).get(name) or self.pack_frames().get(name) or self.resource_frame(name)
                     new = self.rename_frame(u, name)
                 if img is None:
                     self.notes.append(f"{u.name}: frame '{name}' not found in package or Resources")
@@ -834,6 +854,9 @@ def main(args) -> int:
         for item in spec.split(","):
             dst, _, s = item.partition("=")
             by_name[name].slot_map[dst.strip()] = s.strip()
+    for v in getattr(args, "prefer_sheet", None) or []:
+        name, _, sub = v.partition("=")
+        by_name[name].prefer_sheet = sub
     for v in args.max_actions or []:
         name, _, n = v.partition(":")
         by_name[name].max_actions = int(n)

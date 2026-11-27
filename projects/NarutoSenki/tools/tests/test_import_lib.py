@@ -200,3 +200,29 @@ class SlotGraftTest(unittest.TestCase):
         out = imp._apply_slots(pkg, u, grafted)
         self.assertEqual([a.get("name") for a in out], ["Idle", "skill01", "skill11", "skill12"])
         self.assertEqual(out[3].find("p").text, "skill12")
+
+
+class UnitFrameScopeTest(unittest.TestCase):
+    """Two forms in one package reuse frame names (Naruto_Idle_01): each unit must take its own
+    folder's frames, and --prefer-sheet picks between same-named frames inside one unit."""
+
+    def _sheet(self, folder: Path, stem: str, w: int):
+        folder.mkdir(parents=True, exist_ok=True)
+        I.pack([I.FrameImg("Naruto_Idle_01", Image.new("RGBA", (w, 10), (255, 0, 0, 255)), w, 10, 0, 0)], folder, stem)
+
+    def test_frames_resolve_per_unit_folder_and_preference(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            pkg = tmp / "pkg"
+            self._sheet(pkg / "Hokage" / "Naruto", "Naruto", 11)
+            self._sheet(pkg / "Baryon" / "Naruto", "Naruto", 22)        # overlay effect, same name
+            self._sheet(pkg / "Baryon" / "Skills", "Naruto_Skill", 33)  # the real body frame
+            (pkg / "Hokage" / "Naruto" / "Naruto.xml").write_text("<unit/>")
+            (pkg / "Baryon" / "Naruto" / "Naruto.xml").write_text("<unit/>")
+            h = I.UnitSpec(pkg / "Hokage" / "Naruto" / "Naruto.xml", "NarutoHokage")
+            b = I.UnitSpec(pkg / "Baryon" / "Naruto" / "Naruto.xml", "NarutoBaryon", prefer_sheet="Skills")
+            imp = I.Importer(pkg, [h, b], res=tmp / "res")
+            self.assertEqual(imp.unit_frames(h)["Naruto_Idle_01"].img.width, 11)
+            self.assertEqual(imp.unit_frames(b)["Naruto_Idle_01"].img.width, 33)
+        finally:
+            shutil.rmtree(tmp)
