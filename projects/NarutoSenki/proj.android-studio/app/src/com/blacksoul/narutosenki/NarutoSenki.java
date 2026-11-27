@@ -15,6 +15,18 @@ public class NarutoSenki extends Cocos2dxActivity{
 	// Called from C++ (OnlineService) while a room is open or being searched.
 	private static WifiManager.MulticastLock sMulticastLock;
 
+	// Online Battle: DHCP gateway of the joined Wi-Fi (the hotspot phone when joining a hotspot;
+	// Android 11+ hotspots do not use x.x.x.1). 0 when unknown.
+	public static int getWifiGateway() {
+		try {
+			WifiManager wifi = (WifiManager) getContext().getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+			if (wifi == null || wifi.getDhcpInfo() == null) return 0;
+			return wifi.getDhcpInfo().gateway;
+		} catch (Exception e) {
+			return 0;
+		}
+	}
+
 	public static void setMulticastLock(boolean on) {
 		try {
 			if (on) {

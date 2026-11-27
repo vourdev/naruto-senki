@@ -17,6 +17,7 @@ bool ClientSession::join(const std::string &code, const std::string &name, doubl
 	DiscoveryOptions d;
 	d.port = opts.discoveryPort;
 	d.overrideTargets = opts.discoveryTargets;
+	d.gateways = opts.gateways;
 	d.timeout = opts.timeout;
 	_finder.start(_code, now, d);
 	_phase = Phase::Finding;

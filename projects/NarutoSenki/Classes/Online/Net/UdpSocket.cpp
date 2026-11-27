@@ -26,6 +26,28 @@ std::string NetAddr::str() const
 	return buf;
 }
 
+bool isPrivateIpv4(uint32_t ip)
+{
+	return (ip >> 24) == 10 || (ip >> 20) == ((172u << 4) | 1) || (ip >> 16) == ((192u << 8) | 168);
+}
+
+uint32_t pickLanAddress(const std::vector<IfaceInfo> &ifaces)
+{
+	auto wifiName = [](const std::string &n) {
+		for (const char *p : {"wlan", "swlan", "ap", "softap", "wl"})
+			if (n.compare(0, std::strlen(p), p) == 0)
+				return true;
+		return false;
+	};
+	for (const auto &i : ifaces)
+		if (isPrivateIpv4(i.ip) && wifiName(i.name))
+			return i.ip;
+	for (const auto &i : ifaces)
+		if (isPrivateIpv4(i.ip))
+			return i.ip;
+	return 0;
+}
+
 bool parseIpv4(const std::string &text, uint32_t &ip)
 {
 	in_addr a{};
@@ -134,6 +156,7 @@ std::vector<IfaceInfo> UdpSocket::interfaces()
 				continue;
 			IfaceInfo info;
 			info.ip = ip;
+			info.name = reqs[i].ifr_name;
 			info.netmask = ntohl(reinterpret_cast<sockaddr_in *>(&req.ifr_netmask)->sin_addr.s_addr);
 			out.push_back(info);
 		}
@@ -149,6 +172,7 @@ std::vector<IfaceInfo> UdpSocket::interfaces()
 			(i->ifa_flags & IFF_LOOPBACK) || !i->ifa_netmask)
 			continue;
 		IfaceInfo info;
+		info.name = i->ifa_name ? i->ifa_name : "";
 		info.ip = ntohl(reinterpret_cast<sockaddr_in *>(i->ifa_addr)->sin_addr.s_addr);
 		info.netmask = ntohl(reinterpret_cast<sockaddr_in *>(i->ifa_netmask)->sin_addr.s_addr);
 		out.push_back(info);

@@ -20,7 +20,13 @@ struct IfaceInfo
 {
 	uint32_t ip = 0;
 	uint32_t netmask = 0;
+	std::string name;
 };
+
+// RFC1918 private ranges (10/8, 172.16/12, 192.168/16): Wi-Fi and hotspot LANs, never cellular
+bool isPrivateIpv4(uint32_t ip);
+// address to show to other players: private Wi-Fi/hotspot interface first, 0 when none
+uint32_t pickLanAddress(const std::vector<IfaceInfo> &ifaces);
 
 constexpr uint32_t ipv4(uint8_t a, uint8_t b, uint8_t c, uint8_t d)
 {

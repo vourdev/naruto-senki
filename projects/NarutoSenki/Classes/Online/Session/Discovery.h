@@ -11,7 +11,12 @@
 
 namespace online
 {
-std::vector<NetAddr> discoveryTargets(const std::vector<IfaceInfo> &ifaces, uint16_t port);
+// limited broadcast + for each private (Wi-Fi/hotspot) interface: its subnet broadcast, the
+// real DHCP gateways (hotspot phone) and the x.x.x.1 guess. Cellular interfaces are skipped.
+std::vector<NetAddr> discoveryTargets(const std::vector<IfaceInfo> &ifaces, uint16_t port,
+									  const std::vector<uint32_t> &gateways = {});
+// every other host of the /24 around each private interface (last resort when broadcasts are dropped)
+std::vector<NetAddr> sweepTargets(const std::vector<IfaceInfo> &ifaces, uint16_t port);
 
 class BeaconResponder
 {
@@ -30,6 +35,9 @@ struct DiscoveryOptions
 {
 	uint16_t port = kDiscoveryPort;
 	std::vector<NetAddr> overrideTargets; // tests / manual IP; empty = discoveryTargets()
+	std::vector<NetAddr> sweepTargets;	  // tests; empty = sweepTargets() unless overrideTargets is set
+	std::vector<uint32_t> gateways;		  // DHCP gateway(s) of the Wi-Fi the phone is on
+	double sweepAfter = 1.5;			  // seconds of quick probes before the /24 sweep joins in
 	double timeout = 5.0;
 	double probeInterval = 0.5;
 };
@@ -57,6 +65,7 @@ private:
 	UdpSocket _socket;
 	DiscoveryOptions _opts;
 	std::vector<NetAddr> _targets;
+	std::vector<NetAddr> _sweep;
 	std::string _code;
 	State _state = Idle;
 	double _started = 0;

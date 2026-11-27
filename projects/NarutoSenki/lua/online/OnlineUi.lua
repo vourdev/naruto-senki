@@ -1,24 +1,12 @@
 --
--- Online Battle: shared look of the online screens (NSWOS menu background, title, back leaf,
--- buttons, text, edit boxes). Only lua/online uses it; offline screens are untouched.
+-- Online Battle: shared NSWOS look (menu background, clouds/fog, ornate header plaque,
+-- cards, padded edit boxes, buttons, typography). Only lua/online uses it.
 --
 OnlineUi = {}
 
 local u = nswos.u
 
-OnlineUi.MAP_NAMES = {
-    [0] = 'Random Stage', [1] = 'Hidden Leaf Forest', [2] = 'Forest of Quiet Movement',
-    [3] = 'Moonlight Forest', [4] = 'Sunagakure Desert', [5] = 'Great Stone Crags',
-    [6] = 'Training Field', [7] = 'Cracked Earth Battlefield', [8] = 'Wasteland Frontier',
-    [9] = 'Dark Night Forest', [10] = 'Valley of the End', [11] = 'Blazing Magma Roots',
-    [12] = 'Mist Battlefield', [13] = 'Crimson Magma Cave', [14] = 'Hidden Rain Falls',
-    [15] = 'Sacred God Tree Roots', [16] = 'Ruined Konoha Gate', [17] = 'Cave Above the Forest of Quiet',
-    [18] = 'Shattered War Zone', [19] = 'Destroyed Konoha Street', [20] = 'Sunny Konoha Road',
-    [21] = 'Land of Iron Snowfield', [22] = 'Bridge Over Mist', [23] = 'Twilight Forest Hill',
-    [24] = 'Stormy Battlefield', [25] = 'Tsukuyomi Crimson Shrine', [26] = 'Infinite Tsukuyomi Desert',
-    [27] = 'Volcanic Wasteland', [28] = 'Moonlit Ruins', [29] = 'Ruined Stone Courtyard',
-    [30] = 'Kaguya Ice Dimension',
-}
+OnlineUi.MAP_NAMES = NswosStageSelect.MAP_NAMES
 OnlineUi.MAX_MAP = 30
 
 -- GameMode values used online (Classes/Online/Session/Lobby.h)
@@ -41,6 +29,10 @@ function OnlineUi.rejectText(reason)
     return 'Could not join the room.'
 end
 
+function OnlineUi.formatMapName(mapId)
+    return NswosStageSelect.formatName(mapId)
+end
+
 function OnlineUi.label(text, height, color, font)
     font = font or nswos.FONT
     local l = CCLabelBMFont:create(text, font)
@@ -55,15 +47,35 @@ function OnlineUi.newScene(layer)
     return scene
 end
 
--- background, fog, title and the back leaf (top-left)
+--- Decorative NSWOS panel / bar stretched cleanly to design size `(w, h)`
+function OnlineUi.panel(key, w, h)
+    local sp = display.newSprite(nswos.path(key))
+    local sz = sp:getContentSize()
+    if sz.width > 0 and sz.height > 0 then
+        sp:setScaleX(w / sz.width)
+        sp:setScaleY(h / sz.height)
+    end
+    return sp
+end
+
+-- background, fog, ornate header plaque + underline, and the back leaf (top-left)
 function OnlineUi.chrome(layer, title, onBack)
     layer:addChild(nswos.cover('menu/menu_bg'), -5)
     nswos.addFogs(layer, -4, -3)
-    local shade = CCLayerColor:create(ccc4(0, 0, 0, 110))
+    local shade = CCLayerColor:create(ccc4(0, 0, 0, 85))
     layer:addChild(shade, -2)
-    local t = OnlineUi.label(title, nswos.TYPE.title * 1.25, nswos.COLORS.gold, nswos.FONT_SERIF)
-    t:setPosition(display.cx, display.height - u(30))
+
+    local line = nswos.sprite('select/line', 0.465, display.cx, display.height - u(43))
+    layer:addChild(line, 4)
+
+    local plaque = OnlineUi.panel('record/stat_bg', u(240), u(30))
+    plaque:setPosition(display.cx, display.height - u(25))
+    layer:addChild(plaque, 4)
+
+    local t = OnlineUi.label(title, nswos.TYPE.heading * 1.12, nswos.COLORS.gold, nswos.FONT_SERIF)
+    t:setPosition(display.cx, display.height - u(25))
     layer:addChild(t, 5)
+
     if onBack then
         local back = ui.newMenu({nswos.imageItem('menu/back_btn', 0.12, function()
             nswos.playUiSfx('cancel')
@@ -75,35 +87,74 @@ function OnlineUi.chrome(layer, title, onBack)
     return t
 end
 
-function OnlineUi.button(caption, width, listener, variant)
+function OnlineUi.button(caption, width, listener, variant, height)
     return nswos.makeButton({caption = caption, variant = variant or 'primary', width = width or 150,
-                             height = 30, listener = listener})
+                             height = height or 30, listener = listener})
 end
 
--- single-line edit box: the NSWOS secondary plate is drawn behind a transparent CCEditBox that is
--- inset from the plate's gold caps, so the text never touches the frame. Built directly: the
--- framework's ui.newEditBox calls addEditBoxEventListener, which this 2.2 binding does not have.
--- Returns a node holding both; node.box is the CCEditBox.
-function OnlineUi.editBox(width, placeholder, maxLen, onDone)
-    local node = display.newNode()
-    local plate = display.newSprite(nswos.path('buttons/secondary'))
-    local psz = plate:getContentSize()
-    plate:setScaleX(width / psz.width)
-    plate:setScaleY(30 / psz.height)
-    node:addChild(plate)
-    local clear = display.newScale9Sprite(nswos.path('buttons/secondary'))
-    clear:setOpacity(0)
-    local box = CCEditBox:create(CCSize(width - 44, 24), clear)
+--- Illustrated tall NSWOS mode card with crisp brush caption in the dark footer strip
+function OnlineUi.makeCard(key, caption, nswosScale, listener)
+    local sc = nswosScale or 0.33
+    local function buildFace(selected)
+        local sp = nswos.sprite(key, sc)
+        if selected then sp:setColor(ccc3(205, 190, 175)) end
+        local sz = sp:getContentSize()
+        local lbl = CCLabelBMFont:create(caption, nswos.FONT)
+        local lw = math.max(1, lbl:getContentSize().width)
+        local targetScale = math.min(nswos.textScale(nswos.FONT, 13.5), (sz.width * 0.70) / lw)
+        -- Undo sprite scale on child so caption renders at clean crisp design scale
+        local inv = 1 / sp:getScale()
+        lbl:setScale(targetScale * inv)
+        lbl:setColor(selected and nswos.COLORS.gold or ccc3(250, 245, 232))
+        lbl:setPosition(sz.width * 0.5, sz.height * 0.10)
+        sp:addChild(lbl, 2)
+        return sp
+    end
+    local normal, pressed = buildFace(false), buildFace(true)
+    local item = CCMenuItemSprite:create(normal, pressed)
+    -- CCMenuItemSprite resets child anchors to (0,0); restore (0.5,0.5) before centering
+    local dispW = normal:getContentSize().width * normal:getScaleX()
+    local dispH = normal:getContentSize().height * normal:getScaleY()
+    item:setContentSize(CCSize(dispW, dispH))
+    normal:setAnchorPoint(CCPoint(0.5, 0.5))
+    pressed:setAnchorPoint(CCPoint(0.5, 0.5))
+    normal:setPosition(dispW / 2, dispH / 2)
+    pressed:setPosition(dispW / 2, dispH / 2)
+    item:registerScriptTapHandler(function()
+        nswos.playUiSfx('click')
+        if listener then listener() end
+    end)
+    return item
+end
+
+--- Padded edit box centered inside a wider ornate `buttons/secondary` plate so text
+-- never overlaps the pointed gold bevel tips on the left/right edges.
+function OnlineUi.addEditBox(parent, z, x, y, innerWidth, placeholder, maxLen, onDone)
+    local frame = OnlineUi.panel('buttons/secondary', innerWidth + 36, 32)
+    frame:setPosition(x, y)
+    parent:addChild(frame, z)
+
+    local plate = display.newScale9Sprite(nswos.path('online/input_inset'))
+    local box = CCEditBox:create(CCSize(innerWidth, 24), plate)
     box:registerScriptEditBoxHandler(function(event)
         if (event == 'ended' or event == 'return') and onDone then onDone(box:getText(), box) end
     end)
-    box:setFontSize(14)
     box:setPlaceHolder(placeholder)
     box:setMaxLength(maxLen)
     box:setFontColor(ccc3(250, 245, 230))
-    box:setPlaceholderFontColor(ccc3(130, 125, 115))
+    box:setPlaceholderFontColor(ccc3(170, 165, 150))
     box:setReturnType(kKeyboardReturnTypeDone)
-    node:addChild(box, 1)
-    node.box = box
-    return node
+    box:setPosition(x, y)
+    parent:addChild(box, z + 1)
+
+    return {
+        frame = frame,
+        box = box,
+        getText = function() return box:getText() end,
+        setText = function(t) box:setText(t) end,
+        setVisible = function(v)
+            frame:setVisible(v)
+            box:setVisible(v)
+        end,
+    }
 end
