@@ -36,6 +36,18 @@ LOCAL_SRC_FILES := narutosenki/main.cpp \
 		../../../Classes/UI/HasSlainTemplate.cpp \
 		../../../Classes/UI/OugisCutInTemplate.cpp \
 		../../../Classes/UI/TrainingInspectorLayer.cpp \
+		../../../Classes/Online/Core/Log.cpp \
+		../../../Classes/Online/Proto/Wire.cpp \
+		../../../Classes/Online/Proto/Messages.cpp \
+		../../../Classes/Online/Net/UdpSocket.cpp \
+		../../../Classes/Online/Net/ReliableChannel.cpp \
+		../../../Classes/Online/Session/RoomCode.cpp \
+		../../../Classes/Online/Session/Discovery.cpp \
+		../../../Classes/Online/Session/Lobby.cpp \
+		../../../Classes/Online/Session/HostSession.cpp \
+		../../../Classes/Online/Session/ClientSession.cpp \
+		../../../Classes/Online/OnlineService.cpp \
+		../../../Classes/Online/OnlineBindings.cpp \
         ../../../../../external/sqlite3/src/sqlite3.c \
 
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/../../../Classes \

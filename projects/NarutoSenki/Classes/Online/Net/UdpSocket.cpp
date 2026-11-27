@@ -6,7 +6,11 @@
 #include <cerrno>
 #include <cstring>
 #include <fcntl.h>
+#if defined(__ANDROID__)
+#include <sys/ioctl.h>
+#else
 #include <ifaddrs.h>
+#endif
 #include <net/if.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
@@ -106,6 +110,36 @@ int UdpSocket::recvFrom(NetAddr &from, uint8_t *buf, size_t cap)
 std::vector<IfaceInfo> UdpSocket::interfaces()
 {
 	std::vector<IfaceInfo> out;
+#if defined(__ANDROID__)
+	// getifaddrs needs API 24 (minSdk is 21): enumerate with SIOCGIFCONF instead
+	const int fd = ::socket(AF_INET, SOCK_DGRAM, 0);
+	if (fd < 0)
+		return out;
+	ifreq reqs[16];
+	ifconf conf{};
+	conf.ifc_len = sizeof(reqs);
+	conf.ifc_req = reqs;
+	if (ioctl(fd, SIOCGIFCONF, &conf) == 0)
+	{
+		const int count = conf.ifc_len / int(sizeof(ifreq));
+		for (int i = 0; i < count; ++i)
+		{
+			ifreq req = reqs[i];
+			if (req.ifr_addr.sa_family != AF_INET)
+				continue;
+			const uint32_t ip = ntohl(reinterpret_cast<sockaddr_in *>(&req.ifr_addr)->sin_addr.s_addr);
+			if (ioctl(fd, SIOCGIFFLAGS, &req) != 0 || !(req.ifr_flags & IFF_UP) || (req.ifr_flags & IFF_LOOPBACK))
+				continue;
+			if (ioctl(fd, SIOCGIFNETMASK, &req) != 0)
+				continue;
+			IfaceInfo info;
+			info.ip = ip;
+			info.netmask = ntohl(reinterpret_cast<sockaddr_in *>(&req.ifr_netmask)->sin_addr.s_addr);
+			out.push_back(info);
+		}
+	}
+	::close(fd);
+#else
 	ifaddrs *list = nullptr;
 	if (getifaddrs(&list) != 0)
 		return out;
@@ -120,6 +154,7 @@ std::vector<IfaceInfo> UdpSocket::interfaces()
 		out.push_back(info);
 	}
 	freeifaddrs(list);
+#endif
 	return out;
 }
 } // namespace online

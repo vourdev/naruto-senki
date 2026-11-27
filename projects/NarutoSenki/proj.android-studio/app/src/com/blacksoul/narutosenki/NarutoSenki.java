@@ -1,6 +1,7 @@
 package com.blacksoul.narutosenki;
 
 import android.content.Context;
+import android.net.wifi.WifiManager;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
@@ -10,6 +11,28 @@ import org.cocos2dx.lib.Cocos2dxActivity;
 import org.cocos2dx.lib.Cocos2dxGLSurfaceView;
 
 public class NarutoSenki extends Cocos2dxActivity{
+	// Online Battle: Android drops broadcast/multicast UDP unless a MulticastLock is held.
+	// Called from C++ (OnlineService) while a room is open or being searched.
+	private static WifiManager.MulticastLock sMulticastLock;
+
+	public static void setMulticastLock(boolean on) {
+		try {
+			if (on) {
+				if (sMulticastLock == null) {
+					WifiManager wifi = (WifiManager) getContext().getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+					if (wifi == null) return;
+					sMulticastLock = wifi.createMulticastLock("narsen_online");
+					sMulticastLock.setReferenceCounted(false);
+				}
+				sMulticastLock.acquire();
+			} else if (sMulticastLock != null && sMulticastLock.isHeld()) {
+				sMulticastLock.release();
+			}
+		} catch (Exception e) {
+			android.util.Log.w("NARSEN_NET", "multicast lock: " + e);
+		}
+	}
+
 	protected void onCreate(Bundle savedInstanceState){
 		// Fullscreen edge to edge: draw under the camera cutout too (no black bar on its side)
 		if (android.os.Build.VERSION.SDK_INT >= 28) {
