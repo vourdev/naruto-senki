@@ -330,6 +330,14 @@ public:
 
 	virtual void		changeAction();
 	void				changeAction2();
+	// Minato forms that throw the Flying Thunder God kunai (HiraishinKunai): skill02 switches to the
+	// teleport strike (skillSPC2Array) when the kunai lands. Every form sharing the Minato class
+	// must be listed, or the throw repeats forever (MinatoHokage, 2026-11-27).
+	bool				isHiraishinUser()
+	{
+		return getName() == HeroEnum::Minato || getName() == HeroEnum::MinatoHokage ||
+			   getName() == HeroEnum::HokageMinato;
+	}
 	void				changeGroup();
 private:
 	template <typename T>

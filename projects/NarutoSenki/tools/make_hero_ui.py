@@ -27,6 +27,9 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 REPO_RESOURCES_DEFAULT = Path(__file__).resolve().parent.parent / "Resources"
 SELECT_MASK_REF_REL = Path("Select/YugitoEdo_select.png")
+# --face-width-from-box: size the face from the face box instead of the skin width at the cheeks
+# (faces only partly skin-coloured, e.g. Obito under Zetsu control, would be over-zoomed)
+FACE_WIDTH_FROM_BOX = False
 
 SPEC_SIZES = {
     "select": (35, 65),
@@ -866,6 +869,8 @@ def _face_metrics(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Tu
     eye_y = (fy0 + fy1) * 0.5 - fsize * 0.16
     face_w = fsize / 1.15
 
+    if FACE_WIDTH_FROM_BOX:
+        return fcx, eye_y, face_w
     arr = np.asarray(tight.convert("RGBA"))
     h, w = arr.shape[:2]
     ya, yb = int(max(0, eye_y)), int(min(h, eye_y + fsize * 0.30))
@@ -1509,6 +1514,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="Face box override x,y,w,h for the --record image (same format as --face)",
     )
     p.add_argument("--no-font", action="store_true", help="Skip generating Select/<Hero>_font.png")
+    p.add_argument("--face-width-from-box", action="store_true",
+                   help="Size the face from --face/detected box, not the skin width (half-skin faces)")
     p.add_argument(
         "--preview",
         type=Path,
@@ -1521,6 +1528,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Optional[Iterable[str]] = None) -> int:
     """CLI entrypoint."""
     args = build_parser().parse_args(list(argv) if argv is not None else None)
+    global FACE_WIDTH_FROM_BOX
+    FACE_WIDTH_FROM_BOX = args.face_width_from_box
     mask_ref = REPO_RESOURCES_DEFAULT / SELECT_MASK_REF_REL
     if not mask_ref.is_file():
         mask_ref = None

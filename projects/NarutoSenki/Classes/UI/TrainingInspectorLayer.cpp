@@ -608,7 +608,7 @@ void TrainingInspectorLayer::onMaxLvClicked(Ref *sender)
 		{
 			auto frame = getSpriteFrame("hp_bottom6.png");
 			if (frame)
-				target->_hpBar->getHPBottom()->setDisplayFrame(frame);
+				target->_hpBar->setBottomFrame(frame);
 		}
 		updateTargetUI();
 	}

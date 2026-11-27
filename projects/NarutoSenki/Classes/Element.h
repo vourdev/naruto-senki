@@ -25,7 +25,7 @@ public:
 
 	// Key used by CharacterBase::setMon to pick the spawn/positioning behaviour.
 	// Defaults to the XML file name; an imported Mon renamed into a hero namespace
-	// (ObitoRikudouTuji) declares the original one in its Idle data:
+	// (e.g. <Hero>Tuji) declares the original one in its Idle data:
 	//   <p type="behaviour">Tuji</p>     or   <p type="behaviour">Effect</p>
 	const string &getBehaviour() const { return _behaviour; }
 	static string peekBehaviour(const string &monFile);

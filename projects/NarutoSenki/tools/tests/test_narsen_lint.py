@@ -150,6 +150,14 @@ class FrameTest(LintFixture):
         write_sheet(d / "Edge.plist", frames)
         self.assertIn("frame-bounds", self.lint("Edge")[0])
 
+    def test_co_resident_frame_collision_is_caught(self):
+        from unittest import mock
+        self.make_hero("Base", frames=[f"Base_{n}_01" for n in L.HERO_ACTION_NAMES] + ["Shared_Idle_01"])
+        self.make_hero("Form", frames=[f"Form_{n}_01" for n in L.HERO_ACTION_NAMES] + ["Shared_Idle_01"])
+        with mock.patch.dict(L.PRELOAD_EXTRAS, {"Base": [("char", "Form")]}):
+            self.assertIn("frame-collision", self.lint("Base")[0])
+            self.assertIn("frame-collision", self.lint("Form")[0])
+
 
 class EntityTest(LintFixture):
     def test_missing_mon_xml(self):

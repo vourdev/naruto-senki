@@ -1,75 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <unit>
-
 	<action name="Idle">
 		<data>
 			<p type="attackType">KakashiFlog</p>
 			<p type="attackValue">10000</p>
 			<p type="attackRangeX">33</p>
-			<p type="attackRangeY">40</p>
+			<p type="attackRangeY">68</p>
 			<p type="cd">160</p>
 		</data>
 		<frame>
 			<f>KakashiFlog_Idle_01</f>
-			<f>KakashiFlog_Walk_01</f>
 		</frame>
 	</action>
-
 	<action name="Walk">
 		<frame>
 			<f>KakashiFlog_Walk_01</f>
 			<f>KakashiFlog_Walk_02</f>
-			<e type="setDelay">10</e>
 			<f>KakashiFlog_Walk_03</f>
-			<e type="setDelay">10</e>
 		</frame>
 	</action>
-
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
-			<f>KakashiFlog_KnockDown_01</f>
-
+			<f>KakashiFlog_Hurt_01</f>
 		</frame>
 	</action>
-
 	<action name="AirHurt">
 		<frame>
 			<f>KakashiFlog_KnockDown_01</f>
 		</frame>
 	</action>
-
 	<action name="KnockDown">
 		<frame>
 			<f>KakashiFlog_KnockDown_01</f>
 			<f>KakashiFlog_KnockDown_02</f>
 			<f>KakashiFlog_KnockDown_03</f>
-			<e type="setDelay">10</e>
-			<f>KakashiFlog_KnockDown_04</f>
 			<e type="setDelay">60</e>
-			<f>KakashiFlog_Idle_01</f>
-
 		</frame>
 	</action>
-
 	<action name="Float">
 		<frame>
-			<f>KakashiFlog_Float_01</f>
-			<e type="setDelay">10</e>
 			<f>KakashiFlog_KnockDown_02</f>
-			<e type="setDelay">20</e>
+			<e type="setDelay">10</e>
 		</frame>
 	</action>
-
 	<action name="Dead">
 		<frame>
 			<f>KakashiFlog_KnockDown_01</f>
 			<f>KakashiFlog_KnockDown_02</f>
 			<f>KakashiFlog_KnockDown_03</f>
-			<f>KakashiFlog_KnockDown_04</f>
 		</frame>
 	</action>
-
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
@@ -79,16 +60,28 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
+			<e type="setDelay">-1.5</e>
 			<f>KakashiFlog_NAttack_01</f>
-			<e type="setDelay">10</e>
+			<e type="setDelay">-1.5</e>
 			<f>KakashiFlog_NAttack_02</f>
-			<e type="setDelay">10</e>
+			<e type="setDelay">-1.5</e>
 			<f>KakashiFlog_NAttack_03</f>
+			<e type="setDelay">20</e>
 			<f>KakashiFlog_NAttack_04</f>
+			<e type="setDelay">-1.5</e>
+			<f>KakashiFlog_NAttack_05</f>
+			<e type="setDelay">-1.5</e>
+			<f>KakashiFlog_NAttack_06</f>
 			<e type="setAttackBox">n_hit</e>
-			<e type="setDelay">10</e>
+			<e type="setDelay">20</e>
+			<f>KakashiFlog_NAttack_04</f>
+			<e type="setDelay">-1.5</e>
+			<f>KakashiFlog_NAttack_07</f>
+			<e type="setDelay">-1.5</e>
+			<f>KakashiFlog_NAttack_08</f>
+			<e type="setDelay">-1.5</e>
+			<f>KakashiFlog_NAttack_09</f>
+			<e type="setDelay">20</e>
 		</frame>
 	</action>
-
-
 </unit>

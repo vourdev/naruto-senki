@@ -79,7 +79,6 @@ public:
 			_hpBar = HPBar::create("hp_bar_r.png");
 		else
 			_hpBar = HPBar::create("hp_bar.png");
-		_hpBar->getHPBAR()->setPosition(Vec2(1, 1));
 		_hpBar->setPositionY(getHeight());
 		_hpBar->setDelegate(this);
 		addChild(_hpBar);

@@ -336,6 +336,7 @@ class UnitSpec:
     max_actions: int | None = None
     stats_from: str | None = None
     append_events: list[tuple[str, str, str]] = field(default_factory=list)  # (action, type, value)
+    prefer_sheet: str | None = None   # among the unit's own sheets, those whose path contains this win
 
 
 class Importer:
@@ -364,8 +365,13 @@ class Importer:
     def _defs(self, names) -> dict[str, Path]:
         out = {}
         for p in self.src.rglob("*.xml"):
-            if any(part.lower() in names for part in p.relative_to(self.src).parts[:-1]):
-                out[p.stem] = p
+            parts = p.relative_to(self.src).parts[:-1]
+            idx = next((i for i, part in enumerate(parts) if part.lower() in names), None)
+            if idx is not None:
+                sub = parts[idx + 1:]
+                if sub:
+                    out["/".join((*sub, p.stem))] = p
+                out.setdefault(p.stem, p)
         return out
 
     # -- frames
@@ -376,6 +382,25 @@ class Importer:
                 for n, f in read_sheet(pl).items():
                     self._pack_frames.setdefault(n, f)
         return self._pack_frames
+
+    def unit_frames(self, u: UnitSpec) -> dict[str, FrameImg]:
+        """Frames of the sheets in the unit's own folder (the package folder its XML sits under).
+        Forms of one package often reuse frame names (Naruto_Idle_01 in both Hokage and Baryon):
+        each unit must take its own. --prefer-sheet orders same-named frames inside the unit."""
+        cache = self.__dict__.setdefault("_unit_frames", {})
+        if u.name in cache:
+            return cache[u.name]
+        rel = u.src_xml.resolve().relative_to(self.src.resolve()) if u.src_xml.is_absolute() else u.src_xml
+        top = self.src / rel.parts[0] if len(rel.parts) > 1 else self.src
+        sheets = [p for p in self.pack_sheets if top in p.parents]
+        if u.prefer_sheet:
+            sheets.sort(key=lambda p: u.prefer_sheet not in str(p.relative_to(self.src)))
+        frames: dict[str, FrameImg] = {}
+        for pl in sheets:
+            for n, f in read_sheet(pl).items():
+                frames.setdefault(n, f)
+        cache[u.name] = frames
+        return frames
 
     def resource_frame(self, name: str, hint_hero: str | None = None) -> FrameImg | None:
         owners = L.global_frame_owners(str(self.res)).get(name, set())
@@ -394,6 +419,8 @@ class Importer:
         return None
 
     def rename_frame(self, unit: UnitSpec, name: str) -> str:
+        if unit.stem and name.startswith(unit.stem + "_"):
+            return unit.name + name[len(unit.stem):]
         for stem, new in self.stem_map.items():
             if name.startswith(stem + "_"):
                 return new + name[len(stem):]
@@ -471,7 +498,7 @@ class Importer:
                     img = graft["frames"].get(name)
                     new = f"{u.name}_G{graft['slot']}_{name.split('_', 1)[-1]}"
                 else:
-                    img = self.pack_frames().get(name) or self.resource_frame(name)
+                    img = self.unit_frames(u).get(name) or self.pack_frames().get(name) or self.resource_frame(name)
                     new = self.rename_frame(u, name)
                 if img is None:
                     self.notes.append(f"{u.name}: frame '{name}' not found in package or Resources")
@@ -577,6 +604,17 @@ class Importer:
                 src_a.set("name", name)
                 new_root.append(src_a)
                 self.notes.append(f"{u.name} {name}: <- source {spec}")
+        # grafts into slots the package does not have (e.g. a hero's skill11/skill12), in slot order
+        present = {a.get("name") for a in new_root}
+        missing = [n for n, spec in u.slot_map.items() if n not in present and spec.startswith("@")]
+        for name in sorted(missing, key=lambda n: (not n.startswith("skill"), n)):
+            import copy
+            g = grafted[(u.name, name)]
+            ga = copy.deepcopy(g["action"])
+            ga.set("name", name)
+            self._graft_of[id(ga)] = g
+            new_root.append(ga)
+            self.notes.append(f"{u.name} {name}: grafted {u.slot_map[name]} (slot not in package)")
         return new_root
 
     def _append_event(self, root, act_name, etype, value):
@@ -652,10 +690,12 @@ class Importer:
     def _entity(self, tx, u, folder, name, defs, want, fix_audio=None) -> str | None:
         if not name:
             return None
-        src = defs.get(name)
+        norm_name = name.replace("\\", "/").strip()
+        leaf = Path(norm_name).stem
+        src = defs.get(norm_name) or defs.get(leaf)
         if src is None:
             # existing engine entity: fine if all its frames are already reachable globally
-            res_xml = self.res / "Unit" / folder / f"{name}.xml"
+            res_xml = self.res / "Unit" / folder / f"{norm_name}.xml"
             if not res_xml.exists():
                 self.notes.append(f"{u.name}: {folder} '{name}' not in package nor Resources")
                 return None
@@ -667,7 +707,7 @@ class Importer:
             src_root = root
         else:
             src_root = parse_unit(src)
-        new = name if name.startswith(u.name) else f"{u.name}{name}"
+        new = leaf if leaf.startswith(u.name) else f"{u.name}{leaf}"
         dst = self.res / "Unit" / folder / f"{new}.xml"
         if dst in tx.created or (dst.exists() and dst.resolve() in tx.saved):
             return new
@@ -680,16 +720,29 @@ class Importer:
             f.text = want(strip_png(f.text or ""))
         if fix_audio:
             fix_audio(root)
+        # Mons / Projectiles this entity spawns belong to the hero's closure too (AGENTS §12 #3)
+        self._entity_stack = getattr(self, "_entity_stack", set())
+        self._entity_stack.add((folder, norm_name))
+        for e in events_of(root, "setMon", "setDMon", "setTrap", "setBullet"):
+            sub_name = (e.text or "").strip().replace("\\", "/")
+            sub_folder = "Projectile" if e.get("type") == "setBullet" else "Mon"
+            if (sub_folder, sub_name) in self._entity_stack:
+                continue
+            sub_defs = self.bullet_defs if sub_folder == "Projectile" else self.mon_defs
+            sub_new = self._entity(tx, u, sub_folder, sub_name, sub_defs, want, fix_audio)
+            if sub_new:
+                e.text = sub_new
+        self._entity_stack.discard((folder, norm_name))
         idle = list(root)[0].find("data") if len(root) else None
         if idle is not None and len(idle) and idle[0].get("type") == "attackType":
             idle[0].text = new
-        if idle is not None and new != name and folder == "Mon":
+        if idle is not None and new != leaf and folder == "Mon":
             # keep the spawn/positioning behaviour CharacterBase::setMon keys on the original name
             if not any(p.get("type") == "behaviour" for p in idle):
-                beh = name if name in L.setmon_behaviours() else "Effect"
+                beh = leaf if leaf in L.setmon_behaviours() else "Effect"
                 ET.SubElement(idle, "p", {"type": "behaviour"}).text = beh
                 self.notes.append(f"{folder}/{new}: behaviour={beh}"
-                                  + ("" if beh == name else " (no engine behaviour for this name; one-shot effect)"))
+                                  + ("" if beh == leaf else " (no engine behaviour for this name; one-shot effect)"))
         tx.touch(dst)
         write_xml(root, dst)
         log(f"{u.name}: {folder}/{name} -> {folder}/{new}")
@@ -810,6 +863,9 @@ def main(args) -> int:
         for item in spec.split(","):
             dst, _, s = item.partition("=")
             by_name[name].slot_map[dst.strip()] = s.strip()
+    for v in getattr(args, "prefer_sheet", None) or []:
+        name, _, sub = v.partition("=")
+        by_name[name].prefer_sheet = sub
     for v in args.max_actions or []:
         name, _, n = v.partition(":")
         by_name[name].max_actions = int(n)

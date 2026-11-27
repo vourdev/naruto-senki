@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">DeidaraTanahLiatPeledak</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Deidara_Patung_001</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Deidara_Patung_002</f>
+			<e type="setMove">10</e>
+			<f>Deidara_Patung_003</f>
+			<e type="setSound">Audio/Deidara/Walk.ogg</e>
+			<e type="setMove">10</e>
+			<f>Deidara_Patung_004</f>
+			<e type="setMove">10</e>
+			<f>Deidara_Patung_005</f>
+			<e type="setSound">Audio/Deidara/Walk.ogg</e>
+			<e type="setMove">10</e>
+			<f>Deidara_Patung_006</f>
+			<e type="setMove">10</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">125</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Deidara_Patung_002</f>
+			<e type="setChargeB">50</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Deidara_Patung_003</f>
+			<e type="setSound">Audio/Deidara/Walk.ogg</e>
+			<e type="setChargeB">50</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Deidara_Patung_004</f>
+			<e type="setChargeB">50</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Deidara_Patung_005</f>
+			<e type="setSound">Audio/Deidara/Walk.ogg</e>
+			<e type="setChargeB">50</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Deidara_Patung_006</f>
+			<e type="setChargeB">70</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Deidara_Patung_007</f>
+			<e type="setSound">Audio/Deidara/Walk.ogg</e>
+			<e type="setChargeB">70</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Deidara_Patung_008</f>
+			<e type="setChargeB">70</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Deidara_Patung_009</f>
+			<e type="setSound">Audio/Deidara/Walk.ogg</e>
+			<e type="setChargeB">70</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Deidara_Patung_010</f>
+			<e type="setChargeB">30</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Deidara_Patung_011</f>
+			<e type="setSound">Audio/Deidara/Walk.ogg</e>
+			<e type="setChargeB">10</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Deidara/Boom01.ogg</e>
+			<f>Deidara_Patung_012</f>
+			<f>Deidara_Patung_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Deidara_Patung_014</f>
+			<f>Deidara_Patung_015</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Deidara_Patung_016</f>
+			<f>Deidara_Patung_017</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Deidara_Patung_018</f>
+			<f>Deidara_Patung_019</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

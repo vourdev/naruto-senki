@@ -58,6 +58,9 @@ namespace HeroEnum
 	mk_const(ImmortalSasuke);
 	mk_const(SasukeRinnegan);
 	mk_const(ShindenSasuke);
+	mk_const(NarutoHokage);
+	mk_const(NarutoBaryon);
+	mk_const(Isshiki);
 
 	mk_const(Shikamaru);
 	mk_const(Shino);
@@ -96,8 +99,6 @@ namespace HeroEnum
 	// Custom Shinobi from NS PACK V2
 	mk_const(Yagura);
 	mk_const(HanJinchuriki);
-	mk_const(ObitoUnmask);
-	mk_const(ObitoRikudou);
 	mk_const(Toneri);
 	mk_const(MinatoEdoKcm);
 
@@ -134,6 +135,7 @@ namespace HeroEnum
 	mk_const(Iruka);
 	mk_const(Darui);
 	mk_const(Ao);
+	mk_const(ObitoZetsu);
 	mk_const(Mizuki);
 	mk_const(Aoba);
 	mk_const(Chojuro);

@@ -435,7 +435,8 @@ void HudLayer::initHeroInterface()
 	// gold / shop button: NSWOS shop_icon art 9-sliced so its width follows the gold amount
 	_shopItem = MenuItem::create(this, menu_selector(HudLayer::gearButtonClick));
 	_shopItem->setAnchorPoint(Vec2(1, 1));
-	_shopItem->setPosition(Vec2(winWidth - 6, rowY - 9));
+	// NSWOS keeps ~10 units between the kill / death / clock row and the gold button
+	_shopItem->setPosition(Vec2(winWidth - 6, rowY - 17));
 	{
 		// stored art 89 x 41: money bag inside the left cap (34 px), rim caps 10/9 px
 		auto probe = Sprite::create(nswos::path("hud/shop_icon").c_str());
@@ -737,6 +738,10 @@ void HudLayer::initHeroInterface()
 
 	applyCustomHudLayout();
 	syncSkillRings();
+	if (skill4Button)
+		skill4Button->syncOugisOverlays();
+	if (skill5Button)
+		skill5Button->syncOugisOverlays();
 	refreshBuffIndicators();
 	schedule(schedule_selector(HudLayer::updateBuffTimers), 0.0f);
 }
@@ -1105,9 +1110,9 @@ void HudLayer::refreshBuffIndicators()
 	if (buffs.empty())
 		return;
 
-	constexpr float kSlotSize = 26.0f;
-	constexpr float kSpacingX = 29.0f;
-	constexpr float kSpacingY = 29.0f;
+	constexpr float kSlotSize = 32.0f;
+	constexpr float kSpacingX = 36.0f;
+	constexpr float kSpacingY = 36.0f;
 	constexpr int kColsPerRow = 6;
 
 	for (size_t i = 0; i < buffs.size(); ++i)
@@ -1173,7 +1178,7 @@ void HudLayer::refreshBuffIndicators()
 			const int sec = static_cast<int>(ceilf(MAX(0.1f, buff.remaining)));
 			auto label = CCLabelBMFont::create(to_cstr(sec), Fonts::Default);
 			label->setAnchorPoint(Vec2(0.5f, 0.5f));
-			label->setScale(0.26f);
+			label->setScale(0.32f);
 			label->setPosition(Vec2(kSlotSize * 0.5f, kSlotSize * 0.5f));
 			slotNode->addChild(label, 3);
 

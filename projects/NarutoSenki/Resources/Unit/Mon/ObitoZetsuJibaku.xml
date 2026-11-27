@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ObitoZetsuJibaku</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Jibaku</p>
+		</data>
+		<frame>
+			<f>ObitoZetsu_Aqshal_Desu</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>ObitoZetsu_Aqshal_Desu</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>ObitoZetsu_Aqshal_Desu</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">2500</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ObitoZetsu_Dimension_Op_01</f>
+			<e type="setDelay">1.5</e>
+			<f>ObitoZetsu_Dimension_Op_02</f>
+			<e type="setDelay">1.5</e>
+			<f>ObitoZetsu_Dimension_Op_03</f>
+			<e type="setDelay">1.5</e>
+			<f>ObitoZetsu_Dimension_Op_04</f>
+			<e type="setDelay">1.5</e>
+			<f>ObitoZetsu_Dimension_Op_06</f>
+			<e type="setDelay">1.5</e>
+			<f>ObitoZetsu_Dimension_Op_07</f>
+			<e type="setDelay">1.5</e>
+			<f>ObitoZetsu_Dimension_Op_08</f>
+			<f>ObitoZetsu_Elemental_Dimension_01</f>
+			<f>ObitoZetsu_Elemental_Dimension_02</f>
+			<f>ObitoZetsu_Elemental_Dimension_03</f>
+			<e type="setDelay">110</e>
+			<f>ObitoZetsu_Elemental_Dimension_04</f>
+			<f>ObitoZetsu_Elemental_Dimension_05</f>
+			<f>ObitoZetsu_Elemental_Dimension_06</f>
+			<e type="setDelay">150</e>
+			<f>ObitoZetsu_Elemental_Dimension_07</f>
+			<f>ObitoZetsu_Elemental_Dimension_08</f>
+			<f>ObitoZetsu_Elemental_Dimension_09</f>
+			<e type="setDelay">240</e>
+			<f>ObitoZetsu_Elemental_Dimension_10</f>
+			<f>ObitoZetsu_Elemental_Dimension_11</f>
+			<f>ObitoZetsu_Elemental_Dimension_12</f>
+			<e type="setDelay">420</e>
+			<f>ObitoZetsu_Elemental_Dimension_13</f>
+			<f>ObitoZetsu_Elemental_Dimension_14</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

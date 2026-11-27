@@ -52,18 +52,18 @@ end
 
 function tools.registerCustomHeroUISprites()
     -- Keep in sync with CharacterRegistry::getCustomHeroes() (C++)
-    local heroes = {'YugitoEdo', 'MadaraUchiha', 'MadaraSixPaths', 'SasukeRinnegan', 'ETMadara', 'Yagura', 'Toneri', 'ObitoUnmask', 'MinatoEdoKcm',
+    local heroes = {'YugitoEdo', 'MadaraUchiha', 'MadaraSixPaths', 'SasukeRinnegan', 'ETMadara', 'Yagura', 'Toneri', 'MinatoEdoKcm',
                     'Anko', 'Kabuto', 'Kurenai', 'Hashirama', 'SageHashirama', 'Ay', 'Mei', 'Onoki',
                     'Utakata', 'Ashura', 'Mifune', 'Izuna', 'Kaguya', 'Hagoromo', 'Juzo',
                     'Shisui', 'Zabuza', 'Menma', 'Dankato', 'Genma',
-                    'Cee', 'Hayate', 'Iruka', 'Darui', 'Ao', 'Mizuki', 'Aoba', 'Chojuro',
+                    'Cee', 'Hayate', 'Iruka', 'Darui', 'Ao', 'ObitoZetsu', 'NarutoHokage', 'NarutoBaryon', 'Isshiki', 'Mizuki', 'Aoba', 'Chojuro',
                     'Kushimaru', 'Omoi', 'Raido', 'Motoi', 'Ibiki',
                     'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
-                    'ImmortalSasuke', 'ObitoRikudou', 'ShindenSasuke',
+                    'ImmortalSasuke', 'ShindenSasuke',
                     'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'HanJinchuriki'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
-                          ObitoRikudou = true, DanzoAwakened = true,
+                          DanzoAwakened = true,
                           FinalNaruto = true, NarutoRikudou = true}
     for _, h in ipairs(heroes) do
         tools.addSingleSprite(string.format('Select/%s_select.png', h), string.format('%s_select.png', h))

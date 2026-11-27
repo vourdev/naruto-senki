@@ -64,6 +64,28 @@ class NamingTest(unittest.TestCase):
         self.assertEqual(I.safe_audio_name("Susano'o!.ogg"), "Susano_o.ogg")
         self.assertEqual(I.safe_audio_name("Dead=.wav"), "Dead.ogg")
 
+    def test_two_forms_with_same_xml_stem_keep_distinct_frame_prefixes(self):
+        imp = I.Importer.__new__(I.Importer)
+        imp.stem_map = {"Naruto": "NarutoBaryon"}  # last --unit overwrote shared stem
+        u1 = I.UnitSpec(Path("Naruto Hokage/Naruto/Naruto.xml"), "NarutoHokage", stem="Naruto")
+        u2 = I.UnitSpec(Path("Baryon/Naruto/Naruto.xml"), "NarutoBaryon", stem="Naruto")
+        self.assertEqual(imp.rename_frame(u1, "Naruto_Idle_01"), "NarutoHokage_Idle_01")
+        self.assertEqual(imp.rename_frame(u2, "Naruto_Idle_01"), "NarutoBaryon_Idle_01")
+
+    def test_nested_entity_defs_and_leaf_naming(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "Waepon" / "Monster" / "Menma").mkdir(parents=True)
+            sub_xml = tmp / "Waepon" / "Monster" / "Menma" / "MaS2.xml"
+            sub_xml.write_text("<unit/>")
+            imp = I.Importer.__new__(I.Importer)
+            imp.src = tmp
+            defs = imp._defs(("monster", "mon"))
+            self.assertEqual(defs.get("Menma/MaS2"), sub_xml)
+            self.assertEqual(defs.get("MaS2"), sub_xml)
+        finally:
+            shutil.rmtree(tmp)
+
 
 class PackTest(unittest.TestCase):
     def test_maxrects_respects_the_texture_limit(self):
@@ -146,3 +168,83 @@ class TransactionTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NestedEntityTest(unittest.TestCase):
+    """A Mon spawned by an imported Projectile is part of the hero's closure (AGENTS §12 #3): it must
+    be renamed into the hero namespace even when the game already has a Mon with the same name."""
+
+    def test_mon_spawned_by_projectile_is_vendored_and_renamed(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            res, pkg = tmp / "res", tmp / "pkg"
+            (res / "Unit" / "Mon").mkdir(parents=True)
+            (res / "Unit" / "Projectile").mkdir(parents=True)
+            # the game's own (unrelated) Jibaku
+            (res / "Unit" / "Mon" / "Jibaku.xml").write_text(
+                '<unit><action name="Idle"><frame><f>Jibaku_Move_01</f></frame></action></unit>')
+            (pkg / "Bullet").mkdir(parents=True)
+            (pkg / "Mon").mkdir(parents=True)
+            (pkg / "Bullet" / "Prim.xml").write_text(
+                '<unit><action name="Idle"><data><p type="attackType">Prim</p></data>'
+                '<frame><f>Prim_01</f><e type="setMon">Jibaku</e></frame></action></unit>')
+            (pkg / "Mon" / "Jibaku.xml").write_text(
+                '<unit><action name="Idle"><data><p type="attackType">Jibaku</p></data>'
+                '<frame><f>Dimension_Op_01</f></frame></action></unit>')
+            (pkg / "Hero.xml").write_text("<unit/>")
+            u = I.UnitSpec(pkg / "Hero.xml", "Obi")
+            imp = I.Importer(pkg, [u], res=res)
+            tx = I.Transaction(res, tmp / "_bk")
+            new = imp._entity(tx, u, "Projectile", "Prim", imp.bullet_defs, lambda f, *_: f)
+            self.assertEqual(new, "ObiPrim")
+            prim = (res / "Unit" / "Projectile" / "ObiPrim.xml").read_text()
+            self.assertIn(">ObiJibaku<", prim)
+            mon = (res / "Unit" / "Mon" / "ObiJibaku.xml").read_text()
+            self.assertIn("Dimension_Op_01", mon)
+            # the game's Jibaku is untouched
+            self.assertIn("Jibaku_Move_01", (res / "Unit" / "Mon" / "Jibaku.xml").read_text())
+        finally:
+            shutil.rmtree(tmp)
+
+
+class SlotGraftTest(unittest.TestCase):
+    """--slot-map may graft slots the package does not have (keeps a hero's skill11/skill12)."""
+
+    def test_graft_appends_missing_slots_in_order(self):
+        import xml.etree.ElementTree as ET
+        pkg = ET.fromstring('<unit><action name="Idle"/><action name="skill01"/></unit>')
+        u = I.UnitSpec(Path("x.xml"), "Hero",
+                       slot_map={"skill01": "@Hero:skill01", "skill11": "@Hero:skill11", "skill12": "@Hero:skill12"})
+        imp = I.Importer.__new__(I.Importer)
+        imp.notes, imp._graft_of = [], {}
+        grafted = {("Hero", n): {"action": ET.fromstring(f'<action name="{n}"><p type="g">{n}</p></action>')}
+                   for n in ("skill01", "skill11", "skill12")}
+        out = imp._apply_slots(pkg, u, grafted)
+        self.assertEqual([a.get("name") for a in out], ["Idle", "skill01", "skill11", "skill12"])
+        self.assertEqual(out[3].find("p").text, "skill12")
+
+
+class UnitFrameScopeTest(unittest.TestCase):
+    """Two forms in one package reuse frame names (Naruto_Idle_01): each unit must take its own
+    folder's frames, and --prefer-sheet picks between same-named frames inside one unit."""
+
+    def _sheet(self, folder: Path, stem: str, w: int):
+        folder.mkdir(parents=True, exist_ok=True)
+        I.pack([I.FrameImg("Naruto_Idle_01", Image.new("RGBA", (w, 10), (255, 0, 0, 255)), w, 10, 0, 0)], folder, stem)
+
+    def test_frames_resolve_per_unit_folder_and_preference(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            pkg = tmp / "pkg"
+            self._sheet(pkg / "Hokage" / "Naruto", "Naruto", 11)
+            self._sheet(pkg / "Baryon" / "Naruto", "Naruto", 22)        # overlay effect, same name
+            self._sheet(pkg / "Baryon" / "Skills", "Naruto_Skill", 33)  # the real body frame
+            (pkg / "Hokage" / "Naruto" / "Naruto.xml").write_text("<unit/>")
+            (pkg / "Baryon" / "Naruto" / "Naruto.xml").write_text("<unit/>")
+            h = I.UnitSpec(pkg / "Hokage" / "Naruto" / "Naruto.xml", "NarutoHokage")
+            b = I.UnitSpec(pkg / "Baryon" / "Naruto" / "Naruto.xml", "NarutoBaryon", prefer_sheet="Skills")
+            imp = I.Importer(pkg, [h, b], res=tmp / "res")
+            self.assertEqual(imp.unit_frames(h)["Naruto_Idle_01"].img.width, 11)
+            self.assertEqual(imp.unit_frames(b)["Naruto_Idle_01"].img.width, 33)
+        finally:
+            shutil.rmtree(tmp)

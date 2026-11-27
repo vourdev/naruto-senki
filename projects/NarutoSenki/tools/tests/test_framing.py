@@ -146,3 +146,26 @@ class HalfFramingTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FaceWidthFromBoxTest(unittest.TestCase):
+    """Half-skin faces (Obito under Zetsu control) would measure only the skin half; the option
+    sizes the face from the box instead."""
+
+    def test_box_width_is_used_when_skin_measurement_is_disabled(self):
+        import numpy as np
+        from PIL import Image
+        img = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
+        arr = np.zeros((400, 400, 4), np.uint8)
+        arr[100:300, 100:200] = (230, 180, 150, 255)   # skin on the left half only
+        arr[100:300, 200:300] = (240, 240, 240, 255)   # white (Zetsu) right half
+        img = Image.fromarray(arr, "RGBA")
+        box = (100, 100, 300, 300)
+        _, _, measured = ui._face_metrics(img, box)
+        ui.FACE_WIDTH_FROM_BOX = True
+        try:
+            _, _, from_box = ui._face_metrics(img, box)
+        finally:
+            ui.FACE_WIDTH_FROM_BOX = False
+        self.assertLess(measured, 120)
+        self.assertAlmostEqual(from_box, 200 / 1.15, delta=0.5)

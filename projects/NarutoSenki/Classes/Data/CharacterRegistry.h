@@ -48,10 +48,10 @@ public:
 			return HeroEnum::MinatoEdoKcm;
 		if (currentName == HeroEnum::Hashirama)
 			return HeroEnum::SageHashirama;
-		if (currentName == HeroEnum::ObitoUnmask)
-			return HeroEnum::ObitoRikudou;
 		if (currentName == HeroEnum::Danzo)
 			return HeroEnum::DanzoAwakened;
+		if (currentName == HeroEnum::NarutoHokage)
+			return HeroEnum::NarutoBaryon;
 		return nullptr;
 	}
 
@@ -76,10 +76,10 @@ public:
 			return HeroEnum::Minato;
 		if (name == HeroEnum::SageHashirama)
 			return HeroEnum::Hashirama;
-		if (name == HeroEnum::ObitoRikudou)
-			return HeroEnum::ObitoUnmask;
 		if (name == HeroEnum::DanzoAwakened)
 			return HeroEnum::Danzo;
+		if (name == HeroEnum::NarutoBaryon)
+			return HeroEnum::NarutoHokage;
 		return name.c_str();
 	}
 
@@ -99,8 +99,6 @@ public:
 			charName == HeroEnum::MinatoHokage ||
 			charName == HeroEnum::MinatoEdoKcm ||
 			charName == HeroEnum::Tobi ||
-			charName == HeroEnum::ObitoUnmask ||
-			charName == HeroEnum::ObitoRikudou ||
 			charName == HeroEnum::Lee ||
 			charName == HeroEnum::RockLee ||
 			charName == HeroEnum::Hinata ||
@@ -138,8 +136,6 @@ public:
 			{"ETMadara", false},
 			{"Yagura", true},
 			{"HanJinchuriki", true},
-			{"ObitoUnmask", true}, // replaced Tobi on the roster; transforms into ObitoRikudou (skill05)
-			{"ObitoRikudou", false}, // imported Rikudou form (narsen import)
 			{"Toneri", true},
 			{"MinatoEdoKcm", false}, // transform of Minato (Minato -> MinatoHokage -> MinatoEdoKcm)
 			// v1.27 server characters
@@ -170,6 +166,10 @@ public:
 			{"Iruka", true},
 			{"Darui", true},
 			{"Ao", true},
+			{"NarutoHokage", true}, // Adult Naruto; ougi 2 ends with the Kurama transform into NarutoBaryon
+			{"NarutoBaryon", false},
+			{"Isshiki", true},
+			{"ObitoZetsu", true}, // replaced ObitoUnmask/ObitoRikudou (package "Obito Under Zetsu Control")
 			{"Mizuki", true},
 			{"Aoba", true},
 			{"Chojuro", true},

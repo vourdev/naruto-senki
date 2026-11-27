@@ -44,7 +44,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Kakuzu,
 	HeroEnum::Konan,
 	HeroEnum::Pain,
-	HeroEnum::ObitoUnmask,
+	HeroEnum::ObitoZetsu,
 
 	// Page 3: New Shinobi
 	"YugitoEdo",
@@ -103,6 +103,8 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Motoi,
 	HeroEnum::Ibiki,
 	HeroEnum::ShindenSasuke,
+	HeroEnum::NarutoHokage,
+	HeroEnum::Isshiki,
 };
 
 constexpr size_t kHeroNum =  std::size(kHeroList);

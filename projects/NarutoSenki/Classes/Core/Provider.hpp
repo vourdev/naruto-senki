@@ -10,6 +10,7 @@
 #include "Shinobi/Hinata.hpp"
 #include "Shinobi/Hiruzen.hpp"
 #include "Shinobi/Ino.hpp"
+#include "Shinobi/Isshiki.hpp"
 #include "Shinobi/Itachi.hpp"
 #include "Shinobi/Jiraiya.hpp"
 #include "Shinobi/Jugo.hpp"
@@ -34,6 +35,7 @@
 #include "Shinobi/Sasuke.hpp"
 #include "Shinobi/ImmortalSasuke.hpp"
 #include "Shinobi/ShindenSasuke.hpp"
+#include "Shinobi/NarutoHokage.hpp"
 #include "Shinobi/Shikamaru.hpp"
 #include "Shinobi/Shino.hpp"
 #include "Shinobi/Suigetsu.hpp"
@@ -59,6 +61,7 @@
 #include "Shinobi/Iruka.hpp"
 #include "Shinobi/Darui.hpp"
 #include "Shinobi/Ao.hpp"
+#include "Shinobi/ObitoZetsu.hpp"
 #include "Shinobi/Mizuki.hpp"
 #include "Shinobi/Aoba.hpp"
 #include "Shinobi/Chojuro.hpp"
@@ -72,7 +75,6 @@
 #include "Shinobi/Hashirama.hpp"
 #include "Shinobi/Mei.hpp"
 #include "Shinobi/Onoki.hpp"
-#include "Shinobi/ObitoUnmask.hpp"
 #include "Shinobi/Tobirama.hpp"
 #include "Shinobi/Temari.hpp"
 #include "Shinobi/Sasori.hpp"
@@ -237,6 +239,9 @@ public:
 		is("Iruka")							ptr = new Iruka();
 		is("Darui")							ptr = new Darui();
 		is("Ao")							ptr = new Ao();
+		is("NarutoHokage")					ptr = new NarutoHokage();
+		is("NarutoBaryon")					ptr = new NarutoHokage(); // transform form of NarutoHokage: same class
+		is("ObitoZetsu")						ptr = new ObitoZetsu();
 		is("Mizuki")							ptr = new Mizuki();
 		is("Aoba")							ptr = new Aoba();
 		is("Chojuro")						ptr = new Chojuro();
@@ -248,9 +253,8 @@ public:
 		else if (name == "MadaraUchiha" || name == "MadaraSixPaths" || name == "ETMadara") ptr = new MadaraUchiha();
 		is("Yagura") 						ptr = new Yagura();
 		is("HanJinchuriki") 				ptr = new HanJinchuriki();
-		is("ObitoUnmask") 					ptr = new ObitoUnmask();
-		is("ObitoRikudou") 					ptr = new ObitoUnmask(); // transform form of ObitoUnmask: same class
 		is("Toneri") 						ptr = new Toneri();
+		is("Isshiki")						ptr = new Isshiki();
 		else								ptr = new DefaultAI();
 
 		if (!ptr)

@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoHokage</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">100</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>NarutoHokage_Idle_01</f>
+			<f>NarutoHokage_Idle_02</f>
+			<f>NarutoHokage_Idle_03</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NarutoHokage_Walk_01</f>
+			<f>NarutoHokage_Walk_02</f>
+			<e type="setSound">Audio/NarutoHokage/walk.ogg</e>
+			<f>NarutoHokage_Walk_03</f>
+			<f>NarutoHokage_Walk_04</f>
+			<f>NarutoHokage_Walk_05</f>
+			<e type="setSound">Audio/NarutoHokage/walk.ogg</e>
+			<f>NarutoHokage_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>NarutoHokage_Hurt_01</f>
+			<f>NarutoHokage_Hurt_02</f>
+			<e type="setSound">Audio/NarutoHokage/naruto_hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>NarutoHokage_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>NarutoHokage_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>NarutoHokage_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>NarutoHokage_KnockDown_03</f>
+			<f>NarutoHokage_KnockDown_04</f>
+			<f>NarutoHokage_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>NarutoHokage_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>NarutoHokage_Float_02</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>NarutoHokage_KnockDown_01</f>
+			<f>NarutoHokage_KnockDown_02</f>
+			<e type="setSound">Audio/NarutoHokage/naruto_dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoHokage_NAttack_01</f>
+			<f>NarutoHokage_NAttack_02</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/NarutoHokage/combo2.ogg</e>
+			<f>NarutoHokage_NAttack_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoHokage_NAttack_04</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/NarutoHokage/combo2.ogg</e>
+			<f>NarutoHokage_NAttack_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoHokage_NAttack_06</f>
+			<e type="setMove">16</e>
+			<e type="setSound">Audio/NarutoHokage/naruto_combo.ogg</e>
+			<f>NarutoHokage_NAttack_07</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/NarutoHokage/combo2.ogg</e>
+			<f>NarutoHokage_NAttack_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoHokage_NAttack_09</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">600</p>
+			<p type="attackRangeX">60</p>
+			<p type="attackRangeY">60</p>
+			<p type="cd">10</p>
+			<p type="combatPoint">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/NarutoHokage/naruto_skill2.ogg</e>
+			<f>NarutoHokage_Skill01_01</f>
+			<f>NarutoHokage_Skill01_02</f>
+			<e type="setDelay">2</e>
+			<e type="setClone">10</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">70</p>
+			<p type="attackRangeY">70</p>
+			<p type="cd">15</p>
+			<p type="combatPoint">2000</p>
+		</data>
+		<frame>
+			<f>NarutoHokage_Skill02_01</f>
+			<f>NarutoHokage_Skill02_02</f>
+			<e type="setSound">Audio/NarutoHokage/S1.ogg</e>
+			<f>NarutoHokage_Skill02_03</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>NarutoHokage_Skill02_04</f>
+			<f>NarutoHokage_Skill02_05</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>NarutoHokage_Skill02_06</f>
+			<f>NarutoHokage_Skill02_07</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>NarutoHokage_Skill02_08</f>
+			<f>NarutoHokage_Skill02_09</f>
+			<f>NarutoHokage_Skill02_010</f>
+			<f>NarutoHokage_Skill02_011</f>
+			<e type="setDelay">2</e>
+			<e type="setSound">Audio/NarutoHokage/naruto_skill1.ogg</e>
+			<f>NarutoHokage_Skill02_012</f>
+			<e type="setCharge">280</e>
+			<f>NarutoHokage_Skill02_012</f>
+			<f>NarutoHokage_Skill02_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/NarutoHokage/DemageC.ogg</e>
+			<f>NarutoHokage_Skill02_014</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/NarutoHokage/DemageC.ogg</e>
+			<f>NarutoHokage_Skill02_015</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/NarutoHokage/DemageC.ogg</e>
+			<f>NarutoHokage_Skill02_016</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/NarutoHokage/DemageC.ogg</e>
+			<f>NarutoHokage_Skill02_017</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/NarutoHokage/DemageC.ogg</e>
+			<f>NarutoHokage_Skill02_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/NarutoHokage/DemageC.ogg</e>
+			<f>NarutoHokage_Skill02_014</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/NarutoHokage/DemageC.ogg</e>
+			<f>NarutoHokage_Skill02_015</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/NarutoHokage/DemageC.ogg</e>
+			<f>NarutoHokage_Skill02_016</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/NarutoHokage/DemageC.ogg</e>
+			<f>NarutoHokage_Skill02_017</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/NarutoHokage/DemageC.ogg</e>
+			<f>NarutoHokage_Skill02_018</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/NarutoHokage/rsledak1.ogg</e>
+			<f>NarutoHokage_Skill02_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill02_020</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>NarutoHokage_Skill02_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill02_022</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill02_023</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill02_024</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill02_025</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill02_026</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoHokage_Skill02_027</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoHokage_Skill02_028</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoHokage_Skill02_029</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoHokage_Skill02_030</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoHokage_Skill02_031</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">430</p>
+			<p type="attackRangeX">80</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">25</p>
+			<p type="combatPoint">3000</p>
+		</data>
+		<frame>
+			<f>NarutoHokage_Skill03_01</f>
+			<e type="setSound">Audio/NarutoHokage/naruto_skill3.ogg</e>
+			<f>NarutoHokage_Skill03_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/NarutoHokage/S1.ogg</e>
+			<f>NarutoHokage_Skill03_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill03_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill03_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill03_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill03_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill03_08</f>
+			<e type="setMon">NarutoHokageFudonSRK</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">227</p>
+			<p type="attackRangeX">90</p>
+			<p type="attackRangeY">90</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">4000</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/NarutoHokage/ougis.ogg</e>
+			<f>NarutoHokage_Skill04_01</f>
+			<f>NarutoHokage_Skill04_02</f>
+			<e type="setSound">Audio/NarutoHokage/naruto_skill4.ogg</e>
+			<f>NarutoHokage_Skill04_03</f>
+			<e type="setSound">Audio/NarutoHokage/dash.ogg</e>
+			<f>NarutoHokage_Skill04_04</f>
+			<f>NarutoHokage_Skill04_05</f>
+			<f>NarutoHokage_Skill04_06</f>
+			<f>NarutoHokage_Skill04_07</f>
+			<e type="setSound">Audio/NarutoHokage/naruto_skill4_1.ogg</e>
+			<f>NarutoHokage_Skill04_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/NarutoHokage/GamaATT.ogg</e>
+			<f>NarutoHokage_Skill04_09</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>NarutoHokage_Skill04_010</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill04_011</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill04_012</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill04_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill04_014</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill04_015</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill04_016</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill04_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/NarutoHokage/poof2.ogg</e>
+			<f>NarutoHokage_Skill04_018</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>NarutoHokage_Skill04_019</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill04_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill04_021</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoHokage_Skill04_022</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoHokage_Skill04_023</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoHokage_Skill04_02</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">293</p>
+			<p type="attackRangeX">100</p>
+			<p type="attackRangeY">100</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">5000</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/NarutoHokage/ougis.ogg</e>
+			<f>NarutoHokage_Skill05_01</f>
+			<f>NarutoHokage_Skill05_02</f>
+			<f>NarutoHokage_Skill05_03</f>
+			<f>NarutoHokage_Skill05_04</f>
+			<f>NarutoHokage_Skill05_05</f>
+			<e type="setSound">Audio/NarutoHokage/naruto_skill5.ogg</e>
+			<f>NarutoHokage_Skill05_06</f>
+			<f>NarutoHokage_Skill05_07</f>
+			<f>NarutoHokage_Skill05_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/NarutoHokage/Transform.ogg</e>
+			<f>NarutoHokage_Skill05_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill05_010</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>NarutoHokage_Skill05_011</f>
+			<f>NarutoHokage_Skill05_012</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill05_013</f>
+			<f>NarutoHokage_Skill05_014</f>
+			<e type="setSound">Audio/NarutoHokage/Kurama.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill05_015</f>
+			<f>NarutoHokage_Skill05_016</f>
+			<f>NarutoHokage_Skill05_016</f>
+			<f>NarutoHokage_Skill05_016</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill05_017</f>
+			<e type="setAttackBox">s_hit</e>
+			<e type="setSound">Audio/NarutoHokage/Charge.ogg</e>
+			<f>NarutoHokage_Skill05_018</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>NarutoHokage_Skill05_019</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>NarutoHokage_Skill05_020</f>
+			<e type="setOugis">10</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>NarutoHokage_Skill05_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill05_022</f>
+			<f>NarutoHokage_Skill05_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill05_024</f>
+			<f>NarutoHokage_Skill05_025</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/NarutoHokage/BOOM.ogg</e>
+			<f>NarutoHokage_Skill05_026</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>NarutoHokage_Skill05_027</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill05_028</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill05_029</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill05_030</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Skill05_031</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill05_032</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/NarutoHokage/Transform.ogg</e>
+			<f>NarutoHokage_Skill05_033</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill05_034</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill05_035</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill05_036</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Skill05_09</f>
+			<f>NarutoHokage_Skill05_08</f>
+			<f>NarutoHokage_Skill05_07</f>
+			<f>NarutoHokage_Skill05_06</f>
+			<f>NarutoHokage_Skill05_05</f>
+			<f>NarutoHokage_Skill05_04</f>
+			<f>NarutoHokage_Skill05_03</f>
+			<f>NarutoHokage_Skill05_02</f>
+			<f>NarutoHokage_Skill05_01</f>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_01</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_02</f>
+			<e type="setSound">Audio/NarutoHokage/Kurama.ogg</e>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_03</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_04</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_05</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_06</f>
+			<e type="setSound">Audio/NarutoHokage/Transform.ogg</e>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_07</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_08</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_09</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_010</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_011</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_012</f>
+			<e type="setSound">Audio/NarutoHokage/BaryonNaruto_Skill05.ogg</e>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_013</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_014</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_015</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_016</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_017</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_018</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_018</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_018</f>
+			<e type="setSound">Audio/NarutoHokage/BaryonNaruto_Skill05_1.ogg</e>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_018</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_018</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_018</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_018</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_019</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_020</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_021</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_022</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_023</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_024</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_024</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_024</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_024</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_025</f>
+			<e type="setSound">Audio/NarutoHokage/chargechakra.ogg</e>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_026</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_027</f>
+			<e type="setSound">Audio/NarutoHokage/poof2.ogg</e>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_028</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_029</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_030</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_031</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_032</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_033</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_034</f>
+			<e type="setSound">Audio/NarutoHokage/Transform.ogg</e>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_035</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_036</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_037</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_038</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_039</f>
+			<f>NarutoHokage_NarutoBaryonMode_Skill05_040</f>
+			<e type="setTransform">40</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<data>
+			<p type="attackType">KnockDown</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+</frame>
+	</action>
+	<action name="skill10">
+		<frame />
+	</action>
+	<action name="skill11">
+		<frame />
+	</action>
+	<action name="skill12">
+		<frame />
+	</action>
+</unit>

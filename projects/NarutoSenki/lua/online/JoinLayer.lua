@@ -1,5 +1,5 @@
 --
--- Online Battle: join a room by its 4-character code (manual IP when discovery fails).
+-- Online Battle: join a room by its 4-character code (manual IP inside ornate NSWOS frame when discovery fails).
 --
 JoinLayer = class('JoinLayer', function() return display.newLayer() end)
 
@@ -9,37 +9,40 @@ function JoinLayer:ctor()
     OnlineUi.chrome(self, 'JOIN ROOM', function() online_backToOnlineMenu() end)
     self._code = ''
 
-    local caption = OnlineUi.label('ROOM CODE', nswos.TYPE.caption, nswos.COLORS.muted)
-    caption:setPosition(display.cx, u(236))
+    -- Ornate crimson/gold NSWOS container card (matches SkillLayer info_box)
+    local panel = OnlineUi.panel('record/info_box', u(336), u(194))
+    panel:setPosition(display.cx, u(138))
+    self:addChild(panel, 3)
+
+    local caption = OnlineUi.label('ROOM CODE', nswos.TYPE.caption, nswos.COLORS.gold)
+    caption:setPosition(display.cx, u(212))
     self:addChild(caption, 5)
-    local codeBox -- forward declaration: the listener normalizes its own text
-    codeBox = OnlineUi.editBox(150, 'K7QX', 4, function(text)
+
+    local codeField
+    codeField = OnlineUi.addEditBox(self, 5, display.cx, u(186), 108, 'K7QX', 4, function(text)
         local upper = string.upper(string.gsub(text or '', '[%s%-]', ''))
-        if upper ~= text then codeBox:setText(upper) end
+        if upper ~= text then codeField.setText(upper) end
         self._code = upper
     end)
-    codeBox:setPosition(display.cx, u(212))
-    self:addChild(codeBox, 5)
-    self._codeBox = codeBox
+    self._codeField = codeField
 
-    local search = OnlineUi.button('SEARCH', 150, function() self:startSearch() end)
+    local search = OnlineUi.button('SEARCH', 140, function() self:startSearch() end)
     local searchMenu = ui.newMenu({search})
-    searchMenu:setPosition(display.cx, u(166))
+    searchMenu:setPosition(display.cx, u(142))
     self:addChild(searchMenu, 5)
     self._searchMenu = searchMenu
 
-    self._status = OnlineUi.label('Enter the code shown on the host phone', nswos.TYPE.body, nswos.COLORS.text)
-    self._status:setPosition(display.cx, u(128))
+    self._status = OnlineUi.label('Enter the 4-letter code shown on the host phone', nswos.TYPE.caption * 1.05, nswos.COLORS.text)
+    self._status:setPosition(display.cx, u(104))
     self:addChild(self._status, 5)
 
-    -- manual IP, shown once discovery fails (hotspots that drop broadcasts)
-    self._ipBox = OnlineUi.editBox(170, 'Host IP e.g. 192.168.43.1', 15, nil)
-    self._ipBox:setPosition(display.cx - u(50), u(84))
-    self._ipBox:setVisible(false)
-    self:addChild(self._ipBox, 5)
-    local connect = OnlineUi.button('ENTER IP', 110, function() self:joinByIp() end, 'secondary')
+    -- manual IP, shown cleanly inside lower panel once discovery fails
+    self._ipField = OnlineUi.addEditBox(self, 5, display.cx - u(52), u(68), 140, 'Host IP e.g. 192.168.43.1', 15, nil)
+    self._ipField.setVisible(false)
+
+    local connect = OnlineUi.button('ENTER IP', 96, function() self:joinByIp() end, 'secondary', 28)
     self._ipMenu = ui.newMenu({connect})
-    self._ipMenu:setPosition(display.cx + u(110), u(84))
+    self._ipMenu:setPosition(display.cx + u(92), u(68))
     self._ipMenu:setVisible(false)
     self:addChild(self._ipMenu, 5)
 
@@ -47,7 +50,7 @@ function JoinLayer:ctor()
 end
 
 function JoinLayer:currentCode()
-    local text = self._codeBox:getText() or ''
+    local text = self._codeField.getText() or ''
     return string.upper(string.gsub(text, '[%s%-]', ''))
 end
 
@@ -64,7 +67,7 @@ function JoinLayer:startSearch()
 end
 
 function JoinLayer:joinByIp()
-    local ip = self._ipBox:getText() or ''
+    local ip = self._ipField.getText() or ''
     if not online.joinIp(ip, self:currentCode(), online.playerName()) then
         nswos.playUiSfx('error')
         self._status:setString('Check the code and the IP address')
@@ -82,8 +85,8 @@ function JoinLayer:poll()
             return
         elseif ev.type == 'notFound' then
             nswos.playUiSfx('error')
-            self._status:setString('Room not found. Same Wi-Fi? Try the host IP:')
-            self._ipBox:setVisible(true)
+            self._status:setString('Room not found. Same Wi-Fi? Enter host IP:')
+            self._ipField.setVisible(true)
             self._ipMenu:setVisible(true)
             self._searchMenu:setEnabled(true)
         elseif ev.type == 'rejected' then

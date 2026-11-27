@@ -16,7 +16,7 @@ local transformList = {
     ['Minato'] = 'MinatoHokage',
     ['MinatoHokage'] = 'MinatoEdoKcm',
     ['Hashirama'] = 'SageHashirama',
-    ['ObitoUnmask'] = 'ObitoRikudou',
+    ['NarutoHokage'] = 'NarutoBaryon',
     ['Danzo'] = 'DanzoAwakened'
 }
 
@@ -134,7 +134,8 @@ function SkillLayer:initInterface()
     self:trySetCharacterChangeButton(self.selectHero)
 
     -- header band of the card art (top ~26 units): "RANK" + badge left, FORM button right
-    local headerY = L.cardTop - 14
+    -- centred in the header band (gold rim on top, divider line ~30 units down)
+    local headerY = L.cardTop - 17.5
     local rankCaption = label('RANK', nswos.FONT, 11, nswos.COLORS.text, 0)
     rankCaption:setPosition(L.cardLeft + 24, headerY)
     self:addChild(rankCaption, 11)
@@ -147,8 +148,8 @@ function SkillLayer:initInterface()
         local k = sz.width / 260
         -- letters occupy rows 20..102 of the 112 px art: anchor on their visual centre
         rankBadge:setAnchorPoint(box[1] * k / sz.width, 1 - 61 / 112)
-        rankBadge:setScale(15 / sz.height)
-        rankBadge:setPosition(L.cardLeft + 24 + rankCaption:getContentSize().width * rankCaption:getScale() + 5, headerY)
+        rankBadge:setScale(21 / sz.height)
+        rankBadge:setPosition(L.cardLeft + 24 + rankCaption:getContentSize().width * rankCaption:getScale() + 5, headerY + 1.2) -- measured on device: the letter art sits ~1 unit low
         self:addChild(rankBadge, 11)
     end
 
@@ -509,7 +510,7 @@ function SkillLayer:trySetCharacterChangeButton(name, level)
         })
         self.changemenu = ui.newMenu({formItem})
         -- mirror of the RANK caption: same header line, same 24-unit inset from the card edge
-        self.changemenu:setPosition(self.L.cardRight - 24 - 32, self.L.cardTop - 14)
+        self.changemenu:setPosition(self.L.cardRight - 24 - 32, self.L.cardTop - 17.5)
         self:addChild(self.changemenu, 15)
     end
 end

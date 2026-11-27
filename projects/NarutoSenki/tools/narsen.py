@@ -465,6 +465,8 @@ def main():
     imp.add_argument("--slot-map", action="append",
                      help="<NewName>:skill01=@ExistingHero:skill01,skill02=skill01  (graft / move actions)")
     imp.add_argument("--max-actions", action="append", help="<NewName>:13  keep only the first N actions")
+    imp.add_argument("--prefer-sheet", action="append",
+                     help="<NewName>=<path part>  same-named frames inside the unit come from matching sheets first")
     imp.add_argument("--stats-from", action="append", help="<NewName>:<ExistingHero>  replace cheat stats by slot")
     imp.add_argument("--graft-from", action="append",
                      help="<Hero>=<dir>: read @Hero grafts from a clean unit folder instead of Resources")

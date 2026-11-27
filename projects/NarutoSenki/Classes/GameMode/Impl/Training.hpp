@@ -123,7 +123,7 @@ public:
 							{
 								auto frame = getSpriteFrame("hp_bottom6.png");
 								if (frame)
-									hero->_hpBar->getHPBottom()->setDisplayFrame(frame);
+									hero->_hpBar->setBottomFrame(frame);
 							}
 							if (layer->getHudLayer())
 							{

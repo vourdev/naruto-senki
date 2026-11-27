@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoHokageFudonSRK</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">57</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">480</p>
+			<p type="behaviour">FutonSRK</p>
+		</data>
+		<frame>
+			<f>NarutoHokage_Yoton_SRK_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NarutoHokage_Yoton_SRK_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>NarutoHokage_Yoton_SRK_04</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setSound">Audio/NarutoHokage/rsledak1.ogg</e>
+			<f>NarutoHokage_Yoton_SRK_05</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoHokage_Yoton_SRK_06</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoHokage_Yoton_SRK_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Yoton_SRK_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Yoton_SRK_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Yoton_SRK_010</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Yoton_SRK_011</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Yoton_SRK_012</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Yoton_SRK_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Yoton_SRK_014</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Yoton_SRK_015</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Yoton_SRK_016</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Yoton_SRK_017</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Yoton_SRK_018</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoHokage_Yoton_SRK_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Yoton_SRK_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Yoton_SRK_021</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Yoton_SRK_022</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Yoton_SRK_023</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Yoton_SRK_024</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Yoton_SRK_025</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Yoton_SRK_026</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Yoton_SRK_027</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoHokage_Yoton_SRK_028</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">20</p>
+			<p type="attackRangeX">80</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoHokage_Yoton_SRK_01</f>
+			<e type="setSound">Audio/NarutoHokage/rsledak2.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoHokage_Yoton_SRK_02</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoHokage_Yoton_SRK_03</f>
+			<e type="setSound">Audio/NarutoHokage/rsledak2.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoHokage_Yoton_SRK_01</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoHokage_Yoton_SRK_02</f>
+			<e type="setSound">Audio/NarutoHokage/rsledak2.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoHokage_Yoton_SRK_03</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoHokage_Yoton_SRK_01</f>
+			<e type="setSound">Audio/NarutoHokage/rsledak2.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoHokage_Yoton_SRK_02</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoHokage_Yoton_SRK_03</f>
+			<e type="setSound">Audio/NarutoHokage/rsledak2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

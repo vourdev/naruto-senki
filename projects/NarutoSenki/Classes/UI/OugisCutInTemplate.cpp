@@ -28,8 +28,22 @@ std::string OugisCutInTemplate::resolveNswosAlias(const std::string &heroName)
 		{"YugitoEdo", "Yugito"},
 		{"HanJinchuriki", "Han"},
 		{"NarutoSage", "SageNaruto"},
+		{"SageNaruto", "SageNaruto"},
 		{"NarutoRikudo", "NarutoRikudou"},
 		{"SasukeImmortal", "ImmortalSasuke"},
+		{"JiraiyaSage", "SageJiraiya"},
+		{"Sasuke", "ImmortalSasuke"},
+		{"HinataWar", "Hinata"},
+		{"Choji2", "Choji"},
+		{"Jugo2", "Jugo"},
+		{"Kimimaro2", "Kimimaro"},
+		{"Anko3", "Anko"},
+		{"ETMadara", "MadaraUchiha"},
+		{"NarutoHarem", "Naruto"},
+		{"AnimalPath", "Nagato"},
+		{"AsuraPath", "Nagato"},
+		{"DevaPath", "Nagato"},
+		{"NarakaPath", "Nagato"},
 	};
 	auto it = kAliases.find(heroName);
 	if (it != kAliases.end())
@@ -161,14 +175,33 @@ bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterG
 		panel->addChild(cutLine, 1);
 	}
 
-	// 3. Portrait: official NSWOS CutIn or diagonal-clipped fallback
+	// 3. Diagonal cyber frames (colored accent + black lightning edge) behind the portrait so the character pops out
+	const char *accentFrameName = isAllySide ? "nswos_ult_frame_1.png" : "nswos_ult_frame_2.png";
+	if (auto accentFrame = getSpriteFrame(accentFrameName))
+	{
+		auto frameAccent = Sprite::createWithSpriteFrame(accentFrame);
+		frameAccent->setAnchorPoint(Vec2(0.0f, 0.0f));
+		frameAccent->setPosition(Vec2(0.0f, 0.0f));
+		frameAccent->setFlipX(flipX);
+		panel->addChild(frameAccent, 2);
+	}
+	if (auto edgeFrame = getSpriteFrame("nswos_ult_frame_3.png"))
+	{
+		auto frameEdge = Sprite::createWithSpriteFrame(edgeFrame);
+		frameEdge->setAnchorPoint(Vec2(0.0f, 0.0f));
+		frameEdge->setPosition(Vec2(0.0f, 0.0f));
+		frameEdge->setFlipX(flipX);
+		panel->addChild(frameEdge, 3);
+	}
+
+	// 4. Portrait: official NSWOS CutIn or diagonal-clipped fallback on top of the frame edges
 	if (auto nswosFrame = resolveNswosCutInFrame(heroName))
 	{
 		auto cutIn = Sprite::createWithSpriteFrame(nswosFrame);
 		cutIn->setAnchorPoint(Vec2(0.0f, 0.0f));
 		cutIn->setPosition(Vec2(0.0f, 0.0f));
 		cutIn->setFlipX(flipX);
-		panel->addChild(cutIn, 2);
+		panel->addChild(cutIn, 4);
 	}
 	else
 	{
@@ -181,7 +214,7 @@ bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterG
 			if (sz.height > 0.0f)
 				portrait->setScale(targetH / sz.height);
 			portrait->setAnchorPoint(Vec2(0.5f, 0.0f));
-			portrait->setPosition(Vec2(isLeftSide ? 168.0f : (kPanelWidth - 168.0f), 0.0f));
+			portrait->setPosition(Vec2(isLeftSide ? 235.0f : (kPanelWidth - 235.0f), 0.0f));
 			portrait->setFlipX(flipX);
 
 			if (auto maskFrame = getSpriteFrame("ult_cut_mask.png"))
@@ -195,32 +228,13 @@ bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterG
 				clipper->setAlphaThreshold(0.05f);
 				clipper->setPosition(Vec2(0.0f, 0.0f));
 				clipper->addChild(portrait);
-				panel->addChild(clipper, 2);
+				panel->addChild(clipper, 4);
 			}
 			else
 			{
-				panel->addChild(portrait, 2);
+				panel->addChild(portrait, 4);
 			}
 		}
-	}
-
-	// 4. Diagonal cyber frames (colored accent + black lightning edge)
-	const char *accentFrameName = isAllySide ? "nswos_ult_frame_1.png" : "nswos_ult_frame_2.png";
-	if (auto accentFrame = getSpriteFrame(accentFrameName))
-	{
-		auto frameAccent = Sprite::createWithSpriteFrame(accentFrame);
-		frameAccent->setAnchorPoint(Vec2(0.0f, 0.0f));
-		frameAccent->setPosition(Vec2(0.0f, 0.0f));
-		frameAccent->setFlipX(flipX);
-		panel->addChild(frameAccent, 3);
-	}
-	if (auto edgeFrame = getSpriteFrame("nswos_ult_frame_3.png"))
-	{
-		auto frameEdge = Sprite::createWithSpriteFrame(edgeFrame);
-		frameEdge->setAnchorPoint(Vec2(0.0f, 0.0f));
-		frameEdge->setPosition(Vec2(0.0f, 0.0f));
-		frameEdge->setFlipX(flipX);
-		panel->addChild(frameEdge, 4);
 	}
 
 	const float offscreenX = isLeftSide ? -140.0f : (winSize.width + 140.0f);

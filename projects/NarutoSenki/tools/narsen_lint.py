@@ -108,8 +108,8 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "MadaraUchiha": [("shards", "MadaraUchiha", "_Skill", ""), _ninja("MadaraSixPaths"),
                      ("plist", "Unit/Ninja/MadaraSixPaths/MadaraSixPaths_Skill.plist"),
                      ("shards", "MadaraSixPaths", "_Skill", "")],
-    "ObitoUnmask": [("char", "ObitoRikudou")],
     "Hashirama": [("char", "SageHashirama")],
+    "NarutoHokage": [("char", "NarutoBaryon")],
     "Danzo": [("char", "DanzoAwakened")],
     "Fu": [("char", "Torune")],
 }
@@ -780,6 +780,22 @@ class Linter:
         if is_ninja:
             self.lint_pivot(hero, actions, sheets, report)
         owners = global_frame_owners(str(self.res))
+        own_frames = self.loader.frame_set([pl for pl in sheets if Path(pl).parent.name == hero])
+        co_resident = set(resident_with(hero))
+        for u, own_list in extras_owner_map().items():
+            if hero in own_list:
+                co_resident.add(u)
+        if hero in transform_map():
+            co_resident.add(transform_map()[hero])
+        collisions: dict[str, list[str]] = {}
+        for f in own_frames:
+            for other in (owners.get(f, set()) & co_resident) - {hero}:
+                if (self.res / "Unit" / "Ninja" / other).is_dir():
+                    collisions.setdefault(other, []).append(f)
+        for other, fs in sorted(collisions.items()):
+            report.add(hero, "frame-collision", "error",
+                       f"{len(fs)} frame(s) in {hero}'s own sheets also defined by co-resident {other} "
+                       f"(global SpriteFrameCache collision): {sorted(fs)[:4]}")
 
         for a in actions:
             refs = [norm_frame(f) for f in a.frames if f.strip()]

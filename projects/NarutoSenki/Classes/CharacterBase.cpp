@@ -419,7 +419,7 @@ void CharacterBase::update(float dt)
 
 	if (_hpBar)
 	{
-		_hpBar->setPositionX(getContentSize().width / 2 - _hpBar->getHPBottom()->getContentSize().width / 2);
+		_hpBar->setPositionX(getContentSize().width / 2 - _hpBar->getDisplayWidth() / 2);
 	}
 }
 
@@ -427,7 +427,7 @@ void CharacterBase::updateHpBarPosition(float dt)
 {
 	if (_hpBar)
 	{
-		_hpBar->setPositionX(getContentSize().width / 2 - _hpBar->getHPBottom()->getContentSize().width / 2);
+		_hpBar->setPositionX(getContentSize().width / 2 - _hpBar->getDisplayWidth() / 2);
 		_hpBar->setPositionY(getHeight());
 	}
 }
@@ -3220,7 +3220,7 @@ void CharacterBase::changeAction()
 
 void CharacterBase::changeAction2()
 {
-	if (getName() == HeroEnum::Minato)
+	if (isHiraishinUser() && skillSPC2Array)
 	{
 		_attackValue = getSpcAttackValue2();
 		setAttackType(getSpcAttack2Type());
@@ -3263,7 +3263,7 @@ void CharacterBase::setActionResume()
 
 void CharacterBase::setActionResume2()
 {
-	if (getName() == HeroEnum::Minato)
+	if (isHiraishinUser())
 	{
 		setSkill2Action(createAnimation(skill2Array, 10, false, true));
 	}
@@ -3785,8 +3785,6 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "Shenwei2" ||
 			 monName == "FakeFuu" ||
 			 monName == "YugitoEdoSlash" ||
-			 monName == "ObitoBulletEffect" ||
-			 monName == "ObitoFireSfx2" ||
 			 monName == "\xE6\x98\x8E\xE7\xA5\x9E\xE9\x97\xA8") // UTF-8 "Myojinmon" (SageHashirama)
 	{
 		_monsterArray.push_back(monster);
@@ -5137,7 +5135,7 @@ void CharacterBase::dead()
 		_controller = nullptr;
 	}
 
-	if (getName() == HeroEnum::Minato || getName() == HeroEnum::Nagato)
+	if (isHiraishinUser() || getName() == HeroEnum::Nagato)
 	{
 		setActionResume2();
 	}
