@@ -424,6 +424,7 @@ static constexpr Entry kEntries[] = {
 	{"menu/menu02", 1.000000f},
 	{"menu/menu03", 1.000000f},
 	{"menu/menu04", 1.000000f},
+	{"menu/menu05", 1.000000f},
 	{"menu/menu_bg", 0.727216f},
 	{"menu/red_flare", 1.000000f},
 	{"menu/siluet_1", 0.686981f},

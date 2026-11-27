@@ -412,6 +412,7 @@ NswosAssets = { K = 0.909091, ratio = {
     ['menu/menu02'] = 1.000000,
     ['menu/menu03'] = 1.000000,
     ['menu/menu04'] = 1.000000,
+    ['menu/menu05'] = 1.000000,
     ['menu/menu_bg'] = 0.727216,
     ['menu/red_flare'] = 1.000000,
     ['menu/siluet_1'] = 0.686981,

@@ -39,3 +39,6 @@ require 'ui.HeroPreviewLabel'
 require 'ui.SelectLayer'
 require 'ui.NswosSelect'
 require 'ui.SkillLayer'
+
+-- Online Battle screens (lua/online, isolated from the offline screens)
+require 'online.OnlineMenu'
