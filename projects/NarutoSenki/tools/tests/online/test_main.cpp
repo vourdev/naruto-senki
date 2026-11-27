@@ -6,9 +6,13 @@
 #include "Online/Proto/Wire.h"
 #include "Online/Session/RoomCode.h"
 #include "Online/Session/Discovery.h"
+#include "Online/Session/ClientSession.h"
+#include "Online/Session/HostSession.h"
+#include "Online/Session/Lobby.h"
 #include "Online/Net/ReliableChannel.h"
 #include "Online/Net/UdpSocket.h"
 
+#include <memory>
 #include <random>
 #include <unistd.h>
 
@@ -345,6 +349,202 @@ TEST(finder_ignores_other_codes_and_times_out)
 	}
 	CHECK(finder.state() == RoomFinder::NotFound);
 	CHECK(now >= 5.0);
+}
+
+TEST(lobby_mode_rules)
+{
+	Lobby l;
+	CHECK_EQ(l.addPlayer("H", true), 0);
+	CHECK_EQ(l.addPlayer("A", false), 1);
+	CHECK(l.setMode(0, 1));
+	CHECK_EQ(l.snapshot().mode, 0);
+	l.addPlayer("B", false);
+	CHECK_EQ(l.snapshot().mode, 1); // 3 players: 1v1 is no longer possible
+	CHECK(!l.setMode(0, 1));
+	CHECK(l.setMode(2, 5));
+	CHECK(!l.setMode(7, 1));
+	CHECK(!l.setMode(1, 99));
+	l.addPlayer("C", false);
+	l.addPlayer("D", false);
+	CHECK_EQ(l.addPlayer("E", false), 255);
+	const uint32_t rev = l.snapshot().rev;
+	l.removePlayer(2);
+	CHECK(l.snapshot().rev > rev);
+	CHECK_EQ(l.addPlayer("F", false), 2); // lowest free id is reused
+}
+
+// Loopback rig: one host and N clients on 127.0.0.1 with test ports and a fake clock.
+struct Rig
+{
+	SessionOptions opts;
+	HostSession host;
+	std::vector<std::unique_ptr<ClientSession>> clients;
+	double now = 0;
+
+	explicit Rig(int portOffset)
+	{
+		opts.gamePort = testPort(portOffset);
+		opts.discoveryPort = testPort(portOffset + 1);
+		opts.discoveryTargets = {NetAddr{ipv4(127, 0, 0, 1), opts.discoveryPort}};
+	}
+	ClientSession &addClient(const std::string &name, uint8_t protoVersion = kProtocolVersion)
+	{
+		clients.emplace_back(new ClientSession());
+		SessionOptions o = opts;
+		o.protoVersion = protoVersion;
+		clients.back()->join(host.code(), name, now, o);
+		return *clients.back();
+	}
+	void step(double seconds, bool hostRuns = true, int frozenClient = -1)
+	{
+		for (double t = 0; t < seconds; t += 0.01)
+		{
+			now += 0.01;
+			if (hostRuns)
+				host.update(now);
+			for (size_t i = 0; i < clients.size(); ++i)
+				if (int(i) != frozenClient)
+					clients[i]->update(now);
+			sleepMs(1);
+		}
+	}
+};
+
+template <typename E>
+static bool sawEvent(std::vector<E> &log, typename E::Type type)
+{
+	for (auto &e : log)
+		if (e.type == type)
+			return true;
+	return false;
+}
+
+static void drain(ClientSession &c, std::vector<ClientEvent> &log)
+{
+	for (auto &e : c.pollEvents())
+		log.push_back(e);
+}
+
+static void drain(HostSession &h, std::vector<HostEvent> &log)
+{
+	for (auto &e : h.pollEvents())
+		log.push_back(e);
+}
+
+TEST(join_flow_shows_both_players)
+{
+	Rig rig(10);
+	CHECK(rig.host.start("Host", 42, rig.opts));
+	auto &c = rig.addClient("Ani");
+	rig.step(1.5);
+	std::vector<ClientEvent> ev;
+	drain(c, ev);
+	CHECK(sawEvent(ev, ClientEvent::Joined));
+	CHECK_EQ(c.lobby().slots.size(), 2u);
+	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 2u);
+	CHECK_EQ(c.myId(), 1);
+	bool names = c.lobby().slots.size() == 2 && c.lobby().slots[0].name == "Host" && c.lobby().slots[1].name == "Ani";
+	CHECK(names);
+}
+
+TEST(join_rejected_when_full)
+{
+	Rig rig(20);
+	CHECK(rig.host.start("Host", 1, rig.opts));
+	for (int i = 0; i < 4; ++i)
+		rig.addClient("P" + std::to_string(i));
+	rig.step(1.5);
+	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 5u);
+	auto &late = rig.addClient("Late");
+	rig.step(1.5);
+	std::vector<ClientEvent> ev;
+	drain(late, ev);
+	bool rejectedFull = false;
+	for (auto &e : ev)
+		rejectedFull = rejectedFull || (e.type == ClientEvent::Rejected && e.reason == uint8_t(RejectReason::Full));
+	CHECK(rejectedFull);
+	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 5u);
+}
+
+TEST(join_rejected_on_version_mismatch)
+{
+	Rig rig(30);
+	CHECK(rig.host.start("Host", 2, rig.opts));
+	auto &old = rig.addClient("Old", 99);
+	rig.step(1.5);
+	std::vector<ClientEvent> ev;
+	drain(old, ev);
+	bool rejectedVersion = false;
+	for (auto &e : ev)
+		rejectedVersion = rejectedVersion || (e.type == ClientEvent::Rejected && e.reason == uint8_t(RejectReason::Version));
+	CHECK(rejectedVersion);
+	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 1u);
+}
+
+TEST(host_mode_change_reaches_clients)
+{
+	Rig rig(40);
+	CHECK(rig.host.start("Host", 3, rig.opts));
+	auto &c = rig.addClient("Ani");
+	rig.step(1.0);
+	CHECK(rig.host.setMode(2, 5));
+	rig.step(0.5);
+	CHECK_EQ(c.lobby().mode, 2);
+	CHECK_EQ(c.lobby().mapId, 5);
+}
+
+TEST(peer_timeout_removes_player)
+{
+	Rig rig(50);
+	CHECK(rig.host.start("Host", 4, rig.opts));
+	rig.addClient("Ani");
+	rig.step(1.0);
+	std::vector<HostEvent> ev;
+	drain(rig.host, ev);
+	rig.step(5.5, true, 0); // client 0 stops sending
+	drain(rig.host, ev);
+	CHECK(sawEvent(ev, HostEvent::PlayerTimedOut));
+	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 1u);
+}
+
+TEST(client_reports_host_lost)
+{
+	Rig rig(60);
+	CHECK(rig.host.start("Host", 5, rig.opts));
+	auto &c = rig.addClient("Ani");
+	rig.step(1.0);
+	rig.host.stop(false); // crash: no Leave
+	rig.step(5.5, false);
+	std::vector<ClientEvent> ev;
+	drain(c, ev);
+	CHECK(sawEvent(ev, ClientEvent::HostLost));
+}
+
+TEST(host_leave_is_immediate_for_clients)
+{
+	Rig rig(70);
+	CHECK(rig.host.start("Host", 6, rig.opts));
+	auto &c = rig.addClient("Ani");
+	rig.step(1.0);
+	rig.host.stop(true);
+	rig.step(0.5, false);
+	std::vector<ClientEvent> ev;
+	drain(c, ev);
+	CHECK(sawEvent(ev, ClientEvent::HostLost));
+}
+
+TEST(leave_is_immediate)
+{
+	Rig rig(80);
+	CHECK(rig.host.start("Host", 7, rig.opts));
+	auto &c = rig.addClient("Ani");
+	rig.step(1.0);
+	c.leave();
+	rig.step(0.5);
+	std::vector<HostEvent> ev;
+	drain(rig.host, ev);
+	CHECK(sawEvent(ev, HostEvent::PlayerLeft));
+	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 1u);
 }
 
 int main()
