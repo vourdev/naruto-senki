@@ -1842,4 +1842,8 @@
 	<path src="Itachi">Audio\Itachi\EX_5_6.ogg</path>
 	<path src="Itachi">Audio\Itachi\EX_2_1.ogg</path>
 	<path src="Itachi">Audio\Itachi\IS_5_2.ogg</path>
+	<path src="SasukeRinnegan">Audio\SasukeRinnegan\Skill01_01_ChidoriCharge.ogg</path>
+	<path src="SasukeRinnegan">Audio\SasukeRinnegan\Skill01_03_SHARINGANaura.ogg</path>
+	<path src="SasukeRinnegan">Audio\SasukeRinnegan\Skill01_02_Chidorii.ogg</path>
+	<path src="SasukeRinnegan">Audio\SasukeRinnegan\Skill01_04_Shh.ogg</path>
 </file>
