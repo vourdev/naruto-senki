@@ -680,6 +680,19 @@ class Importer:
             f.text = want(strip_png(f.text or ""))
         if fix_audio:
             fix_audio(root)
+        # Mons / Projectiles this entity spawns belong to the hero's closure too (AGENTS §12 #3)
+        self._entity_stack = getattr(self, "_entity_stack", set())
+        self._entity_stack.add((folder, name))
+        for e in events_of(root, "setMon", "setDMon", "setTrap", "setBullet"):
+            sub_name = (e.text or "").strip()
+            sub_folder = "Projectile" if e.get("type") == "setBullet" else "Mon"
+            if (sub_folder, sub_name) in self._entity_stack:
+                continue
+            sub_defs = self.bullet_defs if sub_folder == "Projectile" else self.mon_defs
+            sub_new = self._entity(tx, u, sub_folder, sub_name, sub_defs, want, fix_audio)
+            if sub_new:
+                e.text = sub_new
+        self._entity_stack.discard((folder, name))
         idle = list(root)[0].find("data") if len(root) else None
         if idle is not None and len(idle) and idle[0].get("type") == "attackType":
             idle[0].text = new

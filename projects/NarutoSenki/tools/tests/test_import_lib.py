@@ -146,3 +146,40 @@ class TransactionTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NestedEntityTest(unittest.TestCase):
+    """A Mon spawned by an imported Projectile is part of the hero's closure (AGENTS §12 #3): it must
+    be renamed into the hero namespace even when the game already has a Mon with the same name."""
+
+    def test_mon_spawned_by_projectile_is_vendored_and_renamed(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            res, pkg = tmp / "res", tmp / "pkg"
+            (res / "Unit" / "Mon").mkdir(parents=True)
+            (res / "Unit" / "Projectile").mkdir(parents=True)
+            # the game's own (unrelated) Jibaku
+            (res / "Unit" / "Mon" / "Jibaku.xml").write_text(
+                '<unit><action name="Idle"><frame><f>Jibaku_Move_01</f></frame></action></unit>')
+            (pkg / "Bullet").mkdir(parents=True)
+            (pkg / "Mon").mkdir(parents=True)
+            (pkg / "Bullet" / "Prim.xml").write_text(
+                '<unit><action name="Idle"><data><p type="attackType">Prim</p></data>'
+                '<frame><f>Prim_01</f><e type="setMon">Jibaku</e></frame></action></unit>')
+            (pkg / "Mon" / "Jibaku.xml").write_text(
+                '<unit><action name="Idle"><data><p type="attackType">Jibaku</p></data>'
+                '<frame><f>Dimension_Op_01</f></frame></action></unit>')
+            (pkg / "Hero.xml").write_text("<unit/>")
+            u = I.UnitSpec(pkg / "Hero.xml", "Obi")
+            imp = I.Importer(pkg, [u], res=res)
+            tx = I.Transaction(res, tmp / "_bk")
+            new = imp._entity(tx, u, "Projectile", "Prim", imp.bullet_defs, lambda f, *_: f)
+            self.assertEqual(new, "ObiPrim")
+            prim = (res / "Unit" / "Projectile" / "ObiPrim.xml").read_text()
+            self.assertIn(">ObiJibaku<", prim)
+            mon = (res / "Unit" / "Mon" / "ObiJibaku.xml").read_text()
+            self.assertIn("Dimension_Op_01", mon)
+            # the game's Jibaku is untouched
+            self.assertIn("Jibaku_Move_01", (res / "Unit" / "Mon" / "Jibaku.xml").read_text())
+        finally:
+            shutil.rmtree(tmp)
