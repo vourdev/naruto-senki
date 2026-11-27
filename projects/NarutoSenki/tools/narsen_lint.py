@@ -45,8 +45,6 @@ ALLOWLIST_PATH = Path(__file__).resolve().parent / "lint_allowlist.toml"
 MAX_TEXTURE = 2048
 PIVOT_TOLERANCE = 24  # px a skill's first frame may sit above the Idle feet
 WALK_PIVOT_TOLERANCE = 12  # px any Walk frame may drift from the Idle feet
-PIVOT_SINK_TOLERANCE = 30  # px any frame may sink below Idle feet for grounded units
-GROUNDED_PIVOT_UNITS = {"NarutoKuramaLink", "FinalNaruto", "NarutoRikudou"}
 MIN_HERO_ACTIONS = 13
 MIN_ENTITY_ACTIONS = 8
 HERO_ACTION_NAMES = ["Idle", "Walk", "Hurt", "AirHurt", "KnockDown", "Float", "Dead", "nAttack",
@@ -862,6 +860,22 @@ class Linter:
         if self.check_registry and is_ninja:
             self.lint_registry(hero, report)
             self.lint_ui(hero, report)
+        if is_ninja and len(actions) > 1:
+            for k, v in actions[1].events:
+                try:
+                    fast = k == "setDelay" and float(v) < -2
+                except (TypeError, ValueError):
+                    fast = False
+                if fast:
+                    report.add(hero, "walk-speed", "warning",
+                               f"'Walk' setDelay {v}: frames play at {max(0.01, 0.1 + float(v) / 100):.2f} s instead "
+                               f"of 0.10 s, legs cycle faster than the stock walk")
+                    break
+        summoned_only = hero in extras_owner_map() and hero not in transform_map().values()
+        if is_ninja and len(actions) > 12 and hero in reachable_units() and not summoned_only and \
+                not any(k == "setOugis" for k, _ in actions[12].events):
+            report.add(hero, "ougi-cutin", "warning",
+                       "skill05 (ougi 2) has no setOugis event: the ougi plays without the CutIn panel")
         if is_ninja and hero not in reachable_units():
             report.add(hero, "unreachable", "warning",
                        "not in select roster, kHeroList or any transform/preload chain: game never spawns it")
@@ -955,7 +969,7 @@ class Linter:
 
     def lint_pivot(self, hero, actions, sheets, report):
         """Skill frames drawn far above the Idle feet = lost pivot (the 'jumps to the top of the
-        screen when casting' bug), and Walk/skill frames sinking far below Idle = offscreen clip."""
+        screen when casting' bug), and Walk frames drifting vertically from the Idle feet."""
         if not hasattr(self, "_png_cache"):
             self._png_cache = {}
         idle = next((norm_frame(f) for f in actions[0].frames if f.strip()), None) if actions else None
@@ -970,7 +984,6 @@ class Linter:
                     report.add(hero, "pivot-drift", "warning",
                                f"'Walk': frame {fname} drifts {foot - base:+.0f} px vertically from Idle feet")
                     break
-        check_sink = hero in GROUNDED_PIVOT_UNITS
         for a in actions[7:]:
             first = next((norm_frame(f) for f in a.frames if f.strip()), None)
             foot = self._frame_foot(sheets, first) if first else None
@@ -978,18 +991,9 @@ class Linter:
                 report.add(hero, "pivot-drift", "warning",
                            f"'{a.name}': first frame {first} is drawn {foot - base:.0f} px above the Idle feet "
                            f"(lost offset/pivot -> hero jumps up when casting; allowlist only real aerial skills)")
-            if check_sink:
-                worst = None
-                for rf in a.frames:
-                    fname = norm_frame(rf)
-                    ft = self._frame_foot(sheets, fname) if fname else None
-                    if ft is not None and base - ft > PIVOT_SINK_TOLERANCE:
-                        if worst is None or ft < worst[1]:
-                            worst = (fname, ft)
-                if worst is not None:
-                    report.add(hero, "pivot-drift", "warning",
-                               f"'{a.name}': frame {worst[0]} sinks {base - worst[1]:.0f} px below Idle feet "
-                               f"(excess negative offset -> clips under ground)")
+            # No "sinks below the feet" rule: ground splashes, smoke and craters legitimately extend
+            # below the feet, and raising those frames lifted the whole body (NarutoRikudou skill02
+            # "jumps up" bug). Frame placement must stay identical to the source package.
 
     def lint_sheets(self, hero, sheets, report, own_folder: Path):
         loaded = set(sheets)

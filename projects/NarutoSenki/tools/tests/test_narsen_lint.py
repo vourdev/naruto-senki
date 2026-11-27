@@ -212,7 +212,9 @@ class PivotTest(LintFixture):
         msgs = [i.message for i in rep.issues if i.code == "pivot-drift"]
         self.assertTrue(any("'Walk'" in m for m in msgs), msgs)
 
-    def test_grounded_unit_mid_skill_sink_is_flagged(self):
+    def test_skill_frame_below_feet_is_not_flagged(self):
+        # ground splashes / smoke legitimately reach below the feet; "fixing" them by raising the
+        # frame lifted NarutoRikudou's body mid-skill. Placement must stay as in the source package.
         hero = "NarutoRikudou"
         d = self.res / "Unit" / "Ninja" / hero
         d.mkdir(parents=True, exist_ok=True)
@@ -224,7 +226,26 @@ class PivotTest(LintFixture):
         write_sheet(d / f"{hero}.plist", frames, alpha=255)
         _, rep = self.lint(hero)
         msgs = [i.message for i in rep.issues if i.code == "pivot-drift"]
-        self.assertTrue(any("skill01_02" in m for m in msgs), msgs)
+        self.assertFalse(any("skill01_02" in m for m in msgs), msgs)
+
+    def test_ougi2_without_setougis_is_flagged(self):
+        hero = "NarutoRikudou"
+        d = self.res / "Unit" / "Ninja" / hero
+        d.mkdir(parents=True, exist_ok=True)
+        acts = [action(n, [f"{hero}_{n}_01"]) for n in L.HERO_ACTION_NAMES]
+        (d / f"{hero}.xml").write_text('<?xml version="1.0" encoding="utf-8"?><unit>' + "".join(acts) + "</unit>")
+        write_sheet(d / f"{hero}.plist", {f"{hero}_{n}_01": (0, 0, 8, 8, "{0,0}", "{8,8}") for n in L.HERO_ACTION_NAMES}, alpha=255)
+        _, rep = self.lint(hero)
+        self.assertIn("ougi-cutin", [i.code for i in rep.issues])
+
+    def test_fast_walk_is_flagged(self):
+        hero = "NarutoKuramaLink"
+        d = self.res / "Unit" / "Ninja" / hero
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"{hero}.xml").write_text(hero_xml(hero, extra={"Walk": '<e type="setDelay">-5</e>'}))
+        write_sheet(d / f"{hero}.plist", {f"{hero}_{n}_01": (0, 0, 8, 8, "{0,0}", "{8,8}") for n in L.HERO_ACTION_NAMES}, alpha=255)
+        _, rep = self.lint(hero)
+        self.assertIn("walk-speed", [i.code for i in rep.issues])
 
 
 class LoaderMirrorTest(unittest.TestCase):

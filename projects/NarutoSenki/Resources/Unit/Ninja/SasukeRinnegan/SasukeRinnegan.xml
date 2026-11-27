@@ -312,6 +312,7 @@
 			<f>SasukeRinnegan_G05_Skill05_01</f>
 			<e type="setCommand">setInvincible</e>
 			<f>SasukeRinnegan_G05_Skill05_02</f>
+			<e type="setOugis">10</e>
 			<e type="setSound">Audio/SasukeRinnegan/UuOooAAAA.ogg</e>
 			<f>SasukeRinnegan_G05_Skill05_03</f>
 			<f>SasukeRinnegan_G05_Skill05_04</f>

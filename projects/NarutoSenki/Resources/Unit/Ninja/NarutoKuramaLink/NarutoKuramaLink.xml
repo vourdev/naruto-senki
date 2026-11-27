@@ -37,7 +37,6 @@
 			<f>NarutoKuramaLink_Walk_10</f>
 			<f>NarutoKuramaLink_Walk_11</f>
 			<f>NarutoKuramaLink_Walk_12</f>
-			<e type="setDelay">-5</e>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -364,6 +363,7 @@
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<f>NarutoKuramaLink_Skill05_01</f>
 			<f>NarutoKuramaLink_Skill05_02</f>
+			<e type="setOugis">10</e>
 			<f>NarutoKuramaLink_Skill05_03</f>
 			<f>NarutoKuramaLink_Skill05_04</f>
 			<f>NarutoKuramaLink_Skill05_05</f>

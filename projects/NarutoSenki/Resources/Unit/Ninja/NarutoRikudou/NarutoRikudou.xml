@@ -37,7 +37,6 @@
 			<f>NarutoRikudou_Walk_10</f>
 			<f>NarutoRikudou_Walk_11</f>
 			<f>NarutoRikudou_Walk_12</f>
-			<e type="setDelay">-5</e>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -387,6 +386,7 @@
 			<e type="setCommand">setInvincible</e>
 			<f>NarutoRikudou_Skill05_01</f>
 			<f>NarutoRikudou_Skill05_02</f>
+			<e type="setOugis">10</e>
 			<f>NarutoRikudou_Skill05_03</f>
 			<f>NarutoRikudou_Skill05_04</f>
 			<f>NarutoRikudou_Skill05_05</f>
