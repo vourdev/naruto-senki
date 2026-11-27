@@ -76,6 +76,8 @@ end
 function JoinLayer:poll()
     for _, ev in ipairs(online.poll()) do
         if ev.type == 'joined' then
+            -- stop polling: events that arrive during the fade belong to RoomLayer (e.g. hostLost)
+            self:unscheduleUpdate()
             director.replaceSceneWithFade(OnlineUi.newScene(RoomLayer.new()), 0.4)
             return
         elseif ev.type == 'notFound' then

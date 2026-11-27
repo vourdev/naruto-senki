@@ -42,7 +42,7 @@ public:
 	static std::string playerName();
 	static void setPlayerName(const std::string &name);
 
-	void update(float dt) override;
+	void update(float) override;
 
 private:
 	void startTicking();

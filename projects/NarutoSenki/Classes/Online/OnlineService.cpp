@@ -48,11 +48,28 @@ void OnlineService::setMulticastLock(bool on)
 #endif
 }
 
+// DHCP gateway of the Wi-Fi this phone joined (the hotspot phone when joining a hotspot), 0 if none
+static uint32_t wifiGateway()
+{
+#if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
+	JniMethodInfo t;
+	if (JniHelper::getStaticMethodInfo(t, "com/blacksoul/narutosenki/NarutoSenki", "getWifiGateway", "()I"))
+	{
+		const uint32_t g = uint32_t(t.env->CallStaticIntMethod(t.classID, t.methodID));
+		t.env->DeleteLocalRef(t.classID);
+		// DhcpInfo stores a.b.c.d as d<<24 | c<<16 | b<<8 | a
+		return ((g & 0xFFu) << 24) | ((g >> 8 & 0xFFu) << 16) | ((g >> 16 & 0xFFu) << 8) | (g >> 24 & 0xFFu);
+	}
+#endif
+	return 0;
+}
+
 void OnlineService::startTicking()
 {
 	if (_ticking)
 		return;
 	_ticking = true;
+	_now = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
 	setMulticastLock(true);
 	CCDirector::sharedDirector()->getScheduler()->scheduleUpdateForTarget(this, 0, false);
 }
@@ -87,7 +104,10 @@ bool OnlineService::join(const std::string &code, const std::string &name)
 	_events.clear();
 	_client.reset(new ClientSession());
 	startTicking();
-	if (!_client->join(code, name, _now))
+	SessionOptions opts;
+	if (const uint32_t g = wifiGateway())
+		opts.gateways.push_back(g);
+	if (!_client->join(code, name, _now, opts))
 	{
 		_client.reset();
 		stopTicking();
@@ -158,9 +178,10 @@ std::vector<ServiceEvent> OnlineService::poll()
 	return out;
 }
 
-void OnlineService::update(float dt)
+void OnlineService::update(float)
 {
-	_now += dt;
+	// wall clock, not the scheduler dt: time spent in background must count towards timeouts
+	_now = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
 	if (_host)
 	{
 		_host->update(_now);
@@ -207,13 +228,11 @@ void OnlineService::update(float dt)
 
 std::string OnlineService::localIp()
 {
-	for (const auto &i : UdpSocket::interfaces())
-	{
-		NetAddr a{i.ip, 0};
-		std::string s = a.str();
-		return s.substr(0, s.find(':'));
-	}
-	return "";
+	const uint32_t ip = pickLanAddress(UdpSocket::interfaces());
+	if (!ip)
+		return "";
+	const std::string s = NetAddr{ip, 0}.str();
+	return s.substr(0, s.find(':'));
 }
 
 std::string OnlineService::playerName()

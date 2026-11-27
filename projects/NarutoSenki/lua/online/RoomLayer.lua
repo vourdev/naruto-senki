@@ -157,7 +157,7 @@ end
 function RoomLayer:poll()
     for _, ev in ipairs(online.poll()) do
         if ev.type == 'hostLost' then
-            online_backToOnlineMenu('The host left the room.')
+            online_backToOnlineMenu('Connection to the room was lost.')
             return
         elseif ev.type == 'playerJoined' then
             nswos.playUiSfx('confirm')
