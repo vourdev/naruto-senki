@@ -4,278 +4,70 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>NarutoBaryon_AirHurt_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{274,1995},{49,49}}</string>
-			<key>offset</key>
-			<string>{0,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,1},{49,49}}</string>
-			<key>sourceSize</key>
-			<string>{49,50}</string>
-		</dict>
-		<key>NarutoBaryon_Float_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{50,49}</string>
-		</dict>
-		<key>NarutoBaryon_Float_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{65,58}</string>
-		</dict>
-		<key>NarutoBaryon_Hurt_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{53,69}</string>
-		</dict>
-		<key>NarutoBaryon_Hurt_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{48,69}</string>
-		</dict>
-		<key>NarutoBaryon_Idle_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1441,1860},{61,63}}</string>
-			<key>offset</key>
-			<string>{-1,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,2},{61,63}}</string>
-			<key>sourceSize</key>
-			<string>{63,65}</string>
-		</dict>
-		<key>NarutoBaryon_Idle_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{63,65}</string>
-		</dict>
-		<key>NarutoBaryon_Idle_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{63,65}</string>
-		</dict>
 		<key>NarutoBaryon_KnockDown_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{931,1355},{45,41}}</string>
+			<string>{{1006,1355},{76,40}}</string>
 			<key>offset</key>
-			<string>{6.5,-7}</string>
+			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{13,21},{45,41}}</string>
+			<string>{{0,0},{76,40}}</string>
 			<key>sourceSize</key>
-			<string>{58,69}</string>
+			<string>{76,40}</string>
 		</dict>
 		<key>NarutoBaryon_KnockDown_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{978,1355},{49,35}}</string>
+			<string>{{214,2016},{80,31}}</string>
 			<key>offset</key>
-			<string>{0.5,-17}</string>
+			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{10,34},{49,35}}</string>
+			<string>{{0,0},{80,31}}</string>
 			<key>sourceSize</key>
-			<string>{68,69}</string>
+			<string>{80,31}</string>
 		</dict>
 		<key>NarutoBaryon_KnockDown_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{296,1995},{41,52}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{0,0},{41,52}}</string>
 			<key>sourceSize</key>
-			<string>{75,69}</string>
+			<string>{41,52}</string>
 		</dict>
 		<key>NarutoBaryon_KnockDown_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1586,2021},{25,26}}</string>
-			<key>offset</key>
-			<string>{-6,-8.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,30},{25,26}}</string>
-			<key>sourceSize</key>
-			<string>{37,69}</string>
-		</dict>
-		<key>NarutoBaryon_KnockDown_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{214,1995},{58,51}}</string>
-			<key>offset</key>
-			<string>{2,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{4,11},{58,51}}</string>
-			<key>sourceSize</key>
-			<string>{62,69}</string>
-		</dict>
-		<key>NarutoBaryon_NAttack_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{931,1355},{73,47}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{0,0},{73,47}}</string>
 			<key>sourceSize</key>
-			<string>{54,62}</string>
-		</dict>
-		<key>NarutoBaryon_NAttack_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{84,62}</string>
-		</dict>
-		<key>NarutoBaryon_NAttack_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{47,68}</string>
+			<string>{73,47}</string>
 		</dict>
 		<key>NarutoBaryon_NAttack_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{1441,1860},{69,68}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{16,-16}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{40,31},{69,68}}</string>
 			<key>sourceSize</key>
-			<string>{59,64}</string>
-		</dict>
-		<key>NarutoBaryon_NAttack_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{87,64}</string>
-		</dict>
-		<key>NarutoBaryon_NAttack_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{84,64}</string>
-		</dict>
-		<key>NarutoBaryon_NAttack_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{52,70}</string>
-		</dict>
-		<key>NarutoBaryon_NAttack_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{52,70}</string>
+			<string>{116,98}</string>
 		</dict>
 		<key>NarutoBaryon_Skill10_001</key>
 		<dict>
@@ -458,84 +250,6 @@
 			<string>{{0,0},{0,0}}</string>
 			<key>sourceSize</key>
 			<string>{51,73}</string>
-		</dict>
-		<key>NarutoBaryon_Walk_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{274,2046},{2,1}}</string>
-			<key>offset</key>
-			<string>{-17.5,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{18,27},{2,1}}</string>
-			<key>sourceSize</key>
-			<string>{73,53}</string>
-		</dict>
-		<key>NarutoBaryon_Walk_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{72,53}</string>
-		</dict>
-		<key>NarutoBaryon_Walk_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{59,53}</string>
-		</dict>
-		<key>NarutoBaryon_Walk_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{73,53}</string>
-		</dict>
-		<key>NarutoBaryon_Walk_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{72,53}</string>
-		</dict>
-		<key>NarutoBaryon_Walk_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{53,53}</string>
 		</dict>
 		<key>NarutoHokage_NarutoBaryonMode_Skill05_01</key>
 		<dict>

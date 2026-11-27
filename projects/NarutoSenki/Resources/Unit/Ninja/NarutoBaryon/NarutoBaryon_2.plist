@@ -4,6 +4,58 @@
 <dict>
 	<key>frames</key>
 	<dict>
+		<key>NarutoBaryon_Float_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1776,1946},{113,90}}</string>
+			<key>offset</key>
+			<string>{-6.5,-36}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{3,57},{113,90}}</string>
+			<key>sourceSize</key>
+			<string>{132,132}</string>
+		</dict>
+		<key>NarutoBaryon_KnockDown_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1239,1963},{97,70}}</string>
+			<key>offset</key>
+			<string>{0.5,-36}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{18,67},{97,70}}</string>
+			<key>sourceSize</key>
+			<string>{132,132}</string>
+		</dict>
+		<key>NarutoBaryon_KnockDown_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1120,1963},{117,76}}</string>
+			<key>offset</key>
+			<string>{0.5,-50}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{8,78},{117,76}}</string>
+			<key>sourceSize</key>
+			<string>{132,132}</string>
+		</dict>
+		<key>NarutoBaryon_NAttack_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1670,1946},{104,101}}</string>
+			<key>offset</key>
+			<string>{9,-22.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{23,38},{104,101}}</string>
+			<key>sourceSize</key>
+			<string>{132,132}</string>
+		</dict>
 		<key>NarutoBaryon_NarutoBaryonMode_Skill01_012</key>
 		<dict>
 			<key>frame</key>
@@ -355,6 +407,19 @@
 			<key>sourceSize</key>
 			<string>{700,472}</string>
 		</dict>
+		<key>NarutoBaryon_Walk_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1891,1946},{98,101}}</string>
+			<key>offset</key>
+			<string>{-6,-20.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{11,36},{98,101}}</string>
+			<key>sourceSize</key>
+			<string>{132,132}</string>
+		</dict>
 	</dict>
 	<key>metadata</key>
 	<dict>
@@ -363,7 +428,7 @@
 		<key>realTextureFileName</key>
 		<string>NarutoBaryon_2.png</string>
 		<key>size</key>
-		<string>{2048,2036}</string>
+		<string>{2048,2048}</string>
 		<key>textureFileName</key>
 		<string>NarutoBaryon_2.png</string>
 	</dict>
