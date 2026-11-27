@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ItachiET_Bunshin</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">999</p>
+			<p type="behaviour">FakeItachi</p>
+		</data>
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Itachi_Kontol</f>
+			<e type="setDelay">-10</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Itachi_Kontol</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Itachi_Kontol</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Itachi_Kontol</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Itachi_Muncul2_01</f>
+			<f>Itachi_Muncul2_02</f>
+			<f>Itachi_Muncul2_03</f>
+			<f>Itachi_Muncul2_04</f>
+			<f>Itachi_Muncul2_05</f>
+			<f>Itachi_Muncul2_06</f>
+			<f>Itachi_Muncul2_07</f>
+			<f>Itachi_Muncul2_08</f>
+			<e type="setSound">Audio/Itachi/Crow_Away.ogg</e>
+			<e type="setMon">ItachiET_BunshinSword1</e>
+			<f>Itachi_ItachiET_Bunshin_01</f>
+			<f>Itachi_ItachiET_Bunshin_02</f>
+			<f>Itachi_ItachiET_Bunshin_03</f>
+			<f>Itachi_ItachiET_Bunshin_04</f>
+			<f>Itachi_ItachiET_Bunshin_05</f>
+			<f>Itachi_ItachiET_Bunshin_06</f>
+			<f>Itachi_ItachiET_Bunshin_07</f>
+			<f>Itachi_ItachiET_Bunshin_08</f>
+			<e type="setMon">ItachiET_BunshinSword2</e>
+			<f>Itachi_ItachiET_Bunshin_09</f>
+			<f>Itachi_ItachiET_Bunshin_10</f>
+			<f>Itachi_ItachiET_Bunshin_11</f>
+			<f>Itachi_ItachiET_Bunshin_12</f>
+			<f>Itachi_ItachiET_Bunshin_13</f>
+			<f>Itachi_ItachiET_Bunshin_14</f>
+			<f>Itachi_ItachiET_Bunshin_15</f>
+			<f>Itachi_ItachiET_Bunshin_16</f>
+			<f>Itachi_ItachiET_Bunshin_17</f>
+			<e type="setSound">Audio/Itachi/Crow_Away.ogg</e>
+			<f>Itachi_Ngilang_01</f>
+			<f>Itachi_Ngilang_02</f>
+			<f>Itachi_Ngilang_03</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Itachi_Muncul2_01</f>
+			<f>Itachi_Muncul2_02</f>
+			<f>Itachi_Muncul2_03</f>
+			<f>Itachi_Muncul2_04</f>
+			<f>Itachi_Muncul2_05</f>
+			<f>Itachi_Muncul2_06</f>
+			<f>Itachi_Muncul2_07</f>
+			<f>Itachi_Muncul2_08</f>
+			<e type="setSound">Audio/Itachi/Crow_Come.ogg</e>
+			<e type="setMon">ItachiET_BunshinSword1</e>
+			<f>Itachi_ItachiET_Bunshin_01</f>
+			<e type="setSound">Audio/Itachi/SLS1_1.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Itachi_ItachiET_Bunshin_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Itachi_ItachiET_Bunshin_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Itachi_ItachiET_Bunshin_04</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Itachi_ItachiET_Bunshin_05</f>
+			<f>Itachi_ItachiET_Bunshin_06</f>
+			<f>Itachi_ItachiET_Bunshin_07</f>
+			<f>Itachi_ItachiET_Bunshin_08</f>
+			<e type="setMon">ItachiET_BunshinSword2</e>
+			<f>Itachi_ItachiET_Bunshin_09</f>
+			<e type="setSound">Audio/Itachi/SLS1_2.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Itachi_ItachiET_Bunshin_10</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Itachi_ItachiET_Bunshin_11</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Itachi_ItachiET_Bunshin_12</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Itachi_ItachiET_Bunshin_13</f>
+			<f>Itachi_ItachiET_Bunshin_14</f>
+			<f>Itachi_ItachiET_Bunshin_15</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Itachi_ItachiET_Bunshin_16</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Itachi_ItachiET_Bunshin_17</f>
+			<e type="setSound">Audio/Itachi/Crow_Away.ogg</e>
+			<f>Itachi_Ngilang_01</f>
+			<f>Itachi_Ngilang_02</f>
+			<f>Itachi_Ngilang_03</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

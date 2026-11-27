@@ -42,7 +42,9 @@ HEROES = {
     "Kurenai": "one_form", "Kabuto": "one_form", "Anko": "one_form", "Ay": "one_form",
     "Mei": "one_form", "Onoki": "one_form", "YugitoEdo": "one_form", "Yagura": "one_form",
     "Toneri": "one_form", "HanJinchuriki": "one_form",
-    "ObitoZetsu": "one_form",              # replaced ObitoUnmask/ObitoRikudou (2026-11-27)
+    "ObitoZetsu": "one_form",
+    "Deidara": "one_form",
+    "Itachi": "one_form",                  # kit replaced by Itachi ET (2026-11-27)                 # kit replaced by Deidara ET (2026-11-27)              # replaced ObitoUnmask/ObitoRikudou (2026-11-27)
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "MadaraUchiha": "two_form_base", "MadaraSixPaths": "two_form_final",
@@ -57,8 +59,8 @@ HEROES = {
 # a curve. DO NOT ADD to it: every NEW hero or form must go into HEROES (tests enforce it).
 NOT_ON_CURVE = frozenset([
     "Ao", "Aoba", "Ashura", "Asuma", "Cee", "Chiyo", "Choji", "Chojuro", "Dankato", "Danzo",
-    "DanzoAwakened", "Darui", "Deidara", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
-    "Hidan", "Hinata", "Hiruzen", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Itachi", "Izuna",
+    "DanzoAwakened", "Darui", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
+    "Hidan", "Hinata", "Hiruzen", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Izuna",
     "Jiraiya", "Jirobo", "Jugo", "Juzo", "Kaguya", "Kakashi", "Kakuzu", "Kankuro", "Karin", "Kiba",
     "Kidomaru", "Kimimaro", "Kisame", "Konan", "Kushimaru", "Lee", "Menma", "Mifune",
     "Minato", "MinatoHokage", "Mizuki", "Motoi", "Nagato", "Naruto", "Neji", "Omoi", "Orochimaru",
