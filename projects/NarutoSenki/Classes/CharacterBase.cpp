@@ -3220,7 +3220,7 @@ void CharacterBase::changeAction()
 
 void CharacterBase::changeAction2()
 {
-	if (getName() == HeroEnum::Minato)
+	if (isHiraishinUser() && skillSPC2Array)
 	{
 		_attackValue = getSpcAttackValue2();
 		setAttackType(getSpcAttack2Type());
@@ -3263,7 +3263,7 @@ void CharacterBase::setActionResume()
 
 void CharacterBase::setActionResume2()
 {
-	if (getName() == HeroEnum::Minato)
+	if (isHiraishinUser())
 	{
 		setSkill2Action(createAnimation(skill2Array, 10, false, true));
 	}
@@ -5135,7 +5135,7 @@ void CharacterBase::dead()
 		_controller = nullptr;
 	}
 
-	if (getName() == HeroEnum::Minato || getName() == HeroEnum::Nagato)
+	if (isHiraishinUser() || getName() == HeroEnum::Nagato)
 	{
 		setActionResume2();
 	}

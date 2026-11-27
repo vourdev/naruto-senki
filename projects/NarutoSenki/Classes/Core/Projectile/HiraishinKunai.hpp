@@ -21,7 +21,9 @@ protected:
 	void dealloc() override
 	{
 		stopAllActions();
-		if (_master && _master->getState() == State::SATTACK)
+		// teleport to the kunai only when the thrower has the strike action (skill11 -> skillSPC2Array);
+		// without it sAttack(SKILL2) would just throw another kunai, forever
+		if (_master && _master->getState() == State::SATTACK && _master->isHiraishinUser() && _master->skillSPC2Array)
 		{
 			_master->setState(State::NATTACK);
 			_master->_markPoint = Vec2(getPositionX(), _originY);
