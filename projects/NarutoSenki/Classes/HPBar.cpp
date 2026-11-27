@@ -1,31 +1,72 @@
 #include "Core/Hero.hpp"
 #include "HudLayer.h"
 
+void HPBar::registerNswosFrames()
+{
+	// already registered when the level plate has the NSWOS size (BlackSoul's is 58 px wide)
+	auto current = SpriteFrameCache::sharedSpriteFrameCache()->spriteFrameByName("hp_bottom1.png");
+	if (current && current->getOriginalSize().width > 200)
+		return;
+	static const char *const kNames[] = {
+		"hp_bottom", "hp_bottom1", "hp_bottom2", "hp_bottom3", "hp_bottom4", "hp_bottom5", "hp_bottom6",
+		"hp_bar", "hp_bar_b", "hp_bar_r", "flog_bar_buttom", "flog_bar", "flog_bar_r"};
+	auto cache = SpriteFrameCache::sharedSpriteFrameCache();
+	for (auto name : kNames)
+	{
+		auto tex = TextureCache::sharedTextureCache()->addImage(format("UI/NSWOS/hpbar/{}.png", name).c_str());
+		if (!tex)
+			continue;
+		const auto size = tex->getContentSize();
+		cache->addSpriteFrame(SpriteFrame::createWithTexture(tex, CCRect(0, 0, size.width, size.height)),
+							  format("{}.png", name).c_str());
+	}
+}
+
 bool HPBar::init(const char *szImage)
 {
 	RETURN_FALSE_IF(!Sprite::init());
+	registerNswosFrames();
 
 	char fileName[3] = "xx";
 	strncpy(fileName, szImage, 2);
+	_isFlogBar = !is_same(fileName, "hp");
+
+	// NSWOS art node: plate + bar in art pixels, drawn at kHpBarArtScale
+	_art = Node::create();
+	_art->setScale(kHpBarArtScale);
+	addChild(_art);
 
 	hpBar = Sprite::createWithSpriteFrameName(szImage);
 	hpBar->setAnchorPoint(Vec2(0, 0));
-	addChild(hpBar, 1);
+	_art->addChild(hpBar, 1);
 
-	if (is_same(fileName, "hp"))
-	{
-		hpBottom = Sprite::createWithSpriteFrameName("hp_bottom.png");
-		hpBar->setPosition(Vec2(15, 1));
-	}
-	else
-	{
-		hpBottom = Sprite::createWithSpriteFrameName("flog_bar_buttom.png");
-		hpBar->setPosition(Vec2(1, 1));
-	}
+	hpBottom = Sprite::createWithSpriteFrameName(_isFlogBar ? "flog_bar_buttom.png" : "hp_bottom.png");
 	hpBottom->setAnchorPoint(Vec2(0, 0));
-	addChild(hpBottom, -1);
+	_art->addChild(hpBottom, -1);
+	syncBar();
 
 	return true;
+}
+
+void HPBar::syncBar()
+{
+	if (_isFlogBar)
+		hpBar->setPosition(Vec2(4, 4));
+	else // level plates (290 px) start the trough after the circle, the plain plate (215 px) at once
+		hpBar->setPosition(Vec2(hpBottom->getContentSize().width > 250 ? 79 : 4, 23));
+}
+
+void HPBar::setBottomFrame(SpriteFrame *frame)
+{
+	if (!frame)
+		return;
+	hpBottom->setDisplayFrame(frame);
+	syncBar();
+}
+
+float HPBar::getDisplayWidth() const
+{
+	return hpBottom->getContentSize().width * kHpBarArtScale;
 }
 
 void HPBar::changeBar(const char *szImage)

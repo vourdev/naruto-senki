@@ -419,7 +419,7 @@ void CharacterBase::update(float dt)
 
 	if (_hpBar)
 	{
-		_hpBar->setPositionX(getContentSize().width / 2 - _hpBar->getHPBottom()->getContentSize().width / 2);
+		_hpBar->setPositionX(getContentSize().width / 2 - _hpBar->getDisplayWidth() / 2);
 	}
 }
 
@@ -427,7 +427,7 @@ void CharacterBase::updateHpBarPosition(float dt)
 {
 	if (_hpBar)
 	{
-		_hpBar->setPositionX(getContentSize().width / 2 - _hpBar->getHPBottom()->getContentSize().width / 2);
+		_hpBar->setPositionX(getContentSize().width / 2 - _hpBar->getDisplayWidth() / 2);
 		_hpBar->setPositionY(getHeight());
 	}
 }

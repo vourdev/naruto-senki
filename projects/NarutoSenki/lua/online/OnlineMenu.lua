@@ -1,5 +1,5 @@
 --
--- Online Battle entry screen: player name, CREATE ROOM, JOIN ROOM.
+-- Online Battle entry screen: ornate NSWOS player nameplate + illustrated CREATE ROOM / JOIN ROOM cards.
 -- Reached from the main menu (Classes/StartMenu.cpp -> enterOnlineMenu).
 --
 require 'online.OnlineUi'
@@ -13,39 +13,45 @@ local u = nswos.u
 function OnlineMenu:ctor(message)
     OnlineUi.chrome(self, 'ONLINE BATTLE', function() online_backToStartMenu() end)
 
-    local nameCaption = OnlineUi.label('YOUR NAME', nswos.TYPE.caption, nswos.COLORS.muted)
-    nameCaption:setPosition(display.cx, u(236))
+    -- Top player nameplate (clean clearance above mode cards)
+    local nameCaption = OnlineUi.label('YOUR NAME', nswos.TYPE.caption, nswos.COLORS.gold)
+    nameCaption:setPosition(display.cx, u(264))
     self:addChild(nameCaption, 5)
-    local nameBox = OnlineUi.editBox(170, 'Player', 12, function(text, box)
-        online.setPlayerName(text)
-        box:setText(online.playerName())
-    end)
-    nameBox:setText(online.playerName())
-    nameBox:setPosition(display.cx, u(212))
-    self:addChild(nameBox, 5)
 
-    local create = OnlineUi.button('CREATE ROOM', 170, function()
+    local nameField
+    nameField = OnlineUi.addEditBox(self, 5, display.cx, u(240), 132, 'Player', 12, function(text)
+        online.setPlayerName(text)
+        nameField.setText(online.playerName())
+    end)
+    nameField.setText(online.playerName())
+
+    -- Side-by-side tall NSWOS illustrated cards (matching GameModeLayer card style)
+    local createCard = OnlineUi.makeCard('online/card_create', 'CREATE ROOM', 0.31, function()
         if online.host(online.playerName()) then
             director.replaceSceneWithFade(OnlineUi.newScene(RoomLayer.new()), 0.4)
         else
             self:showMessage('Could not open a room. Check Wi-Fi or hotspot.')
         end
     end)
-    local join = OnlineUi.button('JOIN ROOM', 170, function()
+    local joinCard = OnlineUi.makeCard('online/card_join', 'JOIN ROOM', 0.31, function()
         director.replaceSceneWithFade(OnlineUi.newScene(JoinLayer.new()), 0.4)
-    end, 'secondary')
-    local menu = ui.newMenu({create, join})
-    menu:alignItemsVerticallyWithPadding(u(14))
-    menu:setPosition(display.cx, u(128))
-    self:addChild(menu, 5)
+    end)
+    local cardsMenu = ui.newMenu({createCard, joinCard})
+    cardsMenu:alignItemsHorizontallyWithPadding(u(40))
+    cardsMenu:setPosition(display.cx, u(122))
+    self:addChild(cardsMenu, 5)
 
+    -- Subtle NSWOS footer tip bar
+    local tipBg = OnlineUi.panel('record/tip_bg', u(340), u(20))
+    tipBg:setPosition(display.cx, u(22))
+    self:addChild(tipBg, 4)
     local hint = OnlineUi.label('All phones on the same Wi-Fi or hotspot', nswos.TYPE.caption, nswos.COLORS.muted)
-    hint:setPosition(display.cx, u(52))
+    hint:setPosition(display.cx, u(22))
     self:addChild(hint, 5)
 
     self._message = OnlineUi.label('', nswos.TYPE.body, ccc3(255, 150, 120))
-    self._message:setPosition(display.cx, u(28))
-    self:addChild(self._message, 5)
+    self._message:setPosition(display.cx, u(40))
+    self:addChild(self._message, 6)
     if message then self:showMessage(message) end
 end
 

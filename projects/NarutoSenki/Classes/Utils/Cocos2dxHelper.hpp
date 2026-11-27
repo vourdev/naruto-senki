@@ -213,6 +213,19 @@ static inline void registerCustomHeroUISprites()
 		addSingleSprite(format("UI/SasukeImmortal_skill{}.png", i), format("SasukeImmortal_skill{}.png", i));
 	}
 	addSingleSprite("UI/ImmortalSasuke_avatar.png", "ImmortalSasuke_avatar.png");
+	// SageJiraiya (Jiraiya's transform) has the same kit as the atlas JiraiyaSage: its art, own names
+	for (int i = 1; i <= 5; ++i)
+		addSingleSprite(format("UI/SageJiraiya_skill{}.png", i), format("SageJiraiya_skill{}.png", i));
+	addSingleSprite("UI/SageJiraiya_avatar.png", "SageJiraiya_avatar.png");
+	addSingleSprite("Ougis/SageJiraiya_CutIn.png", "SageJiraiya_CutIn.png");
+	// regenerated skill icons that replace Minato's atlas (UI.plist) frames; addSpriteFrame
+	// overrides the atlas entry
+	for (int i = 1; i <= 5; ++i)
+		addSingleSprite(format("UI/Minato_skill{}.png", i), format("Minato_skill{}.png", i));
+	// forms / units without atlas icons: SageNaruto, RikudoNaruto (official v1.27), RockLee (Lee's kit)
+	for (auto h : {"SageNaruto", "RikudoNaruto", "RockLee"})
+		for (int i = 1; i <= 5; ++i)
+			addSingleSprite(format("UI/{}_skill{}.png", h, i), format("{}_skill{}.png", h, i));
 	addSingleSprite("UI/SasukeImmortal_avatar.png", "SasukeImmortal_avatar.png");
 	addSingleSprite("Select/page_extra_off.png", "page_extra_off.png");
 	addSingleSprite("Select/page_extra_on.png", "page_extra_on.png");

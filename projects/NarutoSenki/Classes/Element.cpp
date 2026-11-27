@@ -216,7 +216,7 @@ void Monster::changeHPbar()
 	if (_hpBar)
 	{
 		auto frame = getSpriteFrame("hp_bottom{}.png", _level);
-		_hpBar->getHPBottom()->setDisplayFrame(frame);
+		_hpBar->setBottomFrame(frame);
 	}
 }
 
