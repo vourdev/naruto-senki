@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MenmaEFX02Puppet1</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Menma_EFX02_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Menma_EFX02_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Menma_EFX02_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Menma_Blank</f>
+			<e type="setDelay">10</e>
+			<e type="setChargeB">-220</e>
+			<f>Menma_EFX02_01</f>
+			<e type="setMove">-9.5</e>
+			<f>Menma_EFX02_02</f>
+			<e type="setMove">-9.5</e>
+			<f>Menma_EFX02_03</f>
+			<e type="setMove">-9.5</e>
+			<f>Menma_EFX02_04</f>
+			<e type="setMove">-9.5</e>
+			<f>Menma_EFX02_05</f>
+			<e type="setMove">-9.5</e>
+			<f>Menma_EFX02_06</f>
+			<e type="setMove">-9.5</e>
+			<f>Menma_EFX02_07</f>
+			<e type="setMove">-9.5</e>
+			<f>Menma_EFX02_08</f>
+			<e type="setMove">-9.5</e>
+			<f>Menma_EFX02_09</f>
+			<e type="setMove">-9.5</e>
+			<f>Menma_EFX02_10</f>
+			<e type="setMove">-9.5</e>
+			<f>Menma_EFX02_11</f>
+			<e type="setMove">-9.5</e>
+			<f>Menma_EFX02_12</f>
+			<e type="setMove">-9.5</e>
+			<f>Menma_EFX02_13</f>
+			<e type="setMove">-9.5</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
