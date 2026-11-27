@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -360,6 +360,18 @@
 			<e type="setDelay">-2</e>
 			<f>FinalNaruto_Skill03_10</f>
 			<e type="setDelay">-2</e>
+			<f>FinalNaruto_Skill03_11</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_Skill03_12</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_Skill03_13</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_Skill03_14</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_Skill03_15</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_Skill03_16</f>
+			<e type="setDelay">-2</e>
 			<f>FinalNaruto_Skill03_17</f>
 			<e type="setDelay">-2</e>
 			<f>FinalNaruto_Skill03_18</f>
@@ -578,7 +590,6 @@
 			<f>FinalNaruto_Skill05_30</f>
 			<e type="setDelay">-2</e>
 			<f>FinalNaruto_Skill05_31</f>
-			<e type="setChargeB">-268</e>
 			<f>FinalNaruto_Skill05_32</f>
 			<e type="setDelay">-2</e>
 			<f>FinalNaruto_Skill05_33</f>
@@ -608,78 +619,12 @@
 		<frame />
 	</action>
 	<action name="skill10">
-		<data>
-			<p type="attackType">Idle</p>
-			<p type="attackValue">660</p>
-			<p type="attackRangeX">16</p>
-			<p type="attackRangeY">32</p>
-			<p type="cd">10</p>
-		</data>
-		<frame>
-			<f>FinalNaruto_Skill03_17</f>
-			<f>FinalNaruto_Skill03_17</f>
-			<f>FinalNaruto_Skill03_17</f>
-			<e type="setDelay">10</e>
-		</frame>
+		<frame />
 	</action>
 	<action name="skill11">
-		<data>
-			<p type="attackType">Walk</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
-			<p type="cd">15</p>
-		</data>
-		<frame>
-			<f>FinalNaruto_Skill03_17</f>
-			<f>FinalNaruto_Skill03_17</f>
-			<f>FinalNaruto_Skill03_17</f>
-			<f>FinalNaruto_Skill03_17</f>
-			<f>FinalNaruto_Skill03_17</f>
-			<f>FinalNaruto_Skill03_17</f>
-		</frame>
+		<frame />
 	</action>
 	<action name="skill12">
-		<data>
-			<p type="attackType">cAttack</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">32</p>
-			<p type="cd">0</p>
-		</data>
-		<frame>
-			<e type="setCommand">setInvincible</e>
-			<f>FinalNaruto_Skill03_17</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_Skill03_18</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_Skill03_19</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_Skill03_20</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_Skill03_21</f>
-			<e type="setDelay">-2</e>
-			<e type="setSound">Audio/FinalNaruto/NarutoFS_s3_2.ogg</e>
-			<f>FinalNaruto_Skill03_22</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_Skill03_23</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_Skill03_24</f>
-			<e type="setDelay">-2</e>
-			<e type="setSound">Audio/FinalNaruto/suzou_effect.ogg</e>
-			<e type="setMon">FinalNarutoGudodamaYa</e>
-			<f>FinalNaruto_Skill03_25</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_Skill03_26</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_Skill03_27</f>
-			<e type="setMon">FinalNarutoFakeNaruto</e>
-			<f>FinalNaruto_Skill03_28</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_Skill03_29</f>
-			<e type="setDelay">10</e>
-			<e type="setActionResume">20</e>
-			<e type="setCommand">reInvincible</e>
-		</frame>
+		<frame />
 	</action>
 </unit>

@@ -37,6 +37,7 @@
 			<f>NarutoKuramaLink_Walk_10</f>
 			<f>NarutoKuramaLink_Walk_11</f>
 			<f>NarutoKuramaLink_Walk_12</f>
+			<e type="setDelay">-5</e>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -108,7 +109,6 @@
 			<e type="setAttackBox">a_hit</e>
 			<f>NarutoKuramaLink_NAttack_11</f>
 			<e type="setAttackBox">a_hit</e>
-			<f>NarutoKuramaLink_NAttack_11</f>
 			<f>NarutoKuramaLink_NAttack_12</f>
 			<e type="setSound">Audio/NarutoKuramaLink/kurama_combo.ogg</e>
 			<f>NarutoKuramaLink_NAttack_13</f>
@@ -212,27 +212,17 @@
 		</data>
 		<frame>
 			<f>NarutoKuramaLink_Skill03_01</f>
-			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_02</f>
 			<e type="setSound">Audio/Effect/rasen.ogg</e>
-			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_03</f>
-			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_04</f>
-			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_05</f>
-			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_06</f>
 			<e type="setSound">Audio/NarutoKuramaLink/skill3.ogg</e>
-			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_07</f>
-			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_08</f>
-			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_09</f>
-			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_10</f>
-			<e type="setDelay">-1</e>
 			<f>NarutoKuramaLink_Skill03_11</f>
 			<f>NarutoKuramaLink_Skill03_12</f>
 			<e type="setMove">30</e>

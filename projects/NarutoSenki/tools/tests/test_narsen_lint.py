@@ -18,8 +18,9 @@ sys.path.insert(0, str(TOOLS))
 import narsen_lint as L  # noqa: E402
 
 
-def png_bytes(w, h):
-    raw = b"".join(b"\x00" + b"\x00\x00\x00\x00" * w for _ in range(h))
+def png_bytes(w, h, alpha=0):
+    px = struct.pack("BBBB", 255, 255, 255, alpha)
+    raw = b"".join(b"\x00" + px * w for _ in range(h))
 
     def chunk(t, d):
         return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
@@ -27,22 +28,26 @@ def png_bytes(w, h):
             + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
 
 
-def write_sheet(path: Path, frames: dict, size=(64, 64), fmt=2):
+def write_sheet(path: Path, frames: dict, size=(64, 64), fmt=2, alpha=0):
     path.parent.mkdir(parents=True, exist_ok=True)
     png = path.with_suffix(".png")
-    png.write_bytes(png_bytes(*size))
+    png.write_bytes(png_bytes(*size, alpha=alpha))
     data = {"frames": {}, "metadata": {"format": fmt, "textureFileName": png.name,
                                       "realTextureFileName": png.name, "size": f"{{{size[0]},{size[1]}}}"}}
-    for name, rect in frames.items():
+    for name, val in frames.items():
+        if len(val) == 4:
+            rect, off, src = val, "{0,0}", f"{{{val[2]},{val[3]}}}"
+        else:
+            rect, off, src = val[:4], val[4], val[5]
         if fmt == 3:
             data["frames"][name] = {"textureRect": f"{{{{{rect[0]},{rect[1]}}},{{{rect[2]},{rect[3]}}}}}",
-                                    "textureRotated": False, "spriteOffset": "{0,0}",
-                                    "spriteSourceSize": f"{{{rect[2]},{rect[3]}}}"}
+                                    "textureRotated": False, "spriteOffset": off,
+                                    "spriteSourceSize": src}
         else:
             data["frames"][name] = {"frame": f"{{{{{rect[0]},{rect[1]}}},{{{rect[2]},{rect[3]}}}}}",
-                                    "offset": "{0,0}", "rotated": False,
+                                    "offset": off, "rotated": False,
                                     "sourceColorRect": f"{{{{0,0}},{{{rect[2]},{rect[3]}}}}}",
-                                    "sourceSize": f"{{{rect[2]},{rect[3]}}}"}
+                                    "sourceSize": src}
     with open(path, "wb") as f:
         plistlib.dump(data, f)
 
@@ -196,6 +201,32 @@ class AllowlistTest(unittest.TestCase):
         self.assertFalse(L.is_allowed(L.Issue("Kidomaru", "frame-bounds", "error", "other"), allow))
 
 
+class PivotTest(LintFixture):
+    def test_walk_vertical_drift_is_flagged(self):
+        self.make_hero("Walker")
+        d = self.res / "Unit" / "Ninja" / "Walker"
+        frames = {f"Walker_{n}_01": (0, 0, 8, 8, "{0,0}", "{8,8}") for n in L.HERO_ACTION_NAMES}
+        frames["Walker_Walk_01"] = (0, 0, 8, 8, "{0,20}", "{8,8}")
+        write_sheet(d / "Walker.plist", frames, alpha=255)
+        _, rep = self.lint("Walker")
+        msgs = [i.message for i in rep.issues if i.code == "pivot-drift"]
+        self.assertTrue(any("'Walk'" in m for m in msgs), msgs)
+
+    def test_grounded_unit_mid_skill_sink_is_flagged(self):
+        hero = "NarutoRikudou"
+        d = self.res / "Unit" / "Ninja" / hero
+        d.mkdir(parents=True, exist_ok=True)
+        acts = [action(n, [f"{hero}_{n}_01"] if n != "skill01" else [f"{hero}_skill01_01", f"{hero}_skill01_02"])
+                for n in L.HERO_ACTION_NAMES]
+        (d / f"{hero}.xml").write_text('<?xml version="1.0" encoding="utf-8"?><unit>' + "".join(acts) + "</unit>")
+        frames = {f"{hero}_{n}_01": (0, 0, 8, 8, "{0,0}", "{8,8}") for n in L.HERO_ACTION_NAMES}
+        frames[f"{hero}_skill01_02"] = (0, 0, 8, 8, "{0,-80}", "{8,8}")
+        write_sheet(d / f"{hero}.plist", frames, alpha=255)
+        _, rep = self.lint(hero)
+        msgs = [i.message for i in rep.issues if i.code == "pivot-drift"]
+        self.assertTrue(any("skill01_02" in m for m in msgs), msgs)
+
+
 class LoaderMirrorTest(unittest.TestCase):
     """PRELOAD_EXTRAS must stay in sync with LoadLayer::perloadCharIMG."""
 
@@ -218,6 +249,13 @@ class RepoTest(unittest.TestCase):
         with redirect_stdout(buf):
             rc = L.run(None, quiet_warnings=True)
         self.assertEqual(rc, 0, buf.getvalue()[-3000:])
+
+    def test_naruto_three_form_chain_has_no_pivot_warnings(self):
+        linter = L.Linter(L.RESOURCES_DIR, check_registry=True)
+        for hero in ("NarutoKuramaLink", "FinalNaruto", "NarutoRikudou"):
+            rep = L.Report()
+            linter._lint_hero(hero, rep)
+            self.assertEqual([i.fmt() for i in rep.issues], [], f"{hero} has lint issues")
 
 
 if __name__ == "__main__":

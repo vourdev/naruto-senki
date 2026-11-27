@@ -37,6 +37,7 @@
 			<f>NarutoRikudou_Walk_10</f>
 			<f>NarutoRikudou_Walk_11</f>
 			<f>NarutoRikudou_Walk_12</f>
+			<e type="setDelay">-5</e>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -173,7 +174,7 @@
 	</action>
 	<action name="skill02">
 		<data>
-			<p type="attackType">summon</p>
+			<p type="attackType">cAttack</p>
 			<p type="attackValue">460</p>
 			<p type="attackRangeX">42</p>
 			<p type="attackRangeY">32</p>
@@ -367,6 +368,7 @@
 			<f>NarutoRikudou_Skill04_41</f>
 			<e type="setAttackBox">c_hit</e>
 			<f>NarutoRikudou_Skill04_42</f>
+			<f>NarutoRikudou_Skill04_43</f>
 			<f>NarutoRikudou_Skill04_44</f>
 			<f>NarutoRikudou_Skill04_45</f>
 			<f>NarutoRikudou_Skill04_46</f>
@@ -467,13 +469,13 @@
 			<f>NarutoRikudou_Skill05_61</f>
 			<e type="setBullet">NarutoRikudounrsk5</e>
 			<e type="setSound">Audio/NarutoRikudou/05_06.ogg</e>
-			<f>NarutoRikudou_Skill04_40</f>
+			<f>NarutoRikudou_Naruto_Blank_03</f>
 			<e type="setAttackBox">f_hit</e>
 			<e type="setMove">-125</e>
-			<f>NarutoRikudou_Skill04_41</f>
-			<f>NarutoRikudou_Skill04_42</f>
+			<f>NarutoRikudou_Naruto_Blank_03</f>
+			<f>NarutoRikudou_Naruto_Blank_03</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>NarutoRikudou_Skill04_42</f>
+			<f>NarutoRikudou_Naruto_Blank_03</f>
 			<f>NarutoRikudou_Skill04_43</f>
 			<e type="setAttackBox">c_hit</e>
 			<f>NarutoRikudou_Skill04_44</f>
