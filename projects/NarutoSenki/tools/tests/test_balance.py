@@ -31,9 +31,15 @@ class PowerCurveTest(unittest.TestCase):
         self.assertGreater(mid, early)
 
     def test_selectable_heroes_start_with_stock_hp(self):
-        for hero in SELECTABLE:
+        import narsen_lint as L
+        roster = {h for h in L.select_heroes_lua() if h != "None"} | set(SELECTABLE)
+        import xml.etree.ElementTree as ET
+        for hero in sorted(roster):
+            xml = TOOLS.parent / "Resources" / "Unit" / "Ninja" / hero / f"{hero}.xml"
+            idle = ET.parse(xml).getroot().find("action")  # slot 0 = Idle (read by position)
+            hp = float(next(p.text for p in idle.iter("p") if p.get("type") == "attackValue"))
             with self.subTest(hero=hero):
-                self.assertLessEqual(balance.hero_stats(hero)["hp"], balance.SELECTABLE_MAX_HP)
+                self.assertLessEqual(hp, balance.SELECTABLE_MAX_HP)
 
     def test_skill_cooldowns_survive_the_cd_gear(self):
         """Gear05 takes 5 s off skills 1-3 (unsigned): a cd of 5 or less would wrap around."""

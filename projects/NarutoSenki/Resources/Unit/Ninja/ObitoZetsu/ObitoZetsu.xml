@@ -3,9 +3,9 @@
 	<action name="Idle">
 		<data>
 			<p type="attackType">ObitoZetsu</p>
-			<p type="attackValue">200000</p>
+			<p type="attackValue">6000</p>
 			<p type="attackRangeX">51</p>
-			<p type="attackRangeY">-10</p>
+			<p type="attackRangeY">80</p>
 			<p type="cd">224</p>
 		</data>
 		<frame>

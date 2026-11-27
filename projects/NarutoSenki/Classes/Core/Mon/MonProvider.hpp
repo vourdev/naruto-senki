@@ -24,6 +24,7 @@
 #include "Tiger.hpp"
 #include "SmallSlug.hpp"
 #include "Gudodama.hpp"
+#include "ScreenBackdrop.hpp"
 
 /**
  * MonProvider — resolves a Monster subclass by unit file name or <p type="behaviour">.
@@ -36,6 +37,7 @@ public:
 		if (key == SkillEnum::HiraishinMark) return HiraishinMark::create();
 		if (key == "ItachiSusano") return ItachiSusano::create();
 		if (key == "Gudodama") return Gudodama::create();
+		if (key == "ScreenBackdrop") return ScreenBackdrop::create();
 		if (key == "ShindenSusano") return ShindenSusano::create();
 		if (key == "SasukeSusano") return SasukeSusano::create();
 		if (key == SkillEnum::Kage) return Kage::create();

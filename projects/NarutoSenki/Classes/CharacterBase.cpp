@@ -1709,11 +1709,13 @@ void CharacterBase::setSkillEffect(const string &type)
 			const float dur = (type.back() == '3') ? 0.35f : 0.22f;
 			ccColor4B flashColor = isPurple ? ccc4(140, 60, 220, 160) :
 								   (isBlack ? ccc4(0, 0, 0, 180) : ccc4(255, 255, 255, 140));
-			auto flash = LayerColor::create(
-				flashColor,
-				winSize.width,
-				winSize.height);
-			getGameLayer()->addChild(flash, 5000);
+			// GameLayer scrolls with the camera: cover the visible area, not the map origin
+			auto layer = getGameLayer();
+			const Vec2 bl = layer->convertToNodeSpace(Vec2(0, 0));
+			const Vec2 tr = layer->convertToNodeSpace(Vec2(winSize.width, winSize.height));
+			auto flash = LayerColor::create(flashColor, tr.x - bl.x, tr.y - bl.y);
+			flash->setPosition(bl);
+			layer->addChild(flash, 5000);
 			flash->runAction(newSequence(FadeOut::create(dur), CCRemoveSelf::create()));
 		}
 		return;

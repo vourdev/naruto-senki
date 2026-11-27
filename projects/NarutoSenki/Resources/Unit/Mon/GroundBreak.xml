@@ -57,7 +57,8 @@
       </data>
       <frame>
     	
-      <f>GojoBlankFx1</f>
+      <f>A</f>
+        <e type="setSkillEffect">wscreen3</e>
         <e type="setSound">Audio/Effect/ground_break.ogg</e>
         <f>ReversalTechniqueOfCurseRed_01</f>
         <f>ReversalTechniqueOfCurseRed_02</f>
