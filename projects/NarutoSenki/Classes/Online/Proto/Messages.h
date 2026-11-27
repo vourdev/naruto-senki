@@ -25,6 +25,7 @@ enum class MsgType : uint8_t
 	Leave,
 	Heartbeat,
 	HostSetMode,
+	Probe, // joiner -> discovery port: "is room <code> here?"
 };
 
 enum class Channel : uint8_t
@@ -55,6 +56,11 @@ struct Beacon
 	uint8_t players = 0;
 	uint8_t maxPlayers = kMaxPlayers;
 	uint16_t gamePort = kGamePort;
+};
+
+struct Probe
+{
+	std::string code;
 };
 
 struct JoinRequest
@@ -106,6 +112,8 @@ struct HostSetMode
 
 bool encode(const Beacon &m, ByteWriter &w);
 bool decode(ByteReader &r, Beacon &m);
+bool encode(const Probe &m, ByteWriter &w);
+bool decode(ByteReader &r, Probe &m);
 bool encode(const JoinRequest &m, ByteWriter &w);
 bool decode(ByteReader &r, JoinRequest &m);
 bool encode(const JoinAccept &m, ByteWriter &w);

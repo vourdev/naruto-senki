@@ -5,10 +5,12 @@
 #include "Online/Proto/Messages.h"
 #include "Online/Proto/Wire.h"
 #include "Online/Session/RoomCode.h"
+#include "Online/Session/Discovery.h"
 #include "Online/Net/ReliableChannel.h"
 #include "Online/Net/UdpSocket.h"
 
 #include <random>
+#include <unistd.h>
 
 #include <chrono>
 #include <thread>
@@ -273,6 +275,76 @@ TEST(unreliable_carries_acks)
 	CHECK_EQ(a.pendingCount(), 0u);
 	CHECK_EQ(none.size(), 1u); // the unreliable Heartbeat itself is delivered
 	CHECK(none[0].type == MsgType::Heartbeat);
+}
+
+static bool hasAddr(const std::vector<NetAddr> &v, uint32_t ip)
+{
+	for (auto &a : v)
+		if (a.ip == ip)
+			return true;
+	return false;
+}
+
+static uint16_t testPort(int offset)
+{
+	return uint16_t(47900 + (getpid() % 200) * 4 + offset);
+}
+
+TEST(discovery_targets_include_gateway_and_subnet_broadcast)
+{
+	auto t = discoveryTargets({{ipv4(192, 168, 43, 57), ipv4(255, 255, 255, 0)}}, 47800);
+	CHECK(hasAddr(t, ipv4(255, 255, 255, 255)));
+	CHECK(hasAddr(t, ipv4(192, 168, 43, 255)));
+	CHECK(hasAddr(t, ipv4(192, 168, 43, 1)));
+	for (auto &a : t)
+		CHECK_EQ(a.port, 47800);
+}
+
+TEST(finder_finds_host_on_loopback)
+{
+	const uint16_t port = testPort(0);
+	BeaconResponder host;
+	CHECK(host.start(Beacon{"K7QX", "Host", 1, kMaxPlayers, 47801}, port));
+	RoomFinder finder;
+	DiscoveryOptions opts;
+	opts.port = port;
+	opts.overrideTargets = {NetAddr{ipv4(127, 0, 0, 1), port}};
+	CHECK(finder.start("K7QX", 0.0, opts));
+	double now = 0;
+	for (int i = 0; i < 200 && finder.state() == RoomFinder::Searching; ++i)
+	{
+		now += 0.01;
+		finder.update(now);
+		host.update();
+		sleepMs(2);
+	}
+	CHECK(finder.state() == RoomFinder::Found);
+	CHECK_EQ(finder.hostAddr().port, 47801);
+	CHECK_EQ(finder.hostAddr().ip, ipv4(127, 0, 0, 1));
+	CHECK_EQ(finder.beacon().hostName, std::string("Host"));
+}
+
+TEST(finder_ignores_other_codes_and_times_out)
+{
+	const uint16_t port = testPort(1);
+	BeaconResponder host;
+	CHECK(host.start(Beacon{"AAAA", "Other", 1, kMaxPlayers, 47801}, port));
+	RoomFinder finder;
+	DiscoveryOptions opts;
+	opts.port = port;
+	opts.overrideTargets = {NetAddr{ipv4(127, 0, 0, 1), port}};
+	CHECK(finder.start("K7QX", 0.0, opts));
+	double now = 0;
+	for (int i = 0; i < 600 && finder.state() == RoomFinder::Searching; ++i)
+	{
+		now += 0.01;
+		finder.update(now);
+		host.update();
+		if (i % 20 == 0)
+			sleepMs(1);
+	}
+	CHECK(finder.state() == RoomFinder::NotFound);
+	CHECK(now >= 5.0);
 }
 
 int main()

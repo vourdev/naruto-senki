@@ -36,6 +36,14 @@ bool decode(ByteReader &r, Beacon &m)
 	return r.str(m.code) && r.str(m.hostName) && r.u8(m.players) && r.u8(m.maxPlayers) && r.u16(m.gamePort);
 }
 
+bool encode(const Probe &m, ByteWriter &w)
+{
+	w.str(m.code);
+	return true;
+}
+
+bool decode(ByteReader &r, Probe &m) { return r.str(m.code); }
+
 bool encode(const JoinRequest &m, ByteWriter &w)
 {
 	w.str(m.code);
