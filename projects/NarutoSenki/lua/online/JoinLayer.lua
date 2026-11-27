@@ -12,15 +12,15 @@ function JoinLayer:ctor()
     local caption = OnlineUi.label('ROOM CODE', nswos.TYPE.caption, nswos.COLORS.muted)
     caption:setPosition(display.cx, u(236))
     self:addChild(caption, 5)
-    local codeBox -- forward declaration: the listener normalizes its own text
-    codeBox = OnlineUi.editBox(150, 'K7QX', 4, function(text)
+    local codeField = OnlineUi.editBox(150, 'Tap to type', 4, function(text, box)
         local upper = string.upper(string.gsub(text or '', '[%s%-]', ''))
-        if upper ~= text then codeBox:setText(upper) end
+        if upper ~= text then box:setText(upper) end
         self._code = upper
     end)
-    codeBox:setPosition(display.cx, u(212))
-    self:addChild(codeBox, 5)
-    self._codeBox = codeBox
+    codeField:setPosition(display.cx, u(212))
+    self:addChild(codeField, 5)
+    self._codeBox = codeField.box
+    self._codeBox:setInputFlag(kEditBoxInputFlagInitialCapsAllCharacters)
 
     local search = OnlineUi.button('SEARCH', 150, function() self:startSearch() end)
     local searchMenu = ui.newMenu({search})
@@ -33,10 +33,12 @@ function JoinLayer:ctor()
     self:addChild(self._status, 5)
 
     -- manual IP, shown once discovery fails (hotspots that drop broadcasts)
-    self._ipBox = OnlineUi.editBox(170, 'Host IP e.g. 192.168.43.1', 15, nil)
-    self._ipBox:setPosition(display.cx - u(50), u(84))
-    self._ipBox:setVisible(false)
-    self:addChild(self._ipBox, 5)
+    local ipField = OnlineUi.editBox(170, 'Host IP', 15, nil)
+    ipField:setPosition(display.cx - u(50), u(84))
+    ipField:setVisible(false)
+    self:addChild(ipField, 5)
+    self._ipField = ipField
+    self._ipBox = ipField.box
     local connect = OnlineUi.button('ENTER IP', 110, function() self:joinByIp() end, 'secondary')
     self._ipMenu = ui.newMenu({connect})
     self._ipMenu:setPosition(display.cx + u(110), u(84))
@@ -81,7 +83,7 @@ function JoinLayer:poll()
         elseif ev.type == 'notFound' then
             nswos.playUiSfx('error')
             self._status:setString('Room not found. Same Wi-Fi? Try the host IP:')
-            self._ipBox:setVisible(true)
+            self._ipField:setVisible(true)
             self._ipMenu:setVisible(true)
             self._searchMenu:setEnabled(true)
         elseif ev.type == 'rejected' then

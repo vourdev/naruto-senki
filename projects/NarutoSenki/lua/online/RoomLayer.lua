@@ -17,11 +17,11 @@ function RoomLayer:ctor()
 
     -- player list (left half)
     self._rows = {}
-    local listX, topY, pitch = display.cx - u(150), u(232), u(36)
+    local listX, topY, pitch = display.cx - u(150), u(226), u(33)
     for i = 1, 5 do
         local y = topY - (i - 1) * pitch
-        local bg = CCLayerColor:create(ccc4(0, 0, 0, 120), u(230), u(30))
-        bg:setPosition(listX - u(115), y - u(15))
+        local bg = CCLayerColor:create(ccc4(0, 0, 0, 120), u(230), u(28))
+        bg:setPosition(listX - u(115), y - u(14))
         self:addChild(bg, 4)
         local tag = OnlineUi.label(i .. 'P', nswos.TYPE.body, SLOT_COLORS[i])
         tag:setAnchorPoint(0, 0.5)
@@ -38,41 +38,29 @@ function RoomLayer:ctor()
         self._rows[i] = {name = name, badge = badge}
     end
 
-    -- mode + map (right half)
+    -- mode + stage (right half), same top and bottom as the player list
     local rightX = display.cx + u(150)
+    self._rightX = rightX
     local modeCaption = OnlineUi.label('MODE', nswos.TYPE.caption, nswos.COLORS.muted)
     modeCaption:setPosition(rightX, u(236))
     self:addChild(modeCaption, 5)
-    self._modeItems = {}
-    local items = {}
-    for _, m in ipairs(OnlineUi.MODES) do
-        local item = OnlineUi.button(m.caption, 70, function() self:pickMode(m.id) end, 'secondary')
-        self._modeItems[m.id] = item
-        items[#items + 1] = item
-    end
-    self._modeMenu = ui.newMenu(items)
-    self._modeMenu:alignItemsHorizontallyWithPadding(u(6))
-    self._modeMenu:setPosition(rightX, u(212))
-    self:addChild(self._modeMenu, 5)
-    self._modeMark = OnlineUi.label('', nswos.TYPE.body, nswos.COLORS.gold)
-    self._modeMark:setPosition(rightX, u(188))
-    self:addChild(self._modeMark, 5)
+    -- mode buttons are rebuilt on every lobby change: the selected one uses the red primary plate
 
     local mapCaption = OnlineUi.label('STAGE', nswos.TYPE.caption, nswos.COLORS.muted)
-    mapCaption:setPosition(rightX, u(166))
+    mapCaption:setPosition(rightX, u(180))
     self:addChild(mapCaption, 5)
     self._mapHolder = display.newNode()
-    self._mapHolder:setPosition(rightX, u(128))
+    self._mapHolder:setPosition(rightX, u(132))
     self:addChild(self._mapHolder, 5)
     self._mapName = OnlineUi.label('', nswos.TYPE.body, nswos.COLORS.text)
-    self._mapName:setPosition(rightX, u(92))
+    self._mapName:setPosition(rightX, u(88))
     self:addChild(self._mapName, 5)
-    local prev = OnlineUi.button('<', 30, function() self:stepMap(-1) end, 'secondary')
-    local nextItem = OnlineUi.button('>', 30, function() self:stepMap(1) end, 'secondary')
+    local prev = nswos.imageItem('select/arrow_l', 0.068, function() self:stepMap(-1) end)
+    local nextItem = nswos.imageItem('select/arrow_r', 0.068, function() self:stepMap(1) end)
     prev:setPosition(-u(92), 0)
     nextItem:setPosition(u(92), 0)
     self._mapMenu = ui.newMenu({prev, nextItem})
-    self._mapMenu:setPosition(rightX, u(128))
+    self._mapMenu:setPosition(rightX, u(132))
     self:addChild(self._mapMenu, 6)
 
     -- START comes with character select (stage 2)
@@ -80,12 +68,9 @@ function RoomLayer:ctor()
     start:setEnabled(false)
     local leave = OnlineUi.button('LEAVE', 110, function() online_backToOnlineMenu() end, 'danger')
     local bottom = ui.newMenu({leave, start})
-    bottom:alignItemsHorizontallyWithPadding(u(20))
-    bottom:setPosition(display.cx, u(30))
+    bottom:alignItemsHorizontallyWithPadding(u(24))
+    bottom:setPosition(display.cx, u(36))
     self:addChild(bottom, 5)
-    local soon = OnlineUi.label('Character select comes in the next update', nswos.TYPE.caption, nswos.COLORS.muted)
-    soon:setPosition(display.cx, u(56))
-    self:addChild(soon, 5)
 
     self:refresh()
     self:scheduleUpdateWithPriorityLua(function() self:poll() end, 0)
@@ -138,17 +123,25 @@ function RoomLayer:refresh()
         end
     end
 
+    if self._modeMenu then self._modeMenu:removeFromParentAndCleanup(true) end
+    local items = {}
     for _, m in ipairs(OnlineUi.MODES) do
-        local item = self._modeItems[m.id]
-        item:setEnabled(lobby.isHost and OnlineUi.modeAllowed(m.id, #lobby.slots))
-        if m.id == lobby.mode then self._modeMark:setString(m.caption) end
+        local selected = m.id == lobby.mode
+        local item = OnlineUi.button(m.caption, 70, function() self:pickMode(m.id) end,
+                                     selected and 'primary' or 'secondary')
+        item:setEnabled(selected or (lobby.isHost and OnlineUi.modeAllowed(m.id, #lobby.slots)))
+        items[#items + 1] = item
     end
+    self._modeMenu = ui.newMenu(items)
+    self._modeMenu:alignItemsHorizontallyWithPadding(u(6))
+    self._modeMenu:setPosition(self._rightX, u(212))
+    self:addChild(self._modeMenu, 5)
     self._mapMenu:setVisible(lobby.isHost)
 
     self._mapHolder:removeAllChildrenWithCleanup(true)
     local key = (lobby.map == 0) and 'map/icon_1' or string.format('map/icon_%d', lobby.map)
     local icon = nswos.sprite(key, 0.25)
-    icon:setScale(u(140) / icon:getContentSize().width)
+    icon:setScale(u(150) / icon:getContentSize().width)
     if lobby.map == 0 then icon:setColor(ccc3(90, 90, 90)) end
     self._mapHolder:addChild(icon)
     self._mapName:setString(OnlineUi.MAP_NAMES[lobby.map] or ('Stage ' .. lobby.map))

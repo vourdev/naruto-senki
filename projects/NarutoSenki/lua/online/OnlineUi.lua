@@ -80,18 +80,30 @@ function OnlineUi.button(caption, width, listener, variant)
                              height = 30, listener = listener})
 end
 
--- single-line edit box on the NSWOS secondary plate. Built directly: the framework's
--- ui.newEditBox calls addEditBoxEventListener, which this cocos2d-x 2.2 binding does not have.
+-- single-line edit box: the NSWOS secondary plate is drawn behind a transparent CCEditBox that is
+-- inset from the plate's gold caps, so the text never touches the frame. Built directly: the
+-- framework's ui.newEditBox calls addEditBoxEventListener, which this 2.2 binding does not have.
+-- Returns a node holding both; node.box is the CCEditBox.
 function OnlineUi.editBox(width, placeholder, maxLen, onDone)
-    local plate = display.newScale9Sprite(nswos.path('buttons/secondary'))
-    local box = CCEditBox:create(CCSize(width, 30), plate)
-    box:registerScriptEditBoxHandler(function(event, sender)
+    local node = display.newNode()
+    local plate = display.newSprite(nswos.path('buttons/secondary'))
+    local psz = plate:getContentSize()
+    plate:setScaleX(width / psz.width)
+    plate:setScaleY(30 / psz.height)
+    node:addChild(plate)
+    local clear = display.newScale9Sprite(nswos.path('buttons/secondary'))
+    clear:setOpacity(0)
+    local box = CCEditBox:create(CCSize(width - 44, 24), clear)
+    box:registerScriptEditBoxHandler(function(event)
         if (event == 'ended' or event == 'return') and onDone then onDone(box:getText(), box) end
     end)
+    box:setFontSize(14)
     box:setPlaceHolder(placeholder)
     box:setMaxLength(maxLen)
     box:setFontColor(ccc3(250, 245, 230))
-    box:setPlaceholderFontColor(ccc3(170, 165, 150))
+    box:setPlaceholderFontColor(ccc3(130, 125, 115))
     box:setReturnType(kKeyboardReturnTypeDone)
-    return box
+    node:addChild(box, 1)
+    node.box = box
+    return node
 end
