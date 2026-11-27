@@ -42,6 +42,7 @@ HEROES = {
     "Kurenai": "one_form", "Kabuto": "one_form", "Anko": "one_form", "Ay": "one_form",
     "Mei": "one_form", "Onoki": "one_form", "YugitoEdo": "one_form", "Yagura": "one_form",
     "Toneri": "one_form", "HanJinchuriki": "one_form",
+    "ObitoZetsu": "one_form",              # replaced ObitoUnmask/ObitoRikudou (2026-11-27)
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "MadaraUchiha": "two_form_base", "MadaraSixPaths": "two_form_final",

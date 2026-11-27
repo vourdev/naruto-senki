@@ -162,6 +162,7 @@ public:
 			{"Iruka", true},
 			{"Darui", true},
 			{"Ao", true},
+			{"ObitoZetsu", true}, // replaced ObitoUnmask/ObitoRikudou (package "Obito Under Zetsu Control")
 			{"Mizuki", true},
 			{"Aoba", true},
 			{"Chojuro", true},

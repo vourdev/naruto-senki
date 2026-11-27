@@ -44,6 +44,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Kakuzu,
 	HeroEnum::Konan,
 	HeroEnum::Pain,
+	HeroEnum::ObitoZetsu,
 
 	// Page 3: New Shinobi
 	"YugitoEdo",

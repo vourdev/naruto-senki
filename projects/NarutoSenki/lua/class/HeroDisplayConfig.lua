@@ -85,6 +85,7 @@ HeroDisplayConfig.Entries = {
     Hidan          = { kanji = '飞段',       name = 'HIDAN' },
     Konan          = { kanji = '小南',       name = 'KONAN' },
     Pain           = { kanji = '佩恩',       name = 'PAIN' },
+    ObitoZetsu     = { kanji = '宇智波带土', name = 'UCHIHA OBITO' },
     Tobi           = { kanji = '阿飞',       name = 'TOBI' },
     Kimimaro       = { kanji = '君麻吕',     name = 'KIMIMARO' },
     Fuu            = { kanji = '风',         name = 'FUU' },

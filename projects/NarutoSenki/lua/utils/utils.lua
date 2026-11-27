@@ -56,7 +56,7 @@ function tools.registerCustomHeroUISprites()
                     'Anko', 'Kabuto', 'Kurenai', 'Hashirama', 'SageHashirama', 'Ay', 'Mei', 'Onoki',
                     'Utakata', 'Ashura', 'Mifune', 'Izuna', 'Kaguya', 'Hagoromo', 'Juzo',
                     'Shisui', 'Zabuza', 'Menma', 'Dankato', 'Genma',
-                    'Cee', 'Hayate', 'Iruka', 'Darui', 'Ao', 'Mizuki', 'Aoba', 'Chojuro',
+                    'Cee', 'Hayate', 'Iruka', 'Darui', 'Ao', 'ObitoZetsu', 'Mizuki', 'Aoba', 'Chojuro',
                     'Kushimaru', 'Omoi', 'Raido', 'Motoi', 'Ibiki',
                     'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
                     'ImmortalSasuke', 'ShindenSasuke',

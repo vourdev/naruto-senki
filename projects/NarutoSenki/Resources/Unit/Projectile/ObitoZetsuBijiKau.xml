@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ObitoZetsuBijiKau</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">531</p>
+			<p type="attackRangeY">110</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ObitoZetsu_BigKamui_PerDimention_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+      </frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">260</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">reTransport</e>
+			<e type="setMove">-9.5</e>
+			<f>ObitoZetsu_BigKamui_PerDimention_01</f>
+			<e type="setMove">-9.5</e>
+			<f>ObitoZetsu_BigKamui_PerDimention_02</f>
+			<e type="setMove">-9.5</e>
+			<f>ObitoZetsu_BigKamui_PerDimention_03</f>
+			<e type="setMove">-9.5</e>
+			<f>ObitoZetsu_BigKamui_PerDimention_04</f>
+			<e type="setMove">-9.5</e>
+			<f>ObitoZetsu_BigKamui_PerDimention_05</f>
+			<e type="setMove">-9.5</e>
+			<f>ObitoZetsu_BigKamui_PerDimention_06</f>
+			<e type="setMove">-9.5</e>
+			<f>ObitoZetsu_BigKamui_PerDimention_07</f>
+			<e type="setMove">-9.5</e>
+			<f>ObitoZetsu_BigKamui_PerDimention_08</f>
+			<e type="setMove">-9.5</e>
+			<f>ObitoZetsu_BigKamui_PerDimention_09</f>
+			<e type="setMove">-9.5</e>
+			<f>ObitoZetsu_BigKamui_PerDimention_10</f>
+			<e type="setMove">-9.5</e>
+			<f>ObitoZetsu_Aqshal_Desu</f>
+			<f>ObitoZetsu_Aqshal_Desu</f>
+			<f>ObitoZetsu_Aqshal_Desu</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

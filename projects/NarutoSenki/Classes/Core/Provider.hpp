@@ -59,6 +59,7 @@
 #include "Shinobi/Iruka.hpp"
 #include "Shinobi/Darui.hpp"
 #include "Shinobi/Ao.hpp"
+#include "Shinobi/ObitoZetsu.hpp"
 #include "Shinobi/Mizuki.hpp"
 #include "Shinobi/Aoba.hpp"
 #include "Shinobi/Chojuro.hpp"
@@ -236,6 +237,7 @@ public:
 		is("Iruka")							ptr = new Iruka();
 		is("Darui")							ptr = new Darui();
 		is("Ao")							ptr = new Ao();
+		is("ObitoZetsu")						ptr = new ObitoZetsu();
 		is("Mizuki")							ptr = new Mizuki();
 		is("Aoba")							ptr = new Aoba();
 		is("Chojuro")						ptr = new Chojuro();
