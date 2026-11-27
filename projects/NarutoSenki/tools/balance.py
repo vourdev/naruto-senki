@@ -45,7 +45,6 @@ HEROES = {
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "MadaraUchiha": "two_form_base", "MadaraSixPaths": "two_form_final",
-    "ObitoUnmask": "two_form_base", "ObitoRikudou": "two_form_final",      # ObitoUnmask -> ObitoRikudou
     # ImmortalSasuke (stock) -> SasukeRinnegan (2-form chain)
     "SasukeRinnegan": "two_form_final",
     # ShindenSasuke (standalone Page Extra hero, ougi 2 = 12 s Perfect Susanoo transform using skill11)

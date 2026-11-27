@@ -94,7 +94,6 @@ public:
 			{"Hidan", "HIDAN"},
 			{"Konan", "KONAN"},
 			{"Pain", "PAIN"},
-			{"ObitoUnmask", "UCHIHA OBITO"},
 			{"Tobi", "TOBI"},
 			{"Kimimaro", "KIMIMARO"},
 			{"Fuu", "FUU"},

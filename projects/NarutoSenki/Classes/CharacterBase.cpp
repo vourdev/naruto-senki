@@ -3785,8 +3785,6 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "Shenwei2" ||
 			 monName == "FakeFuu" ||
 			 monName == "YugitoEdoSlash" ||
-			 monName == "ObitoBulletEffect" ||
-			 monName == "ObitoFireSfx2" ||
 			 monName == "\xE6\x98\x8E\xE7\xA5\x9E\xE9\x97\xA8") // UTF-8 "Myojinmon" (SageHashirama)
 	{
 		_monsterArray.push_back(monster);

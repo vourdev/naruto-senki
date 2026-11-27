@@ -72,7 +72,6 @@
 #include "Shinobi/Hashirama.hpp"
 #include "Shinobi/Mei.hpp"
 #include "Shinobi/Onoki.hpp"
-#include "Shinobi/ObitoUnmask.hpp"
 #include "Shinobi/Tobirama.hpp"
 #include "Shinobi/Temari.hpp"
 #include "Shinobi/Sasori.hpp"
@@ -248,8 +247,6 @@ public:
 		else if (name == "MadaraUchiha" || name == "MadaraSixPaths" || name == "ETMadara") ptr = new MadaraUchiha();
 		is("Yagura") 						ptr = new Yagura();
 		is("HanJinchuriki") 				ptr = new HanJinchuriki();
-		is("ObitoUnmask") 					ptr = new ObitoUnmask();
-		is("ObitoRikudou") 					ptr = new ObitoUnmask(); // transform form of ObitoUnmask: same class
 		is("Toneri") 						ptr = new Toneri();
 		else								ptr = new DefaultAI();
 

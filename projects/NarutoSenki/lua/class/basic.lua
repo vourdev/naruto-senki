@@ -24,7 +24,7 @@ ns.CharactersLayout = {
     -- Row 1: Akatsuki Duos
     'Itachi',       'Kisame',       'Deidara',      'Sasori',       'Kakuzu',       'Hidan',        'Konan',        'Pain',
     -- Row 2: Akatsuki Founders & Partners
-    'ObitoUnmask',  'Zetsu',        'Juzo',         _None,          _None,          _None,          _None,          _None,
+    _None,          'Zetsu',        'Juzo',         _None,          _None,          _None,          _None,          _None,
     -- Row 3: Sunagakure (4-col) & Team Taka (4-col)
     'Gaara',        'Kankuro',      'Temari',       'Chiyo',        'ImmortalSasuke', 'Suigetsu',   'Karin',        'Jugo',
 

@@ -303,12 +303,6 @@ void LoadLayer::perloadCharIMG(const string &name)
 		addSprites("Unit/Ninja/MadaraSixPaths/MadaraSixPaths_Skill.plist");
 		toggleSkillAtlasShards(HeroEnum::MadaraSixPaths, false);
 	}
-	else if (name == HeroEnum::ObitoUnmask)
-	{
-		// ObitoUnmask -> ObitoRikudou (setTransform at the end of skill05)
-		toggleCharSheets(HeroEnum::ObitoRikudou, false);
-		KTools::prepareFileOGG(HeroEnum::ObitoRikudou);
-	}
 	else if (name == HeroEnum::Hashirama)
 	{
 		// Hashirama -> SageHashirama (setTransform in skill05)
@@ -456,14 +450,6 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		}
 		toggleSkillAtlasShards(HeroEnum::MadaraUchiha, true);
 		toggleSkillAtlasShards(HeroEnum::MadaraSixPaths, true);
-	}
-	else if (name == HeroEnum::ObitoUnmask || name == HeroEnum::ObitoRikudou)
-	{
-		// The unit may still be transformed when the match ends: release both forms.
-		toggleCharSheets(HeroEnum::ObitoUnmask, true);
-		toggleCharSheets(HeroEnum::ObitoRikudou, true);
-		KTools::prepareFileOGG(HeroEnum::ObitoUnmask, true);
-		KTools::prepareFileOGG(HeroEnum::ObitoRikudou, true);
 	}
 	else if (name == HeroEnum::Hashirama || name == HeroEnum::SageHashirama)
 	{
