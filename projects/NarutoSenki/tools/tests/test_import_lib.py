@@ -138,9 +138,28 @@ class PivotTest(unittest.TestCase):
             sx, sy, _, sh_ = engine_rect(src_fd)
             src_block = (sx + 5, sy + (30 - 26))          # block bottom = 30-(20+6) rows above rect bottom
             nx, ny, nw, nh = engine_rect(new_fd)
-            self.assertEqual((nw, nh), (10, 6))           # trimmed to the block
-            self.assertAlmostEqual(nx, src_block[0], delta=0.5)
-            self.assertAlmostEqual(ny, src_block[1], delta=0.5)
+            m = I.FRAME_MARGIN                              # transparent border kept around the art
+            self.assertEqual((nw, nh), (10 + 2 * m, 6 + 2 * m))  # trimmed to the block (+ margin)
+            self.assertAlmostEqual(nx + m, src_block[0], delta=0.5)
+            self.assertAlmostEqual(ny + m, src_block[1], delta=0.5)
+        finally:
+            shutil.rmtree(tmp)
+
+
+class MarginTest(unittest.TestCase):
+    def test_packed_art_never_touches_the_frame_edge(self):
+        """CC_FIX_ARTIFACTS_BY_STRECHING_TEXEL shrinks the rect by half a texel: art on the edge
+        is clipped in game (ObitoZetsu staff ring, 2026-11-27)."""
+        import plistlib
+        import numpy as np
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            art = Image.new("RGBA", (12, 9), (0, 0, 0, 255))
+            out = I.pack([I.FrameImg("B", art, 20, 20, 4, 5)], tmp, "Out")
+            fd = plistlib.load(open(tmp / "Out.plist", "rb"))["frames"]["B"]
+            x, y, w, h = (int(v) for v in fd["frame"].replace("{", "").replace("}", "").split(","))
+            a = np.asarray(Image.open(tmp / "Out.png").convert("RGBA"))[y:y + h, x:x + w, 3]
+            self.assertFalse(a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any())
         finally:
             shutil.rmtree(tmp)
 

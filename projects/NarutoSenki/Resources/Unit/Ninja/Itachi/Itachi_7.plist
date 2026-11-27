@@ -4,640 +4,562 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>Itachi_ItachiET_BunshinSword1_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{910,1615},{256,119}}</string>
-			<key>offset</key>
-			<string>{50.5,-32}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{75,39},{256,119}}</string>
-			<key>sourceSize</key>
-			<string>{305,133}</string>
-		</dict>
 		<key>Itachi_ItachiET_BunshinSword1_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{320,1413},{266,107}}</string>
+			<string>{{1608,1919},{268,109}}</string>
 			<key>offset</key>
 			<string>{45.5,-30}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{65,43},{266,107}}</string>
+			<string>{{64,42},{268,109}}</string>
 			<key>sourceSize</key>
 			<string>{305,133}</string>
 		</dict>
-		<key>Itachi_ItachiET_BunshinSword2_02</key>
+		<key>Itachi_ItachiET_BunshinSword1_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{313,1892},{128,99}}</string>
+			<string>{{1715,654},{255,100}}</string>
 			<key>offset</key>
-			<string>{-10.5,-22}</string>
+			<string>{43,-41.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{78,39},{128,99}}</string>
+			<string>{{68,58},{255,100}}</string>
 			<key>sourceSize</key>
 			<string>{305,133}</string>
-		</dict>
-		<key>Itachi_ItachiET_BunshinSword2_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1917,1437},{127,99}}</string>
-			<key>offset</key>
-			<string>{-9,-21}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{80,38},{127,99}}</string>
-			<key>sourceSize</key>
-			<string>{305,133}</string>
-		</dict>
-		<key>Itachi_ItachiET_BunshinSword2_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1434,1486},{112,97}}</string>
-			<key>offset</key>
-			<string>{-5.5,-21}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{91,39},{112,97}}</string>
-			<key>sourceSize</key>
-			<string>{305,133}</string>
-		</dict>
-		<key>Itachi_ItachiET_BunshinSword2_11</key>
-		<dict>
-			<key>frame</key>
-			<string>{{320,1522},{112,96}}</string>
-			<key>offset</key>
-			<string>{-3.5,-21.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{93,40},{112,96}}</string>
-			<key>sourceSize</key>
-			<string>{305,133}</string>
-		</dict>
-		<key>Itachi_Muncul2_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1846,1242},{193,193}}</string>
-			<key>offset</key>
-			<string>{1.5,-110.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{105,164},{193,193}}</string>
-			<key>sourceSize</key>
-			<string>{400,300}</string>
-		</dict>
-		<key>Itachi_NAttack_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1013,1252},{107,104}}</string>
-			<key>offset</key>
-			<string>{35,-33}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{83,64},{107,104}}</string>
-			<key>sourceSize</key>
-			<string>{203,166}</string>
 		</dict>
 		<key>Itachi_NAttack_20</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1908,114},{139,107}}</string>
+			<string>{{799,976},{141,109}}</string>
 			<key>offset</key>
 			<string>{53,-38.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{85,68},{139,107}}</string>
+			<string>{{84,67},{141,109}}</string>
 			<key>sourceSize</key>
 			<string>{203,166}</string>
 		</dict>
-		<key>Itachi_NAttack_21</key>
+		<key>Itachi_NAttack_23</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1908,1},{135,111}}</string>
+			<string>{{1878,1919},{159,127}}</string>
 			<key>offset</key>
-			<string>{51,-36.5}</string>
+			<string>{57,-28.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{85,64},{135,111}}</string>
+			<string>{{79,48},{159,127}}</string>
 			<key>sourceSize</key>
 			<string>{203,166}</string>
 		</dict>
 		<key>Itachi_Nigga_HitamPekat_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1011},{318,325}}</string>
+			<string>{{1724,1},{320,327}}</string>
 			<key>offset</key>
 			<string>{9.5,-80.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{76,99},{318,325}}</string>
+			<string>{{75,98},{320,327}}</string>
 			<key>sourceSize</key>
 			<string>{451,362}</string>
 		</dict>
 		<key>Itachi_Nigga_HitamPekat_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{321,1091},{320,320}}</string>
+			<string>{{1724,330},{322,322}}</string>
 			<key>offset</key>
 			<string>{11.5,-78}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{77,99},{320,320}}</string>
-			<key>sourceSize</key>
-			<string>{451,362}</string>
-		</dict>
-		<key>Itachi_Nigga_HitamPekat_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{326,1},{335,328}}</string>
-			<key>offset</key>
-			<string>{-3,-82}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{55,99},{335,328}}</string>
-			<key>sourceSize</key>
-			<string>{451,362}</string>
-		</dict>
-		<key>Itachi_Nigga_HitamPekat_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,684},{320,325}}</string>
-			<key>offset</key>
-			<string>{-12.5,-80.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{53,99},{320,325}}</string>
-			<key>sourceSize</key>
-			<string>{451,362}</string>
-		</dict>
-		<key>Itachi_Nigga_HitamPekat_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{323,769},{324,320}}</string>
-			<key>offset</key>
-			<string>{-8.5,-78}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{55,99},{324,320}}</string>
+			<string>{{76,98},{322,322}}</string>
 			<key>sourceSize</key>
 			<string>{451,362}</string>
 		</dict>
 		<key>Itachi_Nigga_HitamPekat_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1122,1051},{310,325}}</string>
+			<string>{{1,1552},{312,327}}</string>
 			<key>offset</key>
 			<string>{13.5,-80.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{84,99},{310,325}}</string>
+			<string>{{83,98},{312,327}}</string>
 			<key>sourceSize</key>
 			<string>{451,362}</string>
 		</dict>
-		<key>Itachi_Nigga_HitamPekat_09</key>
+		<key>Itachi_Nigga_HitamPekat_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1},{323,345}}</string>
+			<string>{{1640,1031},{323,318}}</string>
 			<key>offset</key>
-			<string>{14,-90.5}</string>
+			<string>{17,-76}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{78,99},{323,345}}</string>
+			<string>{{81,98},{323,318}}</string>
 			<key>sourceSize</key>
 			<string>{451,362}</string>
 		</dict>
-		<key>Itachi_Nigga_HitamPekat_11</key>
+		<key>Itachi_Nigga_HitamPekat_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1338},{317,321}}</string>
+			<string>{{1698,1590},{286,327}}</string>
 			<key>offset</key>
-			<string>{16,-78.5}</string>
+			<string>{3.5,-80.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{83,99},{317,321}}</string>
+			<string>{{86,98},{286,327}}</string>
 			<key>sourceSize</key>
 			<string>{451,362}</string>
+		</dict>
+		<key>Itachi_Skill01_13</key>
+		<dict>
+			<key>frame</key>
+			<string>{{315,1827},{359,204}}</string>
+			<key>offset</key>
+			<string>{69.5,-79.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{132,104},{359,204}}</string>
+			<key>sourceSize</key>
+			<string>{485,253}</string>
 		</dict>
 		<key>Itachi_Skill01_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{663,268},{475,230}}</string>
+			<string>{{833,495},{477,232}}</string>
 			<key>offset</key>
 			<string>{110.5,-66.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{116,78},{475,230}}</string>
+			<string>{{114,77},{477,232}}</string>
+			<key>sourceSize</key>
+			<string>{485,253}</string>
+		</dict>
+		<key>Itachi_Skill01_20</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1254,1},{462,248}}</string>
+			<key>offset</key>
+			<string>{124,-67.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{136,70},{462,248}}</string>
+			<key>sourceSize</key>
+			<string>{485,253}</string>
+		</dict>
+		<key>Itachi_Skill01_21</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1254,251},{468,242}}</string>
+			<key>offset</key>
+			<string>{125,-61.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{134,67},{468,242}}</string>
 			<key>sourceSize</key>
 			<string>{485,253}</string>
 		</dict>
 		<key>Itachi_Skill01_22</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1434,1242},{410,242}}</string>
+			<string>{{952,1271},{412,244}}</string>
 			<key>offset</key>
 			<string>{97,-58.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{134,64},{410,242}}</string>
+			<string>{{134,63},{412,244}}</string>
 			<key>sourceSize</key>
 			<string>{485,253}</string>
 		</dict>
 		<key>Itachi_Skill01_24</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1553,1752},{398,240}}</string>
+			<string>{{687,1782},{400,242}}</string>
 			<key>offset</key>
 			<string>{104,-61.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{148,68},{398,240}}</string>
+			<string>{{146,67},{400,242}}</string>
 			<key>sourceSize</key>
 			<string>{485,253}</string>
 		</dict>
 		<key>Itachi_Skill02_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1892},{310,153}}</string>
+			<string>{{1,1881},{312,155}}</string>
 			<key>offset</key>
 			<string>{96.5,-118}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{344,230},{310,153}}</string>
+			<string>{{344,229},{312,155}}</string>
 			<key>sourceSize</key>
 			<string>{806,377}</string>
 		</dict>
 		<key>Itachi_Skill02_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1013,1378},{419,235}}</string>
+			<string>{{1366,1351},{421,237}}</string>
 			<key>offset</key>
 			<string>{150,-82}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{344,153},{419,235}}</string>
+			<string>{{342,152},{421,237}}</string>
 			<key>sourceSize</key>
 			<string>{806,377}</string>
 		</dict>
-		<key>Itachi_Skill03_08</key>
+		<key>Itachi_Skill02_23</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1182,1881},{312,143}}</string>
+			<string>{{1089,1858},{517,172}}</string>
 			<key>offset</key>
-			<string>{78,-89}</string>
+			<string>{243,-173.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{199,140},{312,143}}</string>
+			<string>{{388,276},{517,172}}</string>
+			<key>sourceSize</key>
+			<string>{806,377}</string>
+		</dict>
+		<key>Itachi_Skill03_17</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1789,1351},{255,211}}</string>
+			<key>offset</key>
+			<string>{-64.5,-56}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{85,73},{255,211}}</string>
 			<key>sourceSize</key>
 			<string>{554,245}</string>
+		</dict>
+		<key>Itachi_Skill04_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{687,1536},{238,188}}</string>
+			<key>offset</key>
+			<string>{7.5,-70}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{131,106},{238,188}}</string>
+			<key>sourceSize</key>
+			<string>{485,260}</string>
 		</dict>
 		<key>Itachi_Skill04_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{649,1032},{471,218}}</string>
+			<string>{{1,1110},{473,220}}</string>
 			<key>offset</key>
 			<string>{99,-73}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{106,94},{471,218}}</string>
+			<string>{{105,93},{473,220}}</string>
 			<key>sourceSize</key>
 			<string>{485,260}</string>
 		</dict>
 		<key>Itachi_Skill04_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1521,1024},{472,216}}</string>
+			<string>{{476,1100},{474,218}}</string>
 			<key>offset</key>
 			<string>{99.5,-67}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{106,89},{472,216}}</string>
+			<string>{{105,88},{474,218}}</string>
 			<key>sourceSize</key>
 			<string>{485,260}</string>
 		</dict>
 		<key>Itachi_Skill04_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1521,806},{473,216}}</string>
+			<string>{{1,1332},{475,218}}</string>
 			<key>offset</key>
 			<string>{105,-69}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{111,91},{473,216}}</string>
+			<string>{{110,90},{475,218}}</string>
 			<key>sourceSize</key>
 			<string>{485,260}</string>
 		</dict>
 		<key>Itachi_Skill04_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{443,1525},{465,212}}</string>
+			<string>{{478,1320},{467,214}}</string>
 			<key>offset</key>
 			<string>{112,-69}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{122,93},{465,212}}</string>
-			<key>sourceSize</key>
-			<string>{485,260}</string>
-		</dict>
-		<key>Itachi_Skill04_11</key>
-		<dict>
-			<key>frame</key>
-			<string>{{336,331},{314,144}}</string>
-			<key>offset</key>
-			<string>{42.5,-97}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{128,155},{314,144}}</string>
+			<string>{{121,92},{467,214}}</string>
 			<key>sourceSize</key>
 			<string>{485,260}</string>
 		</dict>
 		<key>Itachi_Skill04_18</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1661},{440,229}}</string>
+			<string>{{952,1038},{442,231}}</string>
 			<key>offset</key>
 			<string>{125.5,-89.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{148,105},{440,229}}</string>
+			<string>{{147,104},{442,231}}</string>
 			<key>sourceSize</key>
 			<string>{485,260}</string>
 		</dict>
 		<key>Itachi_Skill04_19</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1135,540},{431,243}}</string>
+			<string>{{820,729},{433,245}}</string>
 			<key>offset</key>
 			<string>{128,-89.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{155,98},{431,243}}</string>
+			<string>{{154,97},{433,245}}</string>
 			<key>sourceSize</key>
 			<string>{485,260}</string>
 		</dict>
-		<key>Itachi_Skill04_29</key>
+		<key>Itachi_Skill04_21</key>
 		<dict>
 			<key>frame</key>
-			<string>{{663,1},{414,265}}</string>
+			<string>{{833,307},{388,186}}</string>
 			<key>offset</key>
-			<string>{135.5,-45.5}</string>
+			<string>{139.5,-90}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{137,49},{414,265}}</string>
+			<string>{{188,127},{388,186}}</string>
 			<key>sourceSize</key>
-			<string>{417,272}</string>
+			<string>{485,260}</string>
 		</dict>
 		<key>Itachi_Skill04_30</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1130,785},{389,264}}</string>
+			<string>{{1640,763},{391,266}}</string>
 			<key>offset</key>
 			<string>{125,-45}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{139,49},{389,264}}</string>
+			<string>{{138,48},{391,266}}</string>
 			<key>sourceSize</key>
 			<string>{417,272}</string>
 		</dict>
 		<key>Itachi_Skill04_31</key>
 		<dict>
 			<key>frame</key>
-			<string>{{734,500},{399,264}}</string>
+			<string>{{1312,495},{401,266}}</string>
 			<key>offset</key>
 			<string>{132,-45}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{141,49},{399,264}}</string>
+			<string>{{140,48},{401,266}}</string>
 			<key>sourceSize</key>
 			<string>{417,272}</string>
 		</dict>
 		<key>Itachi_Skill04_32</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1140,270},{412,264}}</string>
+			<string>{{1,303},{414,266}}</string>
 			<key>offset</key>
 			<string>{134.5,-45}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{137,49},{412,264}}</string>
+			<string>{{136,48},{414,266}}</string>
 			<key>sourceSize</key>
 			<string>{417,272}</string>
 		</dict>
 		<key>Itachi_Skill04_33</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1568,540},{392,264}}</string>
+			<string>{{1,842},{394,266}}</string>
 			<key>offset</key>
 			<string>{139.5,-45}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{152,49},{392,264}}</string>
-			<key>sourceSize</key>
-			<string>{417,272}</string>
-		</dict>
-		<key>Itachi_Skill04_34</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1079,1},{415,264}}</string>
-			<key>offset</key>
-			<string>{138,-45}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{139,49},{415,264}}</string>
+			<string>{{151,48},{394,266}}</string>
 			<key>sourceSize</key>
 			<string>{417,272}</string>
 		</dict>
 		<key>Itachi_Skill04_35</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1554,270},{399,268}}</string>
+			<string>{{417,560},{401,270}}</string>
 			<key>offset</key>
 			<string>{146,-47}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{155,49},{399,268}}</string>
+			<string>{{154,48},{401,270}}</string>
 			<key>sourceSize</key>
 			<string>{417,272}</string>
 		</dict>
 		<key>Itachi_Skill04_36</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1182,1615},{369,264}}</string>
+			<string>{{1325,1590},{371,266}}</string>
 			<key>offset</key>
 			<string>{155,-45}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{179,49},{369,264}}</string>
-			<key>sourceSize</key>
-			<string>{417,272}</string>
-		</dict>
-		<key>Itachi_Skill04_37</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1553,1486},{362,264}}</string>
-			<key>offset</key>
-			<string>{135.5,-45}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{163,49},{362,264}}</string>
+			<string>{{178,48},{371,266}}</string>
 			<key>sourceSize</key>
 			<string>{417,272}</string>
 		</dict>
 		<key>Itachi_Skill04_38</key>
 		<dict>
 			<key>frame</key>
-			<string>{{734,766},{394,264}}</string>
+			<string>{{401,832},{396,266}}</string>
 			<key>offset</key>
 			<string>{136.5,-45}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{148,49},{394,264}}</string>
+			<string>{{147,48},{396,266}}</string>
 			<key>sourceSize</key>
 			<string>{417,272}</string>
 		</dict>
 		<key>Itachi_Skill04_39</key>
 		<dict>
 			<key>frame</key>
-			<string>{{806,1739},{374,261}}</string>
+			<string>{{947,1517},{376,263}}</string>
 			<key>offset</key>
 			<string>{117.5,-43.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{139,49},{374,261}}</string>
+			<string>{{138,48},{376,263}}</string>
 			<key>sourceSize</key>
 			<string>{417,272}</string>
-		</dict>
-		<key>Itachi_Skill04_40</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1917,1538},{122,100}}</string>
-			<key>offset</key>
-			<string>{11,-120.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{258,223},{122,100}}</string>
-			<key>sourceSize</key>
-			<string>{615,305}</string>
-		</dict>
-		<key>Itachi_Skill04_41</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1917,1640},{122,100}}</string>
-			<key>offset</key>
-			<string>{11,-120.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{258,223},{122,100}}</string>
-			<key>sourceSize</key>
-			<string>{615,305}</string>
-		</dict>
-		<key>Itachi_Skill04_43</key>
-		<dict>
-			<key>frame</key>
-			<string>{{443,1739},{361,271}}</string>
-			<key>offset</key>
-			<string>{0.5,-59}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{128,76},{361,271}}</string>
-			<key>sourceSize</key>
-			<string>{615,305}</string>
 		</dict>
 		<key>Itachi_Skill04_44</key>
 		<dict>
 			<key>frame</key>
-			<string>{{643,1252},{368,271}}</string>
+			<string>{{315,1552},{370,273}}</string>
 			<key>offset</key>
 			<string>{-3,-59}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{120,76},{368,271}}</string>
+			<string>{{120,75},{370,273}}</string>
+			<key>sourceSize</key>
+			<string>{615,305}</string>
+		</dict>
+		<key>Itachi_Skill04_45</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1255,763},{383,273}}</string>
+			<key>offset</key>
+			<string>{-9.5,-59}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{106,75},{383,273}}</string>
 			<key>sourceSize</key>
 			<string>{615,305}</string>
 		</dict>
 		<key>Itachi_Skill04_46</key>
 		<dict>
 			<key>frame</key>
-			<string>{{336,500},{396,267}}</string>
+			<string>{{1,571},{398,269}}</string>
 			<key>offset</key>
 			<string>{-1,-61}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{108,80},{396,267}}</string>
+			<string>{{108,79},{398,269}}</string>
 			<key>sourceSize</key>
 			<string>{615,305}</string>
 		</dict>
 		<key>Itachi_Skill04_47</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1496,1},{410,267}}</string>
+			<string>{{419,289},{412,269}}</string>
 			<key>offset</key>
 			<string>{40,-61}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{142,80},{410,267}}</string>
+			<string>{{142,79},{412,269}}</string>
 			<key>sourceSize</key>
 			<string>{615,305}</string>
 		</dict>
-		<key>Itachi_Skill05_06</key>
+		<key>Itachi_Skill04_48</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,348},{333,334}}</string>
+			<string>{{1,1},{416,300}}</string>
 			<key>offset</key>
-			<string>{5,-95.5}</string>
+			<string>{33,-72.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{201,151},{333,334}}</string>
+			<string>{{132,75},{416,300}}</string>
+			<key>sourceSize</key>
+			<string>{615,305}</string>
+		</dict>
+		<key>Itachi_Skill04_49</key>
+		<dict>
+			<key>frame</key>
+			<string>{{851,1},{401,304}}</string>
+			<key>offset</key>
+			<string>{47.5,-74.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{154,75},{401,304}}</string>
+			<key>sourceSize</key>
+			<string>{615,305}</string>
+		</dict>
+		<key>Itachi_Skill04_58</key>
+		<dict>
+			<key>frame</key>
+			<string>{{419,1},{430,286}}</string>
+			<key>offset</key>
+			<string>{201,-86.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{294,96},{430,286}}</string>
+			<key>sourceSize</key>
+			<string>{615,305}</string>
+		</dict>
+		<key>Itachi_Skill05_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1396,1038},{209,285}}</string>
+			<key>offset</key>
+			<string>{2,-121}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{260,201},{209,285}}</string>
 			<key>sourceSize</key>
 			<string>{725,445}</string>
 		</dict>
@@ -649,7 +571,7 @@
 		<key>realTextureFileName</key>
 		<string>Itachi_7.png</string>
 		<key>size</key>
-		<string>{2048,2047}</string>
+		<string>{2048,2048}</string>
 		<key>textureFileName</key>
 		<string>Itachi_7.png</string>
 	</dict>

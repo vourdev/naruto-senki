@@ -73,6 +73,7 @@ function SelectLayer:init()
     self.pageNum = math.max(1, math.ceil(#charactersList / perPage))
 
     local cellW, pitch = NswosSelect.cell()
+    self._cardHalf = cellW / 2 -- half diagonal of a diamond card (touch area, see cardAt)
     local function colX(col) return display.cx + (col - 3) * pitch end
     local row0Y = self.enableCustomSelect and u(152) or u(188)
     local gridLeft, gridRight = colX(0) - cellW / 2, colX(6) + cellW / 2
@@ -296,6 +297,19 @@ function SelectLayer:onSwipeTouch(event, x, y)
         self:showPage(target, true)
     end
     return true
+end
+
+-- Card of the current page whose diamond contains the world point `pt` (nil for empty space).
+function SelectLayer:cardAt(pt)
+    if not pt or not self.selectButtons then return nil end
+    local half = self._cardHalf or 0
+    for _, btn in ipairs(self.selectButtons) do
+        if btn._page == self.currentPage and btn:getParent() then
+            local c = btn:getParent():convertToWorldSpace(CCPoint(btn:getPositionX(), btn:getPositionY()))
+            if math.abs(pt.x - c.x) + math.abs(pt.y - c.y) <= half then return btn end
+        end
+    end
+    return nil
 end
 
 function SelectLayer:updateEdgeFade()

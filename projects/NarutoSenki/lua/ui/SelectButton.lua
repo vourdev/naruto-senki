@@ -47,7 +47,14 @@ function SelectButton:ctor()
         elseif event == ns.TouchEventType.ended then
             local layer = self._selectLayer
             if self._btnType == SelectButton.Type.Menu and not (layer and layer._swipeConsumed) then
-                self:click()
+                -- the widget hit box is the whole PNG (diamond + wide transparent margin), so taps
+                -- in the empty space around/between the diamonds landed on a card: pick only the
+                -- card whose diamond is really under the finger
+                local target = self
+                if self._nswos and layer and layer.cardAt then
+                    target = layer:cardAt(self:getTouchEndPos())
+                end
+                if target then target:click() end
             end
         elseif event == ns.TouchEventType.canceled then
             -- button:setTitleText('Touch Cancelled')
