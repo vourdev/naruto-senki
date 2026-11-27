@@ -10,12 +10,12 @@
 			<p type="behaviour">Effect</p>
 		</data>
 		<frame>
-			<f>Isshiki_Skill04_013</f>
+			<f>Isshiki_Skill04_007</f>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
-			<f>Isshiki_Skill04_013</f>
+			<f>Isshiki_Skill04_007</f>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -37,7 +37,7 @@
 	</action>
 	<action name="Dead">
 		<frame>
-			<f>Isshiki_Skill04_013</f>
+			<f>Isshiki_Skill04_007</f>
 		</frame>
 	</action>
 	<action name="nAttack">

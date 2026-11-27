@@ -72,7 +72,7 @@
 			<f>Isshiki_Skill05_012</f>
 			<f>Isshiki_Skill05_013</f>
 			<f>Isshiki_Skill05_014</f>
-			<e type="setDelay">100</e>
+			<e type="setDelay">60</e>
 			<f>Isshiki_Skill05_015</f>
 			<f>Isshiki_Skill05_016</f>
 			<f>Isshiki_Skill05_017</f>
@@ -99,7 +99,7 @@
 			<f>Isshiki_Skill05_033</f>
 			<f>Isshiki_Skill05_034</f>
 			<f>Isshiki_Skill05_035</f>
-			<e type="setDelay">100</e>
+			<e type="setDelay">60</e>
 			<f>Isshiki_Skill05_036</f>
 			<f>Isshiki_Skill05_037</f>
 			<f>Isshiki_Skill05_038</f>
@@ -126,7 +126,7 @@
 			<f>Isshiki_Skill05_050</f>
 			<f>Isshiki_Skill05_051</f>
 			<f>Isshiki_Skill05_052</f>
-			<e type="setDelay">100</e>
+			<e type="setDelay">60</e>
 			<f>Isshiki_Skill05_053</f>
 			<f>Isshiki_Skill05_054</f>
 			<f>Isshiki_Skill05_055</f>
@@ -153,11 +153,10 @@
 			<f>Isshiki_Skill05_067</f>
 			<f>Isshiki_Skill05_068</f>
 			<f>Isshiki_Skill05_069</f>
-			<e type="setDelay">100</e>
+			<e type="setDelay">60</e>
 			<f>Isshiki_Skill05_070</f>
 			<f>Isshiki_Skill05_071</f>
 			<f>Isshiki_Skill05_072</f>
-			<f>Isshiki_Skill04_013</f>
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setTransport</e>
 			<e type="setSound">Audio/Isshiki/Isshiki_skill01_1.ogg</e>
@@ -183,11 +182,10 @@
 			<f>Isshiki_Skill05_012</f>
 			<f>Isshiki_Skill05_013</f>
 			<f>Isshiki_Skill05_014</f>
-			<e type="setDelay">100</e>
+			<e type="setDelay">50</e>
 			<f>Isshiki_Skill05_015</f>
 			<f>Isshiki_Skill05_016</f>
 			<f>Isshiki_Skill05_017</f>
-			<f>Isshiki_Skill04_013</f>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

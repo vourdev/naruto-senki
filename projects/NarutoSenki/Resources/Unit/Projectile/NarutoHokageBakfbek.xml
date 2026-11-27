@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoHokageBakfbek</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">49</p>
+			<p type="attackRangeY">47</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoHokage_Bakfbek_01</f>
+			<f>NarutoHokage_Bakfbek_02</f>
+			<f>NarutoHokage_Bakfbek_03</f>
+			<f>NarutoHokage_Bakfbek_04</f>
+			<f>NarutoHokage_Bakfbek_05</f>
+			<f>NarutoHokage_Bakfbek_06</f>
+			<f>NarutoHokage_Bakfbek_07</f>
+			<f>NarutoHokage_Bakfbek_08</f>
+			<f>NarutoHokage_Bakfbek_09</f>
+			<f>NarutoHokage_Bakfbek_10</f>
+			<f>NarutoHokage_Bakfbek_11</f>
+			<f>NarutoHokage_Bakfbek_12</f>
+			<f>NarutoHokage_Bakfbek_13</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+      </frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">10</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">-6</e>
+			<f>NarutoHokage_Bakfbek_01</f>
+			<e type="setMove">-6</e>
+			<f>NarutoHokage_Bakfbek_02</f>
+			<e type="setMove">-6</e>
+			<f>NarutoHokage_Bakfbek_03</f>
+			<e type="setMove">-6</e>
+			<f>NarutoHokage_Bakfbek_04</f>
+			<e type="setMove">-6</e>
+			<f>NarutoHokage_Bakfbek_05</f>
+			<e type="setMove">-6</e>
+			<f>NarutoHokage_Bakfbek_06</f>
+			<e type="setMove">-6</e>
+			<f>NarutoHokage_Bakfbek_07</f>
+			<e type="setMove">-6</e>
+			<f>NarutoHokage_Bakfbek_08</f>
+			<e type="setMove">-6</e>
+			<f>NarutoHokage_Bakfbek_09</f>
+			<e type="setMove">-6</e>
+			<f>NarutoHokage_Bakfbek_10</f>
+			<e type="setMove">-6</e>
+			<f>NarutoHokage_Bakfbek_11</f>
+			<e type="setMove">-6</e>
+			<f>NarutoHokage_Bakfbek_12</f>
+			<e type="setMove">-6</e>
+			<f>NarutoHokage_Bakfbek_13</f>
+			<e type="setMove">-6</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

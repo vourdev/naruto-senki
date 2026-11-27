@@ -143,7 +143,8 @@ bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterG
 	panel->setContentSize(CCSize(kPanelWidth, kPanelHeight));
 	panel->setAnchorPoint(isLeftSide ? Vec2(0.0f, 0.0f) : Vec2(1.0f, 0.0f));
 
-	const float panelScale = winSize.height / kPanelHeight;
+	// Proportional to the classic 259x137 CutBg (~43% screen height): ~48% height keeps 467:360 balanced
+	const float panelScale = (winSize.height * 0.48f) / kPanelHeight;
 	panel->setScale(panelScale);
 
 	// 1. Diagonal energy backdrop (blue for ally, red for enemy)
@@ -237,10 +238,12 @@ bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterG
 		}
 	}
 
-	const float offscreenX = isLeftSide ? -140.0f : (winSize.width + 140.0f);
+	const float scaledWidth = kPanelWidth * panelScale;
+	const float offscreenX = isLeftSide ? -scaledWidth : (winSize.width + scaledWidth);
 	const float targetX = isLeftSide ? 0.0f : winSize.width;
-	panel->setPosition(Vec2(offscreenX, 0.0f));
-	panel->runAction(EaseOut::create(MoveTo::create(0.24f, Vec2(targetX, 0.0f)), 2.5f));
+	const float targetY = isLeftSide ? 0.0f : (winSize.height * 0.5f);
+	panel->setPosition(Vec2(offscreenX, targetY));
+	panel->runAction(EaseOut::create(MoveTo::create(0.24f, Vec2(targetX, targetY)), 2.5f));
 
 	addChild(panel);
 	return true;

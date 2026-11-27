@@ -9,7 +9,7 @@
 			<key>frame</key>
 			<string>{{1,1035},{829,490}}</string>
 			<key>offset</key>
-			<string>{-12.5,-165.5}</string>
+			<string>{-12.5,-65.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -22,7 +22,7 @@
 			<key>frame</key>
 			<string>{{843,1011},{834,492}}</string>
 			<key>offset</key>
-			<string>{-10,-166.5}</string>
+			<string>{-10,-66.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -35,7 +35,7 @@
 			<key>frame</key>
 			<string>{{843,518},{838,491}}</string>
 			<key>offset</key>
-			<string>{-8,-168}</string>
+			<string>{-8,-68}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -48,7 +48,7 @@
 			<key>frame</key>
 			<string>{{1,1527},{840,452}}</string>
 			<key>offset</key>
-			<string>{-7,-187.5}</string>
+			<string>{-7,-87.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -61,7 +61,7 @@
 			<key>frame</key>
 			<string>{{843,1505},{840,451}}</string>
 			<key>offset</key>
-			<string>{-7,-188}</string>
+			<string>{-7,-88}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -74,7 +74,7 @@
 			<key>frame</key>
 			<string>{{1,1},{841,515}}</string>
 			<key>offset</key>
-			<string>{-7.5,-156}</string>
+			<string>{-7.5,-56}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -87,7 +87,7 @@
 			<key>frame</key>
 			<string>{{844,1},{841,515}}</string>
 			<key>offset</key>
-			<string>{-7.5,-156}</string>
+			<string>{-7.5,-56}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -100,7 +100,7 @@
 			<key>frame</key>
 			<string>{{1,518},{840,515}}</string>
 			<key>offset</key>
-			<string>{-7,-157}</string>
+			<string>{-7,-57}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>

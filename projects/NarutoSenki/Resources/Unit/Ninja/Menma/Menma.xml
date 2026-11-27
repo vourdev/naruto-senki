@@ -123,9 +123,9 @@
 	<action name="skill01">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">1625</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">1025</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">64</p>
 			<p type="cd">10</p>
 			<p type="combatPoint">1440</p>
 		</data>
@@ -153,10 +153,10 @@
 	</action>
 	<action name="skill02">
 		<data>
-			<p type="attackType">cAttack</p>
-			<p type="attackValue">160</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">200</p>
+			<p type="attackRangeX">110</p>
+			<p type="attackRangeY">80</p>
 			<p type="cd">15</p>
 			<p type="combatPoint">1840</p>
 		</data>
@@ -164,10 +164,12 @@
 			<e type="setSound">Audio/Menma/2.ogg</e>
 			<e type="setBullet">MenmaEFX02Puppet1</e>
 			<f>Menma_NAttack_19</f>
+			<e type="setAttackBox">ab_hit</e>
 			<f>Menma_NAttack_20</f>
 			<f>Menma_NAttack_21</f>
 			<e type="setMon">MenmaMaS2</e>
 			<f>Menma_NAttack_21</f>
+			<e type="setAttackBox">ab_hit</e>
 			<f>Menma_NAttack_21</f>
 			<f>Menma_NAttack_21</f>
 			<f>Menma_NAttack_21</f>
@@ -181,8 +183,8 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">230</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackRangeX">115</p>
+			<p type="attackRangeY">80</p>
 			<p type="cd">25</p>
 			<p type="combatPoint">2060</p>
 		</data>
@@ -242,8 +244,8 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">200</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackRangeX">130</p>
+			<p type="attackRangeY">90</p>
 			<p type="cd">1</p>
 			<p type="combatPoint">3360</p>
 		</data>
@@ -299,10 +301,10 @@
 	</action>
 	<action name="skill05">
 		<data>
-			<p type="attackType">cAttack</p>
+			<p type="attackType">aAttack</p>
 			<p type="attackValue">160</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">64</p>
+			<p type="attackRangeX">160</p>
+			<p type="attackRangeY">100</p>
 			<p type="cd">1</p>
 			<p type="combatPoint">0</p>
 		</data>

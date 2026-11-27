@@ -42,9 +42,9 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">10</p>
-			<p type="attackRangeX">32</p>
-			<p type="attackRangeY">10</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">96</p>
+			<p type="attackRangeY">64</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
@@ -58,20 +58,24 @@
 			<f>Menma_BijuDama_04</f>
 			<e type="setMove">-9.5</e>
 			<f>Menma_BijuDama_05</f>
+			<e type="setAttackBox">b_hit</e>
 			<e type="setMove">-9.5</e>
 			<f>Menma_BijuDama_06</f>
 			<e type="setMove">-9.5</e>
 			<f>Menma_BijuDama_07</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setMove">-9.5</e>
 			<f>Menma_BijuDama_08</f>
 			<e type="setMove">-9.5</e>
 			<f>Menma_BijuDama_09</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setMove">-9.5</e>
 			<f>Menma_BijuDama_10</f>
 			<e type="setMove">-9.5</e>
 			<f>Menma_BijuDama_11</f>
 			<e type="setMove">-9.5</e>
 			<f>Menma_BijuDama_12</f>
+			<e type="setAttackBox">o_hit</e>
 			<e type="setMove">-9.5</e>
 			<f>Menma_BijuDama_13</f>
 			<e type="setMove">-9.5</e>
