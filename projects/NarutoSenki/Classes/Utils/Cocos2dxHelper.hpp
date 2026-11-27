@@ -213,6 +213,11 @@ static inline void registerCustomHeroUISprites()
 		addSingleSprite(format("UI/SasukeImmortal_skill{}.png", i), format("SasukeImmortal_skill{}.png", i));
 	}
 	addSingleSprite("UI/ImmortalSasuke_avatar.png", "ImmortalSasuke_avatar.png");
+	// stock heroes whose kit was replaced (Edo Tensei packages): their new skill icons override the
+	// UI.plist atlas frames (addSpriteFrame replaces an existing entry)
+	for (auto h : {"Deidara", "Itachi"})
+		for (int i = 1; i <= 5; ++i)
+			addSingleSprite(format("UI/{}_skill{}.png", h, i), format("{}_skill{}.png", h, i));
 	addSingleSprite("UI/SasukeImmortal_avatar.png", "SasukeImmortal_avatar.png");
 	addSingleSprite("Select/page_extra_off.png", "page_extra_off.png");
 	addSingleSprite("Select/page_extra_on.png", "page_extra_on.png");
