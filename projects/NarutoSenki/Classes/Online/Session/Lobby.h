@@ -12,6 +12,7 @@ enum OnlineMode : uint8_t
 	ModeOneVsOne = 0,
 	ModeClassic = 1,
 	ModeFourVsFour = 2,
+	ModeDeathmatch = 6, // 2 VS 2
 };
 
 constexpr uint8_t kMaxMapId = 30; // map 0 = random

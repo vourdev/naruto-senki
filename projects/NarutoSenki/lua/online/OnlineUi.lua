@@ -12,12 +12,14 @@ OnlineUi.MAX_MAP = 30
 -- GameMode values used online (Classes/Online/Session/Lobby.h)
 OnlineUi.MODES = {
     {id = 0, caption = '1 VS 1'},
+    {id = 6, caption = '2 VS 2'},
     {id = 1, caption = '3 VS 3'},
     {id = 2, caption = '4 VS 4'},
 }
 
 function OnlineUi.modeAllowed(mode, players)
     if mode == 0 then return players <= 2 end
+    if mode == 6 then return players <= 4 end
     return mode == 1 or mode == 2
 end
 

@@ -69,23 +69,28 @@ function RoomLayer:ctor()
     modeCaption:setPosition(rightX, u(228))
     self:addChild(modeCaption, 5)
 
-    -- 3 mode options: crimson-gold `buttons/primary` highlight badge over active tab
+    -- 4 mode options (1v1 / 2v2 / 3v3 / 4v4): crimson-gold `buttons/primary` highlight badge over active tab
     self._modeItems = {}
     self._modeActiveBadges = {}
     local modeMenuItems = {}
+    local modeCount = #OnlineUi.MODES
+    local btnW, btnPitch = 50, 52
     for idx, m in ipairs(OnlineUi.MODES) do
-        local mx = rightX + (idx - 2) * 72
+        local mx = rightX + (idx - (modeCount + 1) / 2) * btnPitch
         local my = u(204)
 
-        local item = OnlineUi.button(m.caption, 64, function() self:pickMode(m.id) end, 'secondary', 25)
+        local item = OnlineUi.button(m.caption, btnW, function() self:pickMode(m.id) end, 'secondary', 24)
         item:setPosition(mx, my)
         self._modeItems[m.id] = item
         modeMenuItems[#modeMenuItems + 1] = item
 
         local activeNode = display.newNode()
         activeNode:setPosition(mx, my)
-        activeNode:addChild(OnlineUi.panel('buttons/primary', 66, 26), 1)
-        local activeLbl = OnlineUi.label(m.caption, nswos.TYPE.caption * 1.15, ccc3(255, 244, 210))
+        activeNode:addChild(OnlineUi.panel('buttons/primary', btnW + 2, 25), 1)
+        local activeLbl = CCLabelBMFont:create(m.caption, nswos.FONT)
+        local lw = math.max(1, activeLbl:getContentSize().width)
+        activeLbl:setScale(math.min(nswos.textScale(nswos.FONT, nswos.TYPE.button * 0.9), (btnW * 0.78) / lw))
+        activeLbl:setColor(ccc3(255, 244, 210))
         activeNode:addChild(activeLbl, 2)
         activeNode:setVisible(false)
         self:addChild(activeNode, 6)
