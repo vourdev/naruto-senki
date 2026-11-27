@@ -44,6 +44,7 @@ ALLOWLIST_PATH = Path(__file__).resolve().parent / "lint_allowlist.toml"
 
 MAX_TEXTURE = 2048
 PIVOT_TOLERANCE = 24  # px a skill's first frame may sit above the Idle feet
+SELECTABLE_MAX_HP = 6500  # stock max HP (Naruto); forms keep the base HP
 WALK_PIVOT_TOLERANCE = 12  # px any Walk frame may drift from the Idle feet
 MIN_HERO_ACTIONS = 13
 MIN_ENTITY_ACTIONS = 8
@@ -423,6 +424,23 @@ def setmon_behaviours() -> set[str]:
         out.update(re.findall(r'key == "([^"]+)"', mp_text))
         for enum, const in re.findall(r"key == (\w+)::(\w+)", mp_text):
             out.add(const)
+    return out
+
+
+# Mons that are removed by code (timers, master callbacks), not by setDetonation
+PERSISTENT_MONS = {"CircleMark", "Kubi", "Aura_01", "Aura_02"}
+
+
+@lru_cache(maxsize=None)
+def monprovider_behaviours() -> set[str]:
+    """Behaviour keys with their own Mon class (lifetime handled in C++)."""
+    mp = CLASSES_DIR / "Core" / "Mon" / "MonProvider.hpp"
+    if not mp.exists():
+        return set()
+    text = _read(mp)
+    out = set(re.findall(r'key == "([^"]+)"', text))
+    out.update(c for _, c in re.findall(r"key == (\w+)::(\w+)", text))
+    out.update(re.findall(r'monFile == "([^"]+)"', text))
     return out
 
 
@@ -854,6 +872,17 @@ class Linter:
                     pass
                 if 8 <= a.index <= 12 and d.get("cd", "1").strip() in ("0", "") and any(f.strip() for f in a.frames):
                     report.add(hero, "stat-sanity", "warning", f"'{a.name}': cooldown 0")
+            if a.index == 0 and is_ninja:
+                d = dict(a.data)
+                try:
+                    if int(float(d.get("attackRangeY", "80") or 0)) <= 0:
+                        report.add(hero, "stat-sanity", "warning",
+                                   f"Idle attackRangeY (unit height) {d.get('attackRangeY')}: HP bar drawn over the feet")
+                    if hero in select_heroes_lua() and int(float(d.get("attackValue", "0") or 0)) > SELECTABLE_MAX_HP:
+                        report.add(hero, "stat-sanity", "warning",
+                                   f"Idle attackValue (max HP) {d.get('attackValue')} > {SELECTABLE_MAX_HP} (stock max)")
+                except ValueError:
+                    pass
             if a.index == 0 and any(k == "setCounter" for k, _ in a.events):
                 report.add(hero, "stat-sanity", "warning", "Idle contains setCounter (mod-pack cheat loop)")
 
@@ -898,6 +927,12 @@ class Linter:
                 report.add(hero, "mon-default-ai", "warning",
                            f"'{action}': Mon '{name}' (behaviour '{beh}') has no setMon branch -> doAI(): "
                            f"walks/idles until killed. Effects need <p type=\"behaviour\">Effect</p> (or an existing name)")
+            ends = {k for k, _ in acts[7].events} if len(acts) > 7 else set()
+            if not ends & {"setDetonation", "setResume"} and beh not in monprovider_behaviours() \
+                    and beh not in PERSISTENT_MONS:
+                report.add(hero, "mon-no-end", "warning",
+                           f"'{action}': Mon '{name}' nAttack has no setDetonation: after its animation it stays "
+                           f"in the game (invisible/idle) until the match ends")
         for a in acts:
             for snd in sound_refs(a):
                 self.lint_sound(hero, f"{folder}/{name}", snd, report)

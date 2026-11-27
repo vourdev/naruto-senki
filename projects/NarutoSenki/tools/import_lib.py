@@ -41,6 +41,9 @@ MAX_DIM = 2048
 PAD = 2
 AUDIO_EXT = {".ogg", ".mp3", ".wav", ".m4a"}
 CHEAT_VALUE = 100000
+SELECTABLE_MAX_HP = 6500  # stock max (Naruto); keep in sync with balance.py
+DEFAULT_HP = 6000
+DEFAULT_HEIGHT = 80       # Idle attackRangeY of stock heroes
 JUNK_FRAMES = re.compile(r"(?i)^(watermark|zanuars)")
 
 
@@ -664,14 +667,28 @@ class Importer:
                 self.notes.append(f"{u.name} {name}: cd 0 -> {new}")
                 cd.text = new
         idle = list(root)[0]
-        hp = next((p for p in idle.iter("p") if p.get("type") == "attackValue"), None)
-        if hp is not None and ref and "Idle" in ref:
+        idle_ref = (ref or {}).get("Idle", {})
+        ps = {p.get("type"): p for p in idle.iter("p")}
+        hp = ps.get("attackValue")
+        if hp is not None:
             try:
-                if float(hp.text or 0) >= CHEAT_VALUE:
-                    self.notes.append(f"{u.name} Idle: maxHP {hp.text} -> {ref['Idle'].get('attackValue')}")
-                    hp.text = ref["Idle"].get("attackValue")
+                bad_hp = float(hp.text or 0) > SELECTABLE_MAX_HP
             except ValueError:
-                pass
+                bad_hp = True
+            if bad_hp:  # mod packs ship 25000-200000 HP; stock heroes top out at 6500
+                new = idle_ref.get("attackValue") or str(DEFAULT_HP)
+                self.notes.append(f"{u.name} Idle: maxHP {hp.text} -> {new}")
+                hp.text = new
+        height = ps.get("attackRangeY")
+        if height is not None:
+            try:
+                bad_h = float(height.text or 0) <= 0
+            except ValueError:
+                bad_h = True
+            if bad_h:  # Idle attackRangeY = unit height: HP bar / name sit there (<= 0 covers the feet)
+                new = idle_ref.get("attackRangeY") or str(DEFAULT_HEIGHT)
+                self.notes.append(f"{u.name} Idle: height {height.text} -> {new}")
+                height.text = new
 
     # -- entities
     def _fix_audio(self, tx, u, root, jobs, entries):

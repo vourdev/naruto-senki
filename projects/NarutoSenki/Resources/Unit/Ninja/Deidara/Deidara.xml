@@ -3,7 +3,7 @@
 	<action name="Idle">
 		<data>
 			<p type="attackType">Deidara</p>
-			<p type="attackValue">65000</p>
+			<p type="attackValue">5000</p>
 			<p type="attackRangeX">70</p>
 			<p type="attackRangeY">80</p>
 			<p type="cd">224</p>

@@ -89,6 +89,7 @@
             <f>Izuna_Yroxhi_042</f>
             <e type="setDelay">-2.5</e>
             <e type="setAttackBox">a_hit</e>
+            <e type="setDetonation">0</e>
         </frame>
     </action>
 </unit>

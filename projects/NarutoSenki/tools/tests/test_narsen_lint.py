@@ -176,6 +176,14 @@ class EntityTest(LintFixture):
         self.make_hero("Owner", extra={"skill01": '<e type="setMon">Pet</e>'})
         self.assertIn("mon-frame-missing", self.lint("Owner")[0])
 
+    def test_effect_mon_without_detonation_never_ends(self):
+        mon = ['<action name="%s"><data>%s</data><frame><f>Owner2_Idle_01</f></frame></action>'
+               % (n, '<p type="behaviour">Effect</p>' if n == "Idle" else "") for n in L.HERO_ACTION_NAMES[:8]]
+        (self.res / "Unit" / "Mon" / "Gate.xml").write_text("<unit>" + "".join(mon) + "</unit>")
+        self.make_hero("Owner2", extra={"skill01": '<e type="setMon">Gate</e>'})
+        _, rep = self.lint("Owner2")
+        self.assertIn("mon-no-end", {i.code for i in rep.issues})
+
 
 class AudioTest(LintFixture):
     def test_case_mismatch_is_silent_on_android(self):
@@ -246,6 +254,19 @@ class PivotTest(LintFixture):
         write_sheet(d / f"{hero}.plist", {f"{hero}_{n}_01": (0, 0, 8, 8, "{0,0}", "{8,8}") for n in L.HERO_ACTION_NAMES}, alpha=255)
         _, rep = self.lint(hero)
         self.assertIn("walk-speed", [i.code for i in rep.issues])
+
+    def test_negative_unit_height_is_flagged(self):
+        hero = "ObitoZetsu"
+        d = self.res / "Unit" / "Ninja" / hero
+        d.mkdir(parents=True, exist_ok=True)
+        acts = [action(n, [f"{hero}_{n}_01"], data=[("attackType", hero), ("attackValue", "6000"), ("attackRangeX", "51"),
+                                                    ("attackRangeY", "-10"), ("cd", "224")] if n == "Idle" else None)
+                for n in L.HERO_ACTION_NAMES]
+        (d / f"{hero}.xml").write_text('<?xml version="1.0" encoding="utf-8"?><unit>' + "".join(acts) + "</unit>")
+        write_sheet(d / f"{hero}.plist", {f"{hero}_{n}_01": (0, 0, 8, 8, "{0,0}", "{8,8}") for n in L.HERO_ACTION_NAMES}, alpha=255)
+        _, rep = self.lint(hero)
+        self.assertTrue(any(i.code == "stat-sanity" and "height" in i.message for i in rep.issues),
+                        [i.message for i in rep.issues])
 
 
 class LoaderMirrorTest(unittest.TestCase):
