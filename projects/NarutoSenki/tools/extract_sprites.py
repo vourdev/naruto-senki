@@ -104,18 +104,22 @@ def normalize_frame(data: dict):
     return x, y, w, h, rotated, sw, sh, px, py
 
 
-# ZipUtils::ccSetPvrEncryptionKey() parts used by the v1.27 client (recovered from libnaruto_senki.so,
-# verified against the CCZ header checksum).
+# ZipUtils::ccSetPvrEncryptionKey() parts recovered from:
+# 1. v1.27 client (recovered from libnaruto_senki.so v1.27)
+# 2. Ninja Storm Connections (recovered from libcocos2dcpp.so)
 CCZP_KEY_PARTS = (0xA7C0529D, 0xB499B9AF, 0x3F64A4AB, 0xADDD3A42)
-_CCZP_STREAM = None
+KNOWN_CCZP_KEYS = (
+    (0xA7C0529D, 0xB499B9AF, 0x3F64A4AB, 0xADDD3A42),  # v1.27
+    (0x52F367EB, 0x7D853ABB, 0x325F0B6C, 0xAA208A5E),  # Ninja Storm Connections
+)
+_CCZP_STREAMS = {}
 
 
-def _cczp_keystream():
+def _cczp_keystream(key_parts=CCZP_KEY_PARTS):
     """Expand the 4 key parts into cocos2d's 1024-word XXTEA keystream (ZipUtils::ccDecodeEncodedPvr)."""
-    global _CCZP_STREAM
-    if _CCZP_STREAM is None:
+    if key_parts not in _CCZP_STREAMS:
         M = 0xFFFFFFFF
-        k, key = CCZP_KEY_PARTS, [0] * 1024
+        k, key = key_parts, [0] * 1024
         s, z = 0, key[1023]
         for _ in range(6):
             s = (s + 0x9E3779B9) & M
@@ -125,13 +129,13 @@ def _cczp_keystream():
                 mx = ((((z >> 5) ^ (y << 2) & M) + ((y >> 3) ^ (z << 4) & M)) & M) ^ (((s ^ y) + (k[(p & 3) ^ e] ^ z)) & M)
                 key[p] = (key[p] + mx) & M
                 z = key[p]
-        _CCZP_STREAM = key
-    return _CCZP_STREAM
+        _CCZP_STREAMS[key_parts] = key
+    return _CCZP_STREAMS[key_parts]
 
 
-def decrypt_cczp(raw: bytes) -> bytes:
+def decrypt_cczp(raw: bytes, key_parts=CCZP_KEY_PARTS) -> bytes:
     """CCZp -> CCZ! (first 512 words fully XORed, then every 64th word)."""
-    key = _cczp_keystream()
+    key = _cczp_keystream(key_parts)
     n = (len(raw) - 12) // 4
     words = list(struct.unpack_from(f"<{n}I", raw, 12))
     b, i = 0, 0
@@ -147,8 +151,18 @@ def decode_pvr_ccz(path: Path):
     import numpy as np
     raw = path.read_bytes()
     if raw[:4] == b"CCZp":
-        raw = decrypt_cczp(raw)
-    if raw[:4] == b"CCZ!":
+        decomp = None
+        for kp in KNOWN_CCZP_KEYS:
+            try:
+                dec = decrypt_cczp(raw, kp)
+                decomp = zlib.decompress(dec[16:])
+                break
+            except Exception:
+                continue
+        if decomp is None:
+            return None
+        raw = decomp
+    elif raw[:4] == b"CCZ!":
         raw = zlib.decompress(raw[16:])
     elif raw[:2] == b"\x1f\x8b":
         raw = zlib.decompress(raw, 15 + 32)

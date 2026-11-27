@@ -148,8 +148,8 @@ function SkillLayer:initInterface()
         local k = sz.width / 260
         -- letters occupy rows 20..102 of the 112 px art: anchor on their visual centre
         rankBadge:setAnchorPoint(box[1] * k / sz.width, 1 - 61 / 112)
-        rankBadge:setScale(19 / sz.height)
-        rankBadge:setPosition(L.cardLeft + 24 + rankCaption:getContentSize().width * rankCaption:getScale() + 5, headerY)
+        rankBadge:setScale(21 / sz.height)
+        rankBadge:setPosition(L.cardLeft + 24 + rankCaption:getContentSize().width * rankCaption:getScale() + 5, headerY + 1.2) -- measured on device: the letter art sits ~1 unit low
         self:addChild(rankBadge, 11)
     end
 

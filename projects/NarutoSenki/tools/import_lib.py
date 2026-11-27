@@ -365,8 +365,13 @@ class Importer:
     def _defs(self, names) -> dict[str, Path]:
         out = {}
         for p in self.src.rglob("*.xml"):
-            if any(part.lower() in names for part in p.relative_to(self.src).parts[:-1]):
-                out[p.stem] = p
+            parts = p.relative_to(self.src).parts[:-1]
+            idx = next((i for i, part in enumerate(parts) if part.lower() in names), None)
+            if idx is not None:
+                sub = parts[idx + 1:]
+                if sub:
+                    out["/".join((*sub, p.stem))] = p
+                out.setdefault(p.stem, p)
         return out
 
     # -- frames
@@ -414,6 +419,8 @@ class Importer:
         return None
 
     def rename_frame(self, unit: UnitSpec, name: str) -> str:
+        if unit.stem and name.startswith(unit.stem + "_"):
+            return unit.name + name[len(unit.stem):]
         for stem, new in self.stem_map.items():
             if name.startswith(stem + "_"):
                 return new + name[len(stem):]
@@ -683,10 +690,12 @@ class Importer:
     def _entity(self, tx, u, folder, name, defs, want, fix_audio=None) -> str | None:
         if not name:
             return None
-        src = defs.get(name)
+        norm_name = name.replace("\\", "/").strip()
+        leaf = Path(norm_name).stem
+        src = defs.get(norm_name) or defs.get(leaf)
         if src is None:
             # existing engine entity: fine if all its frames are already reachable globally
-            res_xml = self.res / "Unit" / folder / f"{name}.xml"
+            res_xml = self.res / "Unit" / folder / f"{norm_name}.xml"
             if not res_xml.exists():
                 self.notes.append(f"{u.name}: {folder} '{name}' not in package nor Resources")
                 return None
@@ -698,7 +707,7 @@ class Importer:
             src_root = root
         else:
             src_root = parse_unit(src)
-        new = name if name.startswith(u.name) else f"{u.name}{name}"
+        new = leaf if leaf.startswith(u.name) else f"{u.name}{leaf}"
         dst = self.res / "Unit" / folder / f"{new}.xml"
         if dst in tx.created or (dst.exists() and dst.resolve() in tx.saved):
             return new
@@ -713,9 +722,9 @@ class Importer:
             fix_audio(root)
         # Mons / Projectiles this entity spawns belong to the hero's closure too (AGENTS §12 #3)
         self._entity_stack = getattr(self, "_entity_stack", set())
-        self._entity_stack.add((folder, name))
+        self._entity_stack.add((folder, norm_name))
         for e in events_of(root, "setMon", "setDMon", "setTrap", "setBullet"):
-            sub_name = (e.text or "").strip()
+            sub_name = (e.text or "").strip().replace("\\", "/")
             sub_folder = "Projectile" if e.get("type") == "setBullet" else "Mon"
             if (sub_folder, sub_name) in self._entity_stack:
                 continue
@@ -723,17 +732,17 @@ class Importer:
             sub_new = self._entity(tx, u, sub_folder, sub_name, sub_defs, want, fix_audio)
             if sub_new:
                 e.text = sub_new
-        self._entity_stack.discard((folder, name))
+        self._entity_stack.discard((folder, norm_name))
         idle = list(root)[0].find("data") if len(root) else None
         if idle is not None and len(idle) and idle[0].get("type") == "attackType":
             idle[0].text = new
-        if idle is not None and new != name and folder == "Mon":
+        if idle is not None and new != leaf and folder == "Mon":
             # keep the spawn/positioning behaviour CharacterBase::setMon keys on the original name
             if not any(p.get("type") == "behaviour" for p in idle):
-                beh = name if name in L.setmon_behaviours() else "Effect"
+                beh = leaf if leaf in L.setmon_behaviours() else "Effect"
                 ET.SubElement(idle, "p", {"type": "behaviour"}).text = beh
                 self.notes.append(f"{folder}/{new}: behaviour={beh}"
-                                  + ("" if beh == name else " (no engine behaviour for this name; one-shot effect)"))
+                                  + ("" if beh == leaf else " (no engine behaviour for this name; one-shot effect)"))
         tx.touch(dst)
         write_xml(root, dst)
         log(f"{u.name}: {folder}/{name} -> {folder}/{new}")

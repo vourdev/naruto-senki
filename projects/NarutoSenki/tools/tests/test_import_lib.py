@@ -64,6 +64,28 @@ class NamingTest(unittest.TestCase):
         self.assertEqual(I.safe_audio_name("Susano'o!.ogg"), "Susano_o.ogg")
         self.assertEqual(I.safe_audio_name("Dead=.wav"), "Dead.ogg")
 
+    def test_two_forms_with_same_xml_stem_keep_distinct_frame_prefixes(self):
+        imp = I.Importer.__new__(I.Importer)
+        imp.stem_map = {"Naruto": "NarutoBaryon"}  # last --unit overwrote shared stem
+        u1 = I.UnitSpec(Path("Naruto Hokage/Naruto/Naruto.xml"), "NarutoHokage", stem="Naruto")
+        u2 = I.UnitSpec(Path("Baryon/Naruto/Naruto.xml"), "NarutoBaryon", stem="Naruto")
+        self.assertEqual(imp.rename_frame(u1, "Naruto_Idle_01"), "NarutoHokage_Idle_01")
+        self.assertEqual(imp.rename_frame(u2, "Naruto_Idle_01"), "NarutoBaryon_Idle_01")
+
+    def test_nested_entity_defs_and_leaf_naming(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "Waepon" / "Monster" / "Menma").mkdir(parents=True)
+            sub_xml = tmp / "Waepon" / "Monster" / "Menma" / "MaS2.xml"
+            sub_xml.write_text("<unit/>")
+            imp = I.Importer.__new__(I.Importer)
+            imp.src = tmp
+            defs = imp._defs(("monster", "mon"))
+            self.assertEqual(defs.get("Menma/MaS2"), sub_xml)
+            self.assertEqual(defs.get("MaS2"), sub_xml)
+        finally:
+            shutil.rmtree(tmp)
+
 
 class PackTest(unittest.TestCase):
     def test_maxrects_respects_the_texture_limit(self):

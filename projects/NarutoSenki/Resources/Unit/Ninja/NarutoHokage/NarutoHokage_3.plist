@@ -4,7 +4,7 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>NarutoBaryon_AirHurt_01</key>
+		<key>NarutoHokage_AirHurt_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{957,1949},{42,76}}</string>
@@ -17,7 +17,7 @@
 			<key>sourceSize</key>
 			<string>{42,76}</string>
 		</dict>
-		<key>NarutoBaryon_Float_02</key>
+		<key>NarutoHokage_Float_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1982,157},{65,62}}</string>
@@ -30,7 +30,7 @@
 			<key>sourceSize</key>
 			<string>{65,62}</string>
 		</dict>
-		<key>NarutoBaryon_Hurt_02</key>
+		<key>NarutoHokage_Hurt_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1982,83},{56,72}}</string>
@@ -43,7 +43,7 @@
 			<key>sourceSize</key>
 			<string>{56,72}</string>
 		</dict>
-		<key>NarutoBaryon_Idle_01</key>
+		<key>NarutoHokage_Idle_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1982,221},{49,80}}</string>
@@ -56,7 +56,7 @@
 			<key>sourceSize</key>
 			<string>{116,98}</string>
 		</dict>
-		<key>NarutoBaryon_Idle_02</key>
+		<key>NarutoHokage_Idle_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{625,1949},{49,79}}</string>
@@ -69,7 +69,7 @@
 			<key>sourceSize</key>
 			<string>{116,98}</string>
 		</dict>
-		<key>NarutoBaryon_Idle_03</key>
+		<key>NarutoHokage_Idle_03</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1982,303},{50,78}}</string>
@@ -82,7 +82,7 @@
 			<key>sourceSize</key>
 			<string>{116,98}</string>
 		</dict>
-		<key>NarutoBaryon_KnockDown_05</key>
+		<key>NarutoHokage_KnockDown_05</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1972,1511},{47,64}}</string>
@@ -95,7 +95,7 @@
 			<key>sourceSize</key>
 			<string>{47,64}</string>
 		</dict>
-		<key>NarutoBaryon_NAttack_01</key>
+		<key>NarutoHokage_NAttack_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{864,1949},{45,80}}</string>
@@ -105,45 +105,6 @@
 			<false/>
 			<key>sourceColorRect</key>
 			<string>{{38,19},{45,80}}</string>
-			<key>sourceSize</key>
-			<string>{116,98}</string>
-		</dict>
-		<key>NarutoBaryon_Walk_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1972,1324},{66,60}}</string>
-			<key>offset</key>
-			<string>{6.5,-20}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{32,39},{66,60}}</string>
-			<key>sourceSize</key>
-			<string>{116,98}</string>
-		</dict>
-		<key>NarutoBaryon_Walk_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1972,1449},{59,60}}</string>
-			<key>offset</key>
-			<string>{10,-20}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{38,39},{59,60}}</string>
-			<key>sourceSize</key>
-			<string>{116,98}</string>
-		</dict>
-		<key>NarutoBaryon_Walk_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1972,1386},{61,61}}</string>
-			<key>offset</key>
-			<string>{10,-19.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{38,38},{61,61}}</string>
 			<key>sourceSize</key>
 			<string>{116,98}</string>
 		</dict>
@@ -510,6 +471,45 @@
 			<string>{{280,418},{46,85}}</string>
 			<key>sourceSize</key>
 			<string>{606,500}</string>
+		</dict>
+		<key>NarutoHokage_Walk_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1972,1324},{66,60}}</string>
+			<key>offset</key>
+			<string>{6.5,-20}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{32,39},{66,60}}</string>
+			<key>sourceSize</key>
+			<string>{116,98}</string>
+		</dict>
+		<key>NarutoHokage_Walk_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1972,1449},{59,60}}</string>
+			<key>offset</key>
+			<string>{10,-20}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{38,39},{59,60}}</string>
+			<key>sourceSize</key>
+			<string>{116,98}</string>
+		</dict>
+		<key>NarutoHokage_Walk_06</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1972,1386},{61,61}}</string>
+			<key>offset</key>
+			<string>{10,-19.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{38,38},{61,61}}</string>
+			<key>sourceSize</key>
+			<string>{116,98}</string>
 		</dict>
 		<key>NarutoHokage_Yoton_SRK_022</key>
 		<dict>
