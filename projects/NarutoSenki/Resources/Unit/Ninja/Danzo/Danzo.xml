@@ -252,6 +252,7 @@
         <e type="setSound">Audio/Effect/ougis.ogg</e>
         <f>Danzo_Skill01_01</f>
         <f>Danzo_Skill01_02</f>
+        <e type="setOugis">10</e>
         <f>Danzo_Skill01_03</f>
         <f>Danzo_Skill01_04</f>
         <f>Danzo_Skill01_05</f>

@@ -7,71 +7,51 @@
 			<p type="attackRangeX">29</p>
 			<p type="attackRangeY">15</p>
 			<p type="cd">224</p>
-			<p type="behaviour">Effect</p>
+			<p type="behaviour">Gudodama</p>
 		</data>
 		<frame>
 			<e type="setDelay">-10</e>
-			<e type="setChargeB">64</e>
 			<f>FinalNaruto_gddm_01</f>
 			<e type="setDelay">-10</e>
-			<e type="setChargeB">64</e>
 			<f>FinalNaruto_gddm_02</f>
 			<e type="setDelay">-10</e>
-			<e type="setChargeB">64</e>
 			<f>FinalNaruto_gddm_03</f>
 			<e type="setDelay">-10</e>
-			<e type="setChargeB">64</e>
 			<f>FinalNaruto_gddm_04</f>
 			<e type="setDelay">-10</e>
-			<e type="setChargeB">64</e>
 			<f>FinalNaruto_gddm_05</f>
 			<e type="setDelay">-10</e>
-			<e type="setChargeB">64</e>
 			<f>FinalNaruto_gddm_06</f>
 			<e type="setDelay">-10</e>
-			<e type="setChargeB">64</e>
 			<f>FinalNaruto_gddm_07</f>
 			<e type="setDelay">-10</e>
-			<e type="setChargeB">64</e>
 			<f>FinalNaruto_gddm_08</f>
 			<e type="setDelay">-10</e>
-			<e type="setChargeB">64</e>
 			<f>FinalNaruto_gddm_09</f>
 			<e type="setDelay">-10</e>
-			<e type="setChargeB">64</e>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
 			<e type="setDelay">-5</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_gddm_01</f>
 			<e type="setDelay">-5</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_gddm_02</f>
 			<e type="setDelay">-5</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_gddm_03</f>
 			<e type="setDelay">-5</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_gddm_04</f>
 			<e type="setDelay">-5</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_gddm_05</f>
 			<e type="setDelay">-5</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_gddm_06</f>
 			<e type="setDelay">-5</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_gddm_07</f>
 			<e type="setDelay">-5</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_gddm_08</f>
 			<e type="setDelay">-5</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_gddm_09</f>
 			<e type="setDelay">-5</e>
-			<e type="setChargeB">32</e>
 		</frame>
 	</action>
 	<action name="Hurt">

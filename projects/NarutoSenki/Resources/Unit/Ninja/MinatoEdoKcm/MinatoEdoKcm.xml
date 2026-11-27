@@ -554,6 +554,7 @@
       <e type="setSound">Audio/MinatoEdoKcm/MugenCharges.mp3</e>
       <e type="setAttackBox">o_hit</e>
       <f>Charge_02</f>
+      <e type="setOugis">10</e>
       <e type="setAttackBox">o_hit</e>
       <f>Charge_03</f>
       <f>Charge_04</f>

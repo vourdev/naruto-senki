@@ -5,7 +5,101 @@
  * NarutoKuramaLink — own class (player and COM). AI: data-driven GenericShinobi profile built
  * from the current form's XML across the 3-form chain:
  *   NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
+ *
+ * FinalNaruto skill03 (cBuff 17, NSWOS design): Naruto turns into the floating Truth-Seeking
+ * Ball for attackRangeY seconds. Idle / Walk / basic attack become skill10 / skill11 / skill12
+ * (skillSPC1-3). The basic attack launches the ball (Mon FinalNarutoGudodamaYa, Gudodama
+ * behaviour) at the nearest enemy and ends the stance; when the time runs out the ball is
+ * launched automatically if an enemy is in range, otherwise the stance just ends.
  */
 class NarutoKuramaLink : public GenericShinobi
 {
+public:
+	void attack(ABType type) override
+	{
+		if (type == NAttack && inGudodamaStance() && skillSPC3Array)
+		{
+			launchGudodama();
+			return;
+		}
+		GenericShinobi::attack(type);
+	}
+
+	void changeAction() override
+	{
+		if (inGudodamaStance())
+		{
+			_gudodamaArmed = true;
+			if (skillSPC1Array)
+				setIdleAction(createAnimation(skillSPC1Array, 10, true, false));
+			if (skillSPC2Array)
+				setWalkAction(createAnimation(skillSPC2Array, 10, true, false));
+			if (skillSPC3Array)
+				setNAttackAction(createAnimation(skillSPC3Array, 10, false, true));
+			return;
+		}
+		GenericShinobi::changeAction();
+	}
+
+	// skill12 ends with setActionResume: the ball has been thrown
+	void setActionResume() override
+	{
+		if (getName() == HeroEnum::FinalNaruto)
+		{
+			unschedule(schedule_selector(CharacterBase::resumeAction));
+			endGudodamaStance();
+			return;
+		}
+		GenericShinobi::setActionResume();
+	}
+
+	// stance time is up: throw the ball at the nearest enemy, if any
+	void resumeAction(float dt) override
+	{
+		if (inGudodamaStance() && _gudodamaArmed && _state != State::DEAD)
+		{
+			if (!(notFindHero(0) && notFindFlog(0) && notFindTower(0)) && _mainTarget && skillSPC3Array &&
+				(_state == State::IDLE || _state == State::WALK || _state == State::NATTACK))
+			{
+				changeSide(_mainTarget->getPosition() - getPosition());
+				launchGudodama(); // skill12's setActionResume ends the stance
+				return;
+			}
+		}
+		if (getName() == HeroEnum::FinalNaruto && _skillChangeBuffValue == 17)
+		{
+			endGudodamaStance();
+			return;
+		}
+		GenericShinobi::resumeAction(dt);
+	}
+
+private:
+	bool inGudodamaStance() { return getName() == HeroEnum::FinalNaruto && _skillChangeBuffValue == 17; }
+
+	void launchGudodama()
+	{
+		_gudodamaArmed = false;
+		_attackValue = getSpcAttackValue3();
+		_attackType = _spcAttackType3;
+		_attackRangeX = _spcAttackRangeX3;
+		_attackRangeY = _spcAttackRangeY3;
+		nAttack();
+	}
+
+	void endGudodamaStance()
+	{
+		_gudodamaArmed = false;
+		setIdleAction(createAnimation(idleArray, 5, true, false));
+		setWalkAction(createAnimation(walkArray, 10, true, false));
+		setNAttackAction(createAnimation(nattackArray, 10, false, true));
+		CharacterBase::resumeAction(0);
+		if (_state == State::IDLE)
+		{
+			_state = State::WALK; // idle() only restarts the animation when leaving another state
+			idle();
+		}
+	}
+
+	bool _gudodamaArmed = false;
 };

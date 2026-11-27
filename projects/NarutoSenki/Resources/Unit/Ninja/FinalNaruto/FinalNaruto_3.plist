@@ -48,7 +48,7 @@
 			<key>frame</key>
 			<string>{{965,1},{451,352}}</string>
 			<key>offset</key>
-			<string>{-13,-22}</string>
+			<string>{-13,-64}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -61,7 +61,7 @@
 			<key>frame</key>
 			<string>{{1418,1},{451,352}}</string>
 			<key>offset</key>
-			<string>{-13,-22}</string>
+			<string>{-13,-64}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -74,7 +74,7 @@
 			<key>frame</key>
 			<string>{{1369,1009},{506,304}}</string>
 			<key>offset</key>
-			<string>{12.5,-48.5}</string>
+			<string>{12.5,-70.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -87,7 +87,7 @@
 			<key>frame</key>
 			<string>{{1,1009},{530,292}}</string>
 			<key>offset</key>
-			<string>{-4.5,-62.5}</string>
+			<string>{-4.5,-84.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -100,7 +100,7 @@
 			<key>frame</key>
 			<string>{{1,1637},{529,285}}</string>
 			<key>offset</key>
-			<string>{-4,-58}</string>
+			<string>{-4,-80}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -581,7 +581,7 @@
 			<key>frame</key>
 			<string>{{949,689},{418,370}}</string>
 			<key>offset</key>
-			<string>{-15,-35}</string>
+			<string>{-15,-61}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -594,7 +594,7 @@
 			<key>frame</key>
 			<string>{{1450,1315},{409,362}}</string>
 			<key>offset</key>
-			<string>{-15.5,-40}</string>
+			<string>{-15.5,-66}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -607,7 +607,7 @@
 			<key>frame</key>
 			<string>{{532,1395},{414,361}}</string>
 			<key>offset</key>
-			<string>{-7,-40.5}</string>
+			<string>{-7,-66.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -620,7 +620,7 @@
 			<key>frame</key>
 			<string>{{532,1758},{395,286}}</string>
 			<key>offset</key>
-			<string>{-15.5,-77}</string>
+			<string>{-15.5,-103}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
