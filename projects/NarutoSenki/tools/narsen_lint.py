@@ -143,6 +143,37 @@ BUFF_EFFECT_FRAMES = {
 
 
 # ---------------------------------------------------------------- issues
+# Online Battle isolation: online code lives in Classes/Online and lua/online; offline files
+# may reach it only from this list (each stage that needs a new hook adds it with a reason).
+ONLINE_HOOK_FILES = {
+    "Classes/StartMenu.cpp",    # "Online Battle" main-menu entry
+    "Classes/AppDelegate.cpp",  # registers the `online` Lua table
+    "lua/ui/init.lua",          # requires the online screens
+}
+_ONLINE_CPP = re.compile(r'\bonline::|\bOnlineService\b|#include\s+"Online/')
+_ONLINE_LUA = re.compile(r"(?<![\w.])online\.\w+|require\s*\(?\s*['\"]online[./]")
+
+
+def online_hook_violations(root: Path) -> list[tuple[str, int]]:
+    """(relative path, line) of offline files that reference the online code outside the allowlist."""
+    out = []
+    for base, exts, pattern in (("Classes", (".cpp", ".h", ".hpp", ".mm"), _ONLINE_CPP), ("lua", (".lua",), _ONLINE_LUA)):
+        top = root / base
+        if not top.exists():
+            continue
+        for path in sorted(top.rglob("*")):
+            if path.suffix not in exts or not path.is_file():
+                continue
+            rel = path.relative_to(root).as_posix()
+            if rel.startswith(("Classes/Online/", "lua/online/")) or rel in ONLINE_HOOK_FILES:
+                continue
+            for n, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                if pattern.search(line):
+                    out.append((rel, n))
+                    break
+    return out
+
+
 @dataclass
 class Issue:
     hero: str
@@ -1046,6 +1077,9 @@ class Linter:
         self.lint_lua_api(report)
         self.lint_classes(report)
         self.lint_mon_classes(report)
+        for rel, line in online_hook_violations(PROJECT_ROOT):
+            report.add("Online", "online-hook", "error",
+                       f"{rel}:{line} references Online Battle code; only {sorted(ONLINE_HOOK_FILES)} may (isolation rule)")
 
     def lint_mon_classes(self, report: Report):
         """Priority Mons & Bullets have dedicated Core/Mon|Projectile/<Name>.hpp classes

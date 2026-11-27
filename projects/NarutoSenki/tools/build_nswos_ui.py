@@ -59,6 +59,8 @@ MANIFEST: dict[str, tuple[Path, float, float]] = {
     "menu/menu02": (S1 / "MainMenu" / "menu02_button.png", 0.655, DENSITY),
     "menu/menu03": (S1 / "MainMenu" / "menu03_button.png", 0.655, DENSITY),
     "menu/menu04": (S1 / "MainMenu" / "menu04_button.png", 0.655, DENSITY),
+    # "Online Battle": generated in the menu01 lettering style (raw_assets/branding/menu_online.png)
+    "menu/menu05": (WORKSPACE / "raw_assets" / "branding" / "menu_online.png", 0.655, DENSITY),
     "menu/arrow_up": (SL / "UI" / "startMenu" / "arrowUp.png", 0.51, DENSITY),
     "menu/arrow_up_touch": (SL / "UI" / "startMenu" / "arrowUp_touch.png", 0.51, DENSITY),
     "menu/arrow_down": (SL / "UI" / "startMenu" / "arrowDown.png", 0.51, DENSITY),

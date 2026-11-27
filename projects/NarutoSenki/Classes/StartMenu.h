@@ -6,7 +6,7 @@
 #include "MyUtils/CCStrokeLabel.h"
 #include "MyUtils/CCScrewLayer.h"
 
-// Main menu, NSWOS style: one menu item at a time (Free Battle / Options / Credits / Exit)
+// Main menu, NSWOS style: one menu item at a time (Free Battle / Online Battle / Options / Credits / Exit)
 // switched with the gold arrows, hero silhouettes, drifting fog and a pulsing red flare.
 // Layout and timings follow NSWOS Ninja Legends lua/ui/MainMenu.lua (see Classes/UI/NswosTheme.hpp).
 class StartMenu : public Layer
@@ -27,6 +27,7 @@ private:
 	enum Item
 	{
 		FreeBattle,
+		OnlineBattle,
 		Options,
 		Credits,
 		Exit,

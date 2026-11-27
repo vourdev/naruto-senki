@@ -3,6 +3,7 @@
 #include "script_support/CCScriptSupport.h"
 
 #include "Systems/Initializer.hpp"
+#include "Online/OnlineBindings.h"
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_MAC)
 #include <CoreFoundation/CoreFoundation.h>
@@ -165,6 +166,9 @@ bool AppDelegate::applicationDidFinishLaunching()
 	// pDirector->setAnimationInterval(1.0 / 60);
 
 	Internal::initAllSystems();
+
+	// Online Battle: global Lua table `online` (Classes/Online, isolated from offline modes)
+	online::registerLuaBindings(pStack->getLuaState());
 
 	// 3. execute main lua script
 	string path = FileUtils::sharedFileUtils()->fullPathForFilename("main.lua");

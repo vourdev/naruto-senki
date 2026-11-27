@@ -1,5 +1,6 @@
 #include "StartMenu.h"
 #include "UI/NswosTheme.hpp"
+#include "Constants/UiFlowKeys.hpp"
 
 GameMode s_GameMode = GameMode::Classic;
 std::array<std::unique_ptr<IGameModeHandler>, GameMode::__Internal_Max_Length> s_ModeHandlers = {
@@ -31,6 +32,7 @@ struct MenuEntry
 // Order and captions follow NSWOS MainMenu.lua.
 const MenuEntry kEntries[] = {
 	{"menu/menu01", "Enjoy free battles.", TRAINING_SOUND},
+	{"menu/menu05", "Battle with friends nearby.", SELECT_SOUND}, // Online Battle (lua/online)
 	{"menu/menu02", "Customize your settings.", SELECT_SOUND},
 	{"menu/menu03", "Thanks for contributing.", CREDITS_SOUND},
 	{"menu/menu04", "Exit this game.", EXIT_SOUND},
@@ -189,6 +191,11 @@ void StartMenu::onMenuItem(Ref *sender)
 	case FreeBattle:
 		_leaving = true;
 		onTrainingCallBack();
+		break;
+	case OnlineBattle:
+		// Online Battle lives in its own ecosystem (lua/online + Classes/Online)
+		_leaving = true;
+		lua_call_func(UiFlowKeys::kEnterOnlineMenu);
 		break;
 	case Options:
 		openOptions();
