@@ -60,6 +60,7 @@ namespace HeroEnum
 	mk_const(ShindenSasuke);
 	mk_const(NarutoHokage);
 	mk_const(NarutoBaryon);
+	mk_const(Isshiki);
 
 	mk_const(Shikamaru);
 	mk_const(Shino);

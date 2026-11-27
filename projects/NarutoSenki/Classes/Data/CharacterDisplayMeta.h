@@ -116,6 +116,7 @@ public:
 			{"Ashura", "OTSUTSUKI ASHURA"},
 			{"Hagoromo", "OTSUTSUKI HAGOROMO"},
 			{"Kaguya", "OTSUTSUKI KAGUYA"},
+			{"Isshiki", "OTSUTSUKI ISSHIKI"},
 			{"Juzo", "BIWA JUZO"},
 			{"Shisui", "UCHIHA SHISUI"},
 			{"Zabuza", "MOMOCHI ZABUZA"},

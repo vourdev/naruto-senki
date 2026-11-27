@@ -108,6 +108,7 @@ HeroDisplayConfig.Entries = {
     Ashura         = { kanji = '大筒木阿修罗', name = 'OTSUTSUKI ASHURA' },
     Hagoromo       = { kanji = '大筒木羽衣', name = 'OTSUTSUKI HAGOROMO' },
     Kaguya         = { kanji = '大筒木辉夜', name = 'OTSUTSUKI KAGUYA' },
+    Isshiki        = { kanji = '大筒木一式', name = 'OTSUTSUKI ISSHIKI' },
     Juzo           = { kanji = '枇杷十藏',   name = 'BIWA JUZO' },
     Shisui         = { kanji = '宇智波止水', name = 'UCHIHA SHISUI' },
     Zabuza         = { kanji = '桃地再不斩', name = 'MOMOCHI ZABUZA' },

@@ -168,6 +168,7 @@ public:
 			{"Ao", true},
 			{"NarutoHokage", true}, // Adult Naruto; ougi 2 ends with the Kurama transform into NarutoBaryon
 			{"NarutoBaryon", false},
+			{"Isshiki", true},
 			{"ObitoZetsu", true}, // replaced ObitoUnmask/ObitoRikudou (package "Obito Under Zetsu Control")
 			{"Mizuki", true},
 			{"Aoba", true},

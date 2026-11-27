@@ -10,6 +10,7 @@
 #include "Shinobi/Hinata.hpp"
 #include "Shinobi/Hiruzen.hpp"
 #include "Shinobi/Ino.hpp"
+#include "Shinobi/Isshiki.hpp"
 #include "Shinobi/Itachi.hpp"
 #include "Shinobi/Jiraiya.hpp"
 #include "Shinobi/Jugo.hpp"
@@ -253,6 +254,7 @@ public:
 		is("Yagura") 						ptr = new Yagura();
 		is("HanJinchuriki") 				ptr = new HanJinchuriki();
 		is("Toneri") 						ptr = new Toneri();
+		is("Isshiki")						ptr = new Isshiki();
 		else								ptr = new DefaultAI();
 
 		if (!ptr)
