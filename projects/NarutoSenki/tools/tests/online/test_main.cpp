@@ -2,7 +2,9 @@
 #include "TestKit.h"
 
 #include "Online/Core/Log.h"
+#include "Online/Proto/Messages.h"
 #include "Online/Proto/Wire.h"
+#include "Online/Session/RoomCode.h"
 
 #include <chrono>
 #include <thread>
@@ -63,6 +65,105 @@ TEST(wire_string_length_capped_255)
 	std::string s;
 	CHECK(r.str(s));
 	CHECK_EQ(s.size(), 255u);
+}
+
+TEST(room_code_uses_alphabet_and_len4)
+{
+	const std::string alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+	for (uint32_t seed = 0; seed < 200; ++seed)
+	{
+		const auto code = room::generate(seed);
+		CHECK_EQ(code.size(), 4u);
+		for (char ch : code)
+			CHECK(alphabet.find(ch) != std::string::npos);
+	}
+	CHECK(room::generate(1) != room::generate(2));
+}
+
+TEST(normalize_code_uppercases_and_strips)
+{
+	std::string out;
+	CHECK(room::normalize(" k7-qx ", out));
+	CHECK_EQ(out, std::string("K7QX"));
+}
+
+TEST(normalize_code_rejects_ambiguous_and_length)
+{
+	std::string out;
+	CHECK(!room::normalize("K0QX", out));
+	CHECK(!room::normalize("KIQX", out));
+	CHECK(!room::normalize("K1QX", out));
+	CHECK(!room::normalize("KOQX", out));
+	CHECK(!room::normalize("K7Q", out));
+	CHECK(!room::normalize("K7QXZ", out));
+}
+
+TEST(messages_lobby_state_roundtrip)
+{
+	LobbyState in;
+	in.rev = 9;
+	in.mode = 1;
+	in.mapId = 7;
+	in.slots = {{0, "Host", true, true}, {1, "Ani", false, true}, {3, "Budi", false, false}};
+	ByteWriter w;
+	CHECK(encode(in, w));
+	ByteReader r(w.data().data(), w.data().size());
+	LobbyState out;
+	CHECK(decode(r, out));
+	CHECK_EQ(out.rev, 9u);
+	CHECK_EQ(out.mode, 1);
+	CHECK_EQ(out.mapId, 7);
+	CHECK_EQ(out.slots.size(), 3u);
+	CHECK_EQ(out.slots[2].playerId, 3);
+	CHECK_EQ(out.slots[2].name, std::string("Budi"));
+	CHECK(out.slots[0].isHost && !out.slots[2].connected);
+}
+
+TEST(messages_beacon_and_join_roundtrip)
+{
+	Beacon b{"K7QX", "Host", 2, 5, 47801};
+	ByteWriter w;
+	CHECK(encode(b, w));
+	JoinRequest j{"K7QX", "Ani", kProtocolVersion};
+	CHECK(encode(j, w));
+	ByteReader r(w.data().data(), w.data().size());
+	Beacon b2;
+	JoinRequest j2;
+	CHECK(decode(r, b2) && decode(r, j2));
+	CHECK_EQ(b2.code, std::string("K7QX"));
+	CHECK_EQ(b2.gamePort, 47801);
+	CHECK_EQ(j2.protoVersion, kProtocolVersion);
+}
+
+TEST(header_rejects_wrong_magic)
+{
+	PacketHeader h;
+	h.type = uint8_t(MsgType::Heartbeat);
+	ByteWriter w;
+	writeHeader(h, w);
+	w.data()[0] = 'X';
+	ByteReader r(w.data().data(), w.data().size());
+	PacketHeader out;
+	CHECK(!readHeader(r, out));
+}
+
+TEST(header_roundtrip)
+{
+	PacketHeader h;
+	h.type = uint8_t(MsgType::LobbyState);
+	h.seq = 513;
+	h.ack = 77;
+	h.ackBits = 0xF0F0F0F0u;
+	h.channel = 1;
+	ByteWriter w;
+	writeHeader(h, w);
+	ByteReader r(w.data().data(), w.data().size());
+	PacketHeader out;
+	CHECK(readHeader(r, out));
+	CHECK_EQ(out.seq, 513);
+	CHECK_EQ(out.ack, 77);
+	CHECK_EQ(out.ackBits, 0xF0F0F0F0u);
+	CHECK_EQ(out.channel, 1);
 }
 
 int main()
