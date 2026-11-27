@@ -296,7 +296,7 @@ static uint16_t testPort(int offset)
 
 TEST(discovery_targets_include_gateway_and_subnet_broadcast)
 {
-	auto t = discoveryTargets({{ipv4(192, 168, 43, 57), ipv4(255, 255, 255, 0)}}, 47800);
+	auto t = discoveryTargets({{ipv4(192, 168, 43, 57), ipv4(255, 255, 255, 0), "wlan0"}}, 47800);
 	CHECK(hasAddr(t, ipv4(255, 255, 255, 255)));
 	CHECK(hasAddr(t, ipv4(192, 168, 43, 255)));
 	CHECK(hasAddr(t, ipv4(192, 168, 43, 1)));
@@ -545,6 +545,64 @@ TEST(leave_is_immediate)
 	drain(rig.host, ev);
 	CHECK(sawEvent(ev, HostEvent::PlayerLeft));
 	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 1u);
+}
+
+TEST(discovery_targets_use_real_gateway)
+{
+	// Android 11+ hotspots use a random host suffix: the DHCP gateway must be probed, not x.x.x.1
+	auto t = discoveryTargets({{ipv4(192, 168, 135, 57), ipv4(255, 255, 255, 0), "wlan0"}}, 47800, {ipv4(192, 168, 135, 94)});
+	CHECK(hasAddr(t, ipv4(192, 168, 135, 94)));
+}
+
+TEST(discovery_skips_non_private_interfaces)
+{
+	// cellular (CGNAT 100.64/10 or public) must not receive subnet broadcasts / gateway probes
+	auto t = discoveryTargets({{ipv4(100, 72, 10, 5), ipv4(255, 255, 255, 0), "wlan0"}, {ipv4(10, 0, 0, 7), ipv4(255, 255, 255, 0), "wlan0"}}, 47800);
+	CHECK(!hasAddr(t, ipv4(100, 72, 10, 255)));
+	CHECK(!hasAddr(t, ipv4(100, 72, 10, 1)));
+	CHECK(hasAddr(t, ipv4(10, 0, 0, 255)));
+}
+
+TEST(sweep_targets_cover_private_slash24)
+{
+	auto t = sweepTargets({{ipv4(192, 168, 43, 57), ipv4(255, 255, 255, 0), "wlan0"}, {ipv4(100, 72, 10, 5), ipv4(255, 255, 255, 0), "wlan0"}}, 47800);
+	CHECK_EQ(t.size(), 253u); // .1-.254 minus our own address, cellular skipped
+	CHECK(hasAddr(t, ipv4(192, 168, 43, 94)));
+	CHECK(!hasAddr(t, ipv4(192, 168, 43, 57)));
+}
+
+TEST(lan_address_prefers_private_wifi)
+{
+	std::vector<IfaceInfo> ifs = {{ipv4(100, 72, 10, 5), ipv4(255, 255, 255, 0), "rmnet_data0"},
+								  {ipv4(192, 168, 43, 57), ipv4(255, 255, 255, 0), "wlan0"}};
+	CHECK_EQ(pickLanAddress(ifs), ipv4(192, 168, 43, 57));
+	std::vector<IfaceInfo> ap = {{ipv4(10, 20, 0, 3), ipv4(255, 0, 0, 0), "rmnet1"},
+								 {ipv4(192, 168, 135, 94), ipv4(255, 255, 255, 0), "swlan0"}};
+	CHECK_EQ(pickLanAddress(ap), ipv4(192, 168, 135, 94));
+	CHECK_EQ(pickLanAddress({}), 0u);
+}
+
+TEST(finder_sweeps_after_quick_probes_fail)
+{
+	RoomFinder f;
+	DiscoveryOptions o;
+	o.port = testPort(90);
+	o.overrideTargets = {NetAddr{ipv4(127, 0, 0, 1), o.port}};
+	o.sweepTargets = {NetAddr{ipv4(127, 0, 0, 1), uint16_t(o.port + 1)}};
+	BeaconResponder host;
+	CHECK(host.start(Beacon{"K7QX", "Host", 1, kMaxPlayers, 47801}, uint16_t(o.port + 1))); // only reachable by the sweep
+	CHECK(f.start("K7QX", 0.0, o));
+	double now = 0;
+	for (int i = 0; i < 400 && f.state() == RoomFinder::Searching; ++i)
+	{
+		now += 0.01;
+		f.update(now);
+		host.update();
+		if (i % 10 == 0)
+			sleepMs(1);
+	}
+	CHECK(f.state() == RoomFinder::Found);
+	CHECK(now >= 1.5); // sweep starts after the quick probes had their chance
 }
 
 int main()

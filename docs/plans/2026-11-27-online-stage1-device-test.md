@@ -26,9 +26,10 @@ Tahap 1 mencakup: menu **Online Battle**, membuat room dengan kode, bergabung le
 | 9 | Pemain ke-6 (bila ada 6 HP) | "Room is full (5 players)." |
 | 10 | B menekan LEAVE | B hilang dari daftar di A ≤ 1 detik |
 | 11 | B mematikan Wi-Fi / menutup paksa aplikasi | B hilang dari daftar di A ≤ 5 detik |
-| 12 | A menekan LEAVE | B kembali ke menu Online Battle dengan pesan "The host left the room." ≤ 1 detik |
+| 12 | A menekan LEAVE | B kembali ke menu Online Battle dengan pesan "Connection to the room was lost." ≤ 1 detik |
 | 13 | Aplikasi A ditutup paksa | B kembali ke menu dengan pesan yang sama ≤ 5 detik |
-| 14 | Regresi: Free Battle 1v1 dan 3v3 sampai selesai | Sama seperti sebelumnya. Log `NARSEN_NET` hanya berisi "lua bindings registered" |
+| 14 | Hotspot: HP host **data seluler mati**, joiner **data seluler nyala** | Joiner tetap menemukan room (lewat gateway DHCP / sweep subnet). IP yang tampil di host adalah IP hotspot (192.168.x.x / 10.x.x.x), bukan IP operator |
+| 15 | Regresi: Free Battle 1v1 dan 3v3 sampai selesai | Sama seperti sebelumnya. Log `NARSEN_NET` hanya berisi "lua bindings registered" |
 
 ## Bukti yang dikirim
 
