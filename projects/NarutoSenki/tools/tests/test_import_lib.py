@@ -183,3 +183,20 @@ class NestedEntityTest(unittest.TestCase):
             self.assertIn("Jibaku_Move_01", (res / "Unit" / "Mon" / "Jibaku.xml").read_text())
         finally:
             shutil.rmtree(tmp)
+
+
+class SlotGraftTest(unittest.TestCase):
+    """--slot-map may graft slots the package does not have (keeps a hero's skill11/skill12)."""
+
+    def test_graft_appends_missing_slots_in_order(self):
+        import xml.etree.ElementTree as ET
+        pkg = ET.fromstring('<unit><action name="Idle"/><action name="skill01"/></unit>')
+        u = I.UnitSpec(Path("x.xml"), "Hero",
+                       slot_map={"skill01": "@Hero:skill01", "skill11": "@Hero:skill11", "skill12": "@Hero:skill12"})
+        imp = I.Importer.__new__(I.Importer)
+        imp.notes, imp._graft_of = [], {}
+        grafted = {("Hero", n): {"action": ET.fromstring(f'<action name="{n}"><p type="g">{n}</p></action>')}
+                   for n in ("skill01", "skill11", "skill12")}
+        out = imp._apply_slots(pkg, u, grafted)
+        self.assertEqual([a.get("name") for a in out], ["Idle", "skill01", "skill11", "skill12"])
+        self.assertEqual(out[3].find("p").text, "skill12")

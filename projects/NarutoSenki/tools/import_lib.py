@@ -577,6 +577,17 @@ class Importer:
                 src_a.set("name", name)
                 new_root.append(src_a)
                 self.notes.append(f"{u.name} {name}: <- source {spec}")
+        # grafts into slots the package does not have (e.g. a hero's skill11/skill12), in slot order
+        present = {a.get("name") for a in new_root}
+        missing = [n for n, spec in u.slot_map.items() if n not in present and spec.startswith("@")]
+        for name in sorted(missing, key=lambda n: (not n.startswith("skill"), n)):
+            import copy
+            g = grafted[(u.name, name)]
+            ga = copy.deepcopy(g["action"])
+            ga.set("name", name)
+            self._graft_of[id(ga)] = g
+            new_root.append(ga)
+            self.notes.append(f"{u.name} {name}: grafted {u.slot_map[name]} (slot not in package)")
         return new_root
 
     def _append_event(self, root, act_name, etype, value):
