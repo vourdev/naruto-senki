@@ -5,6 +5,10 @@
 #include "Online/Proto/Messages.h"
 #include "Online/Proto/Wire.h"
 #include "Online/Session/RoomCode.h"
+#include "Online/Net/ReliableChannel.h"
+#include "Online/Net/UdpSocket.h"
+
+#include <random>
 
 #include <chrono>
 #include <thread>
@@ -164,6 +168,111 @@ TEST(header_roundtrip)
 	CHECK_EQ(out.ack, 77);
 	CHECK_EQ(out.ackBits, 0xF0F0F0F0u);
 	CHECK_EQ(out.channel, 1);
+}
+
+TEST(udp_loopback_send_recv)
+{
+	UdpSocket a, b;
+	CHECK(a.open(0, false) && b.open(0, false));
+	NetAddr to{0x7f000001u, b.localPort()};
+	uint8_t msg[3] = {1, 2, 3};
+	CHECK(a.sendTo(to, msg, 3));
+	NetAddr from{};
+	uint8_t buf[16];
+	int n = -1;
+	for (int i = 0; i < 40 && n < 0; ++i)
+	{
+		n = b.recvFrom(from, buf, sizeof(buf));
+		if (n < 0)
+			sleepMs(5);
+	}
+	CHECK_EQ(n, 3);
+	CHECK_EQ(from.port, a.localPort());
+	CHECK_EQ(int(buf[2]), 3);
+}
+
+// Feeds packets between two channels over a lossy, duplicating in-memory link.
+static void pump(ReliableChannel &from, ReliableChannel &to, double now, std::mt19937 &rng, double drop, double dup,
+				 std::vector<Delivered> &delivered)
+{
+	std::vector<std::vector<uint8_t>> packets;
+	from.buildOutgoing(now, packets);
+	std::uniform_real_distribution<double> u(0, 1);
+	for (auto &p : packets)
+	{
+		int copies = u(rng) < drop ? 0 : (u(rng) < dup ? 2 : 1);
+		for (int c = 0; c < copies; ++c)
+		{
+			ByteReader r(p.data(), p.size());
+			PacketHeader h;
+			CHECK(readHeader(r, h));
+			to.onReceive(h, r, delivered);
+		}
+	}
+}
+
+TEST(reliable_delivers_once_under_loss)
+{
+	ReliableChannel a, b;
+	for (uint32_t i = 0; i < 100; ++i)
+	{
+		ByteWriter w;
+		w.u32(i);
+		a.queueReliable(MsgType::LobbyState, w.data());
+	}
+	std::mt19937 rng(1234);
+	std::vector<Delivered> gotB, gotA;
+	for (double t = 0; t < 5.0; t += 0.01)
+	{
+		pump(a, b, t, rng, 0.2, 0.1, gotB);
+		pump(b, a, t, rng, 0.2, 0.1, gotA);
+	}
+	CHECK_EQ(gotB.size(), 100u);
+	bool inOrder = true;
+	for (size_t i = 0; i < gotB.size(); ++i)
+	{
+		ByteReader r(gotB[i].payload.data(), gotB[i].payload.size());
+		uint32_t v = 0;
+		r.u32(v);
+		inOrder = inOrder && v == i && gotB[i].type == MsgType::LobbyState;
+	}
+	CHECK(inOrder);
+	bool onlyAcks = true; // B only ever sends ack-only Heartbeats back
+	for (auto &d : gotA)
+		onlyAcks = onlyAcks && d.type == MsgType::Heartbeat;
+	CHECK(onlyAcks);
+	CHECK(!a.failed());
+	CHECK_EQ(a.pendingCount(), 0u);
+}
+
+TEST(reliable_marks_failed_after_50_tries)
+{
+	ReliableChannel a, b;
+	a.queueReliable(MsgType::Leave, {});
+	std::mt19937 rng(7);
+	std::vector<Delivered> got;
+	for (double t = 0; t < 10.0 && !a.failed(); t += 0.01)
+		pump(a, b, t, rng, 1.0, 0.0, got);
+	CHECK(a.failed());
+}
+
+TEST(unreliable_carries_acks)
+{
+	ReliableChannel a, b;
+	a.queueReliable(MsgType::JoinAccept, {5});
+	std::mt19937 rng(3);
+	std::vector<Delivered> got;
+	pump(a, b, 0.0, rng, 0.0, 0.0, got);
+	CHECK_EQ(got.size(), 1u);
+	auto pkt = b.wrapUnreliable(MsgType::Heartbeat, {});
+	ByteReader r(pkt.data(), pkt.size());
+	PacketHeader h;
+	CHECK(readHeader(r, h));
+	std::vector<Delivered> none;
+	a.onReceive(h, r, none);
+	CHECK_EQ(a.pendingCount(), 0u);
+	CHECK_EQ(none.size(), 1u); // the unreliable Heartbeat itself is delivered
+	CHECK(none[0].type == MsgType::Heartbeat);
 }
 
 int main()
