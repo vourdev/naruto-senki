@@ -111,6 +111,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
                      ("plist", "Unit/Ninja/MadaraSixPaths/MadaraSixPaths_Skill.plist"),
                      ("shards", "MadaraSixPaths", "_Skill", "")],
     "Hashirama": [("char", "SageHashirama")],
+    "ObitoRikudou": [("char", "ObitoZetsu")],
     "NarutoHokage": [("char", "NarutoBaryon")],
     "Danzo": [("char", "DanzoAwakened")],
     "Fu": [("char", "Torune")],

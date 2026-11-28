@@ -61,7 +61,7 @@
 #include "Shinobi/Iruka.hpp"
 #include "Shinobi/Darui.hpp"
 #include "Shinobi/Ao.hpp"
-#include "Shinobi/ObitoZetsu.hpp"
+#include "Shinobi/ObitoRikudou.hpp"
 #include "Shinobi/Mizuki.hpp"
 #include "Shinobi/Aoba.hpp"
 #include "Shinobi/Chojuro.hpp"
@@ -241,7 +241,8 @@ public:
 		is("Ao")							ptr = new Ao();
 		is("NarutoHokage")					ptr = new NarutoHokage();
 		is("NarutoBaryon")					ptr = new NarutoHokage(); // transform form of NarutoHokage: same class
-		is("ObitoZetsu")						ptr = new ObitoZetsu();
+		is("ObitoRikudou")					ptr = new ObitoRikudou();
+		is("ObitoZetsu")					ptr = new ObitoRikudou(); // transform form of ObitoRikudou: same class
 		is("Mizuki")							ptr = new Mizuki();
 		is("Aoba")							ptr = new Aoba();
 		is("Chojuro")						ptr = new Chojuro();

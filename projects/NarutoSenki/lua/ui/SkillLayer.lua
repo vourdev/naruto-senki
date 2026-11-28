@@ -15,6 +15,7 @@ local transformList = {
     -- keep in sync with CharacterRegistry::getTransformTarget (C++)
     ['MinatoHokage'] = 'MinatoEdoKcm',
     ['Hashirama'] = 'SageHashirama',
+    ['ObitoRikudou'] = 'ObitoZetsu',
     ['NarutoHokage'] = 'NarutoBaryon',
     ['Danzo'] = 'DanzoAwakened'
 }
