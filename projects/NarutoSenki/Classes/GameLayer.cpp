@@ -8,6 +8,7 @@
 #include "GameMode/GameModeImpl.h"
 #include "UI/TrainingInspectorLayer.h"
 #include "Constants/UiFlowKeys.hpp"
+#include "UI/NswosOptions.hpp"
 #include "Systems/BattleRuntimeSystem.hpp"
 #include "Systems/SpawnSystem.hpp"
 #include "Systems/SessionState.hpp"
@@ -180,7 +181,10 @@ GameLayer::GameLayer()
 
 	_isShacking = false;
 	_isSurrender = false;
-	_hasSpawnedGuardian = false;
+	_hasSpawnedGuardian[0] = false;
+	_hasSpawnedGuardian[1] = false;
+	_hasPreloadedGuardian = false;
+	_returnToSelect = false;
 
 	_isStarted = false;
 	_isExiting = false;
@@ -222,12 +226,16 @@ bool GameLayer::init()
 	setTouchEnabled(true);
 
 	_gLayer = this;
-	const auto &gd = getGameModeHandler()->gd;
+	auto handler = getGameModeHandler();
+	const auto &gd = handler->gd;
 	_enableGear = gd.enableGear;
 	_isHardCoreGame = gd.isHardCore;
 	_isRandomChar = gd.isRandomChar;
+	_isOnlineGame = gd.isOnline;
 	is4V4Mode = gd.use4v4SpawnLayout;
 	playerGroup = gd.playerGroup;
+	_hasPreloadedGuardian = handler->hasAnyTowers() &&
+							(nswos::options::isEnemyGuardianEnabled() || nswos::options::isTeamGuardianEnabled());
 
 	return true;
 }
@@ -237,6 +245,11 @@ void GameLayer::onEnter()
 	if (_isExiting)
 	{
 		onLeft();
+		return;
+	}
+	if (_returnToSelect)
+	{
+		onReturnToSelect();
 		return;
 	}
 
@@ -298,23 +311,53 @@ void GameLayer::initTileMap()
 	addChild(currentMap, kMapOrder);
 }
 
-void GameLayer::initGard()
+void GameLayer::initGard(Group guardianGroup)
 {
-	setRand();
-	int index = random(2);
-	auto guardianName = index == 0 ? GuardianEnum::Roshi : GuardianEnum::Han;
-	auto guardianGroup = playerGroup == Group::Konoha ? Group::Akatsuki : Group::Konoha;
-	auto guardian = Provider::create(guardianName, Role::Com, guardianGroup);
+	const int sideIdx = (guardianGroup == Group::Konoha) ? 0 : 1;
+	if (_hasSpawnedGuardian[sideIdx])
+		return;
 
-	if (playerGroup == Group::Konoha)
+	if (!_hasPreloadedGuardian)
 	{
-		guardian->setPosition(Vec2(2800, 80));
-		guardian->setSpawnPoint(Vec2(2800, 80));
+		addSprites(kGuardian_Han);
+		addSprites(kGuardian_Roshi);
+		KTools::prepareFileOGG(GuardianEnum::Han);
+		KTools::prepareFileOGG(GuardianEnum::Roshi);
+		_hasPreloadedGuardian = true;
 	}
-	else
+
+	string guardianName;
+	for (auto *unit : _CharacterArray)
+	{
+		if (unit && unit->isGuardian())
+		{
+			guardianName = (unit->getName() == GuardianEnum::Roshi)
+							   ? GuardianEnum::Han
+							   : GuardianEnum::Roshi;
+			break;
+		}
+	}
+	if (guardianName.empty())
+	{
+		setRand();
+		guardianName = (random(2) == 0) ? GuardianEnum::Roshi : GuardianEnum::Han;
+	}
+
+	auto guardian = Provider::create(guardianName, Role::Com, guardianGroup);
+	if (!guardian)
+		return;
+
+	if (guardianGroup == Group::Konoha)
 	{
 		guardian->setPosition(Vec2(272, 80));
 		guardian->setSpawnPoint(Vec2(272, 80));
+	}
+	else
+	{
+		guardian->setPosition(Vec2(2800, 80));
+		guardian->setSpawnPoint(Vec2(2800, 80));
+		guardian->setFlipX(true);
+		guardian->_isFlipped = true;
 	}
 
 	addChild(guardian, -guardian->getPositionY());
@@ -329,9 +372,10 @@ void GameLayer::initGard()
 	guardian->doAI();
 
 	_CharacterArray.push_back(guardian);
-	_hudLayer->addMapIcon();
+	if (_hudLayer)
+		_hudLayer->addMapIcon(guardian);
 
-	_hasSpawnedGuardian = true;
+	_hasSpawnedGuardian[sideIdx] = true;
 }
 
 void GameLayer::initHeros()
@@ -1202,9 +1246,17 @@ void GameLayer::onGameOver(bool isWin)
 	Director::sharedDirector()->pushScene(pscene);
 }
 
-void GameLayer::onLeft()
+void GameLayer::cleanupMatchResources(bool endAudioEngine)
 {
 	CCNotificationCenter::sharedNotificationCenter()->purgeNotificationCenter();
+
+	unscheduleUpdate();
+	unscheduleAllSelectors();
+	if (_hudLayer)
+	{
+		_hudLayer->unscheduleUpdate();
+		_hudLayer->unscheduleAllSelectors();
+	}
 
 	CCArray *childArray = getChildren();
 	Ref *pObject;
@@ -1216,17 +1268,18 @@ void GameLayer::onLeft()
 	}
 
 	LoadLayer::unloadAllCharsIMG(_CharacterArray);
-	if (getGameModeHandler()->enableKonohaTowers || getGameModeHandler()->enableAkatsukiTowers)
+	if (getGameModeHandler()->hasAnyTowers())
 	{
 		removeSprites(format("Unit/Tower/Tower{}.plist", getTowerSheetId()));
 	}
 
-	if (_isHardCoreGame)
+	if (_hasPreloadedGuardian)
 	{
 		removeSprites(kGuardian_Han);
 		removeSprites(kGuardian_Roshi);
 		KTools::prepareFileOGG(GuardianEnum::Han, true);
 		KTools::prepareFileOGG(GuardianEnum::Roshi, true);
+		_hasPreloadedGuardian = false;
 	}
 
 	KTools::prepareFileOGG("Effect", true);
@@ -1240,9 +1293,45 @@ void GameLayer::onLeft()
 	removeSprites("UI.plist");
 	removeSprites("Map.plist");
 
-	SimpleAudioEngine::sharedEngine()->end();
+	if (endAudioEngine)
+	{
+		SimpleAudioEngine::sharedEngine()->end();
+	}
+	else
+	{
+		SimpleAudioEngine::sharedEngine()->stopBackgroundMusic(true);
+		SimpleAudioEngine::sharedEngine()->stopAllEffects();
+	}
+}
 
+void GameLayer::onLeft()
+{
+	_isExiting = false;
+	cleanupMatchResources(true);
 	lua_call_func(UiFlowKeys::kOnGameOver);
+}
+
+void GameLayer::onReturnToSelect()
+{
+	_returnToSelect = false;
+	removeKeyEventHandler();
+	cleanupMatchResources(false);
+
+	auto handler = getGameModeHandler();
+	if (handler)
+	{
+		handler->Internal_GameOver();
+		handler->setOldCheats(Cheats);
+		handler->init();
+	}
+
+	extern GameMode s_GameMode;
+	auto pStack = get_luastack;
+	auto state = pStack->getLuaState();
+	lua_getglobal(state, UiFlowKeys::kEnterSelectLayer);
+	pStack->pushInt(s_GameMode);
+	pStack->pushBoolean(isCustomSelectMode(s_GameMode));
+	pStack->executeFunction(2);
 }
 
 void GameLayer::checkBackgroundMusic(float dt)

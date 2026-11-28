@@ -186,6 +186,11 @@ public:
      */
     CCTexture2D* addETCImage(const char* filename);
 
+    /** Reload textures
+    @since v0.99.5
+    */
+    void applyDefaultTexParameters();
+
     /** Reload all textures
     It's only useful when the value of CC_ENABLE_CACHE_TEXTURE_DATA is 1
     */
@@ -215,6 +220,7 @@ public:
     static void addCCImage(CCTexture2D *tt, CCImage *image);
 
     static void setTexParameters(CCTexture2D *t, ccTexParams *texParams);
+    static void applyDefaultTexParameters();
     static void removeTexture(CCTexture2D *t);
     static void reloadAllTextures();
 

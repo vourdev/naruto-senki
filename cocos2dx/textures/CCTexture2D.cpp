@@ -60,6 +60,7 @@ static CCTexture2DPixelFormat g_defaultAlphaPixelFormat = kCCTexture2DPixelForma
 
 // By default PVR images are treated as if they don't have the alpha channel premultiplied
 static bool PVRHaveAlphaPremultiplied_ = false;
+static bool s_bDefaultAntiAlias = true;
 
 CCTexture2D::CCTexture2D()
 : m_bPVRHaveAlphaPremultiplied(true)
@@ -209,8 +210,9 @@ bool CCTexture2D::initWithData(const void *data, CCTexture2DPixelFormat pixelFor
     glGenTextures(1, &m_uName);
     ccGLBindTexture2D(m_uName);
 
-    glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR );
-    glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR );
+    const GLint filter = s_bDefaultAntiAlias ? GL_LINEAR : GL_NEAREST;
+    glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, filter );
+    glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, filter );
     glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE );
     glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE );
 
@@ -714,6 +716,7 @@ bool CCTexture2D::initWithPVRFile(const char* file)
         m_bHasMipmaps = pvr->getNumberOfMipmaps() > 1;       
 
         pvr->release();
+        applyDefaultTexParameters();
     }
     else
     {
@@ -742,6 +745,7 @@ bool CCTexture2D::initWithETCFile(const char* file)
         m_bHasPremultipliedAlpha = true;
         
         etc->release();
+        applyDefaultTexParameters();
     }
     else
     {
@@ -830,6 +834,28 @@ void CCTexture2D::setAntiAliasTexParameters()
     ccTexParams texParams = {static_cast<GLuint>(m_bHasMipmaps?GL_LINEAR_MIPMAP_NEAREST:GL_LINEAR),GL_LINEAR,GL_NONE,GL_NONE};
     VolatileTexture::setTexParameters(this, &texParams);
 #endif
+}
+
+void CCTexture2D::setDefaultAntiAlias(bool antiAlias)
+{
+    s_bDefaultAntiAlias = antiAlias;
+}
+
+bool CCTexture2D::isDefaultAntiAlias()
+{
+    return s_bDefaultAntiAlias;
+}
+
+void CCTexture2D::applyDefaultTexParameters()
+{
+    if (s_bDefaultAntiAlias)
+    {
+        setAntiAliasTexParameters();
+    }
+    else
+    {
+        setAliasTexParameters();
+    }
 }
 
 const char* CCTexture2D::stringForFormat()

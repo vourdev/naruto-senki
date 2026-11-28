@@ -1,9 +1,11 @@
 #include "PauseLayer.h"
 #include "UI/NswosTheme.hpp"
+#include "UI/NswosOptions.hpp"
 #include "GameLayer.h"
 #include "HudLayer.h"
 #include "GameMode/Impl/Training.hpp"
 #include "GameMode/GameModeImpl.h"
+#include <vector>
 
 // Custom HUD editor items: index order matches the targets[] list in onCustomHud()
 static constexpr int kHudItemCount = 11;
@@ -40,15 +42,9 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 	float cy = winSize.height * 0.5f;
 
 	// NSWOS pause dialog: glossy dark notif_bg panel with centered clean serif menu rows
+	const bool isOnline = getGameLayer() && getGameLayer()->isOnlineGame();
+	const bool hasSelectRow = !isOnline;
 	const bool hasAiRow = (s_GameMode == GameMode::Training);
-	menu_bar_b = nswos::panelSized(250.0f, hasAiRow ? 168.0f : 140.0f);
-	if (menu_bar_b)
-	{
-		menu_bar_b->setPosition(Vec2(cx, cy));
-		addChild(menu_bar_b, 2);
-	}
-	menu_bar_t = nullptr;
-	pauseTitle = nullptr;
 
 	constexpr const char *kPauseFont = nswos::kFont;
 	const float itemScale = nswos::textScale(kPauseFont, nswos::type::Heading);
@@ -60,12 +56,15 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 		return item;
 	};
 
-	auto resume_btn = makePauseItem("Resume", menu_selector(PauseLayer::onResume));
-	auto btm_btn = makePauseItem("Return to Main Menu", menu_selector(PauseLayer::onBackToMenu));
-	auto opt_btn = makePauseItem("Options", menu_selector(PauseLayer::onOptions));
-	auto customHud_btn = makePauseItem("Custom HUD", menu_selector(PauseLayer::onCustomHud));
+	std::vector<MenuItem *> items;
+	items.push_back(makePauseItem("Resume", menu_selector(PauseLayer::onResume)));
+	if (hasSelectRow)
+		items.push_back(makePauseItem("Return to Character Selection", menu_selector(PauseLayer::onBackToSelect)));
+	items.push_back(makePauseItem("Return to Main Menu", menu_selector(PauseLayer::onBackToMenu)));
+	items.push_back(makePauseItem("Options", menu_selector(PauseLayer::onOptions)));
+	items.push_back(makePauseItem("Custom HUD", menu_selector(PauseLayer::onCustomHud)));
 
-	if (s_GameMode == GameMode::Training)
+	if (hasAiRow)
 	{
 		auto training = dynamic_cast<ModeTraining *>(getGameModeHandler());
 		bool isAI = training ? training->dummyAIEnabled : false;
@@ -73,65 +72,50 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 		ai_label->setColor(isAI ? ccc3(255, 160, 120) : ccc3(220, 220, 220));
 		auto ai_btn = CCMenuItemLabel::create(ai_label, this, menu_selector(PauseLayer::onToggleAI));
 		ai_btn->setScale(itemScale);
+		items.push_back(ai_btn);
+	}
 
-		const float ys[5] = {cy + 56.0f, cy + 28.0f, cy, cy - 28.0f, cy - 56.0f};
-		resume_btn->setPosition(Vec2(cx, ys[0]));
-		btm_btn->setPosition(Vec2(cx, ys[1]));
-		opt_btn->setPosition(Vec2(cx, ys[2]));
-		customHud_btn->setPosition(Vec2(cx, ys[3]));
-		ai_btn->setPosition(Vec2(cx, ys[4]));
-		pauseMenu = Menu::create(resume_btn, btm_btn, opt_btn, customHud_btn, ai_btn, nullptr);
-	}
-	else
+	const float pitch = items.size() >= 6 ? 25.0f : (items.size() == 5 ? 26.0f : 28.0f);
+	const float panelW = hasSelectRow ? 296.0f : 250.0f;
+	const float panelH = static_cast<float>(items.size()) * pitch + 28.0f;
+	menu_bar_b = nswos::panelSized(panelW, panelH);
+	if (menu_bar_b)
 	{
-		const float ys[4] = {cy + 42.0f, cy + 14.0f, cy - 14.0f, cy - 42.0f};
-		resume_btn->setPosition(Vec2(cx, ys[0]));
-		btm_btn->setPosition(Vec2(cx, ys[1]));
-		opt_btn->setPosition(Vec2(cx, ys[2]));
-		customHud_btn->setPosition(Vec2(cx, ys[3]));
-		pauseMenu = Menu::create(resume_btn, btm_btn, opt_btn, customHud_btn, nullptr);
+		menu_bar_b->setPosition(Vec2(cx, cy));
+		addChild(menu_bar_b, 2);
 	}
+	menu_bar_t = nullptr;
+	pauseTitle = nullptr;
+
+	CCArray *menuArray = CCArray::create();
+	const float halfSpan = (static_cast<float>(items.size()) - 1.0f) * 0.5f;
+	for (size_t i = 0; i < items.size(); ++i)
+	{
+		items[i]->setPosition(Vec2(cx, cy + (halfSpan - static_cast<float>(i)) * pitch));
+		menuArray->addObject(items[i]);
+	}
+	pauseMenu = Menu::createWithArray(menuArray);
 	pauseMenu->setPosition(Vec2(0, 0));
 	addChild(pauseMenu, 4);
 
 	return true;
 }
 
-void PauseLayer::onBGM(Ref *sender)
+void PauseLayer::setMainPauseVisible(bool visible)
 {
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM") == true)
-	{
-		UserDefault::sharedUserDefault()->setBoolForKey("isBGM", false);
-		bgm_btn->selected();
-	}
-	else
-	{
-		UserDefault::sharedUserDefault()->setBoolForKey("isBGM", true);
-		bgm_btn->unselected();
-	}
-}
-
-void PauseLayer::onVoice(Ref *sender)
-{
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice") == true)
-	{
-		UserDefault::sharedUserDefault()->setBoolForKey("isVoice", false);
-		voice_btn->selected();
-	}
-	else
-	{
-		UserDefault::sharedUserDefault()->setBoolForKey("isVoice", true);
-		voice_btn->unselected();
-	}
+	if (menu_bar_b) menu_bar_b->setVisible(visible);
+	if (pauseMenu) pauseMenu->setVisible(visible);
+	if (surrender_text) surrender_text->setVisible(visible);
+	if (pauseTitle) pauseTitle->setVisible(visible);
 }
 
 void PauseLayer::onResume(Ref *sender)
 {
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM"))
+	if (nswos::options::isBgmEnabled())
 	{
 		SimpleAudioEngine::sharedEngine()->resumeBackgroundMusic();
 	}
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
+	if (nswos::options::isVoiceEnabled())
 	{
 		SimpleAudioEngine::sharedEngine()->resumeAllEffects();
 	}
@@ -141,11 +125,31 @@ void PauseLayer::onResume(Ref *sender)
 	getGameLayer()->_isPause = false;
 }
 
+void PauseLayer::onBackToSelect(Ref *sender)
+{
+	if (exitLayer)
+		return;
+	setMainPauseVisible(false);
+	exitLayer = nswos::createConfirmDialog(
+		"Are you sure?", "Return to Character Selection?",
+		this, menu_selector(PauseLayer::onLeftToSelect), menu_selector(PauseLayer::onCancel));
+	addChild(exitLayer, 500);
+}
+
+void PauseLayer::onLeftToSelect(Ref *sender)
+{
+	nswos::playUiSfx(nswos::UiSfx::Confirm);
+	getGameLayer()->_returnToSelect = true;
+	Director::sharedDirector()->popScene();
+
+	getGameLayer()->_isPause = false;
+}
+
 void PauseLayer::onBackToMenu(Ref *sender)
 {
-	if (menu_bar_b) menu_bar_b->setVisible(false);
-	if (pauseMenu) pauseMenu->setVisible(false);
-	if (surrender_text) surrender_text->setVisible(false);
+	if (exitLayer)
+		return;
+	setMainPauseVisible(false);
 	exitLayer = nswos::createConfirmDialog(
 		"Are you sure?", "Return to Main Menu?",
 		this, menu_selector(PauseLayer::onLeft), menu_selector(PauseLayer::onCancel));
@@ -163,9 +167,7 @@ void PauseLayer::onLeft(Ref *sender)
 
 void PauseLayer::onCancel(Ref *sender)
 {
-	if (menu_bar_b) menu_bar_b->setVisible(true);
-	if (pauseMenu) pauseMenu->setVisible(true);
-	if (surrender_text) surrender_text->setVisible(true);
+	setMainPauseVisible(true);
 	nswos::playUiSfx(nswos::UiSfx::Cancel);
 	if (exitLayer)
 	{
@@ -180,92 +182,41 @@ void PauseLayer::onOptions(Ref *sender)
 		return;
 
 	nswos::playUiSfx(nswos::UiSfx::PopupOpen);
-	if (menu_bar_b) menu_bar_b->setVisible(false);
-	if (pauseMenu) pauseMenu->setVisible(false);
-	if (surrender_text) surrender_text->setVisible(false);
+	setMainPauseVisible(false);
 
-	optionsLayer = LayerColor::create(ccc4(0, 0, 0, 175), winSize.width, winSize.height);
-	addChild(optionsLayer, 550);
+	const bool isTraining = (s_GameMode == GameMode::Training);
+	auto training = isTraining ? dynamic_cast<ModeTraining *>(getGameModeHandler()) : nullptr;
 
-	// NSWOS options panel (same notif_bg art and clean serif style)
-	if (pauseTitle) pauseTitle->setVisible(false);
-	const float cx = winSize.width * 0.5f, cy = winSize.height * 0.5f;
-	constexpr const char *kPauseFont = nswos::kFont;
-	const bool hasAiRow = (s_GameMode == GameMode::Training);
-	auto panel = nswos::panelSized(260.0f, hasAiRow ? 176.0f : 150.0f);
-	panel->setPosition(Vec2(cx, cy + 4));
-	optionsLayer->addChild(panel, 1);
-	auto optTitle = CCLabelBMFont::create("Options", kPauseFont);
-	optTitle->setColor(ccc3(245, 245, 245));
-	optTitle->setScale(nswos::textScale(kPauseFont, nswos::type::Title));
-	optTitle->setPosition(Vec2(cx, cy + (hasAiRow ? 62 : 50)));
-	optionsLayer->addChild(optTitle, 2);
-
-	auto toggle = [this](const char *on, const char *off, SEL_MenuHandler sel) {
-		auto normal = Sprite::create(nswos::path(on).c_str());
-		auto selected = Sprite::create(nswos::path(off).c_str());
-		auto item = MenuItemSprite::create(normal, selected, nullptr, this, sel);
-		item->setScale(nswos::scale(on, 0.80f));
-		return item;
+	nswos::options::OptionsConfig cfg;
+	cfg.inMatch = true;
+	cfg.showComAi = isTraining && training != nullptr;
+	cfg.comAiEnabled = training ? training->dummyAIEnabled : false;
+	cfg.onToggleComAi = [this]() -> bool {
+		return toggleComAiState();
 	};
-	bgm_btn = toggle("options/music_on", "options/music_off", menu_selector(PauseLayer::onBGM));
-	voice_btn = toggle("options/voice_on", "options/voice_off", menu_selector(PauseLayer::onVoice));
+	cfg.onClose = [this]() {
+		onOptionsClose();
+	};
 
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM") == false)
-		bgm_btn->selected();
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice") == false)
-		voice_btn->selected();
-
-	soundMenu = Menu::create(bgm_btn, voice_btn, nullptr);
-	soundMenu->alignItemsVerticallyWithPadding(8);
-	soundMenu->setPosition(Vec2(cx, cy + (hasAiRow ? 18 : 10)));
-	optionsLayer->addChild(soundMenu, 5);
-
-	auto closeBtn = nswos::makeButton("Return", nswos::ButtonVariant::Tertiary, 116.0f, 26.0f,
-									  this, menu_selector(PauseLayer::onOptionsClose));
-	closeBtn->setPosition(Vec2(cx, cy - (hasAiRow ? 62 : 44)));
-
-	if (s_GameMode == GameMode::Training)
-	{
-		auto training = dynamic_cast<ModeTraining *>(getGameModeHandler());
-		bool isAI = training ? training->dummyAIEnabled : false;
-		ai_opt_label = CCLabelBMFont::create(isAI ? "COM AI : ON" : "COM AI : OFF", kPauseFont);
-		ai_opt_label->setColor(isAI ? ccc3(255, 160, 120) : ccc3(220, 220, 220));
-		auto ai_opt_btn = CCMenuItemLabel::create(ai_opt_label, this, menu_selector(PauseLayer::onToggleAI));
-		ai_opt_btn->setScale(nswos::textScale(kPauseFont, nswos::type::Body));
-		ai_opt_btn->setPosition(Vec2(cx, cy - 26));
-
-		preMenu = Menu::create(ai_opt_btn, closeBtn, nullptr);
-	}
-	else
-	{
-		preMenu = Menu::create(closeBtn, nullptr);
-	}
-	preMenu->setPosition(Vec2(0, 0));
-	optionsLayer->addChild(preMenu, 5);
+	optionsLayer = nswos::options::OptionsOverlay::create(cfg);
+	if (optionsLayer)
+		addChild(optionsLayer, 550);
 }
 
-void PauseLayer::onToggleAI(Ref *sender)
+bool PauseLayer::toggleComAiState()
 {
 	auto training = dynamic_cast<ModeTraining *>(getGameModeHandler());
 	if (!training)
-		return;
+		return false;
 
 	training->dummyAIEnabled = !training->dummyAIEnabled;
-	nswos::playUiSfx(nswos::UiSfx::Click);
 
 	const char *text = training->dummyAIEnabled ? "COM AI : ON" : "COM AI : OFF";
 	ccColor3B col = training->dummyAIEnabled ? ccc3(255, 160, 120) : ccc3(220, 220, 220);
-
 	if (ai_label)
 	{
 		ai_label->setString(text);
 		ai_label->setColor(col);
-	}
-	if (ai_opt_label)
-	{
-		ai_opt_label->setString(text);
-		ai_opt_label->setColor(col);
 	}
 
 	if (getGameLayer())
@@ -286,25 +237,27 @@ void PauseLayer::onToggleAI(Ref *sender)
 			}
 		}
 	}
+	return training->dummyAIEnabled;
 }
 
-void PauseLayer::onOptionsClose(Ref *sender)
+void PauseLayer::onToggleAI(Ref *sender)
 {
-	nswos::playUiSfx(nswos::UiSfx::PopupClose);
+	const bool enabled = toggleComAiState();
+	nswos::playUiSfx(nswos::UiSfx::Click);
+	if (auto overlay = dynamic_cast<nswos::options::OptionsOverlay *>(optionsLayer))
+	{
+		overlay->refreshComAi(enabled);
+	}
+}
+
+void PauseLayer::onOptionsClose()
+{
 	if (optionsLayer)
 	{
 		optionsLayer->removeFromParent();
 		optionsLayer = nullptr;
 	}
-	bgm_btn = nullptr;
-	voice_btn = nullptr;
-	ai_opt_label = nullptr;
-	soundMenu = nullptr;
-	preMenu = nullptr;
-	if (menu_bar_b) menu_bar_b->setVisible(true);
-	if (pauseMenu) pauseMenu->setVisible(true);
-	if (surrender_text) surrender_text->setVisible(true);
-	if (pauseTitle) pauseTitle->setVisible(true);
+	setMainPauseVisible(true);
 }
 
 void PauseLayer::onCustomHud(Ref *sender)

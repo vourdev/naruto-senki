@@ -1,5 +1,6 @@
 #include "Core/Hero.hpp"
 #include "HudLayer.h"
+#include "UI/NswosOptions.hpp"
 
 void HPBar::registerNswosFrames()
 {
@@ -77,28 +78,29 @@ void HPBar::changeBar(const char *szImage)
 
 void HPBar::loseHP(float percent)
 {
-	if (getGameLayer()->_isHardCoreGame)
+	if (auto layer = getGameLayer())
 	{
-		auto gardTower = getGameLayer()->playerGroup == Group::Konoha
-							 ? TowerEnum::AkatsukiCenter
-							 : TowerEnum::KonohaCenter;
-		if (_delegate->getName() == gardTower)
+		const bool isCenterTower = (_delegate->getName() == TowerEnum::KonohaCenter ||
+									_delegate->getName() == TowerEnum::AkatsukiCenter);
+		if (isCenterTower && !layer->isOnlineGame())
 		{
-			if (not getGameLayer()->_hasSpawnedGuardian && percent <= 0.8)
+			const Group towerGroup = _delegate->getGroup();
+			const bool isEnemySide = (towerGroup != layer->playerGroup);
+			const bool guardianEnabled = isEnemySide
+											 ? nswos::options::isEnemyGuardianEnabled()
+											 : nswos::options::isTeamGuardianEnabled();
+			if (guardianEnabled && !layer->hasSpawnedGuardian(towerGroup) && percent <= 0.8f)
 			{
-				getGameLayer()->initGard();
+				layer->initGard(towerGroup);
 			}
 		}
 
-		if (getGameLayer()->_hasSpawnedGuardian)
+		if (layer->hasSpawnedGuardian(Group::Konoha) || layer->hasSpawnedGuardian(Group::Akatsuki))
 		{
-			auto _slayer = _delegate->_slayer;
-			if (_slayer)
+			const bool centerHasGuardian = isCenterTower && layer->hasSpawnedGuardian(_delegate->getGroup());
+			if (auto _slayer = _delegate->_slayer)
 			{
-				if (_delegate->getName() == gardTower)
-					_slayer->isHurtingTower = true;
-				else
-					_slayer->isHurtingTower = false;
+				_slayer->isHurtingTower = centerHasGuardian;
 			}
 		}
 	}
@@ -468,14 +470,16 @@ void HPBar::loseHP(float percent)
 					}
 				}
 
+				const bool isOpposingGuardianKill = _delegate->isGuardian() &&
+													currentSlayer->getGroup() != _delegate->getGroup();
 				if (currentSlayer->isPlayer())
 				{
-					if (_delegate->isGuardian())
+					if (isOpposingGuardianKill)
 					{
 						getGameLayer()->setCoin("1000");
 						_delegate->setCoinDisplay(1000);
 					}
-					else
+					else if (!_delegate->isGuardian())
 					{
 						if (getGameLayer()->_isHardCoreGame)
 						{
@@ -495,11 +499,11 @@ void HPBar::loseHP(float percent)
 					getGameLayer()->getHudLayer()->killLabel->setString(to_cstr(kills));
 				}
 
-				if (_delegate->isGuardian())
+				if (isOpposingGuardianKill)
 				{
 					currentSlayer->addCoin(1000);
 				}
-				else
+				else if (!_delegate->isGuardian())
 				{
 					if (getGameLayer()->_isHardCoreGame)
 						currentSlayer->addCoin(50 + (_delegate->getLV() - 1) * 10);
@@ -519,38 +523,40 @@ void HPBar::loseHP(float percent)
 						otherSlayer->changeHPbar();
 					}
 
+					const bool isOpposingGuardianAssist = _delegate->isGuardian() &&
+														  otherSlayer->getGroup() != _delegate->getGroup();
 					if (otherSlayer->isPlayer())
 					{
-						if (getGameLayer()->_isHardCoreGame)
+						if (isOpposingGuardianAssist)
 						{
-							if (_delegate->isGuardian())
-							{
-								getGameLayer()->setCoin(to_cstr(850));
-								_delegate->setCoinDisplay(850);
-							}
-							else
+							getGameLayer()->setCoin(to_cstr(850));
+							_delegate->setCoinDisplay(850);
+						}
+						else if (!_delegate->isGuardian())
+						{
+							if (getGameLayer()->_isHardCoreGame)
 							{
 								getGameLayer()->setCoin(to_cstr(25 + (_delegate->getLV() - 1) * 10));
 								_delegate->setCoinDisplay(25 + (_delegate->getLV() - 1) * 10);
 							}
-						}
-						else
-						{
-							getGameLayer()->setCoin(to_cstr(25));
-							_delegate->setCoinDisplay(25);
+							else
+							{
+								getGameLayer()->setCoin(to_cstr(25));
+								_delegate->setCoinDisplay(25);
+							}
 						}
 						getGameLayer()->getHudLayer()->setEXPLose();
 					}
-					if (getGameLayer()->_isHardCoreGame)
+					if (isOpposingGuardianAssist)
 					{
-						if (_delegate->isGuardian())
-							otherSlayer->addCoin(850);
-						else
-							otherSlayer->addCoin(25 + (_delegate->getLV() - 1) * 10);
+						otherSlayer->addCoin(850);
 					}
-					else
+					else if (!_delegate->isGuardian())
 					{
-						otherSlayer->addCoin(25);
+						if (getGameLayer()->_isHardCoreGame)
+							otherSlayer->addCoin(25 + (_delegate->getLV() - 1) * 10);
+						else
+							otherSlayer->addCoin(25);
 					}
 				}
 			}

@@ -10,6 +10,8 @@ constexpr float kHudMarginBottom = 10.0f;
 #define DESKTOP_UI_SCALE 0.8f
 #define DESKTOP_UI_MASK_SCALE 0.8f + 0.04f
 
+class Hero;
+
 class MiniIcon : public Sprite
 {
 public:
@@ -155,7 +157,7 @@ public:
 	void refreshBuffIndicators();
 	void updateBuffTimers(float dt);
 
-	void addMapIcon();
+	void addMapIcon(Hero *guardian = nullptr);
 
 	void costCKR(uint32_t value, bool isCKR2);
 	void setCoin(const char *value);

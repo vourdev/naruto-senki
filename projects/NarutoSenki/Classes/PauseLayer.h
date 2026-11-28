@@ -7,11 +7,7 @@ public:
 	bool init(RenderTexture *snapshoot);
 
 	Menu *pauseMenu = nullptr;
-	Menu *soundMenu = nullptr;
-	Menu *preMenu = nullptr;
 	Layer *exitLayer = nullptr;
-	MenuItem *bgm_btn = nullptr;
-	MenuItem *voice_btn = nullptr;
 
 	static PauseLayer *create(RenderTexture *snapshoot);
 
@@ -41,12 +37,16 @@ private:
 	void refreshHudSelection();
 
 	CCLabelBMFont *ai_label = nullptr;
-	CCLabelBMFont *ai_opt_label = nullptr;
+
+	void setMainPauseVisible(bool visible);
+	bool toggleComAiState();
 
 	void onResume(Ref *sender);
+	void onBackToSelect(Ref *sender);
+	void onLeftToSelect(Ref *sender);
 	void onBackToMenu(Ref *sender);
 	void onOptions(Ref *sender);
-	void onOptionsClose(Ref *sender);
+	void onOptionsClose();
 	void onToggleAI(Ref *sender);
 	void onCustomHud(Ref *sender);
 	void onHudReset(Ref *sender);
@@ -54,8 +54,6 @@ private:
 	void onHudCancel(Ref *sender);
 	void onLeft(Ref *sender);
 	void onCancel(Ref *sender);
-	void onBGM(Ref *sender);
-	void onVoice(Ref *sender);
 
 	bool ccTouchBegan(Touch *touch, Event *event);
 	void ccTouchMoved(Touch *touch, Event *event);

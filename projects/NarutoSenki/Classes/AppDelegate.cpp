@@ -4,6 +4,7 @@
 
 #include "Systems/Initializer.hpp"
 #include "Online/OnlineBindings.h"
+#include "UI/NswosOptions.hpp"
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_MAC)
 #include <CoreFoundation/CoreFoundation.h>
@@ -162,8 +163,7 @@ bool AppDelegate::applicationDidFinishLaunching()
 	// turn on display FPS
 	pDirector->setDisplayStats(false);
 
-	// set FPS. the default value is 1.0/60 if you don't call this
-	// pDirector->setAnimationInterval(1.0 / 60);
+	nswos::options::applyStartupSettings();
 
 	Internal::initAllSystems();
 
@@ -187,6 +187,7 @@ void AppDelegate::applicationDidEnterBackground()
 void AppDelegate::applicationWillEnterForeground()
 {
 	Director::sharedDirector()->startAnimation();
+	nswos::options::applyFpsSetting();
 
 	SimpleAudioEngine::sharedEngine()->resumeBackgroundMusic();
 }

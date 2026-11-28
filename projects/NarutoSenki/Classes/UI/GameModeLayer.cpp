@@ -220,16 +220,7 @@ void GameModeLayer::enterMode(GameMode mode)
 	CCLOG("Selected %s mode", data.title.c_str());
 
 	s_GameMode = mode;
-	bool enableCustomSelect = false;
-	if (mode == GameMode::OneVsOne || mode == GameMode::Classic || mode == GameMode::FourVsFour ||
-		mode == GameMode::HardCore_4Vs4 || mode == GameMode::Deathmatch || mode == GameMode::RandomDeathmatch)
-	{
-		enableCustomSelect = true;
-	}
-	else
-	{
-		enableCustomSelect = false;
-	}
+	bool enableCustomSelect = isCustomSelectMode(mode);
 
 	// call lua global function StartMenu.enterSelectLayer
 	auto pStack = get_luastack;

@@ -73,7 +73,9 @@ public:
 	int aEXPBound;
 
 	bool _isAttackButtonRelease;
-	bool _hasSpawnedGuardian;
+	bool _hasSpawnedGuardian[2] = {false, false};
+	bool _hasPreloadedGuardian = false;
+	bool _returnToSelect = false;
 	// int _guardianNum;
 	vector<Flog *> _KonohaFlogArray;
 	vector<Flog *> _AkatsukiFlogArray;
@@ -103,7 +105,7 @@ public:
 	void initHeros();
 	void initFlogs();
 	void initTower();
-	void initGard();
+	void initGard(Group guardianGroup);
 	void initEffects();
 
 	void updateViewPoint(float dt);
@@ -153,7 +155,9 @@ public:
 	CharacterBase *controlChar;
 	Layer *blend;
 
+	void cleanupMatchResources(bool endAudioEngine);
 	void onLeft();
+	void onReturnToSelect();
 
 	bool _isSurrender;
 
@@ -161,14 +165,22 @@ public:
 	bool _isOugis2Game;
 	bool _isHardCoreGame;
 	bool _isRandomChar;
+	bool _isOnlineGame = false;
+
+	bool isOnlineGame() const { return _isOnlineGame; }
 
 	Group playerGroup;
 	bool _isStarted;
 	bool _isExiting;
 
-	const char *getGuardianGroup()
+	bool hasSpawnedGuardian(Group guardianGroup) const
 	{
-		return playerGroup == Group::Konoha ? TowerEnum::AkatsukiCenter : TowerEnum::KonohaCenter;
+		return _hasSpawnedGuardian[guardianGroup == Group::Konoha ? 0 : 1];
+	}
+
+	const char *getGuardianGroup(Group guardianGroup) const
+	{
+		return guardianGroup == Group::Konoha ? TowerEnum::KonohaCenter : TowerEnum::AkatsukiCenter;
 	}
 
 	bool _isGear;

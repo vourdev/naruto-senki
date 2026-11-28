@@ -25,6 +25,18 @@ function GameScene:init()
         save.bool('isHavingSave', true)
         save.bool('isBGM', true)
         save.bool('isVoice', true)
+        save.bool('hasExtOptionsV1', true)
+        save.bool('isAntiAlias', true)
+        save.bool('isEnemyGuardian', true)
+        save.bool('isTeamGuardian', false)
+        save.integer('fpsCap', 60)
+        save.flush()
+    elseif not save.getBool('hasExtOptionsV1') then
+        save.bool('hasExtOptionsV1', true)
+        save.bool('isAntiAlias', true)
+        save.bool('isEnemyGuardian', true)
+        save.bool('isTeamGuardian', false)
+        save.integer('fpsCap', 60)
         save.flush()
     end
 
