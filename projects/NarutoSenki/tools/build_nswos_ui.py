@@ -622,6 +622,8 @@ def main() -> int:
     ratios = {key: store(key, *spec) for key, spec in MANIFEST.items()}
     ratios["title/logo"] = build_logo()
     ratios["title/logo_blur"] = ratios["title/logo"]
+    import make_mode_cards
+    make_mode_cards.generate_all()
     ratios.update(build_user_cards())
     if STUDIO_SPLASH.exists():
         ratios["title/studio"] = store("title/studio", STUDIO_SPLASH, 320 / 939 / K, 1.5)

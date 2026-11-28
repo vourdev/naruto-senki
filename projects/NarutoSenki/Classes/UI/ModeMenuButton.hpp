@@ -46,6 +46,10 @@ public:
 
 	void ccTouchEnded(Touch *touch, Event *event)
 	{
+		if (_gameModeLayer->wasSwipeConsumed())
+			return;
+		if (!getRect().containsPoint(convertTouchToNodeSpace(touch)))
+			return;
 		_gameModeLayer->selectMode(mode);
 	}
 
@@ -62,7 +66,8 @@ public:
 			lockMask = Sprite::create(maskPath);
 			lockMask->setScale(getScale());
 			lockMask->setPosition(getPosition());
-			_gameModeLayer->addChild(lockMask, 1000);
+			Node *parent = getParent() ? getParent() : static_cast<Node *>(_gameModeLayer);
+			parent->addChild(lockMask, 1000);
 		}
 	}
 
@@ -70,7 +75,7 @@ public:
 	{
 		if (lockMask)
 		{
-			_gameModeLayer->removeChild(lockMask, true);
+			lockMask->removeFromParentAndCleanup(true);
 			lockMask = nullptr;
 		}
 	}

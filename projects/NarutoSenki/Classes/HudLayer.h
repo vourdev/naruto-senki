@@ -96,6 +96,9 @@ public:
 
 	CCLabelBMFont *KonoLabel;
 	CCLabelBMFont *AkaLabel;
+	CCLabelBMFont *_vsLabel = nullptr;
+	float _killScoreY = 0.0f;
+	void updateKillScoreLayout();
 
 	CCLabelBMFont *gameClock;
 	Menu *pauseNenu;
