@@ -13,7 +13,6 @@ local transformList = {
     ['Pain'] = 'Nagato',
     ['MadaraUchiha'] = 'MadaraSixPaths',
     -- keep in sync with CharacterRegistry::getTransformTarget (C++)
-    ['Minato'] = 'MinatoHokage',
     ['MinatoHokage'] = 'MinatoEdoKcm',
     ['Hashirama'] = 'SageHashirama',
     ['NarutoHokage'] = 'NarutoBaryon',

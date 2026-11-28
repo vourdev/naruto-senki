@@ -2,7 +2,6 @@
 #include "Bullet.hpp"
 #include "Amaterasu.hpp"
 #include "HiraishinKunai.hpp"
-#include "SpcKunai.hpp"
 #include "PaperSrk.hpp"
 #include "PaperSpear.hpp"
 #include "HugeSRK.hpp"
@@ -23,7 +22,6 @@ public:
 	{
 		if (name == ProjectileEnum::Amaterasu) return Amaterasu::create();
 		if (name == ProjectileEnum::HiraishinKunai) return HiraishinKunai::create();
-		if (name == "SpcKunai") return SpcKunai::create();
 		if (name == "PaperSrk") return PaperSrk::create();
 		if (name == "PaperSpear") return PaperSpear::create();
 		if (name == "HugeSRK") return HugeSRK::create();

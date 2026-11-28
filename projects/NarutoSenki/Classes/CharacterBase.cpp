@@ -2756,7 +2756,7 @@ void CharacterBase::setBuff(int buffValue)
 
 			scheduleOnce(schedule_selector(CharacterBase::resumeAction), buffStayTime);
 		}
-		else if (getName() == HeroEnum::Minato)
+		else if (isHiraishinUser())
 		{
 			if (_skillChangeBuffValue == 18)
 			{
@@ -4151,6 +4151,11 @@ void CharacterBase::setTransform()
 		{
 			unschedule(schedule_selector(CharacterBase::disableBuff));
 			disableBuff(0.1f);
+		}
+		if (_skillChangeBuffValue)
+		{
+			unschedule(schedule_selector(CharacterBase::resumeAction));
+			resumeAction(0.0f);
 		}
 
 		removeBuffEffect("all");

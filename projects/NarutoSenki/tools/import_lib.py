@@ -39,6 +39,7 @@ import narsen_lint as L  # noqa: E402
 RES = L.RESOURCES_DIR
 MAX_DIM = 2048
 PAD = 2
+FRAME_MARGIN = 1  # transparent border inside every frame rect (see with_margin)
 AUDIO_EXT = {".ogg", ".mp3", ".wav", ".m4a"}
 CHEAT_VALUE = 100000
 SELECTABLE_MAX_HP = 6500  # stock max (Naruto); keep in sync with balance.py
@@ -225,9 +226,25 @@ def maxrects_bin(frames: list[FrameImg]):
     return placed, left
 
 
+def with_margin(f: FrameImg, m: int = FRAME_MARGIN) -> FrameImg:
+    """Frame grown by `m` transparent px on every side, placement unchanged on screen.
+
+    cocos2d-x draws sprites with CC_FIX_ARTIFACTS_BY_STRECHING_TEXEL: the texture rect is shrunk
+    by half a texel on each side. Art touching the rect edge (staff tips, hair, rings) loses its
+    outer pixel, which shows as a flat cut once the game scales sprites ~3x. A transparent margin
+    keeps the shrink inside empty pixels."""
+    from PIL import Image
+    if f.img is None or m <= 0:
+        return f
+    big = Image.new("RGBA", (f.img.width + 2 * m, f.img.height + 2 * m), (0, 0, 0, 0))
+    big.paste(f.img, (m, m))
+    return FrameImg(f.name, big, f.src_w, f.src_h, f.place_x - m, f.place_y - m)
+
+
 def pack(frames: list[FrameImg], out_dir: Path, stem: str) -> list[Path]:
     """Shelf-pack into {stem}.png/.plist, {stem}_2 ... (<= MAX_DIM, format 2, no rotation)."""
     from PIL import Image
+    frames = [with_margin(f) for f in frames]
     solid = sorted((f for f in frames if f.img is not None),
                    key=lambda f: (f.img.width * f.img.height, f.img.height), reverse=True)
     zero = [f for f in frames if f.img is None]

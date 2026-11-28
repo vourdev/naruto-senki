@@ -27,8 +27,7 @@ protected:
 
 		if (_master->isPlayer())
 		{
-			auto frame = getSpriteFrame("Minato_skill1.png");
-			getGameLayer()->getHudLayer()->skill1Button->setDisplayFrame(frame);
+			getGameLayer()->getHudLayer()->setSkillIcon(1, format("{}_skill1.png", _master->getName()));
 			getGameLayer()->getHudLayer()->skill1Button->_clickNum++;
 			getGameLayer()->clearDoubleClick();
 		}

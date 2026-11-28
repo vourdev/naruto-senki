@@ -1,7 +1,7 @@
 #pragma once
 #include "Hero.hpp"
 
-class Minato : public Hero
+class MinatoHokage : public Hero
 {
 	void perform() override
 	{
@@ -230,13 +230,13 @@ class Minato : public Hero
 
 			if (isPlayer())
 			{
-				if (auto frame = getSpriteFrame("Minato_skill1_1.png"))
+				if (getGameLayer() && getGameLayer()->getHudLayer())
 				{
-					getGameLayer()->getHudLayer()->skill1Button->setDisplayFrame(frame);
-				}
-				if (getGameLayer()->getHudLayer()->skill1Button->_clickNum < 2)
-				{
-					getGameLayer()->getHudLayer()->skill1Button->_clickNum++;
+					getGameLayer()->getHudLayer()->setSkillIcon(1, format("{}_skill1_1.png", getName()));
+					if (getGameLayer()->getHudLayer()->skill1Button->_clickNum < 2)
+					{
+						getGameLayer()->getHudLayer()->skill1Button->_clickNum++;
+					}
 				}
 			}
 		}
@@ -253,10 +253,17 @@ class Minato : public Hero
 
 	void resumeAction(float dt) override
 	{
-		setNAttackValue(getNAttackValue() - 200);
-		_nAttackRangeX = 16;
-		_nAttackRangeY = 48;
-		setNAttackAction(createAnimation(nattackArray, 10, false, true));
+		if (_skillChangeBuffValue == 18)
+		{
+			setNAttackValue(getNAttackValue() - 200);
+			_nAttackRangeX = 16;
+			_nAttackRangeY = 48;
+			setNAttackAction(createAnimation(nattackArray, 10, false, true));
+		}
+		else if (_skillChangeBuffValue == 17)
+		{
+			setActionResume();
+		}
 
 		_markPoint = Vec2(0, 0);
 		_startPoint = Vec2(0, 0);
@@ -266,6 +273,10 @@ class Minato : public Hero
 	void setActionResume() override
 	{
 		setSkill1Action(createAnimation(skill1Array, 10, false, true));
+		if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
+		{
+			getGameLayer()->getHudLayer()->setSkillIcon(1, format("{}_skill1.png", getName()));
+		}
 		_skillChangeBuffValue = 0;
 	}
 };

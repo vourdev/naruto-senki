@@ -335,7 +335,7 @@ public:
 	// must be listed, or the throw repeats forever (MinatoHokage, 2026-11-27).
 	bool				isHiraishinUser()
 	{
-		return getName() == HeroEnum::Minato || getName() == HeroEnum::MinatoHokage ||
+		return getName() == HeroEnum::MinatoHokage ||
 			   getName() == HeroEnum::HokageMinato;
 	}
 	void				changeGroup();

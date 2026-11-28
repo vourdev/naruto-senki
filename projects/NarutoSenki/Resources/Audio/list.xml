@@ -167,7 +167,7 @@
 	<path src="Intro">Audio\Intro\Kisame.ogg</path>
 	<path src="Intro">Audio\Intro\Konan.ogg</path>
 	<path src="Intro">Audio\Intro\Lee.ogg</path>
-	<path src="Intro">Audio\Intro\Minato.ogg</path>
+	<path src="Intro">Audio\Intro\MinatoHokage.ogg</path>
 	<path src="Intro">Audio\Intro\Naruto.ogg</path>
 	<path src="Intro">Audio\Intro\Neji.ogg</path>
 	<path src="Intro">Audio\Intro\Orochimaru.ogg</path>
@@ -343,13 +343,6 @@
 	<path src="Menu">Audio\Menu\Ownage.ogg</path>
 	<path src="Menu">Audio\Menu\select.ogg</path>
 	<path src="Menu">Audio\Menu\training.ogg</path>
-	<path src="Minato">Audio\Minato\Minato_combo.ogg</path>
-	<path src="Minato">Audio\Minato\Minato_skill1.ogg</path>
-	<path src="Minato">Audio\Minato\Minato_skill2.ogg</path>
-	<path src="Minato">Audio\Minato\Minato_skill2_1.ogg</path>
-	<path src="Minato">Audio\Minato\Minato_skill3.ogg</path>
-	<path src="Minato">Audio\Minato\Minato_skill4.ogg</path>
-	<path src="Minato">Audio\Minato\Minato_skill5.ogg</path>
 	<path src="Music">Audio\Music\Battle1.ogg</path>
 	<path src="Music">Audio\Music\Battle10.ogg</path>
 	<path src="Music">Audio\Music\Battle11.ogg</path>
@@ -414,7 +407,6 @@
 	<path src="Ougis">Audio\Ougis\Kimimaro_ougis.ogg</path>
 	<path src="Ougis">Audio\Ougis\Kisame_ougis.ogg</path>
 	<path src="Ougis">Audio\Ougis\Konan_ougis.ogg</path>
-	<path src="Ougis">Audio\Ougis\Minato_ougis.ogg</path>
 	<path src="Ougis">Audio\Ougis\Nagato_ougis.ogg</path>
 	<path src="Ougis">Audio\Ougis\Naruto_ougis.ogg</path>
 	<path src="Ougis">Audio\Ougis\Neji_ougis.ogg</path>

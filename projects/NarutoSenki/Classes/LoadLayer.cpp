@@ -280,9 +280,8 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		addSprites(mk_kugutsu_plist("ThirdKazekage"));
 	}
-	else if (name == HeroEnum::Minato || name == HeroEnum::MinatoHokage || name == HeroEnum::HokageMinato)
+	else if (name == HeroEnum::MinatoHokage || name == HeroEnum::HokageMinato)
 	{
-		addSprites(mk_ninja_plist("MinatoHokage"));
 		addSprites(mk_ninja_plist("MinatoEdoKcm"));
 		toggleAtlasShards("MinatoEdoKcm", "", false);
 		addSprites("Unit/Ninja/MinatoEdoKcm/MinatoEdoKcm_Skill.plist");
@@ -425,9 +424,8 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 	{
 		removeSprites(mk_kugutsu_plist("ThirdKazekage"));
 	}
-	else if (name == HeroEnum::Minato || name == HeroEnum::MinatoHokage || name == HeroEnum::HokageMinato)
+	else if (name == HeroEnum::MinatoHokage || name == HeroEnum::HokageMinato)
 	{
-		removeSprites(mk_ninja_plist("MinatoHokage"));
 		removeSprites(mk_ninja_plist("MinatoEdoKcm"));
 		toggleAtlasShards("MinatoEdoKcm", "", true);
 		removeSprites("Unit/Ninja/MinatoEdoKcm/MinatoEdoKcm_Skill.plist");

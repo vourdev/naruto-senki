@@ -102,9 +102,9 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "ImmortalSasuke": [("char", "SasukeRinnegan")],
     "Kiba": [_kuchiyose("Akamaru")],
     "Sasori": [_kugutsu("ThirdKazekage")],
-    "Minato": [_ninja("MinatoHokage"), _ninja("MinatoEdoKcm"), ("shards", "MinatoEdoKcm", "", ""),
-               ("plist", "Unit/Ninja/MinatoEdoKcm/MinatoEdoKcm_Skill.plist"),
-               ("shards", "MinatoEdoKcm", "_Skill", "")],
+    "MinatoHokage": [_ninja("MinatoEdoKcm"), ("shards", "MinatoEdoKcm", "", ""),
+                     ("plist", "Unit/Ninja/MinatoEdoKcm/MinatoEdoKcm_Skill.plist"),
+                     ("shards", "MinatoEdoKcm", "_Skill", "")],
     "Guy": [("plist", "Unit/Ninja/Guy/MGRed.plist"), ("shards", "MGRed", "", "Guy"),
             ("plist", "Unit/Ninja/Guy/MGRed_Skill.plist"), ("shards", "MGRed_Skill", "", "Guy")],
     "MadaraUchiha": [("shards", "MadaraUchiha", "_Skill", ""), _ninja("MadaraSixPaths"),
@@ -115,8 +115,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "Danzo": [("char", "DanzoAwakened")],
     "Fu": [("char", "Torune")],
 }
-PRELOAD_EXTRAS["MinatoHokage"] = PRELOAD_EXTRAS["Minato"]
-PRELOAD_EXTRAS["HokageMinato"] = PRELOAD_EXTRAS["Minato"]
+PRELOAD_EXTRAS["HokageMinato"] = PRELOAD_EXTRAS["MinatoHokage"]
 
 # Sheets holding UI art for original heroes (frames named {Hero}_avatar.png etc.).
 UI_ATLASES = ["UI.plist", "Select.plist", "Record.plist", "Record2.plist", "Report.plist",
@@ -1176,7 +1175,7 @@ class Linter:
                 report.add(name, "mon-class", "error", f"{name} not registered in MonProvider.hpp")
 
         priority_bullets = [
-            "Amaterasu", "HiraishinKunai", "SpcKunai", "PaperSrk", "PaperSpear",
+            "Amaterasu", "HiraishinKunai", "PaperSrk", "PaperSpear",
             "HugeSRK", "FlyKnife", "TentenSRK", "Shintenshin", "Shintenshin2",
             "Shinkujin1", "Shinkujin2",
         ]

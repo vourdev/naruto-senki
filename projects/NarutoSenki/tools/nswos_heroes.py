@@ -170,18 +170,17 @@ USER_FACE_REFS = WORKSPACE / "raw_assets" / "branding" / "face_refs"
 
 
 def nswos_art(hero: str, kind: str) -> Path | None:
+    name = HERO_MAP.get(hero)
+    if name:
+        for base in (N1_UI / kind, N1_SLICED / kind / "out"):
+            for cand in (f"{name}.png", f"{name}_head.png", f"{name}.png_head.png"):
+                p = base / cand
+                if p.exists():
+                    return p
     # user-made full-body art (same framing as NSWOS HeroHalf) for heroes NSWOS does not have
     user = USER_HEROES / f"{hero}.png"
     if kind == "HeroHalf" and user.exists():
         return user
-    name = HERO_MAP.get(hero)
-    if not name:
-        return None
-    for base in (N1_UI / kind, N1_SLICED / kind / "out"):
-        for cand in (f"{name}.png", f"{name}_head.png", f"{name}.png_head.png"):
-            p = base / cand
-            if p.exists():
-                return p
     return None
 
 
