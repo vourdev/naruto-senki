@@ -897,15 +897,17 @@ void HudLayer::setCKRLose(bool isCRK2)
 	if (!btn)
 		return;
 
+	auto *gameLayer = getGameLayer();
+	auto *player = gameLayer ? gameLayer->currentPlayer : nullptr;
+	const uint32_t reqLv = isCRK2 ? 4u : 2u;
+	const bool unlocked = player && (player->getLV() >= reqLv || (isCRK2 ? player->_isCanOugis2 : player->_isCanOugis1));
+	if (!unlocked || btn->_isLock)
+		return;
+
 	if (btn->lockLabel1)
 	{
-		if (btn->ougismarkSprite)
-			btn->ougismarkSprite->setVisible(false);
-		btn->_isMarkVisable = false;
-		auto su = ScaleBy::create(0.2f, 1.1f);
-		auto call = CallFunc::create(std::bind(&ActionButton::setProgressMark, btn));
-		auto seq = newSequence(su, su->reverse(), call);
-		btn->runAction(seq);
+		// Complete lock removal synchronously so repeated calls can never stack ScaleBy actions
+		gameLayer->removeOugisMark(isCRK2 ? 2 : 1);
 		return;
 	}
 
@@ -922,11 +924,9 @@ void HudLayer::setEXPLose()
 {
 	int exp = getGameLayer()->currentPlayer->getEXP();
 	int lvExp = (getGameLayer()->currentPlayer->getLV() - 1) * 500;
-	float Percent = (exp - lvExp) / 500.0f * 100;
-	if (Percent > 100)
-		Percent = 100;
+	float Percent = clampf((exp - lvExp) / 500.0f * 100.0f, 0.0f, 100.0f);
 
-	status_expbar->setPercentage(MAX(0.0f, Percent));
+	status_expbar->setPercentage(Percent);
 
 	if (exp >= 2500)
 	{

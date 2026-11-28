@@ -85,6 +85,7 @@ void BattleRuntimeSystem::onGameStart(GameLayer *layer, bool skipInitFlogs, floa
 			}
 		}
 	}
+	layer->checkHasAnyMovement();
 }
 
 void BattleRuntimeSystem::updateGameTime(GameLayer *layer) const
@@ -938,6 +939,7 @@ void GameLayer::removeOugisMark(int type)
 	if (!btn)
 		return;
 
+	const bool wasLocked = (btn->lockLabel1 != nullptr || btn->ougismarkSprite != nullptr);
 	if (btn->lockLabel1)
 	{
 		btn->lockLabel1->removeFromParent();
@@ -954,6 +956,19 @@ void GameLayer::removeOugisMark(int type)
 	{
 		btn->setProgressMark();
 		btn->updateProgressMark();
+	}
+	if (wasLocked)
+	{
+		constexpr int kOugiUnlockPulseTag = 9501;
+		if (!btn->getActionByTag(kOugiUnlockPulseTag))
+		{
+			const float baseScale = btn->getScale() > 0.1f ? btn->getScale() : 1.0f;
+			auto pulse = newSequence(
+				ScaleTo::create(0.18f, baseScale * 1.1f),
+				ScaleTo::create(0.18f, baseScale));
+			pulse->setTag(kOugiUnlockPulseTag);
+			btn->runAction(pulse);
+		}
 	}
 }
 
@@ -2126,6 +2141,15 @@ bool GameLayer::checkHasAnyMovement()
 #elif !(CC_TARGET_PLATFORM == CC_PLATFORM_WIN32 || CC_TARGET_PLATFORM == CC_PLATFORM_LINUX)
 bool GameLayer::checkHasAnyMovement()
 {
+	if (_gLayer && _gLayer->_isStarted && _gLayer->currentPlayer &&
+		_gLayer->currentPlayer->getWalkSpeed() > 0 &&
+		!_gLayer->isPlayerManualInputBlocked() && !_gLayer->ougisChar &&
+		_gLayer->_hudLayer && _gLayer->_hudLayer->_joyStick &&
+		_gLayer->_hudLayer->_joyStick->isHoldingDirection())
+	{
+		_gLayer->JoyStickUpdate(_gLayer->_hudLayer->_joyStick->getDirection());
+		return true;
+	}
 	return false;
 }
 #endif
@@ -2637,10 +2661,24 @@ void GameLayer::updateOnlineBattle(float dt)
 			if (!hero)
 				continue;
 
+			const uint32_t prevLv = hero->getLV();
+			const uint32_t prevCkr = hero->getCKR();
+			const uint32_t prevCkr2 = hero->getCKR2();
 			while (hero->getLV() < hs.lv)
 			{
 				hero->setLV(hero->getLV() + 1);
 				hero->updateDataByLVOnly();
+			}
+			if (hero->getLV() != prevLv)
+			{
+				const uint32_t minExp = (hero->getLV() > 1) ? (hero->getLV() - 1) * 500u : 0u;
+				if (hero->getEXP() < minExp)
+					hero->setEXP(minExp);
+				if (hero->_hpBar)
+				{
+					if (auto *frame = getSpriteFrame("hp_bottom{}.png", hero->getLV()))
+						hero->_hpBar->setBottomFrame(frame);
+				}
 			}
 
 			const uint32_t prevCoin = hero->getCoin();
@@ -2704,33 +2742,47 @@ void GameLayer::updateOnlineBattle(float dt)
 				const float dx = hs.x - hero->getPositionX();
 				const float dy = hs.y - hero->getPositionY();
 				const float d2 = dx * dx + dy * dy;
-				if (d2 > 96.0f * 96.0f)
+				if (hero == currentPlayer)
 				{
-					hero->setPosition(Vec2(hs.x, hs.y));
+					const bool localMoving = (_onlineJoyX != 0 || _onlineJoyY != 0 || hero->getState() == State::WALK);
+					if (localMoving)
+					{
+						// Keep local movement prediction fluid while still correcting severe desync
+						if (d2 > 160.0f * 160.0f)
+							hero->setPosition(Vec2(hs.x, hs.y));
+						else if (d2 > 88.0f * 88.0f)
+							hero->setPosition(Vec2(hero->getPositionX() + dx * 0.18f, hero->getPositionY() + dy * 0.18f));
+						if (_onlineJoyX == 0 && d2 > 88.0f * 88.0f)
+						{
+							hero->_isFlipped = flipX;
+							hero->setFlipX(flipX);
+						}
+					}
+					else
+					{
+						if (d2 > 140.0f * 140.0f)
+							hero->setPosition(Vec2(hs.x, hs.y));
+						else if (d2 > 10.0f * 10.0f)
+							hero->setPosition(Vec2(hero->getPositionX() + dx * 0.35f, hero->getPositionY() + dy * 0.35f));
+						hero->_isFlipped = flipX;
+						hero->setFlipX(flipX);
+					}
 				}
-				else if (hero != currentPlayer)
+				else
 				{
-					hero->setPosition(Vec2(hero->getPositionX() + dx * 0.45f, hero->getPositionY() + dy * 0.45f));
-				}
-				else if (d2 > 42.0f * 42.0f)
-				{
-					hero->setPosition(Vec2(hero->getPositionX() + dx * 0.45f, hero->getPositionY() + dy * 0.45f));
-				}
-				reorderChild(hero, -hero->getPositionY());
-
-				if (hero != currentPlayer || d2 > 42.0f * 42.0f)
-				{
+					if (d2 > 96.0f * 96.0f)
+						hero->setPosition(Vec2(hs.x, hs.y));
+					else
+						hero->setPosition(Vec2(hero->getPositionX() + dx * 0.45f, hero->getPositionY() + dy * 0.45f));
 					hero->_isFlipped = flipX;
 					hero->setFlipX(flipX);
-				}
-				if (hero != currentPlayer)
-				{
 					const State targetState = static_cast<State>(hs.state);
 					if (targetState == State::IDLE && hero->getState() == State::WALK)
 						hero->idle();
 					else if (targetState == State::WALK && hero->getState() == State::IDLE)
 						hero->walk(Vec2(flipX ? -1.0f : 1.0f, 0.0f));
 				}
+				reorderChild(hero, -hero->getPositionY());
 			}
 
 			hero->updateHpBar();
@@ -2745,16 +2797,21 @@ void GameLayer::updateOnlineBattle(float dt)
 			auto &curGears = hero->getGearArray();
 			if (serverGears != curGears)
 			{
+				const bool had10 = std::find(curGears.begin(), curGears.end(), GearType::Gear10) != curGears.end();
 				curGears = serverGears;
 				bool has05 = false;
+				bool has10 = false;
 				for (auto gt : curGears)
 				{
 					if (gt == GearType::Gear00) hero->_isCanGear00 = true;
 					else if (gt == GearType::Gear03) hero->_isCanGear03 = true;
 					else if (gt == GearType::Gear05) has05 = true;
 					else if (gt == GearType::Gear06) hero->_isCanGear06 = true;
+					else if (gt == GearType::Gear10) has10 = true;
 				}
 				hero->isGearCD = has05;
+				if (has10 != had10 && _isStarted)
+					hero->setWalkSpeed(MAX(0, int(hero->getWalkSpeed()) + (has10 ? 40 : -40)));
 				if (hero == currentPlayer)
 					handleOnlineGearRefresh();
 			}
@@ -2770,8 +2827,12 @@ void GameLayer::updateOnlineBattle(float dt)
 				if (_hudLayer->deadLabel)
 					_hudLayer->deadLabel->setString(to_cstr(hero->_deadNum));
 				_hudLayer->setHPLose(hero->getHpPercent());
-				_hudLayer->setCKRLose(false);
-				_hudLayer->setCKRLose(true);
+				if (hero->getLV() != prevLv)
+					_hudLayer->setEXPLose();
+				if (prevCkr != hs.ckr || hero->getLV() != prevLv)
+					_hudLayer->setCKRLose(false);
+				if (prevCkr2 != hs.ckr2 || hero->getLV() != prevLv)
+					_hudLayer->setCKRLose(true);
 				if (prevCoin != hs.coin && _isGear && _gearLayer)
 					_gearLayer->updatePlayerGear();
 			}
