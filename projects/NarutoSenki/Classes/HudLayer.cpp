@@ -979,9 +979,26 @@ bool HudLayer::offCoin(const char *value)
 	}
 }
 
-void HudLayer::setReport(const string &slayer, const string &dead, uint32_t killNum)
+void HudLayer::setReport(const string &slayer, const string &dead, uint32_t killNum, int multiKill, int killStreak)
 {
+	bool firstBlood = false;
+	if (dead != kRoleTower && (multiKill > 0 || killStreak > 0) && !_hasFirstBlood)
+	{
+		_hasFirstBlood = true;
+		firstBlood = true;
+	}
+
 	bool isDisplay = _reportListArray.empty();
+	ReportData reportData{
+		.slayer = slayer,
+		.dead = dead,
+		.num = 1,
+		.kills = killNum,
+		.multiKill = multiKill,
+		.killStreak = killStreak,
+		.isFirstBlood = firstBlood,
+		.isDisplay = isDisplay,
+	};
 
 	if (isDisplay)
 	{
@@ -1004,16 +1021,10 @@ void HudLayer::setReport(const string &slayer, const string &dead, uint32_t kill
 			// on the next frame so later kill reports are not blocked forever.
 			runAction(CallFunc::create(std::bind(&HudLayer::setReportCache, this)));
 		}
+		playKillAnnouncement(reportData);
 	}
 
-	_reportListArray.push_back({
-		.slayer = slayer,
-		// .char1Id = charId,
-		.dead = dead,
-		.num = 1,
-		.kills = killNum,
-		.isDisplay = isDisplay,
-	});
+	_reportListArray.push_back(reportData);
 }
 
 void HudLayer::setReportCache()
@@ -1042,66 +1053,115 @@ void HudLayer::setReportCache()
 			runAction(CallFunc::create(std::bind(&HudLayer::setReportCache, this)));
 		}
 
-		if (data.dead != kRoleTower)
-		{
-			int num2 = 0;
-			for (auto &data2 : _reportListArray)
-			{
-				if (data2.slayer == data.slayer &&
-					data2.dead != kRoleTower &&
-					// data2.charId == data.charId &&
-					data2.isDisplay)
-				{
-					num2 += 1;
-				}
-			}
-
-			if (num2 == 1)
-			{
-				if (reportSPCSprite)
-				{
-					reportSPCSprite->stopAllActions();
-					reportSPCSprite->removeFromParent();
-				}
-				reportSPCSprite = createSPCReport(data.kills, num2);
-				reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 118));
-				addChild(reportSPCSprite, 500);
-				auto fn = FadeIn::create(0.8f);
-				auto mv = MoveBy::create(0.8f, Vec2(0, 10));
-				auto sp = Spawn::createWithTwoActions(fn, mv);
-				auto delay2 = DelayTime::create(1.6f);
-				auto call2 = CallFunc::create(std::bind(&HudLayer::clearSPCReport, this));
-				auto seq2 = newSequence(sp, delay2, call2);
-				reportSPCSprite->runAction(seq2);
-			}
-			else if (num2 >= 2)
-			{
-				if (reportSPCSprite)
-				{
-					reportSPCSprite->stopAllActions();
-					reportSPCSprite->removeFromParent();
-				}
-				reportSPCSprite = createSPCReport(data.kills, num2);
-				reportSPCSprite->setScale(2.0);
-				reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 112));
-				addChild(reportSPCSprite, 500);
-				auto st = ScaleTo::create(0.8f, 1.0f, 1.0f);
-				auto call2 = CallFunc::create(std::bind(&HudLayer::stopSPCReport, this));
-				auto seq2 = newSequence(st, call2);
-				reportSPCSprite->runAction(seq2);
-
-				auto sk = RepeatForever::create(CCShake::create(0.2f, 4));
-				reportSPCSprite->runAction(sk);
-
-				schedule(schedule_selector(HudLayer::updateSPCReprot), 0.2f);
-			}
-		}
-
+		playKillAnnouncement(data);
 		data.isDisplay = true;
 		return;
 	}
 
 	_reportListArray.clear();
+}
+
+void HudLayer::playKillAnnouncement(const ReportData &data)
+{
+	if (data.dead == kRoleTower)
+		return;
+
+	struct AnnouncementTier
+	{
+		const char *nswosFrame;
+		const char *legacyFrame;
+		const char *audio;
+		bool bigPulse;
+	};
+
+	const AnnouncementTier *chosen = nullptr;
+
+	// Priority: multi-kill > streak > first blood (1 announcement per kill).
+	if (data.multiKill >= 2)
+	{
+		static const AnnouncementTier kDouble = {"killbanner_DoubleKill.png", "DoubleKill_rpf.png", "Audio/Menu/DoubleKill.ogg", false};
+		static const AnnouncementTier kTriple = {"killbanner_TripleKill.png", "TripleKill_rpf.png", "Audio/Menu/TripleKill.ogg", true};
+		static const AnnouncementTier kUltra = {"killbanner_UltraKill.png", "UltraKill_rpf.png", "Audio/Menu/UltraKill.ogg", true};
+		static const AnnouncementTier kRampage = {"killbanner_Rampage.png", "Rampage_rpf.png", "Audio/Menu/Rampage.ogg", true};
+		if (data.multiKill == 2)
+			chosen = &kDouble;
+		else if (data.multiKill == 3)
+			chosen = &kTriple;
+		else if (data.multiKill == 4)
+			chosen = &kUltra;
+		else
+			chosen = &kRampage;
+	}
+	else if (data.killStreak >= 3)
+	{
+		static const AnnouncementTier kSpree = {"killbanner_KillingSpree.png", "KillingSpree_rpf.png", "Audio/Menu/KillingSpree.ogg", false};
+		static const AnnouncementTier kDom = {"killbanner_Dominating.png", "Dominating_rpf.png", "Audio/Menu/Dominating.ogg", false};
+		static const AnnouncementTier kMega = {"killbanner_MegaKill.png", "MegaKill_rpf.png", "Audio/Menu/MegaKill.ogg", true};
+		static const AnnouncementTier kUnstop = {"killbanner_Unstoppable.png", "Unstoppable_rpf.png", "Audio/Menu/Unstoppable.ogg", true};
+		static const AnnouncementTier kWicked = {"killbanner_HolyShit.png", "HolyShit_rpf.png", "Audio/Menu/WickedSick.ogg", true};
+		static const AnnouncementTier kMonster = {"killbanner_MonsterKill.png", "MonsterKill_rpf.png", "Audio/Menu/MonsterKill.ogg", true};
+		static const AnnouncementTier kGodlike = {"killbanner_GodLike.png", "GodLike_rpf.png", "Audio/Menu/GodLike.ogg", true};
+		static const AnnouncementTier kBeyond = {"killbanner_HolyShit.png", "HolyShit_rpf.png", "Audio/Menu/HolyShit.ogg", true};
+		switch (data.killStreak)
+		{
+		case 3:  chosen = &kSpree;   break;
+		case 4:  chosen = &kDom;     break;
+		case 5:  chosen = &kMega;    break;
+		case 6:  chosen = &kUnstop;  break;
+		case 7:  chosen = &kWicked;  break;
+		case 8:  chosen = &kMonster; break;
+		case 9:  chosen = &kGodlike; break;
+		default: chosen = &kBeyond;  break;
+		}
+	}
+	else if (data.isFirstBlood)
+	{
+		static const AnnouncementTier kFirstBlood = {"killbanner_FirstBlood.png", "FirstBlood_rpf.png", "Audio/Menu/FirstBlood.ogg", true};
+		chosen = &kFirstBlood;
+	}
+
+	if (!chosen)
+		return;
+
+	if (reportSPCSprite)
+	{
+		reportSPCSprite->stopAllActions();
+		unschedule(schedule_selector(HudLayer::updateSPCReprot));
+		reportSPCSprite->removeFromParent();
+		reportSPCSprite = nullptr;
+	}
+
+	SpriteFrame *frame = getSpriteFrame(chosen->nswosFrame);
+	if (!frame)
+		frame = getSpriteFrame(chosen->legacyFrame);
+	reportSPCSprite = frame ? Sprite::createWithSpriteFrame(frame) : Sprite::create();
+
+	const bool isVoice = UserDefault::sharedUserDefault()->getBoolForKey("isVoice", true);
+	if (isVoice && chosen->audio)
+		SimpleAudioEngine::sharedEngine()->playEffect(chosen->audio);
+
+	if (chosen->bigPulse)
+	{
+		reportSPCSprite->setScale(2.0f);
+		reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 112));
+		addChild(reportSPCSprite, 500);
+		auto st = ScaleTo::create(0.8f, 1.0f, 1.0f);
+		auto call2 = CallFunc::create(std::bind(&HudLayer::stopSPCReport, this));
+		reportSPCSprite->runAction(newSequence(st, call2));
+		reportSPCSprite->runAction(RepeatForever::create(CCShake::create(0.2f, 4)));
+		schedule(schedule_selector(HudLayer::updateSPCReprot), 0.2f);
+	}
+	else
+	{
+		reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 118));
+		addChild(reportSPCSprite, 500);
+		auto fn = FadeIn::create(0.8f);
+		auto mv = MoveBy::create(0.8f, Vec2(0, 10));
+		auto sp = Spawn::createWithTwoActions(fn, mv);
+		auto delay2 = DelayTime::create(1.6f);
+		auto call2 = CallFunc::create(std::bind(&HudLayer::clearSPCReport, this));
+		reportSPCSprite->runAction(newSequence(sp, delay2, call2));
+	}
 }
 
 void HudLayer::setBuffDisplay(const char *buffName, float buffStayTime)

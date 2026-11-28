@@ -44,6 +44,11 @@ CharacterBase::CharacterBase()
 	hasArmor = false;
 	battleCondiction = 0;
 	hearts = 0;
+	_deadNum = 0;
+	_flogNum = 0;
+	_killStreak = 0;
+	_multiKillCount = 0;
+	_lastKillTimeSec = -100.0;
 	isHurtingTower = false;
 	damageEffectCount = 0;
 
@@ -5091,6 +5096,10 @@ void CharacterBase::dead()
 	_isInvincible = false;
 	_isHealing = false;
 	_isRestoreScheduled = false;
+	_killStreak = 0;
+	_multiKillCount = 0;
+	_lastKillTimeSec = -100.0;
+	isHurtingTower = false;
 	_aiHealState = AIHealState::Normal;
 	_startPoint = Vec2(0, 0);
 	_markPoint = Vec2(0, 0);

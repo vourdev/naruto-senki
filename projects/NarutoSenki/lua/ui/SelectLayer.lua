@@ -178,7 +178,15 @@ function SelectLayer:init()
     startMenu:runAction(CCRepeatForever:create(transition.sequence({slide, slide:reverse()})))
     self:addChild(startMenu, 10)
 
-    if save.isBGM() then audio.playMusic(ns.music.SELECT_MUSIC, true) end
+    if save.isBGM() then
+        local bgm = ns.music.SELECT_MUSIC
+        if self.is1v1Mode and ns.music.SELECT_ONEVSONE_MUSIC then
+            bgm = ns.music.SELECT_ONEVSONE_MUSIC
+        elseif self.mode == GameMode.Clone and ns.music.SELECT_CLONE_MUSIC then
+            bgm = ns.music.SELECT_CLONE_MUSIC
+        end
+        audio.playMusic(bgm, true)
+    end
 end
 
 function SelectLayer:initCustomSelectMode()

@@ -85,6 +85,38 @@ function SelectButton:create(image)
     return button
 end
 
+local INTRO_FOLDER_ALIAS = {
+    NarutoKuramaLink = 'BijuuNaruto',
+    NarutoRikudou = 'RikudoNaruto',
+    ImmortalSasuke = 'Sasuke',
+    MadaraUchiha = 'Madara',
+    MinatoHokage = 'Minato',
+}
+
+local function resolveIntroSoundPath(charName)
+    if not charName or charName == '' then return nil end
+    local dirs = {charName}
+    local mapped = INTRO_FOLDER_ALIAS[charName]
+    if mapped then dirs[#dirs + 1] = mapped end
+
+    local candidates = {}
+    for _, folder in ipairs(dirs) do
+        for idx = 1, 4 do
+            local p = fmt('Audio/Intro/%s/%s%d.ogg', folder, folder, idx)
+            if tools.fileExists(p) then
+                candidates[#candidates + 1] = p
+            end
+        end
+        if #candidates > 0 then
+            return candidates[math.random(#candidates)]
+        end
+    end
+
+    local flat = fmt('Audio/Intro/%s.ogg', charName)
+    if tools.fileExists(flat) then return flat end
+    return nil
+end
+
 function SelectButton:click()
     if self._btnType ~= SelectButton.Type.Menu then
         log(string.format('[SelectButton] skill click: btnType=%s', tostring(self._btnType)))
@@ -118,8 +150,8 @@ function SelectButton:click()
             log('Click character ' .. self._charName)
 
             if save.isVoice() then
-                local introPath = fmt('Audio/Intro/%s.ogg', self._charName)
-                if tools.fileExists(introPath) then
+                local introPath = resolveIntroSoundPath(self._charName)
+                if introPath then
                     audio.playSound(introPath)
                 end
             end

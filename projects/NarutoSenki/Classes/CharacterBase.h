@@ -58,6 +58,9 @@ public:
 
 	uint32_t			_deadNum;
 	uint32_t			_flogNum;
+	uint32_t			_killStreak = 0;
+	uint32_t			_multiKillCount = 0;
+	double				_lastKillTimeSec = -100.0;
 	PROP_UInt(_killNum, KillNum);
 	PROP_UInt(_coin, Coin);
 
