@@ -42,7 +42,7 @@ HEROES = {
     "Kurenai": "one_form", "Kabuto": "one_form", "Anko": "one_form", "Ay": "one_form",
     "Mei": "one_form", "Onoki": "one_form", "YugitoEdo": "one_form", "Yagura": "one_form",
     "Toneri": "one_form", "HanJinchuriki": "one_form",
-    "ObitoZetsu": "one_form",
+    "ObitoRikudou": "two_form_base", "ObitoZetsu": "two_form_final",       # ObitoRikudou -> ObitoZetsu
     "Deidara": "one_form",
     "Itachi": "one_form",
     "NarutoHokage": "two_form_base", "NarutoBaryon": "two_form_final",   # NarutoHokage -> NarutoBaryon                  # kit replaced by Itachi ET (2026-11-27)                 # kit replaced by Deidara ET (2026-11-27)              # replaced ObitoUnmask/ObitoRikudou (2026-11-27)

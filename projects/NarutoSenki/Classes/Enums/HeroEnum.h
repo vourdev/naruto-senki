@@ -134,6 +134,7 @@ namespace HeroEnum
 	mk_const(Iruka);
 	mk_const(Darui);
 	mk_const(Ao);
+	mk_const(ObitoRikudou);
 	mk_const(ObitoZetsu);
 	mk_const(Mizuki);
 	mk_const(Aoba);

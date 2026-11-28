@@ -327,6 +327,12 @@ void LoadLayer::perloadCharIMG(const string &name)
 		toggleCharSheets(HeroEnum::Torune, false);
 		KTools::prepareFileOGG(HeroEnum::Torune);
 	}
+	else if (name == HeroEnum::ObitoRikudou)
+	{
+		// ObitoRikudou -> ObitoZetsu (setTransform at the end of skill05)
+		toggleCharSheets(HeroEnum::ObitoZetsu, false);
+		KTools::prepareFileOGG(HeroEnum::ObitoZetsu);
+	}
 }
 
 void LoadLayer::unloadCharIMG(CharacterBase *c)
@@ -471,6 +477,13 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		toggleCharSheets(HeroEnum::SageHashirama, true);
 		KTools::prepareFileOGG(HeroEnum::Hashirama, true);
 		KTools::prepareFileOGG(HeroEnum::SageHashirama, true);
+	}
+	else if (name == HeroEnum::ObitoRikudou || name == HeroEnum::ObitoZetsu)
+	{
+		toggleCharSheets(HeroEnum::ObitoRikudou, true);
+		toggleCharSheets(HeroEnum::ObitoZetsu, true);
+		KTools::prepareFileOGG(HeroEnum::ObitoRikudou, true);
+		KTools::prepareFileOGG(HeroEnum::ObitoZetsu, true);
 	}
 	else if (name == HeroEnum::Danzo || name == HeroEnum::DanzoAwakened)
 	{
