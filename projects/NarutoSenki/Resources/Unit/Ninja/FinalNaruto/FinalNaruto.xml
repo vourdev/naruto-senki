@@ -550,7 +550,34 @@
 		</frame>
 	</action>
 	<action name="skill06">
-		<frame />
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">140</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>FinalNaruto_NAttack_13</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_NAttack_14</f>
+			<e type="setDelay">-2</e>
+			<e type="setMove">16</e>
+			<e type="setSound">Audio/FinalNaruto/NAttack_04.ogg</e>
+			<f>FinalNaruto_NAttack_15</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/FinalNaruto/damage_o.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>FinalNaruto_NAttack_16</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_NAttack_17</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>FinalNaruto_NAttack_18</f>
+			<e type="setDelay">-2</e>
+			<f>FinalNaruto_NAttack_19</f>
+			<e type="setDelay">-2</e>
+		</frame>
 	</action>
 	<action name="skill07">
 		<frame />
