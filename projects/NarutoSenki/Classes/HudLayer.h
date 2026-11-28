@@ -38,6 +38,9 @@ struct ReportData
 	int char1Id = 0;
 	uint32_t num = 0;
 	uint32_t kills = 0;
+	int multiKill = 0;
+	int killStreak = 0;
+	bool isFirstBlood = false;
 
 	bool isDisplay = false;
 };
@@ -116,8 +119,10 @@ public:
 	void attackButtonRelease();
 	void pauseButtonClick(Ref *sender);
 	void gearButtonClick(Ref *sender);
-	void setReport(const string &slayer, const string &dead, uint32_t killNum);
+	void setReport(const string &slayer, const string &dead, uint32_t killNum, int multiKill = 0, int killStreak = 0);
 	void setReportCache();
+	void playKillAnnouncement(const ReportData &data);
+	bool _hasFirstBlood = false;
 	void setBuffDisplay(const char *buffName, float buffStayTime);
 	void clearSPCReport();
 	void clearBuffDisplay(Sprite *bs);

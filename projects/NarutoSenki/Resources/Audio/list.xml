@@ -1932,4 +1932,11 @@
 	<path src="NarutoHokage">Audio\NarutoHokage\Rush3.ogg</path>
 	<path src="NarutoHokage">Audio\NarutoHokage\Base_06.ogg</path>
 	<path src="NarutoHokage">Audio\NarutoHokage\Rush2.ogg</path>
+	<path src="Kankuro">Audio\Kankuro\Kankuro_nAttack.ogg</path>
+	<path src="Kankuro">Audio\Kankuro\Kankuro_skill1_sfx.ogg</path>
+	<path src="Kankuro">Audio\Kankuro\Kankuro_skill2_sfx.ogg</path>
+	<path src="Kankuro">Audio\Kankuro\Kankuro_skill3_sfx.ogg</path>
+	<path src="Kankuro">Audio\Kankuro\Kankuro_skill4_sfx.ogg</path>
+	<path src="Kankuro">Audio\Kankuro\Kankuro_skill5.ogg</path>
+	<path src="Kankuro">Audio\Kankuro\Kankuro_skill5_sfx.ogg</path>
 </file>

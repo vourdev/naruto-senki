@@ -140,8 +140,8 @@ void StartMenu::onEnter()
 	Layer::onEnter();
 	SimpleAudioEngine::sharedEngine()->stopBackgroundMusic(true);
 
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM"))
-		SimpleAudioEngine::sharedEngine()->playBackgroundMusic(MENU_MUSIC, true);
+	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM", true))
+		SimpleAudioEngine::sharedEngine()->playBackgroundMusic(LOBBY_MUSIC, true);
 }
 
 void StartMenu::onExit()

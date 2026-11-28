@@ -178,6 +178,8 @@ enum class UiSfx
 {
 	Click,
 	Hover,
+	ModeSelect,
+	SkillSelect,
 	Confirm,
 	Cancel,
 	PopupOpen,
@@ -190,15 +192,17 @@ static inline const char *uiSfxPath(UiSfx cue)
 {
 	switch (cue)
 	{
-	case UiSfx::Hover:      return "Audio/Menu/page_music.ogg";
-	case UiSfx::Confirm:    return "Audio/Menu/confirm.ogg";
+	case UiSfx::Hover:       return "Audio/Menu/page_music.ogg";
+	case UiSfx::ModeSelect:  return "Audio/Menu/select2.ogg";
+	case UiSfx::SkillSelect: return "Audio/Menu/select3.ogg";
+	case UiSfx::Confirm:     return "Audio/Menu/confirm.ogg";
 	case UiSfx::Cancel:
-	case UiSfx::PopupClose: return "Audio/Menu/cancel.ogg";
-	case UiSfx::PopupOpen:  return "Audio/Menu/notif_music.ogg";
-	case UiSfx::FormSwap:   return "Audio/Menu/chang_btn.ogg";
-	case UiSfx::Error:      return "Audio/Menu/failed_btn.ogg";
+	case UiSfx::PopupClose:  return "Audio/Menu/cancel.ogg";
+	case UiSfx::PopupOpen:   return "Audio/Menu/notif_music.ogg";
+	case UiSfx::FormSwap:    return "Audio/Menu/chang_btn.ogg";
+	case UiSfx::Error:       return "Audio/Menu/failed_btn.ogg";
 	case UiSfx::Click:
-	default:                return "Audio/Menu/select.ogg";
+	default:                 return "Audio/Menu/select.ogg";
 	}
 }
 

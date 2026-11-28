@@ -857,10 +857,10 @@ void GameLayer::setCKRLose(bool isCRK2)
 		_hudLayer->setCKRLose(isCRK2);
 }
 
-void GameLayer::setReport(const string &slayer, const string &dead, uint32_t killNum)
+void GameLayer::setReport(const string &slayer, const string &dead, uint32_t killNum, int multiKill, int killStreak)
 {
 	if (_hudLayer)
-		_hudLayer->setReport(slayer, dead, killNum);
+		_hudLayer->setReport(slayer, dead, killNum, multiKill, killStreak);
 }
 
 void GameLayer::resetStatusBar()
@@ -1347,21 +1347,26 @@ void GameLayer::checkBackgroundMusic(float dt)
 			else
 			{
 				int id = (mapId - 1) > 4 ? 4 : (mapId - 1);
+				int trackNum = 1 + id * 3;
 				if (_playNum == 0)
 				{
-					SimpleAudioEngine::sharedEngine()->playBackgroundMusic(format("Audio/Music/Battle{}.ogg", 2 + id * 3).c_str(), false);
+					trackNum = 2 + id * 3;
 					_playNum++;
 				}
 				else if (_playNum == 1)
 				{
-					SimpleAudioEngine::sharedEngine()->playBackgroundMusic(format("Audio/Music/Battle{}.ogg", 3 + id * 3).c_str(), false);
+					trackNum = 3 + id * 3;
 					_playNum++;
 				}
-				else if (_playNum == 2)
+				else
 				{
-					SimpleAudioEngine::sharedEngine()->playBackgroundMusic(format("Audio/Music/Battle{}.ogg", 1 + id * 3).c_str(), false);
+					trackNum = 1 + id * 3;
 					_playNum = 0;
 				}
+				auto track = format("Audio/Music/Battle{}.ogg", trackNum);
+				if (!FileUtils::sharedFileUtils()->isFileExist(track.c_str()))
+					track = BATTLE_MUSIC;
+				SimpleAudioEngine::sharedEngine()->playBackgroundMusic(track.c_str(), false);
 			}
 		}
 	}

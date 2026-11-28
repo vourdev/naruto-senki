@@ -24,11 +24,16 @@
 /* MUSIC FILES */
 #define _musicPerfix "Audio/Music/"
 #define INTRO_MUSIC _musicPerfix "intro_music.ogg"
+#define LOGO_MUSIC _musicPerfix "logo_music.ogg"
+#define LOBBY_MUSIC _musicPerfix "lobby_music.ogg"
 #define LOADING_MUSIC _musicPerfix "loading_music.ogg"
 #define SELECT_MUSIC _musicPerfix "select_music.ogg"
+#define SELECT_CLONE_MUSIC _musicPerfix "select_clone_music.ogg"
+#define SELECT_ONEVSONE_MUSIC _musicPerfix "select_onevsone_music.ogg"
 #define RANKING_MUSIC _musicPerfix "ranking_music.ogg"
 #define MENU_MUSIC _musicPerfix "menu_music.ogg"
 #define CREDITS_MUSIC _musicPerfix "credits_music.ogg"
+#define START_MUSIC _musicPerfix "start_music.ogg"
 #define BATTLE_MUSIC _musicPerfix "Battle1.ogg"
 
 namespace Audio

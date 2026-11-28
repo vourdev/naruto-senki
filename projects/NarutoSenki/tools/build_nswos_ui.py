@@ -169,9 +169,8 @@ USER_CARDS = {
     "online/card_join": BRANDING / "online_join_src.png",
 }
 
-# Game logo (火影战记), user-provided: raw_assets/branding/logo_title.png (transparent).
-# Falls back to the old BlackSoul logo. It is fitted into the box the NSWOS logo art occupies.
-LOGO_SOURCES = [BRANDING / "logo_title.png", RESOURCES / "logo.png"]
+# Official NSWOS logo ("NARUTO 疾風伝 War of Shinobi"), falling back to local title art.
+LOGO_SOURCES = [SL / "Logo" / "nswos.png", BRANDING / "logo_title.png", RESOURCES / "logo.png"]
 LOGO_BOX = (355.0, 161.0)  # NSWOS logo art at scale 0.40, in BlackSoul design units
 
 FONT_SRC = NL / "_raw_assets" / "Fonts"
@@ -200,13 +199,34 @@ def build_logo() -> float:
         im = im.crop(bbox)
     display_h = min(LOGO_BOX[1], LOGO_BOX[0] * im.height / im.width)
     ratio = min(1.0, display_h * DENSITY / im.height)
-    im = im.resize((round(im.width * ratio), round(im.height * ratio)), Image.Resampling.LANCZOS)
+    target_size = (round(im.width * ratio), round(im.height * ratio))
+    im = im.resize(target_size, Image.Resampling.LANCZOS)
     pad = 24
     canvas = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
     canvas.alpha_composite(im, (pad, pad))
     (OUT_DIR / "title").mkdir(parents=True, exist_ok=True)
     canvas.save(OUT_DIR / "title" / "logo.png", optimize=True)
-    canvas.filter(ImageFilter.GaussianBlur(6)).save(OUT_DIR / "title" / "logo_blur.png", optimize=True)
+
+    blur_src = src.parent / f"{src.stem}_blur{src.suffix}"
+    if blur_src.exists() and bbox:
+        blur_im = Image.open(blur_src).convert("RGBA")
+        # Include blur bleed around the sharp bbox so the glow does not clip.
+        bpad = 16
+        bx0 = max(0, bbox[0] - bpad)
+        by0 = max(0, bbox[1] - bpad)
+        bx1 = min(blur_im.width, bbox[2] + bpad)
+        by1 = min(blur_im.height, bbox[3] + bpad)
+        cropped = blur_im.crop((bx0, by0, bx1, by1))
+        cw, ch = round(cropped.width * ratio), round(cropped.height * ratio)
+        cropped = cropped.resize((cw, ch), Image.Resampling.LANCZOS)
+        blur_canvas = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+        ox = pad - round((bbox[0] - bx0) * ratio)
+        oy = pad - round((bbox[1] - by0) * ratio)
+        blur_canvas.alpha_composite(cropped, (max(0, ox), max(0, oy)))
+        blur_canvas.save(OUT_DIR / "title" / "logo_blur.png", optimize=True)
+    else:
+        canvas.filter(ImageFilter.GaussianBlur(6)).save(OUT_DIR / "title" / "logo_blur.png", optimize=True)
+
     print(f"[NSWOS_UI] logo from {src.relative_to(WORKSPACE)} -> {canvas.size}")
     # NSWOS draws its logo at scale 0.40 (bouncing to 0.43). Pick the ratio so that
     # nswos.scale('title/logo', 0.40) shows the logo art display_h units tall.

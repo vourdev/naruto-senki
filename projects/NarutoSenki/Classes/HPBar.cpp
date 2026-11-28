@@ -435,7 +435,27 @@ void HPBar::loseHP(float percent)
 			{
 				uint32_t realKillNum = currentSlayer->getKillNum() + 1;
 				currentSlayer->setKillNum(realKillNum);
-				getGameLayer()->setReport(currentSlayer->getName(), _delegate->getName(), currentSlayer->getKillNum());
+
+				int multiKill = 0;
+				int killStreak = 0;
+				if (_delegate->isPlayerOrCom() && _delegate->isNotGuardian() &&
+					currentSlayer->isPlayerOrCom() && currentSlayer->isNotGuardian())
+				{
+					struct cc_timeval now;
+					CCTime::gettimeofdayCocos2d(&now, nullptr);
+					const double nowSec = now.tv_sec + now.tv_usec / 1000000.0;
+					if ((nowSec - currentSlayer->_lastKillTimeSec) <= 14.0)
+						currentSlayer->_multiKillCount++;
+					else
+						currentSlayer->_multiKillCount = 1;
+					currentSlayer->_lastKillTimeSec = nowSec;
+					currentSlayer->_killStreak++;
+					multiKill = static_cast<int>(currentSlayer->_multiKillCount);
+					killStreak = static_cast<int>(currentSlayer->_killStreak);
+				}
+
+				getGameLayer()->setReport(currentSlayer->getName(), _delegate->getName(),
+										  currentSlayer->getKillNum(), multiKill, killStreak);
 
 				auto currentTeam = getGameLayer()->playerGroup;
 				if (currentTeam == currentSlayer->getGroup())

@@ -133,7 +133,9 @@ function GameScene:onFinish()
     local layer = self.introLayer
     local cx, cy = display.cx, display.cy
 
-    audio.playMusic(ns.music.INTRO_MUSIC, true)
+    if not save or not save.isBGM or save.isBGM() then
+        audio.playMusic(ns.music.LOGO_MUSIC or ns.music.INTRO_MUSIC, true)
+    end
 
     self:performWithDelay(function()
         -- the logo is the cheat button (7 taps), as on the old BlackSoul title

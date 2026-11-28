@@ -33,7 +33,8 @@ constexpr float kCardAspect = 328.0f / 496.0f;
 
 bool GameModeLayer::init()
 {
-	SimpleAudioEngine::sharedEngine()->playBackgroundMusic("Audio/Music/gamemode_music.ogg", true);
+	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM", true))
+		SimpleAudioEngine::sharedEngine()->playBackgroundMusic("Audio/Music/gamemode_music.ogg", true);
 
 	// NSWOS mode select (reference screenshots): 4 big cards per page, page arrows on both sides,
 	// leaf back button top-left, no title / caption.
@@ -151,7 +152,8 @@ void GameModeLayer::showSelection(GameMode mode)
 void GameModeLayer::backToMenu(Ref *sender)
 {
 	nswos::playUiSfx(nswos::UiSfx::Cancel);
-	SimpleAudioEngine::sharedEngine()->playBackgroundMusic(MENU_MUSIC, true);
+	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM", true))
+		SimpleAudioEngine::sharedEngine()->playBackgroundMusic(LOBBY_MUSIC, true);
 
 	auto menuScene = Scene::create();
 	auto menuLayer = StartMenu::create();
@@ -203,7 +205,7 @@ void GameModeLayer::selectMode(GameMode mode)
 	setSelect(mode);
 	showSelection(mode);
 
-	nswos::playUiSfx(nswos::UiSfx::Click);
+	nswos::playUiSfx(nswos::UiSfx::ModeSelect);
 }
 
 void GameModeLayer::enterMode(GameMode mode)

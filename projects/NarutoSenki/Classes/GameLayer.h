@@ -143,7 +143,7 @@ public:
 	void setHPLose(float percent);
 	void setCKRLose(bool isCRK2);
 
-	void setReport(const string &slayer, const string &dead, uint32_t killNum);
+	void setReport(const string &slayer, const string &dead, uint32_t killNum, int multiKill = 0, int killStreak = 0);
 	void clearDoubleClick();
 	void resetStatusBar();
 	void setCoin(const char *value);

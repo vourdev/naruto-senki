@@ -137,7 +137,7 @@ private:
 							if (!_cfg.inMatch)
 							{
 								if (next)
-									SimpleAudioEngine::sharedEngine()->playBackgroundMusic(MENU_MUSIC, true);
+									SimpleAudioEngine::sharedEngine()->playBackgroundMusic(LOBBY_MUSIC, true);
 								else
 									SimpleAudioEngine::sharedEngine()->stopBackgroundMusic();
 							}
