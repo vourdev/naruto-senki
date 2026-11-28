@@ -358,14 +358,20 @@ TEST(lobby_mode_rules)
 	CHECK_EQ(l.addPlayer("A", false), 1);
 	CHECK(l.setMode(0, 1));
 	CHECK_EQ(l.snapshot().mode, 0);
+	CHECK(l.setMode(6, 1)); // 2 players: 2v2 (Deathmatch) is allowed
+	CHECK_EQ(l.snapshot().mode, 6);
 	l.addPlayer("B", false);
-	CHECK_EQ(l.snapshot().mode, 1); // 3 players: 1v1 is no longer possible
+	CHECK_EQ(l.snapshot().mode, 6); // 3 players: 2v2 still allowed (max 4), 1v1 not allowed
 	CHECK(!l.setMode(0, 1));
 	CHECK(l.setMode(2, 5));
+	CHECK(l.setMode(6, 5));
 	CHECK(!l.setMode(7, 1));
 	CHECK(!l.setMode(1, 99));
 	l.addPlayer("C", false);
+	CHECK(l.setMode(6, 5)); // 4 players: 2v2 still allowed
 	l.addPlayer("D", false);
+	CHECK_EQ(l.snapshot().mode, 1); // 5 players: 2v2 falls back to Classic (3v3)
+	CHECK(!l.setMode(6, 5));
 	CHECK_EQ(l.addPlayer("E", false), 255);
 	const uint32_t rev = l.snapshot().rev;
 	l.removePlayer(2);

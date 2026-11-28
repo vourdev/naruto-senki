@@ -10,6 +10,8 @@ bool Lobby::modeAllowed(uint8_t mode, size_t players)
 	{
 	case ModeOneVsOne:
 		return players <= 2;
+	case ModeDeathmatch:
+		return players <= 4;
 	case ModeClassic:
 	case ModeFourVsFour:
 		return players <= kMaxPlayers;
