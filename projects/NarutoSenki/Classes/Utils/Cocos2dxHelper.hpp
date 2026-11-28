@@ -232,11 +232,12 @@ static inline void registerCustomHeroUISprites()
 	for (auto h : {"SageNaruto", "RikudoNaruto", "RockLee"})
 		for (int i = 1; i <= 5; ++i)
 			addSingleSprite(format("UI/{}_skill{}.png", h, i), format("{}_skill{}.png", h, i));
-	// stock heroes whose kit was replaced (Edo Tensei packages): their new skill icons override the
-	// UI.plist atlas frames (addSpriteFrame replaces an existing entry)
-	for (auto h : {"Deidara", "Itachi"})
+	// stock heroes whose kit or icons were replaced: loose UI/{h}_skill{i}.png override UI.plist frames
+	for (auto h : {"Deidara", "Itachi", "MinatoHokage"})
 		for (int i = 1; i <= 5; ++i)
 			addSingleSprite(format("UI/{}_skill{}.png", h, i), format("{}_skill{}.png", h, i));
+	for (int i : {2, 4, 5})
+		addSingleSprite(format("UI/Guy_skill{}.png", i), format("Guy_skill{}.png", i));
 	addSingleSprite("UI/SasukeImmortal_avatar.png", "SasukeImmortal_avatar.png");
 	addSingleSprite("Select/page_extra_off.png", "page_extra_off.png");
 	addSingleSprite("Select/page_extra_on.png", "page_extra_on.png");

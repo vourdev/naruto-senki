@@ -1153,6 +1153,26 @@ class Linter:
         self.lint_lua_api(report)
         self.lint_classes(report)
         self.lint_mon_classes(report)
+        self.lint_reachable_portraits(report)
+
+    def lint_reachable_portraits(self, report: Report):
+        """Every reachable unit must have NSWOS HUD head art and a valid HasSlain portrait."""
+        ui = self.ui_frames()
+        for u in sorted(reachable_units()):
+            head_rel = f"UI/NSWOS/hero/head/{u}.png"
+            if not self.loader.case.exists(head_rel) or png_size(self.res / head_rel) is None:
+                report.add(u, "ui-head-missing", "error", f"reachable unit missing {head_rel}")
+            slain_rel = f"UI/NSWOS/hero/slain/{u}.png"
+            has_slain = self.loader.case.exists(slain_rel) and png_size(self.res / slain_rel) is not None
+            has_frame = (
+                self.loader.case.exists(f"UI/{u}_avatar.png")
+                or self.loader.case.exists(f"Report/{u}_rp.png")
+                or norm_frame(f"{u}_avatar") in ui
+                or norm_frame(f"{u}_rp") in ui
+            )
+            if not (has_slain or has_frame):
+                report.add(u, "ui-slain-missing", "error",
+                           f"reachable unit missing HasSlain portrait ({slain_rel}, {u}_avatar.png, or {u}_rp.png)")
         for rel, line in online_hook_violations(PROJECT_ROOT):
             report.add("Online", "online-hook", "error",
                        f"{rel}:{line} references Online Battle code; only {sorted(ONLINE_HOOK_FILES)} may (isolation rule)")

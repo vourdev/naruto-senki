@@ -204,7 +204,10 @@ HEAD_SCALE = 1.5           # canvas px per avatar px
 
 # forms without any UI art of their own use the head of their base character
 FORM_BASE = {"SageNaruto": "Naruto", "RikudoNaruto": "Naruto", "SageJiraiya": "Jiraiya",
-             "RockLee": "Lee", "DanzoAwakened": "Danzo"}
+             "RockLee": "Lee", "DanzoAwakened": "Danzo", "HokageMinato": "MinatoHokage",
+             "SasukeImmortal": "ImmortalSasuke", "NarutoSage": "SageNaruto",
+             "NarutoRikudo": "RikudoNaruto", "JiraiyaSage": "SageJiraiya",
+             "SakonUkon": "Sakon&Ukon"}
 
 
 @lru_cache(maxsize=1)
@@ -245,10 +248,10 @@ def head_canvas(hero: str) -> Image.Image | None:
     else:
         half = bs_frame(f"{hero}_half", ("Select",))
         if half is None:
-            return None
+            return sprite_head_canvas(hero)
         face = locate_face(hero, half) if hero not in FORM_BASE else locate_face(FORM_BASE[hero], half)
         if face is None:
-            return None
+            return sprite_head_canvas(hero)
     k = HEAD_SCALE / face[2]
     art = half.resize((max(1, round(half.width * k)), max(1, round(half.height * k))), Image.Resampling.LANCZOS)
     canvas = Image.new("RGBA", HEAD_CANVAS, (0, 0, 0, 0))
@@ -266,14 +269,187 @@ def head_canvas(hero: str) -> Image.Image | None:
     return canvas
 
 
+def _sprite_head_crop(unit: str) -> Image.Image | None:
+    """Extract upper head/face crop from a unit's Idle sprite when no portrait exists."""
+    import import_lib
+    for fld in ("Ninja", "Kuchiyose", "Kugutsu"):
+        plist = PROJECT_ROOT / "Resources" / "Unit" / fld / unit / f"{unit}.plist"
+        if not plist.exists():
+            continue
+        try:
+            sh = import_lib.read_sheet(plist)
+        except Exception:
+            continue
+        k = next((x for x in sorted(sh) if "idle" in x.lower() and sh[x].img is not None), None)
+        if k is None:
+            k = next((x for x in sorted(sh) if sh[x].img is not None), None)
+        if k is not None:
+            img = sh[k].img.convert("RGBA")
+            w, h = img.size
+            if w > 0 and h > 0:
+                crop_h = max(12, min(h, round(max(w * 0.95, h * 0.34))))
+                return img.crop((0, 0, w, crop_h))
+    return None
+
+
+def sprite_head_canvas(unit: str) -> Image.Image | None:
+    """Build a 748x206 HUD head canvas from sprite or summon owner."""
+    import narsen_lint as L
+    head = _sprite_head_crop(unit)
+    if head is None:
+        if unit in FORM_BASE:
+            return head_canvas(FORM_BASE[unit])
+        if unit == "MG":
+            head = bs_frame("MG_avatar", ("UI",))
+        if head is None:
+            owners = L.extras_owner_map().get(unit, [])
+            for o in owners:
+                hc = head_canvas(o)
+                if hc is not None:
+                    return hc
+            return None
+    canvas = Image.new("RGBA", HEAD_CANVAS, (0, 0, 0, 0))
+    scale = min(132 / head.width, 132 / head.height)
+    rw, rh = max(1, round(head.width * scale)), max(1, round(head.height * scale))
+    rs = head.resize((rw, rh), Image.Resampling.NEAREST if head.width <= 36 else Image.Resampling.LANCZOS)
+    canvas.paste(rs, (round(HEAD_EYES[0] - rw * 0.5), round(HEAD_EYES[1] - rh * 0.5)), rs)
+    mask = Image.new("L", HEAD_CANVAS, 0)
+    px = mask.load()
+    for y in range(0, 182):
+        fy = 1.0 if y < 140 else max(0.0, 1 - (y - 140) / 42)
+        for x in range(30, 262):
+            fx = 1.0 if x < 222 else max(0.0, 1 - (x - 222) / 40)
+            px[x, y] = int(255 * fy * fx)
+    alpha = ImageChops.multiply(canvas.getchannel("A"), mask)
+    canvas.putalpha(alpha)
+    return canvas
+
+
 def battle_units() -> list[str]:
-    """Every unit that can be the player's hero in battle: roster + transform forms."""
+    """Every unit that can be the player's hero in battle: roster + transform forms + paths."""
     units = roster()
     src = (PROJECT_ROOT / "Classes" / "Data" / "CharacterRegistry.h").read_text(encoding="utf-8")
     for form in re.findall(r'return\s+(?:HeroEnum::|")([A-Za-z0-9&]+)', src):
         if form not in units:
             units.append(form)
+    for extra in ("AnimalPath", "AsuraPath", "NarakaPath"):
+        if extra not in units:
+            units.append(extra)
     return units
+
+
+def reachable_all_units() -> list[str]:
+    import narsen_lint as L
+    units = list(battle_units())
+    for u in sorted(L.reachable_units()):
+        if u not in units:
+            units.append(u)
+    return units
+
+
+SLAIN_ALIAS_MAP = {
+    "HokageMinato": "MinatoHokage",
+    "SasukeImmortal": "ImmortalSasuke",
+    "NarutoSage": "SageNaruto",
+    "NarutoRikudo": "RikudoNaruto",
+    "JiraiyaSage": "SageJiraiya",
+}
+
+
+def slain_portrait(hero: str) -> Image.Image | None:
+    """Centered 144x144 circular-ready HasSlain badge portrait (eyes ~42-44% from top)."""
+    import make_select_diamond as D
+    import narsen_lint as L
+
+    hero = SLAIN_ALIAS_MAP.get(hero, hero)
+    bg_col = (49, 50, 50, 255)
+    sz = 144
+    target_eyes = (72.0, 62.0)  # 62/144 = 43.1% from top (middle of 40-45% spec)
+
+    # Form/Edo-specific overrides matching exact in-battle appearance
+    special_specs = {
+        "Itachi": (WORKSPACE / "raw_assets" / "ninja_storm_connections_extracted" / "Sliced_Sprites" / "Unit" / "Record" / "ItachiEdo_full.png", 218.0, 66.0, 0.92),
+        "ETMadara": (PROJECT_ROOT / "Resources" / "Ougis" / "ETMadara_CutIn.png", 106.0, 86.0, 0.98),
+        "MG": (PROJECT_ROOT / "Resources" / "Ougis" / "MG_CutIn.png", 165.0, 138.0, 1.02),
+    }
+    if hero in special_specs:
+        sp_path, ex, ey, k = special_specs[hero]
+        if sp_path.exists():
+            src = Image.open(sp_path).convert("RGBA")
+            rw, rh = max(1, round(src.width * k)), max(1, round(src.height * k))
+            rs = src.resize((rw, rh), Image.Resampling.LANCZOS)
+            out = Image.new("RGBA", (sz, sz), bg_col)
+            out.paste(rs, (round(target_eyes[0] - ex * k), round(target_eyes[1] - ey * k)), rs)
+            return out
+
+    # 1. Calibrated m1 diamond eye annotations
+    d_faces = D.load_diamond_faces()
+    if hero in d_faces:
+        src = D.diamond_source(hero)
+        if src is not None:
+            ex, ey, s = d_faces[hero]
+            k = (sz / 176.0) * (DIAMOND_SCALE / s)
+            rw, rh = max(1, round(src.width * k)), max(1, round(src.height * k))
+            rs = src.resize((rw, rh), Image.Resampling.LANCZOS)
+            out = Image.new("RGBA", (sz, sz), bg_col)
+            out.paste(rs, (round(target_eyes[0] - ex * k), round(target_eyes[1] - ey * k)), rs)
+            return out
+
+    # 2. Official NSWOS SelectButton (centered face at 88,84): extract inner diamond free of bevel
+    sb_path = nswos_art(hero, "SelectButton")
+    if sb_path is not None:
+        sb = Image.open(sb_path).convert("RGBA")
+        # Crop (40, 44, 136, 140) -> 96x96 where y=84 is at (84-44)/96 = 41.7%
+        arr = sb.crop((40, 44, 136, 140))
+        # Mask out outer diamond frame corners (in original 176x176 coords, |x-88|+|y-88| >= 72)
+        px = arr.load()
+        for yy in range(96):
+            oy = yy + 44
+            for xx in range(96):
+                ox = xx + 40
+                if abs(ox - 88) + abs(oy - 88) >= 72:
+                    px[xx, yy] = bg_col
+        return arr.resize((sz, sz), Image.Resampling.LANCZOS)
+
+    # 3. User branding hero art with eye calibration
+    ures = user_hero_face(hero)
+    if ures is not None:
+        half, (ex, ey, s, _) = ures
+        k = (sz / 176.0) * (DIAMOND_SCALE / s)
+        rw, rh = max(1, round(half.width * k)), max(1, round(half.height * k))
+        rs = half.resize((rw, rh), Image.Resampling.LANCZOS)
+        out = Image.new("RGBA", (sz, sz), bg_col)
+        out.paste(rs, (round(target_eyes[0] - ex * k), round(target_eyes[1] - ey * k)), rs)
+        return out
+
+    # 4. Sprite head crop (Pain paths / summons) or summon owner
+    sc = _sprite_head_crop(hero)
+    if sc is not None:
+        out = Image.new("RGBA", (sz, sz), bg_col)
+        s = min(98 / sc.width, 98 / sc.height)
+        rw, rh = max(1, round(sc.width * s)), max(1, round(sc.height * s))
+        rs = sc.resize((rw, rh), Image.Resampling.NEAREST if sc.width <= 36 else Image.Resampling.LANCZOS)
+        out.paste(rs, ((sz - rw) // 2, round(sz * 0.45 - rh * 0.5)), rs)
+        return out
+
+    # 5. Legacy _avatar or summon owner fallback
+    av = bs_frame(f"{hero}_avatar", ("UI",)) or bs_frame(f"{hero}_rp", ("Report",))
+    if av is not None:
+        out = Image.new("RGBA", (sz, sz), bg_col)
+        s = max(sz / av.width, sz / av.height)
+        rw, rh = max(1, round(av.width * s)), max(1, round(av.height * s))
+        rs = av.resize((rw, rh), Image.Resampling.LANCZOS)
+        out.paste(rs, ((sz - rw) // 2, (sz - rh) // 2), rs)
+        return out
+
+    if hero in FORM_BASE:
+        return slain_portrait(FORM_BASE[hero])
+    owners = L.extras_owner_map().get(hero, [])
+    for o in owners:
+        op = slain_portrait(o)
+        if op is not None:
+            return op
+    return None
 
 
 def small_portrait(hero: str) -> Image.Image | None:
