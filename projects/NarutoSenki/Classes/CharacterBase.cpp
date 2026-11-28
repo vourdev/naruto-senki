@@ -11,13 +11,6 @@
 #include "Utils/Diagnostics.hpp"
 #include "Data/CharacterRegistry.h"
 
-// Gear05 takes 5 s off skills 1-3. The cooldowns are unsigned: a cd of 5 or less must not wrap
-// around into a skill that never comes back.
-static inline uint32_t gearReducedCD(uint32_t cd)
-{
-	return cd > 5 ? cd - 5 : 1;
-}
-
 CharacterBase::CharacterBase()
 {
 	_state = State::WALK;
@@ -2427,7 +2420,7 @@ void CharacterBase::setAttackBox(const string &effectType)
 			auto call = CallFunc::create(std::bind(&CharacterBase::disableShack, this));
 			f->runAction(newSequence(CCShake::create(0.05f, 12), call));
 		}
-		if (getGameLayer()->_isAttackButtonRelease && _state == State::NATTACK && !_isOnlySkillLocked && !_isAI)
+		if (getGameLayer()->_isAttackButtonRelease && _state == State::NATTACK && !_isOnlySkillLocked && !_isAI && canCancelNAttackOnRelease())
 		{
 			idle();
 			return;
