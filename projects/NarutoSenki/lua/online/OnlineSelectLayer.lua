@@ -1,0 +1,468 @@
+--
+-- Online Battle Character Select: reuses NSWOS diamond roster & preview style so every player
+-- picks their own hero and (when players < teamSize*2) the Host picks heroes for all COM slots.
+-- 30-second countdown; auto-assigns unpicked slots on timeout and launches LoadLayer on GoBattle.
+--
+OnlineSelectLayer = class('OnlineSelectLayer', function() return display.newLayer() end)
+
+local u = nswos.u
+
+function OnlineSelectLayer:ctor()
+    self._rev = -1
+    self._targetSlot = nil
+    self._cursorHero = nil
+    self._launching = false
+    self._transitionDone = false
+    self._elapsed = 0
+    if self.setNodeEventEnabled then
+        self:setNodeEventEnabled(true)
+    end
+    self.currentPage = 1
+    self.pageLayers = {}
+    self.pageButtons = {}
+
+    tools.addSprites('Record.plist', 'Record2.plist', 'Select.plist',
+                     'UI.plist', 'Report.plist', 'Ougis.plist', 'Ougis2.plist',
+                     'Map.plist', 'Gears.plist')
+    tools.registerCustomHeroUISprites()
+
+    OnlineUi.chrome(self, 'ONLINE SELECT', function()
+        online_backToOnlineMenu('You left the match setup.')
+    end)
+
+    -- 30s countdown badge top-right
+    self._timerLbl = OnlineUi.label('30s', nswos.TYPE.heading, nswos.COLORS.gold)
+    self._timerLbl:setAnchorPoint(1, 0.5)
+    self._timerLbl:setPosition(display.width - u(22), display.height - u(18))
+    self:addChild(self._timerLbl, 10)
+
+    -- Target-slot banner under header (guides host COM selection vs own pick)
+    local targetBg = OnlineUi.panel('record/tip_bg', u(310), u(18))
+    targetBg:setPosition(display.cx, display.height - u(52))
+    self:addChild(targetBg, 4)
+    self._targetNote = OnlineUi.label('Picking your hero...', nswos.TYPE.caption, nswos.COLORS.gold)
+    self._targetNote:setPosition(display.cx, display.height - u(52))
+    self:addChild(self._targetNote, 5)
+
+    -- Left 1P preview container + Right Konoha/Akatsuki 2-team live assignment list
+    local leftX, rightX = NswosSelect.sideCenters()
+    self._leftX, self._rightX = leftX, rightX
+    self._previewHolder = display.newNode()
+    self:addChild(self._previewHolder, 2)
+    self._heroName = nil
+
+    -- Right-side live team list (up to 10 slots split Konoha top, Akatsuki bottom)
+    local listTitle = OnlineUi.label('LINEUP', nswos.TYPE.caption, nswos.COLORS.gold)
+    listTitle:setPosition(rightX, u(256))
+    self:addChild(listTitle, 6)
+
+    self._slotRows = {}
+    self._slotMenuItems = {}
+    local function makeSlotPlate(key)
+        local n = display.newNode()
+        n:setContentSize(CCSize(u(132), u(15)))
+        local sp = OnlineUi.panel(key, u(132), u(15))
+        sp:setPosition(u(66), u(7.5))
+        n:addChild(sp)
+        return n
+    end
+    local rowMenuItems = {}
+    for i = 1, 10 do
+        local y = u(240) - (i - 1) * u(16.5)
+        local item = CCMenuItemSprite:create(
+            makeSlotPlate('record/stat_bg'),
+            makeSlotPlate('buttons/secondary')
+        )
+        local rowIdx = i
+        item:registerScriptTapHandler(function() self:onSlotRowClicked(rowIdx) end)
+        item:setPosition(rightX, y)
+        rowMenuItems[#rowMenuItems + 1] = item
+        self._slotMenuItems[i] = item
+
+        local lbl = OnlineUi.label('', nswos.TYPE.caption * 0.78, nswos.COLORS.text)
+        lbl:setAnchorPoint(0, 0.5)
+        lbl:setPosition(rightX - u(60), y)
+        self:addChild(lbl, 7)
+
+        local st = OnlineUi.label('', nswos.TYPE.caption * 0.72, nswos.COLORS.muted)
+        st:setAnchorPoint(1, 0.5)
+        st:setPosition(rightX + u(60), y)
+        self:addChild(st, 7)
+
+        self._slotRows[i] = {lbl = lbl, st = st, item = item}
+    end
+    local slotMenu = ui.newMenu(rowMenuItems)
+    slotMenu:setPosition(0, 0)
+    self:addChild(slotMenu, 5)
+
+    -- Center 7x3 paged diamond hero grid (exact NSWOS dimensions)
+    local charactersList = {}
+    for _, name in ipairs(ns.CharactersLayout) do
+        if name ~= SelectButton.Char_None then charactersList[#charactersList + 1] = name end
+    end
+    local perPage = 21
+    self.pageNum = math.max(1, math.ceil(#charactersList / perPage))
+    local cellW, pitch = NswosSelect.cell()
+    local function colX(col) return display.cx + (col - 3) * pitch end
+    local row0Y = u(196)
+    local gridLeft, gridRight = colX(0) - cellW / 2, colX(6) + cellW / 2
+    local gridTop, gridBottom = row0Y + cellW / 2 + 6, row0Y - 2 * pitch - cellW / 2 - 6
+    local gridWidth = gridRight - gridLeft
+    self.pageSpacing = gridWidth + 60
+    self._gridRect = {x = gridLeft - u(18), y = gridBottom - u(8), w = gridWidth + u(36), h = gridTop - gridBottom + u(16)}
+
+    local clipper = CCClippingNode:create()
+    local stencil = CCLayerColor:create(ccc4(255, 255, 255, 255), gridWidth + 2 * pitch, self._gridRect.h)
+    stencil:setPosition(gridLeft - pitch, self._gridRect.y)
+    clipper:setStencil(stencil)
+    self:addChild(clipper, 5)
+    self._pageStrip = CCNode:create()
+    clipper:addChild(self._pageStrip)
+
+    for i = 1, self.pageNum do
+        local pageLayer = TouchGroup:create()
+        pageLayer:setPosition((i - 1) * self.pageSpacing, 0)
+        self._pageStrip:addChild(pageLayer)
+        table.insert(self.pageLayers, pageLayer)
+    end
+
+    self._cardButtons = {}
+    for i = 1, #charactersList do
+        local charName = charactersList[i]
+        local idx = i - 1
+        local col = idx % 7
+        local row = toint((idx % perPage) / 7)
+        local page = toint(idx / perPage) + 1
+
+        local btn = NswosSelect.createButton(charName)
+        btn._charName = charName
+        btn._page = page
+        btn._clickTime = 0
+        btn:setPosition(CCPoint(colX(col), row0Y - pitch * row))
+        btn:addTouchEventListener(function(_, evType)
+            if evType == TOUCH_EVENT_ENDED then
+                self:onCardTapped(btn)
+            end
+        end)
+        self.pageLayers[page]:addWidget(btn)
+        self._cardButtons[#self._cardButtons + 1] = btn
+    end
+
+    local arrowOffset = 3 * pitch + cellW / 2 + u(18)
+    local arrowY = row0Y - pitch
+    local arrowL = nswos.imageItem('select/arrow_l', 0.068, function()
+        nswos.playUiSfx('page')
+        local t = self.currentPage - 1
+        if t < 1 then t = self.pageNum end
+        self:showPage(t, true)
+    end)
+    local arrowR = nswos.imageItem('select/arrow_r', 0.068, function()
+        nswos.playUiSfx('page')
+        local t = self.currentPage + 1
+        if t > self.pageNum then t = 1 end
+        self:showPage(t, true)
+    end)
+    local arrows = ui.newMenu({arrowL, arrowR})
+    arrowL:setPosition(display.cx - arrowOffset, arrowY)
+    arrowR:setPosition(display.cx + arrowOffset, arrowY)
+    arrows:setPosition(0, 0)
+    self:addChild(arrows, 10)
+
+    self._cursor = nswos.sprite('select/1p_select', 0.312)
+    self._cursor:setVisible(false)
+    self.pageLayers[1]:addChild(self._cursor, 500)
+
+    self:showPage(1, false)
+
+    -- Bottom action buttons: PICK CARD + READY (plus AUTO COM shortcut when host has empty COM slots)
+    self._pickBtn = OnlineUi.button('PICK HERO', 112, function()
+        if self._cursorHero then self:assignHero(self._cursorHero) end
+    end, 'secondary', 26)
+    self._readyBtn = OnlineUi.button('', 120, function() self:onReadyClick() end, 'primary', 26)
+    local rbSz = self._readyBtn:getContentSize()
+    self._readyLbl = OnlineUi.label('READY', nswos.TYPE.button * 0.92, ccc3(252, 246, 232))
+    self._readyLbl:setPosition(rbSz.width * 0.5, rbSz.height * 0.5 + 0.5)
+    self._readyBtn:addChild(self._readyLbl, 5)
+    self._autoComBtn = OnlineUi.button('AUTO COM', 96, function() self:onAutoComClick() end, 'secondary', 26)
+    local actions = ui.newMenu({self._pickBtn, self._readyBtn, self._autoComBtn})
+    actions:alignItemsHorizontallyWithPadding(u(12))
+    actions:setPosition(display.cx, u(24))
+    self:addChild(actions, 10)
+
+    local defaultHero = charactersList[1]
+    if defaultHero then self:previewHero(defaultHero) end
+
+    self:refresh()
+    self:scheduleUpdateWithPriorityLua(function(dt) self:poll(dt) end, 0)
+end
+
+function OnlineSelectLayer:onEnterTransitionFinish()
+    self._transitionDone = true
+end
+
+function OnlineSelectLayer:onExit()
+    self:unscheduleUpdate()
+end
+
+function OnlineSelectLayer:showPage(index, animated)
+    index = math.max(1, math.min(self.pageNum, index))
+    self.currentPage = index
+    for i, layer in ipairs(self.pageLayers) do
+        layer:setVisible(i == index or animated)
+        layer:setTouchEnabled(i == index)
+    end
+    local target = CCPoint(-(index - 1) * self.pageSpacing, 0)
+    self._pageStrip:stopAllActions()
+    if not animated then
+        self._pageStrip:setPosition(target)
+        for i, layer in ipairs(self.pageLayers) do layer:setVisible(i == index) end
+        return
+    end
+    self._pageStrip:runAction(transition.sequence({
+        CCEaseSineOut:create(CCMoveTo:create(0.22, target)),
+        CCCallFunc:create(function()
+            for i, layer in ipairs(self.pageLayers) do layer:setVisible(i == self.currentPage) end
+        end)
+    }))
+end
+
+function OnlineSelectLayer:previewHero(hero)
+    self._cursorHero = hero
+    self._previewHolder:removeAllChildrenWithCleanup(true)
+    local key = 'hero/half/' .. tostring(hero)
+    local sp
+    if NswosAssets.ratio[key] then
+        sp = nswos.sprite(key, 0.34)
+        sp:setAnchorPoint(0.5, 0)
+        sp:setPosition(self._leftX, -u(18))
+    elseif display.newSpriteFrame(hero .. '_half.png') then
+        sp = display.newSprite('#' .. hero .. '_half.png')
+        sp:setAnchorPoint(0.5, 0)
+        sp:setScale(math.min(1.2, 230 / math.max(1, sp:getContentSize().height)))
+        sp:setPosition(self._leftX, 0)
+    end
+    if sp then self._previewHolder:addChild(sp) end
+
+    local _, latin = HeroDisplayConfig.resolve(hero)
+    latin = (latin or tostring(hero)):lower():gsub("(%a)([%w']*)", function(a, b) return a:upper() .. b end)
+    local lbl = CCLabelBMFont:create(latin:gsub(' ', '\n', 1), 'Fonts/nswos_heroname.fnt', 600, 1)
+    lbl:setPosition(self._leftX, u(72))
+    local base = 0.27 * nswos.K
+    local w = lbl:getContentSize().width * base
+    if w > 110 then base = base * 110 / w end
+    lbl:setScale(base)
+    self._previewHolder:addChild(lbl, 6)
+end
+
+function OnlineSelectLayer:onCardTapped(btn)
+    local charName = btn._charName
+    for _, b in ipairs(self._cardButtons) do
+        if b ~= btn then b._clickTime = 0 end
+    end
+    btn._clickTime = (btn._clickTime or 0) + 1
+    self._cursor:setVisible(true)
+    if self._cursor:getParent() ~= self.pageLayers[btn._page] then
+        self._cursor:retain()
+        self._cursor:removeFromParentAndCleanup(false)
+        self.pageLayers[btn._page]:addChild(self._cursor, 500)
+        self._cursor:release()
+    end
+    self._cursor:setPosition(btn:getPositionX(), btn:getPositionY())
+    self:previewHero(charName)
+    nswos.playUiSfx('click')
+
+    if btn._clickTime >= 2 then
+        btn._clickTime = 0
+        self:assignHero(charName)
+    end
+end
+
+function OnlineSelectLayer:onSlotRowClicked(rowIdx)
+    local ss = online.selectState()
+    if not ss then return end
+    local slot = ss.slots[rowIdx]
+    if not slot then return end
+    if ss.isHost and (slot.isMine or slot.isCom) then
+        self._targetSlot = slot.slot
+        nswos.playUiSfx('click')
+        self:refresh(true)
+    end
+end
+
+function OnlineSelectLayer:assignHero(charName)
+    local ss = online.selectState()
+    if not ss then return end
+    local target = self._targetSlot
+    if target == nil then
+        for _, s in ipairs(ss.slots) do
+            if s.isMine then target = s.slot break end
+        end
+    end
+    if target == nil then return end
+    if online.pickHero(target, charName) then
+        nswos.playUiSfx('confirm')
+        self._targetSlot = nil -- auto-advance to next unpicked slot on next refresh
+    else
+        nswos.playUiSfx('error')
+    end
+end
+
+function OnlineSelectLayer:onReadyClick()
+    local ss = online.selectState()
+    if not ss then return end
+    local mine
+    for _, s in ipairs(ss.slots) do
+        if s.isMine then mine = s break end
+    end
+    if not mine or mine.hero == '' then
+        nswos.playUiSfx('error')
+        self._targetNote:setString('Pick your own hero first!')
+        return
+    end
+    if ss.isHost then
+        -- Warn host if any COM slot is still empty
+        for _, s in ipairs(ss.slots) do
+            if s.isCom and s.hero == '' then
+                nswos.playUiSfx('error')
+                self._targetSlot = s.slot
+                self._targetNote:setString('Pick a hero for ' .. s.name .. ' (or tap AUTO COM)')
+                self:refresh(true)
+                return
+            end
+        end
+    end
+    nswos.playUiSfx('confirm')
+    online.setReady(not mine.ready)
+end
+
+function OnlineSelectLayer:onAutoComClick()
+    local ss = online.selectState()
+    if not ss or not ss.isHost then return end
+    local used = {}
+    for _, s in ipairs(ss.slots) do
+        if s.hero ~= '' then used[s.hero] = true end
+    end
+    local pool = {}
+    for _, name in ipairs(ns.CharactersLayout) do
+        if name ~= SelectButton.Char_None and not used[name] then
+            pool[#pool + 1] = name
+        end
+    end
+    local idx = 1
+    for _, s in ipairs(ss.slots) do
+        if s.isCom and s.hero == '' and idx <= #pool then
+            online.pickHero(s.slot, pool[idx])
+            idx = idx + 1
+        end
+    end
+    nswos.playUiSfx('click')
+end
+
+function OnlineSelectLayer:refresh(force)
+    local ss = online.selectState()
+    if not ss then return end
+    local rem = math.max(0, math.ceil(ss.remaining or 0))
+    self._timerLbl:setString(string.format('%ds', rem))
+    self._timerLbl:setColor(rem <= 5 and ccc3(255, 110, 90) or nswos.COLORS.gold)
+
+    if not force and ss.rev == self._rev then return end
+    self._rev = ss.rev
+
+    -- Determine default target slot (own unpicked slot first; for host then next unpicked COM slot)
+    if self._targetSlot == nil then
+        for _, s in ipairs(ss.slots) do
+            if s.isMine and s.hero == '' then self._targetSlot = s.slot break end
+        end
+        if self._targetSlot == nil and ss.isHost then
+            for _, s in ipairs(ss.slots) do
+                if s.isCom and s.hero == '' then self._targetSlot = s.slot break end
+            end
+        end
+        if self._targetSlot == nil then
+            for _, s in ipairs(ss.slots) do
+                if s.isMine then self._targetSlot = s.slot break end
+            end
+        end
+    end
+
+    local used = {}
+    local mine
+    local hasEmptyCom = false
+    for i = 1, 10 do
+        local row = self._slotRows[i]
+        local slot = ss.slots[i]
+        if slot then
+            row.item:setVisible(true)
+            row.lbl:setVisible(true)
+            row.st:setVisible(true)
+            if slot.hero ~= '' then used[slot.hero] = true end
+            if slot.isMine then mine = slot end
+            if slot.isCom and slot.hero == '' then hasEmptyCom = true end
+
+            local side = (slot.group == 0) and 'K' or 'A'
+            local who = slot.isMine and 'YOU' or (slot.isCom and slot.name or slot.name)
+            if #who > 7 then who = string.sub(who, 1, 7) end
+            row.lbl:setString(string.format('[%s] %s', side, who))
+            row.lbl:setColor(slot.group == 0 and ccc3(120, 220, 150) or ccc3(255, 130, 115))
+
+            local htxt = (slot.hero ~= '') and slot.hero or '---'
+            if #htxt > 10 then htxt = string.sub(htxt, 1, 9) .. '.' end
+            if slot.ready and slot.hero ~= '' then htxt = htxt .. ' [R]' end
+            row.st:setString(htxt)
+            row.st:setColor((slot.slot == self._targetSlot) and nswos.COLORS.gold or ccc3(235, 230, 220))
+            row.item:setColor((slot.slot == self._targetSlot) and ccc3(255, 215, 120) or ccc3(255, 255, 255))
+        else
+            row.item:setVisible(false)
+            row.lbl:setVisible(false)
+            row.st:setVisible(false)
+        end
+    end
+
+    for _, b in ipairs(self._cardButtons) do
+        local taken = used[b._charName] == true
+        b:setColor(taken and ccc3(110, 110, 110) or ccc3(255, 255, 255))
+        b:setOpacity(taken and 160 or 255)
+    end
+
+    self._autoComBtn:setVisible(ss.isHost and hasEmptyCom)
+    if mine and self._readyLbl then
+        self._readyLbl:setString(mine.ready and 'UNREADY' or 'READY')
+    end
+    for _, s in ipairs(ss.slots) do
+        if s.slot == self._targetSlot then
+            if s.isCom then
+                self._targetNote:setString('HOST PICK COM: ' .. s.name)
+            elseif s.isMine then
+                self._targetNote:setString(s.hero == '' and 'Pick YOUR hero (double-tap card)' or 'Tap READY when set (or pick COM slots)')
+            end
+            break
+        end
+    end
+end
+
+function OnlineSelectLayer:poll(dt)
+    self._elapsed = (self._elapsed or 0) + (dt or 0.016)
+    self:refresh(false)
+    if self._launching or (not self._transitionDone and self._elapsed < 1.50) or (online.isTransitioning and online.isTransitioning()) then return end
+    for _, ev in ipairs(online.poll()) do
+        if ev.type == 'hostLost' then
+            online_backToOnlineMenu('Connection to the room was lost.')
+            return
+        elseif ev.type == 'goBattle' then
+            self._launching = true
+            self:unscheduleUpdate()
+            online.launchBattle()
+            return
+        end
+    end
+    if online.hasGoBattle() then
+        self._launching = true
+        self:unscheduleUpdate()
+        online.launchBattle()
+        return
+    end
+    if not online.active() then
+        online_backToOnlineMenu('Connection to the room was lost.')
+        return
+    end
+end

@@ -4,6 +4,7 @@
 #include "Online/Proto/Messages.h"
 
 #include <cstdint>
+#include <deque>
 #include <map>
 #include <vector>
 
@@ -32,9 +33,17 @@ public:
 	bool failed() const { return _failed; }
 	size_t pendingCount() const { return _pending.size(); }
 
+	// Advances sequence counters to `seq` (1..65535); used by wrap-around unit tests.
+	void seedSeqForTest(uint16_t nextSend, uint16_t expectedRecv)
+	{
+		_nextSeq = nextSend == 0 ? 1 : nextSend;
+		_expected = expectedRecv == 0 ? 1 : expectedRecv;
+	}
+
 private:
 	struct Pending
 	{
+		uint16_t seq = 0;
 		MsgType type;
 		std::vector<uint8_t> payload;
 		double lastSent = -1;
@@ -46,7 +55,7 @@ private:
 	void applyAcks(uint16_t ack, uint32_t bits);
 
 	uint16_t _nextSeq = 1;
-	std::map<uint16_t, Pending> _pending; // by seq (wrap handled by the window)
+	std::deque<Pending> _pending; // FIFO send order (wrap-safe across 65535 -> 1)
 
 	bool _haveRemote = false;
 	uint16_t _remoteAck = 0;
@@ -54,7 +63,8 @@ private:
 	bool _ackOwed = false;
 
 	uint16_t _expected = 1;
-	std::map<uint16_t, Delivered> _held; // out-of-order reliable messages
+	uint64_t _expectedUnwrapped = 1;
+	std::map<uint64_t, Delivered> _held; // out-of-order reliable messages by unwrapped seq
 
 	bool _failed = false;
 };

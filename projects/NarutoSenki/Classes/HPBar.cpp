@@ -78,17 +78,36 @@ void HPBar::changeBar(const char *szImage)
 
 void HPBar::loseHP(float percent)
 {
+	const bool isOnline = getGameLayer() && getGameLayer()->isOnlineGame();
+	const bool isOnlineHost = isOnline && getGameLayer()->isOnlineHost();
+	if (isOnline && !isOnlineHost)
+	{
+		const float clamped = percent < 0.0f ? 0.0f : (percent > 1.0f ? 1.0f : percent);
+		hpBar->runAction(ScaleTo::create(0.15f, clamped, 1));
+		if (_delegate && _delegate->isPlayer() && getGameLayer())
+			getGameLayer()->setHPLose(clamped);
+		return;
+	}
+
 	if (auto layer = getGameLayer())
 	{
 		const bool isCenterTower = (_delegate->getName() == TowerEnum::KonohaCenter ||
 									_delegate->getName() == TowerEnum::AkatsukiCenter);
-		if (isCenterTower && !layer->isOnlineGame())
+		if (isCenterTower)
 		{
 			const Group towerGroup = _delegate->getGroup();
 			const bool isEnemySide = (towerGroup != layer->playerGroup);
-			const bool guardianEnabled = isEnemySide
-											 ? nswos::options::isEnemyGuardianEnabled()
-											 : nswos::options::isTeamGuardianEnabled();
+			bool guardianEnabled = false;
+			if (isOnlineHost)
+			{
+				guardianEnabled = layer->isOnlineGuardianEnabled(towerGroup);
+			}
+			else
+			{
+				guardianEnabled = isEnemySide
+									  ? nswos::options::isEnemyGuardianEnabled()
+									  : nswos::options::isTeamGuardianEnabled();
+			}
 			if (guardianEnabled && !layer->hasSpawnedGuardian(towerGroup) && percent <= 0.8f)
 			{
 				layer->initGard(towerGroup);
@@ -211,6 +230,8 @@ void HPBar::loseHP(float percent)
 			if ((currentSlayer->isNotFlog()))
 			{
 				getGameLayer()->setReport(currentSlayer->getName(), kRoleTower, currentSlayer->getKillNum());
+				if (isOnlineHost)
+					getGameLayer()->notifyOnlineTowerDestroyed(_delegate->getCharId(), currentSlayer->getName());
 
 				if (currentSlayer->getLV() != 6)
 				{
@@ -456,6 +477,8 @@ void HPBar::loseHP(float percent)
 
 				getGameLayer()->setReport(currentSlayer->getName(), _delegate->getName(),
 										  currentSlayer->getKillNum(), multiKill, killStreak);
+				if (isOnlineHost)
+					getGameLayer()->notifyOnlineKillReport(currentSlayer, _delegate, multiKill, killStreak);
 
 				auto currentTeam = getGameLayer()->playerGroup;
 				if (currentTeam == currentSlayer->getGroup())

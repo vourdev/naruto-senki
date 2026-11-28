@@ -6,18 +6,8 @@ namespace online
 {
 bool Lobby::modeAllowed(uint8_t mode, size_t players)
 {
-	switch (mode)
-	{
-	case ModeOneVsOne:
-		return players <= 2;
-	case ModeDeathmatch:
-		return players <= 4;
-	case ModeClassic:
-	case ModeFourVsFour:
-		return players <= kMaxPlayers;
-	default:
-		return false;
-	}
+	const uint8_t ts = teamSizeForOnlineMode(mode);
+	return ts > 0 && players <= size_t(ts) * 2;
 }
 
 uint8_t Lobby::addPlayer(const std::string &name, bool isHost)
@@ -37,6 +27,7 @@ uint8_t Lobby::addPlayer(const std::string &name, bool isHost)
 	slot.playerId = id;
 	slot.name = name.substr(0, 12);
 	slot.isHost = isHost;
+	slot.connected = true;
 	_state.slots.push_back(slot);
 	std::sort(_state.slots.begin(), _state.slots.end(),
 			  [](const LobbySlot &a, const LobbySlot &b) { return a.playerId < b.playerId; });
@@ -71,9 +62,52 @@ bool Lobby::setMode(uint8_t mode, uint8_t mapId)
 	return true;
 }
 
+void Lobby::setSlotConnected(uint8_t id, bool connected)
+{
+	for (auto &s : _state.slots)
+	{
+		if (s.playerId == id && s.connected != connected)
+		{
+			s.connected = connected;
+			touch();
+			break;
+		}
+	}
+}
+
+void Lobby::updateSlotName(uint8_t id, const std::string &name)
+{
+	const std::string clean = name.substr(0, 12);
+	for (auto &s : _state.slots)
+	{
+		if (s.playerId == id)
+		{
+			if (s.name != clean || !s.connected)
+			{
+				s.name = clean;
+				s.connected = true;
+				touch();
+			}
+			break;
+		}
+	}
+}
+
 void Lobby::onPlayerCountChanged()
 {
-	if (!modeAllowed(_state.mode, _state.slots.size()))
-		_state.mode = ModeClassic;
+	if (modeAllowed(_state.mode, _state.slots.size()))
+		return;
+	static constexpr uint8_t kAscendingModes[] = {
+		ModeOneVsOne, ModeDeathmatch, ModeClassic, ModeFourVsFour, ModeFiveVsFive,
+	};
+	for (uint8_t candidate : kAscendingModes)
+	{
+		if (modeAllowed(candidate, _state.slots.size()))
+		{
+			_state.mode = candidate;
+			return;
+		}
+	}
+	_state.mode = ModeFiveVsFive;
 }
 } // namespace online

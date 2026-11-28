@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent.parent
-CORE_DIRS = ("Core", "Proto", "Net", "Session")
+CORE_DIRS = ("Core", "Proto", "Net", "Session", "Battle")
 
 
 @unittest.skipUnless(shutil.which("clang++"), "clang++ not installed")

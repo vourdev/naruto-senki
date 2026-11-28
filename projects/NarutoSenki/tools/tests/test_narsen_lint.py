@@ -318,12 +318,12 @@ class OnlineHookTest(unittest.TestCase):
 
     def test_online_hook_rejects_unlisted_file(self):
         root = self._tree({
-            "Classes/GameLayer.cpp": "void f() { if (online::active()) {} }\n",
+            "Classes/CharacterBase.cpp": "void f() { if (online::active()) {} }\n",
             "lua/ui/SelectLayer.lua": "local ev = online.poll()\n",
-            "Classes/HudLayer.cpp": '#include "Online/OnlineService.h"\n',
+            "Classes/GearLayer.cpp": '#include "Online/OnlineService.h"\n',
         })
         hits = {rel for rel, _ in L.online_hook_violations(root)}
-        self.assertEqual(hits, {"Classes/GameLayer.cpp", "lua/ui/SelectLayer.lua", "Classes/HudLayer.cpp"})
+        self.assertEqual(hits, {"Classes/CharacterBase.cpp", "lua/ui/SelectLayer.lua", "Classes/GearLayer.cpp"})
 
     def test_online_hook_allows_listed_files(self):
         root = self._tree({
@@ -332,7 +332,7 @@ class OnlineHookTest(unittest.TestCase):
             "lua/ui/init.lua": "require 'online.OnlineMenu'\n",
             "Classes/Online/OnlineService.cpp": "online::log(\"x\");\n",
             "lua/online/RoomLayer.lua": "online.poll()\n",
-            "Classes/GameLayer.cpp": "// offline code mentioning onlineMode is fine\nint onlineMode = 0;\n",
+            "Classes/CharacterBase.cpp": "// offline code mentioning onlineMode is fine\nint onlineMode = 0;\n",
         })
         self.assertEqual(L.online_hook_violations(root), [])
 

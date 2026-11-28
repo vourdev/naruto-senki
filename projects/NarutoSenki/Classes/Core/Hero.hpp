@@ -567,14 +567,21 @@ public:
 		}
 		else if (isNotGuardian())
 		{
-			if (rebornLabelTime == 3)
+			if (!isOnlineClientPuppet())
 			{
-				scheduleOnce(schedule_selector(Hero::reborn), 3.0f);
+				if (rebornLabelTime == 3)
+				{
+					scheduleOnce(schedule_selector(Hero::reborn), 3.0f);
+				}
+				else
+				{
+					rebornLabelTime = getRebornTime();
+					scheduleOnce(schedule_selector(Hero::reborn), getRebornTime());
+				}
 			}
-			else
+			else if (rebornLabelTime != 3)
 			{
 				rebornLabelTime = getRebornTime();
-				scheduleOnce(schedule_selector(Hero::reborn), getRebornTime());
 			}
 			if (!rebornSprite)
 			{
@@ -598,6 +605,11 @@ public:
 
 	void doAI()
 	{
+		if (isRemotePlayer() || isOnlineClientPuppet())
+		{
+			_isAI = false;
+			return;
+		}
 		if (isCom() && isDummyAIDisabled())
 		{
 			_isAI = false;
@@ -702,10 +714,21 @@ protected:
 		CCLOG("[Ref Check] %s has %d references", getName().c_str(), retainCount());
 	}
 
+public:
+	void syncOnlineRebornSeconds(int sec)
+	{
+		rebornLabelTime = sec;
+		if (rebornLabel)
+			rebornLabel->setString(to_cstr(rebornLabelTime));
+	}
+
+protected:
 	void countDown(float dt)
 	{
-		rebornLabelTime -= 1;
-		rebornLabel->setString(to_cstr(rebornLabelTime));
+		if (rebornLabelTime > 0)
+			rebornLabelTime -= 1;
+		if (rebornLabel)
+			rebornLabel->setString(to_cstr(rebornLabelTime));
 	}
 
 	AIHandler aiHandler = nullptr;

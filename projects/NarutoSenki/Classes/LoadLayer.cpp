@@ -1,4 +1,5 @@
 #include "LoadLayer.h"
+#include "Online/OnlineService.h"
 #include "GameMode/GameModeImpl.h"
 #include "UI/OugisCutInTemplate.h"
 #include "UI/NswosTheme.hpp"
@@ -57,8 +58,18 @@ void LoadLayer::preloadIMG()
 	}
 
 	auto *modeHandler = getGameModeHandler();
-	if (modeHandler && modeHandler->hasAnyTowers() &&
-		(nswos::options::isEnemyGuardianEnabled() || nswos::options::isTeamGuardianEnabled()))
+	extern GameMode s_GameMode;
+	bool guardianPreload = false;
+	if (s_GameMode == GameMode::Online)
+	{
+		online::GoBattle gb;
+		guardianPreload = online::OnlineService::get()->goBattle(gb) && (gb.enemyGuardian || gb.teamGuardian);
+	}
+	else
+	{
+		guardianPreload = nswos::options::isEnemyGuardianEnabled() || nswos::options::isTeamGuardianEnabled();
+	}
+	if (modeHandler && modeHandler->hasAnyTowers() && guardianPreload)
 	{
 		addSprites(kGuardian_Han);
 		addSprites(kGuardian_Roshi);
@@ -597,6 +608,12 @@ void LoadLayer::onLoadFinish(float dt)
 	gameScene->addChild(_bgLayer, kBgOrder);
 	gameScene->addChild(_gameLayer, kGameLayerOrder);
 	gameScene->addChild(_hudLayer, kHudLayerOrder);
+
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Online)
+	{
+		online::OnlineService::get()->notifyLoaded();
+	}
 
 	Director::sharedDirector()->replaceScene(TransitionFade::create(0.5f, gameScene));
 }

@@ -37,6 +37,7 @@ LOCAL_SRC_FILES := narutosenki/main.cpp \
 		../../../Classes/UI/OugisCutInTemplate.cpp \
 		../../../Classes/UI/TrainingInspectorLayer.cpp \
 		../../../Classes/Online/Core/Log.cpp \
+		../../../Classes/Online/Battle/RemoteController.cpp \
 		../../../Classes/Online/Proto/Wire.cpp \
 		../../../Classes/Online/Proto/Messages.cpp \
 		../../../Classes/Online/Net/UdpSocket.cpp \

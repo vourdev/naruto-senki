@@ -11,6 +11,18 @@
 #include "Utils/Diagnostics.hpp"
 #include "Data/CharacterRegistry.h"
 
+bool CharacterBase::isOnlineClientPuppet() const
+{
+	auto *gl = getGameLayer();
+	return gl && gl->isOnlineGame() && !gl->isOnlineHost();
+}
+
+bool CharacterBase::isOnlineBattleHost() const
+{
+	auto *gl = getGameLayer();
+	return gl && gl->isOnlineGame() && gl->isOnlineHost();
+}
+
 CharacterBase::CharacterBase()
 {
 	_state = State::WALK;
@@ -342,7 +354,7 @@ void CharacterBase::update(float dt)
 		_shadow->setPosition(Vec2(getPositionX(), _originY ? _originY : getPositionY()));
 	}
 
-	bool inHealZone = (!_isControlled && _state != State::DEAD && isPlayerOrCom() && isNotGuardian() && isInBaseHealZone());
+	bool inHealZone = (!isOnlineClientPuppet() && !_isControlled && _state != State::DEAD && isPlayerOrCom() && isNotGuardian() && isInBaseHealZone());
 	_isHealing = inHealZone;
 	if (inHealZone && getHpPercent() < 1.0f)
 	{
@@ -432,6 +444,8 @@ void CharacterBase::updateHpBarPosition(float dt)
 
 void CharacterBase::acceptAttack(Ref *object)
 {
+	if (isOnlineClientPuppet())
+		return;
 	auto attacker = (CharacterBase *)object;
 	bool isCannotMiss = false;
 
@@ -2375,9 +2389,10 @@ void CharacterBase::setAttackBox(const string &effectType)
 			getName() == HeroEnum::ImmortalSasuke ||
 			getName() == HeroEnum::NarakaPath)
 		{
-			increaseHpAndUpdateUI(260);
+			if (!isOnlineClientPuppet())
+				increaseHpAndUpdateUI(260);
 
-			if (isPlayer())
+			if (isPlayer() && !isOnlineClientPuppet())
 			{
 				getGameLayer()->setHPLose(getHpPercent());
 			}
@@ -2409,7 +2424,8 @@ void CharacterBase::setAttackBox(const string &effectType)
 		// }
 	}
 
-	CCNotificationCenter::sharedNotificationCenter()->postNotification("acceptAttack", this);
+	if (!isOnlineClientPuppet())
+		CCNotificationCenter::sharedNotificationCenter()->postNotification("acceptAttack", this);
 
 	if (isPlayer())
 	{
@@ -2420,11 +2436,11 @@ void CharacterBase::setAttackBox(const string &effectType)
 			auto call = CallFunc::create(std::bind(&CharacterBase::disableShack, this));
 			f->runAction(newSequence(CCShake::create(0.05f, 12), call));
 		}
-		if (getGameLayer()->_isAttackButtonRelease && _state == State::NATTACK && !_isOnlySkillLocked && !_isAI && canCancelNAttackOnRelease())
-		{
-			idle();
-			return;
-		}
+	}
+	if (isHumanPlayer() && _isAttackButtonRelease && _state == State::NATTACK && !_isOnlySkillLocked && !_isAI && canCancelNAttackOnRelease())
+	{
+		idle();
+		return;
 	}
 }
 
@@ -4167,6 +4183,8 @@ void CharacterBase::setTransform()
 	if (targetHero)
 	{
 		Diagnostics::logTransform(getName().c_str(), targetHero);
+		if (isOnlineBattleHost() && isPlayerOrCom())
+			getGameLayer()->notifyOnlineTransform(this, targetHero);
 		setID(targetHero, _role, _group);
 	}
 
@@ -4368,6 +4386,14 @@ void CharacterBase::attack(ABType type)
 	}
 }
 
+static void emitOnlineActionCast(CharacterBase *unit, ABType type)
+{
+	if (!unit || !unit->isPlayerOrCom() || !unit->isOnlineBattleHost())
+		return;
+	if (auto *gl = getGameLayer())
+		gl->notifyOnlineActionCast(unit, type);
+}
+
 void CharacterBase::nAttack()
 {
 	if (_state == State::IDLE || _state == State::WALK)
@@ -4386,6 +4412,7 @@ void CharacterBase::nAttack()
 			if (_nAttackAction)
 			{
 				runAction(_nAttackAction);
+				emitOnlineActionCast(this, NAttack);
 			}
 			else
 			{
@@ -4441,6 +4468,7 @@ void CharacterBase::sAttack(ABType type)
 				if (_skill1Action)
 				{
 					runAction(_skill1Action);
+					emitOnlineActionCast(this, SKILL1);
 				}
 				else
 				{
@@ -4467,6 +4495,7 @@ void CharacterBase::sAttack(ABType type)
 				if (_skill2Action)
 				{
 					runAction(_skill2Action);
+					emitOnlineActionCast(this, SKILL2);
 				}
 				else
 				{
@@ -4494,6 +4523,7 @@ void CharacterBase::sAttack(ABType type)
 				if (_skill3Action)
 				{
 					runAction(_skill3Action);
+					emitOnlineActionCast(this, SKILL3);
 				}
 				else
 				{
@@ -4550,6 +4580,7 @@ void CharacterBase::oAttack(ABType type)
 			if (_skill4Action)
 			{
 				runAction(_skill4Action);
+				emitOnlineActionCast(this, OUGIS1);
 			}
 			else
 			{
@@ -4566,6 +4597,7 @@ void CharacterBase::oAttack(ABType type)
 			if (_skill5Action)
 			{
 				runAction(_skill5Action);
+				emitOnlineActionCast(this, OUGIS2);
 			}
 			else
 			{
@@ -4622,13 +4654,15 @@ void CharacterBase::idle()
 			}
 		}
 
-		if (!getGameLayer()->_isAttackButtonRelease &&
-			_isPlayer &&
+		if (!isOnlineClientPuppet() &&
+			!_isAttackButtonRelease &&
+			isHumanPlayer() &&
 			!_isAI &&
 			!_attackType.empty() &&
 			!_isAllAttackLocked)
 		{
-			getGameLayer()->setSkillFinish(true);
+			if (_isPlayer)
+				getGameLayer()->setSkillFinish(true);
 			attack(NAttack);
 		}
 		else
@@ -5187,7 +5221,7 @@ void CharacterBase::dead()
 			_isSuicide = false;
 			rebornLabelTime = 3;
 		}
-		else
+		else if (!isOnlineClientPuppet())
 		{
 			rebornLabelTime = 0;
 			_deadNum++;

@@ -148,9 +148,12 @@ BUFF_EFFECT_FRAMES = {
 # Online Battle isolation: online code lives in Classes/Online and lua/online; offline files
 # may reach it only from this list (each stage that needs a new hook adds it with a reason).
 ONLINE_HOOK_FILES = {
-    "Classes/StartMenu.cpp",    # "Online Battle" main-menu entry
-    "Classes/AppDelegate.cpp",  # registers the `online` Lua table
-    "lua/ui/init.lua",          # requires the online screens
+    "Classes/StartMenu.cpp",               # "Online Battle" main-menu entry & mode handler table
+    "Classes/AppDelegate.cpp",             # registers the `online` Lua table
+    "Classes/GameMode/Impl/Online.hpp",    # online battle mode handler reading lineup & match settings
+    "Classes/LoadLayer.cpp",               # online load barrier + guardian preload alignment
+    "Classes/GameLayer.cpp",               # host snapshot/event broadcast & client puppet sync
+    "lua/ui/init.lua",                     # requires the online screens
 }
 _ONLINE_CPP = re.compile(r'\bonline::|\bOnlineService\b|#include\s+"Online/')
 _ONLINE_LUA = re.compile(r"(?<![\w.])online\.\w+|require\s*\(?\s*['\"]online[./]")

@@ -11,20 +11,29 @@ OnlineUi.MAX_MAP = 30
 
 -- GameMode values used online (Classes/Online/Session/Lobby.h)
 OnlineUi.MODES = {
-    {id = 0, caption = '1 VS 1'},
-    {id = 6, caption = '2 VS 2'},
-    {id = 1, caption = '3 VS 3'},
-    {id = 2, caption = '4 VS 4'},
+    {id = 0, caption = '1v1'},
+    {id = 6, caption = '2v2'},
+    {id = 1, caption = '3v3'},
+    {id = 2, caption = '4v4'},
+    {id = 10, caption = '5v5'},
 }
 
+function OnlineUi.teamSize(mode)
+    if mode == 0 then return 1 end
+    if mode == 6 then return 2 end
+    if mode == 1 then return 3 end
+    if mode == 2 then return 4 end
+    if mode == 10 then return 5 end
+    return 0
+end
+
 function OnlineUi.modeAllowed(mode, players)
-    if mode == 0 then return players <= 2 end
-    if mode == 6 then return players <= 4 end
-    return mode == 1 or mode == 2
+    local ts = OnlineUi.teamSize(mode)
+    return ts > 0 and players <= ts * 2
 end
 
 function OnlineUi.rejectText(reason)
-    if reason == 1 then return 'Room is full (5 players).' end
+    if reason == 1 then return 'Room is full (10 players).' end
     if reason == 2 then return 'Different game version. Update both phones.' end
     if reason == 3 then return 'Wrong room code.' end
     if reason == 4 then return 'The battle has already started.' end

@@ -1,19 +1,37 @@
 #include "Online/Net/ReliableChannel.h"
 
+#include <algorithm>
+
 namespace online
 {
 namespace
 {
-// true when a is newer than b (16-bit wrap-around)
-inline bool newer(uint16_t a, uint16_t b) { return int16_t(uint16_t(a - b)) > 0; }
+// Reliable sequence numbers occupy 1..65535 (0 is reserved for unreliable/unset),
+// forming a cycle of period kSeqMod = 65535.
+constexpr int32_t kSeqMod = 65535;
+constexpr int32_t kSeqHalf = 32767;
+
+inline uint16_t seqNext(uint16_t s)
+{
+	return s >= kSeqMod ? 1 : uint16_t(s + 1);
+}
+
+// Signed modular delta (a - b) in [-32767..+32767] over the 1..65535 ring.
+inline int32_t seqDiff(uint16_t a, uint16_t b)
+{
+	int32_t d = int32_t(a) - int32_t(b);
+	if (d > kSeqHalf)
+		d -= kSeqMod;
+	else if (d < -kSeqHalf)
+		d += kSeqMod;
+	return d;
+}
 } // namespace
 
 void ReliableChannel::queueReliable(MsgType type, std::vector<uint8_t> payload)
 {
-	_pending[_nextSeq] = Pending{type, std::move(payload)};
-	++_nextSeq;
-	if (_nextSeq == 0)
-		_nextSeq = 1;
+	_pending.push_back(Pending{_nextSeq, type, std::move(payload), -1.0, 0});
+	_nextSeq = seqNext(_nextSeq);
 }
 
 PacketHeader ReliableChannel::header(MsgType type, Channel ch, uint16_t seq) const
@@ -34,12 +52,12 @@ void ReliableChannel::buildOutgoing(double now, std::vector<std::vector<uint8_t>
 	bool sentSomething = false;
 	if (!_pending.empty())
 	{
-		const uint16_t oldest = _pending.begin()->first;
-		for (auto &kv : _pending)
+		const uint16_t oldest = _pending.front().seq;
+		for (auto &p : _pending)
 		{
-			if (uint16_t(kv.first - oldest) >= kWindow)
+			const int32_t dist = seqDiff(p.seq, oldest);
+			if (dist < 0 || dist >= int32_t(kWindow))
 				break;
-			Pending &p = kv.second;
 			if (p.lastSent >= 0 && now - p.lastSent < kResendDelay)
 				continue;
 			if (p.sends >= kMaxSends)
@@ -48,7 +66,7 @@ void ReliableChannel::buildOutgoing(double now, std::vector<std::vector<uint8_t>
 				return;
 			}
 			ByteWriter w;
-			writeHeader(header(p.type, Channel::Reliable, kv.first), w);
+			writeHeader(header(p.type, Channel::Reliable, p.seq), w);
 			w.bytes(p.payload.data(), p.payload.size());
 			packets.push_back(std::move(w.data()));
 			p.lastSent = now;
@@ -74,10 +92,17 @@ void ReliableChannel::applyAcks(uint16_t ack, uint32_t bits)
 {
 	if (ack == 0)
 		return;
-	_pending.erase(ack);
-	for (uint16_t i = 0; i < 32; ++i)
-		if (bits & (1u << i))
-			_pending.erase(uint16_t(ack - 1 - i));
+	auto isAcked = [ack, bits](uint16_t s) {
+		if (s == ack)
+			return true;
+		const int32_t back = seqDiff(ack, s);
+		if (back >= 1 && back <= 32)
+			return (bits & (1u << uint32_t(back - 1))) != 0;
+		return false;
+	};
+	_pending.erase(std::remove_if(_pending.begin(), _pending.end(),
+								  [&](const Pending &p) { return isAcked(p.seq); }),
+				   _pending.end());
 }
 
 void ReliableChannel::noteReceived(uint16_t seq)
@@ -89,18 +114,19 @@ void ReliableChannel::noteReceived(uint16_t seq)
 		_remoteBits = 0;
 		return;
 	}
-	if (newer(seq, _remoteAck))
+	const int32_t diff = seqDiff(seq, _remoteAck);
+	if (diff > 0)
 	{
-		const uint16_t shift = uint16_t(seq - _remoteAck);
+		const uint32_t shift = uint32_t(diff);
 		_remoteBits = shift >= 32 ? 0 : (_remoteBits << shift);
 		if (shift <= 32)
-			_remoteBits |= 1u << (shift - 1); // the previous newest
+			_remoteBits |= 1u << (shift - 1); // previous newest acked
 		_remoteAck = seq;
 	}
-	else if (seq != _remoteAck)
+	else if (diff < 0)
 	{
-		const uint16_t back = uint16_t(_remoteAck - seq);
-		if (back <= 32)
+		const uint32_t back = uint32_t(-diff);
+		if (back >= 1 && back <= 32)
 			_remoteBits |= 1u << (back - 1);
 	}
 }
@@ -119,18 +145,21 @@ bool ReliableChannel::onReceive(const PacketHeader &h, ByteReader &body, std::ve
 
 	noteReceived(h.seq);
 	_ackOwed = true;
-	if (h.seq == 0 || !newer(uint16_t(h.seq + 1), _expected)) // older than expected: duplicate
+	if (h.seq == 0)
 		return true;
-	if (uint16_t(h.seq - _expected) >= 1024)
-		return true; // absurdly far ahead: ignore
-	_held.emplace(h.seq, Delivered{type, std::move(payload)});
-	for (auto it = _held.find(_expected); it != _held.end(); it = _held.find(_expected))
+
+	const int32_t ahead = seqDiff(h.seq, _expected);
+	if (ahead < 0 || ahead >= 1024) // duplicate/old or absurdly far ahead
+		return true;
+
+	const uint64_t key = _expectedUnwrapped + uint64_t(ahead);
+	_held.emplace(key, Delivered{type, std::move(payload)});
+	for (auto it = _held.find(_expectedUnwrapped); it != _held.end(); it = _held.find(_expectedUnwrapped))
 	{
 		out.push_back(std::move(it->second));
 		_held.erase(it);
-		++_expected;
-		if (_expected == 0)
-			_expected = 1;
+		_expected = seqNext(_expected);
+		++_expectedUnwrapped;
 	}
 	return true;
 }

@@ -126,6 +126,11 @@ public:
 
 	bool				_isAI;
 	bool				_isControlled;
+	bool				_isRemotePlayer = false;
+	bool				_isAttackButtonRelease = true;
+	uint8_t				_onlineSlot = 255;
+	uint16_t			_onlineFlogId = 0;
+	uint16_t			_onlineActionSeq = 0;
 
 	PROP_Vector(vector<GearType>, _gearArray, GearArray);
 
@@ -585,6 +590,10 @@ public:
 	// role extensions
 	bool isCom() { return _role == Role::Com; }
 	bool isPlayer() { return _role == Role::Player; }
+	bool isRemotePlayer() const { return _isRemotePlayer; }
+	bool isHumanPlayer() const { return _role == Role::Player || _isRemotePlayer; }
+	bool isOnlineClientPuppet() const;
+	bool isOnlineBattleHost() const;
 	bool isPlayerOrCom() { return isPlayer() || isCom(); }
 	bool isFlog() { return _role == Role::Flog; }
 	bool isTower() { return _role == Role::Tower; }

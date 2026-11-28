@@ -104,7 +104,7 @@ void GameOver::listResult()
 			akatsukiHeroes.push_back(hero);
 	}
 
-	const int maxTeam = clamp((int)std::max(konohaHeroes.size(), akatsukiHeroes.size()), 1, 4);
+	const int maxTeam = clamp((int)std::max(konohaHeroes.size(), akatsukiHeroes.size()), 1, 5);
 	const string listKey = format("result/list_{}", maxTeam);
 	auto list_bg = Sprite::create(nswos::path(listKey).c_str());
 	if (!list_bg)
@@ -176,8 +176,10 @@ void GameOver::listResult()
 	float resultScore = 0;
 	uint32_t killDead = currPlayer->getKillNum() - currPlayer->_deadNum;
 
+	const bool isOnline = getGameLayer() && getGameLayer()->isOnlineGame();
+
 	// Verify that the game time is valid
-	if (_totalSecond != getGameLayer()->getTotalTime())
+	if (!isOnline && _totalSecond != getGameLayer()->getTotalTime())
 	{
 		SimpleAudioEngine::sharedEngine()->stopBackgroundMusic(true);
 		Director::sharedDirector()->end();
@@ -199,7 +201,7 @@ void GameOver::listResult()
 			resultScore = ((killDead - ((_totalSecond / 60.0f - 10) * 4)) / 40) * 100;
 	}
 
-	if (_totalSecond < 1 * 60 + 5 && _isWin)
+	if (!isOnline && _totalSecond < 1 * 60 + 5 && _isWin)
 	{
 		SimpleAudioEngine::sharedEngine()->stopBackgroundMusic(true);
 		Director::sharedDirector()->end();
@@ -209,18 +211,20 @@ void GameOver::listResult()
 	uint32_t konohaKill = 0;
 	uint32_t akatsukiKill = 0;
 
-	// Exact top-down row centers in raw listBg_mode1..4 (239x237)
+	// Exact top-down row centers in raw listBg_mode1..4 (239x237) and list_5 (239x237)
 	auto rowCenterY = [&](bool konoha, int idx) -> float {
 		float yTop = 32.0f;
-		if (maxTeam == 4)
+		if (maxTeam == 5)
+			yTop = (konoha ? 27.0f : 136.0f) + idx * 19.5f;
+		else if (maxTeam == 4)
 			yTop = (konoha ? 32.0f : 140.0f) + idx * 25.0f;
 		else
 			yTop = (konoha ? 32.0f : 147.0f) + idx * 31.0f;
 		return listBot + (237.0f - yTop) * s;
 	};
 
-	const float rowFontScale = nswos::textScale(kResultFont, maxTeam == 4 ? 9.5f : 10.5f);
-	const float gearTarget = (maxTeam == 4 ? 13.0f : 14.0f) * s;
+	const float rowFontScale = nswos::textScale(kResultFont, maxTeam == 5 ? 8.0f : (maxTeam == 4 ? 9.5f : 10.5f));
+	const float gearTarget = (maxTeam == 5 ? 11.0f : (maxTeam == 4 ? 13.0f : 14.0f)) * s;
 	const float gearXs[3] = {listLeft + 161.5f * s, listLeft + 180.5f * s, listLeft + 199.5f * s};
 
 	auto populateRows = [&](const std::vector<CharacterBase *> &heroes, bool isKonoha) {
@@ -249,7 +253,7 @@ void GameOver::listResult()
 			}
 			if (avatar)
 			{
-				const float avTarget = (maxTeam == 4 ? 20.5f : 25.5f) * s;
+				const float avTarget = (maxTeam == 5 ? 16.5f : (maxTeam == 4 ? 20.5f : 25.5f)) * s;
 				avatar->setScale(avTarget / std::max(avatar->getContentSize().width, avatar->getContentSize().height));
 				avatar->setPosition(Vec2(listLeft + 21.0f * s, ry));
 				addChild(avatar, 7);
@@ -338,7 +342,7 @@ void GameOver::listResult()
 	if (Cheats < kMaxCheats)
 	{
 		// Verify that the game total kills is valid
-		if ((akatsukiKill + konohaKill) != getGameLayer()->getTotalKills())
+		if (!isOnline && (akatsukiKill + konohaKill) != getGameLayer()->getTotalKills())
 		{
 			SimpleAudioEngine::sharedEngine()->stopBackgroundMusic(true);
 			Director::sharedDirector()->end();

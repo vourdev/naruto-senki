@@ -372,11 +372,24 @@ TEST(lobby_mode_rules)
 	l.addPlayer("D", false);
 	CHECK_EQ(l.snapshot().mode, 1); // 5 players: 2v2 falls back to Classic (3v3)
 	CHECK(!l.setMode(6, 5));
+	// 5 players can also pick 4v4 (2) or 5v5 (10)
+	CHECK(l.setMode(10, 1));
+	for (int k = 0; k < 5; ++k)
+		CHECK(l.addPlayer("X" + std::to_string(k), false) != kNoPlayer);
+	CHECK_EQ(l.snapshot().slots.size(), 10u);
+	CHECK(!l.setMode(2, 1)); // 10 players: 4v4 disallowed, only 5v5 allowed
 	CHECK_EQ(l.addPlayer("E", false), 255);
 	const uint32_t rev = l.snapshot().rev;
 	l.removePlayer(2);
 	CHECK(l.snapshot().rev > rev);
 	CHECK_EQ(l.addPlayer("F", false), 2); // lowest free id is reused
+	// Drop down to 8 players so 4v4 is valid, then add back to 9 -> auto-upscales to 5v5
+	l.removePlayer(2);
+	l.removePlayer(3);
+	CHECK_EQ(l.snapshot().slots.size(), 8u);
+	CHECK(l.setMode(2, 1));
+	CHECK(l.addPlayer("G", false) != kNoPlayer);
+	CHECK_EQ(l.snapshot().mode, 10); // 9 players forces 4v4 up to 5v5
 }
 
 // Loopback rig: one host and N clients on 127.0.0.1 with test ports and a fake clock.
@@ -457,10 +470,10 @@ TEST(join_rejected_when_full)
 {
 	Rig rig(20);
 	CHECK(rig.host.start("Host", 1, rig.opts));
-	for (int i = 0; i < 4; ++i)
+	for (int i = 0; i < 9; ++i)
 		rig.addClient("P" + std::to_string(i));
-	rig.step(1.5);
-	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 5u);
+	rig.step(1.8);
+	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 10u);
 	auto &late = rig.addClient("Late");
 	rig.step(1.5);
 	std::vector<ClientEvent> ev;
@@ -469,7 +482,7 @@ TEST(join_rejected_when_full)
 	for (auto &e : ev)
 		rejectedFull = rejectedFull || (e.type == ClientEvent::Rejected && e.reason == uint8_t(RejectReason::Full));
 	CHECK(rejectedFull);
-	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 5u);
+	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 10u);
 }
 
 TEST(join_rejected_on_version_mismatch)
@@ -609,6 +622,198 @@ TEST(finder_sweeps_after_quick_probes_fail)
 	}
 	CHECK(f.state() == RoomFinder::Found);
 	CHECK(now >= 1.5); // sweep starts after the quick probes had their chance
+}
+
+TEST(reliable_wraps_cleanly_across_65535)
+{
+	ReliableChannel a, b;
+	a.seedSeqForTest(65520, 65520);
+	b.seedSeqForTest(65520, 65520);
+	for (uint32_t i = 0; i < 80; ++i)
+	{
+		ByteWriter w;
+		w.u32(i);
+		a.queueReliable(MsgType::BattleEvent, w.data());
+	}
+	std::mt19937 rng(9876);
+	std::vector<Delivered> gotB, gotA;
+	for (double t = 0; t < 8.0; t += 0.01)
+	{
+		pump(a, b, t, rng, 0.25, 0.15, gotB);
+		pump(b, a, t, rng, 0.25, 0.15, gotA);
+	}
+	CHECK_EQ(gotB.size(), 80u);
+	bool inOrder = true;
+	for (size_t i = 0; i < gotB.size(); ++i)
+	{
+		ByteReader r(gotB[i].payload.data(), gotB[i].payload.size());
+		uint32_t v = 0;
+		r.u32(v);
+		inOrder = inOrder && v == i;
+	}
+	CHECK(inOrder);
+	CHECK(!a.failed());
+	CHECK_EQ(a.pendingCount(), 0u);
+}
+
+TEST(stage2_messages_roundtrip_and_snapshot_fits_mtu)
+{
+	GoBattle gb;
+	gb.seed = 0x12345678u;
+	gb.mode = ModeFiveVsFive;
+	gb.teamSize = 5;
+	gb.mapId = 12;
+	gb.enemyGuardian = true;
+	gb.teamGuardian = true;
+	for (uint8_t i = 0; i < 10; ++i)
+		gb.lineup.push_back({i, i < 4 ? i : kNoPlayer, uint8_t(i % 2), "N" + std::to_string(i), "NarutoKuramaLink", true});
+	auto gBytes = toBytes(gb);
+	GoBattle gb2;
+	CHECK(fromBytes(gBytes, gb2));
+	CHECK_EQ(gb2.lineup.size(), 10u);
+	CHECK_EQ(gb2.teamSize, 5);
+	CHECK(gb2.enemyGuardian && gb2.teamGuardian);
+
+	BattleSnapshot snap;
+	snap.tick = 1440;
+	snap.gameSeconds = 325;
+	snap.konohaKills = 14;
+	snap.akatsukiKills = 9;
+	for (uint8_t i = 0; i < 10; ++i)
+	{
+		HeroSnap h;
+		h.slotIndex = i;
+		h.x = 1200.0f + i * 25.0f;
+		h.y = 64.0f;
+		h.hp = 6500;
+		h.maxHp = 8000;
+		h.ckr = 25000;
+		h.ckr2 = 12000;
+		h.coin = 3450;
+		h.lv = 5;
+		h.state = 2;
+		h.flags = 0x07;
+		h.gears[0] = 1;
+		snap.heroes.push_back(h);
+	}
+	for (uint8_t i = 0; i < 6; ++i)
+		snap.towers.push_back({i, 30000, 50000, false});
+	for (uint16_t i = 0; i < 12; ++i)
+		snap.flogs.push_back({i, uint8_t(i & 1), 1500.0f, 80.0f, 900, 1000, 1, false});
+
+	auto sBytes = toBytes(snap);
+	CHECK(sBytes.size() < kMaxPacket - 32);
+	BattleSnapshot snap2;
+	CHECK(fromBytes(sBytes, snap2));
+	CHECK_EQ(snap2.heroes.size(), 10u);
+	CHECK_EQ(snap2.towers.size(), 6u);
+	CHECK_EQ(snap2.flogs.size(), 12u);
+	CHECK_EQ(snap2.konohaKills, 14);
+}
+
+TEST(start_select_rejects_late_join_and_completes_load_barrier)
+{
+	Rig rig(100);
+	CHECK(rig.host.start("Host", 12, rig.opts));
+	auto &c = rig.addClient("Ani");
+	rig.step(1.0);
+	CHECK(rig.host.setMode(ModeClassic, 4)); // 2 humans in 3v3 -> 4 COM slots for host
+	std::vector<std::string> pool = {"NarutoKuramaLink", "Sakura", "Sai", "Kakashi", "Lee", "Neji", "Guy"};
+	CHECK(rig.host.startSelect(777u, true, false, pool));
+	rig.step(0.5);
+
+	ClientSession late;
+	CHECK(late.joinAddr(NetAddr{ipv4(127, 0, 0, 1), rig.opts.gamePort}, rig.host.code(), "Late", rig.now, rig.opts));
+	for (int i = 0; i < 60; ++i)
+	{
+		rig.now += 0.01;
+		rig.host.update(rig.now);
+		late.update(rig.now);
+		c.update(rig.now);
+	}
+	std::vector<ClientEvent> lateEv;
+	drain(late, lateEv);
+	bool rejectedStarted = false;
+	for (auto &e : lateEv)
+		rejectedStarted = rejectedStarted || (e.type == ClientEvent::Rejected && e.reason == uint8_t(RejectReason::Started));
+	CHECK(rejectedStarted);
+
+	CHECK_EQ(rig.host.selectState().slots.size(), 6u);
+	// Slot 0 = Host, Slot 1 = Ani, Slots 2..5 = COM
+	CHECK(rig.host.pickHero(0, "NarutoKuramaLink", 0));
+	CHECK(c.sendPickHero(1, "Kakashi"));
+	CHECK(rig.host.pickHero(2, "Sakura", 0));
+	CHECK(rig.host.pickHero(3, "Sai", 0));
+	CHECK(rig.host.pickHero(4, "Lee", 0));
+	CHECK(rig.host.pickHero(5, "Neji", 0));
+	rig.step(0.4);
+	CHECK(c.sendSelectReady(true));
+	rig.step(0.3);
+	CHECK(rig.host.setSelectReady(true, 0));
+	rig.step(0.5);
+
+	CHECK(rig.host.phase() == HostSession::Phase::Loading);
+	CHECK_EQ(c.goBattleConfig().lineup.size(), 6u);
+	CHECK_EQ(c.goBattleConfig().lineup[5].hero, std::string("Neji"));
+
+	CHECK(c.sendLoaded());
+	rig.step(0.3);
+	CHECK(rig.host.notifyLoaded(0));
+	rig.step(0.4);
+	CHECK(rig.host.phase() == HostSession::Phase::Battle);
+
+	std::vector<ClientEvent> cEv;
+	drain(c, cEv);
+	CHECK(sawEvent(cEv, ClientEvent::SelectStarted));
+	CHECK(sawEvent(cEv, ClientEvent::GoBattle));
+	CHECK(sawEvent(cEv, ClientEvent::BeginMatch));
+}
+
+TEST(rejoin_with_same_client_id_dedups_ghost_slot)
+{
+	Rig rig(120);
+	CHECK(rig.host.start("Host", 99, rig.opts));
+	ClientSession c1;
+	SessionOptions o1 = rig.opts;
+	CHECK(c1.joinAddr(NetAddr{ipv4(127, 0, 0, 1), rig.opts.gamePort}, rig.host.code(), "Ani", rig.now, o1, 0xCAFEu));
+	for (int i = 0; i < 40; ++i)
+	{
+		rig.now += 0.01;
+		rig.host.update(rig.now);
+		c1.update(rig.now);
+	}
+	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 2u);
+
+	ClientSession c2;
+	CHECK(c2.joinAddr(NetAddr{ipv4(127, 0, 0, 1), rig.opts.gamePort}, rig.host.code(), "AniNew", rig.now, o1, 0xCAFEu));
+	for (int i = 0; i < 40; ++i)
+	{
+		rig.now += 0.01;
+		rig.host.update(rig.now);
+		c2.update(rig.now);
+	}
+	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 2u);
+	CHECK_EQ(rig.host.lobby().snapshot().slots[1].name, std::string("AniNew"));
+	c2.leave();
+}
+
+TEST(remote_controller_orders_inputs_and_drops_stale)
+{
+	RemoteController rc;
+	rc.pushSamples({{10, 100, 0, kBtnSkill1}, {9, 50, 0, kBtnNAttackHold}}, 1.0);
+	// At t=1.2s (<500ms), drains in tick order: tick 9 then tick 10
+	DecodedStep s1 = rc.drainStep(1.2);
+	CHECK(s1.hasInput);
+	CHECK_EQ(rc.lastTick(), 10u);
+	CHECK_EQ(s1.joyX, 100);
+	CHECK((s1.edgePressed & kBtnSkill1) != 0);
+	CHECK((s1.edgePressed & kBtnNAttackHold) != 0);
+
+	// Stale samples (>500ms) are discarded
+	rc.pushSamples({{11, -100, 0, kBtnSkill2}}, 1.0);
+	DecodedStep s2 = rc.drainStep(1.7);
+	CHECK(!s2.hasInput);
+	CHECK_EQ(rc.lastTick(), 10u);
 }
 
 int main()

@@ -614,6 +614,7 @@ NswosAssets = { K = 0.909091, ratio = {
     ['result/list_2'] = 1.000000,
     ['result/list_3'] = 1.000000,
     ['result/list_4'] = 1.000000,
+    ['result/list_5'] = 1.000000,
     ['result/rank_A'] = 0.726257,
     ['result/rank_B'] = 0.726257,
     ['result/rank_C'] = 0.726257,
