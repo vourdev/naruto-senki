@@ -420,10 +420,33 @@ def build_heroes() -> dict[str, float]:
     """Diamond select button for every selectable hero, NSWOS full-body preview across all battle units."""
     import tempfile
     import nswos_heroes as H
+    import make_select_diamond as D
+    # Per-hero bottom crop fraction (keeps thighs/waist up so heads match Naruto SoT scale without flat side clips)
+    HALF_CROP_BOTTOM_FRAC = {
+        "Kurenai": 0.67,
+        "MinatoEdoKcm": 0.77,
+        "Chiyo": 0.77,
+        "Suigetsu": 0.66,
+        "Zetsu": 0.74,
+        "Shisui": 0.67,
+        "Fu": 0.63,
+        "Kimimaro": 0.65,
+        "Ao": 0.60,
+        "Jiraiya": 0.71,
+    }
     ratios = {}
     with tempfile.TemporaryDirectory() as tmp:
+        diamond_faces = D.load_diamond_faces()
         for hero in H.roster():
-            src = H.nswos_art(hero, "SelectButton")
+            if hero in diamond_faces:
+                dim = D.build_diamond(hero)
+                if dim is not None:
+                    src = Path(tmp) / f"{hero}_sel.png"
+                    dim.save(src)
+                else:
+                    src = None
+            else:
+                src = H.nswos_art(hero, "SelectButton")
             if src is None:
                 user_res = H.user_hero_face(hero)
                 if user_res is not None:
@@ -443,11 +466,30 @@ def build_heroes() -> dict[str, float]:
         # NSWOS full-body preview (HeroHalf), HUD heads & uniform 72x72 result small portraits for all battle units
         for unit in H.battle_units():
             half_src = H.nswos_art(unit, "HeroHalf")
-            if half_src is not None and half_src.parent == H.USER_HEROES:
+            if unit == "MinatoHokage" and half_src is not None and half_src.parent != H.USER_HEROES:
+                # Zoom NSWOS Minato thigh-up pose ~15% to match Naruto SoT head scale without clipping Rasengan/kunai
+                im = Image.open(half_src).convert("RGBA")
+                bb = im.getbbox()
+                if bb:
+                    crop = im.crop(bb)
+                    scale = 1.15
+                    nw, nh_px = round(crop.width * scale), round(crop.height * scale)
+                    rs = crop.resize((nw, nh_px), Image.Resampling.LANCZOS)
+                    canvas = Image.new("RGBA", (1226, 886), (0, 0, 0, 0))
+                    # Align horizontally near center and keep feet/coat cropped cleanly below bottom edge
+                    px = max(0, min(1226 - nw, 613 - nw // 2))
+                    py = max(48, 886 - round(nh_px * 0.87))
+                    canvas.alpha_composite(rs, (px, py))
+                    half_src = Path(tmp) / f"{unit}_minatohalf.png"
+                    canvas.save(half_src)
+            elif half_src is not None and half_src.parent == H.USER_HEROES:
                 # user art: trim and place cleanly inside the NSWOS 1226x886 canvas
                 im = Image.open(half_src).convert("RGBA")
                 if im.getbbox():
                     im = im.crop(im.getbbox())
+                if unit in HALF_CROP_BOTTOM_FRAC:
+                    keep_h = max(1, round(im.height * HALF_CROP_BOTTOM_FRAC[unit]))
+                    im = im.crop((0, 0, im.width, keep_h))
                 k = min(795 / im.height, 1140 / im.width)
                 nw, nh_px = max(1, round(im.width * k)), max(1, round(im.height * k))
                 im = im.resize((nw, nh_px), Image.Resampling.LANCZOS)
@@ -458,6 +500,16 @@ def build_heroes() -> dict[str, float]:
                 canvas.save(half_src)
             if half_src is not None:
                 ratios[f"hero/half/{unit}"] = store(f"hero/half/{unit}", half_src, HERO_HALF_SCALE, HERO_HALF_DENSITY)
+            sm = H.small_portrait(unit)
+            if sm is not None:
+                out_sm = OUT_DIR / "result" / "small" / f"{unit}.png"
+                out_sm.parent.mkdir(parents=True, exist_ok=True)
+                sm.save(out_sm, optimize=True)
+                ratios[f"result/small/{unit}"] = 1.0
+        # HUD heads and 144x144 HasSlain circle portraits across all reachable units + form aliases
+        extra_forms = ("ETMadara", "MG", "HokageMinato", "SasukeImmortal", "NarutoSage", "NarutoRikudo", "JiraiyaSage")
+        head_targets = list(dict.fromkeys([*H.reachable_all_units(), *extra_forms]))
+        for unit in head_targets:
             head = H.head_canvas(unit)
             if head is None:
                 print(f"[NSWOS_UI] {unit}: no head art, HUD keeps the avatar")
@@ -465,12 +517,12 @@ def build_heroes() -> dict[str, float]:
                 hp = Path(tmp) / f"{unit}_head.png"
                 head.save(hp)
                 ratios[f"hero/head/{unit}"] = store(f"hero/head/{unit}", hp, HUD_PANEL_SCALE, DENSITY)
-            sm = H.small_portrait(unit)
-            if sm is not None:
-                out_sm = OUT_DIR / "result" / "small" / f"{unit}.png"
-                out_sm.parent.mkdir(parents=True, exist_ok=True)
-                sm.save(out_sm, optimize=True)
-                ratios[f"result/small/{unit}"] = 1.0
+            sl = H.slain_portrait(unit)
+            if sl is not None:
+                out_sl = OUT_DIR / "hero" / "slain" / f"{unit}.png"
+                out_sl.parent.mkdir(parents=True, exist_ok=True)
+                sl.save(out_sl, optimize=True)
+                ratios[f"hero/slain/{unit}"] = 1.0
     return ratios
 
 

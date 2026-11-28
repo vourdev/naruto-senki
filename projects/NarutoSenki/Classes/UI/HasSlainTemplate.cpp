@@ -22,32 +22,35 @@ HasSlainTemplate *HasSlainTemplate::create(const EventData &data)
 SpriteFrame *HasSlainTemplate::resolvePortraitFrame(const std::string &unitId, const std::string &fallbackUnit, bool &isAvatar)
 {
 	isAvatar = false;
-	auto tryLookup = [](const std::string &id, const char *suffix) -> SpriteFrame * {
+	auto tryUnitFrames = [&](const std::string &id) -> SpriteFrame * {
 		if (id.empty())
 			return nullptr;
-		if (auto frame = getSpriteFrame(id + suffix))
+		// Check exact unitId across both avatar and rp BEFORE falling back to canonical base,
+		// so distinct forms (e.g. MinatoEdoKcm, ETMadara, RikudoNaruto) keep their own appearance.
+		if (auto frame = getSpriteFrame(id + "_avatar.png"))
+		{
+			isAvatar = true;
+			return frame;
+		}
+		if (auto frame = getSpriteFrame(id + "_rp.png"))
 			return frame;
 		std::string base = CharacterDisplayMeta::resolveCanonicalBase(id);
 		if (!base.empty() && base != id)
-			return getSpriteFrame(base + suffix);
+		{
+			if (auto frame = getSpriteFrame(base + "_avatar.png"))
+			{
+				isAvatar = true;
+				return frame;
+			}
+			if (auto frame = getSpriteFrame(base + "_rp.png"))
+				return frame;
+		}
 		return nullptr;
 	};
 
-	// Prefer 100x88 HUD avatars so all 111+ characters stay crisp inside the 138px NSWOS ring
-	if (auto frame = tryLookup(unitId, "_avatar.png"))
-	{
-		isAvatar = true;
+	if (auto frame = tryUnitFrames(unitId))
 		return frame;
-	}
-	if (auto frame = tryLookup(unitId, "_rp.png"))
-		return frame;
-
-	if (auto frame = tryLookup(fallbackUnit, "_avatar.png"))
-	{
-		isAvatar = true;
-		return frame;
-	}
-	if (auto frame = tryLookup(fallbackUnit, "_rp.png"))
+	if (auto frame = tryUnitFrames(fallbackUnit))
 		return frame;
 
 	if (auto frame = getSpriteFrame("Naruto_avatar.png"))
@@ -58,10 +61,37 @@ SpriteFrame *HasSlainTemplate::resolvePortraitFrame(const std::string &unitId, c
 	return getSpriteFrame("Naruto_rp.png");
 }
 
+static Sprite *resolveCenteredSlainSprite(const std::string &unitId, const std::string &fallbackUnit)
+{
+	auto tryPath = [](const std::string &id) -> Sprite * {
+		if (id.empty())
+			return nullptr;
+		const std::string rel = "UI/NSWOS/hero/slain/" + id + ".png";
+		if (FileUtils::sharedFileUtils()->isFileExist(rel))
+			return Sprite::create(rel.c_str());
+		return nullptr;
+	};
+	for (const std::string &sourceId : {unitId, fallbackUnit})
+	{
+		if (sourceId.empty())
+			continue;
+		if (auto sp = tryPath(sourceId))
+			return sp;
+		const std::string base = CharacterDisplayMeta::resolveCanonicalBase(sourceId);
+		if (!base.empty() && base != sourceId)
+		{
+			if (auto sp = tryPath(base))
+				return sp;
+		}
+	}
+	return nullptr;
+}
+
 Node *HasSlainTemplate::createCircularPortrait(const std::string &unitId, const std::string &fallbackUnit, float targetSize)
 {
+	Sprite *slainSprite = resolveCenteredSlainSprite(unitId, fallbackUnit);
 	bool isAvatar = false;
-	SpriteFrame *portraitFrame = resolvePortraitFrame(unitId, fallbackUnit, isAvatar);
+	SpriteFrame *portraitFrame = slainSprite ? nullptr : resolvePortraitFrame(unitId, fallbackUnit, isAvatar);
 	SpriteFrame *ringFrame = getSpriteFrame("killbanner_rp_ring.png");
 	SpriteFrame *maskFrame = getSpriteFrame("killbanner_rp_mask.png");
 
@@ -71,9 +101,9 @@ Node *HasSlainTemplate::createCircularPortrait(const std::string &unitId, const 
 
 	if (!ringFrame || !maskFrame)
 	{
-		if (portraitFrame)
+		Sprite *fallbackSprite = slainSprite ? slainSprite : (portraitFrame ? Sprite::createWithSpriteFrame(portraitFrame) : nullptr);
+		if (fallbackSprite)
 		{
-			auto fallbackSprite = Sprite::createWithSpriteFrame(portraitFrame);
 			const CCSize sz = fallbackSprite->getContentSize();
 			const float maxDim = std::max(sz.width, sz.height);
 			if (maxDim > 0.0f)
@@ -106,7 +136,16 @@ Node *HasSlainTemplate::createCircularPortrait(const std::string &unitId, const 
 	clipper->setAlphaThreshold(0.05f);
 	clipper->setPosition(Vec2(0.0f, 0.0f));
 
-	if (portraitFrame)
+	if (slainSprite)
+	{
+		const CCSize sz = slainSprite->getContentSize();
+		const float coverDim = std::min(sz.width, sz.height);
+		if (coverDim > 0.0f)
+			slainSprite->setScale(132.0f / coverDim);
+		slainSprite->setPosition(Vec2(kRingCanvas * 0.5f, kRingCanvas * 0.5f));
+		clipper->addChild(slainSprite, 1);
+	}
+	else if (portraitFrame)
 	{
 		auto sp = Sprite::createWithSpriteFrame(portraitFrame);
 		const CCSize sz = sp->getContentSize();
