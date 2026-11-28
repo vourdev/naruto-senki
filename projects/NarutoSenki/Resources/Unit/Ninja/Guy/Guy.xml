@@ -508,7 +508,6 @@
 			<e type="setDelay">4</e>
 			<e type="setOugis">10</e>
 			<f>Guy_Yagai_03</f>
-			<e type="setTransition">Fade</e>
 			<e type="setDelay">4</e>
 			<f>Guy_Yagai_04</f>
 			<e type="setAttackBox">o_hit</e>
@@ -517,7 +516,6 @@
 			<e type="setAttackBox">o2_hit</e>
 			<e type="setDelay">4</e>
 			<f>Guy_Yagai_06</f>
-			<e type="setTransition">Fade</e>
 			<e type="setSound">Audio/GuyV2/NagaMerah.ogg</e>
 			<e type="setDelay">10</e>
 			<e type="setCharge">40</e>
@@ -539,7 +537,6 @@
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">50</e>
 			<f>Guy_Yagai_12</f>
-			<e type="setTransition">Fade</e>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">60</e>
 			<f>Guy_Yagai_13</f>
@@ -548,7 +545,6 @@
 			<f>Guy_Yagai_14</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">60</e>
-			<e type="setTransition">Fade</e>
 			<f>MGRed_Skill05_017</f>
 			<e type="setSound">Audio/GuyV2/Yagai.ogg</e>
 			<e type="setAttackBox">o_hit</e>

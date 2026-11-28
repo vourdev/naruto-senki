@@ -129,11 +129,11 @@ bool ActionButton::isCanClick()
 		if (_isDoubleSkill)
 		{
 			// double click solution
-			if (_clickNum == 0 && _delegate->getSkillFinish() && getTimeCount() == 0 && !_delegate->ougisLayer)
+			if (_clickNum == 0 && _delegate->getSkillFinish() && getTimeCount() == 0 && !_isLock && !_delegate->ougisLayer)
 			{
 				return true;
 			}
-			else if (_clickNum == 1 && _delegate->getSkillFinish() && !_delegate->ougisLayer)
+			else if (_clickNum == 1 && _delegate->getSkillFinish() && !_isLock && !_delegate->ougisLayer)
 			{
 				return true;
 			}
@@ -618,6 +618,11 @@ void ActionButton::updateProgressMark()
 				proressblinkSprite->setRotation(-180);
 		}
 	}
+	if (_isLock && proressblinkMask)
+	{
+		proressblinkMask->stopAllActions();
+		proressblinkMask->setVisible(false);
+	}
 	syncOugisOverlays();
 }
 
@@ -645,53 +650,39 @@ void ActionButton::reset()
 
 void ActionButton::setLock()
 {
-	// All skills unlocked for Blacksoul Edition
-	_isLock = false;
-	if (markSprite)
+	_isLock = true;
+	setColor(ccc3(110, 110, 110));
+	if (markSprite && _abType != OUGIS1 && _abType != OUGIS2)
 	{
 		markSprite->stopAllActions();
-		markSprite->setPercentage(0);
+		markSprite->setPercentage(100);
 	}
 	if (proressblinkMask)
 	{
-		proressblinkMask->setVisible(true);
+		proressblinkMask->stopAllActions();
+		proressblinkMask->setVisible(false);
 	}
+	syncOugisOverlays();
 }
 
 void ActionButton::unLock()
 {
+	_isLock = false;
+	setColor(ccWHITE);
 	if (markSprite)
 	{
 		markSprite->stopAllActions();
 		markSprite->setPercentage(0);
 	}
 
-	uint32_t ckr = getGameLayer()->currentPlayer->getCKR();
-	uint32_t ckr2 = getGameLayer()->currentPlayer->getCKR2();
-
-	if (_abType == OUGIS1)
+	if (_abType == OUGIS1 || _abType == OUGIS2)
 	{
-		if (ckr >= 15000)
-		{
-			if (proressblinkMask)
-			{
-				proressblinkMask->setVisible(true);
-			}
-		}
+		updateProgressMark();
 	}
-	else if (_abType == OUGIS2)
+	else
 	{
-		if (ckr2 >= 25000)
-		{
-			if (proressblinkMask)
-			{
-				proressblinkMask->setVisible(false);
-			}
-		}
+		syncOugisOverlays();
 	}
-
-	_isLock = false;
-	syncOugisOverlays();
 }
 
 void ActionButton::createFreezeAnimation()
