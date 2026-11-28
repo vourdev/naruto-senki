@@ -42,8 +42,6 @@ public:
 			return HeroEnum::Nagato;
 		if (currentName == HeroEnum::MadaraUchiha)
 			return HeroEnum::MadaraSixPaths;
-		if (currentName == HeroEnum::Minato)
-			return HeroEnum::MinatoHokage;
 		if (currentName == HeroEnum::MinatoHokage || currentName == HeroEnum::HokageMinato)
 			return HeroEnum::MinatoEdoKcm;
 		if (currentName == HeroEnum::Hashirama)
@@ -72,8 +70,8 @@ public:
 			return HeroEnum::Pain;
 		if (name == HeroEnum::MadaraSixPaths)
 			return HeroEnum::MadaraUchiha;
-		if (name == HeroEnum::MinatoHokage || name == HeroEnum::HokageMinato || name == HeroEnum::MinatoEdoKcm)
-			return HeroEnum::Minato;
+		if (name == HeroEnum::HokageMinato || name == HeroEnum::MinatoEdoKcm)
+			return HeroEnum::MinatoHokage;
 		if (name == HeroEnum::SageHashirama)
 			return HeroEnum::Hashirama;
 		if (name == HeroEnum::DanzoAwakened)
@@ -95,7 +93,6 @@ public:
 			charName == HeroEnum::Tsunade ||
 			charName == HeroEnum::Kankuro ||
 			charName == HeroEnum::SageJiraiya ||
-			charName == HeroEnum::Minato ||
 			charName == HeroEnum::MinatoHokage ||
 			charName == HeroEnum::MinatoEdoKcm ||
 			charName == HeroEnum::Tobi ||
@@ -137,7 +134,7 @@ public:
 			{"Yagura", true},
 			{"HanJinchuriki", true},
 			{"Toneri", true},
-			{"MinatoEdoKcm", false}, // transform of Minato (Minato -> MinatoHokage -> MinatoEdoKcm)
+			{"MinatoEdoKcm", false}, // transform of MinatoHokage (MinatoHokage -> MinatoEdoKcm)
 			// v1.27 server characters
 			{"Anko", true},
 			{"Kabuto", true},

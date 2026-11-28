@@ -71,7 +71,7 @@ public:
 			{"Hashirama", "SENJU HASHIRAMA"},
 			{"Tobirama", "SENJU TOBIRAMA"},
 			{"Hiruzen", "SARUTOBI HIRUZEN"},
-			{"Minato", "NAMIKAZE MINATO"},
+			{"MinatoHokage", "NAMIKAZE MINATO"},
 			{"Jiraiya", "JIRAIYA"},
 			{"Tsunade", "TSUNADE"},
 			{"Orochimaru", "OROCHIMARU"},

@@ -23,7 +23,7 @@
 #include "Shinobi/Kisame.hpp"
 #include "Shinobi/Konan.hpp"
 #include "Shinobi/Lee.hpp"
-#include "Shinobi/Minato.hpp"
+#include "Shinobi/MinatoHokage.hpp"
 // #include "Shinobi/Nagato.hpp"
 #include "Shinobi/Naruto.hpp"
 #include "Shinobi/NarutoKuramaLink.hpp"
@@ -167,7 +167,7 @@ public:
 		is("MaskFuton") 					ptr = new Mask();
 		is("MaskKaton") 					ptr = new Mask();
 		is("MaskRaiton") 					ptr = new Mask();
-		else if (name == "Minato" || name == "MinatoHokage" || name == "HokageMinato" || name == "MinatoEdoKcm") ptr = new Minato();
+		else if (name == "MinatoHokage" || name == "HokageMinato" || name == "MinatoEdoKcm") ptr = new MinatoHokage();
 		is_or("Naruto", "NarutoHarem") 		is_role(Role::Clone) ptr = new NarutoClone();		else ptr = new Naruto();
 		is_or("RikudoNaruto", "NarutoRikudo") is_role(Role::Clone) ptr = new RikudoNarutoClone(); else ptr = new Naruto();
 		is_or("SageNaruto", "NarutoSage") 	is_role(Role::Clone) ptr = new SageNarutoClone();	else ptr = new Naruto();

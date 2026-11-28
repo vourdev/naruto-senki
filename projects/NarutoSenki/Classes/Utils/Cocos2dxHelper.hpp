@@ -218,10 +218,16 @@ static inline void registerCustomHeroUISprites()
 		addSingleSprite(format("UI/SageJiraiya_skill{}.png", i), format("SageJiraiya_skill{}.png", i));
 	addSingleSprite("UI/SageJiraiya_avatar.png", "SageJiraiya_avatar.png");
 	addSingleSprite("Ougis/SageJiraiya_CutIn.png", "SageJiraiya_CutIn.png");
-	// regenerated skill icons that replace Minato's atlas (UI.plist) frames; addSpriteFrame
-	// overrides the atlas entry
-	for (int i = 1; i <= 5; ++i)
-		addSingleSprite(format("UI/Minato_skill{}.png", i), format("Minato_skill{}.png", i));
+	addSingleSprite("Select/MinatoHokage_select.png", "MinatoHokage_select.png");
+	addSingleSprite("Select/MinatoHokage_half.png", "MinatoHokage_half.png");
+	addSingleSprite("Select/MinatoHokage_font.png", "MinatoHokage_font.png");
+	addSingleSprite("UI/MinatoHokage_avatar.png", "MinatoHokage_avatar.png");
+	addSingleSprite("UI/MinatoHokage_avatar.png", "MinatoHokage_avator.png");
+	addSingleSprite("Ougis/MinatoHokage_CutIn.png", "MinatoHokage_CutIn.png");
+	addSingleSprite("Result/MinatoHokage_small.png", "MinatoHokage_small.png");
+	addSingleSprite("Report/MinatoHokage_rp.png", "MinatoHokage_rp.png");
+	addSingleSprite("Report/MinatoHokage_rpf.png", "MinatoHokage_rpf.png");
+	addSingleSprite("Record/MinatoHokage_full.png", "Record/MinatoHokage_full.png");
 	// forms / units without atlas icons: SageNaruto, RikudoNaruto (official v1.27), RockLee (Lee's kit)
 	for (auto h : {"SageNaruto", "RikudoNaruto", "RockLee"})
 		for (int i = 1; i <= 5; ++i)

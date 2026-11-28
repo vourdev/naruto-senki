@@ -31,7 +31,6 @@ namespace HeroEnum
 	mk_const(Lee);
 	mk_const(RockLee);
 
-	mk_const(Minato);
 	mk_const(Nagato);
 	// Naruto
 	mk_const(Naruto);

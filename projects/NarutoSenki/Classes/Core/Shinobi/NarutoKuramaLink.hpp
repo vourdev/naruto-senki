@@ -19,6 +19,10 @@ public:
 	{
 		if (type == NAttack && inGudodamaStance() && skillSPC3Array)
 		{
+			if (isPlayer() && !getGameLayer()->getSkillFinish() && !_isOnlySkillLocked)
+				return;
+			if (_state != State::IDLE && _state != State::WALK)
+				return;
 			launchGudodama();
 			return;
 		}
@@ -59,7 +63,7 @@ public:
 		if (inGudodamaStance() && _gudodamaArmed && _state != State::DEAD)
 		{
 			if (!(notFindHero(0) && notFindFlog(0) && notFindTower(0)) && _mainTarget && skillSPC3Array &&
-				(_state == State::IDLE || _state == State::WALK || _state == State::NATTACK))
+				(_state == State::IDLE || _state == State::WALK))
 			{
 				changeSide(_mainTarget->getPosition() - getPosition());
 				launchGudodama(); // skill12's setActionResume ends the stance

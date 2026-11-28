@@ -20,7 +20,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Lee,
 	HeroEnum::Hiruzen,
 	HeroEnum::Tobirama,
-	HeroEnum::Minato,
+	HeroEnum::MinatoHokage,
 	HeroEnum::Jiraiya,
 	HeroEnum::Tsunade,
 

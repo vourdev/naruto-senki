@@ -174,9 +174,13 @@ public:
 		if (name == "Kakashi")
 		{
 		}
-		else if (name == "Minato")
+		else if (name == "MinatoHokage" || name == "HokageMinato")
 		{
 			_sAttack1isDouble = true;
+		}
+		else
+		{
+			_sAttack1isDouble = false;
 		}
 
 		// init skill3 data & Frame Array
@@ -526,7 +530,7 @@ public:
 		stopAllActions();
 		_state = State::DEAD;
 
-		if (!_monsterArray.empty() && getName() != HeroEnum::Minato)
+		if (!_monsterArray.empty() && !isHiraishinUser())
 		{
 			for (auto mo : _monsterArray)
 			{

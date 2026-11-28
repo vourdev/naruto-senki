@@ -155,51 +155,20 @@
 			<e type="setDelay">5</e>
 			<f>FinalNaruto_NAttack_02</f>
 			<e type="setDelay">-2</e>
+			<e type="setMove">12</e>
+			<e type="setSound">Audio/FinalNaruto/NAttack_04.ogg</e>
 			<f>FinalNaruto_NAttack_03</f>
-			<e type="setDelay">-2</e>
 			<e type="setSound">Audio/FinalNaruto/combo1.ogg</e>
-			<e type="setAttackBox">n_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">-2</e>
 			<f>FinalNaruto_NAttack_05</f>
 			<e type="setDelay">-2</e>
+			<e type="setMove">12</e>
 			<f>FinalNaruto_NAttack_06</f>
-			<e type="setDelay">-2</e>
-			<e type="setSound">Audio/FinalNaruto/combo2.ogg</e>
-			<e type="setAttackBox">n_hit</e>
-			<e type="setMon">FinalNarutoFakeNaruto</e>
-			<f>FinalNaruto_NAttack_07</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_NAttack_08</f>
-			<e type="setDelay">-2</e>
-			<e type="setMove">16</e>
-			<f>FinalNaruto_NAttack_09</f>
-			<e type="setDelay">-2</e>
-			<e type="setSound">Audio/FinalNaruto/NAttack_03.ogg</e>
-			<e type="setMove">32</e>
-			<f>FinalNaruto_NAttack_10</f>
-			<e type="setDelay">-2</e>
 			<e type="setSound">Audio/FinalNaruto/combo3.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>FinalNaruto_NAttack_11</f>
+			<e type="setAttackBox">l_hit</e>
 			<e type="setDelay">-2</e>
-			<f>FinalNaruto_NAttack_12</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_NAttack_13</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_NAttack_14</f>
-			<e type="setDelay">-2</e>
-			<e type="setSound">Audio/FinalNaruto/NAttack_04.ogg</e>
-			<f>FinalNaruto_NAttack_15</f>
-			<e type="setDelay">-2</e>
-			<e type="setSound">Audio/FinalNaruto/damage_o.ogg</e>
-			<e type="setAttackBox">o_hit</e>
-			<f>FinalNaruto_NAttack_16</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_NAttack_17</f>
-			<e type="setDelay">-2</e>
-			<f>FinalNaruto_NAttack_18</f>
-			<e type="setDelay">-2</e>
-			<e type="setMon">FinalNarutoFakeNaruto</e>
-			<f>FinalNaruto_NAttack_19</f>
+			<f>FinalNaruto_NAttack_04</f>
 			<e type="setDelay">-2</e>
 		</frame>
 	</action>

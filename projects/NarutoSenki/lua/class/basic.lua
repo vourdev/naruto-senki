@@ -18,7 +18,7 @@ ns.CharactersLayout = {
     -- Row 2: Team 10 (4-col) & Team 8 (4-col)
     'Shikamaru',    'Ino',          'Choji',        'Asuma',        'Kiba',         'Hinata',       'Shino',        'Kurenai',
     -- Row 3: Hokage (4-col) & Sannin (4-col)
-    'Hashirama',    'Tobirama',     'Hiruzen',      'Minato',       'Jiraiya',      'Tsunade',      'Orochimaru',   'Kabuto',
+    'Hashirama',    'Tobirama',     'Hiruzen',      'MinatoHokage', 'Jiraiya',      'Tsunade',      'Orochimaru',   'Kabuto',
 
     -- Page 2: Akatsuki (2 rows), Sunagakure & Team Taka (19 + 5 '?')
     -- Row 1: Akatsuki Duos

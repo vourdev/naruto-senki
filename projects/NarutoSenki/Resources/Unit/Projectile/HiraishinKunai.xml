@@ -71,8 +71,6 @@
 			<e type="setDelay">10</e>
 			<f>HiraishinKunai_Move_03</f>
 			<e type="setAttackBox">bl_hit</e>
-			<f>HiraishinKunai_Move_04</f>
-			<e type="setAttackBox">bl_hit</e>
 		</frame>
 	</action>
 
