@@ -72,8 +72,8 @@
 		<data>
 			<p type="attackType">nAttack</p>
 			<p type="attackValue">60</p>
-			<p type="attackRangeX">16</p>
-			<p type="attackRangeY">16</p>
+			<p type="attackRangeX">36</p>
+			<p type="attackRangeY">48</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
@@ -81,6 +81,7 @@
 			<e type="setSound">Audio/SasukeRinnegan/2Basic.ogg</e>
 			<f>SasukeRinnegan_GnAttack_NAttack_02</f>
 			<f>SasukeRinnegan_GnAttack_NAttack_03</f>
+			<e type="setMove">8</e>
 			<f>SasukeRinnegan_GnAttack_NAttack_04</f>
 			<e type="setSound">Audio/SasukeRinnegan/S1SLash.ogg</e>
 			<e type="setAttackBox">n_hit</e>
@@ -94,6 +95,7 @@
 			<e type="setSound">Audio/SasukeRinnegan/Slash.ogg</e>
 			<f>SasukeRinnegan_GnAttack_NAttack_09</f>
 			<e type="setSound">Audio/SasukeRinnegan/spear.ogg</e>
+			<e type="setMove">12</e>
 			<f>SasukeRinnegan_GnAttack_NAttack_10</f>
 			<e type="setAttackBox">f_hit</e>
 			<f>SasukeRinnegan_GnAttack_NAttack_11</f>
@@ -103,9 +105,12 @@
 			<f>SasukeRinnegan_GnAttack_NAttack_13</f>
 			<f>SasukeRinnegan_GnAttack_NAttack_14</f>
 			<e type="setSound">Audio/SasukeRinnegan/Dash.ogg</e>
+			<e type="setMove">20</e>
 			<f>SasukeRinnegan_GnAttack_NAttack_15</f>
+			<e type="setMove">16</e>
 			<f>SasukeRinnegan_GnAttack_NAttack_16</f>
 			<e type="setSound">Audio/SasukeRinnegan/chidori.ogg</e>
+			<e type="setMove">12</e>
 			<f>SasukeRinnegan_GnAttack_NAttack_17</f>
 			<e type="setAttackBox">n_hit</e>
 			<f>SasukeRinnegan_GnAttack_NAttack_18</f>
