@@ -164,6 +164,7 @@ bool AppDelegate::applicationDidFinishLaunching()
 	pDirector->setDisplayStats(false);
 
 	nswos::options::applyStartupSettings();
+	seedRandOnce();
 
 	Internal::initAllSystems();
 

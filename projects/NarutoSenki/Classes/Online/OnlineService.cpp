@@ -1,10 +1,12 @@
 #include "Online/OnlineService.h"
 
+#include "Data/UnitDefines.h"
 #include "Online/Core/Log.h"
 #include "Online/Session/RoomCode.h"
 
 #include <chrono>
 #include <cstdlib>
+#include <random>
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
 #include "platform/android/jni/JniHelper.h"
@@ -22,6 +24,7 @@ void ccSink(const char *line)
 }
 
 const char *kNameKey = "online_player_name";
+const char *kClientIdKey = "online_client_id";
 } // namespace
 
 OnlineService *OnlineService::get()
@@ -62,6 +65,20 @@ static uint32_t wifiGateway()
 	}
 #endif
 	return 0;
+}
+
+uint32_t OnlineService::clientId()
+{
+	int stored = CCUserDefault::sharedUserDefault()->getIntegerForKey(kClientIdKey, 0);
+	if (stored != 0)
+		return uint32_t(stored);
+	std::random_device rd;
+	uint32_t cid = uint32_t(rd()) ^ uint32_t(std::chrono::steady_clock::now().time_since_epoch().count());
+	if (cid == 0)
+		cid = 1;
+	CCUserDefault::sharedUserDefault()->setIntegerForKey(kClientIdKey, int(cid & 0x7FFFFFFFu));
+	CCUserDefault::sharedUserDefault()->flush();
+	return cid & 0x7FFFFFFFu;
 }
 
 void OnlineService::startTicking()
@@ -107,7 +124,7 @@ bool OnlineService::join(const std::string &code, const std::string &name)
 	SessionOptions opts;
 	if (const uint32_t g = wifiGateway())
 		opts.gateways.push_back(g);
-	if (!_client->join(code, name, _now, opts))
+	if (!_client->join(code, name, _now, opts, clientId()))
 	{
 		_client.reset();
 		stopTicking();
@@ -125,7 +142,7 @@ bool OnlineService::joinIp(const std::string &ip, const std::string &code, const
 	_events.clear();
 	_client.reset(new ClientSession());
 	startTicking();
-	if (!_client->joinAddr(NetAddr{addr, kGamePort}, code, name, _now))
+	if (!_client->joinAddr(NetAddr{addr, kGamePort}, code, name, _now, SessionOptions(), clientId()))
 	{
 		_client.reset();
 		stopTicking();
@@ -142,10 +159,54 @@ void OnlineService::leave()
 		_client->leave();
 	_host.reset();
 	_client.reset();
+	_events.clear();
+	_hasGoBattle = false;
+	_matchBegun = false;
+	_goBattle = GoBattle();
 	stopTicking();
 }
 
 bool OnlineService::setMode(uint8_t mode, uint8_t mapId) { return _host && _host->setMode(mode, mapId); }
+
+bool OnlineService::startMatch(bool enemyGuardian, bool teamGuardian)
+{
+	if (!_host)
+		return false;
+	std::vector<std::string> pool;
+	pool.reserve(kHeroNum);
+	for (size_t i = 0; i < kHeroNum; ++i)
+		if (kHeroList[i] && kHeroList[i][0] != '\0')
+			pool.emplace_back(kHeroList[i]);
+	const uint32_t seed = uint32_t(std::chrono::steady_clock::now().time_since_epoch().count()) ^ uint32_t(std::rand());
+	return _host->startSelect(seed, enemyGuardian, teamGuardian, pool);
+}
+
+bool OnlineService::pickHero(uint8_t slotIndex, const std::string &hero)
+{
+	if (_host)
+		return _host->pickHero(slotIndex, hero, 0);
+	if (_client)
+		return _client->sendPickHero(slotIndex, hero);
+	return false;
+}
+
+bool OnlineService::setSelectReady(bool ready)
+{
+	if (_host)
+		return _host->setSelectReady(ready, 0);
+	if (_client)
+		return _client->sendSelectReady(ready);
+	return false;
+}
+
+bool OnlineService::notifyLoaded()
+{
+	if (_host)
+		return _host->notifyLoaded(0);
+	if (_client)
+		return _client->sendLoaded();
+	return false;
+}
 
 std::string OnlineService::code() const
 {
@@ -154,19 +215,45 @@ std::string OnlineService::code() const
 	return "";
 }
 
-bool OnlineService::lobby(LobbyState &out, uint8_t &myId) const
+uint8_t OnlineService::myId() const
+{
+	if (_host)
+		return 0;
+	if (_client && _client->joined())
+		return _client->myId();
+	return kNoPlayer;
+}
+
+bool OnlineService::lobby(LobbyState &out, uint8_t &myIdOut) const
 {
 	if (_host)
 	{
 		out = _host->lobby().snapshot();
-		myId = 0;
+		myIdOut = 0;
 		return true;
 	}
 	if (_client && _client->joined())
 	{
 		out = _client->lobby();
-		myId = _client->myId();
+		myIdOut = _client->myId();
 		return true;
+	}
+	return false;
+}
+
+bool OnlineService::selectState(SelectState &out, uint8_t &myIdOut) const
+{
+	if (_host)
+	{
+		out = _host->selectState();
+		myIdOut = 0;
+		return !out.slots.empty();
+	}
+	if (_client && _client->joined())
+	{
+		out = _client->selectState();
+		myIdOut = _client->myId();
+		return !out.slots.empty();
 	}
 	return false;
 }
@@ -176,6 +263,54 @@ std::vector<ServiceEvent> OnlineService::poll()
 	std::vector<ServiceEvent> out;
 	out.swap(_events);
 	return out;
+}
+
+RemoteController *OnlineService::remoteController(uint8_t slotIndex)
+{
+	return _host ? _host->remoteController(slotIndex) : nullptr;
+}
+
+std::vector<ClientActionQueued> OnlineService::pollClientActions()
+{
+	return _host ? _host->pollClientActions() : std::vector<ClientActionQueued>{};
+}
+
+void OnlineService::broadcastSnapshot(const BattleSnapshot &snap)
+{
+	if (_host)
+		_host->broadcastSnapshot(snap);
+}
+
+void OnlineService::broadcastBattleEvent(const BattleEvent &ev)
+{
+	if (_host)
+		_host->broadcastBattleEvent(ev);
+}
+
+bool OnlineService::finishHostMatch(bool konohaWin, uint16_t kKills, uint16_t aKills, uint16_t totalSec)
+{
+	return _host && _host->finishMatch(konohaWin, kKills, aKills, totalSec);
+}
+
+void OnlineService::sendInput(const std::vector<InputSample> &samples)
+{
+	if (_client)
+		_client->sendInput(samples);
+}
+
+bool OnlineService::sendClientAction(uint8_t kind, uint8_t arg)
+{
+	return _client && _client->sendClientAction(kind, arg);
+}
+
+std::vector<BattleSnapshot> OnlineService::pollSnapshots()
+{
+	return _client ? _client->pollSnapshots() : std::vector<BattleSnapshot>{};
+}
+
+std::vector<BattleEvent> OnlineService::pollBattleEvents()
+{
+	return _client ? _client->pollBattleEvents() : std::vector<BattleEvent>{};
 }
 
 void OnlineService::update(float)
@@ -195,6 +330,18 @@ void OnlineService::update(float)
 			case HostEvent::PlayerLeft: se.type = "playerLeft"; break;
 			case HostEvent::PlayerTimedOut: se.type = "playerLeft"; se.reason = 1; break;
 			case HostEvent::LobbyChanged: se.type = "lobby"; break;
+			case HostEvent::SelectChanged: se.type = "selectChanged"; break;
+			case HostEvent::GoBattle:
+				_goBattle = _host->goBattleConfig();
+				_hasGoBattle = true;
+				_matchBegun = false;
+				se.type = "goBattle";
+				break;
+			case HostEvent::BeginMatch:
+				_matchBegun = true;
+				se.type = "beginMatch";
+				break;
+			case HostEvent::BattleEventReceived: se.type = "battleEvent"; break;
 			}
 			_events.push_back(se);
 		}
@@ -215,6 +362,19 @@ void OnlineService::update(float)
 			case ClientEvent::Rejected: se.type = "rejected"; ended = true; break;
 			case ClientEvent::LobbyChanged: se.type = "lobby"; break;
 			case ClientEvent::HostLost: se.type = "hostLost"; ended = true; break;
+			case ClientEvent::SelectStarted: se.type = "selectStarted"; break;
+			case ClientEvent::SelectChanged: se.type = "selectChanged"; break;
+			case ClientEvent::GoBattle:
+				_goBattle = _client->goBattleConfig();
+				_hasGoBattle = true;
+				_matchBegun = false;
+				se.type = "goBattle";
+				break;
+			case ClientEvent::BeginMatch:
+				_matchBegun = true;
+				se.type = "beginMatch";
+				break;
+			case ClientEvent::BattleEventReceived: se.type = "battleEvent"; break;
 			}
 			_events.push_back(se);
 		}
@@ -240,7 +400,10 @@ std::string OnlineService::playerName()
 	std::string name = CCUserDefault::sharedUserDefault()->getStringForKey(kNameKey, "");
 	if (name.empty())
 	{
-		name = "Player " + std::to_string(1 + std::rand() % 9);
+		// B15: avoid collision-prone 1..9 default names across phones on the same LAN
+		std::random_device rd;
+		const unsigned num = 10u + (uint32_t(rd()) % 90u);
+		name = "Player " + std::to_string(num);
 		setPlayerName(name);
 	}
 	return name;

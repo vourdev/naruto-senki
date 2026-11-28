@@ -5,7 +5,8 @@
 
 namespace online
 {
-bool ClientSession::join(const std::string &code, const std::string &name, double now, const SessionOptions &opts)
+bool ClientSession::join(const std::string &code, const std::string &name, double now,
+						 const SessionOptions &opts, uint32_t clientId)
 {
 	std::string normalized;
 	if (!room::normalize(code, normalized))
@@ -14,6 +15,7 @@ bool ClientSession::join(const std::string &code, const std::string &name, doubl
 	_opts = opts;
 	_code = normalized;
 	_name = name;
+	_clientId = clientId;
 	DiscoveryOptions d;
 	d.port = opts.discoveryPort;
 	d.overrideTargets = opts.discoveryTargets;
@@ -26,7 +28,7 @@ bool ClientSession::join(const std::string &code, const std::string &name, doubl
 }
 
 bool ClientSession::joinAddr(const NetAddr &host, const std::string &code, const std::string &name, double now,
-							 const SessionOptions &opts)
+							 const SessionOptions &opts, uint32_t clientId)
 {
 	std::string normalized;
 	if (!room::normalize(code, normalized))
@@ -35,6 +37,7 @@ bool ClientSession::joinAddr(const NetAddr &host, const std::string &code, const
 	_opts = opts;
 	_code = normalized;
 	_name = name;
+	_clientId = clientId;
 	_host = host;
 	_events.push_back({ClientEvent::Searching});
 	beginRequest(now);
@@ -53,6 +56,7 @@ void ClientSession::beginRequest(double now)
 	_requestStarted = now;
 	_lastRequest = -1;
 	_lastHeard = now;
+	_lastBeat = -1; // B16: reset heartbeat timer per join attempt
 }
 
 void ClientSession::sendJoinRequest()
@@ -61,6 +65,7 @@ void ClientSession::sendJoinRequest()
 	req.code = _code;
 	req.name = _name;
 	req.protoVersion = _opts.protoVersion;
+	req.clientId = _clientId;
 	PacketHeader h;
 	h.type = uint8_t(MsgType::JoinRequest);
 	ByteWriter w;
@@ -93,6 +98,69 @@ void ClientSession::leave()
 	_phase = Phase::Idle;
 	_myId = kNoPlayer;
 	_lobby = LobbyState();
+	_startMatch = StartMatch();
+	_selectState = SelectState();
+	_goBattle = GoBattle();
+	_snapshots.clear();
+	_battleEvents.clear();
+}
+
+bool ClientSession::sendPickHero(uint8_t slotIndex, const std::string &hero)
+{
+	if (_phase != Phase::Joined || hero.empty())
+		return false;
+	_channel.queueReliable(MsgType::PickHero, toBytes(PickHero{slotIndex, hero}));
+	return true;
+}
+
+bool ClientSession::sendSelectReady(bool ready)
+{
+	if (_phase != Phase::Joined)
+		return false;
+	_channel.queueReliable(MsgType::SelectReady, toBytes(SelectReady{ready}));
+	return true;
+}
+
+bool ClientSession::sendLoaded()
+{
+	if (_phase != Phase::Joined)
+		return false;
+	_channel.queueReliable(MsgType::ClientLoaded, toBytes(ClientLoaded{1}));
+	return true;
+}
+
+void ClientSession::sendInput(const std::vector<InputSample> &samples)
+{
+	if (_phase != Phase::Joined || !_socket.isOpen() || samples.empty())
+		return;
+	PlayerInput pi;
+	const size_t start = samples.size() > 3 ? samples.size() - 3 : 0;
+	pi.samples.assign(samples.begin() + long(start), samples.end());
+	const auto pkt = _channel.wrapUnreliable(MsgType::PlayerInput, toBytes(pi));
+	_socket.sendTo(_host, pkt.data(), pkt.size());
+}
+
+bool ClientSession::sendClientAction(uint8_t kind, uint8_t arg)
+{
+	if (_phase != Phase::Joined)
+		return false;
+	_channel.queueReliable(MsgType::ClientAction, toBytes(ClientAction{kind, arg}));
+	return true;
+}
+
+std::vector<BattleSnapshot> ClientSession::pollSnapshots()
+{
+	std::vector<BattleSnapshot> out;
+	out.insert(out.end(), std::make_move_iterator(_snapshots.begin()), std::make_move_iterator(_snapshots.end()));
+	_snapshots.clear();
+	return out;
+}
+
+std::vector<BattleEvent> ClientSession::pollBattleEvents()
+{
+	std::vector<BattleEvent> out;
+	out.swap(_battleEvents);
+	return out;
 }
 
 std::vector<ClientEvent> ClientSession::pollEvents()
@@ -142,7 +210,9 @@ void ClientSession::update(double now)
 		_channel.onReceive(h, r, msgs);
 		for (auto &m : msgs)
 		{
-			if (m.type == MsgType::JoinAccept)
+			switch (m.type)
+			{
+			case MsgType::JoinAccept:
 			{
 				JoinAccept acc;
 				if (fromBytes(m.payload, acc))
@@ -152,8 +222,9 @@ void ClientSession::update(double now)
 					_events.push_back({ClientEvent::Joined});
 					log("joined room %s as player %u", _code.c_str(), unsigned(_myId));
 				}
+				break;
 			}
-			else if (m.type == MsgType::LobbyState)
+			case MsgType::LobbyState:
 			{
 				LobbyState st;
 				if (fromBytes(m.payload, st) && st.rev >= _lobby.rev)
@@ -161,11 +232,71 @@ void ClientSession::update(double now)
 					_lobby = st;
 					_events.push_back({ClientEvent::LobbyChanged});
 				}
+				break;
 			}
-			else if (m.type == MsgType::Leave)
+			case MsgType::StartMatch:
 			{
+				StartMatch sm;
+				if (fromBytes(m.payload, sm))
+				{
+					_startMatch = std::move(sm);
+					_selectState = SelectState{1, 30.0f, false, _startMatch.slots};
+					_events.push_back({ClientEvent::SelectStarted});
+				}
+				break;
+			}
+			case MsgType::SelectState:
+			{
+				SelectState ss;
+				if (fromBytes(m.payload, ss) && ss.rev >= _selectState.rev)
+				{
+					_selectState = std::move(ss);
+					_events.push_back({ClientEvent::SelectChanged});
+				}
+				break;
+			}
+			case MsgType::GoBattle:
+			{
+				GoBattle gb;
+				if (fromBytes(m.payload, gb))
+				{
+					_goBattle = std::move(gb);
+					_events.push_back({ClientEvent::GoBattle});
+				}
+				break;
+			}
+			case MsgType::BeginMatch:
+			{
+				_events.push_back({ClientEvent::BeginMatch});
+				break;
+			}
+			case MsgType::BattleSnapshot:
+			{
+				BattleSnapshot snap;
+				if (fromBytes(m.payload, snap))
+				{
+					_snapshots.push_back(std::move(snap));
+					while (_snapshots.size() > 8)
+						_snapshots.pop_front();
+				}
+				break;
+			}
+			case MsgType::BattleEvent:
+			{
+				BattleEvent ev;
+				if (fromBytes(m.payload, ev))
+				{
+					_battleEvents.push_back(std::move(ev));
+					_events.push_back({ClientEvent::BattleEventReceived});
+				}
+				break;
+			}
+			case MsgType::Leave:
+			case MsgType::LeaveBattle:
 				fail(ClientEvent::HostLost);
 				return;
+			default:
+				break;
 			}
 		}
 	}

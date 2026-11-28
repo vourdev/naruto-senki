@@ -49,12 +49,17 @@ bool encode(const JoinRequest &m, ByteWriter &w)
 	w.str(m.code);
 	w.str(m.name);
 	w.u8(m.protoVersion);
+	w.u32(m.clientId);
 	return true;
 }
 
 bool decode(ByteReader &r, JoinRequest &m)
 {
-	return r.str(m.code) && r.str(m.name) && r.u8(m.protoVersion);
+	if (!(r.str(m.code) && r.str(m.name) && r.u8(m.protoVersion)))
+		return false;
+	if (!r.u32(m.clientId))
+		m.clientId = 0;
+	return true;
 }
 
 bool encode(const JoinAccept &m, ByteWriter &w)
@@ -115,4 +120,331 @@ bool encode(const HostSetMode &m, ByteWriter &w)
 }
 
 bool decode(ByteReader &r, HostSetMode &m) { return r.u8(m.mode) && r.u8(m.mapId); }
+
+bool encode(const SelectSlot &m, ByteWriter &w)
+{
+	w.u8(m.slotIndex);
+	w.u8(m.playerId);
+	w.u8(m.group);
+	w.str(m.name);
+	w.str(m.hero);
+	w.u8(m.ready ? 1 : 0);
+	return true;
+}
+
+bool decode(ByteReader &r, SelectSlot &m)
+{
+	uint8_t rdy = 0;
+	if (!(r.u8(m.slotIndex) && r.u8(m.playerId) && r.u8(m.group) && r.str(m.name) && r.str(m.hero) && r.u8(rdy)))
+		return false;
+	m.ready = rdy != 0;
+	return true;
+}
+
+bool encode(const StartMatch &m, ByteWriter &w)
+{
+	w.u32(m.seed);
+	w.u8(m.mode);
+	w.u8(m.teamSize);
+	w.u8(m.mapId);
+	w.u8(uint8_t((m.enemyGuardian ? 1 : 0) | (m.teamGuardian ? 2 : 0)));
+	w.u8(uint8_t(m.slots.size()));
+	for (const auto &s : m.slots)
+		encode(s, w);
+	return true;
+}
+
+bool decode(ByteReader &r, StartMatch &m)
+{
+	uint8_t flags = 0, n = 0;
+	if (!(r.u32(m.seed) && r.u8(m.mode) && r.u8(m.teamSize) && r.u8(m.mapId) && r.u8(flags) && r.u8(n)) || n > kMaxSlots)
+		return false;
+	m.enemyGuardian = (flags & 1) != 0;
+	m.teamGuardian = (flags & 2) != 0;
+	m.slots.clear();
+	for (uint8_t i = 0; i < n; ++i)
+	{
+		SelectSlot s;
+		if (!decode(r, s))
+			return false;
+		m.slots.push_back(std::move(s));
+	}
+	return true;
+}
+
+bool encode(const PickHero &m, ByteWriter &w)
+{
+	w.u8(m.slotIndex);
+	w.str(m.hero);
+	return true;
+}
+
+bool decode(ByteReader &r, PickHero &m) { return r.u8(m.slotIndex) && r.str(m.hero); }
+
+bool encode(const SelectReady &m, ByteWriter &w)
+{
+	w.u8(m.ready ? 1 : 0);
+	return true;
+}
+
+bool decode(ByteReader &r, SelectReady &m)
+{
+	uint8_t v = 0;
+	if (!r.u8(v))
+		return false;
+	m.ready = v != 0;
+	return true;
+}
+
+bool encode(const SelectState &m, ByteWriter &w)
+{
+	w.u32(m.rev);
+	w.f32q(m.remainingSec, 0.1f);
+	w.u8(m.allReady ? 1 : 0);
+	w.u8(uint8_t(m.slots.size()));
+	for (const auto &s : m.slots)
+		encode(s, w);
+	return true;
+}
+
+bool decode(ByteReader &r, SelectState &m)
+{
+	uint8_t allRdy = 0, n = 0;
+	if (!(r.u32(m.rev) && r.f32q(m.remainingSec, 0.1f) && r.u8(allRdy) && r.u8(n)) || n > kMaxSlots)
+		return false;
+	m.allReady = allRdy != 0;
+	m.slots.clear();
+	for (uint8_t i = 0; i < n; ++i)
+	{
+		SelectSlot s;
+		if (!decode(r, s))
+			return false;
+		m.slots.push_back(std::move(s));
+	}
+	return true;
+}
+
+bool encode(const GoBattle &m, ByteWriter &w)
+{
+	w.u32(m.seed);
+	w.u8(m.mode);
+	w.u8(m.teamSize);
+	w.u8(m.mapId);
+	w.u8(uint8_t((m.enemyGuardian ? 1 : 0) | (m.teamGuardian ? 2 : 0)));
+	w.u8(uint8_t(m.lineup.size()));
+	for (const auto &s : m.lineup)
+		encode(s, w);
+	return true;
+}
+
+bool decode(ByteReader &r, GoBattle &m)
+{
+	uint8_t flags = 0, n = 0;
+	if (!(r.u32(m.seed) && r.u8(m.mode) && r.u8(m.teamSize) && r.u8(m.mapId) && r.u8(flags) && r.u8(n)) || n > kMaxSlots)
+		return false;
+	m.enemyGuardian = (flags & 1) != 0;
+	m.teamGuardian = (flags & 2) != 0;
+	m.lineup.clear();
+	for (uint8_t i = 0; i < n; ++i)
+	{
+		SelectSlot s;
+		if (!decode(r, s))
+			return false;
+		m.lineup.push_back(std::move(s));
+	}
+	return true;
+}
+
+bool encode(const ClientLoaded &m, ByteWriter &w)
+{
+	w.u8(m.ok);
+	return true;
+}
+
+bool decode(ByteReader &r, ClientLoaded &m) { return r.u8(m.ok); }
+
+bool encode(const BeginMatch &m, ByteWriter &w)
+{
+	w.u32(m.serverTick);
+	return true;
+}
+
+bool decode(ByteReader &r, BeginMatch &m) { return r.u32(m.serverTick); }
+
+bool encode(const PlayerInput &m, ByteWriter &w)
+{
+	const uint8_t n = uint8_t(m.samples.size() > 3 ? 3 : m.samples.size());
+	w.u8(n);
+	for (uint8_t i = 0; i < n; ++i)
+	{
+		const auto &s = m.samples[i];
+		w.varint(s.tick);
+		w.u8(uint8_t(s.joyX));
+		w.u8(uint8_t(s.joyY));
+		w.u16(s.buttons);
+	}
+	return true;
+}
+
+bool decode(ByteReader &r, PlayerInput &m)
+{
+	uint8_t n = 0;
+	if (!r.u8(n) || n > 3)
+		return false;
+	m.samples.clear();
+	for (uint8_t i = 0; i < n; ++i)
+	{
+		InputSample s;
+		uint8_t jx = 0, jy = 0;
+		if (!(r.varint(s.tick) && r.u8(jx) && r.u8(jy) && r.u16(s.buttons)))
+			return false;
+		s.joyX = int8_t(jx);
+		s.joyY = int8_t(jy);
+		m.samples.push_back(s);
+	}
+	return true;
+}
+
+bool encode(const ClientAction &m, ByteWriter &w)
+{
+	w.u8(m.kind);
+	w.u8(m.arg);
+	return true;
+}
+
+bool decode(ByteReader &r, ClientAction &m) { return r.u8(m.kind) && r.u8(m.arg); }
+
+bool encode(const BattleSnapshot &m, ByteWriter &w)
+{
+	w.varint(m.tick);
+	w.u16(m.gameSeconds);
+	w.u16(m.konohaKills);
+	w.u16(m.akatsukiKills);
+	const uint8_t hn = uint8_t(m.heroes.size() > kMaxSlots ? kMaxSlots : m.heroes.size());
+	w.u8(hn);
+	for (uint8_t i = 0; i < hn; ++i)
+	{
+		const auto &h = m.heroes[i];
+		w.u8(h.slotIndex);
+		w.f32q(h.x, 1.0f);
+		w.f32q(h.y, 1.0f);
+		w.varint(h.hp);
+		w.varint(h.maxHp);
+		w.varint(h.ckr);
+		w.varint(h.ckr2);
+		w.varint(h.coin);
+		w.u8(h.lv);
+		w.u8(h.state);
+		w.u16(h.flags);
+		w.u16(h.actionSeq);
+		w.u8(h.killNum);
+		w.u8(h.deadNum);
+		w.u8(h.flogNum);
+		w.u8(h.rebornSec);
+		w.u8(h.gears[0]);
+		w.u8(h.gears[1]);
+		w.u8(h.gears[2]);
+	}
+	const uint8_t tn = uint8_t(m.towers.size() > 16 ? 16 : m.towers.size());
+	w.u8(tn);
+	for (uint8_t i = 0; i < tn; ++i)
+	{
+		const auto &t = m.towers[i];
+		w.u8(t.towerIdx);
+		w.varint(t.hp);
+		w.varint(t.maxHp);
+		w.u8(t.destroyed ? 1 : 0);
+	}
+	const uint8_t fn = uint8_t(m.flogs.size() > 24 ? 24 : m.flogs.size());
+	w.u8(fn);
+	for (uint8_t i = 0; i < fn; ++i)
+	{
+		const auto &f = m.flogs[i];
+		w.u16(f.flogId);
+		w.u8(uint8_t((f.group & 1) | (f.flipX ? 2 : 0)));
+		w.f32q(f.x, 1.0f);
+		w.f32q(f.y, 1.0f);
+		w.varint(f.hp);
+		w.varint(f.maxHp);
+		w.u8(f.state);
+	}
+	return true;
+}
+
+bool decode(ByteReader &r, BattleSnapshot &m)
+{
+	uint8_t hn = 0;
+	if (!(r.varint(m.tick) && r.u16(m.gameSeconds) && r.u16(m.konohaKills) && r.u16(m.akatsukiKills) && r.u8(hn)) ||
+		hn > kMaxSlots)
+		return false;
+	m.heroes.clear();
+	for (uint8_t i = 0; i < hn; ++i)
+	{
+		HeroSnap h;
+		if (!(r.u8(h.slotIndex) && r.f32q(h.x, 1.0f) && r.f32q(h.y, 1.0f) && r.varint(h.hp) &&
+			  r.varint(h.maxHp) && r.varint(h.ckr) && r.varint(h.ckr2) && r.varint(h.coin) && r.u8(h.lv) &&
+			  r.u8(h.state) && r.u16(h.flags) && r.u16(h.actionSeq) && r.u8(h.killNum) && r.u8(h.deadNum) &&
+			  r.u8(h.flogNum) && r.u8(h.rebornSec) && r.u8(h.gears[0]) && r.u8(h.gears[1]) && r.u8(h.gears[2])))
+			return false;
+		m.heroes.push_back(h);
+	}
+	uint8_t tn = 0;
+	if (!r.u8(tn) || tn > 16)
+		return false;
+	m.towers.clear();
+	for (uint8_t i = 0; i < tn; ++i)
+	{
+		TowerSnap t;
+		uint8_t d = 0;
+		if (!(r.u8(t.towerIdx) && r.varint(t.hp) && r.varint(t.maxHp) && r.u8(d)))
+			return false;
+		t.destroyed = d != 0;
+		m.towers.push_back(t);
+	}
+	uint8_t fn = 0;
+	if (!r.u8(fn) || fn > 24)
+		return false;
+	m.flogs.clear();
+	for (uint8_t i = 0; i < fn; ++i)
+	{
+		FlogSnap f;
+		uint8_t packed = 0;
+		if (!(r.u16(f.flogId) && r.u8(packed) && r.f32q(f.x, 1.0f) && r.f32q(f.y, 1.0f) &&
+			  r.varint(f.hp) && r.varint(f.maxHp) && r.u8(f.state)))
+			return false;
+		f.group = packed & 1;
+		f.flipX = (packed & 2) != 0;
+		m.flogs.push_back(f);
+	}
+	return true;
+}
+
+bool encode(const BattleEvent &m, ByteWriter &w)
+{
+	w.varint(m.tick);
+	w.u8(m.kind);
+	w.u8(m.slotIndex);
+	w.u16(m.arg1);
+	w.u16(m.arg2);
+	w.f32q(m.x, 1.0f);
+	w.f32q(m.y, 1.0f);
+	w.u8(m.flags);
+	w.str(m.name);
+	w.str(m.extra);
+	return true;
+}
+
+bool decode(ByteReader &r, BattleEvent &m)
+{
+	return r.varint(m.tick) && r.u8(m.kind) && r.u8(m.slotIndex) && r.u16(m.arg1) && r.u16(m.arg2) &&
+		   r.f32q(m.x, 1.0f) && r.f32q(m.y, 1.0f) && r.u8(m.flags) && r.str(m.name) && r.str(m.extra);
+}
+
+bool encode(const LeaveBattle &m, ByteWriter &w)
+{
+	w.u8(m.slotIndex);
+	return true;
+}
+
+bool decode(ByteReader &r, LeaveBattle &m) { return r.u8(m.slotIndex); }
 } // namespace online

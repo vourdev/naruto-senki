@@ -28,6 +28,8 @@ enum GameMode : uint32_t
 	Training,
 	// Musou wave survival
 	Musou,
+	// Online Battle (1v1..5v5 synced over LAN/Hotspot UDP)
+	Online,
 
 	__Internal_Max_Length
 }; // namespace GameMode
@@ -60,6 +62,10 @@ struct GameData
 	bool isHardCore = true;
 	bool isRandomChar = false;
 	bool isOnline = false;
+	bool isOnlineHost = true;
+	bool enemyGuardian = true;
+	bool teamGuardian = false;
+	uint8_t onlineTeamSize = 3;
 
 	bool use4v4SpawnLayout = false;
 
@@ -108,7 +114,7 @@ protected:
 	Group playerGroup;
 
 public:
-	const uint8_t kMaxCharCount = 4;
+	const uint8_t kMaxCharCount = 5;
 	const int kDefaultMap = 1;
 	const Group kDefaultGroup = Group::Konoha;
 

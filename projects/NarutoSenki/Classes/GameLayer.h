@@ -158,6 +158,18 @@ public:
 	void cleanupMatchResources(bool endAudioEngine);
 	void onLeft();
 	void onReturnToSelect();
+	void startOnlineBattleLoop();
+	void updateOnlineBattle(float dt);
+	void sendOnlineClientAction(uint8_t kind, uint8_t arg);
+	void handleOnlineGearRefresh();
+	bool isOnlineHost() const;
+	bool isOnlineGuardianEnabled(Group guardianGroup) const;
+	void notifyOnlineActionCast(CharacterBase *unit, ABType type);
+	void notifyOnlineTransform(CharacterBase *unit, const string &targetHero);
+	void notifyOnlineKillReport(CharacterBase *slayer, CharacterBase *victim, int multiKill, int killStreak);
+	void notifyOnlineTowerDestroyed(int towerCharId, const string &slayerName);
+	bool tryOnlineGearBuy(GearType type);
+	bool tryOnlineGearSell(GearType type);
 
 	bool _isSurrender;
 
@@ -166,6 +178,7 @@ public:
 	bool _isHardCoreGame;
 	bool _isRandomChar;
 	bool _isOnlineGame = false;
+	std::string _pendingOnlineGuardianName;
 
 	bool isOnlineGame() const { return _isOnlineGame; }
 
@@ -255,6 +268,23 @@ private:
 	std::unique_ptr<BattleRuntimeSystem> _battleRuntimeSystem;
 	std::unique_ptr<SpawnSystem> _spawnSystem;
 	std::unique_ptr<SessionState> _sessionState;
+
+	std::vector<Hero *> _onlineSlotHeroes;
+	uint16_t _onlineNextFlogId = 1;
+	uint32_t _onlineClientTick = 0;
+	double _onlineLastInputSentSec = -1.0;
+	double _onlineLastSnapshotSentSec = -1.0;
+	int8_t _onlineJoyX = 0;
+	int8_t _onlineJoyY = 0;
+	int8_t _onlineLastSentJoyX = 0;
+	int8_t _onlineLastSentJoyY = 0;
+	uint16_t _onlinePendingBtnEdges = 0;
+	bool _onlineBeginTriggered = false;
+	bool _onlineMatchEnded = false;
+	bool _onlineHostLostShown = false;
+	uint16_t _onlineSyncedSec = 0xFFFF;
+	uint16_t _onlineSyncedKKills = 0xFFFF;
+	uint16_t _onlineSyncedAKills = 0xFFFF;
 };
 
 #define BIND(funcName) std::bind(&funcName, this)

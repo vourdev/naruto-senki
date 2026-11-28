@@ -483,7 +483,7 @@ void HudLayer::initHeroInterface()
 	{
 		initPracticeOptionButton();
 	}
-	else
+	else if (!getGameLayer() || !getGameLayer()->isOnlineGame())
 	{
 		initAutoModeButton();
 	}
@@ -1568,12 +1568,16 @@ void HudLayer::setOugis(const string &name, Group group)
 {
 	if (!ougisLayer)
 	{
-		Ref *pObject;
-		CCArray *childArray = getChildren();
-		CCARRAY_FOREACH(childArray, pObject)
+		const bool isOnline = getGameLayer() && getGameLayer()->isOnlineGame();
+		if (!isOnline)
 		{
-			Node *object = (Node *)pObject;
-			object->pauseSchedulerAndActions();
+			Ref *pObject;
+			CCArray *childArray = getChildren();
+			CCARRAY_FOREACH(childArray, pObject)
+			{
+				Node *object = (Node *)pObject;
+				object->pauseSchedulerAndActions();
+			}
 		}
 
 		ougisLayer = Layer::create();
@@ -1597,12 +1601,16 @@ void HudLayer::removeOugis()
 	ougisLayer->removeFromParent();
 	ougisLayer = nullptr;
 
-	Ref *pObject;
-	CCArray *childArray = getChildren();
-	CCARRAY_FOREACH(childArray, pObject)
+	const bool isOnline = getGameLayer() && getGameLayer()->isOnlineGame();
+	if (!isOnline)
 	{
-		Node *object = (Node *)pObject;
-		object->resumeSchedulerAndActions();
+		Ref *pObject;
+		CCArray *childArray = getChildren();
+		CCARRAY_FOREACH(childArray, pObject)
+		{
+			Node *object = (Node *)pObject;
+			object->resumeSchedulerAndActions();
+		}
 	}
 
 	getGameLayer()->removeOugis();

@@ -46,7 +46,21 @@ function JoinLayer:ctor()
     self._ipMenu:setVisible(false)
     self:addChild(self._ipMenu, 5)
 
-    self:scheduleUpdateWithPriorityLua(function() self:poll() end, 0)
+    self._transitionDone = false
+    self._elapsed = 0
+    if self.setNodeEventEnabled then
+        self:setNodeEventEnabled(true)
+    end
+
+    self:scheduleUpdateWithPriorityLua(function(dt) self:poll(dt) end, 0)
+end
+
+function JoinLayer:onEnterTransitionFinish()
+    self._transitionDone = true
+end
+
+function JoinLayer:onExit()
+    self:unscheduleUpdate()
 end
 
 function JoinLayer:currentCode()
@@ -76,7 +90,9 @@ function JoinLayer:joinByIp()
     self._status:setString('Connecting to ' .. ip .. '...')
 end
 
-function JoinLayer:poll()
+function JoinLayer:poll(dt)
+    self._elapsed = (self._elapsed or 0) + (dt or 0.016)
+    if (not self._transitionDone and self._elapsed < 1.50) or (online.isTransitioning and online.isTransitioning()) then return end
     for _, ev in ipairs(online.poll()) do
         if ev.type == 'joined' then
             -- stop polling: events that arrive during the fade belong to RoomLayer (e.g. hostLost)

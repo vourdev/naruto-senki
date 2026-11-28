@@ -45,10 +45,9 @@ public:
 	void update(float dt) override
 	{
 		GenericShinobi::update(dt);
-		if (getName() != HeroEnum::FinalNaruto || inGudodamaStance() || !isPlayer() || _isAI)
+		if (getName() != HeroEnum::FinalNaruto || inGudodamaStance() || !isHumanPlayer() || _isAI)
 			return;
-		auto gl = getGameLayer();
-		if (!gl || gl->_isAttackButtonRelease)
+		if (_isAttackButtonRelease)
 		{
 			_nAttackHoldTime = 0.0f;
 			_triggeredRikudouHold = false;

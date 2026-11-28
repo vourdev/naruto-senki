@@ -14,8 +14,20 @@ using namespace CocosDenshion;
 using namespace std;
 
 #define winSize Director::sharedDirector()->getWinSize()
-#define random(x) (rand() % x)
-#define setRand() srand((uint32_t)time(0))
+#define random(x) ((x) > 0 ? (rand() % (x)) : 0)
+
+inline void seedRandOnce()
+{
+	static bool seeded = false;
+	if (!seeded)
+	{
+		seeded = true;
+		uint32_t seed = (uint32_t)time(nullptr) ^ (uint32_t)(uintptr_t)&seeded;
+		srand(seed);
+	}
+}
+
+#define setRand() seedRandOnce()
 
 #define is_same(__Str1, __Str2) (strcmp(__Str1, __Str2) == 0)
 #define to_cstr(var) (std::to_string(var).c_str())

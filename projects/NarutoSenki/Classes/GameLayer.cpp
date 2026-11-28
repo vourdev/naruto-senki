@@ -5,9 +5,15 @@
 #include "HudLayer.h"
 #include "StartMenu.h"
 #include "Core/Provider.hpp"
+#include "Core/Tower/Tower.hpp"
+#include "Core/Warrior/Flog.hpp"
+#include <algorithm>
+#include "Data/CharacterRegistry.h"
 #include "GameMode/GameModeImpl.h"
 #include "UI/TrainingInspectorLayer.h"
 #include "Constants/UiFlowKeys.hpp"
+#include "Online/OnlineService.h"
+#include "UI/NswosTheme.hpp"
 #include "UI/NswosOptions.hpp"
 #include "Systems/BattleRuntimeSystem.hpp"
 #include "Systems/SpawnSystem.hpp"
@@ -34,13 +40,23 @@ void BattleRuntimeSystem::onGameStart(GameLayer *layer, bool skipInitFlogs, floa
 	layer->_isStarted = true;
 	layer->getHudLayer()->openingSprite->removeFromParent();
 	layer->getHudLayer()->openingSprite = nullptr;
-	layer->schedule(schedule_selector(GameLayer::updateGameTime), 1.0f);
 	layer->schedule(schedule_selector(GameLayer::checkBackgroundMusic), 2.0f);
+	if (!layer->isOnlineGame() || online::OnlineService::get()->isHost())
+	{
+		layer->schedule(schedule_selector(GameLayer::updateGameTime), 1.0f);
+	}
 	if (!skipInitFlogs)
 	{
-		layer->schedule(schedule_selector(GameLayer::addFlog), flogSpawnDuration);
-		layer->initFlogs();
-		layer->addFlog(0);
+		if (!layer->isOnlineGame() || online::OnlineService::get()->isHost())
+		{
+			layer->schedule(schedule_selector(GameLayer::addFlog), flogSpawnDuration);
+			layer->initFlogs();
+			layer->addFlog(0);
+		}
+		else
+		{
+			layer->initFlogs();
+		}
 	}
 
 	layer->setKeyEventHandler();
@@ -235,7 +251,15 @@ bool GameLayer::init()
 	is4V4Mode = gd.use4v4SpawnLayout;
 	playerGroup = gd.playerGroup;
 	_hasPreloadedGuardian = handler->hasAnyTowers() &&
-							(nswos::options::isEnemyGuardianEnabled() || nswos::options::isTeamGuardianEnabled());
+							(gd.isOnline
+								 ? (gd.enemyGuardian || gd.teamGuardian)
+								 : (nswos::options::isEnemyGuardianEnabled() || nswos::options::isTeamGuardianEnabled()));
+
+	if (_isOnlineGame)
+	{
+		_onlineSlotHeroes.assign(online::kMaxSlots, nullptr);
+		startOnlineBattleLoop();
+	}
 
 	return true;
 }
@@ -337,10 +361,23 @@ void GameLayer::initGard(Group guardianGroup)
 			break;
 		}
 	}
-	if (guardianName.empty())
+	if (!_pendingOnlineGuardianName.empty())
+	{
+		guardianName = _pendingOnlineGuardianName;
+		_pendingOnlineGuardianName.clear();
+	}
+	else if (guardianName.empty())
 	{
 		setRand();
 		guardianName = (random(2) == 0) ? GuardianEnum::Roshi : GuardianEnum::Han;
+	}
+	if (_isOnlineGame && online::OnlineService::get()->isHost())
+	{
+		online::BattleEvent ev;
+		ev.kind = static_cast<uint8_t>(online::BattleEventKind::GuardianSpawn);
+		ev.flags = (guardianGroup == Group::Konoha) ? 0 : 1;
+		ev.name = guardianName;
+		online::OnlineService::get()->broadcastBattleEvent(ev);
 	}
 
 	auto guardian = Provider::create(guardianName, Role::Com, guardianGroup);
@@ -424,34 +461,38 @@ void GameLayer::initHeros()
 	}
 
 	int i = 0;
+	int konohaSpawnIdx = 0;
+	int akatsukiSpawnIdx = 0;
 	for (auto &data : herosDataVector)
 	{
 		if (data.isInit)
 			continue;
 
-		int mapPos = i;
-		if (data.group == Group::Akatsuki)
+		int &teamOrdinal = (data.group == Group::Konoha) ? konohaSpawnIdx : akatsukiSpawnIdx;
+		if (teamOrdinal < MapPosCount)
 		{
-			if (mapPos <= MapPosCount - 1)
-				mapPos += MapPosCount;
+			int mapPos = (data.group == Group::Konoha ? 0 : MapPosCount) + teamOrdinal;
+			if (objectArray && mapPos < static_cast<int>(objectArray->count()))
+			{
+				auto mapdict = (CCDictionary *)objectArray->objectAtIndex(mapPos);
+				int x = ((CCString *)mapdict->objectForKey("x"))->intValue();
+				int y = ((CCString *)mapdict->objectForKey("y"))->intValue();
+				data.setSpawnPoint(Vec2(x, y));
+			}
+			else
+			{
+				data.setSpawnPoint(Vec2(kDefaultSpawns[mapPos % (MapPosCount * 2)]));
+			}
+		}
+		else if (teamOrdinal == 3)
+		{
+			data.setSpawnPoint(data.group == Group::Konoha ? Vec2(432, 80) : Vec2(2608, 80));
 		}
 		else
 		{
-			if (mapPos > MapPosCount - 1)
-				mapPos -= MapPosCount;
+			data.setSpawnPoint(data.group == Group::Konoha ? Vec2(432, 112) : Vec2(2608, 112));
 		}
-
-		if (objectArray)
-		{
-			auto mapdict = (CCDictionary *)objectArray->objectAtIndex(mapPos);
-			int x = ((CCString *)mapdict->objectForKey("x"))->intValue();
-			int y = ((CCString *)mapdict->objectForKey("y"))->intValue();
-			data.setSpawnPoint(Vec2(x, y));
-		}
-		else
-		{
-			data.setSpawnPoint(Vec2(kDefaultSpawns[mapPos % (MapPosCount * 2)]));
-		}
+		teamOrdinal++;
 
 		if (is4V4Mode)
 		{
@@ -480,12 +521,24 @@ void GameLayer::initHeros()
 	}
 
 	schedule(schedule_selector(GameLayer::updateViewPoint), 0.00f);
-	scheduleOnce(schedule_selector(GameLayer::playGameOpeningAnimation), 0.5f);
+	if (!_isOnlineGame)
+	{
+		scheduleOnce(schedule_selector(GameLayer::playGameOpeningAnimation), 0.5f);
+	}
 }
 
 Hero *GameLayer::addHero(const HeroData &data, int charId)
 {
-	return addHero(data.name, data.role, data.group, data.spawnPoint, charId);
+	auto *hero = addHero(data.name, data.role, data.group, data.spawnPoint, charId);
+	if (hero)
+	{
+		hero->_onlineSlot = data.onlineSlot;
+		hero->_isRemotePlayer = data.isRemoteHuman;
+		hero->_isAttackButtonRelease = true;
+		if (data.onlineSlot < _onlineSlotHeroes.size())
+			_onlineSlotHeroes[data.onlineSlot] = hero;
+	}
+	return hero;
 }
 
 Hero *GameLayer::addHero(const string &name, Role role, Group group, Vec2 spawnPoint, int charId)
@@ -556,6 +609,9 @@ void GameLayer::addFlog(float dt)
 	{
 		flog = Flog::create();
 		flog->setID(KonohaFlogName, Role::Flog, Group::Konoha);
+		if (_onlineNextFlogId == 0)
+			_onlineNextFlogId = 1;
+		flog->_onlineFlogId = _onlineNextFlogId++;
 		if (i < kFlogCount / 2)
 			mainPosY = (5.5 - i / 1.5) * 32;
 		else
@@ -573,6 +629,9 @@ void GameLayer::addFlog(float dt)
 	{
 		flog = Flog::create();
 		flog->setID(AkatsukiFlogName, Role::Flog, Group::Akatsuki);
+		if (_onlineNextFlogId == 0)
+			_onlineNextFlogId = 1;
+		flog->_onlineFlogId = _onlineNextFlogId++;
 		if (i < kFlogCount / 2)
 			mainPosY = (5.5 - i / 1.5) * 32;
 		else
@@ -1009,6 +1068,8 @@ void GameLayer::checkTower()
 
 	if (konohaTowerCount == 0 || akatsukiTowerCount == 0)
 	{
+		if (_isOnlineGame && !online::OnlineService::get()->isHost())
+			return;
 		if (playerGroup == Group::Konoha)
 			onGameOver(konohaTowerCount != 0);
 		else
@@ -1034,7 +1095,7 @@ bool GameLayer::isPlayerManualInputBlocked() const
 void GameLayer::setAutoMode(bool enabled)
 {
 	extern GameMode s_GameMode;
-	if (s_GameMode == GameMode::Training)
+	if (_isOnlineGame || s_GameMode == GameMode::Training)
 	{
 		_isAutoMode = false;
 		return;
@@ -1048,6 +1109,7 @@ void GameLayer::setAutoMode(bool enabled)
 	const bool changed = (_isAutoMode != enabled);
 	_isAutoMode = enabled;
 	_isAttackButtonRelease = true;
+	currentPlayer->_isAttackButtonRelease = true;
 
 	if (enabled)
 	{
@@ -1087,6 +1149,8 @@ void GameLayer::toggleAutoMode()
 
 void GameLayer::JoyStickRelease()
 {
+	_onlineJoyX = 0;
+	_onlineJoyY = 0;
 	if (isPlayerManualInputBlocked())
 		return;
 	if (currentPlayer->getState() == State::WALK)
@@ -1097,6 +1161,11 @@ void GameLayer::JoyStickRelease()
 
 void GameLayer::JoyStickUpdate(Vec2 direction)
 {
+	if (_isOnlineGame)
+	{
+		_onlineJoyX = static_cast<int8_t>(clamp(static_cast<int>(std::lround(direction.x * 100.0f)), -100, 100));
+		_onlineJoyY = static_cast<int8_t>(clamp(static_cast<int>(std::lround(direction.y * 100.0f)), -100, 100));
+	}
 	if (isPlayerManualInputBlocked())
 		return;
 	if (!ougisChar)
@@ -1113,6 +1182,27 @@ void GameLayer::attackButtonClick(ABType type)
 	if (type == NAttack)
 	{
 		_isAttackButtonRelease = false;
+		if (currentPlayer)
+			currentPlayer->_isAttackButtonRelease = false;
+	}
+
+	if (_isOnlineGame && !online::OnlineService::get()->isHost())
+	{
+		switch (type)
+		{
+		case NAttack: _onlinePendingBtnEdges |= online::kBtnNAttackClick; break;
+		case SKILL1: _onlinePendingBtnEdges |= online::kBtnSkill1; break;
+		case SKILL2: _onlinePendingBtnEdges |= online::kBtnSkill2; break;
+		case SKILL3: _onlinePendingBtnEdges |= online::kBtnSkill3; break;
+		case OUGIS1: _onlinePendingBtnEdges |= online::kBtnOugi1; break;
+		case OUGIS2: _onlinePendingBtnEdges |= online::kBtnOugi2; break;
+		case Item1:
+			sendOnlineClientAction(static_cast<uint8_t>(online::ClientActionKind::UseItem), 0);
+			break;
+		default:
+			break;
+		}
+		return;
 	}
 
 	if (type == Item1)
@@ -1129,12 +1219,19 @@ void GameLayer::gearButtonClick(GearType type)
 {
 	if (isPlayerManualInputBlocked())
 		return;
+	if (_isOnlineGame && !online::OnlineService::get()->isHost())
+	{
+		sendOnlineClientAction(static_cast<uint8_t>(online::ClientActionKind::UseGear), static_cast<uint8_t>(type));
+		return;
+	}
 	currentPlayer->useGear(type);
 }
 
 void GameLayer::attackButtonRelease()
 {
 	_isAttackButtonRelease = true;
+	if (currentPlayer)
+		currentPlayer->_isAttackButtonRelease = true;
 }
 
 void GameLayer::onPause()
@@ -1215,6 +1312,30 @@ void GameLayer::onGear()
 
 void GameLayer::onGameOver(bool isWin)
 {
+	if (_isOnlineGame)
+	{
+		if (_onlineMatchEnded)
+			return;
+		_onlineMatchEnded = true;
+		unschedule(schedule_selector(GameLayer::updateOnlineBattle));
+		if (online::OnlineService::get()->isHost())
+		{
+			const uint16_t teamKills = (_hudLayer && _hudLayer->KonoLabel) ? to_int(_hudLayer->KonoLabel->getString()) : 0;
+			const uint16_t enemyKills = (_hudLayer && _hudLayer->AkaLabel) ? to_int(_hudLayer->AkaLabel->getString()) : 0;
+			const uint16_t konohaKills = (playerGroup == Group::Konoha) ? teamKills : enemyKills;
+			const uint16_t akatsukiKills = (playerGroup == Group::Konoha) ? enemyKills : teamKills;
+			const bool konohaWin = (playerGroup == Group::Konoha) ? isWin : !isWin;
+			const uint16_t totalSec = static_cast<uint16_t>(getTotalTime());
+			online::OnlineService::get()->finishHostMatch(konohaWin, konohaKills, akatsukiKills, totalSec);
+
+			online::BattleEvent ev;
+			ev.kind = static_cast<uint8_t>(online::BattleEventKind::MatchEnd);
+			ev.arg1 = konohaKills;
+			ev.arg2 = akatsukiKills;
+			ev.flags = konohaWin ? 1 : 0;
+			online::OnlineService::get()->broadcastBattleEvent(ev);
+		}
+	}
 	removeKeyEventHandler();
 
 	if (_isPause)
@@ -1307,8 +1428,12 @@ void GameLayer::cleanupMatchResources(bool endAudioEngine)
 void GameLayer::onLeft()
 {
 	_isExiting = false;
+	unschedule(schedule_selector(GameLayer::updateOnlineBattle));
+	const bool wasOnline = _isOnlineGame;
+	if (wasOnline)
+		online::OnlineService::get()->leave();
 	cleanupMatchResources(true);
-	lua_call_func(UiFlowKeys::kOnGameOver);
+	lua_call_func(wasOnline ? UiFlowKeys::kEnterOnlineMenu : UiFlowKeys::kOnGameOver);
 }
 
 void GameLayer::onReturnToSelect()
@@ -1374,33 +1499,44 @@ void GameLayer::checkBackgroundMusic(float dt)
 
 void GameLayer::setOugis(CharacterBase *sender)
 {
+	if (_isOnlineGame && (!sender || !sender->isPlayer()))
+		return;
+
 	if (!_hudLayer->ougisLayer)
 	{
-		ougisChar = sender;
-
-		CCArray *childArray = getChildren();
-		Ref *pObject;
-		CCARRAY_FOREACH(childArray, pObject)
+		if (!_isOnlineGame)
 		{
-			auto object = (Node *)pObject;
-			object->pauseSchedulerAndActions();
+			ougisChar = sender;
+
+			CCArray *childArray = getChildren();
+			Ref *pObject;
+			CCARRAY_FOREACH(childArray, pObject)
+			{
+				auto object = (Node *)pObject;
+				object->pauseSchedulerAndActions();
+			}
+			pauseSchedulerAndActions();
+
+			updateViewPoint(0.01f);
+
+			blend = LayerColor::create(ccc4(0, 0, 0, 200), winSize.width, winSize.height);
+			blend->setPosition(Vec2(-getPositionX(), -getPositionY()));
+			addChild(blend, 1000);
+			auto flash = LayerColor::create(ccc4(255, 255, 255, 150), winSize.width, winSize.height);
+			flash->setPosition(Vec2(-getPositionX(), -getPositionY()));
+			addChild(flash, 1001);
+			flash->runAction(newSequence(FadeTo::create(0.15f, 0), CCRemoveSelf::create()));
+			sender->setZOrder(2000);
 		}
-		pauseSchedulerAndActions();
+		else
+		{
+			ougisChar = nullptr;
+			blend = nullptr;
+		}
 
-		updateViewPoint(0.01f);
-
-		blend = LayerColor::create(ccc4(0, 0, 0, 200), winSize.width, winSize.height);
-		blend->setPosition(Vec2(-getPositionX(), -getPositionY()));
-		addChild(blend, 1000);
-		auto flash = LayerColor::create(ccc4(255, 255, 255, 150), winSize.width, winSize.height);
-		flash->setPosition(Vec2(-getPositionX(), -getPositionY()));
-		addChild(flash, 1001);
-		flash->runAction(newSequence(FadeTo::create(0.15f, 0), CCRemoveSelf::create()));
-		sender->setZOrder(2000);
-
-		string ougisName = ougisChar->getName();
-		if (ougisChar->getName() == HeroEnum::Guy &&
-			(ougisChar->_skillChangeBuffValue == 17 || ougisChar->getState() == State::O2ATTACK))
+		string ougisName = sender->getName();
+		if (sender->getName() == HeroEnum::Guy &&
+			(sender->_skillChangeBuffValue == 17 || sender->getState() == State::O2ATTACK))
 		{
 			ougisName = "MG";
 		}
@@ -1432,13 +1568,20 @@ void GameLayer::setOugis(CharacterBase *sender)
 			}
 		}
 
-		_hudLayer->setOugis(ougisName, ougisChar->getGroup());
+		_hudLayer->setOugis(ougisName, sender->getGroup());
 	}
 }
 
 void GameLayer::removeOugis()
 {
-	ougisChar->setZOrder(-ougisChar->getPositionY());
+	if (_isOnlineGame)
+	{
+		ougisChar = nullptr;
+		blend = nullptr;
+		return;
+	}
+	if (ougisChar)
+		ougisChar->setZOrder(-ougisChar->getPositionY());
 	CCArray *childArray = getChildren();
 	Ref *pObject;
 	CCARRAY_FOREACH(childArray, pObject)
@@ -1448,7 +1591,11 @@ void GameLayer::removeOugis()
 	}
 	resumeSchedulerAndActions();
 
-	blend->removeFromParent();
+	if (blend)
+	{
+		blend->removeFromParent();
+		blend = nullptr;
+	}
 	ougisChar = nullptr;
 }
 
@@ -1648,7 +1795,11 @@ void GameLayer::keyEventHandle(GLFWwindow *window, int key, int scancode, int ke
 		if (keyState)
 			_gLayer->_hudLayer->nAttackButton->click();
 		else
+		{
 			_gLayer->_isAttackButtonRelease = true;
+			if (_gLayer->currentPlayer)
+				_gLayer->currentPlayer->_isAttackButtonRelease = true;
+		}
 		break;
 	case KEY_L: // Ramen button
 		if (keyState)
@@ -1895,7 +2046,11 @@ void GameLayer::keyEventHandle(int key, int keyState)
 		if (keyState)
 			_gLayer->_hudLayer->nAttackButton->click();
 		else
+		{
 			_gLayer->_isAttackButtonRelease = true;
+			if (_gLayer->currentPlayer)
+				_gLayer->currentPlayer->_isAttackButtonRelease = true;
+		}
 		break;
 	case KEY_L:
 		if (keyState)
@@ -1974,4 +2129,832 @@ bool GameLayer::checkHasAnyMovement()
 	return false;
 }
 #endif
+
+namespace
+{
+constexpr int kOnlineWaitingBannerTag = 9481;
+constexpr int kOnlineHostLostBannerTag = 9482;
+
+std::vector<online::InputSample> &onlineInputHistory()
+{
+	static std::vector<online::InputSample> s_history;
+	return s_history;
+}
+
+uint16_t encodeHeroFlags(CharacterBase *hero)
+{
+	uint16_t f = 0;
+	if (hero->_isFlipped) f |= (1u << 0);
+	if (hero->_isVisable) f |= (1u << 1);
+	if (hero->_isArmored) f |= (1u << 2);
+	if (hero->_isInvincible) f |= (1u << 3);
+	if (hero->getState() == State::DEAD) f |= (1u << 4);
+	if (hero->_isAllAttackLocked || hero->_isOnlySkillLocked) f |= (1u << 5);
+	return f;
+}
+} // namespace
+
+bool GameLayer::isOnlineHost() const
+{
+	return _isOnlineGame && online::OnlineService::get()->isHost();
+}
+
+bool GameLayer::isOnlineGuardianEnabled(Group guardianGroup) const
+{
+	const bool isEnemySide = (guardianGroup != playerGroup);
+	const auto &gd = getGameModeHandler()->gd;
+	return isEnemySide ? gd.enemyGuardian : gd.teamGuardian;
+}
+
+void GameLayer::notifyOnlineActionCast(CharacterBase *unit, ABType type)
+{
+	if (!unit || !isOnlineHost() || unit->_onlineSlot == 255)
+		return;
+	online::BattleEvent ev;
+	ev.kind = static_cast<uint8_t>(online::BattleEventKind::ActionCast);
+	ev.slotIndex = unit->_onlineSlot;
+	ev.arg1 = static_cast<uint16_t>(type);
+	ev.arg2 = ++unit->_onlineActionSeq;
+	ev.x = unit->getPositionX();
+	ev.y = unit->getPositionY();
+	ev.flags = unit->_isFlipped ? 1 : 0;
+	online::OnlineService::get()->broadcastBattleEvent(ev);
+}
+
+void GameLayer::notifyOnlineTransform(CharacterBase *unit, const string &targetHero)
+{
+	if (!unit || !isOnlineHost() || unit->_onlineSlot == 255)
+		return;
+	online::BattleEvent ev;
+	ev.kind = static_cast<uint8_t>(online::BattleEventKind::Transform);
+	ev.slotIndex = unit->_onlineSlot;
+	ev.x = unit->getPositionX();
+	ev.y = unit->getPositionY();
+	ev.name = targetHero;
+	online::OnlineService::get()->broadcastBattleEvent(ev);
+}
+
+void GameLayer::notifyOnlineKillReport(CharacterBase *slayer, CharacterBase *victim, int multiKill, int killStreak)
+{
+	if (!slayer || !victim || !isOnlineHost())
+		return;
+	online::BattleEvent ev;
+	ev.kind = static_cast<uint8_t>(online::BattleEventKind::KillReport);
+	ev.slotIndex = slayer->_onlineSlot;
+	ev.arg1 = victim->_onlineSlot;
+	ev.arg2 = static_cast<uint16_t>(((multiKill & 0xFF) << 8) | (killStreak & 0xFF));
+	ev.flags = victim->isGuardian() ? 1 : 0;
+	ev.name = slayer->getName();
+	ev.extra = victim->getName();
+	online::OnlineService::get()->broadcastBattleEvent(ev);
+}
+
+void GameLayer::notifyOnlineTowerDestroyed(int towerCharId, const string &slayerName)
+{
+	if (!isOnlineHost())
+		return;
+	online::BattleEvent ev;
+	ev.kind = static_cast<uint8_t>(online::BattleEventKind::TowerDestroyed);
+	ev.arg1 = static_cast<uint16_t>(towerCharId);
+	ev.name = slayerName;
+	online::OnlineService::get()->broadcastBattleEvent(ev);
+}
+
+bool GameLayer::tryOnlineGearBuy(GearType type)
+{
+	if (!_isOnlineGame || isOnlineHost() || !currentPlayer)
+		return false;
+	const uint32_t cost = (static_cast<uint32_t>(type) % 3 == 0) ? 500u : 1000u;
+	if (currentPlayer->getGearArray().size() >= 3 || currentPlayer->getCoin() < cost)
+		return false;
+	sendOnlineClientAction(static_cast<uint8_t>(online::ClientActionKind::BuyGear), static_cast<uint8_t>(type));
+	return true;
+}
+
+bool GameLayer::tryOnlineGearSell(GearType type)
+{
+	if (!_isOnlineGame || isOnlineHost() || !currentPlayer)
+		return false;
+	sendOnlineClientAction(static_cast<uint8_t>(online::ClientActionKind::SellGear), static_cast<uint8_t>(type));
+	return true;
+}
+
+void GameLayer::startOnlineBattleLoop()
+{
+	_onlineBeginTriggered = false;
+	_onlineMatchEnded = false;
+	_onlineHostLostShown = false;
+	_onlineNextFlogId = 1;
+	_onlineClientTick = 0;
+	_onlineLastInputSentSec = -1.0;
+	_onlineLastSnapshotSentSec = -1.0;
+	_onlineJoyX = 0;
+	_onlineJoyY = 0;
+	_onlineLastSentJoyX = 0;
+	_onlineLastSentJoyY = 0;
+	_onlinePendingBtnEdges = 0;
+	_onlineSyncedSec = 0xFFFF;
+	_onlineSyncedKKills = 0xFFFF;
+	_onlineSyncedAKills = 0xFFFF;
+	onlineInputHistory().clear();
+	schedule(schedule_selector(GameLayer::updateOnlineBattle), 0.0f);
+}
+
+void GameLayer::sendOnlineClientAction(uint8_t kind, uint8_t arg)
+{
+	if (_isOnlineGame && !online::OnlineService::get()->isHost())
+	{
+		online::OnlineService::get()->sendClientAction(kind, arg);
+	}
+}
+
+void GameLayer::handleOnlineGearRefresh()
+{
+	if (_hudLayer)
+		_hudLayer->updateGears();
+	if (_isGear && _gearLayer)
+		_gearLayer->updatePlayerGear();
+}
+
+void GameLayer::updateOnlineBattle(float dt)
+{
+	(void)dt;
+	if (!_isOnlineGame)
+		return;
+	auto *svc = online::OnlineService::get();
+	if (!svc->active() && !_onlineHostLostShown && !_onlineMatchEnded)
+	{
+		// Lost host session cleanly
+		_onlineHostLostShown = true;
+		if (_hudLayer && !_hudLayer->getChildByTag(kOnlineHostLostBannerTag))
+		{
+			auto lbl = CCLabelBMFont::create("Host disconnected", nswos::kFont);
+			lbl->setScale(0.55f * nswos::K);
+			lbl->setColor(ccc3(255, 110, 100));
+			lbl->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.62f));
+			lbl->setTag(kOnlineHostLostBannerTag);
+			_hudLayer->addChild(lbl, 5200);
+		}
+		runAction(newSequence(
+			DelayTime::create(1.8f),
+			CallFunc::create([this]() {
+				_isExiting = true;
+				onLeft();
+			})));
+		return;
+	}
+
+	// Process reliable lifecycle/connection events
+	const auto events = svc->poll();
+	for (const auto &se : events)
+	{
+		if (se.type == "hostLost" && !_onlineHostLostShown && !_onlineMatchEnded)
+		{
+			_onlineHostLostShown = true;
+			if (_hudLayer && !_hudLayer->getChildByTag(kOnlineHostLostBannerTag))
+			{
+				auto lbl = CCLabelBMFont::create("Host disconnected", nswos::kFont);
+				lbl->setScale(0.55f * nswos::K);
+				lbl->setColor(ccc3(255, 110, 100));
+				lbl->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.62f));
+				lbl->setTag(kOnlineHostLostBannerTag);
+				_hudLayer->addChild(lbl, 5200);
+			}
+			runAction(newSequence(
+				DelayTime::create(1.8f),
+				CallFunc::create([this]() {
+					_isExiting = true;
+					onLeft();
+				})));
+			return;
+		}
+		else if (se.type == "playerLeft" && svc->isHost() && se.playerId >= 0)
+		{
+			online::GoBattle gb;
+			if (svc->goBattle(gb))
+			{
+				for (const auto &slot : gb.lineup)
+				{
+					if (slot.playerId == static_cast<uint8_t>(se.playerId) &&
+						slot.slotIndex < _onlineSlotHeroes.size())
+					{
+						Hero *hero = _onlineSlotHeroes[slot.slotIndex];
+						if (hero && hero->isRemotePlayer())
+						{
+							hero->_isRemotePlayer = false;
+							hero->_isAttackButtonRelease = true;
+							if (hero->getState() != State::DEAD)
+								hero->doAI();
+
+							online::BattleEvent ev;
+							ev.kind = static_cast<uint8_t>(online::BattleEventKind::PlayerToCom);
+							ev.slotIndex = slot.slotIndex;
+							svc->broadcastBattleEvent(ev);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// Load barrier before opening countdown
+	if (!_onlineBeginTriggered)
+	{
+		if (_hudLayer && !_hudLayer->getChildByTag(kOnlineWaitingBannerTag) && !svc->isMatchBegun())
+		{
+			auto waitLbl = CCLabelBMFont::create("Waiting for players...", nswos::kFont);
+			waitLbl->setScale(0.50f * nswos::K);
+			waitLbl->setColor(ccc3(255, 225, 130));
+			waitLbl->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.62f));
+			waitLbl->setTag(kOnlineWaitingBannerTag);
+			_hudLayer->addChild(waitLbl, 5200);
+		}
+		if (svc->isMatchBegun())
+		{
+			if (_hudLayer)
+				_hudLayer->removeChildByTag(kOnlineWaitingBannerTag, true);
+			_onlineBeginTriggered = true;
+			_onlineLastInputSentSec = svc->nowSec();
+			_onlineLastSnapshotSentSec = svc->nowSec();
+			playGameOpeningAnimation(0.0f);
+		}
+		return;
+	}
+
+	if (!_isStarted || _onlineMatchEnded)
+		return;
+
+	const double now = svc->nowSec();
+
+	if (svc->isHost())
+	{
+		// 1. Apply remote human UDP inputs
+		for (size_t s = 0; s < _onlineSlotHeroes.size(); ++s)
+		{
+			Hero *hero = _onlineSlotHeroes[s];
+			if (!hero || !hero->isRemotePlayer())
+				continue;
+			auto *rc = svc->remoteController(static_cast<uint8_t>(s));
+			if (!rc)
+				continue;
+			const auto step = rc->drainStep(now);
+			if (!step.hasInput)
+				continue;
+
+			hero->_isAttackButtonRelease = !step.nAttackHeld;
+			if (!hero->_isControlled && hero->getState() != State::DEAD)
+			{
+				if (step.edgePressed & online::kBtnSkill1)
+				{
+					if (hero->_isCanSkill1) hero->attack(SKILL1);
+				}
+				else if (step.edgePressed & online::kBtnSkill2)
+				{
+					if (hero->_isCanSkill2) hero->attack(SKILL2);
+				}
+				else if (step.edgePressed & online::kBtnSkill3)
+				{
+					if (hero->_isCanSkill3) hero->attack(SKILL3);
+				}
+				else if (step.edgePressed & online::kBtnOugi1)
+				{
+					if (hero->_isCanOugis1 && hero->getCKR() >= 15000) hero->attack(OUGIS1);
+				}
+				else if (step.edgePressed & online::kBtnOugi2)
+				{
+					if (hero->_isCanOugis2 && hero->getCKR2() >= 25000) hero->attack(OUGIS2);
+				}
+				else if (step.edgePressed & online::kBtnNAttackClick)
+				{
+					hero->attack(NAttack);
+				}
+
+				if (step.edgePressed & online::kBtnItem1)
+				{
+					if (hero->_isCanItem1 && hero->getCoin() >= 50)
+						hero->setItem(Item1);
+				}
+
+				if (step.joyX != 0 || step.joyY != 0)
+				{
+					hero->walk(Vec2(step.joyX / 100.0f, step.joyY / 100.0f));
+				}
+				else if (hero->getState() == State::WALK)
+				{
+					hero->idle();
+				}
+				if (step.nAttackHeld && hero->isFreeState())
+				{
+					hero->attack(NAttack);
+				}
+			}
+		}
+
+		// 2. Apply reliable client actions (Shop / Gear / Item)
+		const auto actions = svc->pollClientActions();
+		if (!actions.empty())
+		{
+			online::GoBattle gb;
+			svc->goBattle(gb);
+			for (const auto &cq : actions)
+			{
+				Hero *hero = (cq.slotIndex < _onlineSlotHeroes.size()) ? _onlineSlotHeroes[cq.slotIndex] : nullptr;
+				if (!hero)
+				{
+					for (const auto &slot : gb.lineup)
+					{
+						if (slot.playerId == cq.playerId && slot.slotIndex < _onlineSlotHeroes.size())
+						{
+							hero = _onlineSlotHeroes[slot.slotIndex];
+							break;
+						}
+					}
+				}
+				if (!hero || !hero->isHumanPlayer())
+					continue;
+				const auto kind = static_cast<online::ClientActionKind>(cq.kind);
+				if (kind == online::ClientActionKind::BuyGear)
+				{
+					hero->setGear(static_cast<GearType>(cq.arg));
+				}
+				else if (kind == online::ClientActionKind::SellGear)
+				{
+					hero->removeGear(static_cast<GearType>(cq.arg), true);
+				}
+				else if (kind == online::ClientActionKind::UseGear)
+				{
+					const auto gt = static_cast<GearType>(cq.arg);
+					const auto &gears = hero->getGearArray();
+					if (std::find(gears.begin(), gears.end(), gt) != gears.end())
+						hero->useGear(gt);
+				}
+				else if (kind == online::ClientActionKind::UseItem)
+				{
+					if (hero->_isCanItem1 && hero->getCoin() >= 50)
+						hero->setItem(Item1);
+				}
+			}
+		}
+
+		// 3. Broadcast authoritative BattleSnapshot at 20 Hz
+		if (_onlineLastSnapshotSentSec < 0.0 || (now - _onlineLastSnapshotSentSec) >= 0.05)
+		{
+			_onlineLastSnapshotSentSec = now;
+			online::BattleSnapshot snap;
+			snap.gameSeconds = static_cast<uint16_t>(getTotalTime());
+			const uint16_t teamKills = (_hudLayer && _hudLayer->KonoLabel) ? to_int(_hudLayer->KonoLabel->getString()) : 0;
+			const uint16_t enemyKills = (_hudLayer && _hudLayer->AkaLabel) ? to_int(_hudLayer->AkaLabel->getString()) : 0;
+			snap.konohaKills = (playerGroup == Group::Konoha) ? teamKills : enemyKills;
+			snap.akatsukiKills = (playerGroup == Group::Konoha) ? enemyKills : teamKills;
+
+			for (size_t s = 0; s < _onlineSlotHeroes.size(); ++s)
+			{
+				Hero *hero = _onlineSlotHeroes[s];
+				if (!hero)
+					continue;
+				online::HeroSnap hs;
+				hs.slotIndex = static_cast<uint8_t>(s);
+				hs.x = hero->getPositionX();
+				hs.y = hero->getPositionY();
+				hs.hp = hero->getHP();
+				hs.maxHp = hero->getMaxHP();
+				hs.ckr = hero->getCKR();
+				hs.ckr2 = hero->getCKR2();
+				hs.coin = hero->getCoin();
+				hs.lv = static_cast<uint8_t>(hero->getLV());
+				hs.state = static_cast<uint8_t>(hero->getState());
+				hs.flags = encodeHeroFlags(hero);
+				hs.actionSeq = hero->_onlineActionSeq;
+				hs.killNum = static_cast<uint8_t>(std::min<uint32_t>(255, hero->getKillNum()));
+				hs.deadNum = static_cast<uint8_t>(std::min<uint32_t>(255, hero->_deadNum));
+				hs.flogNum = static_cast<uint8_t>(std::min<uint32_t>(255, hero->_flogNum));
+				hs.rebornSec = static_cast<uint8_t>(std::clamp(hero->rebornLabelTime, 0, 255));
+				const auto &gears = hero->getGearArray();
+				for (size_t g = 0; g < 3; ++g)
+					hs.gears[g] = (g < gears.size()) ? static_cast<uint8_t>(gears[g]) : 255;
+				snap.heroes.push_back(hs);
+			}
+
+			for (auto *tower : _TowerArray)
+			{
+				if (!tower)
+					continue;
+				online::TowerSnap ts;
+				ts.towerIdx = static_cast<uint8_t>(tower->getCharId());
+				ts.hp = tower->getHP();
+				ts.maxHp = tower->getMaxHP();
+				ts.destroyed = (tower->getState() == State::DEAD || tower->getHP() == 0);
+				snap.towers.push_back(ts);
+			}
+
+			auto appendFlogs = [&](const std::vector<Flog *> &arr, uint8_t grp) {
+				for (auto *flog : arr)
+				{
+					if (!flog || flog->getState() == State::DEAD)
+						continue;
+					if (snap.flogs.size() >= 24)
+						break;
+					online::FlogSnap fs;
+					fs.flogId = flog->_onlineFlogId;
+					fs.group = grp;
+					fs.x = flog->getPositionX();
+					fs.y = flog->getPositionY();
+					fs.hp = flog->getHP();
+					fs.maxHp = flog->getMaxHP();
+					fs.state = static_cast<uint8_t>(flog->getState());
+					fs.flipX = flog->_isFlipped;
+					snap.flogs.push_back(fs);
+				}
+			};
+			appendFlogs(_KonohaFlogArray, 0);
+			appendFlogs(_AkatsukiFlogArray, 1);
+
+			svc->broadcastSnapshot(snap);
+		}
+		return;
+	}
+
+	// Client puppet mode:
+	// 1. Transmit local PlayerInput (30 Hz or immediate edge/axis change, 3-sample UDP buffer)
+	const bool axisChanged = (_onlineJoyX != _onlineLastSentJoyX || _onlineJoyY != _onlineLastSentJoyY);
+	const bool dueInput = (_onlineLastInputSentSec < 0.0 || (now - _onlineLastInputSentSec) >= (1.0 / 30.0));
+	if (axisChanged || _onlinePendingBtnEdges != 0 || dueInput)
+	{
+		_onlineLastInputSentSec = now;
+		_onlineLastSentJoyX = _onlineJoyX;
+		_onlineLastSentJoyY = _onlineJoyY;
+
+		online::InputSample sample;
+		sample.tick = ++_onlineClientTick;
+		sample.joyX = _onlineJoyX;
+		sample.joyY = _onlineJoyY;
+		sample.buttons = _onlinePendingBtnEdges;
+		if (!_isAttackButtonRelease)
+			sample.buttons |= online::kBtnNAttackHold;
+		_onlinePendingBtnEdges = 0;
+
+		onlineInputHistory().push_back(sample);
+		if (onlineInputHistory().size() > 3)
+			onlineInputHistory().erase(onlineInputHistory().begin());
+		svc->sendInput(onlineInputHistory());
+	}
+
+	// 2. Reconcile authoritative state from latest BattleSnapshot
+	const auto snaps = svc->pollSnapshots();
+	if (!snaps.empty())
+	{
+		const auto &snap = snaps.back();
+		if (snap.gameSeconds != _onlineSyncedSec)
+		{
+			_onlineSyncedSec = snap.gameSeconds;
+			_minute = snap.gameSeconds / 60;
+			_second = snap.gameSeconds % 60;
+			if (_hudLayer && _hudLayer->gameClock)
+			{
+				const int hh = _minute / 60;
+				const int mm = _minute % 60;
+				_hudLayer->gameClock->setString(format("{:02d}:{:02d}:{:02d}", hh, mm, _second).c_str());
+			}
+		}
+
+		if (snap.konohaKills != _onlineSyncedKKills || snap.akatsukiKills != _onlineSyncedAKills)
+		{
+			_onlineSyncedKKills = snap.konohaKills;
+			_onlineSyncedAKills = snap.akatsukiKills;
+			if (_hudLayer && _hudLayer->KonoLabel && _hudLayer->AkaLabel)
+			{
+				const uint16_t teamKills = (playerGroup == Group::Konoha) ? snap.konohaKills : snap.akatsukiKills;
+				const uint16_t enemyKills = (playerGroup == Group::Konoha) ? snap.akatsukiKills : snap.konohaKills;
+				_hudLayer->KonoLabel->setString(to_cstr(teamKills));
+				_hudLayer->AkaLabel->setString(to_cstr(enemyKills));
+				_hudLayer->updateKillScoreLayout();
+			}
+		}
+
+		for (const auto &hs : snap.heroes)
+		{
+			Hero *hero = (hs.slotIndex < _onlineSlotHeroes.size()) ? _onlineSlotHeroes[hs.slotIndex] : nullptr;
+			if (!hero)
+				continue;
+
+			while (hero->getLV() < hs.lv)
+			{
+				hero->setLV(hero->getLV() + 1);
+				hero->updateDataByLVOnly();
+			}
+
+			const uint32_t prevCoin = hero->getCoin();
+			hero->setMaxHPValue(hs.maxHp, false);
+			hero->setHPValue(hs.hp, false);
+			hero->setCKR(hs.ckr);
+			hero->setCKR2(hs.ckr2);
+			hero->setCoin(hs.coin);
+			hero->setKillNum(hs.killNum);
+			hero->_deadNum = hs.deadNum;
+			hero->_flogNum = hs.flogNum;
+
+			const bool flipX = (hs.flags & (1u << 0)) != 0;
+			const bool visible = (hs.flags & (1u << 1)) != 0;
+			const bool armored = (hs.flags & (1u << 2)) != 0;
+			const bool invinc = (hs.flags & (1u << 3)) != 0;
+			const bool isDead = (hs.flags & (1u << 4)) != 0;
+			const bool ougiLocked = (hs.flags & (1u << 5)) != 0;
+
+			hero->_isArmored = armored;
+			hero->_isInvincible = invinc;
+			if (hero->_isVisable != visible)
+			{
+				hero->_isVisable = visible;
+				if (visible)
+				{
+					hero->setOpacity(255);
+					hero->setVisible(true);
+				}
+				else if (hero->isPlayer() || hero->getGroup() == playerGroup)
+				{
+					hero->setOpacity(150);
+					hero->setVisible(true);
+				}
+				else
+				{
+					hero->setVisible(false);
+				}
+				if (hero->_hpBar) hero->_hpBar->setVisible(visible);
+				if (hero->_shadow) hero->_shadow->setVisible(visible);
+			}
+			(void)ougiLocked;
+
+			if (isDead && hero->getState() != State::DEAD)
+			{
+				hero->rebornLabelTime = hs.rebornSec;
+				hero->dead();
+			}
+			else if (isDead)
+			{
+				hero->syncOnlineRebornSeconds(hs.rebornSec);
+			}
+			else if (!isDead && hero->getState() == State::DEAD)
+			{
+				hero->setPosition(Vec2(hs.x, hs.y));
+				hero->reborn(0.0f);
+			}
+
+			if (!isDead)
+			{
+				const float dx = hs.x - hero->getPositionX();
+				const float dy = hs.y - hero->getPositionY();
+				const float d2 = dx * dx + dy * dy;
+				if (d2 > 96.0f * 96.0f)
+				{
+					hero->setPosition(Vec2(hs.x, hs.y));
+				}
+				else if (hero != currentPlayer)
+				{
+					hero->setPosition(Vec2(hero->getPositionX() + dx * 0.45f, hero->getPositionY() + dy * 0.45f));
+				}
+				else if (d2 > 42.0f * 42.0f)
+				{
+					hero->setPosition(Vec2(hero->getPositionX() + dx * 0.45f, hero->getPositionY() + dy * 0.45f));
+				}
+				reorderChild(hero, -hero->getPositionY());
+
+				if (hero != currentPlayer || d2 > 42.0f * 42.0f)
+				{
+					hero->_isFlipped = flipX;
+					hero->setFlipX(flipX);
+				}
+				if (hero != currentPlayer)
+				{
+					const State targetState = static_cast<State>(hs.state);
+					if (targetState == State::IDLE && hero->getState() == State::WALK)
+						hero->idle();
+					else if (targetState == State::WALK && hero->getState() == State::IDLE)
+						hero->walk(Vec2(flipX ? -1.0f : 1.0f, 0.0f));
+				}
+			}
+
+			hero->updateHpBar();
+
+			// Reconcile equipped gears
+			std::vector<GearType> serverGears;
+			for (int g = 0; g < 3; ++g)
+			{
+				if (hs.gears[g] < 12)
+					serverGears.push_back(static_cast<GearType>(hs.gears[g]));
+			}
+			auto &curGears = hero->getGearArray();
+			if (serverGears != curGears)
+			{
+				curGears = serverGears;
+				bool has05 = false;
+				for (auto gt : curGears)
+				{
+					if (gt == GearType::Gear00) hero->_isCanGear00 = true;
+					else if (gt == GearType::Gear03) hero->_isCanGear03 = true;
+					else if (gt == GearType::Gear05) has05 = true;
+					else if (gt == GearType::Gear06) hero->_isCanGear06 = true;
+				}
+				hero->isGearCD = has05;
+				if (hero == currentPlayer)
+					handleOnlineGearRefresh();
+			}
+
+			if (hero == currentPlayer && _hudLayer)
+			{
+				if (_hudLayer->hpLabel)
+					_hudLayer->hpLabel->setString(to_cstr(hero->getHP()));
+				if (_hudLayer->coinLabel)
+					_hudLayer->coinLabel->setString(to_cstr(hero->getCoin()));
+				if (_hudLayer->killLabel)
+					_hudLayer->killLabel->setString(to_cstr(hero->getKillNum()));
+				if (_hudLayer->deadLabel)
+					_hudLayer->deadLabel->setString(to_cstr(hero->_deadNum));
+				_hudLayer->setHPLose(hero->getHpPercent());
+				_hudLayer->setCKRLose(false);
+				_hudLayer->setCKRLose(true);
+				if (prevCoin != hs.coin && _isGear && _gearLayer)
+					_gearLayer->updatePlayerGear();
+			}
+		}
+
+		// Towers
+		std::vector<Tower *> toKillTowers;
+		for (const auto &ts : snap.towers)
+		{
+			for (auto *tower : _TowerArray)
+			{
+				if (!tower || tower->getCharId() != ts.towerIdx)
+					continue;
+				tower->setMaxHPValue(ts.maxHp, false);
+				tower->setHPValue(ts.hp, false);
+				if (tower->_hpBar)
+					tower->_hpBar->loseHP(tower->getHpPercent());
+				if (ts.destroyed && tower->getState() != State::DEAD)
+					toKillTowers.push_back(tower);
+			}
+		}
+		for (auto *t : toKillTowers)
+			t->dealloc();
+
+		// Flogs
+		std::vector<uint16_t> liveFlogIds;
+		liveFlogIds.reserve(snap.flogs.size());
+		for (const auto &fs : snap.flogs)
+		{
+			liveFlogIds.push_back(fs.flogId);
+			auto &arr = (fs.group == 0) ? _KonohaFlogArray : _AkatsukiFlogArray;
+			Flog *found = nullptr;
+			for (auto *f : arr)
+			{
+				if (f && f->_onlineFlogId == fs.flogId)
+				{
+					found = f;
+					break;
+				}
+			}
+			if (!found && fs.hp > 0)
+			{
+				const string &fname = (fs.group == 0) ? kName : aName;
+				const Group grp = (fs.group == 0) ? Group::Konoha : Group::Akatsuki;
+				found = Flog::create();
+				found->setID(fname.empty() ? string(fs.group == 0 ? FlogEnum::KotetsuFlog : FlogEnum::FemalePainFlog) : fname, Role::Flog, grp);
+				found->_onlineFlogId = fs.flogId;
+				found->setPosition(Vec2(fs.x, fs.y));
+				found->setHPbar();
+				found->idle();
+				arr.push_back(found);
+				addChild(found, -int(fs.y));
+			}
+			if (found)
+			{
+				found->setMaxHPValue(fs.maxHp, false);
+				found->setHPValue(fs.hp, false);
+				if (found->_hpBar)
+					found->_hpBar->loseHP(found->getHpPercent());
+				const float dx = fs.x - found->getPositionX();
+				const float dy = fs.y - found->getPositionY();
+				if (dx * dx + dy * dy > 80.0f * 80.0f)
+					found->setPosition(Vec2(fs.x, fs.y));
+				else
+					found->setPosition(Vec2(found->getPositionX() + dx * 0.45f, found->getPositionY() + dy * 0.45f));
+				reorderChild(found, -int(found->getPositionY()));
+				found->_isFlipped = fs.flipX;
+				found->setFlipX(fs.flipX);
+
+				const State st = static_cast<State>(fs.state);
+				if (st == State::WALK && found->getState() == State::IDLE)
+					found->walk(Vec2(fs.flipX ? -1.0f : 1.0f, 0.0f));
+				else if (st == State::NATTACK && (found->getState() == State::IDLE || found->getState() == State::WALK))
+					found->attack(NAttack);
+				else if (st == State::IDLE && found->getState() == State::WALK)
+					found->idle();
+			}
+		}
+		auto sweepDeadFlogs = [&](std::vector<Flog *> arrCopy) {
+			for (auto *f : arrCopy)
+			{
+				if (!f || f->getState() == State::DEAD)
+					continue;
+				if (std::find(liveFlogIds.begin(), liveFlogIds.end(), f->_onlineFlogId) == liveFlogIds.end())
+					f->dead();
+			}
+		};
+		sweepDeadFlogs(_KonohaFlogArray);
+		sweepDeadFlogs(_AkatsukiFlogArray);
+	}
+
+	// 3. Apply reliable BattleEvents from Host
+	const auto bevs = svc->pollBattleEvents();
+	for (const auto &ev : bevs)
+	{
+		const auto kind = static_cast<online::BattleEventKind>(ev.kind);
+		if (kind == online::BattleEventKind::ActionCast)
+		{
+			Hero *hero = (ev.slotIndex < _onlineSlotHeroes.size()) ? _onlineSlotHeroes[ev.slotIndex] : nullptr;
+			if (!hero || hero->getState() == State::DEAD)
+				continue;
+			hero->setPosition(Vec2(ev.x, ev.y));
+			hero->_isFlipped = (ev.flags & 1) != 0;
+			hero->setFlipX(hero->_isFlipped);
+			const ABType ab = static_cast<ABType>(ev.arg1);
+			hero->_isCanSkill1 = true;
+			hero->_isCanSkill2 = true;
+			hero->_isCanSkill3 = true;
+			if (hero->getState() != State::IDLE && hero->getState() != State::WALK &&
+				!(ab != NAttack && hero->getState() == State::NATTACK))
+			{
+				hero->setState(State::IDLE);
+			}
+			if (hero->isPlayer())
+				_isSkillFinish = true;
+			hero->attack(ab);
+		}
+		else if (kind == online::BattleEventKind::Transform)
+		{
+			Hero *hero = (ev.slotIndex < _onlineSlotHeroes.size()) ? _onlineSlotHeroes[ev.slotIndex] : nullptr;
+			if (!hero || ev.name.empty() || hero->getName() == ev.name)
+				continue;
+			hero->setPosition(Vec2(ev.x, ev.y));
+			if (auto *target = CharacterRegistry::getTransformTarget(hero->getName());
+				target && ev.name == target)
+			{
+				hero->setTransform();
+			}
+			else
+			{
+				hero->setID(ev.name, hero->getRole(), hero->getGroup());
+			}
+		}
+		else if (kind == online::BattleEventKind::GuardianSpawn)
+		{
+			const Group grp = (ev.flags == 0) ? Group::Konoha : Group::Akatsuki;
+			if (!hasSpawnedGuardian(grp))
+			{
+				_pendingOnlineGuardianName = ev.name;
+				initGard(grp);
+			}
+		}
+		else if (kind == online::BattleEventKind::KillReport)
+		{
+			if (_hudLayer && !ev.name.empty() && !ev.extra.empty())
+			{
+				const int multiKill = (ev.arg2 >> 8) & 0xFF;
+				const int killStreak = ev.arg2 & 0xFF;
+				_hudLayer->setReport(ev.name, ev.extra, 0, multiKill, killStreak);
+			}
+		}
+		else if (kind == online::BattleEventKind::TowerDestroyed)
+		{
+			Tower *victim = nullptr;
+			for (auto *tower : _TowerArray)
+			{
+				if (tower && tower->getCharId() == static_cast<int>(ev.arg1))
+				{
+					victim = tower;
+					break;
+				}
+			}
+			if (_hudLayer && !ev.name.empty())
+				_hudLayer->setReport(ev.name, kRoleTower, 0);
+			if (victim)
+			{
+				victim->setHPValue(0, false);
+				victim->dealloc();
+			}
+		}
+		else if (kind == online::BattleEventKind::PlayerToCom)
+		{
+			Hero *hero = (ev.slotIndex < _onlineSlotHeroes.size()) ? _onlineSlotHeroes[ev.slotIndex] : nullptr;
+			if (hero)
+				hero->_isRemotePlayer = false;
+		}
+		else if (kind == online::BattleEventKind::MatchEnd)
+		{
+			const bool konohaWin = (ev.flags & 1) != 0;
+			const bool localWin = (playerGroup == Group::Konoha) ? konohaWin : !konohaWin;
+			onGameOver(localWin);
+			return;
+		}
+	}
+}
 

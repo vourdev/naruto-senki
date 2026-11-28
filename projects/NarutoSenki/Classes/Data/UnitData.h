@@ -18,6 +18,8 @@ struct HeroData
 	Vec2 spawnPoint;
 
 	bool isInit = false;
+	bool isRemoteHuman = false;
+	uint8_t onlineSlot = 255;
 
 	inline void setSpawnPoint(Vec2 &&sp)
 	{

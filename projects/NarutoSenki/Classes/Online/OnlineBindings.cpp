@@ -1,7 +1,14 @@
 #include "Online/OnlineBindings.h"
 
+#include "GameMode/GameModeImpl.h"
+#include "LoadLayer.h"
 #include "Online/Core/Log.h"
 #include "Online/OnlineService.h"
+#include "StartMenu.h"
+#include "UI/NswosOptions.hpp"
+#include "cocos2d.h"
+
+USING_NS_CC;
 
 extern "C"
 {
@@ -54,6 +61,72 @@ void pushLobby(lua_State *L, const LobbyState &st, uint8_t myId)
 	lua_setfield(L, -2, "slots");
 }
 
+void pushSelectState(lua_State *L, const SelectState &ss, uint8_t myId)
+{
+	const auto &sm = svc()->isHost() ? StartMatch() : StartMatch();
+	(void)sm;
+	lua_newtable(L);
+	lua_pushnumber(L, ss.rev);
+	lua_setfield(L, -2, "rev");
+	lua_pushnumber(L, ss.remainingSec);
+	lua_setfield(L, -2, "remaining");
+	lua_pushboolean(L, ss.allReady);
+	lua_setfield(L, -2, "allReady");
+	lua_pushnumber(L, myId);
+	lua_setfield(L, -2, "myId");
+	lua_pushboolean(L, svc()->isHost());
+	lua_setfield(L, -2, "isHost");
+
+	LobbyState lb;
+	uint8_t dummyId = 0;
+	if (svc()->lobby(lb, dummyId))
+	{
+		lua_pushnumber(L, teamSizeForOnlineMode(lb.mode));
+		lua_setfield(L, -2, "teamSize");
+		lua_pushnumber(L, lb.mapId);
+		lua_setfield(L, -2, "map");
+	}
+	else
+	{
+		lua_pushnumber(L, ss.slots.size() / 2);
+		lua_setfield(L, -2, "teamSize");
+		lua_pushnumber(L, 1);
+		lua_setfield(L, -2, "map");
+	}
+
+	lua_newtable(L);
+	int i = 1;
+	for (const auto &s : ss.slots)
+	{
+		lua_newtable(L);
+		lua_pushnumber(L, s.slotIndex);
+		lua_setfield(L, -2, "slot");
+		lua_pushnumber(L, s.playerId);
+		lua_setfield(L, -2, "playerId");
+		lua_pushnumber(L, s.group);
+		lua_setfield(L, -2, "group");
+		lua_pushstring(L, s.name.c_str());
+		lua_setfield(L, -2, "name");
+		lua_pushstring(L, s.hero.c_str());
+		lua_setfield(L, -2, "hero");
+		lua_pushboolean(L, s.ready);
+		lua_setfield(L, -2, "ready");
+		lua_pushboolean(L, s.playerId == kNoPlayer);
+		lua_setfield(L, -2, "isCom");
+		lua_pushboolean(L, s.playerId != kNoPlayer && s.playerId == myId);
+		lua_setfield(L, -2, "isMine");
+		lua_rawseti(L, -2, i++);
+	}
+	lua_setfield(L, -2, "slots");
+}
+
+int l_isTransitioning(lua_State *L)
+{
+	CCScene *running = CCDirector::sharedDirector()->getRunningScene();
+	lua_pushboolean(L, running && dynamic_cast<CCTransitionScene *>(running) != nullptr);
+	return 1;
+}
+
 int l_host(lua_State *L)
 {
 	lua_pushboolean(L, svc()->host(argStr(L, 1)));
@@ -85,6 +158,73 @@ int l_leave(lua_State *)
 int l_setMode(lua_State *L)
 {
 	lua_pushboolean(L, svc()->setMode(uint8_t(luaL_checkinteger(L, 1)), uint8_t(luaL_checkinteger(L, 2))));
+	return 1;
+}
+
+int l_startMatch(lua_State *L)
+{
+	const bool enemyG = nswos::options::isEnemyGuardianEnabled();
+	const bool teamG = nswos::options::isTeamGuardianEnabled();
+	lua_pushboolean(L, svc()->startMatch(enemyG, teamG));
+	return 1;
+}
+
+int l_pickHero(lua_State *L)
+{
+	const uint8_t slotIndex = uint8_t(luaL_checkinteger(L, 1));
+	const std::string hero = argStr(L, 2);
+	lua_pushboolean(L, svc()->pickHero(slotIndex, hero));
+	return 1;
+}
+
+int l_setReady(lua_State *L)
+{
+	const bool rdy = lua_toboolean(L, 1) != 0;
+	lua_pushboolean(L, svc()->setSelectReady(rdy));
+	return 1;
+}
+
+int l_selectState(lua_State *L)
+{
+	SelectState ss;
+	uint8_t myId = 0;
+	if (!svc()->selectState(ss, myId))
+	{
+		lua_pushnil(L);
+		return 1;
+	}
+	pushSelectState(L, ss, myId);
+	return 1;
+}
+
+int l_launchBattle(lua_State *L)
+{
+	if (!svc()->hasGoBattle())
+	{
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	s_GameMode = GameMode::Online;
+	auto *handler = getGameModeHandler();
+	if (!handler)
+	{
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	handler->setOldCheats(Cheats);
+	Cheats = 0;
+	handler->init();
+
+	Scene *loadScene = Scene::create();
+	LoadLayer *loadLayer = LoadLayer::create();
+	handler->onInitHeros();
+	loadLayer->preloadAudio();
+	loadScene->addChild(loadLayer);
+
+	Director::sharedDirector()->replaceScene(TransitionFade::create(0.5f, loadScene));
+	lua_pushboolean(L, true);
 	return 1;
 }
 
@@ -131,6 +271,12 @@ int l_active(lua_State *L)
 	return 1;
 }
 
+int l_hasGoBattle(lua_State *L)
+{
+	lua_pushboolean(L, svc()->hasGoBattle());
+	return 1;
+}
+
 int l_localIp(lua_State *L)
 {
 	lua_pushstring(L, OnlineService::localIp().c_str());
@@ -155,6 +301,12 @@ const luaL_Reg kFuncs[] = {
 	{"joinIp", l_joinIp},
 	{"leave", l_leave},
 	{"setMode", l_setMode},
+	{"startMatch", l_startMatch},
+	{"pickHero", l_pickHero},
+	{"setReady", l_setReady},
+	{"selectState", l_selectState},
+	{"hasGoBattle", l_hasGoBattle},
+	{"launchBattle", l_launchBattle},
 	{"lobby", l_lobby},
 	{"poll", l_poll},
 	{"isHost", l_isHost},
@@ -162,6 +314,7 @@ const luaL_Reg kFuncs[] = {
 	{"localIp", l_localIp},
 	{"playerName", l_playerName},
 	{"setPlayerName", l_setPlayerName},
+	{"isTransitioning", l_isTransitioning},
 	{nullptr, nullptr},
 };
 } // namespace

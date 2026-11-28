@@ -1,16 +1,26 @@
 --
--- Online Battle room (lobby): ornate NSWOS player slots, mode selector,
--- and shared offline NswosStageSelect map picker for host stage selection.
--- Character select and START arrive in stage 2.
+-- Online Battle room (lobby): 10-player roster (2x5 NSWOS cards), 1v1..5v5 mode
+-- selector, shared NswosStageSelect map picker, and START -> OnlineSelectLayer.
 --
+require 'online.OnlineSelectLayer'
+
 RoomLayer = class('RoomLayer', function() return display.newLayer() end)
 
 local u = nswos.u
-local SLOT_COLORS = {ccc3(230, 80, 70), ccc3(80, 150, 240), ccc3(90, 200, 110), ccc3(240, 200, 70), ccc3(190, 110, 230)}
+local SLOT_COLORS = {
+    ccc3(230, 80, 70), ccc3(80, 150, 240), ccc3(90, 200, 110), ccc3(240, 200, 70), ccc3(190, 110, 230),
+    ccc3(240, 130, 70), ccc3(70, 205, 210), ccc3(150, 220, 90), ccc3(235, 130, 195), ccc3(220, 220, 220),
+}
 
 function RoomLayer:ctor()
     self._rev = -1
     self._mapSelectLayer = nil
+    self._enteringSelect = false
+    self._transitionDone = false
+    self._elapsed = 0
+    if self.setNodeEventEnabled then
+        self:setNodeEventEnabled(true)
+    end
     self._title = OnlineUi.chrome(self, 'ROOM', function()
         if self._mapSelectLayer then
             self._mapSelectLayer:removeFromParentAndCleanup(true)
@@ -21,60 +31,63 @@ function RoomLayer:ctor()
     end)
 
     -- Share code + IP subtle NSWOS tip pill under header
-    local hintBg = OnlineUi.panel('record/tip_bg', u(264), u(18))
+    local hintBg = OnlineUi.panel('record/tip_bg', u(292), u(18))
     hintBg:setPosition(display.cx, display.height - u(54))
     self:addChild(hintBg, 4)
     self._hint = OnlineUi.label('', nswos.TYPE.caption, nswos.COLORS.muted)
     self._hint:setPosition(display.cx, display.height - u(54))
     self:addChild(self._hint, 5)
 
-    -- Left column: 1P..5P roster using ornate NSWOS record/stat_bg bars
-    local listX, topY, pitch = display.cx - u(142), u(224), u(35)
-    local rosterCap = OnlineUi.label('PLAYERS', nswos.TYPE.caption, nswos.COLORS.gold)
-    rosterCap:setPosition(listX, u(248))
+    -- Left column: 1P..10P compact 2-column x 5-row roster using ornate NSWOS bars
+    local leftCx, topY, pitch = display.cx - u(142), u(224), u(34)
+    local rosterCap = OnlineUi.label('PLAYERS (MAX 10)', nswos.TYPE.caption, nswos.COLORS.gold)
+    rosterCap:setPosition(leftCx, u(248))
     self:addChild(rosterCap, 5)
 
     self._rows = {}
-    for i = 1, 5 do
-        local y = topY - (i - 1) * pitch
-        local bg = OnlineUi.panel('record/stat_bg', u(242), u(31))
-        bg:setPosition(listX, y)
+    local colW = u(122)
+    for i = 1, 10 do
+        local col = (i <= 5) and 0 or 1
+        local rowIdx = (i <= 5) and (i - 1) or (i - 6)
+        local cx = leftCx + (col == 0 and -u(63) or u(63))
+        local y = topY - rowIdx * pitch
+        local bg = OnlineUi.panel('record/stat_bg', colW, u(29))
+        bg:setPosition(cx, y)
         self:addChild(bg, 4)
 
-        local tag = OnlineUi.label(i .. 'P', nswos.TYPE.body, SLOT_COLORS[i])
+        local tag = OnlineUi.label(i .. 'P', nswos.TYPE.caption * 0.88, SLOT_COLORS[i])
         tag:setAnchorPoint(0, 0.5)
-        tag:setPosition(listX - u(94), y)
+        tag:setPosition(cx - u(52), y)
         self:addChild(tag, 5)
 
-        local name = OnlineUi.label('-', nswos.TYPE.body, nswos.COLORS.muted)
+        local name = OnlineUi.label('-', nswos.TYPE.caption * 0.92, nswos.COLORS.muted)
         name:setAnchorPoint(0, 0.5)
-        name:setPosition(listX - u(68), y)
+        name:setPosition(cx - u(28), y)
         self:addChild(name, 5)
 
-        local badge = OnlineUi.label('', nswos.TYPE.caption, nswos.COLORS.gold)
+        local badge = OnlineUi.label('', nswos.TYPE.caption * 0.78, nswos.COLORS.gold)
         badge:setAnchorPoint(1, 0.5)
-        badge:setPosition(listX + u(92), y)
+        badge:setPosition(cx + u(50), y)
         self:addChild(badge, 5)
 
         self._rows[i] = {name = name, badge = badge, bg = bg}
     end
 
-    -- Right column: ornate NSWOS card_bg holding MODE + STAGE
+    -- Right column: ornate NSWOS card_bg holding MODE (1v1..5v5) + STAGE
     local rightX = display.cx + u(142)
-    local panel = OnlineUi.panel('record/card_bg', u(238), u(208))
-    panel:setPosition(rightX, u(154))
+    local panel = OnlineUi.panel('record/card_bg', u(242), u(206))
+    panel:setPosition(rightX, u(156))
     self:addChild(panel, 3)
 
     local modeCaption = OnlineUi.label('MODE', nswos.TYPE.caption, nswos.COLORS.gold)
     modeCaption:setPosition(rightX, u(228))
     self:addChild(modeCaption, 5)
 
-    -- 4 mode options (1v1 / 2v2 / 3v3 / 4v4): crimson-gold `buttons/primary` highlight badge over active tab
     self._modeItems = {}
     self._modeActiveBadges = {}
     local modeMenuItems = {}
     local modeCount = #OnlineUi.MODES
-    local btnW, btnPitch = 50, 52
+    local btnW, btnPitch = 42, 44
     for idx, m in ipairs(OnlineUi.MODES) do
         local mx = rightX + (idx - (modeCount + 1) / 2) * btnPitch
         local my = u(204)
@@ -89,7 +102,7 @@ function RoomLayer:ctor()
         activeNode:addChild(OnlineUi.panel('buttons/primary', btnW + 2, 25), 1)
         local activeLbl = CCLabelBMFont:create(m.caption, nswos.FONT)
         local lw = math.max(1, activeLbl:getContentSize().width)
-        activeLbl:setScale(math.min(nswos.textScale(nswos.FONT, nswos.TYPE.button * 0.9), (btnW * 0.78) / lw))
+        activeLbl:setScale(math.min(nswos.textScale(nswos.FONT, nswos.TYPE.button * 0.85), (btnW * 0.78) / lw))
         activeLbl:setColor(ccc3(255, 244, 210))
         activeNode:addChild(activeLbl, 2)
         activeNode:setVisible(false)
@@ -100,12 +113,10 @@ function RoomLayer:ctor()
     self._modeMenu:setPosition(0, 0)
     self:addChild(self._modeMenu, 5)
 
-    -- STAGE preview inside right panel, clickable by host -> opens shared offline NswosStageSelect
     local mapCaption = OnlineUi.label('STAGE', nswos.TYPE.caption, nswos.COLORS.gold)
     mapCaption:setPosition(rightX, u(178))
     self:addChild(mapCaption, 5)
 
-    -- Gold bezel framing stage thumbnail
     local stageBezel = CCLayerColor:create(nswos.COLORS.rim, u(152), u(66))
     stageBezel:setPosition(rightX - u(76), u(140) - u(33))
     self:addChild(stageBezel, 4)
@@ -131,21 +142,55 @@ function RoomLayer:ctor()
     self._guestStageNote:setVisible(false)
     self:addChild(self._guestStageNote, 5)
 
-    -- Bottom action bar (START comes in stage 2)
-    local start = OnlineUi.button('START', 146, function() end, 'primary', 28)
-    start:setEnabled(false)
+    -- Bottom action bar
+    self._startBtn = OnlineUi.button('START', 146, function() self:onStartClick() end, 'primary', 28)
+    self._startBtn:setEnabled(false)
     local leave = OnlineUi.button('LEAVE', 112, function() online_backToOnlineMenu() end, 'danger', 28)
-    local bottom = ui.newMenu({leave, start})
+    local bottom = ui.newMenu({leave, self._startBtn})
     bottom:alignItemsHorizontallyWithPadding(u(18))
     bottom:setPosition(display.cx, u(24))
     self:addChild(bottom, 5)
 
-    local soon = OnlineUi.label('Character select comes in the next update', nswos.TYPE.caption, nswos.COLORS.muted)
-    soon:setPosition(display.cx, u(46))
-    self:addChild(soon, 5)
+    self._statusNote = OnlineUi.label('Waiting for another player to join...', nswos.TYPE.caption, nswos.COLORS.muted)
+    self._statusNote:setPosition(display.cx, u(44))
+    self:addChild(self._statusNote, 5)
 
     self:refresh()
-    self:scheduleUpdateWithPriorityLua(function() self:poll() end, 0)
+    self:scheduleUpdateWithPriorityLua(function(dt) self:poll(dt) end, 0)
+end
+
+function RoomLayer:onEnterTransitionFinish()
+    self._transitionDone = true
+end
+
+function RoomLayer:onExit()
+    self:unscheduleUpdate()
+end
+
+function RoomLayer:onStartClick()
+    if self._enteringSelect then return end
+    local lobby = online.lobby()
+    if not lobby or not lobby.isHost or #lobby.slots < 2 then
+        nswos.playUiSfx('error')
+        return
+    end
+    if online.startMatch() then
+        nswos.playUiSfx('confirm')
+        self:enterSelectScreen()
+    else
+        nswos.playUiSfx('error')
+    end
+end
+
+function RoomLayer:enterSelectScreen()
+    if self._enteringSelect then return end
+    self._enteringSelect = true
+    if self._mapSelectLayer then
+        self._mapSelectLayer:removeFromParentAndCleanup(true)
+        self._mapSelectLayer = nil
+    end
+    self:unscheduleUpdate()
+    director.replaceSceneWithFade(OnlineUi.newScene(OnlineSelectLayer.new()), 0.35)
 end
 
 function RoomLayer:openStagePicker()
@@ -159,13 +204,13 @@ function RoomLayer:openStagePicker()
         initialMapId = lobby.map or 1,
         showBack = true,
         zOrder = 1000,
-        onCancel = function(modal)
+        onCancel = function()
             if self._mapSelectLayer then
                 self._mapSelectLayer:removeFromParentAndCleanup(true)
                 self._mapSelectLayer = nil
             end
         end,
-        onConfirm = function(mapId, modal)
+        onConfirm = function(mapId)
             local latest = online.lobby()
             if latest and latest.isHost then
                 online.setMode(latest.mode, mapId)
@@ -201,19 +246,32 @@ function RoomLayer:refresh()
         self._hint:setString('Share this code' .. (ip ~= '' and ('  -  IP ' .. ip) or ''))
     else
         self._title:setString('ROOM  ' .. (lobby.code or ''))
-        self._hint:setString('Waiting for the host to start')
+        self._hint:setString('Waiting for host to press START')
     end
 
-    for i = 1, 5 do
+    for i = 1, 10 do
         local row, slot = self._rows[i], lobby.slots[i]
         if slot then
             local me = slot.id == lobby.myId
-            row.name:setString(slot.name .. (me and '  (YOU)' or ''))
+            local disp = slot.name
+            if #disp > 9 then disp = string.sub(disp, 1, 8) .. '.' end
+            row.name:setString(disp)
             row.name:setColor(me and nswos.COLORS.gold or nswos.COLORS.text)
-            row.badge:setString(slot.isHost and 'HOST' or '')
+            if not slot.connected then
+                row.badge:setString('LAG')
+                row.badge:setColor(ccc3(255, 110, 90))
+            elseif slot.isHost then
+                row.badge:setString('HOST')
+                row.badge:setColor(nswos.COLORS.gold)
+            elseif me then
+                row.badge:setString('YOU')
+                row.badge:setColor(ccc3(120, 230, 140))
+            else
+                row.badge:setString('')
+            end
             row.bg:setColor(me and ccc3(255, 240, 210) or ccc3(255, 255, 255))
         else
-            row.name:setString('- waiting -')
+            row.name:setString('- open -')
             row.name:setColor(nswos.COLORS.muted)
             row.badge:setString('')
             row.bg:setColor(ccc3(210, 210, 210))
@@ -229,6 +287,19 @@ function RoomLayer:refresh()
     end
     self._stageMenu:setVisible(lobby.isHost)
     self._guestStageNote:setVisible(not lobby.isHost)
+
+    local ts = OnlineUi.teamSize(lobby.mode)
+    local comCount = math.max(0, ts * 2 - #lobby.slots)
+    local canStart = lobby.isHost and #lobby.slots >= 2
+    self._startBtn:setEnabled(canStart)
+    self._startBtn:setOpacity(canStart and 255 or 140)
+    if #lobby.slots < 2 then
+        self._statusNote:setString('Need at least 2 players to start')
+    elseif comCount > 0 then
+        self._statusNote:setString(string.format('%d player(s) + %d COM (chosen by host)', #lobby.slots, comCount))
+    else
+        self._statusNote:setString(string.format('Full %d vs %d room ready!', ts, ts))
+    end
 
     self._mapHolder:removeAllChildrenWithCleanup(true)
     local key = (lobby.map == 0) and 'map/icon_1' or string.format('map/icon_%d', lobby.map)
@@ -246,7 +317,10 @@ function RoomLayer:refresh()
     self._mapName:setString(OnlineUi.formatMapName(lobby.map))
 end
 
-function RoomLayer:poll()
+function RoomLayer:poll(dt)
+    self._elapsed = (self._elapsed or 0) + (dt or 0.016)
+    self:refresh()
+    if (not self._transitionDone and self._elapsed < 1.50) or (online.isTransitioning and online.isTransitioning()) then return end
     for _, ev in ipairs(online.poll()) do
         if ev.type == 'hostLost' then
             if self._mapSelectLayer then
@@ -255,11 +329,25 @@ function RoomLayer:poll()
             end
             online_backToOnlineMenu('Connection to the room was lost.')
             return
+        elseif ev.type == 'selectStarted' then
+            self:enterSelectScreen()
+            return
         elseif ev.type == 'playerJoined' then
             nswos.playUiSfx('confirm')
         elseif ev.type == 'playerLeft' then
             nswos.playUiSfx('cancel')
         end
     end
-    self:refresh()
+    if online.selectState() then
+        self:enterSelectScreen()
+        return
+    end
+    if not online.active() then
+        if self._mapSelectLayer then
+            self._mapSelectLayer:removeFromParentAndCleanup(true)
+            self._mapSelectLayer = nil
+        end
+        online_backToOnlineMenu('Connection to the room was lost.')
+        return
+    end
 end

@@ -92,7 +92,14 @@ void GearButton::click()
 	if (_btnType == GearButtonType::Sell)
 	{
 		// Player tapped an equipped gear: sell and refund!
-		if (getGameLayer() && getGameLayer()->currentPlayer && getGameLayer()->currentPlayer->removeGear(_gearType, true))
+		auto *gl = getGameLayer();
+		if (gl && gl->isOnlineGame() && !gl->isOnlineHost())
+		{
+			if (gl->tryOnlineGearSell(_gearType))
+				nswos::playUiSfx(nswos::UiSfx::Confirm);
+			return;
+		}
+		if (gl && gl->currentPlayer && gl->currentPlayer->removeGear(_gearType, true))
 		{
 			nswos::playUiSfx(nswos::UiSfx::Confirm);
 			_delegate->updatePlayerGear();
@@ -354,7 +361,23 @@ void GearLayer::onResume(Ref *sender)
 
 void GearLayer::onGearBuy(Ref *sender)
 {
-	if (getGameLayer()->currentPlayer->setGear(currentGear))
+	auto *gl = getGameLayer();
+	if (gl && gl->isOnlineGame() && !gl->isOnlineHost())
+	{
+		auto *p = gl->currentPlayer;
+		if (currentGear != GearType::None && gl->tryOnlineGearBuy(currentGear))
+		{
+			nswos::playUiSfx(nswos::UiSfx::Confirm);
+		}
+		else
+		{
+			nswos::playUiSfx(nswos::UiSfx::Error);
+			gearTagLabel->setString(p && p->getGearArray().size() >= 3 ? "GEAR SLOTS FULL" : "NOT ENOUGH GOLD");
+			gearTagLabel->setColor(ccc3(255, 110, 100));
+		}
+		return;
+	}
+	if (gl->currentPlayer->setGear(currentGear))
 	{
 		nswos::playUiSfx(nswos::UiSfx::Confirm);
 		updatePlayerGear();
