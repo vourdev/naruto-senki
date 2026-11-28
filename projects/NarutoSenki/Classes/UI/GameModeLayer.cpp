@@ -3,6 +3,7 @@
 #include "UI/ModeMenuButton.hpp"
 #include "Constants/UiFlowKeys.hpp"
 #include "UI/NswosTheme.hpp"
+#include <cmath>
 
 extern const GameData kDefaultGameData;
 
@@ -33,6 +34,9 @@ constexpr float kCardAspect = 328.0f / 496.0f;
 
 bool GameModeLayer::init()
 {
+	if (!Layer::init())
+		return false;
+
 	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM", true))
 		SimpleAudioEngine::sharedEngine()->playBackgroundMusic("Audio/Music/gamemode_music.ogg", true);
 
@@ -99,7 +103,81 @@ bool GameModeLayer::init()
 	// default highlight on 3 VS 3 (first tap still selects, second tap enters)
 	showSelection(GameMode::Classic);
 
-	return Layer::init();
+	return true;
+}
+
+void GameModeLayer::onEnter()
+{
+	Layer::onEnter();
+	Director::sharedDirector()->getTouchDispatcher()->addTargetedDelegate(this, 5, false);
+}
+
+void GameModeLayer::onExit()
+{
+	Director::sharedDirector()->getTouchDispatcher()->removeDelegate(this);
+	Layer::onExit();
+}
+
+bool GameModeLayer::ccTouchBegan(Touch *touch, Event *event)
+{
+	if (_pageCount <= 1 || !isVisible() || !_pages)
+		return false;
+	for (const auto &m : modes)
+		if (m.isLocked)
+			return false;
+	auto pt = convertTouchToNodeSpace(touch);
+	_swipeStartX = pt.x;
+	_swipeStartY = pt.y;
+	_swipeBaseX = _pages->getPositionX();
+	_swiping = false;
+	_swipeConsumed = false;
+	return true;
+}
+
+void GameModeLayer::ccTouchMoved(Touch *touch, Event *event)
+{
+	if (!_pages)
+		return;
+	auto pt = convertTouchToNodeSpace(touch);
+	float dx = pt.x - _swipeStartX;
+	float dy = pt.y - _swipeStartY;
+	if (!_swiping)
+	{
+		if (fabsf(dx) <= 6.0f || fabsf(dx) < fabsf(dy))
+			return;
+		_swiping = true;
+		_swipeConsumed = true;
+		_pages->stopAllActions();
+	}
+	float minX = -(_pageCount - 1) * winSize.width;
+	float x = _swipeBaseX + dx;
+	if (x > 0.0f)
+		x *= 0.35f;
+	else if (x < minX)
+		x = minX + (x - minX) * 0.35f;
+	_pages->setPositionX(x);
+}
+
+void GameModeLayer::ccTouchEnded(Touch *touch, Event *event)
+{
+	if (!_swiping)
+		return;
+	_swiping = false;
+	float dx = convertTouchToNodeSpace(touch).x - _swipeStartX;
+	int target = _page;
+	if (dx < -winSize.width * 0.12f && _page + 1 < _pageCount)
+		target = _page + 1;
+	else if (dx > winSize.width * 0.12f && _page - 1 >= 0)
+		target = _page - 1;
+	showPage(target);
+}
+
+void GameModeLayer::ccTouchCancelled(Touch *touch, Event *event)
+{
+	if (!_swiping)
+		return;
+	_swiping = false;
+	showPage(_page);
 }
 
 void GameModeLayer::showPage(int page)
