@@ -33,11 +33,11 @@ struct MenuEntry
 
 // Order and captions follow NSWOS MainMenu.lua.
 const MenuEntry kEntries[] = {
-	{"menu/menu01", "Enjoy free battles.", TRAINING_SOUND},
+	{"menu/menu01", "Enjoy free battles.", CONFIRM_SOUND},
 	{"menu/menu05", "Battle with friends nearby.", SELECT_SOUND}, // Online Battle (lua/online)
 	{"menu/menu02", "Customize your settings.", SELECT_SOUND},
-	{"menu/menu03", "Thanks for contributing.", CREDITS_SOUND},
-	{"menu/menu04", "Exit this game.", EXIT_SOUND},
+	{"menu/menu03", "Thanks for contributing.", CONFIRM_SOUND},
+	{"menu/menu04", "Exit this game.", SELECT3_SOUND},
 };
 
 constexpr float kItemScale = 0.64f;
@@ -49,6 +49,8 @@ constexpr int kOptionsZ = 100;
 
 void playEffect(const char *file)
 {
+	if (!UserDefault::sharedUserDefault()->getBoolForKey("isVoice", true))
+		return;
 	SimpleAudioEngine::sharedEngine()->stopAllEffects();
 	SimpleAudioEngine::sharedEngine()->playEffect(file);
 }

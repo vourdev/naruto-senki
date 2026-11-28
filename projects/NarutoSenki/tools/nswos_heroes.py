@@ -455,22 +455,30 @@ def slain_portrait(hero: str) -> Image.Image | None:
 def small_portrait(hero: str) -> Image.Image | None:
     """Uniform 72x72 NSWOS square close-up portrait for GameOver scoreboard rows."""
     from PIL import ImageDraw
+    import make_select_diamond as D
     base_hero = FORM_BASE.get(hero, hero)
     sel_img = None
-    p = nswos_art(hero, "SelectButton") or nswos_art(base_hero, "SelectButton")
-    if p is not None:
-        sel_img = Image.open(p).convert("RGBA")
-    else:
-        user_res = user_hero_face(hero) or (user_hero_face(base_hero) if base_hero != hero else None)
-        if user_res is not None:
-            sel_img = framed_face("SelectButton", *user_res)
+    d_faces = D.load_diamond_faces()
+    for candidate in (hero, base_hero):
+        if candidate in d_faces:
+            sel_img = D.build_diamond(candidate)
+            if sel_img is not None:
+                break
+    if sel_img is None:
+        p = nswos_art(hero, "SelectButton") or nswos_art(base_hero, "SelectButton")
+        if p is not None:
+            sel_img = Image.open(p).convert("RGBA")
         else:
-            half = bs_frame(f"{hero}_half", ("Select",)) or bs_frame(f"{base_hero}_half", ("Select",))
-            face = None
-            if half is not None:
-                face = locate_face(hero, half) or (locate_face(base_hero, half) if base_hero != hero else None)
-            if half is not None and face is not None:
-                sel_img = framed_face("SelectButton", half, face)
+            user_res = user_hero_face(hero) or (user_hero_face(base_hero) if base_hero != hero else None)
+            if user_res is not None:
+                sel_img = framed_face("SelectButton", *user_res)
+            else:
+                half = bs_frame(f"{hero}_half", ("Select",)) or bs_frame(f"{base_hero}_half", ("Select",))
+                face = None
+                if half is not None:
+                    face = locate_face(hero, half) or (locate_face(base_hero, half) if base_hero != hero else None)
+                if half is not None and face is not None:
+                    sel_img = framed_face("SelectButton", half, face)
 
     if sel_img is not None:
         # Clean inscribed square (46, 42, 130, 126) inside the 176x176 diamond free of diagonal bevels

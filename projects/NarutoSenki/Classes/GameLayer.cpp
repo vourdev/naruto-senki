@@ -576,8 +576,11 @@ void GameLayer::playGameOpeningAnimation(float dt)
 	getHudLayer()->playGameOpeningAnimation();
 
 	setRand();
-	auto path = random(2) == 0 ? "Audio/Menu/battle_start1.ogg" : "Audio/Menu/battle_start.ogg";
-	SimpleAudioEngine::sharedEngine()->playEffect(path);
+	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice", true))
+	{
+		auto path = random(2) == 0 ? "Audio/Menu/battle_start1.ogg" : "Audio/Menu/battle_start.ogg";
+		SimpleAudioEngine::sharedEngine()->playEffect(path);
+	}
 
 	scheduleOnce(schedule_selector(GameLayer::onGameStart), 0.75f);
 }

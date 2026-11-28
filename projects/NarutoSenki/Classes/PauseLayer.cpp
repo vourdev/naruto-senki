@@ -471,7 +471,7 @@ void PauseLayer::clampHudHandle(int idx)
 
 void PauseLayer::changeHudScale(float delta)
 {
-	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
+	nswos::playUiSfx(nswos::UiSfx::Click);
 	// no selection: scale every button together
 	int from = hudSelectedIdx >= 0 ? hudSelectedIdx : 0;
 	int to = hudSelectedIdx >= 0 ? hudSelectedIdx : (int)hudHandles.size() - 1;
@@ -495,7 +495,7 @@ void PauseLayer::onHudScaleDown(Ref *sender) { changeHudScale(-kHudScaleStep); }
 
 void PauseLayer::onHudReset(Ref *sender)
 {
-	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/select.ogg");
+	nswos::playUiSfx(nswos::UiSfx::Click);
 	float w = winSize.width;
 	float h = winSize.height;
 	float mScaleX = w / 480.0f;
@@ -560,7 +560,7 @@ void PauseLayer::onHudSave(Ref *sender)
 	{
 		getGameLayer()->getHudLayer()->applyCustomHudLayout();
 	}
-	SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/confirm.ogg");
+	nswos::playUiSfx(nswos::UiSfx::Confirm);
 	onHudCancel(nullptr);
 }
 
