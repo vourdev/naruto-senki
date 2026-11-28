@@ -15,6 +15,7 @@ public:
 	void setID(const string &name, Role role, Group group) override
 	{
 		Hero::setID(name, role, group);
+		_isEightGates = false;
 
 		CC_SAFE_RELEASE(_eightGatesDeadArray);
 		CC_SAFE_RELEASE(_eightGatesSkill1Array);
@@ -69,9 +70,26 @@ public:
 	{
 		if (_isEightGates)
 		{
-			restoreNormalFromEightGates(false);
+			unschedule(schedule_selector(CharacterBase::resumeAction));
+			restoreNormalFromEightGates(false, true);
+			_skillChangeBuffValue = 0;
 		}
 		CharacterBase::dead();
+	}
+
+	void reborn(float dt) override
+	{
+		setDeadAction(createAnimation(deadArray, 10, false, false));
+		Hero::reborn(dt);
+	}
+
+	void attack(ABType type) override
+	{
+		if (_isEightGates && (type == OUGIS1 || type == OUGIS2))
+		{
+			return;
+		}
+		Hero::attack(type);
 	}
 
 	void changeAction() override
@@ -153,6 +171,7 @@ public:
 				hud->setSkillIcon(4, "MG_skill4.png");
 				hud->setSkillIcon(5, "MG_skill5.png");
 				hud->updateSpecialSkillButtons();
+				lockOugisButtons();
 				if (hud->skill1Button) hud->skill1Button->reset();
 				if (hud->skill2Button) hud->skill2Button->reset();
 				if (hud->skill3Button) hud->skill3Button->reset();
@@ -289,14 +308,15 @@ public:
 	}
 
 private:
-	void restoreNormalFromEightGates(bool goIdle)
+	void restoreNormalFromEightGates(bool goIdle, bool preserveDeadAction = false)
 	{
 		_isEightGates = false;
 
 		setIdleAction(createAnimation(idleArray, 5, true, false));
 		setWalkAction(createAnimation(walkArray, 10, true, false));
 		setNAttackAction(createAnimation(nattackArray, 10, false, true));
-		setDeadAction(createAnimation(deadArray, 10, false, false));
+		if (!preserveDeadAction)
+			setDeadAction(createAnimation(deadArray, 10, false, false));
 		setSkill1Action(createAnimation(skill1Array, 10, false, true));
 		setSkill2Action(createAnimation(skill2Array, 10, false, true));
 		setSkill3Action(createAnimation(skill3Array, 10, false, true));

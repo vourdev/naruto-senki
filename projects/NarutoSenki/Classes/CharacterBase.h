@@ -304,7 +304,7 @@ public:
 	PPROP_PTR(FiniteTimeAction, _jumpUPAction, JumpUPAction);
 
 
-	void				update(float dt);
+	virtual void		update(float dt);
 	void				updateHpBarPosition(float dt);
 	void				acceptAttack(Ref* object);
 
@@ -457,7 +457,7 @@ public:
 	// void				setItemEffect(const string &type);
 	void				setDamgeEffect(const string &type);
 	void				setMonAttack(int skillNum);
-	void				setTransform();
+	virtual void		setTransform();
 	void				setOugis();
 
 	virtual Hero*		createClone(int cloneTime);
@@ -486,6 +486,8 @@ public:
 	const std::vector<ActiveBuff> &getActiveBuffs() const { return _activeBuffs; }
 
 protected:
+	// Gear05 takes 5 s off skills 1-3; unsigned cooldown must not wrap below 1 s.
+	static inline uint32_t gearReducedCD(uint32_t cd) { return cd > 5 ? cd - 5 : 1; }
 	void				removeClone(float dt);
 	void				removeSelf(float dt);
 	void				setJump(bool jumpDirection);
@@ -531,9 +533,11 @@ public:
 	// UI
 	void updateHpBar();
 	void updateDataByLVOnly();
+	virtual bool canCancelNAttackOnRelease() const { return true; }
+
 	void lockSkill4Button() {
 		if (isPlayer())
-			getGameLayer()->getHudLayer()->skill4Button->unLock();
+			getGameLayer()->getHudLayer()->skill4Button->setLock();
 	}
 	void unlockSkill4Button() {
 		if (isPlayer())
@@ -541,7 +545,7 @@ public:
 	}
 	void lockSkill5Button() {
 		if (isPlayer())
-			getGameLayer()->getHudLayer()->skill5Button->unLock();
+			getGameLayer()->getHudLayer()->skill5Button->setLock();
 	}
 	void unlockSkill5Button() {
 		if (isPlayer())
@@ -549,8 +553,8 @@ public:
 	}
 	void lockOugisButtons() {
 		if (isPlayer()) {
-			getGameLayer()->getHudLayer()->skill4Button->unLock();
-			getGameLayer()->getHudLayer()->skill5Button->unLock();
+			getGameLayer()->getHudLayer()->skill4Button->setLock();
+			getGameLayer()->getHudLayer()->skill5Button->setLock();
 		}
 	}
 	void unlockOugisButtons() {

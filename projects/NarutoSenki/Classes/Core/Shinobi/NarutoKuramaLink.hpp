@@ -15,8 +15,59 @@
 class NarutoKuramaLink : public GenericShinobi
 {
 public:
+	~NarutoKuramaLink() override
+	{
+		CC_SAFE_RELEASE_NULL(_rikudouHoldAction);
+	}
+
+	void setID(const string &name, Role role, Group group) override
+	{
+		_nAttackHoldTime = 0.0f;
+		_inRikudouHold = false;
+		_triggeredRikudouHold = false;
+		CC_SAFE_RELEASE_NULL(_rikudouHoldAction);
+		GenericShinobi::setID(name, role, group);
+	}
+
+	void dead() override
+	{
+		_nAttackHoldTime = 0.0f;
+		_inRikudouHold = false;
+		_triggeredRikudouHold = false;
+		GenericShinobi::dead();
+	}
+
+	bool canCancelNAttackOnRelease() const override
+	{
+		return !_inRikudouHold;
+	}
+
+	void update(float dt) override
+	{
+		GenericShinobi::update(dt);
+		if (getName() != HeroEnum::FinalNaruto || inGudodamaStance() || !isPlayer() || _isAI)
+			return;
+		auto gl = getGameLayer();
+		if (!gl || gl->_isAttackButtonRelease)
+		{
+			_nAttackHoldTime = 0.0f;
+			_triggeredRikudouHold = false;
+			return;
+		}
+		if (_state == State::NATTACK && !_inRikudouHold)
+		{
+			_nAttackHoldTime += dt;
+			if (_nAttackHoldTime >= 0.35f && !_triggeredRikudouHold && skill6Array && !_isOnlySkillLocked)
+			{
+				launchRikudouHoldSlash();
+			}
+		}
+	}
+
 	void attack(ABType type) override
 	{
+		if (type != NAttack)
+			_inRikudouHold = false;
 		if (type == NAttack && inGudodamaStance() && skillSPC3Array)
 		{
 			if (isPlayer() && !getGameLayer()->getSkillFinish() && !_isOnlySkillLocked)
@@ -60,6 +111,12 @@ public:
 	// stance time is up: throw the ball at the nearest enemy, if any
 	void resumeAction(float dt) override
 	{
+		if (_inRikudouHold)
+		{
+			_inRikudouHold = false;
+			_nAttackHoldTime = 0.0f;
+			_triggeredRikudouHold = false;
+		}
 		if (inGudodamaStance() && _gudodamaArmed && _state != State::DEAD)
 		{
 			if (!(notFindHero(0) && notFindFlog(0) && notFindTower(0)) && _mainTarget && skillSPC3Array &&
@@ -105,5 +162,35 @@ private:
 		}
 	}
 
+	void launchRikudouHoldSlash()
+	{
+		if (!skill6Array)
+			return;
+		if (!_rikudouHoldAction)
+		{
+			_rikudouHoldAction = createAnimation(skill6Array, 10, false, true);
+			if (_rikudouHoldAction)
+				_rikudouHoldAction->retain();
+		}
+		if (!_rikudouHoldAction)
+			return;
+		_inRikudouHold = true;
+		_triggeredRikudouHold = true;
+		_nAttackHoldTime = 0.0f;
+		if (isPlayer() && getGameLayer())
+			getGameLayer()->setSkillFinish(false);
+		stopAllActions();
+		_state = State::NATTACK;
+		_attackValue = _sAttackValue6;
+		_attackType = _sAttackType6;
+		_attackRangeX = _sAttackRangeX6;
+		_attackRangeY = _sAttackRangeY6;
+		runAction(_rikudouHoldAction);
+	}
+
 	bool _gudodamaArmed = false;
+	FiniteTimeAction *_rikudouHoldAction = nullptr;
+	float _nAttackHoldTime = 0.0f;
+	bool _inRikudouHold = false;
+	bool _triggeredRikudouHold = false;
 };
