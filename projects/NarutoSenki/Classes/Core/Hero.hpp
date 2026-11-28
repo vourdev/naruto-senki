@@ -370,8 +370,8 @@ public:
 			_isCanOugis1 = true;
 			if (isPlayer())
 			{
-				getGameLayer()->setCKRLose(false);
 				getGameLayer()->removeOugisMark(1);
+				getGameLayer()->setCKRLose(false);
 			}
 			setMaxHPValue(getMaxHP() + 500);
 			setNAttackValue(getNAttackValue() + 9);
@@ -391,8 +391,8 @@ public:
 			_isCanOugis2 = true;
 			if (isPlayer())
 			{
-				getGameLayer()->setCKRLose(true);
 				getGameLayer()->removeOugisMark(2);
+				getGameLayer()->setCKRLose(true);
 			}
 			setMaxHPValue(getMaxHP() + 2000);
 			setNAttackValue(getNAttackValue() + 27);

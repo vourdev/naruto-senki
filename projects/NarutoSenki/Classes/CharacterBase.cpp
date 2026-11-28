@@ -194,8 +194,8 @@ void CharacterBase::updateDataByLVOnly()
 		_isCanOugis1 = true;
 		if (isPlayer())
 		{
-			getGameLayer()->setCKRLose(false);
 			getGameLayer()->removeOugisMark(1);
+			getGameLayer()->setCKRLose(false);
 		}
 		maxHP += 500;
 		nAtkValue += 9;
@@ -212,8 +212,8 @@ void CharacterBase::updateDataByLVOnly()
 		_isCanOugis2 = true;
 		if (isPlayer())
 		{
-			getGameLayer()->setCKRLose(true);
 			getGameLayer()->removeOugisMark(2);
+			getGameLayer()->setCKRLose(true);
 		}
 		maxHP += 2000;
 		nAtkValue += 27;
@@ -4617,12 +4617,7 @@ void CharacterBase::oAttack(ABType type)
 
 bool CharacterBase::checkHasMovement()
 {
-#if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID || CC_TARGET_PLATFORM == CC_PLATFORM_IOS)
-	// DRIVEND BY JOYSTICK
-	return false;
-#else
 	return getGameLayer()->checkHasAnyMovement();
-#endif
 }
 
 void CharacterBase::idle()
@@ -4678,7 +4673,7 @@ void CharacterBase::idle()
 
 void CharacterBase::walk(Vec2 direction)
 {
-	if (_state == State::IDLE || _state == State::WALK || (_state == State::NATTACK && isNotPlayer()))
+	if (_state == State::IDLE || _state == State::WALK || (_state == State::NATTACK && !isHumanPlayer()))
 	{
 		isHurtingTower = false;
 
@@ -4689,7 +4684,7 @@ void CharacterBase::walk(Vec2 direction)
 			 getName() == HeroEnum::Hiruzen ||
 			 getName() == HeroEnum::Kisame))
 		{
-			if (isNotPlayer())
+			if (!isHumanPlayer())
 			{
 				return;
 			}

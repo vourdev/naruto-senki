@@ -537,18 +537,23 @@ void ActionButton::updateProgressMark()
 
 			if (proressblinkMask && !_isLock)
 			{
+				const bool wasHidden = !proressblinkMask->isVisible();
 				proressblinkMask->setVisible(true);
-				proressblinkMask->stopAllActions();
-				auto fd = FadeOut::create(0.5f);
-				proressblinkMask->runAction(RepeatForever::create(fd));
+				if (wasHidden || proressblinkMask->numberOfRunningActions() == 0)
+				{
+					proressblinkMask->stopAllActions();
+					auto fd = FadeOut::create(0.5f);
+					proressblinkMask->runAction(RepeatForever::create(fd));
+				}
 
 				if (_delegate->skill5Button)
 				{
-					if (_delegate->skill5Button->proressblinkMask && !_delegate->skill5Button->_isLock)
+					auto *m5 = _delegate->skill5Button->proressblinkMask;
+					if (m5 && !_delegate->skill5Button->_isLock && m5->isVisible() && m5->numberOfRunningActions() == 0)
 					{
-						_delegate->skill5Button->proressblinkMask->stopAllActions();
+						m5->stopAllActions();
 						auto fd2 = FadeOut::create(0.5f);
-						_delegate->skill5Button->proressblinkMask->runAction(RepeatForever::create(fd2));
+						m5->runAction(RepeatForever::create(fd2));
 					}
 				}
 			}
@@ -593,18 +598,23 @@ void ActionButton::updateProgressMark()
 
 			if (proressblinkMask && !_isLock)
 			{
+				const bool wasHidden = !proressblinkMask->isVisible();
 				proressblinkMask->setVisible(true);
-				proressblinkMask->stopAllActions();
-				auto fd = FadeOut::create(0.5f);
-				proressblinkMask->runAction(RepeatForever::create(fd));
+				if (wasHidden || proressblinkMask->numberOfRunningActions() == 0)
+				{
+					proressblinkMask->stopAllActions();
+					auto fd = FadeOut::create(0.5f);
+					proressblinkMask->runAction(RepeatForever::create(fd));
+				}
 
 				if (_delegate->skill4Button)
 				{
-					if (_delegate->skill4Button->proressblinkMask && !_delegate->skill4Button->_isLock)
+					auto *m4 = _delegate->skill4Button->proressblinkMask;
+					if (m4 && !_delegate->skill4Button->_isLock && m4->isVisible() && m4->numberOfRunningActions() == 0)
 					{
-						_delegate->skill4Button->proressblinkMask->stopAllActions();
+						m4->stopAllActions();
 						auto fd2 = FadeOut::create(0.5f);
-						_delegate->skill4Button->proressblinkMask->runAction(RepeatForever::create(fd2));
+						m4->runAction(RepeatForever::create(fd2));
 					}
 				}
 			}

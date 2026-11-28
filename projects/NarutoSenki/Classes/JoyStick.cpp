@@ -47,13 +47,20 @@ Vec2 JoyStick::getStickCenter()
 void JoyStick::resetPosition()
 {
 	_direction = Vec2(0.0f, 0.0f);
+	_hasActiveTouch = false;
+	_activeTouchId = -1;
 	if (_joyStickControl)
 		_joyStickControl->setPosition(_defaultPotion);
 }
 
+bool JoyStick::isHoldingDirection() const
+{
+	return _hasActiveTouch && (_direction.x != 0.0f || _direction.y != 0.0f);
+}
+
 bool JoyStick::ccTouchBegan(Touch *touch, Event *event)
 {
-	if (!_delegate || _delegate->isManualInputBlocked())
+	if (!touch || _hasActiveTouch || !_delegate || _delegate->isManualInputBlocked())
 	{
 		return false;
 	}
@@ -69,24 +76,55 @@ bool JoyStick::ccTouchBegan(Touch *touch, Event *event)
 		return false;
 	}
 
+	_hasActiveTouch = true;
+	_activeTouchId = touch->getID();
+	if ((curPoint - center).getLength() >= 6.0f)
+	{
+		updateDirectionForTouchLocation(touch);
+	}
 	return true;
 }
 
 void JoyStick::ccTouchMoved(Touch *touch, Event *event)
 {
+	if (!_hasActiveTouch || !touch || touch->getID() != _activeTouchId)
+	{
+		return;
+	}
 	if (_delegate && !_delegate->isManualInputBlocked())
 	{
+		if ((touch->getLocation() - getStickCenter()).getLength() < 4.0f)
+		{
+			_direction = Vec2(0.0f, 0.0f);
+			if (_joyStickControl)
+				_joyStickControl->setPosition(_defaultPotion);
+			_delegate->JoyStickRelease();
+			return;
+		}
 		updateDirectionForTouchLocation(touch);
 	}
 }
 
 void JoyStick::ccTouchEnded(Touch *touch, Event *event)
 {
+	if (!_hasActiveTouch || !touch || touch->getID() != _activeTouchId)
+	{
+		return;
+	}
+	_hasActiveTouch = false;
+	_activeTouchId = -1;
+	_direction = Vec2(0.0f, 0.0f);
+	if (_joyStickControl)
+		_joyStickControl->setPosition(_defaultPotion);
 	if (_delegate && !_delegate->isManualInputBlocked())
 	{
-		_joyStickControl->setPosition(_defaultPotion);
 		_delegate->JoyStickRelease();
 	}
+}
+
+void JoyStick::ccTouchCancelled(Touch *touch, Event *event)
+{
+	ccTouchEnded(touch, event);
 }
 
 void JoyStick::updateDirectionForTouchLocation(Touch *touch)

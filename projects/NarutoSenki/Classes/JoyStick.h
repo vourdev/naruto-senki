@@ -17,15 +17,21 @@ public:
 	void keyUpdate(float direction);
 	void keyEnded(float direction);
 	void resetPosition();
+	bool isHoldingDirection() const;
+	const Vec2 &getDirection() const { return _direction; }
 
 	PROP(HudLayer *, _delegate, Delegate);
 
 	CREATE_FUNC(JoyStick);
 
 protected:
+	int _activeTouchId = -1;
+	bool _hasActiveTouch = false;
+
 	bool ccTouchBegan(Touch *touch, Event *event);
 	void ccTouchMoved(Touch *touch, Event *event);
 	void ccTouchEnded(Touch *touch, Event *event);
+	void ccTouchCancelled(Touch *touch, Event *event);
 
 	void updateDirectionForTouchLocation(Touch *touch);
 	void updateJoyStick(float distance, Vec2 direction);
