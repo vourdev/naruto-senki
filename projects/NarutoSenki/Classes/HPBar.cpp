@@ -462,11 +462,13 @@ void HPBar::loseHP(float percent)
 				{
 					int teamKills = to_int(getGameLayer()->getHudLayer()->KonoLabel->getString()) + 1;
 					getGameLayer()->getHudLayer()->KonoLabel->setString(to_cstr(teamKills));
+					getGameLayer()->getHudLayer()->updateKillScoreLayout();
 				}
 				else
 				{
 					int teamKills = to_int(getGameLayer()->getHudLayer()->AkaLabel->getString()) + 1;
 					getGameLayer()->getHudLayer()->AkaLabel->setString(to_cstr(teamKills));
+					getGameLayer()->getHudLayer()->updateKillScoreLayout();
 				}
 
 				if (currentSlayer->isNotGuardian())

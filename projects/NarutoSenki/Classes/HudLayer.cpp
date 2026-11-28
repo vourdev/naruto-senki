@@ -104,6 +104,7 @@ HudLayer::HudLayer()
 	deadLabel = nullptr;
 	KonoLabel = nullptr;
 	AkaLabel = nullptr;
+	_vsLabel = nullptr;
 	gameClock = nullptr;
 	pauseNenu = nullptr;
 	texUI = nullptr;
@@ -453,26 +454,25 @@ void HudLayer::initHeroInterface()
 	addChild(_shopMenu, 5000);
 
 	KonoLabel = CCLabelBMFont::create("0", Fonts::Blue);
-	KonoLabel->setScale(0.35f);
+	KonoLabel->setScale(0.48f);
 
 	AkaLabel = CCLabelBMFont::create("0", Fonts::Red);
-	AkaLabel->setScale(0.35f);
+	AkaLabel->setScale(0.48f);
 
-	// NSWOS score bar at the top centre: Konoha (blue) left, Akatsuki (red) right, like the art
+	// NSWOS score bar at the top centre: Konoha (blue) left, Akatsuki (red) right, symmetrically around "vs"
 	auto killBg = nswos::sprite("hud/kill_bg", 0.5f);
 	killBg->setPosition(Vec2(winWidth / 2, winHeight - killBg->boundingBox().size.height / 2));
 	addChild(killBg, 4999);
-	const float scoreY = killBg->getPositionY() + 6;
+	_killScoreY = killBg->getPositionY() + 2.0f;
 	KonoLabel->setAnchorPoint(Vec2(1, 0.5f));
 	AkaLabel->setAnchorPoint(Vec2(0, 0.5f));
-	KonoLabel->setPosition(Vec2(winWidth / 2 - 9, scoreY));
-	AkaLabel->setPosition(Vec2(winWidth / 2 + 9, scoreY));
 	addChild(KonoLabel, 5000);
 	addChild(AkaLabel, 5000);
-	auto hengLabel = CCLabelBMFont::create("vs", nswos::kFont);
-	hengLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption));
-	hengLabel->setPosition(Vec2(winWidth / 2, scoreY));
-	addChild(hengLabel, 5000);
+	_vsLabel = CCLabelBMFont::create("vs", nswos::kFont);
+	_vsLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Body * 1.15f));
+	_vsLabel->setPosition(Vec2(winWidth / 2, _killScoreY + 0.8f));
+	addChild(_vsLabel, 5000);
+	updateKillScoreLayout();
 
 	auto currentPlayer = getGameLayer()->currentPlayer;
 	auto currCharName = currentPlayer->getName();
@@ -746,6 +746,27 @@ void HudLayer::initHeroInterface()
 		skill5Button->syncOugisOverlays();
 	refreshBuffIndicators();
 	schedule(schedule_selector(HudLayer::updateBuffTimers), 0.0f);
+}
+
+void HudLayer::updateKillScoreLayout()
+{
+	if (!KonoLabel || !AkaLabel || !_vsLabel)
+		return;
+	const float cx = winSize.width * 0.5f;
+	const float vsW = _vsLabel->boundingBox().size.width;
+	float scoreScale = 0.48f;
+	KonoLabel->setScale(scoreScale);
+	AkaLabel->setScale(scoreScale);
+	const float gap = vsW * 0.5f + 5.5f;
+	const float curDigits = KonoLabel->boundingBox().size.width + AkaLabel->boundingBox().size.width;
+	if (curDigits + gap * 2.0f > 94.0f && curDigits > 0.0f)
+	{
+		scoreScale *= (94.0f - gap * 2.0f) / curDigits;
+		KonoLabel->setScale(scoreScale);
+		AkaLabel->setScale(scoreScale);
+	}
+	KonoLabel->setPosition(Vec2(cx - gap, _killScoreY));
+	AkaLabel->setPosition(Vec2(cx + gap, _killScoreY));
 }
 
 void HudLayer::addMapIcon(Hero *guardian)
