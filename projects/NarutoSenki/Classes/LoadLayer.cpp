@@ -2,6 +2,7 @@
 #include "GameMode/GameModeImpl.h"
 #include "UI/OugisCutInTemplate.h"
 #include "UI/NswosTheme.hpp"
+#include "UI/NswosOptions.hpp"
 
 LoadLayer::LoadLayer()
 {
@@ -55,7 +56,9 @@ void LoadLayer::preloadIMG()
 		i++;
 	}
 
-	if (_isHardCoreMode)
+	auto *modeHandler = getGameModeHandler();
+	if (modeHandler && modeHandler->hasAnyTowers() &&
+		(nswos::options::isEnemyGuardianEnabled() || nswos::options::isTeamGuardianEnabled()))
 	{
 		addSprites(kGuardian_Han);
 		addSprites(kGuardian_Roshi);

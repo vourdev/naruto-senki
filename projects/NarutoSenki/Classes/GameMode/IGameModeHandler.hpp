@@ -32,6 +32,13 @@ enum GameMode : uint32_t
 	__Internal_Max_Length
 }; // namespace GameMode
 
+inline bool isCustomSelectMode(GameMode mode)
+{
+	return mode == GameMode::OneVsOne || mode == GameMode::Classic ||
+		   mode == GameMode::FourVsFour || mode == GameMode::HardCore_4Vs4 ||
+		   mode == GameMode::Deathmatch || mode == GameMode::RandomDeathmatch;
+}
+
 struct GameModeData
 {
 public:
@@ -52,6 +59,7 @@ struct GameData
 	bool enableGear = true;
 	bool isHardCore = true;
 	bool isRandomChar = false;
+	bool isOnline = false;
 
 	bool use4v4SpawnLayout = false;
 
@@ -118,6 +126,7 @@ public:
 	virtual void onCharacterReborn(CharacterBase *c) = 0;
 
 	virtual bool isDummyAIEnabled() const { return true; }
+	inline bool hasAnyTowers() const { return enableKonohaTowers || enableAkatsukiTowers; }
 
 	inline const GameData &getGameData() { return gd; }
 	inline int getOldCheats() { return oldCheats; }

@@ -683,6 +683,23 @@ CCTexture2D* CCTextureCache::textureForKey(const char* key)
     return (CCTexture2D*)m_pTextures->objectForKey(CCFileUtils::sharedFileUtils()->fullPathForFilename(key));
 }
 
+void CCTextureCache::applyDefaultTexParameters()
+{
+    CCDictElement* pElement = NULL;
+    CCDICT_FOREACH(m_pTextures, pElement)
+    {
+        CCTexture2D* tex = (CCTexture2D*)pElement->getObject();
+        if (tex)
+        {
+            tex->applyDefaultTexParameters();
+        }
+    }
+
+#if CC_ENABLE_CACHE_TEXTURE_DATA
+    VolatileTexture::applyDefaultTexParameters();
+#endif
+}
+
 void CCTextureCache::reloadAllTextures()
 {
 #if CC_ENABLE_CACHE_TEXTURE_DATA
@@ -737,8 +754,9 @@ VolatileTexture::VolatileTexture(CCTexture2D *t)
 , m_fFontSize(0.0f)
 {
     m_size = CCSizeMake(0, 0);
-    m_texParams.minFilter = GL_LINEAR;
-    m_texParams.magFilter = GL_LINEAR;
+    const GLuint defaultFilter = CCTexture2D::isDefaultAntiAlias() ? GL_LINEAR : GL_NEAREST;
+    m_texParams.minFilter = defaultFilter;
+    m_texParams.magFilter = defaultFilter;
     m_texParams.wrapS = GL_CLAMP_TO_EDGE;
     m_texParams.wrapT = GL_CLAMP_TO_EDGE;
     textures.push_back(this);
@@ -938,6 +956,19 @@ void VolatileTexture::reloadAllTextures()
     }
 
     isReloading = false;
+}
+
+void VolatileTexture::applyDefaultTexParameters()
+{
+    for (std::list<VolatileTexture*>::iterator iter = textures.begin();
+         iter != textures.end(); ++iter)
+    {
+        VolatileTexture* vt = *iter;
+        if (vt && vt->texture)
+        {
+            vt->texture->applyDefaultTexParameters();
+        }
+    }
 }
 
 #endif // CC_ENABLE_CACHE_TEXTURE_DATA

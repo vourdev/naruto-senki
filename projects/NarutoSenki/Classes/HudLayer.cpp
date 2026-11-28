@@ -722,6 +722,8 @@ void HudLayer::initHeroInterface()
 			}
 
 			mi = MiniIcon::create(path, true);
+			if (player->isGuardian() && currentPlayer && player->getGroup() == currentPlayer->getGroup())
+				mi->setColor(ccc3(120, 235, 255));
 			mi->_delegate = miniLayer;
 			miniLayer->addChild(mi);
 			mi->updatePosition(player->getSpawnPoint());
@@ -746,20 +748,43 @@ void HudLayer::initHeroInterface()
 	schedule(schedule_selector(HudLayer::updateBuffTimers), 0.0f);
 }
 
-void HudLayer::addMapIcon()
+void HudLayer::addMapIcon(Hero *guardian)
 {
+	if (!miniLayer)
+		return;
+
 	for (auto player : getGameLayer()->_CharacterArray)
 	{
-		if (player->isGuardian())
+		if (!player || !player->isGuardian())
+			continue;
+		if (guardian && player != guardian)
+			continue;
+
+		bool alreadyTracked = false;
+		if (CCArray *children = miniLayer->getChildren())
 		{
-			MiniIcon *mi;
-			const char *path = "guardian_icon.png";
-			mi = MiniIcon::create(path, true);
-			mi->_delegate = miniLayer;
-			miniLayer->addChild(mi);
-			mi->updatePosition(player->getSpawnPoint());
-			mi->setCharId(player->getCharId());
+			Ref *child = nullptr;
+			CCARRAY_FOREACH(children, child)
+			{
+				auto existing = dynamic_cast<MiniIcon *>(child);
+				if (existing && existing->getCharId() == player->getCharId())
+				{
+					alreadyTracked = true;
+					break;
+				}
+			}
 		}
+		if (alreadyTracked)
+			continue;
+
+		MiniIcon *mi = MiniIcon::create("guardian_icon.png", true);
+		auto *gameLayer = getGameLayer();
+		if (gameLayer && gameLayer->currentPlayer && player->getGroup() == gameLayer->currentPlayer->getGroup())
+			mi->setColor(ccc3(120, 235, 255));
+		mi->_delegate = miniLayer;
+		miniLayer->addChild(mi);
+		mi->updatePosition(player->getSpawnPoint());
+		mi->setCharId(player->getCharId());
 	}
 }
 

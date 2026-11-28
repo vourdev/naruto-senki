@@ -44,10 +44,6 @@ private:
 
 	void openOptions();
 	void closeOptions();
-	void onOptionsOutside(Ref *sender);
-	void onToggleMusic(Ref *sender);
-	void onToggleVoice(Ref *sender);
-	void refreshOptionToggles();
 
 	MenuItemSprite *_items[ItemCount] = {};
 	CCLabelBMFont *_labels[ItemCount] = {};
@@ -55,6 +51,4 @@ private:
 	bool _leaving = false;
 
 	LayerColor *_optionsLayer = nullptr;
-	MenuItemSprite *_musicToggle = nullptr;
-	MenuItemSprite *_voiceToggle = nullptr;
 };

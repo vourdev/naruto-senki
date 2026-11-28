@@ -205,6 +205,13 @@ public:
     */
     void setAliasTexParameters();
 
+    /** Sets default texture filtering (anti-alias = GL_LINEAR, alias = GL_NEAREST) for new textures. */
+    static void setDefaultAntiAlias(bool antiAlias);
+    /** Returns true when anti-aliasing (GL_LINEAR) is enabled by default. */
+    static bool isDefaultAntiAlias();
+    /** Applies GL_LINEAR or GL_NEAREST according to isDefaultAntiAlias(). */
+    void applyDefaultTexParameters();
+
 
     /** Generates mipmap images for the texture.
     It only works if the texture size is POT (power of 2).

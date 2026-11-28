@@ -1,5 +1,6 @@
 #include "StartMenu.h"
 #include "UI/NswosTheme.hpp"
+#include "UI/NswosOptions.hpp"
 #include "Constants/UiFlowKeys.hpp"
 
 GameMode s_GameMode = GameMode::Classic;
@@ -223,54 +224,14 @@ void StartMenu::openOptions()
 		return;
 
 	nswos::playUiSfx(nswos::UiSfx::PopupOpen);
-	const float cx = winSize.width / 2, cy = winSize.height / 2;
-	_optionsLayer = LayerColor::create(nswos::kDim);
-	addChild(_optionsLayer, kOptionsZ);
-
-	auto panel = nswos::sprite("options/panel", 0.55f);
-	panel->setPosition(Vec2(cx, cy));
-	_optionsLayer->addChild(panel);
-
-	auto title = CCLabelBMFont::create("OPTIONS", nswos::kFont);
-	title->setColor(nswos::kColorWarmGold);
-	title->setScale(0.42f * nswos::K);
-	title->setPosition(Vec2(cx, cy + 32));
-	_optionsLayer->addChild(title);
-
-	_musicToggle = nswos::imageItem("options/music_on", "options/music_on", 0.60f, this, menu_selector(StartMenu::onToggleMusic));
-	_musicToggle->setPosition(Vec2(cx, cy + 8));
-	_voiceToggle = nswos::imageItem("options/voice_on", "options/voice_on", 0.60f, this, menu_selector(StartMenu::onToggleVoice));
-	_voiceToggle->setPosition(Vec2(cx, cy - 14));
-	refreshOptionToggles();
-
-	auto closeBtn = nswos::makeButton("Return", nswos::ButtonVariant::Tertiary, 84.0f, 20.0f,
-									  this, menu_selector(StartMenu::onOptionsOutside));
-	closeBtn->setPosition(Vec2(cx, cy - 38));
-
-	// Taps on the panel do nothing; taps outside it close the panel.
-	// itemForTouch returns the first match in child order: toggles/closeBtn, then the panel, then outside.
-	auto panelBlock = MenuItem::create();
-	panelBlock->setContentSize(panel->boundingBox().size);
-	panelBlock->setPosition(Vec2(cx, cy));
-	auto outside = MenuItem::create(this, menu_selector(StartMenu::onOptionsOutside));
-	outside->setContentSize(winSize);
-	outside->setPosition(Vec2(cx, cy));
-
-	auto menu = Menu::create(_musicToggle, _voiceToggle, closeBtn, panelBlock, outside, nullptr);
-	menu->setPosition(Vec2(0, 0));
-	_optionsLayer->addChild(menu);
-
-	_optionsLayer->setOpacity(0);
-	_optionsLayer->runAction(FadeTo::create(0.15f, nswos::kDim.a));
-	panel->setScale(nswos::scale("options/panel", 0.40f));
-	panel->runAction(ScaleTo::create(0.15f, nswos::scale("options/panel", 0.55f)));
-}
-
-void StartMenu::onOptionsOutside(Ref *sender)
-{
-	(void)sender;
-	nswos::playUiSfx(nswos::UiSfx::PopupClose);
-	closeOptions();
+	nswos::options::OptionsConfig cfg;
+	cfg.inMatch = false;
+	cfg.onClose = [this]() {
+		closeOptions();
+	};
+	_optionsLayer = nswos::options::OptionsOverlay::create(cfg);
+	if (_optionsLayer)
+		addChild(_optionsLayer, kOptionsZ);
 }
 
 void StartMenu::closeOptions()
@@ -279,46 +240,6 @@ void StartMenu::closeOptions()
 		return;
 	_optionsLayer->removeFromParent();
 	_optionsLayer = nullptr;
-	_musicToggle = nullptr;
-	_voiceToggle = nullptr;
-}
-
-void StartMenu::refreshOptionToggles()
-{
-	auto ud = UserDefault::sharedUserDefault();
-	auto setImage = [](MenuItemSprite *item, const string &key) {
-		item->setNormalImage(Sprite::create(nswos::path(key).c_str()));
-		auto pressed = Sprite::create(nswos::path(key).c_str());
-		pressed->setColor(ccc3(190, 190, 190));
-		item->setSelectedImage(pressed);
-	};
-	setImage(_musicToggle, ud->getBoolForKey("isBGM") ? "options/music_on" : "options/music_off");
-	setImage(_voiceToggle, ud->getBoolForKey("isVoice") ? "options/voice_on" : "options/voice_off");
-}
-
-void StartMenu::onToggleMusic(Ref *sender)
-{
-	(void)sender;
-	auto ud = UserDefault::sharedUserDefault();
-	const bool on = !ud->getBoolForKey("isBGM");
-	ud->setBoolForKey("isBGM", on);
-	ud->flush();
-	if (on)
-		SimpleAudioEngine::sharedEngine()->playBackgroundMusic(MENU_MUSIC, true);
-	else
-		SimpleAudioEngine::sharedEngine()->stopBackgroundMusic();
-	nswos::playUiSfx(nswos::UiSfx::Click);
-	refreshOptionToggles();
-}
-
-void StartMenu::onToggleVoice(Ref *sender)
-{
-	(void)sender;
-	auto ud = UserDefault::sharedUserDefault();
-	ud->setBoolForKey("isVoice", !ud->getBoolForKey("isVoice"));
-	ud->flush();
-	nswos::playUiSfx(nswos::UiSfx::Click);
-	refreshOptionToggles();
 }
 
 /*----------------------
