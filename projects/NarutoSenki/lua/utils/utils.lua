@@ -98,6 +98,17 @@ function tools.registerCustomHeroUISprites()
     tools.addSingleSprite('Report/MinatoHokage_rp.png', 'MinatoHokage_rp.png')
     tools.addSingleSprite('Report/MinatoHokage_rpf.png', 'MinatoHokage_rpf.png')
     tools.addSingleSprite('Record/MinatoHokage_full.png', 'Record/MinatoHokage_full.png')
+    for _, h in ipairs({'Deidara', 'Itachi', 'MinatoHokage'}) do
+        for s = 1, 5 do
+            local p = string.format('UI/%s_skill%d.png', h, s)
+            if tools.fileExists(p) then
+                tools.addSingleSprite(p, string.format('%s_skill%d.png', h, s))
+            end
+        end
+    end
+    for _, s in ipairs({2, 4, 5}) do
+        tools.addSingleSprite(string.format('UI/Guy_skill%d.png', s), string.format('Guy_skill%d.png', s))
+    end
     tools.addSingleSprite('Report/Dummy_rp.png', 'Dummy_rp.png')
     tools.addSingleSprite('Select/unknown_half.png', 'unknown_half.png')
     tools.addSingleSprite('Select/left_arrow.png', 'left_arrow.png')
