@@ -68,10 +68,6 @@ function GameScene:onLogo()
     local layer = self.introLayer
     local cx, top = display.cx, display.height
 
-    if not save or not save.isVoice or save.isVoice() then
-        audio.playSound(ns.menu.MENU_INTRO)
-    end
-
     -- blood moon backdrop (not interactive: only taps on the logo count as cheat taps)
     layer:addChild(nswos.sprite('title/logo_bg1', 0.40, cx - u(8), u(180)))
 
@@ -119,12 +115,12 @@ function GameScene:onLogoClick()
 
     if self.cheats == CHEAT_TAPS then
         audio.stopAllSounds()
-        audio.playSound(ns.menu.LOGO_CLICK)
+        nswos.playUiSfx('form')
         -- cheat mode on: the logo turns blood red
         if self.logo then self.logo:setColor(ccc3(255, 90, 90)) end
     elseif self.cheats > CHEAT_TAPS then
         audio.stopAllSounds()
-        audio.playSound(ns.menu.LOGO_CLICK)
+        nswos.playUiSfx('form')
     end
 end
 

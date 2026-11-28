@@ -3,7 +3,7 @@
 --
 function CreditsLayer_BackToStartMenu()
     audio.stopMusic(true)
-    audio.playSound('Audio/Menu/cancel.ogg')
+    nswos.playUiSfx('cancel')
     local menuScene = CCScene:create()
     local menuLayer = StartMenu:create()
 

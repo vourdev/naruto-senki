@@ -626,7 +626,6 @@ static constexpr Entry kEntries[] = {
 	{"result/list_2", 1.000000f},
 	{"result/list_3", 1.000000f},
 	{"result/list_4", 1.000000f},
-	{"result/list_5", 1.000000f},
 	{"result/rank_A", 0.726257f},
 	{"result/rank_B", 0.726257f},
 	{"result/rank_C", 0.726257f},

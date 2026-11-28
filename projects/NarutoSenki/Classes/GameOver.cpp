@@ -53,10 +53,13 @@ bool GameOver::init(RenderTexture *snapshoot)
 
 void GameOver::listResult()
 {
-	if (getGameLayer()->_isHardCoreGame)
-		SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/battle_over1.ogg");
-	else
-		SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/battle_over.ogg");
+	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice", true))
+	{
+		if (getGameLayer()->_isHardCoreGame)
+			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/battle_over1.ogg");
+		else
+			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/battle_over.ogg");
+	}
 
 	const float panelW = result_bg->getContentSize().width * result_bg->getScaleX();
 	const float panelH = result_bg->getContentSize().height * result_bg->getScaleY();

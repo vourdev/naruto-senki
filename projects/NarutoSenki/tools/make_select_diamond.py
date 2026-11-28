@@ -33,16 +33,50 @@ def load_diamond_faces() -> dict[str, tuple[float, float, float]]:
     return {k: (float(v[0]), float(v[1]), float(v[2])) for k, v in raw.items()}
 
 
+def load_diamond_sources() -> dict[str, str]:
+    if not FACES_JSON.exists():
+        return {}
+    raw = json.loads(FACES_JSON.read_text(encoding="utf-8"))
+    return {k: str(v[3]) for k, v in raw.items() if len(v) >= 4 and v[3]}
+
+
+def _crop_nz(im: Image.Image) -> Image.Image:
+    im = im.convert("RGBA")
+    bb = im.getbbox()
+    return im.crop(bb) if bb else im
+
+
 def diamond_source(hero: str) -> Image.Image | None:
-    """Resolve the cropped source artwork matching user_hero_faces/face_refs coordinate space."""
+    """Resolve the cropped source artwork matching face calibration coordinate space."""
+    src_kind = load_diamond_sources().get(hero)
+    if src_kind == "bs_half":
+        im = H.bs_frame(f"{hero}_half", ("Select",))
+        if im is not None:
+            return _crop_nz(im)
+    elif src_kind == "bs_full":
+        im = H.bs_frame(f"{hero}_full", ("Record",))
+        if im is not None:
+            return _crop_nz(im)
+    elif src_kind == "bs_avatar":
+        im = H.bs_frame(f"{hero}_avatar", ("UI",))
+        if im is not None:
+            return _crop_nz(im)
+    elif src_kind == "face_refs":
+        ref = H.USER_FACE_REFS / f"{hero}.png"
+        if ref.exists():
+            return _crop_nz(Image.open(ref))
+    elif src_kind == "branding":
+        br = H.USER_HEROES / f"{hero}.png"
+        if br.exists():
+            return _crop_nz(Image.open(br))
+
     ref = H.USER_FACE_REFS / f"{hero}.png"
     br = H.USER_HEROES / f"{hero}.png"
     p = ref if ref.exists() else (br if br.exists() else H.nswos_art(hero, "HeroHalf"))
     if p is not None and p.exists():
-        im = Image.open(p).convert("RGBA")
-        bb = im.getbbox()
-        return im.crop(bb) if bb else im
-    return H.bs_frame(f"{hero}_half", ("Select",))
+        return _crop_nz(Image.open(p))
+    im = H.bs_frame(f"{hero}_half", ("Select",))
+    return _crop_nz(im) if im is not None else None
 
 
 def build_diamond(hero: str) -> Image.Image | None:
