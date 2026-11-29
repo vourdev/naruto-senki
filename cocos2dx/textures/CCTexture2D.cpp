@@ -45,6 +45,7 @@ THE SOFTWARE.
 #include "shaders/CCGLProgram.h"
 #include "shaders/ccGLStateCache.h"
 #include "shaders/CCShaderCache.h"
+#include <set>
 
 #if CC_ENABLE_CACHE_TEXTURE_DATA
     #include "CCTextureCache.h"
@@ -73,10 +74,32 @@ CCTexture2D::CCTexture2D()
 , m_bHasMipmaps(false)
 , m_pShaderProgram(NULL)
 {
+    liveTextures().insert(this);
+}
+
+// Every live texture, so a filtering change reaches labels and render textures too
+// (they are not in CCTextureCache).
+std::set<CCTexture2D*>& CCTexture2D::liveTextures()
+{
+    static std::set<CCTexture2D*> s_textures;
+    return s_textures;
+}
+
+void CCTexture2D::applyDefaultTexParametersToAll()
+{
+    std::set<CCTexture2D*>& textures = liveTextures();
+    for (std::set<CCTexture2D*>::iterator it = textures.begin(); it != textures.end(); ++it)
+    {
+        if ((*it)->m_uName)
+        {
+            (*it)->applyDefaultTexParameters();
+        }
+    }
 }
 
 CCTexture2D::~CCTexture2D()
 {
+    liveTextures().erase(this);
 #if CC_ENABLE_CACHE_TEXTURE_DATA
     VolatileTexture::removeTexture(this);
 #endif

@@ -52,7 +52,7 @@ inline int getFpsCap()
 inline void applyAntiAliasSetting()
 {
 	Texture2D::setDefaultAntiAlias(isAntiAliasEnabled());
-	TextureCache::sharedTextureCache()->applyDefaultTexParameters();
+	Texture2D::applyDefaultTexParametersToAll();
 }
 
 inline void applyFpsSetting()
