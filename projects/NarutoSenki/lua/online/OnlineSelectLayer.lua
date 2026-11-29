@@ -452,25 +452,28 @@ function OnlineSelectLayer:poll(dt)
     self._elapsed = (self._elapsed or 0) + (dt or 0.016)
     self:refresh(false)
     if self._launching or (not self._transitionDone and self._elapsed < 1.50) or (online.isTransitioning and online.isTransitioning()) then return end
+    -- handle the whole batch first: a goBattle must not swallow a hostLost/kicked behind it
+    local lost = false
+    local launch = false
     for _, ev in ipairs(online.poll()) do
-        if ev.type == 'hostLost' then
-            online_backToOnlineMenu('Connection to the room was lost.')
-            return
+        if ev.type == 'hostLost' or ev.type == 'kicked' then
+            lost = true
         elseif ev.type == 'goBattle' then
-            self._launching = true
-            self:unscheduleUpdate()
-            online.launchBattle()
-            return
+            launch = true
         end
     end
-    if online.hasGoBattle() then
+    if lost then
+        online_backToOnlineMenu(online.exitMessage() or 'Connection to the room was lost.')
+        return
+    end
+    if launch or online.hasGoBattle() then
         self._launching = true
         self:unscheduleUpdate()
         online.launchBattle()
         return
     end
     if not online.active() then
-        online_backToOnlineMenu('Connection to the room was lost.')
+        online_backToOnlineMenu(online.exitMessage() or 'Connection to the room was lost.')
         return
     end
 end

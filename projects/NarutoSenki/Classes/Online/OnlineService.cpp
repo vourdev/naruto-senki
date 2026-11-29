@@ -411,7 +411,7 @@ void OnlineService::update(float)
 			case ClientEvent::HostLost:
 				se.type = "hostLost";
 				ended = true;
-				_exitMessage = (e.reason == uint8_t(HostLostReason::HostLeft)) ? "The host left the match."
+				_exitMessage = (e.reason == uint8_t(HostLostReason::HostLeft)) ? "The host left the room."
 																			 : "Connection to the host was lost.";
 				break;
 			case ClientEvent::Kicked:
