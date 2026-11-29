@@ -183,7 +183,7 @@ bool HudLayer::init()
 	nswos::overrideFrames();
 
 	// NSWOS HUD buttons: prefer full-res HD assets when present, falling back to legacy 1x frames
-	for (auto file : {"n_attack", "joy_bg", "joy", "item1"})
+	for (auto file : {"n_attack", "joy_bg", "joy", "item1", "item2", "item3", "item4"})
 	{
 		const string hdPath = format("UI/NSWOS/hud/{}.png", file);
 		const string fallbackPath = format("UI/NSWOS/hud/{}_1x.png", file);
@@ -191,12 +191,13 @@ bool HudLayer::init()
 		auto tex = TextureCache::sharedTextureCache()->addImage(path.c_str());
 		if (!tex)
 			continue;
-		const char *name = is_same(file, "n_attack") ? "nswos_n_attack.png" : is_same(file, "joy_bg") ? "nswos_JoyStickBg.png"
-													 : is_same(file, "joy")	  ? "nswos_JoyStick.png"
-																			  : "nswos_item1.png";
+		const string name = is_same(file, "n_attack") ? "nswos_n_attack.png"
+						  : is_same(file, "joy_bg")	  ? "nswos_JoyStickBg.png"
+						  : is_same(file, "joy")	  ? "nswos_JoyStick.png"
+													  : format("nswos_{}.png", file);
 		auto size = tex->getContentSize();
 		SpriteFrameCache::sharedSpriteFrameCache()->addSpriteFrame(
-			SpriteFrame::createWithTexture(tex, CCRect(0, 0, size.width, size.height)), name);
+			SpriteFrame::createWithTexture(tex, CCRect(0, 0, size.width, size.height)), name.c_str());
 	}
 
 	texUI = TextureCache::sharedTextureCache()->addImage("UI.png");
@@ -550,7 +551,7 @@ void HudLayer::initHeroInterface()
 	addActionButton(item1Button);
 
 	// init Item
-	item2Button = ActionButton::create("item2.png");
+	item2Button = ActionButton::create(getSpriteFrame("nswos_item2.png") ? "nswos_item2.png" : "item2.png");
 	item2Button->setCD(15000);
 	item2Button->setDelegate(this);
 	item2Button->setABType(GearItem);
@@ -559,7 +560,7 @@ void HudLayer::initHeroInterface()
 	addActionButton(item2Button);
 	item2Button->setVisible(false);
 
-	item3Button = ActionButton::create("item3.png");
+	item3Button = ActionButton::create(getSpriteFrame("nswos_item3.png") ? "nswos_item3.png" : "item3.png");
 	item3Button->setCD(15000);
 	item3Button->setDelegate(this);
 	item3Button->setABType(GearItem);
@@ -568,7 +569,7 @@ void HudLayer::initHeroInterface()
 	addActionButton(item3Button);
 	item3Button->setVisible(false);
 
-	item4Button = ActionButton::create("item4.png");
+	item4Button = ActionButton::create(getSpriteFrame("nswos_item4.png") ? "nswos_item4.png" : "item4.png");
 	item4Button->setCD(15000);
 	item4Button->setDelegate(this);
 	item4Button->setABType(GearItem);
