@@ -768,7 +768,7 @@ protected:
 		if (_aiHealState == AIHealState::Retreating)
 		{
 			// Recovered well above critical HP (e.g. via Ramen) while outside Base.
-			if (getHpPercent() >= 0.75f && !isInBaseHealZone())
+			if (getHpPercent() >= 0.80f && !isInBaseHealZone())
 			{
 				_aiHealState = AIHealState::Normal;
 				return false;
@@ -802,7 +802,11 @@ protected:
 			return false;
 		}
 
-		if (checkRetri())
+		// low HP against a clearly stronger group: fall back instead of standing still in the
+		// "outmatched" branch of aiEngageHero (allies idled there until they were hit)
+		const bool outmatched = getHpPercent() < 0.5f && !_isControlled &&
+								enemyCombatPoint > friendCombatPoint + 3000;
+		if (checkRetri() || outmatched)
 		{
 			if (isInBaseHealZone())
 			{
