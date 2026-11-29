@@ -1459,6 +1459,9 @@ void GameLayer::onLeft()
 void GameLayer::onReturnToSelect()
 {
 	_returnToSelect = false;
+	// HudLayer::onEnter runs after this (HUD is added after GameLayer): keep it from
+	// re-activating buttons whose sprite sheets cleanup is about to unload
+	_isExiting = true;
 	removeKeyEventHandler();
 	cleanupMatchResources(false);
 

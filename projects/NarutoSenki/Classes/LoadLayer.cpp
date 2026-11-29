@@ -580,7 +580,8 @@ void LoadLayer::setLoadingAnimation(const char *player, int index)
 
 void LoadLayer::playBGM(float dt)
 {
-	SimpleAudioEngine::sharedEngine()->playBackgroundMusic(LOADING_MUSIC, false);
+	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM", true))
+		SimpleAudioEngine::sharedEngine()->playBackgroundMusic(LOADING_MUSIC, false);
 }
 
 void LoadLayer::preloadAudio()

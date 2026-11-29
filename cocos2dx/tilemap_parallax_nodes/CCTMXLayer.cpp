@@ -162,7 +162,10 @@ void CCTMXLayer::setupTiles()
     //  - easier to render
     // cons:
     //  - difficult to scale / rotate / etc.
-    m_pobTextureAtlas->getTexture()->applyDefaultTexParameters();
+    // Map tiles stay nearest-filtered whatever the Anti Aliasing option says: linear filtering
+    // samples neighbouring tiles in the atlas and draws lines between tiles.
+    m_pobTextureAtlas->getTexture()->setAlwaysAliased(true);
+    m_pobTextureAtlas->getTexture()->setAliasTexParameters();
 
     //CFByteOrder o = CFByteOrderGetCurrent();
 

@@ -848,7 +848,7 @@ bool CCTexture2D::isDefaultAntiAlias()
 
 void CCTexture2D::applyDefaultTexParameters()
 {
-    if (s_bDefaultAntiAlias)
+    if (s_bDefaultAntiAlias && !m_bAlwaysAliased)
     {
         setAntiAliasTexParameters();
     }
