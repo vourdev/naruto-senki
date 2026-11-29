@@ -254,6 +254,23 @@ static inline void registerCustomHeroUISprites()
 		addSingleSprite(format("Gears/gear_{:02d}.png", g), format("gear_{:02d}.png", g));
 		addSingleSprite(format("Gears/gearDetail_{:02d}.png", g), format("gearDetail_{:02d}.png", g));
 	}
+	// every small gear icon (result screen, Training inspector, HUD fallback) uses the NSWOS
+	// art instead of the 34 px Blacksoul icons from Gears.plist
+	for (int g = 0; g <= 11; ++g)
+	{
+		const string path = format("UI/NSWOS/hud/smallgear_{:02d}.png", g);
+		if (FileUtils::sharedFileUtils()->isFileExist(path))
+		{
+			auto tex = TextureCache::sharedTextureCache()->addImage(path.c_str());
+			if (tex)
+			{
+				const CCSize sz = tex->getContentSize();
+				SpriteFrameCache::sharedSpriteFrameCache()->addSpriteFrame(
+					SpriteFrame::createWithTexture(tex, CCRect(0, 0, sz.width, sz.height)),
+					format("gear_{:02d}.png", g).c_str());
+			}
+		}
+	}
 }
 
 #if CC_TARGET_PLATFORM == CC_PLATFORM_WIN32 || CC_TARGET_PLATFORM == CC_PLATFORM_MAC

@@ -353,43 +353,40 @@ TEST(finder_ignores_other_codes_and_times_out)
 
 TEST(lobby_mode_rules)
 {
+	// the mode follows the player count automatically (up and down); setMode only picks the map
 	Lobby l;
 	CHECK_EQ(l.addPlayer("H", true), 0);
+	CHECK_EQ(l.snapshot().mode, ModeOneVsOne);
 	CHECK_EQ(l.addPlayer("A", false), 1);
-	CHECK(l.setMode(0, 1));
-	CHECK_EQ(l.snapshot().mode, 0);
-	CHECK(l.setMode(6, 1)); // 2 players: 2v2 (Deathmatch) is allowed
-	CHECK_EQ(l.snapshot().mode, 6);
+	CHECK_EQ(l.snapshot().mode, ModeOneVsOne);
+	CHECK(l.setMode(ModeClassic, 5)); // mode ignored, map applied
+	CHECK_EQ(l.snapshot().mode, ModeOneVsOne);
+	CHECK_EQ(l.snapshot().mapId, 5);
+	CHECK(!l.setMode(ModeClassic, 99));
 	l.addPlayer("B", false);
-	CHECK_EQ(l.snapshot().mode, 6); // 3 players: 2v2 still allowed (max 4), 1v1 not allowed
-	CHECK(!l.setMode(0, 1));
-	CHECK(l.setMode(2, 5));
-	CHECK(l.setMode(6, 5));
-	CHECK(!l.setMode(7, 1));
-	CHECK(!l.setMode(1, 99));
+	CHECK_EQ(l.snapshot().mode, ModeDeathmatch);
 	l.addPlayer("C", false);
-	CHECK(l.setMode(6, 5)); // 4 players: 2v2 still allowed
+	CHECK_EQ(l.snapshot().mode, ModeDeathmatch);
 	l.addPlayer("D", false);
-	CHECK_EQ(l.snapshot().mode, 1); // 5 players: 2v2 falls back to Classic (3v3)
-	CHECK(!l.setMode(6, 5));
-	// 5 players can also pick 4v4 (2) or 5v5 (10)
-	CHECK(l.setMode(10, 1));
-	for (int k = 0; k < 5; ++k)
-		CHECK(l.addPlayer("X" + std::to_string(k), false) != kNoPlayer);
+	CHECK_EQ(l.snapshot().mode, ModeClassic);
+	l.addPlayer("E", false);
+	CHECK_EQ(l.snapshot().mode, ModeClassic);
+	l.addPlayer("F", false);
+	CHECK_EQ(l.snapshot().mode, ModeFourVsFour);
+	l.addPlayer("G", false);
+	CHECK_EQ(l.snapshot().mode, ModeFourVsFour);
+	l.addPlayer("I", false);
+	CHECK_EQ(l.snapshot().mode, ModeFiveVsFive);
+	CHECK(l.addPlayer("J", false) != kNoPlayer);
 	CHECK_EQ(l.snapshot().slots.size(), 10u);
-	CHECK(!l.setMode(2, 1)); // 10 players: 4v4 disallowed, only 5v5 allowed
-	CHECK_EQ(l.addPlayer("E", false), 255);
+	CHECK_EQ(l.addPlayer("K", false), 255);
 	const uint32_t rev = l.snapshot().rev;
 	l.removePlayer(2);
 	CHECK(l.snapshot().rev > rev);
-	CHECK_EQ(l.addPlayer("F", false), 2); // lowest free id is reused
-	// Drop down to 8 players so 4v4 is valid, then add back to 9 -> auto-upscales to 5v5
-	l.removePlayer(2);
+	CHECK_EQ(l.snapshot().mode, ModeFiveVsFive); // 9 players
 	l.removePlayer(3);
-	CHECK_EQ(l.snapshot().slots.size(), 8u);
-	CHECK(l.setMode(2, 1));
-	CHECK(l.addPlayer("G", false) != kNoPlayer);
-	CHECK_EQ(l.snapshot().mode, 10); // 9 players forces 4v4 up to 5v5
+	CHECK_EQ(l.snapshot().mode, ModeFourVsFour); // 8 players: back down
+	CHECK_EQ(l.addPlayer("L", false), 2); // lowest free id is reused
 }
 
 // Loopback rig: one host and N clients on 127.0.0.1 with test ports and a fake clock.
@@ -506,9 +503,9 @@ TEST(host_mode_change_reaches_clients)
 	CHECK(rig.host.start("Host", 3, rig.opts));
 	auto &c = rig.addClient("Ani");
 	rig.step(1.0);
-	CHECK(rig.host.setMode(2, 5));
+	CHECK(rig.host.setMode(2, 5)); // mode is automatic: 2 players -> 1v1, the map reaches clients
 	rig.step(0.5);
-	CHECK_EQ(c.lobby().mode, 2);
+	CHECK_EQ(c.lobby().mode, ModeOneVsOne);
 	CHECK_EQ(c.lobby().mapId, 5);
 }
 
@@ -717,7 +714,7 @@ TEST(start_select_rejects_late_join_and_completes_load_barrier)
 	CHECK(rig.host.start("Host", 12, rig.opts));
 	auto &c = rig.addClient("Ani");
 	rig.step(1.0);
-	CHECK(rig.host.setMode(ModeClassic, 4)); // 2 humans in 3v3 -> 4 COM slots for host
+	CHECK(rig.host.setMode(ModeClassic, 4)); // mode automatic: 2 humans -> 1v1, map 4
 	std::vector<std::string> pool = {"NarutoKuramaLink", "Sakura", "Sai", "Kakashi", "Lee", "Neji", "Guy"};
 	CHECK(rig.host.startSelect(777u, true, false, pool));
 	rig.step(0.5);
@@ -738,14 +735,10 @@ TEST(start_select_rejects_late_join_and_completes_load_barrier)
 		rejectedStarted = rejectedStarted || (e.type == ClientEvent::Rejected && e.reason == uint8_t(RejectReason::Started));
 	CHECK(rejectedStarted);
 
-	CHECK_EQ(rig.host.selectState().slots.size(), 6u);
-	// Slot 0 = Host, Slot 1 = Ani, Slots 2..5 = COM
+	CHECK_EQ(rig.host.selectState().slots.size(), 2u);
+	// Slot 0 = Host, Slot 1 = Ani (1v1, no COM)
 	CHECK(rig.host.pickHero(0, "NarutoKuramaLink", 0));
 	CHECK(c.sendPickHero(1, "Kakashi"));
-	CHECK(rig.host.pickHero(2, "Sakura", 0));
-	CHECK(rig.host.pickHero(3, "Sai", 0));
-	CHECK(rig.host.pickHero(4, "Lee", 0));
-	CHECK(rig.host.pickHero(5, "Neji", 0));
 	rig.step(0.4);
 	CHECK(c.sendSelectReady(true));
 	rig.step(0.3);
@@ -753,8 +746,8 @@ TEST(start_select_rejects_late_join_and_completes_load_barrier)
 	rig.step(0.5);
 
 	CHECK(rig.host.phase() == HostSession::Phase::Loading);
-	CHECK_EQ(c.goBattleConfig().lineup.size(), 6u);
-	CHECK_EQ(c.goBattleConfig().lineup[5].hero, std::string("Neji"));
+	CHECK_EQ(c.goBattleConfig().lineup.size(), 2u);
+	CHECK_EQ(c.goBattleConfig().lineup[1].hero, std::string("Kakashi"));
 
 	CHECK(c.sendLoaded());
 	rig.step(0.3);

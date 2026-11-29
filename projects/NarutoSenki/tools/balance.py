@@ -60,7 +60,7 @@ HEROES = {
     "Yamato": "one_form",
     "Mangetsu": "one_form",
     "Hamura": "one_form",
-    "NarutoHokage": "two_form_base", "NarutoBaryon": "three_form_final",
+    "NarutoHokage": "two_form_base", "NarutoBaryon": "two_form_final",
     "Momoshiki": "two_form_base", "MomoshikiImmortal": "two_form_final",
     # ShindenSasuke (standalone Page Extra hero, ougi 2 = 12 s Perfect Susanoo transform using skill11)
     "ShindenSasuke": "one_form",

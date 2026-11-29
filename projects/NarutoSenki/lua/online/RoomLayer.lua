@@ -79,7 +79,7 @@ function RoomLayer:ctor()
     panel:setPosition(rightX, u(156))
     self:addChild(panel, 3)
 
-    local modeCaption = OnlineUi.label('MODE', nswos.TYPE.caption, nswos.COLORS.gold)
+    local modeCaption = OnlineUi.label('MODE (AUTO)', nswos.TYPE.caption, nswos.COLORS.gold)
     modeCaption:setPosition(rightX, u(228))
     self:addChild(modeCaption, 5)
 
@@ -111,6 +111,9 @@ function RoomLayer:ctor()
     end
     self._modeMenu = ui.newMenu(modeMenuItems)
     self._modeMenu:setPosition(0, 0)
+    -- the mode follows the player count (2 -> 1v1, 3-4 -> 2v2, 5-6 -> 3v3, 7-8 -> 4v4, 9-10 -> 5v5);
+    -- the buttons only show which one is active
+    self._modeMenu:setEnabled(false)
     self:addChild(self._modeMenu, 5)
 
     local mapCaption = OnlineUi.label('STAGE', nswos.TYPE.caption, nswos.COLORS.gold)
@@ -225,14 +228,7 @@ function RoomLayer:openStagePicker()
 end
 
 function RoomLayer:pickMode(mode)
-    local lobby = online.lobby()
-    if not lobby or not lobby.isHost then return end
-    if not OnlineUi.modeAllowed(mode, #lobby.slots) then
-        nswos.playUiSfx('error')
-        return
-    end
-    nswos.playUiSfx('mode')
-    online.setMode(mode, lobby.map)
+    -- automatic mode: nothing to pick
 end
 
 function RoomLayer:refresh()
@@ -281,7 +277,7 @@ function RoomLayer:refresh()
     for _, m in ipairs(OnlineUi.MODES) do
         local item = self._modeItems[m.id]
         local active = (m.id == lobby.mode)
-        item:setEnabled(lobby.isHost and OnlineUi.modeAllowed(m.id, #lobby.slots))
+        item:setEnabled(false) -- automatic mode
         self._modeActiveBadges[m.id]:setVisible(active)
         item:setOpacity(active and 0 or 205)
     end

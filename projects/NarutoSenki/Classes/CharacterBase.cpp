@@ -5484,12 +5484,13 @@ CharacterBase::findEnemy2By(const vector<T *> &list)
 			{
 				int baseSkillCombatPoint = 0;
 
+				// the target's own ready skills (was this hero's points, and skill2 twice)
 				if (target->_isCanSkill1)
-					baseSkillCombatPoint += _sAttackCombatPoint1;
+					baseSkillCombatPoint += target->_sAttackCombatPoint1;
 				if (target->_isCanSkill2)
-					baseSkillCombatPoint += _sAttackCombatPoint2;
-				if (target->_isCanSkill2)
-					baseSkillCombatPoint += _sAttackCombatPoint3;
+					baseSkillCombatPoint += target->_sAttackCombatPoint2;
+				if (target->_isCanSkill3)
+					baseSkillCombatPoint += target->_sAttackCombatPoint3;
 
 				if (_group == target->_group)
 				{
@@ -6052,16 +6053,17 @@ bool CharacterBase::checkRetri()
 					setItem(Item1);
 			}
 		}
-		else
+		else if (!_isHealing && (getHpPercent() < 0.35f || getHP() < 1500))
 		{
-			if (getHP() < 1500 && isKonohaGroup())
-				setItem(Item1);
-			if (getHP() < 500 && isAkatsukiGroup())
-				setItem(Item1);
+			// same rule for both teams (Akatsuki only drank under 500 HP, so allies of an
+			// Akatsuki player almost never healed)
+			setItem(Item1);
 		}
 	}
 
-	if (battleCondiction >= 0 && getGameLayer() && getGameLayer()->currentMap)
+	// critical HP always retreats, wherever the hero stands
+	const bool critical = getHpPercent() < 0.30f || getHP() < 1500;
+	if (!critical && battleCondiction >= 0 && getGameLayer() && getGameLayer()->currentMap)
 	{
 		float mapW = getGameLayer()->currentMap->getMapSize().width * getGameLayer()->currentMap->getTileSize().width;
 		if (isKonohaGroup())
@@ -6076,7 +6078,7 @@ bool CharacterBase::checkRetri()
 		}
 	}
 
-	if ((getHP() < 1500 || getHpPercent() < 0.25f) && !_isControlled)
+	if (critical && !_isControlled)
 		return true;
 	return false;
 }

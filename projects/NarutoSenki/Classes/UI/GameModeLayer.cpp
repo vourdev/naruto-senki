@@ -38,8 +38,10 @@ bool GameModeLayer::init()
 	if (!Layer::init())
 		return false;
 
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM", true))
-		SimpleAudioEngine::sharedEngine()->playBackgroundMusic("Audio/Music/gamemode_music.ogg", true);
+	// NSWOS: Free Battle keeps the lobby music playing (no separate mode-select track)
+	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM", true) &&
+		!SimpleAudioEngine::sharedEngine()->isBackgroundMusicPlaying())
+		SimpleAudioEngine::sharedEngine()->playBackgroundMusic(LOBBY_MUSIC, true);
 
 	// NSWOS mode select (reference screenshots): 4 big cards per page, page arrows on both sides,
 	// leaf back button top-left, no title / caption.

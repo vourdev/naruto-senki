@@ -38,6 +38,9 @@ public:
 	CCLabelBMFont *cdLabel;
 
 	CCLabelBMFont *lockLabel1;
+	Vec2 _ovlPos;           // button position the overlays were last laid out for
+	float _ovlScale = 0.0f; // button scale the overlays were last laid out for (0 = not yet)
+	float _ovlBaseScale = 0.0f; // button scale the overlay creation formulas assume
 	CCLabelBMFont *lockLabel2;
 
 	bool _isMarkVisable;
@@ -53,6 +56,13 @@ public:
 	void unLock();
 	void clearOugisMark();
 	void syncOugisOverlays();
+	// Re-anchor every overlay drawn as a HudLayer sibling (cooldown mark/label, gear sign, ougi
+	// lock + LV label, progress/blink, aura) after the button was moved or rescaled.
+	void syncOverlays();
+	// Size an overlay created now (at the button's current position, at the default button
+	// scale) to the button's current scale.
+	void fitNewOverlay(Node *node);
+	void captureOverlayBase();
 	void setGearType(GearType type);
 	void clearGearType();
 

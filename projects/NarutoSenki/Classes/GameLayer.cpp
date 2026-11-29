@@ -1140,6 +1140,8 @@ void GameLayer::setAutoMode(bool enabled)
 	}
 	else
 	{
+		if (_hudLayer && _hudLayer->_joyStick)
+			_hudLayer->_joyStick->resetPosition();
 		currentPlayer->unschedule(schedule_selector(CharacterBase::setAI));
 		currentPlayer->_isAI = false;
 		currentPlayer->_aiHealState = CharacterBase::AIHealState::Normal;
@@ -1457,6 +1459,9 @@ void GameLayer::onLeft()
 void GameLayer::onReturnToSelect()
 {
 	_returnToSelect = false;
+	// HudLayer::onEnter runs after this (HUD is added after GameLayer): keep it from
+	// re-activating buttons whose sprite sheets cleanup is about to unload
+	_isExiting = true;
 	removeKeyEventHandler();
 	cleanupMatchResources(false);
 
@@ -2731,6 +2736,13 @@ void GameLayer::updateOnlineBattle(float dt)
 			}
 			else if (isDead)
 			{
+				// dead without the skull/timer (died through another path, or the indicator was
+				// cleared by a transform): rebuild it before syncing the seconds
+				if (!hero->hasRebornIndicator() && hero->isNotGuardian())
+				{
+					hero->rebornLabelTime = hs.rebornSec;
+					hero->ensureRebornIndicator();
+				}
 				hero->syncOnlineRebornSeconds(hs.rebornSec);
 			}
 			else if (!isDead && hero->getState() == State::DEAD)

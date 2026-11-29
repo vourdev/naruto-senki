@@ -52,6 +52,10 @@ public:
 	void update(float dt) override
 	{
 		GenericShinobi::update(dt);
+		// the hold slash returns to idle on its own: clear the flag then, or a second hold slash
+		// never fires and releasing the button stops cancelling normal attacks
+		if (_inRikudouHold && _state != State::NATTACK)
+			_inRikudouHold = false;
 		if (getName() != HeroEnum::FinalNaruto || inGudodamaStance() || !isHumanPlayer() || _isAI)
 			return;
 		if (_isAttackButtonRelease)

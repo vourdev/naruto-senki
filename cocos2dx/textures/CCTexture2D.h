@@ -211,6 +211,8 @@ public:
     static bool isDefaultAntiAlias();
     /** Applies GL_LINEAR or GL_NEAREST according to isDefaultAntiAlias(). */
     void applyDefaultTexParameters();
+    /** Keep this texture GL_NEAREST whatever the default (tile maps: linear shows tile seams). */
+    void setAlwaysAliased(bool alwaysAliased) { m_bAlwaysAliased = alwaysAliased; }
 
 
     /** Generates mipmap images for the texture.
@@ -304,6 +306,8 @@ private:
 
     /** shader program used by drawAtPoint and drawInRect */
     CC_PROPERTY(CCGLProgram*, m_pShaderProgram, ShaderProgram);
+private:
+    bool m_bAlwaysAliased = false;
 };
 
 // end of textures group

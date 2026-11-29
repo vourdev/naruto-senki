@@ -183,7 +183,7 @@ bool HudLayer::init()
 	nswos::overrideFrames();
 
 	// NSWOS HUD buttons: prefer full-res HD assets when present, falling back to legacy 1x frames
-	for (auto file : {"n_attack", "joy_bg", "joy", "item1"})
+	for (auto file : {"n_attack", "joy_bg", "joy", "item1", "item2", "item3", "item4"})
 	{
 		const string hdPath = format("UI/NSWOS/hud/{}.png", file);
 		const string fallbackPath = format("UI/NSWOS/hud/{}_1x.png", file);
@@ -191,12 +191,13 @@ bool HudLayer::init()
 		auto tex = TextureCache::sharedTextureCache()->addImage(path.c_str());
 		if (!tex)
 			continue;
-		const char *name = is_same(file, "n_attack") ? "nswos_n_attack.png" : is_same(file, "joy_bg") ? "nswos_JoyStickBg.png"
-													 : is_same(file, "joy")	  ? "nswos_JoyStick.png"
-																			  : "nswos_item1.png";
+		const string name = is_same(file, "n_attack") ? "nswos_n_attack.png"
+						  : is_same(file, "joy_bg")	  ? "nswos_JoyStickBg.png"
+						  : is_same(file, "joy")	  ? "nswos_JoyStick.png"
+													  : format("nswos_{}.png", file);
 		auto size = tex->getContentSize();
 		SpriteFrameCache::sharedSpriteFrameCache()->addSpriteFrame(
-			SpriteFrame::createWithTexture(tex, CCRect(0, 0, size.width, size.height)), name);
+			SpriteFrame::createWithTexture(tex, CCRect(0, 0, size.width, size.height)), name.c_str());
 	}
 
 	texUI = TextureCache::sharedTextureCache()->addImage("UI.png");
@@ -550,7 +551,7 @@ void HudLayer::initHeroInterface()
 	addActionButton(item1Button);
 
 	// init Item
-	item2Button = ActionButton::create("item2.png");
+	item2Button = ActionButton::create(getSpriteFrame("nswos_item2.png") ? "nswos_item2.png" : "item2.png");
 	item2Button->setCD(15000);
 	item2Button->setDelegate(this);
 	item2Button->setABType(GearItem);
@@ -559,7 +560,7 @@ void HudLayer::initHeroInterface()
 	addActionButton(item2Button);
 	item2Button->setVisible(false);
 
-	item3Button = ActionButton::create("item3.png");
+	item3Button = ActionButton::create(getSpriteFrame("nswos_item3.png") ? "nswos_item3.png" : "item3.png");
 	item3Button->setCD(15000);
 	item3Button->setDelegate(this);
 	item3Button->setABType(GearItem);
@@ -568,7 +569,7 @@ void HudLayer::initHeroInterface()
 	addActionButton(item3Button);
 	item3Button->setVisible(false);
 
-	item4Button = ActionButton::create("item4.png");
+	item4Button = ActionButton::create(getSpriteFrame("nswos_item4.png") ? "nswos_item4.png" : "item4.png");
 	item4Button->setCD(15000);
 	item4Button->setDelegate(this);
 	item4Button->setABType(GearItem);
@@ -722,6 +723,12 @@ void HudLayer::initHeroInterface()
 
 	_isInitPlayerHud = true;
 
+	// default transform of every button = what the overlay creation formulas assume
+	for (ActionButton *btn : std::initializer_list<ActionButton *>{
+			 nAttackButton, skill1Button, skill2Button, skill3Button, skill4Button, skill5Button,
+			 item1Button, item2Button, item3Button, item4Button})
+		if (btn)
+			btn->captureOverlayBase();
 	applyCustomHudLayout();
 	syncSkillRings();
 	if (skill4Button)
@@ -1332,7 +1339,10 @@ void HudLayer::stopSPCReport()
 		reportSPCSprite->stopAllActions();
 		unschedule(schedule_selector(HudLayer::updateSPCReprot));
 		reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 112));
-		reportSPCSprite->setScale(1.0f);
+		// rest at the banner's normal size (the 152 px width it shrank to), like NSWOS; 1.0
+		// snapped the 304 px art to twice its size at the end
+		const float w = reportSPCSprite->getContentSize().width;
+		reportSPCSprite->setScale(w > 0.0f ? 152.0f / w : 1.0f);
 		auto delay = DelayTime::create(1.6f);
 		auto call = CallFunc::create(std::bind(&HudLayer::clearSPCReport, this));
 		reportSPCSprite->runAction(newSequence(delay, call));
@@ -1701,14 +1711,17 @@ void HudLayer::applyCustomHudLayout()
 	applyBtn(skill3Button, "sk3");
 	applyBtn(skill4Button, "sk4");
 	applyBtn(skill5Button, "sk5");
-	if (skill4Button)
-		skill4Button->syncOugisOverlays();
-	if (skill5Button)
-		skill5Button->syncOugisOverlays();
 	applyBtn(item1Button, "it1");
 	applyBtn(item2Button, "it2");
 	applyBtn(item3Button, "it3");
 	applyBtn(item4Button, "it4");
+	// cooldown marks, ougi lock/progress/blink and gear signs are HudLayer siblings of the
+	// buttons: move and rescale them with their buttons
+	for (ActionButton *btn : std::initializer_list<ActionButton *>{
+			 nAttackButton, skill1Button, skill2Button, skill3Button, skill4Button, skill5Button,
+			 item1Button, item2Button, item3Button, item4Button})
+		if (btn)
+			btn->syncOverlays();
 	syncSkillRings();
 }
 
