@@ -1,5 +1,7 @@
 #include "Online/Proto/Messages.h"
 
+#include <algorithm>
+
 namespace online
 {
 void writeHeader(const PacketHeader &h, ByteWriter &w)
@@ -314,82 +316,142 @@ bool encode(const ClientAction &m, ByteWriter &w)
 
 bool decode(ByteReader &r, ClientAction &m) { return r.u8(m.kind) && r.u8(m.arg); }
 
+static void encodeHero(const HeroSnap &h, ByteWriter &w)
+{
+	w.u8(h.slotIndex);
+	w.f32q(h.x, 1.0f);
+	w.f32q(h.y, 1.0f);
+	w.varint(h.hp);
+	w.varint(h.maxHp);
+	w.varint(h.ckr);
+	w.varint(h.ckr2);
+	w.varint(h.coin);
+	w.u8(h.lv);
+	w.u8(h.state);
+	w.u16(h.flags);
+	w.u16(h.actionSeq);
+	w.u8(h.nAttackSeq);
+	w.u8(h.killNum);
+	w.u8(h.deadNum);
+	w.u8(h.flogNum);
+	w.u8(h.rebornSec);
+	w.u8(h.gears[0]);
+	w.u8(h.gears[1]);
+	w.u8(h.gears[2]);
+}
+
+static bool decodeHero(ByteReader &r, HeroSnap &h)
+{
+	return r.u8(h.slotIndex) && r.f32q(h.x, 1.0f) && r.f32q(h.y, 1.0f) && r.varint(h.hp) && r.varint(h.maxHp) &&
+		   r.varint(h.ckr) && r.varint(h.ckr2) && r.varint(h.coin) && r.u8(h.lv) && r.u8(h.state) &&
+		   r.u16(h.flags) && r.u16(h.actionSeq) && r.u8(h.nAttackSeq) && r.u8(h.killNum) && r.u8(h.deadNum) &&
+		   r.u8(h.flogNum) && r.u8(h.rebornSec) && r.u8(h.gears[0]) && r.u8(h.gears[1]) && r.u8(h.gears[2]);
+}
+
+static void encodeTower(const TowerSnap &t, ByteWriter &w)
+{
+	w.u8(t.towerIdx);
+	w.varint(t.hp);
+	w.varint(t.maxHp);
+	w.u8(t.destroyed ? 1 : 0);
+}
+
+bool encode(const FlogSnap &f, ByteWriter &w)
+{
+	w.u16(f.flogId);
+	w.u8(uint8_t((f.group & 1) | (f.flipX ? 2 : 0)));
+	w.f32q(f.x, 1.0f);
+	w.f32q(f.y, 1.0f);
+	w.varint(f.hp);
+	w.varint(f.maxHp);
+	w.u8(f.state);
+	return true;
+}
+
+bool decode(ByteReader &r, FlogSnap &f)
+{
+	uint8_t packed = 0;
+	if (!(r.u16(f.flogId) && r.u8(packed) && r.f32q(f.x, 1.0f) && r.f32q(f.y, 1.0f) && r.varint(f.hp) &&
+		  r.varint(f.maxHp) && r.u8(f.state)))
+		return false;
+	f.group = packed & 1;
+	f.flipX = (packed & 2) != 0;
+	return true;
+}
+
+bool encode(const UnitSnap &u, ByteWriter &w)
+{
+	w.u16(u.unitId);
+	w.u8(u.ownerSlot);
+	w.u8(uint8_t((u.group & 1) | (u.flipX ? 2 : 0) | ((u.kind & 3) << 2)));
+	w.u16(u.nameHash);
+	w.f32q(u.x, 1.0f);
+	w.f32q(u.y, 1.0f);
+	w.varint(u.hp);
+	w.varint(u.maxHp);
+	w.u8(u.state);
+	return true;
+}
+
+bool decode(ByteReader &r, UnitSnap &u)
+{
+	uint8_t packed = 0;
+	if (!(r.u16(u.unitId) && r.u8(u.ownerSlot) && r.u8(packed) && r.u16(u.nameHash) && r.f32q(u.x, 1.0f) &&
+		  r.f32q(u.y, 1.0f) && r.varint(u.hp) && r.varint(u.maxHp) && r.u8(u.state)))
+		return false;
+	u.group = packed & 1;
+	u.flipX = (packed & 2) != 0;
+	u.kind = (packed >> 2) & 3;
+	return true;
+}
+
 bool encode(const BattleSnapshot &m, ByteWriter &w)
 {
+	if (m.heroes.size() > kMaxSlots || m.towers.size() > kMaxTowerSnaps || m.flogs.size() > kMaxEntriesPerPart ||
+		m.units.size() > kMaxEntriesPerPart || m.partCount == 0 || m.partCount > kMaxSnapshotParts ||
+		m.part >= m.partCount)
+		return false; // callers split with splitSnapshot(); never silently cut entries here
 	w.varint(m.tick);
+	w.u8(uint8_t((m.part & 0x0F) | ((m.partCount & 0x0F) << 4)));
 	w.u16(m.gameSeconds);
 	w.u16(m.konohaKills);
 	w.u16(m.akatsukiKills);
-	const uint8_t hn = uint8_t(m.heroes.size() > kMaxSlots ? kMaxSlots : m.heroes.size());
-	w.u8(hn);
-	for (uint8_t i = 0; i < hn; ++i)
-	{
-		const auto &h = m.heroes[i];
-		w.u8(h.slotIndex);
-		w.f32q(h.x, 1.0f);
-		w.f32q(h.y, 1.0f);
-		w.varint(h.hp);
-		w.varint(h.maxHp);
-		w.varint(h.ckr);
-		w.varint(h.ckr2);
-		w.varint(h.coin);
-		w.u8(h.lv);
-		w.u8(h.state);
-		w.u16(h.flags);
-		w.u16(h.actionSeq);
-		w.u8(h.killNum);
-		w.u8(h.deadNum);
-		w.u8(h.flogNum);
-		w.u8(h.rebornSec);
-		w.u8(h.gears[0]);
-		w.u8(h.gears[1]);
-		w.u8(h.gears[2]);
-	}
-	const uint8_t tn = uint8_t(m.towers.size() > 16 ? 16 : m.towers.size());
-	w.u8(tn);
-	for (uint8_t i = 0; i < tn; ++i)
-	{
-		const auto &t = m.towers[i];
-		w.u8(t.towerIdx);
-		w.varint(t.hp);
-		w.varint(t.maxHp);
-		w.u8(t.destroyed ? 1 : 0);
-	}
-	const uint8_t fn = uint8_t(m.flogs.size() > 24 ? 24 : m.flogs.size());
-	w.u8(fn);
-	for (uint8_t i = 0; i < fn; ++i)
-	{
-		const auto &f = m.flogs[i];
-		w.u16(f.flogId);
-		w.u8(uint8_t((f.group & 1) | (f.flipX ? 2 : 0)));
-		w.f32q(f.x, 1.0f);
-		w.f32q(f.y, 1.0f);
-		w.varint(f.hp);
-		w.varint(f.maxHp);
-		w.u8(f.state);
-	}
+	w.u8(uint8_t(m.heroes.size()));
+	for (const auto &h : m.heroes)
+		encodeHero(h, w);
+	w.u8(uint8_t(m.towers.size()));
+	for (const auto &t : m.towers)
+		encodeTower(t, w);
+	w.u8(uint8_t(m.flogs.size()));
+	for (const auto &f : m.flogs)
+		encode(f, w);
+	w.u8(uint8_t(m.units.size()));
+	for (const auto &u : m.units)
+		encode(u, w);
 	return true;
 }
 
 bool decode(ByteReader &r, BattleSnapshot &m)
 {
-	uint8_t hn = 0;
-	if (!(r.varint(m.tick) && r.u16(m.gameSeconds) && r.u16(m.konohaKills) && r.u16(m.akatsukiKills) && r.u8(hn)) ||
+	uint8_t partInfo = 0, hn = 0;
+	if (!(r.varint(m.tick) && r.u8(partInfo) && r.u16(m.gameSeconds) && r.u16(m.konohaKills) &&
+		  r.u16(m.akatsukiKills) && r.u8(hn)) ||
 		hn > kMaxSlots)
+		return false;
+	m.part = partInfo & 0x0F;
+	m.partCount = partInfo >> 4;
+	if (m.partCount == 0 || m.partCount > kMaxSnapshotParts || m.part >= m.partCount)
 		return false;
 	m.heroes.clear();
 	for (uint8_t i = 0; i < hn; ++i)
 	{
 		HeroSnap h;
-		if (!(r.u8(h.slotIndex) && r.f32q(h.x, 1.0f) && r.f32q(h.y, 1.0f) && r.varint(h.hp) &&
-			  r.varint(h.maxHp) && r.varint(h.ckr) && r.varint(h.ckr2) && r.varint(h.coin) && r.u8(h.lv) &&
-			  r.u8(h.state) && r.u16(h.flags) && r.u16(h.actionSeq) && r.u8(h.killNum) && r.u8(h.deadNum) &&
-			  r.u8(h.flogNum) && r.u8(h.rebornSec) && r.u8(h.gears[0]) && r.u8(h.gears[1]) && r.u8(h.gears[2])))
+		if (!decodeHero(r, h))
 			return false;
 		m.heroes.push_back(h);
 	}
 	uint8_t tn = 0;
-	if (!r.u8(tn) || tn > 16)
+	if (!r.u8(tn) || tn > kMaxTowerSnaps)
 		return false;
 	m.towers.clear();
 	for (uint8_t i = 0; i < tn; ++i)
@@ -402,21 +464,95 @@ bool decode(ByteReader &r, BattleSnapshot &m)
 		m.towers.push_back(t);
 	}
 	uint8_t fn = 0;
-	if (!r.u8(fn) || fn > 24)
+	if (!r.u8(fn))
 		return false;
 	m.flogs.clear();
 	for (uint8_t i = 0; i < fn; ++i)
 	{
 		FlogSnap f;
-		uint8_t packed = 0;
-		if (!(r.u16(f.flogId) && r.u8(packed) && r.f32q(f.x, 1.0f) && r.f32q(f.y, 1.0f) &&
-			  r.varint(f.hp) && r.varint(f.maxHp) && r.u8(f.state)))
+		if (!decode(r, f))
 			return false;
-		f.group = packed & 1;
-		f.flipX = (packed & 2) != 0;
 		m.flogs.push_back(f);
 	}
+	uint8_t un = 0;
+	if (!r.u8(un))
+		return false;
+	m.units.clear();
+	for (uint8_t i = 0; i < un; ++i)
+	{
+		UnitSnap u;
+		if (!decode(r, u))
+			return false;
+		m.units.push_back(u);
+	}
 	return true;
+}
+
+namespace
+{
+template <typename T>
+size_t encodedSize(const T &m)
+{
+	ByteWriter w;
+	encode(m, w);
+	return w.data().size();
+}
+} // namespace
+
+std::vector<BattleSnapshot> splitSnapshot(const BattleSnapshot &full, size_t budget, bool *truncated)
+{
+	if (truncated)
+		*truncated = false;
+	std::vector<BattleSnapshot> parts;
+	auto newPart = [&]() -> BattleSnapshot & {
+		BattleSnapshot p;
+		p.tick = full.tick;
+		p.gameSeconds = full.gameSeconds;
+		p.konohaKills = full.konohaKills;
+		p.akatsukiKills = full.akatsukiKills;
+		parts.push_back(std::move(p));
+		return parts.back();
+	};
+
+	BattleSnapshot &first = newPart();
+	first.heroes.assign(full.heroes.begin(), full.heroes.begin() + std::min<size_t>(full.heroes.size(), kMaxSlots));
+	first.towers.assign(full.towers.begin(), full.towers.begin() + std::min<size_t>(full.towers.size(), kMaxTowerSnaps));
+	// part/partCount are filled in at the end; size them as the 1-byte field they encode to
+	size_t used = encodedSize(first);
+
+	bool dropped = false;
+	auto place = [&](size_t entrySize, auto pushInto, auto countOf) {
+		BattleSnapshot *cur = &parts.back();
+		if (used + entrySize > budget || countOf(*cur) >= kMaxEntriesPerPart)
+		{
+			if (parts.size() >= kMaxSnapshotParts)
+			{
+				dropped = true;
+				return;
+			}
+			cur = &newPart();
+			used = encodedSize(*cur);
+		}
+		pushInto(*cur);
+		used += entrySize;
+	};
+
+	for (const auto &f : full.flogs)
+		place(encodedSize(f), [&](BattleSnapshot &p) { p.flogs.push_back(f); },
+			  [](const BattleSnapshot &p) { return p.flogs.size(); });
+	for (const auto &u : full.units)
+		place(encodedSize(u), [&](BattleSnapshot &p) { p.units.push_back(u); },
+			  [](const BattleSnapshot &p) { return p.units.size(); });
+
+	const uint8_t count = uint8_t(parts.size());
+	for (uint8_t i = 0; i < count; ++i)
+	{
+		parts[i].part = i;
+		parts[i].partCount = count;
+	}
+	if (truncated)
+		*truncated = dropped;
+	return parts;
 }
 
 bool encode(const BattleEvent &m, ByteWriter &w)
@@ -447,4 +583,12 @@ bool encode(const LeaveBattle &m, ByteWriter &w)
 }
 
 bool decode(ByteReader &r, LeaveBattle &m) { return r.u8(m.slotIndex); }
+
+bool encode(const Kicked &m, ByteWriter &w)
+{
+	w.u8(m.reason);
+	return true;
+}
+
+bool decode(ByteReader &r, Kicked &m) { return r.u8(m.reason); }
 } // namespace online

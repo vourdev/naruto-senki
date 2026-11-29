@@ -9,13 +9,19 @@
 namespace online
 {
 constexpr uint32_t kMagic = 0x424F534E; // "NSOB" little-endian
-constexpr uint8_t kProtocolVersion = 2;
+constexpr uint8_t kProtocolVersion = 3; // 3: split snapshots, unit snaps, nAttackSeq, Kicked, Surrender
 constexpr uint16_t kDiscoveryPort = 47800;
 constexpr uint16_t kGamePort = 47801;
 constexpr uint8_t kMaxPlayers = 10;
 constexpr uint8_t kMaxTeamSize = 5;
 constexpr uint8_t kMaxSlots = kMaxTeamSize * 2; // 10 total combatants (Konoha + Akatsuki)
 constexpr size_t kMaxPacket = 1200;
+constexpr size_t kHeaderSize = 15;									// encoded PacketHeader
+constexpr size_t kMaxPayload = kMaxPacket - kHeaderSize;			// largest body that fits one datagram
+constexpr size_t kSnapshotBudget = kMaxPayload - 32;				// per snapshot part, with slack
+constexpr uint8_t kMaxSnapshotParts = 8;
+constexpr uint8_t kMaxTowerSnaps = 16;
+constexpr uint8_t kMaxEntriesPerPart = 255; // flog / unit counts are u8 per part
 
 enum class MsgType : uint8_t
 {
@@ -42,6 +48,7 @@ enum class MsgType : uint8_t
 	BattleSnapshot = 19,
 	BattleEvent = 20,
 	LeaveBattle = 21,
+	Kicked = 22, // host -> joiner: you were removed (KickReason)
 };
 
 enum class Channel : uint8_t
@@ -103,6 +110,24 @@ enum class RejectReason : uint8_t
 struct JoinReject
 {
 	uint8_t reason = 0;
+};
+
+enum class KickReason : uint8_t
+{
+	Unresponsive = 1, // silent past the timeout or the reliable channel gave up
+	LoadTimeout = 2,  // did not finish loading before the load barrier timed out
+};
+
+struct Kicked
+{
+	uint8_t reason = 0;
+};
+
+// Reason carried by ClientEvent::HostLost
+enum class HostLostReason : uint8_t
+{
+	Timeout = 0,  // nothing heard from the host
+	HostLeft = 1, // host closed the room / left the match
 };
 
 struct LobbySlot
@@ -249,6 +274,7 @@ struct HeroSnap
 	uint8_t state = 0;
 	uint16_t flags = 0; // bit0=flipX, bit1=visible, bit2=armored, bit3=invinc, bit4=dead, bit5=ougiLocked
 	uint16_t actionSeq = 0;
+	uint8_t nAttackSeq = 0; // bumped per basic attack on the host (replaces per-hit reliable events)
 	uint8_t killNum = 0;
 	uint8_t deadNum = 0;
 	uint8_t flogNum = 0;
@@ -276,16 +302,62 @@ struct FlogSnap
 	bool flipX = false;
 };
 
+// Guardians, clones, summons and puppets (units without a lineup slot).
+enum class UnitKind : uint8_t
+{
+	Guardian = 0,
+	Clone = 1,
+	Summon = 2,
+};
+
+struct UnitSnap
+{
+	uint16_t unitId = 0;
+	uint8_t ownerSlot = 255; // lineup slot of the master hero, 255 = none (guardian)
+	uint8_t kind = 0;		 // UnitKind
+	uint8_t group = 0;
+	uint16_t nameHash = 0; // nameHash16(unit name)
+	float x = 0;
+	float y = 0;
+	uint32_t hp = 0;
+	uint32_t maxHp = 0;
+	uint8_t state = 0;
+	bool flipX = false;
+};
+
+// One snapshot tick is sent as 1..kMaxSnapshotParts datagrams. Part 0 carries the clock,
+// score, heroes and towers; every part carries a share of the minions and units. A joiner
+// only treats a minion/unit as gone when it is missing from a tick whose parts all arrived.
 struct BattleSnapshot
 {
 	uint32_t tick = 0;
+	uint8_t part = 0;
+	uint8_t partCount = 1;
 	uint16_t gameSeconds = 0;
 	uint16_t konohaKills = 0;
 	uint16_t akatsukiKills = 0;
 	std::vector<HeroSnap> heroes;
 	std::vector<TowerSnap> towers;
 	std::vector<FlogSnap> flogs;
+	std::vector<UnitSnap> units;
 };
+
+// 16-bit FNV-1a of a unit name: lets a joiner match a host unit to its local copy cheaply.
+inline uint16_t nameHash16(const std::string &name)
+{
+	uint32_t h = 2166136261u;
+	for (unsigned char c : name)
+	{
+		h ^= c;
+		h *= 16777619u;
+	}
+	return uint16_t((h >> 16) ^ (h & 0xFFFFu));
+}
+
+// Splits a full snapshot (no caps) into parts that each encode to <= budget bytes.
+// Entries beyond kMaxSnapshotParts parts are dropped (and reported by the return flag).
+std::vector<BattleSnapshot> splitSnapshot(const BattleSnapshot &full, size_t budget = kSnapshotBudget,
+										  bool *truncated = nullptr);
 
 enum class BattleEventKind : uint8_t
 {
@@ -361,6 +433,12 @@ bool encode(const BattleEvent &m, ByteWriter &w);
 bool decode(ByteReader &r, BattleEvent &m);
 bool encode(const LeaveBattle &m, ByteWriter &w);
 bool decode(ByteReader &r, LeaveBattle &m);
+bool encode(const Kicked &m, ByteWriter &w);
+bool decode(ByteReader &r, Kicked &m);
+bool encode(const UnitSnap &m, ByteWriter &w);
+bool decode(ByteReader &r, UnitSnap &m);
+bool encode(const FlogSnap &m, ByteWriter &w);
+bool decode(ByteReader &r, FlogSnap &m);
 
 template <typename T>
 std::vector<uint8_t> toBytes(const T &m)
