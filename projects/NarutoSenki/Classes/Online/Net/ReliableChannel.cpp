@@ -30,6 +30,14 @@ inline int32_t seqDiff(uint16_t a, uint16_t b)
 
 void ReliableChannel::queueReliable(MsgType type, std::vector<uint8_t> payload)
 {
+	if (_failed)
+		return;
+	if (_pending.size() >= kMaxPending)
+	{
+		_failed = true;
+		_pending.clear();
+		return;
+	}
 	_pending.push_back(Pending{_nextSeq, type, std::move(payload), -1.0, 0});
 	_nextSeq = seqNext(_nextSeq);
 }

@@ -271,6 +271,17 @@ int l_active(lua_State *L)
 	return 1;
 }
 
+// Why the room ended on its own (host left, kicked, ...), or nil
+int l_exitMessage(lua_State *L)
+{
+	const std::string &msg = svc()->exitMessage();
+	if (msg.empty())
+		lua_pushnil(L);
+	else
+		lua_pushstring(L, msg.c_str());
+	return 1;
+}
+
 int l_hasGoBattle(lua_State *L)
 {
 	lua_pushboolean(L, svc()->hasGoBattle());
@@ -306,6 +317,7 @@ const luaL_Reg kFuncs[] = {
 	{"setReady", l_setReady},
 	{"selectState", l_selectState},
 	{"hasGoBattle", l_hasGoBattle},
+	{"exitMessage", l_exitMessage},
 	{"launchBattle", l_launchBattle},
 	{"lobby", l_lobby},
 	{"poll", l_poll},

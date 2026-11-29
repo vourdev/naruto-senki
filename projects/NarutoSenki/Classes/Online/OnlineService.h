@@ -15,7 +15,7 @@ namespace online
 {
 struct ServiceEvent
 {
-	std::string type; // searching|notFound|joined|rejected|lobby|playerJoined|playerLeft|hostLost|selectStarted|selectChanged|goBattle|beginMatch|battleEvent
+	std::string type; // searching|notFound|joined|rejected|lobby|playerJoined|playerLeft|playerSurrendered|hostLost|kicked|selectStarted|selectChanged|goBattle|beginMatch
 	int reason = 0;
 	int playerId = -1;
 };
@@ -46,7 +46,8 @@ public:
 
 	bool lobby(LobbyState &out, uint8_t &myId) const;
 	bool selectState(SelectState &out, uint8_t &myId) const;
-	bool goBattle(GoBattle &out) const { if (!_hasGoBattle) return false; out = _goBattle; return true; }
+	// Host: the live lineup (slots of players who left/surrendered read playerId = kNoPlayer).
+	bool goBattle(GoBattle &out) const;
 	std::vector<ServiceEvent> poll();
 
 	// Authoritative battle helpers
@@ -55,14 +56,20 @@ public:
 	void broadcastSnapshot(const BattleSnapshot &snap);
 	void broadcastBattleEvent(const BattleEvent &ev);
 	bool finishHostMatch(bool konohaWin, uint16_t kKills, uint16_t aKills, uint16_t totalSec);
+	uint8_t hostGroup() const; // lineup group of the host's own slot (0 = Konoha)
 
 	// Client battle helpers
 	void sendInput(const std::vector<InputSample> &samples);
 	bool sendClientAction(uint8_t kind, uint8_t arg);
+	// Joiner gives up: host converts the hero to COM, this device leaves the room.
+	bool surrender();
 	std::vector<BattleSnapshot> pollSnapshots();
 	std::vector<BattleEvent> pollBattleEvents();
 
 	double nowSec() const { return _now; }
+	// Why the last session ended on its own (host left, kicked, ...); empty if it did not.
+	const std::string &exitMessage() const { return _exitMessage; }
+	static constexpr size_t kMaxQueuedEvents = 256;
 
 	static std::string localIp();
 	static std::string playerName();
@@ -77,7 +84,11 @@ private:
 
 	std::unique_ptr<HostSession> _host;
 	std::unique_ptr<ClientSession> _client;
+	void pushEvent(const ServiceEvent &e);
+
 	std::vector<ServiceEvent> _events;
+	std::vector<BattleEvent> _lateBattleEvents; // received right before the client session ended
+	std::string _exitMessage;
 	GoBattle _goBattle;
 	bool _hasGoBattle = false;
 	bool _matchBegun = false;

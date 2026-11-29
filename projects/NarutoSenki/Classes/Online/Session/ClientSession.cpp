@@ -81,8 +81,13 @@ void ClientSession::fail(ClientEvent::Type type, uint8_t reason)
 	_socket.close();
 	_phase = Phase::Idle;
 	_myId = kNoPlayer;
-	log("client: %s (reason %u)", type == ClientEvent::HostLost ? "host lost" : type == ClientEvent::Rejected ? "rejected" : "not found",
+	log("client: %s (reason %u)",
+		type == ClientEvent::HostLost	? "host lost"
+		: type == ClientEvent::Rejected ? "rejected"
+		: type == ClientEvent::Kicked	? "kicked"
+										: "not found",
 		unsigned(reason));
+	_snapshots.clear(); // battle events stay: a MatchEnd may sit right before the host's Leave
 }
 
 void ClientSession::leave()
@@ -145,6 +150,19 @@ bool ClientSession::sendClientAction(uint8_t kind, uint8_t arg)
 	if (_phase != Phase::Joined)
 		return false;
 	_channel.queueReliable(MsgType::ClientAction, toBytes(ClientAction{kind, arg}));
+	return true;
+}
+
+bool ClientSession::surrender(double now)
+{
+	if (_phase != Phase::Joined)
+		return false;
+	_channel.queueReliable(MsgType::ClientAction, toBytes(ClientAction{uint8_t(ClientActionKind::Surrender), 0}));
+	std::vector<std::vector<uint8_t>> packets;
+	_channel.buildOutgoing(now, packets);
+	for (auto &p : packets)
+		_socket.sendTo(_host, p.data(), p.size());
+	leave();
 	return true;
 }
 
@@ -276,7 +294,7 @@ void ClientSession::update(double now)
 				if (fromBytes(m.payload, snap))
 				{
 					_snapshots.push_back(std::move(snap));
-					while (_snapshots.size() > 8)
+					while (_snapshots.size() > kMaxQueuedSnapshots)
 						_snapshots.pop_front();
 				}
 				break;
@@ -286,15 +304,27 @@ void ClientSession::update(double now)
 				BattleEvent ev;
 				if (fromBytes(m.payload, ev))
 				{
+					// nobody polls once the battle screen is gone: keep the queue bounded
+					if (_battleEvents.size() >= kMaxQueuedBattleEvents)
+					{
+						_battleEvents.erase(_battleEvents.begin());
+						if ((_droppedBattleEvents++ % 100) == 0)
+							log("battle event queue full: dropping oldest");
+					}
 					_battleEvents.push_back(std::move(ev));
-					_events.push_back({ClientEvent::BattleEventReceived});
 				}
 				break;
 			}
 			case MsgType::Leave:
 			case MsgType::LeaveBattle:
-				fail(ClientEvent::HostLost);
+				fail(ClientEvent::HostLost, uint8_t(HostLostReason::HostLeft));
 				return;
+			case MsgType::Kicked:
+			{
+				Kicked k;
+				fail(ClientEvent::Kicked, fromBytes(m.payload, k) ? k.reason : uint8_t(KickReason::Unresponsive));
+				return;
+			}
 			default:
 				break;
 			}
@@ -305,7 +335,8 @@ void ClientSession::update(double now)
 
 	if (now - _lastHeard > _opts.timeout || _channel.failed())
 	{
-		fail(_phase == Phase::Joined ? ClientEvent::HostLost : ClientEvent::NotFound);
+		fail(_phase == Phase::Joined ? ClientEvent::HostLost : ClientEvent::NotFound,
+			 uint8_t(HostLostReason::Timeout));
 		return;
 	}
 	if (_phase == Phase::Requesting && (_lastRequest < 0 || now - _lastRequest >= _opts.heartbeatInterval))

@@ -22,6 +22,9 @@ public:
 	static constexpr double kResendDelay = 0.1; // seconds
 	static constexpr int kMaxSends = 50;
 	static constexpr uint16_t kWindow = 32;
+	// Unacked reliable messages a peer may owe us. A peer that falls this far behind cannot
+	// catch up (ordering forbids dropping), so the channel is marked failed instead of growing.
+	static constexpr size_t kMaxPending = 512;
 
 	void queueReliable(MsgType type, std::vector<uint8_t> payload);
 	// new reliable sends, due resends and, if the peer is owed an ack, one ack-only packet

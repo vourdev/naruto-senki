@@ -37,6 +37,7 @@ class HudLayer;
 class BattleRuntimeSystem;
 class SpawnSystem;
 struct SessionState;
+struct OnlineSyncState;
 
 extern GameLayer *_gLayer;
 extern bool _isFullScreen;
@@ -285,6 +286,31 @@ private:
 	uint16_t _onlineSyncedSec = 0xFFFF;
 	uint16_t _onlineSyncedKKills = 0xFFFF;
 	uint16_t _onlineSyncedAKills = 0xFFFF;
+	uint32_t _onlineSnapTick = 0;
+	uint16_t _onlineNextUnitId = 1;
+	// online-only state lives in GameLayer.cpp (isolation rule: no online types in headers)
+	std::unique_ptr<OnlineSyncState> _onlineSync;
+	std::string _onlineExitMessage; // shown on the Online menu after leaving the battle
+
+	// Ougi CutIn + pause, shared by offline, the online host and joiners (OugiStart event)
+	string ougiCutInName(CharacterBase *sender) const;
+	void playOugiCutIn(CharacterBase *sender, const string &ougisName, Group group);
+
+	void flushOnlineInput(double now);
+	void applyOnlineHostInputs(double now);
+	void syncOnlineRemoteToCom();
+	void broadcastOnlineSnapshot();
+	void applyOnlineSnapshots();
+	// defined and instantiated only in GameLayer.cpp with the online snapshot types
+	template <class Snapshot> void applyOnlineSnapshotHeader(const Snapshot &snap);
+	template <class HeroSnap> void applyOnlineHeroSnap(const HeroSnap &hs);
+	template <class TowerSnaps> void applyOnlineTowerSnaps(const TowerSnaps &towers);
+	template <class FlogSnaps> void applyOnlineFlogSnaps(const FlogSnaps &flogs);
+	template <class UnitSnaps> void applyOnlineUnitSnaps(const UnitSnaps &units);
+	template <class Frame> void sweepOnlineMissing(const Frame &frame);
+	// returns true when a MatchEnd ended the battle
+	bool processOnlineBattleEvents();
+	void showOnlineExitBanner(const std::string &message);
 };
 
 #define BIND(funcName) std::bind(&funcName, this)

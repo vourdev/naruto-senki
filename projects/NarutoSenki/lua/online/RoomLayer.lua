@@ -318,12 +318,12 @@ function RoomLayer:poll(dt)
     self:refresh()
     if (not self._transitionDone and self._elapsed < 1.50) or (online.isTransitioning and online.isTransitioning()) then return end
     for _, ev in ipairs(online.poll()) do
-        if ev.type == 'hostLost' then
+        if ev.type == 'hostLost' or ev.type == 'kicked' then
             if self._mapSelectLayer then
                 self._mapSelectLayer:removeFromParentAndCleanup(true)
                 self._mapSelectLayer = nil
             end
-            online_backToOnlineMenu('Connection to the room was lost.')
+            online_backToOnlineMenu(online.exitMessage() or 'Connection to the room was lost.')
             return
         elseif ev.type == 'selectStarted' then
             self:enterSelectScreen()
@@ -343,7 +343,7 @@ function RoomLayer:poll(dt)
             self._mapSelectLayer:removeFromParentAndCleanup(true)
             self._mapSelectLayer = nil
         end
-        online_backToOnlineMenu('Connection to the room was lost.')
+        online_backToOnlineMenu(online.exitMessage() or 'Connection to the room was lost.')
         return
     end
 end

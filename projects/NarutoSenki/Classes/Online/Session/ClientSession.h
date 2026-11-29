@@ -28,8 +28,9 @@ struct ClientEvent
 		GoBattle,
 		BeginMatch,
 		BattleEventReceived,
+		Kicked, // host removed us (reason = KickReason)
 	} type;
-	uint8_t reason = 0; // RejectReason for Rejected
+	uint8_t reason = 0; // RejectReason for Rejected, HostLostReason for HostLost, KickReason for Kicked
 };
 
 class ClientSession
@@ -47,6 +48,12 @@ public:
 	bool sendLoaded();
 	void sendInput(const std::vector<InputSample> &samples);
 	bool sendClientAction(uint8_t kind, uint8_t arg);
+	// Gives up the match: the host hands our hero to its AI (PlayerToCom). Sends Surrender
+	// right away, then leaves the room (a lost Surrender is covered by Leave / the timeout).
+	bool surrender(double now);
+
+	static constexpr size_t kMaxQueuedSnapshots = 4 * kMaxSnapshotParts;
+	static constexpr size_t kMaxQueuedBattleEvents = 1024;
 
 	bool active() const { return _phase != Phase::Idle; }
 	bool joined() const { return _phase == Phase::Joined; }
@@ -91,5 +98,6 @@ private:
 	std::deque<BattleSnapshot> _snapshots;
 	std::vector<BattleEvent> _battleEvents;
 	std::vector<ClientEvent> _events;
+	size_t _droppedBattleEvents = 0;
 };
 } // namespace online
