@@ -104,6 +104,7 @@ bool OnlineService::host(const std::string &name)
 {
 	leave();
 	_events.clear();
+	_exitMessage.clear();
 	_host.reset(new HostSession());
 	const uint32_t seed = uint32_t(std::chrono::steady_clock::now().time_since_epoch().count()) ^ uint32_t(std::rand());
 	if (!_host->start(name, seed))
@@ -119,6 +120,7 @@ bool OnlineService::join(const std::string &code, const std::string &name)
 {
 	leave();
 	_events.clear();
+	_exitMessage.clear();
 	_client.reset(new ClientSession());
 	startTicking();
 	SessionOptions opts;
@@ -140,6 +142,7 @@ bool OnlineService::joinIp(const std::string &ip, const std::string &code, const
 		return false;
 	leave();
 	_events.clear();
+	_exitMessage.clear();
 	_client.reset(new ClientSession());
 	startTicking();
 	if (!_client->joinAddr(NetAddr{addr, kGamePort}, code, name, _now, SessionOptions(), clientId()))
@@ -160,6 +163,7 @@ void OnlineService::leave()
 	_host.reset();
 	_client.reset();
 	_events.clear();
+	_lateBattleEvents.clear();
 	_hasGoBattle = false;
 	_matchBegun = false;
 	_goBattle = GoBattle();
@@ -258,6 +262,44 @@ bool OnlineService::selectState(SelectState &out, uint8_t &myIdOut) const
 	return false;
 }
 
+bool OnlineService::goBattle(GoBattle &out) const
+{
+	if (!_hasGoBattle)
+		return false;
+	out = (_host && _host->phase() >= HostSession::Phase::Loading) ? _host->goBattleConfig() : _goBattle;
+	return true;
+}
+
+uint8_t OnlineService::hostGroup() const
+{
+	GoBattle gb;
+	if (goBattle(gb))
+		for (const auto &s : gb.lineup)
+			if (s.playerId == 0)
+				return s.group;
+	return 0;
+}
+
+void OnlineService::pushEvent(const ServiceEvent &e)
+{
+	// screens poll every frame; a screen that stopped polling must not grow this forever
+	if (_events.size() >= kMaxQueuedEvents)
+		_events.erase(_events.begin());
+	_events.push_back(e);
+}
+
+bool OnlineService::surrender()
+{
+	if (!_client)
+		return false;
+	const bool sent = _client->surrender(_now);
+	_client.reset();
+	_events.clear();
+	_lateBattleEvents.clear();
+	stopTicking();
+	return sent;
+}
+
 std::vector<ServiceEvent> OnlineService::poll()
 {
 	std::vector<ServiceEvent> out;
@@ -310,7 +352,11 @@ std::vector<BattleSnapshot> OnlineService::pollSnapshots()
 
 std::vector<BattleEvent> OnlineService::pollBattleEvents()
 {
-	return _client ? _client->pollBattleEvents() : std::vector<BattleEvent>{};
+	if (_client)
+		return _client->pollBattleEvents();
+	std::vector<BattleEvent> out;
+	out.swap(_lateBattleEvents);
+	return out;
 }
 
 void OnlineService::update(float)
@@ -329,6 +375,7 @@ void OnlineService::update(float)
 			case HostEvent::PlayerJoined: se.type = "playerJoined"; break;
 			case HostEvent::PlayerLeft: se.type = "playerLeft"; break;
 			case HostEvent::PlayerTimedOut: se.type = "playerLeft"; se.reason = 1; break;
+			case HostEvent::PlayerSurrendered: se.type = "playerSurrendered"; break;
 			case HostEvent::LobbyChanged: se.type = "lobby"; break;
 			case HostEvent::SelectChanged: se.type = "selectChanged"; break;
 			case HostEvent::GoBattle:
@@ -343,7 +390,7 @@ void OnlineService::update(float)
 				break;
 			case HostEvent::BattleEventReceived: se.type = "battleEvent"; break;
 			}
-			_events.push_back(se);
+			pushEvent(se);
 		}
 	}
 	if (_client)
@@ -361,7 +408,19 @@ void OnlineService::update(float)
 			case ClientEvent::Joined: se.type = "joined"; break;
 			case ClientEvent::Rejected: se.type = "rejected"; ended = true; break;
 			case ClientEvent::LobbyChanged: se.type = "lobby"; break;
-			case ClientEvent::HostLost: se.type = "hostLost"; ended = true; break;
+			case ClientEvent::HostLost:
+				se.type = "hostLost";
+				ended = true;
+				_exitMessage = (e.reason == uint8_t(HostLostReason::HostLeft)) ? "The host left the match."
+																			 : "Connection to the host was lost.";
+				break;
+			case ClientEvent::Kicked:
+				se.type = "kicked";
+				ended = true;
+				_exitMessage = (e.reason == uint8_t(KickReason::LoadTimeout))
+								   ? "Removed from the match: loading took too long."
+								   : "Removed from the match: connection too slow.";
+				break;
 			case ClientEvent::SelectStarted: se.type = "selectStarted"; break;
 			case ClientEvent::SelectChanged: se.type = "selectChanged"; break;
 			case ClientEvent::GoBattle:
@@ -376,10 +435,11 @@ void OnlineService::update(float)
 				break;
 			case ClientEvent::BattleEventReceived: se.type = "battleEvent"; break;
 			}
-			_events.push_back(se);
+			pushEvent(se);
 		}
 		if (ended)
 		{
+			_lateBattleEvents = _client->pollBattleEvents();
 			_client.reset();
 			stopTicking();
 		}

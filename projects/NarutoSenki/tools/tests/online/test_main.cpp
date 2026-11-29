@@ -11,6 +11,8 @@
 #include "Online/Session/Lobby.h"
 #include "Online/Net/ReliableChannel.h"
 #include "Online/Net/UdpSocket.h"
+#include "Online/Battle/RemoteController.h"
+#include "Online/Battle/SnapshotAssembler.h"
 
 #include <memory>
 #include <random>
@@ -807,6 +809,392 @@ TEST(remote_controller_orders_inputs_and_drops_stale)
 	DecodedStep s2 = rc.drainStep(1.7);
 	CHECK(!s2.hasInput);
 	CHECK_EQ(rc.lastTick(), 10u);
+}
+
+// --- Stage 3: sync fixes (split snapshots, surrender, MatchEnd, teams, presses) ---------
+
+static BattleSnapshot worstCaseSnapshot(size_t flogCount, size_t unitCount)
+{
+	BattleSnapshot snap;
+	snap.tick = 0x0FFFFFFFu; // 4-byte varint
+	snap.gameSeconds = 65535;
+	snap.konohaKills = 999;
+	snap.akatsukiKills = 999;
+	for (uint8_t i = 0; i < 10; ++i)
+	{
+		HeroSnap h;
+		h.slotIndex = i;
+		h.x = 3100.0f; // widest quantized coordinates the maps use
+		h.y = -400.0f;
+		h.hp = h.maxHp = 0x0FFFFFFFu;
+		h.ckr = h.ckr2 = h.coin = 0x0FFFFFFFu;
+		h.lv = 6;
+		h.state = 11;
+		h.flags = 0xFFFF;
+		h.actionSeq = 0xFFFF;
+		h.nAttackSeq = 255;
+		h.killNum = h.deadNum = h.flogNum = h.rebornSec = 255;
+		h.gears[0] = h.gears[1] = h.gears[2] = 11;
+		snap.heroes.push_back(h);
+	}
+	for (uint8_t i = 0; i < 16; ++i)
+		snap.towers.push_back({i, 0x0FFFFFFFu, 0x0FFFFFFFu, false});
+	for (size_t i = 0; i < flogCount; ++i)
+		snap.flogs.push_back({uint16_t(60000 + i), uint8_t(i & 1), 3100.0f, -400.0f, 0x0FFFFFFFu, 0x0FFFFFFFu, 11, true});
+	for (size_t i = 0; i < unitCount; ++i)
+	{
+		UnitSnap u;
+		u.unitId = uint16_t(50000 + i);
+		u.ownerSlot = uint8_t(i % 10);
+		u.kind = uint8_t(i % 3);
+		u.group = uint8_t(i & 1);
+		u.nameHash = nameHash16("Kurama" + std::to_string(i));
+		u.x = 3100.0f;
+		u.y = -400.0f;
+		u.hp = u.maxHp = 0x0FFFFFFFu;
+		u.state = 6;
+		u.flipX = true;
+		snap.units.push_back(u);
+	}
+	return snap;
+}
+
+TEST(snapshot_worst_case_splits_under_mtu_and_reassembles)
+{
+	// 10 heroes, 16 towers, two full waves per side alive on both lanes, clones/summons/guardians
+	const BattleSnapshot full = worstCaseSnapshot(120, 24);
+	bool truncated = true;
+	const auto packets = HostSession::buildSnapshotPackets(full, &truncated);
+	CHECK(!truncated);
+	CHECK(packets.size() > 1);
+	CHECK(packets.size() <= kMaxSnapshotParts);
+
+	SnapshotAssembler asm1;
+	SnapshotFrame frame;
+	size_t heroes = 0, towers = 0, flogs = 0, units = 0, completes = 0;
+	for (const auto &pkt : packets)
+	{
+		CHECK(pkt.size() <= kMaxPacket);
+		ByteReader r(pkt.data(), pkt.size());
+		PacketHeader h;
+		CHECK(readHeader(r, h));
+		CHECK_EQ(h.type, uint8_t(MsgType::BattleSnapshot));
+		BattleSnapshot part;
+		CHECK(decode(r, part));
+		CHECK_EQ(r.remaining(), 0u);
+		heroes += part.heroes.size();
+		towers += part.towers.size();
+		flogs += part.flogs.size();
+		units += part.units.size();
+		if (asm1.add(part, frame) == SnapshotAssembler::Result::Complete)
+			++completes;
+	}
+	CHECK_EQ(heroes, 10u);
+	CHECK_EQ(towers, 16u);
+	CHECK_EQ(flogs, 120u);
+	CHECK_EQ(units, 24u);
+	CHECK_EQ(completes, 1u);
+	CHECK_EQ(frame.flogIds.size(), 120u);
+	CHECK_EQ(frame.unitIds.size(), 24u);
+
+	// an encoder must refuse an unsplit oversize snapshot instead of truncating it on the wire
+	ByteWriter w;
+	CHECK(!encode(worstCaseSnapshot(300, 0), w));
+
+	// a minion count past kMaxSnapshotParts parts is reported, never sent oversize
+	bool cut = false;
+	const auto huge = HostSession::buildSnapshotPackets(worstCaseSnapshot(2000, 0), &cut);
+	CHECK(cut);
+	CHECK(huge.size() <= kMaxSnapshotParts);
+	for (const auto &pkt : huge)
+		CHECK(pkt.size() <= kMaxPacket);
+}
+
+TEST(snapshot_assembler_needs_every_part_before_sweeping)
+{
+	const auto parts = splitSnapshot(worstCaseSnapshot(120, 0));
+	CHECK(parts.size() >= 2);
+	SnapshotAssembler a;
+	SnapshotFrame f;
+	// part 1 of the tick lost: never Complete, so the joiner must not remove anything
+	for (size_t i = 0; i < parts.size(); ++i)
+		if (i != 1)
+			CHECK(a.add(parts[i], f) != SnapshotAssembler::Result::Complete);
+	// duplicate part = stale
+	CHECK(a.add(parts[0], f) == SnapshotAssembler::Result::Stale);
+
+	// next tick arrives out of order: completes once all its parts are in
+	auto next = parts;
+	for (auto &p : next)
+		p.tick += 1;
+	SnapshotAssembler::Result last = SnapshotAssembler::Result::Stale;
+	for (size_t i = next.size(); i-- > 0;)
+		last = a.add(next[i], f);
+	CHECK(last == SnapshotAssembler::Result::Complete);
+	CHECK_EQ(f.tick, parts[0].tick + 1);
+	CHECK_EQ(f.flogIds.size(), 120u);
+	// a late part of the older tick is ignored
+	CHECK(a.add(parts[1], f) == SnapshotAssembler::Result::Stale);
+}
+
+// Drives host + clients through Select and Loading into Battle. Returns false if any step stalls.
+static bool reachBattle(Rig &rig)
+{
+	std::vector<std::string> pool = {"NarutoKuramaLink", "Sakura", "Sai", "Kakashi", "Lee", "Neji", "Guy",
+									 "Gaara", "Kiba", "Shino", "Hinata", "Tenten"};
+	if (!rig.host.startSelect(4242u, true, false, pool))
+		return false;
+	rig.step(0.4);
+	for (const auto &s : rig.host.selectState().slots)
+		if (s.playerId == 0 || s.playerId == kNoPlayer)
+			rig.host.pickHero(s.slotIndex, "Hero" + std::to_string(s.slotIndex), 0);
+	for (auto &c : rig.clients)
+		for (const auto &s : c->selectState().slots)
+			if (s.playerId == c->myId())
+				c->sendPickHero(s.slotIndex, "Pick" + std::to_string(s.slotIndex));
+	rig.step(0.4);
+	for (auto &c : rig.clients)
+		c->sendSelectReady(true);
+	rig.host.setSelectReady(true, 0);
+	rig.step(0.5);
+	if (rig.host.phase() != HostSession::Phase::Loading)
+		return false;
+	for (auto &c : rig.clients)
+		c->sendLoaded();
+	rig.host.notifyLoaded(0);
+	rig.step(0.5);
+	return rig.host.phase() == HostSession::Phase::Battle;
+}
+
+static int lineupSlotOf(const GoBattle &gb, uint8_t playerId)
+{
+	for (const auto &s : gb.lineup)
+		if (s.playerId == playerId)
+			return int(s.slotIndex);
+	return -1;
+}
+
+static size_t countEvents(const std::vector<BattleEvent> &evs, BattleEventKind kind)
+{
+	size_t n = 0;
+	for (const auto &e : evs)
+		n += e.kind == uint8_t(kind);
+	return n;
+}
+
+TEST(teams_alternate_humans_between_sides)
+{
+	Rig rig(140);
+	CHECK(rig.host.start("Host", 31, rig.opts));
+	rig.addClient("Ani");
+	rig.addClient("Bo");
+	rig.step(1.0);
+	CHECK(rig.host.setMode(ModeDeathmatch, 2)); // 3 humans -> 2v2
+	std::vector<std::string> pool = {"A", "B", "C", "D", "E"};
+	CHECK(rig.host.startSelect(5u, true, false, pool));
+	const auto &slots = rig.host.selectState().slots;
+	CHECK_EQ(slots.size(), 4u);
+	if (slots.size() == 4)
+	{
+		// lobby order host, Ani, Bo -> Konoha, Akatsuki, Konoha
+		CHECK_EQ(slots[0].playerId, 0);
+		CHECK_EQ(slots[0].group, 0);
+		CHECK_EQ(slots[1].playerId, rig.clients[1]->myId());
+		CHECK_EQ(slots[1].group, 0);
+		CHECK_EQ(slots[2].playerId, rig.clients[0]->myId());
+		CHECK_EQ(slots[2].group, 1);
+		CHECK_EQ(slots[3].playerId, kNoPlayer);
+		CHECK_EQ(slots[3].group, 1);
+		for (size_t i = 0; i < slots.size(); ++i)
+			CHECK_EQ(slots[i].slotIndex, uint8_t(i));
+	}
+}
+
+TEST(surrender_hands_hero_to_com_on_host_and_peers)
+{
+	Rig rig(150);
+	CHECK(rig.host.start("Host", 32, rig.opts));
+	auto &c1 = rig.addClient("Ani");
+	auto &c2 = rig.addClient("Bo");
+	rig.step(1.0);
+	CHECK(reachBattle(rig));
+	const uint8_t id1 = c1.myId();
+	const int slot1 = lineupSlotOf(rig.host.goBattleConfig(), id1);
+	CHECK(slot1 >= 0);
+	std::vector<HostEvent> hev;
+	drain(rig.host, hev);
+	c2.pollBattleEvents();
+
+	CHECK(c1.surrender(rig.now));
+	CHECK(!c1.active());
+	rig.step(0.5);
+	drain(rig.host, hev);
+	CHECK(sawEvent(hev, HostEvent::PlayerSurrendered));
+	CHECK_EQ(lineupSlotOf(rig.host.goBattleConfig(), id1), -1);
+	if (slot1 >= 0)
+		CHECK_EQ(rig.host.goBattleConfig().lineup[size_t(slot1)].playerId, kNoPlayer);
+
+	const auto evs = c2.pollBattleEvents();
+	CHECK_EQ(countEvents(evs, BattleEventKind::PlayerToCom), 1u); // Surrender then Leave: one conversion
+	bool rightSlot = false;
+	for (const auto &e : evs)
+		rightSlot = rightSlot || (e.kind == uint8_t(BattleEventKind::PlayerToCom) && int(e.slotIndex) == slot1);
+	CHECK(rightSlot);
+}
+
+TEST(match_end_is_sent_once_with_totals)
+{
+	Rig rig(160);
+	CHECK(rig.host.start("Host", 33, rig.opts));
+	auto &c = rig.addClient("Ani");
+	rig.step(1.0);
+	CHECK(reachBattle(rig));
+	c.pollBattleEvents();
+	CHECK(rig.host.finishMatch(true, 17, 9, 754));
+	CHECK(!rig.host.finishMatch(false, 1, 1, 1));
+	rig.step(0.5);
+	const auto evs = c.pollBattleEvents();
+	CHECK_EQ(countEvents(evs, BattleEventKind::MatchEnd), 1u);
+	for (const auto &e : evs)
+		if (e.kind == uint8_t(BattleEventKind::MatchEnd))
+		{
+			CHECK_EQ(e.flags, 1);
+			CHECK_EQ(e.arg1, 17);
+			CHECK_EQ(e.arg2, 9);
+			CHECK_EQ(e.tick, 754u);
+		}
+
+	// MatchEnd immediately followed by the host leaving: the event is still delivered
+	Rig rig2(165);
+	CHECK(rig2.host.start("Host", 36, rig2.opts));
+	auto &c2 = rig2.addClient("Ani");
+	rig2.step(1.0);
+	CHECK(reachBattle(rig2));
+	c2.pollBattleEvents();
+	CHECK(rig2.host.finishMatch(false, 3, 4, 100));
+	rig2.host.update(rig2.now + 0.001); // flush the reliable MatchEnd
+	rig2.host.stop(true);
+	rig2.step(0.3, false);
+	CHECK(!c2.active());
+	CHECK_EQ(countEvents(c2.pollBattleEvents(), BattleEventKind::MatchEnd), 1u);
+}
+
+TEST(leaving_while_loading_updates_lineup_and_unblocks_barrier)
+{
+	Rig rig(170);
+	CHECK(rig.host.start("Host", 34, rig.opts));
+	auto &c1 = rig.addClient("Ani");
+	auto &c2 = rig.addClient("Bo");
+	rig.step(1.0);
+	std::vector<std::string> pool = {"A", "B", "C", "D", "E", "F"};
+	CHECK(rig.host.startSelect(9u, true, false, pool));
+	rig.step(HostSession::kSelectTimeoutSec + 0.3); // timeout auto-picks for everyone
+	CHECK(rig.host.phase() == HostSession::Phase::Loading);
+	const uint8_t id1 = c1.myId();
+	const int slot1 = lineupSlotOf(rig.host.goBattleConfig(), id1);
+	CHECK(slot1 >= 0);
+	rig.host.notifyLoaded(0);
+	c2.sendLoaded();
+	rig.step(0.3);
+	CHECK(rig.host.phase() == HostSession::Phase::Loading); // still waiting for Ani
+	c1.leave();
+	rig.step(0.4);
+	CHECK(rig.host.phase() == HostSession::Phase::Battle);
+	if (slot1 >= 0)
+		CHECK_EQ(rig.host.goBattleConfig().lineup[size_t(slot1)].playerId, kNoPlayer);
+	CHECK_EQ(countEvents(c2.pollBattleEvents(), BattleEventKind::PlayerToCom), 1u);
+}
+
+TEST(load_timeout_tells_the_slow_player_why)
+{
+	Rig rig(180);
+	CHECK(rig.host.start("Host", 35, rig.opts));
+	auto &c = rig.addClient("Ani");
+	rig.step(1.0);
+	std::vector<std::string> pool = {"A", "B", "C"};
+	CHECK(rig.host.startSelect(11u, true, false, pool));
+	rig.step(HostSession::kSelectTimeoutSec + 0.3);
+	CHECK(rig.host.phase() == HostSession::Phase::Loading);
+	rig.host.notifyLoaded(0); // the joiner never reports loaded
+	rig.step(HostSession::kLoadTimeoutSec + 0.5);
+	CHECK(rig.host.phase() == HostSession::Phase::Battle);
+	std::vector<ClientEvent> ev;
+	drain(c, ev);
+	bool kicked = false;
+	for (auto &e : ev)
+		kicked = kicked || (e.type == ClientEvent::Kicked && e.reason == uint8_t(KickReason::LoadTimeout));
+	CHECK(kicked);
+	CHECK(!c.active());
+}
+
+TEST(remote_controller_queues_every_press)
+{
+	RemoteController rc;
+	// the joiner clears press bits after every sample: the same bit in consecutive samples = 2 taps
+	rc.pushSamples({{1, 0, 0, kBtnSkill1}, {2, 0, 0, kBtnSkill1}, {3, 0, 0, uint16_t(kBtnSkill2 | kBtnNAttackClick)}},
+				   1.0);
+	rc.drainStep(1.0);
+	// a redundant resend of the same ticks adds nothing
+	rc.pushSamples({{2, 0, 0, kBtnSkill1}, {3, 0, 0, uint16_t(kBtnSkill2 | kBtnNAttackClick)}}, 1.01);
+	rc.drainStep(1.01);
+	std::vector<uint16_t> got;
+	uint16_t b = 0;
+	while (rc.popPress(b, 1.02))
+		got.push_back(b);
+	CHECK_EQ(got.size(), 4u);
+	if (got.size() == 4)
+	{
+		CHECK_EQ(got[0], uint16_t(kBtnSkill1));
+		CHECK_EQ(got[1], uint16_t(kBtnSkill1));
+		CHECK_EQ(got[2], uint16_t(kBtnSkill2));
+		CHECK_EQ(got[3], uint16_t(kBtnNAttackClick));
+	}
+	// presses older than kStaleSec are dropped; the held attack is never a press
+	rc.pushSamples({{4, 0, 0, uint16_t(kBtnOugi1 | kBtnNAttackHold)}}, 2.0);
+	rc.drainStep(2.0);
+	CHECK(!rc.popPress(b, 2.0 + RemoteController::kStaleSec + 0.1));
+	CHECK_EQ(rc.pendingPresses(), 0u);
+}
+
+TEST(reliable_channel_fails_instead_of_growing_unbounded)
+{
+	ReliableChannel ch;
+	for (size_t i = 0; i < ReliableChannel::kMaxPending; ++i)
+		ch.queueReliable(MsgType::BattleEvent, {1, 2, 3});
+	CHECK(!ch.failed());
+	CHECK_EQ(ch.pendingCount(), ReliableChannel::kMaxPending);
+	ch.queueReliable(MsgType::BattleEvent, {1, 2, 3});
+	CHECK(ch.failed());
+	CHECK_EQ(ch.pendingCount(), 0u);
+}
+
+TEST(kicked_and_unit_snap_roundtrip)
+{
+	Kicked k{uint8_t(KickReason::LoadTimeout)}, k2;
+	CHECK(fromBytes(toBytes(k), k2));
+	CHECK_EQ(k2.reason, uint8_t(KickReason::LoadTimeout));
+	UnitSnap u;
+	u.unitId = 777;
+	u.ownerSlot = 3;
+	u.kind = uint8_t(UnitKind::Summon);
+	u.group = 1;
+	u.nameHash = nameHash16("Kurama");
+	u.x = -12.0f;
+	u.y = 96.0f;
+	u.hp = 4000;
+	u.maxHp = 9000;
+	u.state = 3;
+	u.flipX = true;
+	UnitSnap u2;
+	CHECK(fromBytes(toBytes(u), u2));
+	CHECK_EQ(u2.unitId, 777);
+	CHECK_EQ(u2.ownerSlot, 3);
+	CHECK_EQ(u2.kind, uint8_t(UnitKind::Summon));
+	CHECK_EQ(u2.group, 1);
+	CHECK_EQ(u2.nameHash, nameHash16("Kurama"));
+	CHECK(u2.flipX);
+	CHECK_EQ(u2.hp, 4000u);
+	CHECK(nameHash16("Kurama") != nameHash16("Kurame"));
 }
 
 int main()

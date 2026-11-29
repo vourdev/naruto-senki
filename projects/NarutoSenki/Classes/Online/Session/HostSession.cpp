@@ -45,6 +45,7 @@ bool HostSession::start(const std::string &hostName, uint32_t seed, const Sessio
 	_peers.clear();
 	_events.clear();
 	_clientActions.clear();
+	_matchEndSent = false;
 	for (auto &rc : _remoteInputs)
 		rc.reset();
 
@@ -78,10 +79,7 @@ void HostSession::stop(bool notifyClients)
 		const MsgType quitMsg = (_phase == Phase::Battle || _phase == Phase::Loading) ? MsgType::LeaveBattle : MsgType::Leave;
 		for (auto &kv : _peers)
 			for (int i = 0; i < 2; ++i)
-			{
-				const auto pkt = kv.second.channel.wrapUnreliable(quitMsg, {});
-				_socket.sendTo(kv.first, pkt.data(), pkt.size());
-			}
+				sendPacket(kv.first, kv.second.channel.wrapUnreliable(quitMsg, {}));
 	}
 	_peers.clear();
 	_responder.stop();
@@ -118,6 +116,21 @@ RemoteController *HostSession::remoteController(uint8_t slotIndex)
 	return &_remoteInputs[slotIndex];
 }
 
+bool HostSession::sendPacket(const NetAddr &to, const std::vector<uint8_t> &pkt)
+{
+	if (pkt.empty())
+		return false;
+	if (pkt.size() > kMaxPacket)
+	{
+		++_oversizeDrops;
+		log("dropping %zu-byte packet type %u to %s (limit %zu)", pkt.size(), pkt.size() > 5 ? unsigned(pkt[5]) : 0u,
+			to.str().c_str(), kMaxPacket);
+		return false;
+	}
+	_socket.sendTo(to, pkt.data(), pkt.size());
+	return true;
+}
+
 void HostSession::sendRaw(const NetAddr &to, MsgType type, const std::vector<uint8_t> &payload)
 {
 	PacketHeader h;
@@ -125,7 +138,23 @@ void HostSession::sendRaw(const NetAddr &to, MsgType type, const std::vector<uin
 	ByteWriter w;
 	writeHeader(h, w);
 	w.bytes(payload.data(), payload.size());
-	_socket.sendTo(to, w.data().data(), w.data().size());
+	sendPacket(to, w.data());
+}
+
+std::vector<std::vector<uint8_t>> HostSession::buildSnapshotPackets(const BattleSnapshot &snap, bool *truncated)
+{
+	std::vector<std::vector<uint8_t>> out;
+	for (const auto &part : splitSnapshot(snap, kSnapshotBudget, truncated))
+	{
+		PacketHeader h;
+		h.type = uint8_t(MsgType::BattleSnapshot);
+		ByteWriter w;
+		writeHeader(h, w);
+		if (!encode(part, w))
+			continue;
+		out.push_back(std::move(w.data()));
+	}
+	return out;
 }
 
 void HostSession::broadcastReliable(MsgType type, const std::vector<uint8_t> &bytes)
@@ -138,11 +167,18 @@ void HostSession::broadcastSnapshot(const BattleSnapshot &snap)
 {
 	if (!_socket.isOpen() || _phase != Phase::Battle)
 		return;
-	const auto bytes = toBytes(snap);
-	for (auto &kv : _peers)
+	bool truncated = false;
+	const auto parts = splitSnapshot(snap, kSnapshotBudget, &truncated);
+	if (truncated && (_snapshotsTruncated++ % 100) == 0)
+		log("snapshot tick %u needs more than %u parts: some minions/units left out", unsigned(snap.tick),
+			unsigned(kMaxSnapshotParts));
+	for (const auto &part : parts)
 	{
-		const auto pkt = kv.second.channel.wrapUnreliable(MsgType::BattleSnapshot, bytes);
-		_socket.sendTo(kv.first, pkt.data(), pkt.size());
+		ByteWriter w;
+		if (!encode(part, w))
+			continue;
+		for (auto &kv : _peers)
+			sendPacket(kv.first, kv.second.channel.wrapUnreliable(MsgType::BattleSnapshot, w.data()));
 	}
 }
 
@@ -166,12 +202,40 @@ void HostSession::refreshBeacon()
 	_responder.setBeacon(b);
 }
 
-void HostSession::removePeer(const NetAddr &addr, HostEvent::Type why)
+bool HostSession::convertPlayerToCom(uint8_t playerId)
+{
+	if (playerId == kNoPlayer || (_phase != Phase::Loading && _phase != Phase::Battle))
+		return false;
+	for (auto &s : _goBattle.lineup)
+	{
+		if (s.playerId != playerId)
+			continue;
+		s.playerId = kNoPlayer;
+		if (s.slotIndex < _remoteInputs.size())
+			_remoteInputs[s.slotIndex].reset();
+		BattleEvent ev;
+		ev.kind = uint8_t(BattleEventKind::PlayerToCom);
+		ev.slotIndex = s.slotIndex;
+		ev.name = s.name;
+		broadcastBattleEvent(ev);
+		return true;
+	}
+	return false;
+}
+
+void HostSession::removePeer(const NetAddr &addr, HostEvent::Type why, KickReason kick)
 {
 	auto it = _peers.find(addr);
 	if (it == _peers.end())
 		return;
 	const uint8_t id = it->second.id;
+	if (why == HostEvent::PlayerTimedOut)
+	{
+		// tell the peer why it is gone (it may still be listening, e.g. stuck on the load screen)
+		const auto body = toBytes(Kicked{uint8_t(kick)});
+		for (int i = 0; i < 2; ++i)
+			sendPacket(addr, it->second.channel.wrapUnreliable(MsgType::Kicked, body));
+	}
 	_peers.erase(it);
 	_lobby.removePlayer(id);
 
@@ -187,21 +251,13 @@ void HostSession::removePeer(const NetAddr &addr, HostEvent::Type why)
 			}
 		}
 		++_selectState.rev;
+		advanceSelectIfReady(false); // the leaver may have been the last one not ready
 	}
-	else if (_phase == Phase::Battle)
+	else if (_phase == Phase::Loading || _phase == Phase::Battle)
 	{
-		for (auto &s : _goBattle.lineup)
-		{
-			if (s.playerId == id)
-			{
-				s.playerId = kNoPlayer;
-				BattleEvent ev;
-				ev.kind = uint8_t(BattleEventKind::PlayerToCom);
-				ev.slotIndex = s.slotIndex;
-				broadcastBattleEvent(ev);
-				break;
-			}
-		}
+		// Loading too: the lineup already went out with GoBattle, so peers (and the host's own
+		// battle) must learn that this slot is now played by the host AI
+		convertPlayerToCom(id);
 	}
 
 	_events.push_back({why, id});
@@ -210,7 +266,11 @@ void HostSession::removePeer(const NetAddr &addr, HostEvent::Type why)
 
 int HostSession::slotForPlayer(uint8_t playerId) const
 {
-	for (const auto &s : _selectState.slots)
+	// once the lineup is fixed it is the truth: a surrendered/converted player owns no slot
+	const auto &slots = (_phase == Phase::Loading || _phase == Phase::Battle || _phase == Phase::Ended)
+							? _goBattle.lineup
+							: _selectState.slots;
+	for (const auto &s : slots)
 		if (s.playerId == playerId)
 			return int(s.slotIndex);
 	return -1;
@@ -251,28 +311,31 @@ bool HostSession::startSelect(uint32_t matchSeed, bool enemyGuardian, bool teamG
 	_startMatch.teamGuardian = teamGuardian;
 	_startMatch.slots.clear();
 
-	// Assign humans cleanly across alternating sides (Konoha, Akatsuki, Konoha, ...)
-	// and fill remaining team slots with COM picks (playerId = kNoPlayer) for host selection.
-	size_t comNum = 1;
+	// Slots 0..ts-1 are Konoha, ts..2ts-1 Akatsuki. Humans alternate sides in lobby order
+	// (host -> Konoha, 2nd -> Akatsuki, 3rd -> Konoha, ...); the rest are COM picks
+	// (playerId = kNoPlayer) chosen by the host.
+	std::vector<SelectSlot> slots(totalSlots);
 	for (size_t i = 0; i < totalSlots; ++i)
 	{
-		SelectSlot slot;
-		slot.slotIndex = uint8_t(i);
-		slot.group = uint8_t(i < totalSlots / 2 ? 0 : 1); // fill Host's team (0 = Konoha) first when teamSize >= 2
-		if (i < st.slots.size())
-		{
-			slot.playerId = st.slots[i].playerId;
-			slot.name = st.slots[i].name;
-		}
-		else
-		{
-			slot.playerId = kNoPlayer;
-			slot.name = "COM " + std::to_string(comNum++);
-		}
-		slot.hero.clear();
-		slot.ready = false;
-		_startMatch.slots.push_back(slot);
+		slots[i].slotIndex = uint8_t(i);
+		slots[i].group = uint8_t(i < ts ? 0 : 1);
+		slots[i].playerId = kNoPlayer;
 	}
+	size_t filled[2] = {0, 0};
+	for (size_t h = 0; h < st.slots.size(); ++h)
+	{
+		size_t side = h % 2;
+		if (filled[side] >= ts) // that side is full: overflow to the other
+			side ^= 1;
+		SelectSlot &slot = slots[side * ts + filled[side]++];
+		slot.playerId = st.slots[h].playerId;
+		slot.name = st.slots[h].name;
+	}
+	size_t comNum = 1;
+	for (auto &slot : slots)
+		if (slot.playerId == kNoPlayer)
+			slot.name = "COM " + std::to_string(comNum++);
+	_startMatch.slots = std::move(slots);
 
 	_selectState = SelectState{};
 	_selectState.rev = 1;
@@ -419,7 +482,7 @@ void HostSession::advanceLoadingIfReady(bool forceTimeout)
 			if (!kv.second.loaded)
 				stale.push_back(kv.first);
 		for (const auto &a : stale)
-			removePeer(a, HostEvent::PlayerTimedOut);
+			removePeer(a, HostEvent::PlayerTimedOut, KickReason::LoadTimeout);
 	}
 	else
 	{
@@ -440,8 +503,10 @@ void HostSession::advanceLoadingIfReady(bool forceTimeout)
 
 bool HostSession::finishMatch(bool konohaWin, uint16_t kKills, uint16_t aKills, uint16_t totalSec)
 {
-	if (_phase != Phase::Battle && _phase != Phase::Loading)
+	// the only sender of MatchEnd, exactly once per match
+	if (_matchEndSent || (_phase != Phase::Battle && _phase != Phase::Loading))
 		return false;
+	_matchEndSent = true;
 	BattleEvent ev;
 	ev.kind = uint8_t(BattleEventKind::MatchEnd);
 	ev.flags = konohaWin ? 1 : 0;
@@ -566,7 +631,16 @@ void HostSession::handlePacket(const NetAddr &from, const uint8_t *data, size_t 
 		case MsgType::ClientAction:
 		{
 			ClientAction ca;
-			if (_phase == Phase::Battle && fromBytes(m.payload, ca))
+			if (_phase == Phase::Battle && fromBytes(m.payload, ca) &&
+				ca.kind == uint8_t(ClientActionKind::Surrender))
+			{
+				if (convertPlayerToCom(peer.id))
+				{
+					_events.push_back({HostEvent::PlayerSurrendered, peer.id});
+					log("player %u surrendered: slot handed to COM", unsigned(peer.id));
+				}
+			}
+			else if (_phase == Phase::Battle && fromBytes(m.payload, ca))
 			{
 				const int slotIdx = slotForPlayer(peer.id);
 				if (slotIdx >= 0)
@@ -604,7 +678,7 @@ void HostSession::update(double now)
 			_lobby.setSlotConnected(kv.second.id, false);
 	}
 	for (auto &a : lost)
-		removePeer(a, HostEvent::PlayerTimedOut);
+		removePeer(a, HostEvent::PlayerTimedOut, KickReason::Unresponsive);
 
 	if (_phase == Phase::Lobby)
 	{
@@ -636,6 +710,8 @@ void HostSession::update(double now)
 	{
 		if (now - _phaseStartedAt >= kLoadTimeoutSec)
 			advanceLoadingIfReady(true);
+		else
+			advanceLoadingIfReady(false); // a peer that left while loading no longer holds the barrier
 	}
 
 	for (auto &kv : _peers)
@@ -649,7 +725,7 @@ void HostSession::update(double now)
 			packets.push_back(p.channel.wrapUnreliable(MsgType::Heartbeat, {}));
 		}
 		for (auto &pkt : packets)
-			_socket.sendTo(kv.first, pkt.data(), pkt.size());
+			sendPacket(kv.first, pkt);
 	}
 }
 } // namespace online

@@ -27,6 +27,7 @@ struct HostEvent
 		GoBattle,
 		BeginMatch,
 		BattleEventReceived,
+		PlayerSurrendered, // joiner gave up: its hero is now a COM (PlayerToCom sent)
 	} type;
 	uint8_t playerId = kNoPlayer;
 };
@@ -103,7 +104,11 @@ private:
 
 	void handlePacket(const NetAddr &from, const uint8_t *data, size_t n, double now);
 	void sendRaw(const NetAddr &to, MsgType type, const std::vector<uint8_t> &payload);
-	void removePeer(const NetAddr &addr, HostEvent::Type why);
+	// every datagram leaves through here: refuses (and logs) anything over kMaxPacket
+	bool sendPacket(const NetAddr &to, const std::vector<uint8_t> &pkt);
+	void removePeer(const NetAddr &addr, HostEvent::Type why, KickReason kick = KickReason::Unresponsive);
+	// lineup slot of `playerId` becomes a COM; broadcasts PlayerToCom. False if not in the lineup.
+	bool convertPlayerToCom(uint8_t playerId);
 	void refreshBeacon();
 	void broadcastReliable(MsgType type, const std::vector<uint8_t> &bytes);
 	void advanceSelectIfReady(bool forceTimeout);
@@ -133,5 +138,15 @@ private:
 	bool _hostLoaded = false;
 	std::array<RemoteController, kMaxSlots> _remoteInputs;
 	std::vector<ClientActionQueued> _clientActions;
+	bool _matchEndSent = false;
+	size_t _snapshotsTruncated = 0;
+	size_t _oversizeDrops = 0;
+
+public:
+	// diagnostics for tests / logs
+	size_t snapshotsTruncated() const { return _snapshotsTruncated; }
+	size_t oversizeDrops() const { return _oversizeDrops; }
+	// Builds the datagrams broadcastSnapshot() sends for `snap` (header included).
+	static std::vector<std::vector<uint8_t>> buildSnapshotPackets(const BattleSnapshot &snap, bool *truncated = nullptr);
 };
 } // namespace online
