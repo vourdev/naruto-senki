@@ -1,0 +1,616 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">RoshiEdo</p>
+			<p type="attackValue">5500</p>
+			<p type="attackRangeX">55</p>
+			<p type="attackRangeY">70</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>RoshiEdo_Idle_01</f>
+			<f>RoshiEdo_Idle_02</f>
+			<f>RoshiEdo_Idle_03</f>
+			<f>RoshiEdo_Idle_04</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>RoshiEdo_Walk_01</f>
+			<f>RoshiEdo_Walk_02</f>
+			<f>RoshiEdo_Walk_03</f>
+			<f>RoshiEdo_Walk_04</f>
+			<f>RoshiEdo_Walk_05</f>
+			<f>RoshiEdo_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>RoshiEdo_Hurt_01</f>
+			<f>RoshiEdo_Hurt_02</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>RoshiEdo_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>RoshiEdo_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>RoshiEdo_KnockDown_02</f>
+			<e type="setDelay">60</e>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>RoshiEdo_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>RoshiEdo_Float_02</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>RoshiEdo_KnockDown_01</f>
+			<f>RoshiEdo_KnockDown_02</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>RoshiEdo_NAttack_01</f>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/RoshiEdo/NA.ogg</e>
+			<f>RoshiEdo_NAttack_02</f>
+			<e type="setMove">20</e>
+			<f>RoshiEdo_NAttack_03</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/RoshiEdo/NA1.ogg</e>
+			<f>RoshiEdo_NAttack_04</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>RoshiEdo_NAttack_05</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_NAttack_06</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_NAttack_07</f>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/RoshiEdo/NB.ogg</e>
+			<f>RoshiEdo_NAttack_08</f>
+			<e type="setMove">70</e>
+			<f>RoshiEdo_NAttack_09</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/RoshiEdo/NB1.ogg</e>
+			<f>RoshiEdo_NAttack_10</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_NAttack_11</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_NAttack_12</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_NAttack_13</f>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/RoshiEdo/NC.ogg</e>
+			<f>RoshiEdo_NAttack_14</f>
+			<e type="setMove">40</e>
+			<f>RoshiEdo_NAttack_15</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/RoshiEdo/NC1.ogg</e>
+			<f>RoshiEdo_NAttack_16</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_NAttack_17</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_NAttack_18</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_NAttack_19</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_NAttack_20</f>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/RoshiEdo/ND.ogg</e>
+			<f>RoshiEdo_NAttack_21</f>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/RoshiEdo/ND1.ogg</e>
+			<f>RoshiEdo_NAttack_22</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_NAttack_23</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/RoshiEdo/ND2.ogg</e>
+			<f>RoshiEdo_NAttack_24</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_NAttack_25</f>
+			<e type="setDelay">-3</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">360</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>RoshiEdo_Skill02_01</f>
+			<e type="setSound">Audio/RoshiEdo/S1A.ogg</e>
+			<f>RoshiEdo_Skill02_02</f>
+			<f>RoshiEdo_Skill02_03</f>
+			<e type="setBullet">RoshiEdoLavaBullet</e>
+			<f>RoshiEdo_Skill02_04</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>RoshiEdo_Skill02_03</f>
+			<f>RoshiEdo_Skill02_02</f>
+			<f>RoshiEdo_Skill02_01</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">321</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>RoshiEdo_Skill01_01</f>
+			<f>RoshiEdo_Skill01_02</f>
+			<f>RoshiEdo_Skill01_03</f>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/RoshiEdo/S2A.ogg</e>
+			<f>RoshiEdo_Skill01_04</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_21</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>RoshiEdo_Skill01_22</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_23</f>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/RoshiEdo/S2A1.ogg</e>
+			<f>RoshiEdo_Skill01_24</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>RoshiEdo_Skill01_25</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_26</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_27</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>RoshiEdo_Skill01_28</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_29</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_30</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_31</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/RoshiEdo/S2A2.ogg</e>
+			<f>RoshiEdo_Skill01_32</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_33</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_34</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>RoshiEdo_Skill01_35</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_09</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_10</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>RoshiEdo_Skill01_12</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_13</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_14</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_15</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Skill01_16</f>
+			<e type="setAttackBox">c_hit</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">24</p>
+			<p type="attackRangeY">24</p>
+			<p type="cd">20</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/RoshiEdo/S3A.ogg</e>
+			<f>RoshiEdo_Skill03_01</f>
+			<f>RoshiEdo_Skill03_02</f>
+			<f>RoshiEdo_Skill03_03</f>
+			<f>RoshiEdo_Skill03_04</f>
+			<f>RoshiEdo_Skill03_05</f>
+			<f>RoshiEdo_Skill03_06</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>RoshiEdo_Skill03_07</f>
+			<f>RoshiEdo_Skill03_08</f>
+			<f>RoshiEdo_Skill03_09</f>
+			<e type="setBuff">17</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">367</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/RoshiEdo/S3A.ogg</e>
+			<f>RoshiEdo_Skill03_01</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_02</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_03</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_04</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_05</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_06</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>RoshiEdo_Skill03_07</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_08</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_09</f>
+			<e type="setCommand">setInvincible</e>
+			<f>RoshiEdo_Skill04_01</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_02</f>
+			<e type="setMove">20</e>
+			<f>RoshiEdo_Skill04_03</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/RoshiEdo/S4A1.ogg</e>
+			<f>RoshiEdo_Skill04_04</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_05</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_06</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_07</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_33</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/RoshiEdo/S4A.ogg</e>
+			<f>RoshiEdo_Skill03_34</f>
+			<e type="setMove">40</e>
+			<f>RoshiEdo_Skill04_08</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/RoshiEdo/S4A2.ogg</e>
+			<f>RoshiEdo_Skill04_09</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_10</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_11</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_48</f>
+			<e type="setMove">20</e>
+			<f>RoshiEdo_Skill03_49</f>
+			<e type="setMove">30</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>RoshiEdo_Skill04_12</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/RoshiEdo/S4B.ogg</e>
+			<f>RoshiEdo_Skill04_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>RoshiEdo_Skill04_14</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_15</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_12</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>RoshiEdo_Skill04_14</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_15</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_50</f>
+			<e type="setMove">60</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>RoshiEdo_Skill03_51</f>
+			<e type="setMove">60</e>
+			<f>RoshiEdo_Skill04_16</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/RoshiEdo/S4C.ogg</e>
+			<f>RoshiEdo_Skill04_17</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/RoshiEdo/S4C1.ogg</e>
+			<f>RoshiEdo_Skill04_18</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>RoshiEdo_Skill04_19</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_20</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_21</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_22</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>RoshiEdo_Skill04_22</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/RoshiEdo/S4D.ogg</e>
+			<f>RoshiEdo_Skill04_23</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/RoshiEdo/S4D1.ogg</e>
+			<f>RoshiEdo_Skill04_24</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_25</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_26</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill04_27</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">587</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<f>RoshiEdo_Bijuu_T01</f>
+			<e type="setDelay">-1</e>
+			<f>RoshiEdo_Bijuu_T01B</f>
+			<e type="setOugis">10</e>
+			<e type="setSound">Audio/RoshiEdo/S5A.ogg</e>
+			<e type="setDelay">-1</e>
+			<f>RoshiEdo_Bijuu_T02</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T03</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T04</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T05</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T06</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T06B</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Bijuu_T07</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Bijuu_T07B</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Bijuu_T07C</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Bijuu_T08</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Bijuu_T08B</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T09</f>
+			<e type="setSound">Audio/RoshiEdo/Bijuu_Roar.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">8</e>
+			<f>RoshiEdo_Bijuu_Idle01</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_Idle02</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_Walk01</f>
+			<e type="setMove">16</e>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_Walk02</f>
+			<e type="setMove">16</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_Walk03</f>
+			<e type="setMove">16</e>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_Walk04</f>
+			<e type="setMove">16</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_Walk05</f>
+			<e type="setMove">16</e>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_Walk06</f>
+			<e type="setMove">16</e>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_Smash01</f>
+			<e type="setSound">Audio/RoshiEdo/Bijuu_Smash.ogg</e>
+			<e type="setDelay">-1</e>
+			<f>RoshiEdo_Bijuu_Smash02</f>
+			<e type="setMove">24</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">-1</e>
+			<f>RoshiEdo_Bijuu_Smash03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">-1</e>
+			<f>RoshiEdo_Bijuu_Smash04</f>
+			<e type="setDelay">-1</e>
+			<f>RoshiEdo_Bijuu_Beam01</f>
+			<e type="setDelay">-1</e>
+			<f>RoshiEdo_Bijuu_Beam02</f>
+			<e type="setSound">Audio/RoshiEdo/S5C.ogg</e>
+			<e type="setDelay">6</e>
+			<f>RoshiEdo_Bijuu_Beam03</f>
+			<e type="setDelay">6</e>
+			<f>RoshiEdo_Bijuu_Beam04</f>
+			<e type="setSound">Audio/RoshiEdo/Bijuu_Beam.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">-1</e>
+			<f>RoshiEdo_Bijuu_Beam05</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setDelay">-1</e>
+			<f>RoshiEdo_Bijuu_Beam05B</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">-1</e>
+			<f>RoshiEdo_Bijuu_Beam05</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setDelay">-1</e>
+			<f>RoshiEdo_Bijuu_Beam05B</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setDelay">-1</e>
+			<f>RoshiEdo_Bijuu_Beam06</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">-1</e>
+			<f>RoshiEdo_Bijuu_Beam07</f>
+			<e type="setDelay">6</e>
+			<f>RoshiEdo_Bijuu_Idle01</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T09</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T08B</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Bijuu_T08</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Bijuu_T07C</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Bijuu_T07B</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Bijuu_T07</f>
+			<e type="setDelay">-3</e>
+			<f>RoshiEdo_Bijuu_T06B</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T06</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T04</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T03</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T02</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T01B</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Bijuu_T01</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>RoshiEdo_Skill03_10</f>
+			<f>RoshiEdo_Skill03_11</f>
+			<f>RoshiEdo_Skill03_12</f>
+			<f>RoshiEdo_Skill03_13</f>
+			<f>RoshiEdo_Skill03_14</f>
+			<f>RoshiEdo_Skill03_15</f>
+			<f>RoshiEdo_Skill03_16</f>
+			<f>RoshiEdo_Skill03_17</f>
+			<f>RoshiEdo_Skill03_18</f>
+			<f>RoshiEdo_Skill03_19</f>
+			<f>RoshiEdo_Skill03_20</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">walk</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">24</p>
+			<p type="attackRangeY">24</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>RoshiEdo_Skill03_21</f>
+			<f>RoshiEdo_Skill03_22</f>
+			<f>RoshiEdo_Skill03_23</f>
+			<f>RoshiEdo_Skill03_24</f>
+			<f>RoshiEdo_Skill03_25</f>
+			<f>RoshiEdo_Skill03_26</f>
+			<f>RoshiEdo_Skill03_27</f>
+			<f>RoshiEdo_Skill03_28</f>
+			<f>RoshiEdo_Skill03_29</f>
+			<f>RoshiEdo_Skill03_30</f>
+			<f>RoshiEdo_Skill03_31</f>
+			<f>RoshiEdo_Skill03_32</f>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">160</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>RoshiEdo_Skill03_33</f>
+			<e type="setActionResume">20</e>
+			<f>RoshiEdo_Skill03_34</f>
+			<e type="setMove">20</e>
+			<f>RoshiEdo_Skill03_35</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/RoshiEdo/S4A1.ogg</e>
+			<f>RoshiEdo_Skill03_36</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_37</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_38</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_39</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_40</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/RoshiEdo/S3B.ogg</e>
+			<f>RoshiEdo_Skill03_41</f>
+			<e type="setMove">40</e>
+			<f>RoshiEdo_Skill03_42</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/RoshiEdo/S3B1.ogg</e>
+			<f>RoshiEdo_Skill03_43</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_44</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_45</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_46</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_47</f>
+			<e type="setDelay">-2</e>
+			<f>RoshiEdo_Skill03_48</f>
+			<e type="setMove">20</e>
+			<f>RoshiEdo_Skill03_49</f>
+			<e type="setMove">20</e>
+			<f>RoshiEdo_Skill03_50</f>
+			<e type="setMove">60</e>
+			<e type="setCommand">setInvincible</e>
+			<f>RoshiEdo_Skill03_51</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>RoshiEdo_Skill03_52</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/RoshiEdo/S3C.ogg</e>
+			<f>RoshiEdo_Skill03_53</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>RoshiEdo_Skill03_54</f>
+			<f>RoshiEdo_Skill03_55</f>
+			<f>RoshiEdo_Skill03_56</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

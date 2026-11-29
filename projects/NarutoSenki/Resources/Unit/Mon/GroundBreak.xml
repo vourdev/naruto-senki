@@ -8,15 +8,16 @@
         <p type="attackRangeX">51</p>
         <p type="attackRangeY">11</p>
         <p type="cd">224</p>
+        <p type="behaviour">Effect</p>
       </data>
       <frame>
-        <f>GojoBlankFx</f>
+        <f>ReversalTechniqueOfCurseRed_01</f>
       </frame>
     </action>
    
     <action name="Walk">
       <frame>
-<f>A</f>
+        <f>ReversalTechniqueOfCurseRed_01</f>
       </frame>
     </action>
    
@@ -43,7 +44,7 @@
    
     <action name="Dead">
       <frame>
-      <f>GojoBlankFx</f>
+      <f>ReversalTechniqueOfCurseRed_01</f>
       </frame>
     </action>
    
@@ -51,37 +52,41 @@
       <data>
 	    <p type="attackType">aAttack</p>
         <p type="attackValue">280</p>
-        <p type="attackRangeX">570</p>
-        <p type="attackRangeY">320</p>
+        <p type="attackRangeX">140</p>
+        <p type="attackRangeY">80</p>
         <p type="cd">0</p>
       </data>
       <frame>
-    	
-      <f>A</f>
-        <e type="setSkillEffect">wscreen3</e>
         <e type="setSound">Audio/Effect/ground_break.ogg</e>
-        <f>ReversalTechniqueOfCurseRed_01</f>
-        <f>ReversalTechniqueOfCurseRed_02</f>
         <f>ReversalTechniqueOfCurseRed_03</f>
-        <f>ReversalTechniqueOfCurseRed_04</f>
-        <f>ReversalTechniqueOfCurseRed_05</f>
+        <e type="setDelay">-3</e>
         <f>ReversalTechniqueOfCurseRed_06</f>
-        <f>ReversalTechniqueOfCurseRed_07</f>
+        <e type="setDelay">-3</e>
         <f>ReversalTechniqueOfCurseRed_08</f>
-        <f>ReversalTechniqueOfCurseRed_09</f>
+        <e type="setDelay">-3</e>
         <f>ReversalTechniqueOfCurseRed_10</f>
-        <f>ReversalTechniqueOfCurseRed_11</f>
+        <e type="setDelay">-3</e>
         <f>ReversalTechniqueOfCurseRed_12</f>
-        <f>ReversalTechniqueOfCurseRed_13</f>
+        <e type="setDelay">-3</e>
         <f>ReversalTechniqueOfCurseRed_14</f>
-        <f>ReversalTechniqueOfCurseRed_15</f>
+        <e type="setDelay">-3</e>
         <f>ReversalTechniqueOfCurseRed_16</f>
+        <e type="setDelay">-3</e>
+        <f>ReversalTechniqueOfCurseRed_18</f>
+        <e type="setAttackBox">f_hit</e>
+        <e type="setDelay">-3</e>
         <f>ReversalTechniqueOfCurseRed_20</f>
+        <e type="setDelay">-3</e>
         <f>ReversalTechniqueOfCurseRed_21</f>
+        <e type="setDelay">-3</e>
         <f>ReversalTechniqueOfCurseRed_22</f>
+        <e type="setDelay">-3</e>
         <f>ReversalTechniqueOfCurseRed_23</f>
+        <e type="setDelay">-3</e>
         <f>ReversalTechniqueOfCurseRed_24</f>
-      <e type="setDetonation">0</e></frame>
+        <e type="setDelay">-3</e>
+        <e type="setDetonation">0</e>
+      </frame>
     </action>
 
 </unit>

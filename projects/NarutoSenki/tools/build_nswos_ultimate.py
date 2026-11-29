@@ -19,10 +19,12 @@ import import_lib  # noqa: E402
 
 TARGET_W = 467
 TARGET_H = 360
+CUTIN_W = 934
+CUTIN_H = 720
 ORIG_H = 479.0
 SCALE = TARGET_H / ORIG_H
 AURA_TARGET_H = 96
-LOCK_SIZE = 44
+LOCK_SIZE = 176
 
 
 def trim_frame(name: str, im: Image.Image) -> import_lib.FrameImg:
@@ -87,14 +89,14 @@ def build_skill_aura(out_dir: Path) -> None:
 
 
 def build_hero_cutins(out_dir: Path) -> None:
-    """Normalize 32 official NSWOS HeroOugis CutIn portraits to 467x360 PNGs."""
+    """Normalize 32 official NSWOS HeroOugis CutIn portraits to HD 934x720 PNGs."""
     src_dir = NSWOS_DIR / "Standalone_PNG" / "UI" / "HeroOugis"
     out_dir.mkdir(parents=True, exist_ok=True)
     count = 0
     total_bytes = 0
     for png_path in sorted(src_dir.glob("*_CutIn.png")):
         im = Image.open(png_path).convert("RGBA")
-        resized = im.resize((TARGET_W, TARGET_H), Image.Resampling.LANCZOS)
+        resized = im.resize((CUTIN_W, CUTIN_H), Image.Resampling.LANCZOS)
         dst = out_dir / png_path.name
         resized.save(dst, "PNG", optimize=True)
         count += 1

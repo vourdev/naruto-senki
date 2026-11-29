@@ -111,8 +111,8 @@ def main() -> int:
             print(f"[DIAMOND] {h}: missing face calibration or source")
             continue
         p = out_dir / f"{h}.png"
-        # Save at 106x106 matching STORE density (round(176 * 0.6))
-        im.resize((106, 106), Image.Resampling.LANCZOS).save(p, optimize=True)
+        # Save at native 176x176 HD matching SelectButton resolution
+        im.resize((176, 176), Image.Resampling.LANCZOS).save(p, optimize=True)
         print(f"[DIAMOND] wrote {p}")
     return 0
 

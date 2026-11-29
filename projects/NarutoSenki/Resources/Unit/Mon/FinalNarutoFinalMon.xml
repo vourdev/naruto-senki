@@ -6,101 +6,15 @@
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">29</p>
 			<p type="attackRangeY">15</p>
-			<p type="cd">224</p>
-			<p type="behaviour">Effect</p>
+			<p type="cd">280</p>
 		</data>
 		<frame>
 			<f>FinalNaruto_bunshin01_01</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_bunshin01_02</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_bunshin01_03</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_bunshin01_04</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_bunshin01_05</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
 			<f>FinalNaruto_bunshin01_06</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_01</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_02</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_03</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_04</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_05</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_06</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_01</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_02</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_03</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_04</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_05</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_06</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_01</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_02</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_03</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_04</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_05</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_06</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_01</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_02</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_03</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_04</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_05</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<f>FinalNaruto_bunshin01_06</f>
-			<e type="setDelay">-10</e>
-			<e type="setChargeB">32</e>
-			<e type="setDetonation">0</e>
 		</frame>
 	</action>
 	<action name="Walk">

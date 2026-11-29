@@ -7,7 +7,7 @@
 			<p type="attackRangeX">57</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">0</p>
-			<p type="behaviour">FutonSRK</p>
+			<p type="behaviour">NarutoHokageFudonSRK</p>
 		</data>
 		<frame>
 			<f>NarutoHokage_RS_Move_01</f>
@@ -16,6 +16,19 @@
 	<action name="Walk">
 		<frame>
 			<f>NarutoHokage_RS_Move_01</f>
+			<e type="setDelay">-4</e>
+			<f>NarutoHokage_RS_Move_02</f>
+			<e type="setDelay">-4</e>
+			<f>NarutoHokage_RS_Move_03</f>
+			<e type="setDelay">-4</e>
+			<f>NarutoHokage_RS_Move_04</f>
+			<e type="setDelay">-4</e>
+			<f>NarutoHokage_RS_Move_05</f>
+			<e type="setDelay">-4</e>
+			<f>NarutoHokage_RS_Move_06</f>
+			<e type="setDelay">-4</e>
+			<f>NarutoHokage_RS_Move_07</f>
+			<e type="setDelay">-4</e>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -36,158 +49,91 @@
       </frame>
 	</action>
 	<action name="Dead">
-		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">60</p>
-			<p type="attackRangeX">80</p>
-			<p type="attackRangeY">80</p>
-		</data>
 		<frame>
 			<e type="setSound">Audio/NarutoHokage/5.ogg</e>
 			<f>NarutoHokage_RS_Dead_01</f>
-			<e type="setAttackBox">ab_hit</e>
 			<e type="setDelay">-1</e>
-			<e type="setMove">10</e>
 			<f>NarutoHokage_RS_Dead_02</f>
+			<e type="setAttackBox">ab_hit</e>
 			<f>NarutoHokage_RS_Dead_03</f>
-			<e type="setAttackBox">b_hit</e>
 			<e type="setDelay">-1</e>
-			<e type="setMove">10</e>
 			<f>NarutoHokage_RS_Dead_04</f>
+			<e type="setAttackBox">ab_hit</e>
 			<f>NarutoHokage_RS_Dead_05</f>
 			<e type="setDelay">-1</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">b_hit</e>
 			<f>NarutoHokage_RS_Dead_06</f>
+			<e type="setAttackBox">ab_hit</e>
 			<f>NarutoHokage_RS_Dead_07</f>
 			<e type="setDelay">-1</e>
-			<e type="setMove">10</e>
 			<f>NarutoHokage_RS_Dead_08</f>
+			<e type="setAttackBox">ab_hit</e>
 			<f>NarutoHokage_RS_Dead_09</f>
-			<e type="setAttackBox">b_hit</e>
 			<e type="setDelay">-1</e>
-			<e type="setMove">10</e>
 			<f>NarutoHokage_RS_Dead_10</f>
+			<e type="setAttackBox">ab_hit</e>
 			<f>NarutoHokage_RS_Dead_11</f>
 			<e type="setSound">Audio/NarutoHokage/RS.ogg</e>
-			<e type="setAttackBox">b_hit</e>
 			<f>NarutoHokage_RS_Dead_12</f>
+			<e type="setAttackBox">ab_hit</e>
 			<f>NarutoHokage_RS_Dead_13</f>
 			<e type="setDelay">-1</e>
-			<e type="setMove">10</e>
 			<f>NarutoHokage_RS_Dead_14</f>
-			<e type="setAttackBox">b_hit</e>
+			<e type="setAttackBox">ab_hit</e>
 			<f>NarutoHokage_RS_Dead_15</f>
 			<e type="setDelay">-1</e>
-			<e type="setMove">10</e>
 			<f>NarutoHokage_RS_Dead_16</f>
-			<e type="setAttackBox">b_hit</e>
+			<e type="setAttackBox">ab_hit</e>
 			<f>NarutoHokage_RS_Dead_17</f>
 			<e type="setDelay">-1</e>
-			<e type="setMove">10</e>
 			<f>NarutoHokage_RS_Dead_18</f>
+			<e type="setAttackBox">ab_hit</e>
 			<f>NarutoHokage_RS_Dead_19</f>
 			<e type="setDelay">-1</e>
-			<e type="setMove">10</e>
 			<f>NarutoHokage_RS_Dead_20</f>
+			<e type="setAttackBox">ab_hit</e>
 			<f>NarutoHokage_RS_Dead_21</f>
 			<e type="setDelay">-1</e>
-			<e type="setMove">10</e>
 			<f>NarutoHokage_RS_Dead_22</f>
+			<e type="setAttackBox">ab_hit</e>
 			<f>NarutoHokage_RS_Dead_23</f>
 			<e type="setDelay">-1</e>
-			<e type="setMove">10</e>
 			<f>NarutoHokage_RS_Dead_24</f>
+			<e type="setAttackBox">f_hit</e>
 		</frame>
 	</action>
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">110</p>
-			<p type="attackRangeX">48</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">150</p>
+			<p type="attackRangeX">68</p>
+			<p type="attackRangeY">64</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
 			<e type="setSound">Audio/NarutoHokage/3.ogg</e>
 			<f>NarutoHokage_RS_Move_01</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NarutoHokage_RS_Move_02</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NarutoHokage_RS_Move_03</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NarutoHokage_RS_Move_04</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NarutoHokage_RS_Move_05</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NarutoHokage_RS_Move_06</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NarutoHokage_RS_Move_07</f>
 			<e type="setSound">Audio/NarutoHokage/R.ogg</e>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoHokage_RS_Move_06</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoHokage_RS_Move_05</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoHokage_RS_Move_04</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoHokage_RS_Move_03</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoHokage_RS_Move_02</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NarutoHokage_RS_Move_01</f>
-			<e type="setSound">Audio/NarutoHokage/R2.ogg</e>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NarutoHokage_RS_Move_02</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NarutoHokage_RS_Move_03</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NarutoHokage_RS_Move_04</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NarutoHokage_RS_Move_05</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NarutoHokage_RS_Move_06</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NarutoHokage_RS_Move_07</f>
-			<e type="setCharge">2</e>
-			<e type="setMove">10</e>
-			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/NarutoHokage/R2.ogg</e>
+			<f>NarutoHokage_RS_Move_01</f>
+			<f>NarutoHokage_RS_Move_02</f>
+			<f>NarutoHokage_RS_Move_03</f>
+			<f>NarutoHokage_RS_Move_04</f>
+			<f>NarutoHokage_RS_Move_05</f>
+			<f>NarutoHokage_RS_Move_06</f>
+			<f>NarutoHokage_RS_Move_07</f>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

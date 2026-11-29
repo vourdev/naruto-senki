@@ -66,7 +66,7 @@
         <f>Torune_NAttack_08</f>
         <f>Torune_NAttack_10</f>
         <e type="setMove">10</e>
-        <e type="setAttackBox">bf_hit</e>
+        <e type="setAttackBox">s_hit</e>
         <e type="setSound">Audio/Torune/Torune_combo.ogg</e>
         <f>Torune_NAttack_11</f>
         <e type="setDelay">10</e>
@@ -75,7 +75,7 @@
         <f>Torune_Skill01_1_02</f>
         <f>Torune_Skill01_1_03</f>
         <e type="setChargeB">202</e>
-        <e type="setAttackBox">ac_hit</e>
+        <e type="setAttackBox">o_hit</e>
         <e type="setSound">Audio/Sasuke/sasuke_skill1_1.ogg</e><f>Torune_Skill01_1_04</f>
         <e type="setDelay">10</e>
         <e type="setFlipped">10</e>
@@ -83,7 +83,7 @@
         <f>Torune_Skill01_1_02</f>
         <f>Torune_Skill01_1_03</f>
         <e type="setChargeB">202</e>
-        <e type="setAttackBox">ac_hit</e>
+        <e type="setAttackBox">o_hit</e>
         <e type="setSound">Audio/Sasuke/sasuke_skill1_1.ogg</e><f>Torune_Skill01_1_04</f>
         <e type="setDelay">10</e>
         <f>Torune_Skill01_1_05</f>

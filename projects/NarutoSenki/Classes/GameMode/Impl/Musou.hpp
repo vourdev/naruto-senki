@@ -37,7 +37,7 @@ public:
 
 		const char *playerHero = (selectLayer && selectLayer->_playerSelect)
 									 ? selectLayer->_playerSelect
-									 : HeroEnum::MadaraUchiha;
+									 : HeroEnum::MadaraEMS;
 		addHero(playerHero, Role::Player, playerGroup);
 
 		vector<string> excluded = {playerHero};

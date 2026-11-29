@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MomoshikiImmortal</p>
+			<p type="attackValue">6500</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">78</p>
+			<p type="cd">240</p>
+		</data>
+		<frame>
+			<f>MomoshikiImmortal_Idle_001</f>
+			<f>MomoshikiImmortal_Idle_002</f>
+			<f>MomoshikiImmortal_Idle_003</f>
+			<f>MomoshikiImmortal_Idle_004</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>MomoshikiImmortal_Walk_01</f>
+			<f>MomoshikiImmortal_Walk_02</f>
+			<f>MomoshikiImmortal_Walk_03</f>
+			<f>MomoshikiImmortal_Walk_04</f>
+			<f>MomoshikiImmortal_Walk_05</f>
+			<f>MomoshikiImmortal_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>MomoshikiImmortal_Hurt_01</f>
+			<f>MomoshikiImmortal_Hurt_02</f>
+			<f>MomoshikiImmortal_Hurt_03</f>
+			<e type="setSound">Audio/MomoshikiImmortal/m_hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>MomoshikiImmortal_AirHurt_001</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>MomoshikiImmortal_KnockDown_001</f>
+			<e type="setDelay">10</e>
+			<f>MomoshikiImmortal_KnockDown_002</f>
+			<e type="setDelay">10</e>
+			<f>MomoshikiImmortal_KnockDown_003</f>
+			<e type="setDelay">60</e>
+			<f>MomoshikiImmortal_KnockDown_004</f>
+			<f>MomoshikiImmortal_KnockDown_005</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>MomoshikiImmortal_Float_001</f>
+			<e type="setDelay">10</e>
+			<f>MomoshikiImmortal_Float_002</f>
+			<e type="setDelay">10</e>
+			<f>MomoshikiImmortal_Float_003</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>MomoshikiImmortal_KnockDown_001</f>
+			<f>MomoshikiImmortal_KnockDown_002</f>
+			<f>MomoshikiImmortal_KnockDown_003</f>
+			<e type="setSound">Audio/MomoshikiImmortal/m_dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MomoshikiImmortal_NAttack_001</f>
+			<f>MomoshikiImmortal_NAttack_002</f>
+			<f>MomoshikiImmortal_NAttack_003</f>
+			<e type="setSound">Audio/MomoshikiImmortal/m_combo1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>MomoshikiImmortal_NAttack_004</f>
+			<f>MomoshikiImmortal_NAttack_005</f>
+			<f>MomoshikiImmortal_NAttack_006</f>
+			<e type="setSound">Audio/MomoshikiImmortal/m_combo2.ogg</e>
+			<f>MomoshikiImmortal_NAttack_007</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">10</e>
+			<f>MomoshikiImmortal_NAttack_008</f>
+			<f>MomoshikiImmortal_NAttack_009</f>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<f>MomoshikiImmortal_NAttack_010</f>
+			<e type="setSound">Audio/MomoshikiImmortal/m_combo2.ogg</e>
+			<e type="setMove">16</e>
+			<f>MomoshikiImmortal_NAttack_011</f>
+			<e type="setSound">Audio/MomoshikiImmortal/m_combo3.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<f>MomoshikiImmortal_Skill10_001</f>
+			<f>MomoshikiImmortal_Skill10_002</f>
+			<f>MomoshikiImmortal_Skill10_003</f>
+			<e type="setSound">Audio/MomoshikiImmortal/m_combo1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>MomoshikiImmortal_Skill10_004</f>
+			<f>MomoshikiImmortal_Skill10_005</f>
+			<e type="setSound">Audio/Effect/blade_damage.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>MomoshikiImmortal_Skill10_006</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>MomoshikiImmortal_Skill10_007</f>
+			<f>MomoshikiImmortal_Skill10_008</f>
+			<e type="setSound">Audio/MomoshikiImmortal/m_combo3.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>MomoshikiImmortal_Skill10_009</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>MomoshikiImmortal_Skill10_010</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">165</p>
+			<p type="attackRangeX">102</p>
+			<p type="attackRangeY">92</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>MomoshikiImmortal_Skill01_02</f>
+			<e type="setDelay">3</e>
+			<e type="setSound">Audio/MomoshikiImmortal/m_skill01_1.ogg</e>
+			<f>MomoshikiImmortal_Skill01_03</f>
+			<e type="setDelay">3</e>
+			<f>MomoshikiImmortal_Skill01_04</f>
+			<e type="setDelay">3</e>
+			<f>MomoshikiImmortal_Skill01_02</f>
+			<e type="setDelay">3</e>
+			<f>MomoshikiImmortal_Skill01_001</f>
+			<e type="setDelay">3</e>
+			<f>MomoshikiImmortal_Skill01_002</f>
+			<e type="setDelay">2</e>
+			<e type="setSound">Audio/MomoshikiImmortal/01.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>MomoshikiImmortal_Skill01_003</f>
+			<e type="setDelay">2</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill01_004</f>
+			<e type="setDelay">2</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>MomoshikiImmortal_Skill01_005</f>
+			<e type="setDelay">2</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>MomoshikiImmortal_Skill01_006</f>
+			<e type="setDelay">2</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>MomoshikiImmortal_Skill01_007</f>
+			<e type="setDelay">2</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>MomoshikiImmortal_Skill01_008</f>
+			<e type="setDelay">2</e>
+			<f>MomoshikiImmortal_Skill01_009</f>
+			<f>MomoshikiImmortal_Skill10_001</f>
+			<f>MomoshikiImmortal_Skill10_002</f>
+			<f>MomoshikiImmortal_Skill10_003</f>
+			<e type="setSound">Audio/MomoshikiImmortal/m_combo1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>MomoshikiImmortal_Skill10_004</f>
+			<f>MomoshikiImmortal_Skill10_005</f>
+			<e type="setSound">Audio/Effect/blade_damage.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>MomoshikiImmortal_Skill10_006</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>MomoshikiImmortal_Skill10_007</f>
+			<f>MomoshikiImmortal_Skill10_008</f>
+			<e type="setSound">Audio/MomoshikiImmortal/m_combo3.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>MomoshikiImmortal_Skill10_009</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>MomoshikiImmortal_Skill10_010</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">420</p>
+			<p type="attackRangeX">104</p>
+			<p type="attackRangeY">82</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/MomoshikiImmortal/m_skill02_1.ogg</e>
+			<f>MomoshikiImmortal_Skill02_001</f>
+			<e type="setDelay">2</e>
+			<f>MomoshikiImmortal_Skill02_002</f>
+			<e type="setDelay">2</e>
+			<f>MomoshikiImmortal_Skill02_003</f>
+			<e type="setDelay">2</e>
+			<f>MomoshikiImmortal_Skill02_004</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/MomoshikiImmortal/m_light.ogg</e>
+			<f>MomoshikiImmortal_Skill02_005</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill02_006</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill02_007</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill02_008</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">760</p>
+			<p type="attackRangeX">120</p>
+			<p type="attackRangeY">90</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/MomoshikiImmortal/m_skill03_1.ogg</e>
+			<f>MomoshikiImmortal_Skill03_01</f>
+			<e type="setDelay">2</e>
+			<f>MomoshikiImmortal_Skill03_02</f>
+			<e type="setDelay">2</e>
+			<f>MomoshikiImmortal_Skill03_03</f>
+			<e type="setDelay">2</e>
+			<f>MomoshikiImmortal_Skill03_04</f>
+			<e type="setDelay">2</e>
+			<f>MomoshikiImmortal_Skill03_05</f>
+			<e type="setDelay">2</e>
+			<e type="setSound">Audio/MomoshikiImmortal/03.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill03_06</f>
+			<e type="setDelay">2</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill03_07</f>
+			<e type="setDelay">2</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill03_08</f>
+			<e type="setDelay">2</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill03_09</f>
+			<e type="setDelay">2</e>
+			<f>MomoshikiImmortal_Skill03_001</f>
+			<e type="setSound">Audio/MomoshikiImmortal/m_skill03_2.ogg</e>
+			<e type="setDelay">3</e>
+			<f>MomoshikiImmortal_Skill03_002</f>
+			<e type="setDelay">2</e>
+			<f>MomoshikiImmortal_Skill03_003</f>
+			<e type="setMon">MomoshikiImmortalBugPillar</e>
+			<e type="setDelay">35</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">344</p>
+			<p type="attackRangeX">100</p>
+			<p type="attackRangeY">68</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setSound">Audio/MomoshikiImmortal/m_skill04_1.ogg</e>
+			<f>MomoshikiImmortal_Skill04_001</f>
+			<f>MomoshikiImmortal_Skill04_002</f>
+			<f>MomoshikiImmortal_Skill04_003</f>
+			<f>MomoshikiImmortal_Skill04_004</f>
+			<f>MomoshikiImmortal_Skill04_005</f>
+			<f>MomoshikiImmortal_Skill04_006</f>
+			<e type="setCharge">20</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill04_007</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill04_008</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill04_009</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill04_010</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill04_011</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/MomoshikiImmortal/m_skill10_1.ogg</e>
+			<f>MomoshikiImmortal_Skill04_006</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill04_007</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill04_008</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill04_009</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill04_010</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill04_011</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">f_hit</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">509</p>
+			<p type="attackRangeX">82</p>
+			<p type="attackRangeY">68</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/MomoshikiImmortal/m_skill05_0.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<f>MomoshikiImmortal_Skill05_001</f>
+			<f>MomoshikiImmortal_Skill05_002</f>
+			<f>MomoshikiImmortal_Skill05_003</f>
+			<f>MomoshikiImmortal_Skill05_004</f>
+			<f>MomoshikiImmortal_Skill05_005</f>
+			<f>MomoshikiImmortal_Skill05_006</f>
+			<e type="setOugis">10</e>
+			<e type="setDelay">20</e>
+			<f>MomoshikiImmortal_Skill05_007</f>
+			<f>MomoshikiImmortal_Skill05_008</f>
+			<f>MomoshikiImmortal_Skill05_009</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill05_010</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>MomoshikiImmortal_Skill05_011</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_012</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_013</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_014</f>
+			<e type="setSound">Audio/MomoshikiImmortal/m_exp.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_015</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_016</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_017</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_018</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_019</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_020</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_021</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_022</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_023</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_024</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_025</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_026</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_027</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MomoshikiImmortal_Skill05_028</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

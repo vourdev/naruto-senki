@@ -30,25 +30,25 @@ ns.CharactersLayout = {
 
     -- Page 3: Kage, Legends, Jinchuriki, Root & Sound (21 + 3 '?')
     -- Row 1: Kage & Leaders (4-col) | Uchiha & Mist Legends (4-col)
-    'Ay',           'Mei',          'Onoki',        'Mifune',       'MadaraUchiha', 'Izuna',        'Shisui',       'Zabuza',
+    'Ay',           'Mei',          'Onoki',        'Mifune',       'MadaraEMS',    'Izuna',        'Shisui',       'Zabuza',
     -- Row 2: Jinchuriki (4-col) | Root & Special (4-col)
     'YugitoEdo',    'Yagura',       'Utakata',      'Fuu',          'Danzo',        'Fu',           'Torune',       'Anko',
-    -- Row 3: Sound Five & Jinchuriki Han
-    'Kimimaro',     'Jirobo',       'Kidomaru',     'Sakon&Ukon',   'Tayuya',       'HanJinchuriki', _None,         _None,
+    -- Row 3: Sound Five & Jinchuriki Han/Roshi/KillerBee
+    'Kimimaro',     'Jirobo',       'Kidomaru',     'Sakon&Ukon',   'Tayuya',       'HanJinchuriki', 'RoshiEdo',    'KillerBee',
 
     -- Page 4: Underrated / Rare Shinobi (15 + 9 '?')
     -- Row 1: Konoha Rare
     'Iruka',        'Mizuki',       'Hayate',       'Genma',        'Raido',        'Aoba',         'Ibiki',        'Dankato',
     -- Row 2: Cloud & Mist Rare
-    'Darui',        'Cee',          'Omoi',         'Motoi',        'Ao',           'Chojuro',      'Kushimaru',    _None,
+    'Darui',        'Cee',          'Omoi',         'Motoi',        'Ao',           'Chojuro',      'Kushimaru',    'Mangetsu',
     -- Row 3: Empty '?' slots
-    _None,          _None,          _None,          _None,          _None,          _None,          _None,          _None,
+    'Yamato',       _None,          _None,          _None,          _None,          _None,          _None,          _None,
 
-    -- Page 5: EXTRA — Movie, Shinden & Mythical / Otsutsuki (8 + 16 '?')
+    -- Page 5: EXTRA — Movie, Shinden & Mythical / Otsutsuki (7 + 17 '?')
     -- Row 1: Movie & Shinden (left) | Otsutsuki / Mythical (right)
-    'Toneri',       'Menma',        'ShindenSasuke', 'NarutoHokage', 'Kaguya',       'Hagoromo',     'Ashura',       'Isshiki',
-    -- Row 2: Empty '?' slots
-    _None,          _None,          _None,          _None,          _None,          _None,          _None,          _None,
+    'Toneri',       'Menma',        'ShindenSasuke', 'NarutoHokage', 'Kaguya',      'Hagoromo',     'Ashura',       'Isshiki',
+    -- Row 2: New Era & Otsutsuki II
+    'Boruto',       _None,          _None,          _None,          'Hamura',       'Momoshiki',    _None,          _None,
     -- Row 3: Empty '?' slots
     _None,          _None,          _None,          _None,          _None,          _None,          _None,          _None,
 }
@@ -85,7 +85,7 @@ ns.RosterPages = {
             { row = 1, col = 0, cols = 4, label = 'JINCHURIKI' },
             { row = 1, col = 4, cols = 4, label = 'ROOT' },
             { row = 2, col = 0, cols = 5, label = 'SOUND FIVE' },
-            { row = 2, col = 5, cols = 1, label = 'FIVE TAILS' },
+            { row = 2, col = 5, cols = 3, label = 'JINCHURIKI II' },
         },
     },
     {
@@ -94,6 +94,7 @@ ns.RosterPages = {
         sections = {
             { row = 0, col = 0, cols = 8, label = 'KONOHA RARE' },
             { row = 1, col = 0, cols = 8, label = 'CLOUD & MIST RARE' },
+            { row = 2, col = 0, cols = 1, label = 'ANBU / KONOHA' },
         },
     },
     {
@@ -103,6 +104,8 @@ ns.RosterPages = {
         sections = {
             { row = 0, col = 0, cols = 4, label = 'MOVIE & SHINDEN' },
             { row = 0, col = 4, cols = 4, label = 'OTSUTSUKI' },
+            { row = 1, col = 0, cols = 1, label = 'NEW ERA' },
+            { row = 1, col = 4, cols = 2, label = 'OTSUTSUKI II' },
         },
     },
 }

@@ -8,6 +8,7 @@
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">11</p>
 			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
 		</data>
 		<frame>
 			<f>MokutonPillar_Move_01</f>
@@ -49,7 +50,7 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">1010</p>
+			<p type="attackValue">1650</p>
 			<p type="attackRangeX">16</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">0</p>

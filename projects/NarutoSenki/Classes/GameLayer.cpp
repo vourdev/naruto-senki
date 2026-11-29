@@ -920,10 +920,10 @@ void GameLayer::setCKRLose(bool isCRK2)
 		_hudLayer->setCKRLose(isCRK2);
 }
 
-void GameLayer::setReport(const string &slayer, const string &dead, uint32_t killNum, int multiKill, int killStreak)
+void GameLayer::setReport(const string &slayer, const string &dead, uint32_t killNum)
 {
 	if (_hudLayer)
-		_hudLayer->setReport(slayer, dead, killNum, multiKill, killStreak);
+		_hudLayer->setReport(slayer, dead, killNum);
 }
 
 void GameLayer::resetStatusBar()
@@ -1553,8 +1553,7 @@ void GameLayer::setOugis(CharacterBase *sender)
 		}
 
 		string ougisName = sender->getName();
-		if (sender->getName() == HeroEnum::Guy &&
-			(sender->_skillChangeBuffValue == 17 || sender->getState() == State::O2ATTACK))
+		if (sender->getName() == HeroEnum::Guy && sender->_skillChangeBuffValue == 17)
 		{
 			ougisName = "MG";
 		}
@@ -2221,7 +2220,7 @@ void GameLayer::notifyOnlineTransform(CharacterBase *unit, const string &targetH
 	online::OnlineService::get()->broadcastBattleEvent(ev);
 }
 
-void GameLayer::notifyOnlineKillReport(CharacterBase *slayer, CharacterBase *victim, int multiKill, int killStreak)
+void GameLayer::notifyOnlineKillReport(CharacterBase *slayer, CharacterBase *victim)
 {
 	if (!slayer || !victim || !isOnlineHost())
 		return;
@@ -2229,7 +2228,7 @@ void GameLayer::notifyOnlineKillReport(CharacterBase *slayer, CharacterBase *vic
 	ev.kind = static_cast<uint8_t>(online::BattleEventKind::KillReport);
 	ev.slotIndex = slayer->_onlineSlot;
 	ev.arg1 = victim->_onlineSlot;
-	ev.arg2 = static_cast<uint16_t>(((multiKill & 0xFF) << 8) | (killStreak & 0xFF));
+	ev.arg2 = static_cast<uint16_t>(slayer->getKillNum());
 	ev.flags = victim->isGuardian() ? 1 : 0;
 	ev.name = slayer->getName();
 	ev.extra = victim->getName();
@@ -2736,8 +2735,10 @@ void GameLayer::updateOnlineBattle(float dt)
 			}
 			else if (!isDead && hero->getState() == State::DEAD)
 			{
-				hero->setPosition(Vec2(hs.x, hs.y));
+				hero->cancelActionFinishCheck();
+				hero->stopAllActions();
 				hero->reborn(0.0f);
+				hero->setPosition(Vec2(hs.x, hs.y));
 			}
 
 			if (!isDead)
@@ -2982,9 +2983,7 @@ void GameLayer::updateOnlineBattle(float dt)
 		{
 			if (_hudLayer && !ev.name.empty() && !ev.extra.empty())
 			{
-				const int multiKill = (ev.arg2 >> 8) & 0xFF;
-				const int killStreak = ev.arg2 & 0xFF;
-				_hudLayer->setReport(ev.name, ev.extra, 0, multiKill, killStreak);
+				_hudLayer->setReport(ev.name, ev.extra, ev.arg2);
 			}
 		}
 		else if (kind == online::BattleEventKind::TowerDestroyed)

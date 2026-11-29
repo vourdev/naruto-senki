@@ -141,9 +141,9 @@ public abstract class Cocos2dxActivity extends Activity implements Cocos2dxHelpe
         // ...add to FrameLayout
         mFrameLayout.addView(this.mGLSurfaceView);
 
-        // Switch to supported OpenGL (ARGB888) mode on emulator
-        if (isAndroidEmulator())
-           this.mGLSurfaceView.setEGLConfigChooser(8 , 8, 8, 8, 16, 8);
+        // Request RGBA8888 + 16-bit depth + 8-bit stencil across all Android GPUs so
+        // CCClippingNode masks (portrait circles, HasSlain badges) work consistently on hardware.
+        this.mGLSurfaceView.setEGLConfigChooser(8, 8, 8, 8, 16, 8);
 
         this.mGLSurfaceView.setCocos2dxRenderer(new Cocos2dxRenderer());
         this.mGLSurfaceView.setCocos2dxEditText(edittext);

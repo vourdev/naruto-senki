@@ -57,8 +57,6 @@ namespace HeroEnum
 	mk_const(ImmortalSasuke);
 	mk_const(SasukeRinnegan);
 	mk_const(ShindenSasuke);
-	mk_const(NarutoHokage);
-	mk_const(NarutoBaryon);
 	mk_const(Isshiki);
 
 	mk_const(Shikamaru);
@@ -93,6 +91,7 @@ namespace HeroEnum
 	mk_const(JiraiyaSage);
 	mk_const(SasukeImmortal);
 	mk_const(MadaraUchiha);
+	mk_const(MadaraEMS);
 	mk_const(MadaraSixPaths);
 
 	// Custom Shinobi from NS PACK V2
@@ -100,6 +99,7 @@ namespace HeroEnum
 	mk_const(HanJinchuriki);
 	mk_const(Toneri);
 	mk_const(MinatoEdoKcm);
+	mk_const(RoshiEdo);
 
 	// v1.27 server characters
 	mk_const(Anko);
@@ -144,6 +144,15 @@ namespace HeroEnum
 	mk_const(Raido);
 	mk_const(Motoi);
 	mk_const(Ibiki);
+	mk_const(Yamato);
+	mk_const(Mangetsu);
+	mk_const(Hamura);
+	mk_const(Momoshiki);
+	mk_const(MomoshikiImmortal);
+	mk_const(NarutoHokage);
+	mk_const(NarutoBaryon);
+	mk_const(Boruto);
+	mk_const(KillerBee);
 
 	// v1.27 official batch characters
 	mk_const(Danzo);

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <unit>
-
 	<action name="Idle">
 		<data>
 			<p type="attackType">Hidan</p>
@@ -16,7 +15,6 @@
 			<f>Hidan_Idle_004</f>
 		</frame>
 	</action>
-
 	<action name="Walk">
 		<frame>
 			<f>Hidan_Walk_01</f>
@@ -27,22 +25,18 @@
 			<f>Hidan_Walk_06</f>
 		</frame>
 	</action>
-
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
 			<f>Hidan_Hurt_01</f>
 			<f>Hidan_Hurt_02</f>
-			<!---->
 		</frame>
 	</action>
-
 	<action name="AirHurt">
 		<frame>
 			<f>Hidan_AirHurt_001</f>
 		</frame>
 	</action>
-
 	<action name="KnockDown">
 		<frame>
 			<f>Hidan_KnockDown_001</f>
@@ -54,7 +48,6 @@
 			<f>Hidan_KnockDown_005</f>
 		</frame>
 	</action>
-
 	<action name="Float">
 		<frame>
 			<f>Hidan_Float_001</f>
@@ -64,7 +57,6 @@
 			<f>Hidan_Float_003</f>
 		</frame>
 	</action>
-
 	<action name="Dead">
 		<frame>
 			<f>Hidan_KnockDown_001</f>
@@ -72,7 +64,6 @@
 			<e type="setSound">Audio/Hidan/Hidan_dead.ogg</e>
 		</frame>
 	</action>
-
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
@@ -107,7 +98,6 @@
 			<e type="setDelay">10</e>
 		</frame>
 	</action>
-
 	<action name="skill01">
 		<data>
 			<p type="attackType">Summon</p>
@@ -137,7 +127,7 @@
 	<action name="skill02">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">1460</p>
+			<p type="attackValue">182</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">15</p>
@@ -149,9 +139,49 @@
 			<f>Hidan_Skill02_002</f>
 			<f>Hidan_Skill02_003</f>
 			<f>Hidan_Skill02_004</f>
+			<f>Hidan_Skill02_005</f>
+			<f>Hidan_Skill02_006</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setDSound">Audio/Effect/blade_damage2.ogg</e>
-			<f>Hidan_Skill02_005</f>
+			<f>Hidan_Skill02_007</f>
+			<f>Hidan_Skill02_008</f>
+			<f>Hidan_Skill02_009</f>
+			<f>Hidan_Skill02_010</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDSound">Audio/Effect/blade_damage2.ogg</e>
+			<f>Hidan_Skill02_011</f>
+			<f>Hidan_Skill02_012</f>
+			<f>Hidan_Skill02_013</f>
+			<f>Hidan_Skill02_014</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDSound">Audio/Effect/blade_damage2.ogg</e>
+			<f>Hidan_Skill02_015</f>
+			<f>Hidan_Skill02_016</f>
+			<f>Hidan_Skill02_017</f>
+			<f>Hidan_Skill02_018</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDSound">Audio/Effect/blade_damage2.ogg</e>
+			<f>Hidan_Skill02_019</f>
+			<f>Hidan_Skill02_020</f>
+			<f>Hidan_Skill02_021</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setDSound">Audio/Effect/blade_damage2.ogg</e>
+			<f>Hidan_Skill02_022</f>
+			<f>Hidan_Skill02_023</f>
+			<f>Hidan_Skill02_024</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setDSound">Audio/Effect/blade_damage2.ogg</e>
+			<f>Hidan_Skill02_025</f>
+			<f>Hidan_Skill02_026</f>
+			<f>Hidan_Skill02_027</f>
+			<f>Hidan_Skill02_028</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setDSound">Audio/Effect/blade_damage2.ogg</e>
+			<f>Hidan_Skill02_029</f>
+			<f>Hidan_Skill02_030</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDSound">Audio/Effect/blade_damage2.ogg</e>
+			<f>Hidan_Skill02_031</f>
 		</frame>
 	</action>
 	<action name="skill03">
@@ -166,26 +196,41 @@
 		<frame>
 			<e type="setSound">Audio/Hidan/Hidan_skill3.ogg</e>
 			<f>Hidan_Skill03_001</f>
-			<e type="setAttackBox">s_hit</e>
-			<e type="setDSound">Audio/Effect/blade_damage.ogg</e>
 			<f>Hidan_Skill03_002</f>
 			<f>Hidan_Skill03_003</f>
 			<e type="setAttackBox">s_hit</e>
+			<e type="setDSound">Audio/Effect/blade_damage.ogg</e>
 			<f>Hidan_Skill03_004</f>
-			<f>Hidan_Skill03_001</f>
+			<f>Hidan_Skill03_005</f>
+			<f>Hidan_Skill03_006</f>
+			<f>Hidan_Skill03_007</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Hidan_Skill03_008</f>
+			<f>Hidan_Skill03_009</f>
+			<f>Hidan_Skill03_010</f>
+			<f>Hidan_Skill03_011</f>
 			<e type="setAttackBox">s_hit</e>
 			<e type="setDSound">Audio/Effect/blade_damage.ogg</e>
-			<f>Hidan_Skill03_002</f>
-			<f>Hidan_Skill03_003</f>
+			<f>Hidan_Skill03_012</f>
+			<f>Hidan_Skill03_013</f>
+			<f>Hidan_Skill03_014</f>
+			<f>Hidan_Skill03_015</f>
 			<e type="setAttackBox">s_hit</e>
-			<f>Hidan_Skill03_004</f>
-			<f>Hidan_Skill03_001</f>
+			<f>Hidan_Skill03_016</f>
+			<f>Hidan_Skill03_017</f>
+			<f>Hidan_Skill03_018</f>
+			<f>Hidan_Skill03_019</f>
 			<e type="setAttackBox">s_hit</e>
 			<e type="setDSound">Audio/Effect/blade_damage.ogg</e>
-			<f>Hidan_Skill03_002</f>
-			<f>Hidan_Skill03_003</f>
+			<f>Hidan_Skill03_020</f>
+			<f>Hidan_Skill03_021</f>
+			<f>Hidan_Skill03_022</f>
+			<f>Hidan_Skill03_023</f>
 			<e type="setAttackBox">s_hit</e>
-			<f>Hidan_Skill03_004</f>
+			<f>Hidan_Skill03_024</f>
+			<f>Hidan_Skill03_025</f>
+			<f>Hidan_Skill03_026</f>
+			<f>Hidan_Skill03_027</f>
 		</frame>
 	</action>
 	<action name="skill04">
@@ -251,15 +296,14 @@
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
-
 	<action name="skill06">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill07">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill08">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill09">
 		<data>
@@ -309,7 +353,6 @@
 			<e type="setShadow">10</e>
 			<f>Hidan_Run_06</f>
 		</frame>
-
 	</action>
 	<action name="skill12">
 		<data>
@@ -326,7 +369,6 @@
 			<f>Hidan_Skill12_004</f>
 			<f>Hidan_Skill12_005</f>
 			<f>Hidan_Skill12_006</f>
-			<e type="setCommand">setCounter</e>
 		</frame>
 	</action>
 </unit>

@@ -9,13 +9,13 @@
             <p type="cd">224</p>
         </data>
         <frame>
-            <f>IzuGen_001</f>
+            <f>Izuna_Yroxhi_030</f>
             <e type="setDelay">-2</e>
         </frame>
     </action>
     <action name="Walk">
         <frame>
-            <f>IzuGen_001</f>
+            <f>Izuna_Yroxhi_030</f>
             <e type="setDelay">-2</e>
         </frame>
     </action>
@@ -33,7 +33,7 @@
     </action>
     <action name="Dead">
         <frame>
-            <f>IzuGen_001</f>
+            <f>Izuna_Yroxhi_030</f>
             <e type="setDelay">-2</e>
         </frame>
     </action>
@@ -49,19 +49,15 @@
             <f>Izuna_Yroxhi_030</f>
             <e type="setDelay">-2.5</e>
             <e type="setAttackBox">a_hit</e>
-            <e type="setSkillEffect">bscreen</e>
             <f>Izuna_Yroxhi_031</f>
             <e type="setDelay">-2.5</e>
             <e type="setAttackBox">a_hit</e>
-            <e type="setSkillEffect">wscreen</e>
             <f>Izuna_Yroxhi_032</f>
             <e type="setDelay">-2.5</e>
             <e type="setAttackBox">a_hit</e>
-            <e type="setSkillEffect">bscreen</e>
             <f>Izuna_Yroxhi_033</f>
             <e type="setDelay">-2.5</e>
             <e type="setAttackBox">a_hit</e>
-            <e type="setSkillEffect">wscreen</e>
             <f>Izuna_Yroxhi_034</f>
             <e type="setDelay">-2.5</e>
             <e type="setAttackBox">a_hit</e>

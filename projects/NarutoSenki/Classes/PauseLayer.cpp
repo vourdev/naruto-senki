@@ -3,6 +3,7 @@
 #include "UI/NswosOptions.hpp"
 #include "GameLayer.h"
 #include "HudLayer.h"
+#include "ActionButton.h"
 #include "GameMode/Impl/Training.hpp"
 #include "GameMode/GameModeImpl.h"
 #include <vector>
@@ -384,31 +385,81 @@ void PauseLayer::onCustomHud(Ref *sender)
 	hudHandlePos.clear();
 	hudHandleScale.clear();
 	hudSelectedIdx = -1;
+	auto makeScaledHandle = [](const CCSize &designSize, Sprite *child) -> Node * {
+		Node *holder = Node::create();
+		holder->setContentSize(designSize);
+		holder->setAnchorPoint(Vec2(0, 0));
+		if (child)
+		{
+			const CCSize csz = child->getContentSize();
+			if (csz.width > 0.0f && csz.height > 0.0f)
+			{
+				child->setScaleX(designSize.width / csz.width);
+				child->setScaleY(designSize.height / csz.height);
+			}
+			child->setAnchorPoint(Vec2(0.5f, 0.5f));
+			child->setPosition(Vec2(designSize.width * 0.5f, designSize.height * 0.5f));
+			holder->addChild(child);
+		}
+		return holder;
+	};
+
 	for (int i = 0; i < kHudItemCount; ++i)
 	{
-		Sprite *handleSpr = nullptr;
+		Node *handleSpr = nullptr;
 		if (i == 0)
 		{
-			handleSpr = Sprite::createWithSpriteFrameName("JoyStickBg.png");
-			auto knob = Sprite::createWithSpriteFrameName("JoyStick.png");
-			if (handleSpr && knob)
+			auto bgFrame = getSpriteFrame("nswos_JoyStickBg.png");
+			if (!bgFrame) bgFrame = getSpriteFrame("JoyStickBg.png");
+			auto knobFrame = getSpriteFrame("nswos_JoyStick.png");
+			if (!knobFrame) knobFrame = getSpriteFrame("JoyStick.png");
+			auto joyBg = bgFrame ? Sprite::createWithSpriteFrame(bgFrame) : nullptr;
+			auto knob = knobFrame ? Sprite::createWithSpriteFrame(knobFrame) : nullptr;
+			const CCSize joyBgDesign(80.0f, 80.0f);
+			if (joyBg)
 			{
-				knob->setAnchorPoint(Vec2(0, 0));
-				knob->setPosition(Vec2(handleSpr->getContentSize().width / 2 - knob->getContentSize().width / 2,
-									   handleSpr->getContentSize().height / 2 - knob->getContentSize().height / 2));
-				handleSpr->addChild(knob, 1);
+				handleSpr = makeScaledHandle(joyBgDesign, joyBg);
+				if (knob)
+				{
+					const CCSize ksz = knob->getContentSize();
+					if (ksz.width > 52.0f || ksz.height > 52.0f)
+					{
+						knob->setScaleX(50.0f / ksz.width);
+						knob->setScaleY(50.0f / ksz.height);
+					}
+					knob->setAnchorPoint(Vec2(0.5f, 0.5f));
+					knob->setPosition(Vec2(joyBgDesign.width * 0.5f, joyBgDesign.height * 0.5f));
+					handleSpr->addChild(knob, 1);
+				}
+			}
+		}
+		else if (auto ab = dynamic_cast<ActionButton *>(targets[i]))
+		{
+			if (auto frame = ab->displayIconFrame())
+			{
+				handleSpr = makeScaledHandle(ab->getContentSize(), Sprite::createWithSpriteFrame(frame));
 			}
 		}
 		else if (targets[i])
 		{
-			auto ab = dynamic_cast<Sprite *>(targets[i]);
-			if (ab && ab->displayFrame())
-				handleSpr = Sprite::createWithSpriteFrame(ab->displayFrame());
+			auto sp = dynamic_cast<Sprite *>(targets[i]);
+			if (sp && sp->displayFrame())
+				handleSpr = Sprite::createWithSpriteFrame(sp->displayFrame());
 		}
 		if (!handleSpr)
-			handleSpr = Sprite::createWithSpriteFrameName(fallbackFrames[i]);
+		{
+			if (auto fbFrame = getSpriteFrame(fallbackFrames[i]))
+			{
+				const CCSize fbSz = fbFrame->getOriginalSize();
+				const CCSize defSz = (i == 1) ? CCSize(55.0f, 55.0f) : CCSize(44.0f, 44.0f);
+				if (fbSz.width > defSz.width + 1.0f || fbSz.height > defSz.height + 1.0f)
+					handleSpr = makeScaledHandle(defSz, Sprite::createWithSpriteFrame(fbFrame));
+				else
+					handleSpr = Sprite::createWithSpriteFrame(fbFrame);
+			}
+		}
 		if (!handleSpr)
-			handleSpr = Sprite::create();
+			handleSpr = Node::create();
 
 		float sc = targets[i] ? targets[i]->getScale() : editScale;
 		if (sc < kHudMinScale || sc > kHudMaxScale)

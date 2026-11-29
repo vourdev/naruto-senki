@@ -8,6 +8,7 @@
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">11</p>
 			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
 		</data>
 		<frame>
 			<f>TujiEX_Move_01</f>

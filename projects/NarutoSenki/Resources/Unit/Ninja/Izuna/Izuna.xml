@@ -459,7 +459,6 @@
             <e type="setSound">Audio/Izuna/S5_SFX_1.ogg</e>
             <f>Izuna_Skill03_001</f>
             <e type="setDelay">-1.5</e>
-            <e type="setZoomOut">10</e>
             <e type="setRandomSound">Audio/Izuna/Izuna_Skill5.ogg,Audio/Izuna/Izuna_Skill5B.ogg</e>
             <f>Izuna_Skill03_002</f>
             <e type="setDelay">-2.5</e>
@@ -541,7 +540,6 @@
             <f>Izuna_Yroxhi_029</f>
             <e type="setDelay">-2.5</e>
             <e type="setSound">Audio/Izuna/S5_SFX_3.ogg</e>
-            <e type="setSkillEffect">wscreen</e>
             <f>Izuna_Skill03_001</f>
             <e type="setMon">Shexxxgh</e>
             <e type="setAttackBox">b_hit</e>
@@ -554,7 +552,6 @@
             <e type="setAttackBox">a_hit</e>
             <f>Izuna_Idle_008</f>
             <e type="setAttackBox">a_hit</e>
-            <e type="setZoomIn">10</e>
             <e type="setCommand">reInvincible</e>
         </frame>
     </action>

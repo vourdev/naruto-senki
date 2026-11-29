@@ -560,14 +560,16 @@ class Importer:
                 written.append(dst)
             log(f"{u.name}: {len(root)} actions, {len(needed)} frames -> {len(written) // 2} sheet(s)")
 
-            # intro / ougi clips named after the source slot
+            # intro / ougi clips named after the source slot (either in Intro/Ougis subdirs or pack root)
             for group, pattern in (("Intro", "{}.ogg"), ("Ougis", "{}_ougis.ogg")):
-                for cand in self.src.rglob(pattern.format(u.stem).replace(".ogg", ".*")):
-                    if cand.parent.name == group and cand.suffix.lower() in AUDIO_EXT:
-                        dst = self.res / "Audio" / group / pattern.format(u.name)
-                        tx.touch(dst)
-                        to_ogg(cand, dst)
-                        list_entries.append((group, f"Audio/{group}/{dst.name}"))
+                cands = [c for c in self.src.rglob(pattern.format(u.stem).replace(".ogg", ".*"))
+                         if c.suffix.lower() in AUDIO_EXT and (c.parent.name == group or c.parent == self.src)]
+                cands.sort(key=lambda c: 0 if c.parent.name == group else 1)
+                if cands:
+                    dst = self.res / "Audio" / group / pattern.format(u.name)
+                    tx.touch(dst)
+                    to_ogg(cands[0], dst)
+                    list_entries.append((group, f"Audio/{group}/{dst.name}"))
         self._register_audio(tx, list_entries)
 
     # -- slots / grafts / stats
@@ -830,18 +832,25 @@ class Importer:
 
     def _find_pack_audio(self, rel: str) -> Path | None:
         target = Path(rel)
-        idx = {}
-        for p in self.src.rglob("*"):
-            if p.is_file() and p.suffix.lower() in AUDIO_EXT:
-                try:
-                    r = p.relative_to(self.src)
-                except ValueError:
-                    continue
-                parts = r.parts
-                if "Audio" in parts:
-                    r = Path(*parts[parts.index("Audio"):])
-                idx[str(r).lower()] = p
-                idx[str(r.with_suffix("")).lower()] = p
+        idx = getattr(self, "_pack_audio_idx", None)
+        if idx is None:
+            idx = {}
+            for p in self.src.rglob("*"):
+                if p.is_file() and p.suffix.lower() in AUDIO_EXT:
+                    try:
+                        r = p.relative_to(self.src)
+                    except ValueError:
+                        continue
+                    parts = r.parts
+                    if "Audio" in parts:
+                        r = Path(*parts[parts.index("Audio"):])
+                    else:
+                        a = Path("Audio") / r
+                        idx.setdefault(str(a).lower(), p)
+                        idx.setdefault(str(a.with_suffix("")).lower(), p)
+                    idx[str(r).lower()] = p
+                    idx[str(r.with_suffix("")).lower()] = p
+            self._pack_audio_idx = idx
         return idx.get(str(target).lower()) or idx.get(str(target.with_suffix("")).lower())
 
     def _register_audio(self, tx, entries):

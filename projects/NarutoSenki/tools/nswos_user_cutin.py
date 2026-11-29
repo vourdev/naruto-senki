@@ -20,16 +20,16 @@ TOOLS_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = TOOLS_DIR.parent
 OUT = PROJECT_ROOT / "Resources" / "OugisNSWOS"
 USER_HEROES = PROJECT_ROOT.parent.parent.parent / "raw_assets" / "branding" / "heroes"
-SIZE = (467, 360)
-EYES = (268.0, 128.0)   # eye centre in the official NSWOS CutIns
-SCALE = 1.62             # CutIn px per avatar px (official face width ~75 px)
+SIZE = (934, 720)
+EYES = (536.0, 256.0)   # eye centre in the official NSWOS CutIns (2x HD)
+SCALE = 3.24             # CutIn px per avatar px (2x HD)
 
 
 def silhouette() -> Image.Image:
-    """Diagonal left edge from (25, 62) to (205, 360), everything right of it, soft edge."""
+    """Diagonal left edge from (50, 124) to (410, 720), everything right of it, soft edge."""
     m = Image.new("L", SIZE, 0)
-    ImageDraw.Draw(m).polygon([(25, 0), (467, 0), (467, 360), (205, 360), (25, 62)], fill=255)
-    return m.filter(ImageFilter.GaussianBlur(1.2))
+    ImageDraw.Draw(m).polygon([(50, 0), (934, 0), (934, 720), (410, 720), (50, 124)], fill=255)
+    return m.filter(ImageFilter.GaussianBlur(2.4))
 
 
 def render_portrait(art: Image.Image, ex: float, ey: float, s: float, scale_mult: float = 1.0) -> Image.Image:
@@ -61,11 +61,15 @@ def render_portrait(art: Image.Image, ex: float, ey: float, s: float, scale_mult
     return layer
 
 
-def build(hero: str, scale_mult: float = 1.0) -> Path:
+DEFAULT_SCALE_MULT = {"MG": 1.12}
+
+
+def build(hero: str, scale_mult: float | None = None) -> Path:
     faces = json.loads((TOOLS_DIR / "user_hero_faces.json").read_text(encoding="utf-8"))
     ex, ey, s = faces[hero][:3]
     art = Image.open(USER_HEROES / f"{hero}.png")
-    layer = render_portrait(art, ex, ey, s, scale_mult=scale_mult)
+    sm = DEFAULT_SCALE_MULT.get(hero, 1.0) if scale_mult is None else scale_mult
+    layer = render_portrait(art, ex, ey, s, scale_mult=sm)
     dst = OUT / f"{hero}_CutIn.png"
     layer.save(dst, optimize=True)
     return dst

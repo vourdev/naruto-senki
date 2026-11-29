@@ -24,7 +24,6 @@ OugisCutInTemplate *OugisCutInTemplate::create(const std::string &heroName, Grou
 std::string OugisCutInTemplate::resolveNswosAlias(const std::string &heroName)
 {
 	static const std::unordered_map<std::string, const char *> kAliases = {
-		{"Fu", "Fuu"},
 		{"YugitoEdo", "Yugito"},
 		{"HanJinchuriki", "Han"},
 		{"NarutoSage", "SageNaruto"},
@@ -84,7 +83,7 @@ SpriteFrame *OugisCutInTemplate::resolveFallbackFrame(const std::string &heroNam
 {
 	isHalfPortrait = false;
 	const std::string base = CharacterDisplayMeta::resolveCanonicalBase(heroName);
-	const std::string candidates[] = {heroName, base, "Naruto"};
+	const std::string candidates[] = {heroName, base};
 
 	auto tryHalf = [](const std::string &id) -> SpriteFrame * {
 		if (id.empty())
@@ -118,18 +117,23 @@ SpriteFrame *OugisCutInTemplate::resolveFallbackFrame(const std::string &heroNam
 
 	for (const auto &cand : candidates)
 	{
+		if (auto frame = tryCutIn(cand))
+			return frame;
+	}
+	for (const auto &cand : candidates)
+	{
 		if (auto frame = tryHalf(cand))
 		{
 			isHalfPortrait = true;
 			return frame;
 		}
 	}
-	for (const auto &cand : candidates)
+	if (auto frame = tryHalf("Naruto"))
 	{
-		if (auto frame = tryCutIn(cand))
-			return frame;
+		isHalfPortrait = true;
+		return frame;
 	}
-	return nullptr;
+	return tryCutIn("Naruto");
 }
 
 bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterGroup, bool isAllySide)
@@ -147,6 +151,18 @@ bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterG
 	const float panelScale = winSize.height / kPanelHeight;
 	panel->setScale(panelScale);
 
+	auto fitPanelLayer = [](Sprite *sp) {
+		if (!sp)
+			return;
+		const CCSize sz = sp->getContentSize();
+		if (sz.width > 0.0f && sz.height > 0.0f &&
+			(std::abs(sz.width - kPanelWidth) > 0.5f || std::abs(sz.height - kPanelHeight) > 0.5f))
+		{
+			sp->setScaleX(kPanelWidth / sz.width);
+			sp->setScaleY(kPanelHeight / sz.height);
+		}
+	};
+
 	// 1. Diagonal energy backdrop (blue for ally, red for enemy)
 	const char *bgFrameName = isAllySide ? "nswos_ult_CutBg.png" : "nswos_ult_CutBg2.png";
 	if (auto bgFrame = getSpriteFrame(bgFrameName))
@@ -155,6 +171,7 @@ bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterG
 		cutBg->setAnchorPoint(Vec2(0.0f, 0.0f));
 		cutBg->setPosition(Vec2(0.0f, 0.0f));
 		cutBg->setFlipX(flipX);
+		fitPanelLayer(cutBg);
 		panel->addChild(cutBg, 0);
 	}
 
@@ -171,6 +188,7 @@ bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterG
 		cutLine->setAnchorPoint(Vec2(0.0f, 0.0f));
 		cutLine->setPosition(Vec2(0.0f, 0.0f));
 		cutLine->setFlipX(flipX);
+		fitPanelLayer(cutLine);
 		auto anim = Animation::createWithSpriteFrames(lineFrames, 0.045f);
 		cutLine->runAction(RepeatForever::create(Animate::create(anim)));
 		panel->addChild(cutLine, 1);
@@ -184,6 +202,7 @@ bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterG
 		frameAccent->setAnchorPoint(Vec2(0.0f, 0.0f));
 		frameAccent->setPosition(Vec2(0.0f, 0.0f));
 		frameAccent->setFlipX(flipX);
+		fitPanelLayer(frameAccent);
 		panel->addChild(frameAccent, 2);
 	}
 	if (auto edgeFrame = getSpriteFrame("nswos_ult_frame_3.png"))
@@ -192,6 +211,7 @@ bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterG
 		frameEdge->setAnchorPoint(Vec2(0.0f, 0.0f));
 		frameEdge->setPosition(Vec2(0.0f, 0.0f));
 		frameEdge->setFlipX(flipX);
+		fitPanelLayer(frameEdge);
 		panel->addChild(frameEdge, 3);
 	}
 
@@ -202,6 +222,7 @@ bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterG
 		cutIn->setAnchorPoint(Vec2(0.0f, 0.0f));
 		cutIn->setPosition(Vec2(0.0f, 0.0f));
 		cutIn->setFlipX(flipX);
+		fitPanelLayer(cutIn);
 		panel->addChild(cutIn, 4);
 	}
 	else

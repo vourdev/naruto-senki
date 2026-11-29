@@ -43,7 +43,6 @@
 
 	<action name="Dead">
 		<frame>
-			<f>Sabaku_Move_03</f>
 		</frame>
 	</action>
 

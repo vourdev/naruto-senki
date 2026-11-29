@@ -10,19 +10,19 @@
 			<p type="behaviour">Effect</p>
 		</data>
 		<frame>
-			<f>NarutoHokage_BaryonNaruto_Idle_01</f>
-			<f>NarutoHokage_BaryonNaruto_Idle_02</f>
-			<f>NarutoHokage_BaryonNaruto_Idle_03</f>
+			<f>NarutoHokage_Idle_01</f>
+			<f>NarutoHokage_Idle_02</f>
+			<f>NarutoHokage_Idle_03</f>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
-			<f>NarutoHokage_BaryonNaruto_Walk_01</f>
-			<f>NarutoHokage_BaryonNaruto_Walk_02</f>
-			<f>NarutoHokage_BaryonNaruto_Walk_03</f>
-			<f>NarutoHokage_BaryonNaruto_Walk_04</f>
-			<f>NarutoHokage_BaryonNaruto_Walk_05</f>
-			<f>NarutoHokage_BaryonNaruto_Walk_06</f>
+			<f>NarutoHokage_Walk_01</f>
+			<f>NarutoHokage_Walk_02</f>
+			<f>NarutoHokage_Walk_03</f>
+			<f>NarutoHokage_Walk_04</f>
+			<f>NarutoHokage_Walk_05</f>
+			<f>NarutoHokage_Walk_06</f>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -49,40 +49,40 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">50</p>
+			<p type="attackValue">31</p>
 			<p type="attackRangeX">128</p>
 			<p type="attackRangeY">64</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>NarutoHokage_BaryonNaruto_Skill01_01</f>
+			<f>NarutoHokage_Skill01_01</f>
 			<e type="setMove">-1</e>
-			<f>NarutoHokage_BaryonNaruto_Skill01_02</f>
+			<f>NarutoHokage_Skill01_02</f>
 			<e type="setSound">Audio/NarutoHokage/1.ogg</e>
-			<f>NarutoHokage_BaryonNaruto_Skill01_03</f>
+			<f>NarutoHokage_Skill01_03</f>
 			<e type="setMove">10</e>
 			<e type="setAttackBox">o2_hit</e>
-			<f>NarutoHokage_BaryonNaruto_Skill01_04</f>
+			<f>NarutoHokage_Skill01_04</f>
 			<e type="setMove">15</e>
 			<e type="setAttackBox">o_hit</e>
-			<f>NarutoHokage_BaryonNaruto_Skill01_05</f>
+			<f>NarutoHokage_Skill01_05</f>
 			<e type="setMove">10</e>
 			<e type="setAttackBox">o_hit</e>
-			<f>NarutoHokage_BaryonNaruto_Skill01_06</f>
+			<f>NarutoHokage_Skill01_06</f>
 			<e type="setMove">10</e>
 			<e type="setAttackBox">o_hit</e>
-			<f>NarutoHokage_BaryonNaruto_Skill01_07</f>
+			<f>NarutoHokage_Skill01_07</f>
 			<e type="setMove">10</e>
 			<e type="setAttackBox">f_hit</e>
-			<f>NarutoHokage_BaryonNaruto_Skill01_08</f>
+			<f>NarutoHokage_Skill01_08</f>
 			<e type="setMove">-1</e>
-			<f>NarutoHokage_BaryonNaruto_Skill01_09</f>
+			<f>NarutoHokage_Skill01_09</f>
 			<e type="setMove">-1</e>
-			<f>NarutoHokage_BaryonNaruto_Skill01_10</f>
+			<f>NarutoHokage_Skill01_10</f>
 			<e type="setSound">Audio/NarutoHokage/1_1.ogg</e>
-			<f>NarutoHokage_BaryonNaruto_Skill01_11</f>
+			<f>NarutoHokage_Skill01_11</f>
 			<e type="setMove">-1</e>
-			<f>NarutoHokage_BaryonNaruto_Skill01_12</f>
+			<f>NarutoHokage_Skill01_12</f>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

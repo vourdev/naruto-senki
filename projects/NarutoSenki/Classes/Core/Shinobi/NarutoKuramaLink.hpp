@@ -37,6 +37,13 @@ public:
 		GenericShinobi::dead();
 	}
 
+	float getAttackExtentHalfWidth() override
+	{
+		if (getName() == HeroEnum::NarutoRikudou && _state == State::O2ATTACK)
+			return 145.0f;
+		return GenericShinobi::getAttackExtentHalfWidth();
+	}
+
 	bool canCancelNAttackOnRelease() const override
 	{
 		return !_inRikudouHold;

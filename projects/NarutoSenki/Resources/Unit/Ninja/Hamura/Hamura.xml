@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Hamura</p>
+			<p type="attackValue">6500</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">74</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Hamura_Idle_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Hamura_Walk_01</f>
+			<f>Hamura_Walk_02</f>
+			<f>Hamura_Walk_03</f>
+			<f>Hamura_Walk_04</f>
+			<f>Hamura_Walk_05</f>
+			<f>Hamura_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Hamura_Hurt_01</f>
+			<f>Hamura_Hurt_02</f>
+			<e type="setSound">Audio/Hamura/tsunade_hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Hamura_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Hamura_KnockDown_01</f>
+			<e type="setDelay">60</e>
+			<f>Hamura_KnockDown_02</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Hamura_Float_01</f>
+			<f>Hamura_Float_02</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Hamura_KnockDown_01</f>
+			<e type="setSound">Audio/Hamura/tsunade_dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">90</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Hamura_NAttack_01</f>
+			<f>Hamura_NAttack_02</f>
+			<e type="setSound">Audio/Hamura/combo1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setMove">8</e>
+			<f>Hamura_NAttack_03</f>
+			<f>Hamura_NAttack_04</f>
+			<e type="setSound">Audio/Hamura/tsunade_combo.ogg</e>
+			<e type="setSound">Audio/Hamura/combo2.ogg</e>
+			<f>Hamura_NAttack_05</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Hamura_NAttack_06</f>
+			<f>Hamura_NAttack_07</f>
+			<f>Hamura_NAttack_08</f>
+			<f>Hamura_NAttack_09</f>
+			<f>Hamura_NAttack_10</f>
+			<f>Hamura_NAttack_11</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">433</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">8</p>
+		</data>
+		<frame>
+			<f>Hamura_Skill01_01</f>
+			<e type="setSound">Audio/Hamura/tsunade_skill1.ogg</e>
+			<f>Hamura_Skill01_02</f>
+			<f>Hamura_Skill01_03</f>
+			<f>Hamura_Skill01_04</f>
+			<f>Hamura_Skill01_05</f>
+			<e type="setSound">Audio/Hamura/ssah.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Hamura_Skill01_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hamura_Skill01_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hamura_Skill01_08</f>
+			<f>Hamura_Skill01_09</f>
+			<f>Hamura_Skill01_10</f>
+			<f>Hamura_Skill01_11</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">750</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>Hamura_Skill02_01</f>
+			<e type="setSound">Audio/Hamura/tsunade_skill2.ogg</e>
+			<f>Hamura_Skill02_02</f>
+			<f>Hamura_Skill02_03</f>
+			<e type="setSound">Audio/Hamura/gudouexp.ogg</e>
+			<f>Hamura_Skill02_04</f>
+			<f>Hamura_Skill02_05</f>
+			<f>Hamura_Skill02_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hamura_Skill02_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hamura_Skill02_08</f>
+			<f>Hamura_Skill02_09</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">330</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">5</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Hamura/tsunade_skill3.ogg</e>
+			<f>Hamura_Skill03_01</f>
+			<f>Hamura_Skill03_02</f>
+			<e type="setSound">Audio/Hamura/one.ogg</e>
+			<f>Hamura_Skill03_03</f>
+			<f>Hamura_Skill03_04</f>
+			<f>Hamura_Skill03_05</f>
+			<f>Hamura_Skill03_06</f>
+			<f>Hamura_Skill03_07</f>
+			<f>Hamura_Skill03_08</f>
+			<f>Hamura_Skill03_09</f>
+			<f>Hamura_Skill03_10</f>
+			<f>Hamura_Skill03_11</f>
+			<f>Hamura_Skill03_12</f>
+			<e type="setSound">Audio/Hamura/two.ogg</e>
+			<e type="setBullet">HamuraOneForAll</e>
+			<f>Hamura_Skill03_13</f>
+			<e type="setBullet">HamuraOneForAll</e>
+			<f>Hamura_Skill03_14</f>
+			<e type="setBullet">HamuraOneForAll</e>
+			<f>Hamura_Skill03_15</f>
+			<e type="setBullet">HamuraOneForAll</e>
+			<f>Hamura_Skill03_16</f>
+			<e type="setBullet">HamuraOneForAll</e>
+			<f>Hamura_Skill03_17</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">680</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Hamura/tsunade_skill4.ogg</e>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Hamura_Skill04_01</f>
+			<f>Hamura_Skill04_02</f>
+			<f>Hamura_Skill04_03</f>
+			<e type="setSound">Audio/Hamura/laser.ogg</e>
+			<f>Hamura_Skill04_04</f>
+			<f>Hamura_Skill04_05</f>
+			<f>Hamura_Skill04_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hamura_Skill04_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hamura_Skill04_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hamura_Skill04_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hamura_Skill04_10</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hamura_Skill04_11</f>
+			<f>Hamura_Skill04_12</f>
+			<f>Hamura_Skill04_13</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">550</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">15</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setSound">Audio/Hamura/theme.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<f>Hamura_Skill05_01</f>
+			<e type="setSound">Audio/Tsunade/Tsunade_skill5.ogg</e>
+			<f>Hamura_Skill05_02</f>
+			<e type="setSound">Audio/Hamura/transform.ogg</e>
+			<f>Hamura_Skill05_03</f>
+			<f>Hamura_Skill05_04</f>
+			<f>Hamura_Skill05_05</f>
+			<f>Hamura_Skill05_06</f>
+			<f>Hamura_Skill05_07</f>
+			<f>Hamura_Skill05_08</f>
+			<f>Hamura_Skill05_09</f>
+			<e type="setOugis">10</e>
+			<f>Hamura_Skill05_10</f>
+			<e type="setBuff">20</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Hamura_Skill10_01</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>Hamura_Skill11_01</f>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">290</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Hamura_Skill12_01</f>
+			<f>Hamura_Skill12_02</f>
+			<e type="setSound">Audio/Hamura/sing1.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Hamura_Skill12_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hamura_Skill12_04</f>
+			<f>Hamura_Skill12_05</f>
+			<e type="setSound">Audio/Hamura/sing2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Hamura_Skill12_06</f>
+			<f>Hamura_Skill12_07</f>
+			<f>Hamura_Skill12_08</f>
+			<f>Hamura_Skill12_09</f>
+		</frame>
+	</action>
+</unit>

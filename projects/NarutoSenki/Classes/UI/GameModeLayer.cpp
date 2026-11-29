@@ -29,7 +29,8 @@ const ModeCard kCards[] = {
 	{GameMode::Musou, "mode/card_musou"},
 };
 constexpr int kColumns = 4;
-constexpr float kCardAspect = 328.0f / 496.0f;
+constexpr float kRefCardHeight = 496.0f;
+constexpr float kCardAspect = 328.0f / kRefCardHeight;
 } // namespace
 
 bool GameModeLayer::init()
@@ -52,6 +53,8 @@ bool GameModeLayer::init()
 	const float pitch = 143.6f, cardH0 = 194.0f;
 	const float k = MIN(1.0f, (w - 80) / (3 * pitch + cardH0 * kCardAspect));
 	const float cardH = cardH0 * k;
+	_cardHeight = cardH;
+	cardScale = cardH / kRefCardHeight;
 	const float cy = h / 2 - 2;
 
 	_pages = Node::create();
@@ -63,8 +66,7 @@ bool GameModeLayer::init()
 		auto btn = ModeMenuButton::create(nswos::path(card.image));
 		btn->mode = card.mode;
 		btn->setDelegate(this);
-		cardScale = cardH / btn->getContentSize().height;
-		btn->setScale(cardScale);
+		btn->setScale(cardScaleFor(btn));
 		const int page = index / 4, slot = index % 4;
 		btn->setPosition(Vec2(page * w + w / 2 + (slot - 1.5f) * pitch * k, cy));
 		btn->setOpacity(0);
@@ -199,6 +201,12 @@ void GameModeLayer::onNextPage(Ref *sender)
 	showPage(_page + 1);
 }
 
+float GameModeLayer::cardScaleFor(const Node *btn) const
+{
+	const float height = btn ? btn->getContentSize().height : 0.0f;
+	return height > 0.0f ? (_cardHeight / height) : cardScale;
+}
+
 void GameModeLayer::showSelection(GameMode mode)
 {
 	auto btn = menuButtons[(size_t)mode];
@@ -210,16 +218,16 @@ void GameModeLayer::showSelection(GameMode mode)
 		selectionFrame = Sprite::create(nswos::path("mode/frame").c_str());
 		_pages->addChild(selectionFrame, 10);
 	}
-	// the selected card grows a little; frame and cards share a scale (same ratio of their NSWOS art)
+	// the selected card grows a little; frame and cards share a target height across 1x/2x card art
 	constexpr float kSelectedGrow = 1.06f;
 	for (auto other : menuButtons)
 		if (other && other != btn)
 		{
-			other->runAction(ScaleTo::create(0.12f, cardScale));
+			other->runAction(ScaleTo::create(0.12f, cardScaleFor(other)));
 			_pages->reorderChild(other, 4);
 		}
 	_pages->reorderChild(btn, 5);
-	btn->runAction(ScaleTo::create(0.12f, cardScale * kSelectedGrow));
+	btn->runAction(ScaleTo::create(0.12f, cardScaleFor(btn) * kSelectedGrow));
 	selectionFrame->setScale(cardScale * kSelectedGrow);
 	selectionFrame->setPosition(btn->getPosition());
 	selectionFrame->stopAllActions();

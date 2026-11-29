@@ -33,7 +33,7 @@
 			<e type="setMove">32</e>
 			<f>Yamato_Hurt_01</f>
 			<f>Yamato_Hurt_02</f>
-			<e type="setRandomSound">Audio/Yamato/Yamato_hurt.ogg,Yamato_Yamato_hurt1.ogg</e>
+			<e type="setSound">Audio/Yamato/Yamato_hurt.ogg</e>
 		</frame>
 	</action>
 
@@ -107,7 +107,7 @@
 	<action name="skill01">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">414</p>
+			<p type="attackValue">542</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">10</p>
@@ -134,16 +134,14 @@
 
 	<action name="skill02">
 		<data>
-			<p type="attackType">skillSwipe</p>
-			<p type="skillValue">2</p>
+			<p type="attackType">cAttack</p>
 			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
+			<p type="attackRangeX">120</p>
+			<p type="attackRangeY">48</p>
 			<p type="cd">15</p>
 			<p type="combatPoint">2460</p>
 		</data>
 		<frame>
-		    <e type="setSkill">false</e>
 		    <e type="setSound">Audio/Yamato/Yamato_skill2_1.ogg</e>
 			<f>Yamato_Skill04_01</f>
 			<f>Yamato_Skill04_02</f>			
@@ -223,20 +221,15 @@
             <e type="setJump">true</e>
             <f>Yamato_Skill02_01</f>
             <e type="setSound">Audio/Yamato/Yamato_skill5_2.ogg</e>
-            <e type="setTarget">30</e>
             <e type="setCharge">30</e>
             <f>Yamato_Skill02_02</f>
-            <e type="setTarget">30</e>
             <e type="setCharge">30</e>
             <f>Yamato_Skill02_03</f>
-            <e type="setTarget">30</e>
             <e type="setCharge">30</e>
             <f>Yamato_Skill02_04</f>
-            <e type="setTarget">20</e>
             <e type="setCharge">20</e>
             <e type="setDelay">30</e>
             <f>Yamato_Skill02_05</f>
-            <e type="setTarget">20</e>
             <e type="setCharge">20</e>
             <f>Yamato_Skill02_06</f>
             <e type="setMon">YamatoBom</e>
@@ -260,7 +253,7 @@
 	<action name="skill10">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">340</p>
+			<p type="attackValue">450</p>
 			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">10</p>
@@ -298,7 +291,7 @@
 			<f>Yamato_Skill04_01</f>
 			<f>Yamato_Skill04_02</f>
 			<e type="setSound">Audio/Yamato/Yamato_skill2_2.ogg</e>
-			<e type="setObject">MokutonShu</e>
+			<e type="setMon">MokutonShu</e>
 			<e type="setDelay">90</e>
 		</frame>
 
@@ -317,54 +310,5 @@
 			<f>Yamato_Skill12_03</f>
 			<f>Yamato_Skill12_04</f>
 		</frame>
-    	</action>
-    	
-     <action name="skill13">
-		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">200</p>
-			<p type="attackRangeX">96</p>
-			<p type="attackRangeY">48</p>
-			<p type="cd">15</p>
-		</data>
-		<frame>
-		    <e type="setSound">Audio/Yamato/Yamato_skill2_3.ogg</e>
-			<f>Yamato_Skill02_01</f>
-			<e type="setFont">kurae</e>
-            <e type="setJump">true</e>
-            <f>Yamato_Skill02_01</f>
-            <e type="setCharge">30</e>
-            <f>Yamato_Skill02_02</f>
-            <e type="setCharge">30</e>
-            <f>Yamato_Skill02_03</f>
-            <e type="setCharge">30</e>
-            <f>Yamato_Skill02_04</f>
-            <e type="setCharge">30</e>
-            <e type="setDelay">30</e>
-            <f>Yamato_Skill02_05</f>
-            <e type="setCharge">30</e>
-            <f>Yamato_Skill02_06</f>
-            <e type="setMon">TujiEX</e>
-            <e type="setDelay">30</e>            
-		</frame>
-    	</action>
-    	
-    <action name="skill14">
-		<data>
-			<p type="attackType">Summon</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
-			<p type="cd">15</p>
-		</data>
-		<frame>
-			<e type="setSound">Audio/Yamato/Yamato_skill2_3.ogg</e>
-			<f>Yamato_Skill04_01</f>
-			<f>Yamato_Skill04_02</f>				
-			<e type="setMon">FakeYamato</e>
-			<e type="setDelay">10</e>
-		</frame>
-    	</action>
-
-
+	</action>
 </unit>

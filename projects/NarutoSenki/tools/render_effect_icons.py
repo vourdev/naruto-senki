@@ -133,12 +133,6 @@ def apply_all() -> list[Path]:
     save_icon("NarutoRikudou", 2, render_from_frame(cache, "NarutoRikudou", "NarutoRikudou_Skill02_11", (0.38, 0.42, 1.0, 1.0), bg_rgb=(28, 22, 12), ring=ring))
     save_icon("NarutoRikudou", 5, render_from_frame(cache, "NarutoRikudou", "NarutoRikudou_s5Exp_03", (0.0, 0.0, 1.0, 1.0), bg_rgb=(22, 10, 32), ring=ring))
 
-    # 7. NarutoHokage & NarutoBaryon
-    save_icon("NarutoHokage", 1, render_from_frame(cache, "FinalNaruto", "FinalNaruto_Skill01_07", (0.0, 0.14, 0.46, 0.72), bg_rgb=(8, 24, 38), ring=ring))
-    save_icon("NarutoHokage", 3, render_from_frame(cache, "NarutoHokage", "NarutoHokage_RS_Move_01", (0.0, 0.0, 1.0, 1.0), (("NarutoHokageFudonSRK", "Projectile"),), bg_rgb=(8, 26, 36), ring=ring))
-    save_icon("NarutoHokage", 4, render_from_frame(cache, "NarutoHokage", "NarutoHokage_Transform_01", (0.0, 0.0, 1.0, 1.0), (("NarutoHokageTransform", "Projectile"),), bg_rgb=(32, 16, 8), ring=ring))
-    save_icon("NarutoBaryon", 4, render_from_frame(cache, "NarutoBaryon", "NarutoBaryon_BaryonNaruto_Skill10_27", (0.44, 0.05, 1.0, 0.95), bg_rgb=(34, 10, 10), ring=ring))
-
     # 8. Kaguya, Hagoromo, Ashura
     save_icon("Kaguya", 2, render_from_frame(cache, "Kaguya", "Kaguya_Skill05_19", (0.0, 0.0, 0.46, 1.0), bg_rgb=(18, 10, 26), ring=ring))
     save_icon("Kaguya", 5, render_from_frame(cache, "Kaguya", "Kaguya_Skill05_31", (0.0, 0.0, 1.0, 1.0), bg_rgb=(22, 10, 30), ring=ring))
@@ -156,6 +150,48 @@ def apply_all() -> list[Path]:
     save_icon("Guy", 2, render_from_frame(cache, "Guy", "MG_Skill02_007", (0.0, 0.25, 0.72, 0.98), bg_rgb=(10, 28, 16), ring=ring))
     save_file("Guy", 4, "UI/MG_skill4.png")
     save_icon("Guy", 5, render_from_frame(cache, "Guy", "MG_Skill05_004", (0.0, 0.0, 1.0, 1.0), bg_rgb=(36, 8, 8), ring=ring))
+
+    # 11. MadaraEMS (V2 Madara EMS: Gunbai slash, Great Fire Annihilation, crimson dash, tornado, blue Susanoo wave)
+    save_icon("MadaraEMS", 1, render_from_frame(cache, "MadaraEMS", "MadaraEMS_Skill01_02", (0.0, 0.0, 0.54, 0.48), bg_rgb=(28, 12, 10), ring=ring))
+    save_icon("MadaraEMS", 2, render_from_frame(cache, "MadaraEMS", "MadaraEMS_Skill02_11", (0.28, 0.0, 1.0, 1.0), bg_rgb=(36, 10, 6), ring=ring))
+    save_icon("MadaraEMS", 3, render_from_frame(cache, "MadaraEMS", "MadaraEMS_Skill03_03", (0.05, 0.12, 0.95, 0.88), bg_rgb=(30, 8, 12), ring=ring))
+    save_icon("MadaraEMS", 4, render_from_frame(cache, "MadaraEMS", "MadaraEMS_SansyoBlue_Move_003", (0.04, 0.04, 0.96, 0.96), bg_rgb=(14, 18, 26), ring=ring))
+    save_icon("MadaraEMS", 5, render_from_frame(cache, "MadaraEMS", "MadaraEMS_MadaraSusanoo_Attack_04", (0.50, 0.44, 0.98, 1.0), bg_rgb=(8, 18, 38), ring=ring))
+
+    # 12. MadaraUchiha (Rebirth Madara: Susanoo ground smash, Fire Annihilation, Deep Forest, azure burst, Gedo Bijuu pillar)
+    save_icon("MadaraUchiha", 1, render_from_frame(cache, "MadaraUchiha", "MadaraUchiha_Skill01_21", (0.28, 0.0, 1.0, 1.0), bg_rgb=(8, 18, 38), ring=ring))
+    save_icon("MadaraUchiha", 2, render_from_frame(cache, "MadaraUchiha", "MadaraUchiha_Skill02_08", (0.28, 0.0, 1.0, 1.0), bg_rgb=(36, 10, 6), ring=ring))
+    save_icon("MadaraUchiha", 3, render_from_frame(cache, "MadaraUchiha", "MadaraUchiha_Skill03_18", (0.32, 0.0, 1.0, 1.0), bg_rgb=(16, 26, 14), ring=ring))
+    save_icon("MadaraUchiha", 4, render_from_frame(cache, "MadaraUchiha", "MadaraUchiha_Skill04_37", (0.18, 0.0, 1.0, 1.0), bg_rgb=(8, 22, 42), ring=ring))
+    save_icon("MadaraUchiha", 5, render_from_frame(cache, "MadaraUchiha", "MadaraUchiha_Skill05_49", (0.48, 0.04, 1.0, 0.96), bg_rgb=(24, 10, 38), ring=ring))
+
+    # 13. Hiruzen (V2 Edo Tensei: Fire Dragon, Enma Prison Cage, Water+Lightning Dragon, Fire Shuriken, Five Elements blast)
+    save_icon("Hiruzen", 1, render_from_frame(cache, "Hiruzen", "Hiruzen_Skill01_06", (0.24, 0.0, 1.0, 1.0), bg_rgb=(36, 12, 6), ring=ring))
+    save_icon("Hiruzen", 2, render_from_frame(cache, "Hiruzen", "Hiruzen_Enma_Move_15", (0.04, 0.04, 0.96, 0.96), bg_rgb=(24, 20, 14), ring=ring))
+    save_icon("Hiruzen", 3, render_from_frame(cache, "Hiruzen", "Hiruzen_Skill03_06", (0.34, 0.0, 1.0, 1.0), bg_rgb=(8, 20, 40), ring=ring))
+    save_icon("Hiruzen", 4, render_from_frame(cache, "Hiruzen", "Hiruzen_Skill04_08", (0.12, 0.0, 1.0, 1.0), bg_rgb=(34, 16, 6), ring=ring))
+    save_icon("Hiruzen", 5, render_from_frame(cache, "Hiruzen", "Hiruzen_Skill05_24", (0.10, 0.12, 0.90, 0.94), bg_rgb=(36, 12, 6), ring=ring))
+
+    # 14. Tobirama (V2 Edo Tensei: Explosive Hiraishin Trap, Water Severing Wave, Water Vortex, Flying Raijin X-slash, Tandem Bombs)
+    save_icon("Tobirama", 1, render_from_frame(cache, "Tobirama", "Tobirama_Skill01_016", (0.06, 0.06, 0.94, 0.94), bg_rgb=(36, 14, 6), ring=ring))
+    save_icon("Tobirama", 2, render_from_frame(cache, "Tobirama", "Tobirama_Skill02_017", (0.30, 0.0, 1.0, 1.0), bg_rgb=(8, 22, 40), ring=ring))
+    save_icon("Tobirama", 3, render_from_frame(cache, "Tobirama", "Tobirama_Skill03_011", (0.32, 0.0, 1.0, 1.0), bg_rgb=(8, 24, 42), ring=ring))
+    save_icon("Tobirama", 4, render_from_frame(cache, "Tobirama", "Tobirama_Skill04_030", (0.0, 0.0, 0.68, 1.0), bg_rgb=(6, 16, 38), ring=ring))
+    save_icon("Tobirama", 5, render_from_frame(cache, "Tobirama", "Tobirama_Skill05_011", (0.08, 0.04, 0.92, 0.92), bg_rgb=(34, 16, 8), ring=ring))
+
+    # 15. Jiraiya (V2 Base: Rasengan, Wild Lion's Mane needle wave, Toad Oil Fire, Toad Flame Bomb, Crimson Sage Vortex)
+    save_icon("Jiraiya", 1, render_from_frame(cache, "Jiraiya", "Jiraiya_Skill01_03", (0.26, 0.10, 0.58, 0.80), bg_rgb=(8, 22, 42), ring=ring))
+    save_icon("Jiraiya", 2, render_from_frame(cache, "Jiraiya", "Jiraiya_Skill02_09", (0.42, 0.14, 1.0, 0.72), bg_rgb=(18, 22, 28), ring=ring))
+    save_icon("Jiraiya", 3, render_from_frame(cache, "Jiraiya", "Jiraiya_Skill03_06", (0.34, 0.0, 1.0, 1.0), bg_rgb=(36, 12, 6), ring=ring))
+    save_icon("Jiraiya", 4, render_from_frame(cache, "Jiraiya", "Jiraiya_Skill04_11", (0.62, 0.25, 1.0, 0.72), bg_rgb=(34, 14, 6), ring=ring))
+    j4 = I.read_sheet(RES / "UI.plist")["Jiraiya_skill4"]
+    j5_im = Image.new("RGBA", (int(j4.src_w), int(j4.src_h)), (0, 0, 0, 0))
+    j5_im.alpha_composite(j4.img.convert("RGBA"), (int(round(j4.place_x)), int(round(j4.place_y))))
+    save_icon("Jiraiya", 5, j5_im)
+
+    # 16. SageJiraiya (V2 Sage: replace S1 silhouette with Kebari needle volley, S5 with Senpo Goemon magma tide)
+    save_icon("SageJiraiya", 1, render_from_frame(cache, "SageJiraiya", "SageJiraiya_Skill01_02", (0.58, 0.0, 1.0, 0.42), bg_rgb=(16, 22, 30), ring=ring))
+    save_icon("SageJiraiya", 5, render_from_frame(cache, "SageJiraiya", "SageJiraiya_Senpo_Goerum_07", (0.36, 0.0, 1.0, 1.0), bg_rgb=(38, 12, 6), ring=ring))
 
     return written
 

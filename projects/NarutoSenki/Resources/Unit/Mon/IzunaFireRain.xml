@@ -9,13 +9,13 @@
             <p type="cd">224</p>
         </data>
         <frame>
-            <f>IzuGen_001</f>
+            <f>IzuGen_002</f>
             <e type="setDelay">-2</e>
         </frame>
     </action>
     <action name="Walk">
         <frame>
-            <f>IzuGen_001</f>
+            <f>IzuGen_002</f>
             <e type="setDelay">-2</e>
         </frame>
     </action>
@@ -33,7 +33,7 @@
     </action>
     <action name="Dead">
         <frame>
-            <f>IzuGen_001</f>
+            <f>IzuGen_002</f>
             <e type="setDelay">-2</e>
         </frame>
     </action>
@@ -46,13 +46,9 @@
             <p type="cd">0</p>
         </data>
         <frame>
-            <f>IzuGen_001</f>
-            <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
-            <e type="setAttackBox">a_hit</e>
             <f>IzuGen_002</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">bscreen</e>
+            <e type="setAttackBox">a_hit</e>
             <f>IzuGen_003</f>
             <e type="setDelay">-2</e>
             <e type="setAttackBox">a_hit</e>
@@ -60,92 +56,66 @@
             <e type="setDelay">-2</e>
             <f>IzuGen_005</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <e type="setAttackBox">a_hit</e>
             <f>IzuGen_006</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">bscreen</e>
             <f>IzuGen_007</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <e type="setAttackBox">a_hit</e>
             <f>IzuGen_008</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">bscreen</e>
             <f>IzuGen_009</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <e type="setAttackBox">a_hit</e>
             <f>IzuGen_010</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <f>IzuGen_011</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <e type="setAttackBox">a_hit</e>
             <f>IzuGen_012</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <f>IzuGen_013</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <e type="setAttackBox">a_hit</e>
             <f>IzuGen_014</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <f>IzuGen_015</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <e type="setAttackBox">a_hit</e>
             <f>IzuGen_016</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <f>IzuGen_017</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <e type="setAttackBox">a_hit</e>
             <f>IzuGen_018</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <f>IzuGen_019</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <e type="setAttackBox">a_hit</e>
             <f>IzuGen_020</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
-            <f>IzuGen_022</f>
-            <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
-            <e type="setAttackBox">a_hit</e>
             <f>IzuGen_021</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
+            <e type="setAttackBox">a_hit</e>
+            <f>IzuGen_022</f>
+            <e type="setDelay">-2</e>
             <f>IzuGen_023</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">bscreen</e>
             <e type="setAttackBox">a_hit</e>
             <f>IzuGen_024</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <f>IzuGen_025</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">bscreen</e>
             <e type="setAttackBox">a_hit</e>
             <f>IzuGen_026</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <f>IzuGen_027</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">bscreen</e>
             <f>IzuGen_028</f>
             <e type="setDelay">-2</e>
-            <e type="setSkillEffect">wscreen</e>
             <f>IzuGen_029</f>
             <e type="setDelay">-2</e>
             <f>IzuGen_030</f>
-            <e type="setDelay">-2</e>
-            <f>IzuGen_031</f>
             <e type="setDelay">-2</e>
             <e type="setDetonation">0</e>
         </frame>

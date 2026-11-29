@@ -3,322 +3,700 @@
 	<action name="Idle">
 		<data>
 			<p type="attackType">NarutoBaryon</p>
-			<p type="attackValue">6000</p>
-			<p type="attackRangeX">63</p>
-			<p type="attackRangeY">100</p>
+			<p type="attackValue">6500</p>
+			<p type="attackRangeX">70</p>
+			<p type="attackRangeY">80</p>
 			<p type="cd">224</p>
 		</data>
 		<frame>
+			<e type="setBullet">NarutoBaryonAura</e>
 			<f>NarutoBaryon_Idle_01</f>
 			<f>NarutoBaryon_Idle_02</f>
 			<f>NarutoBaryon_Idle_03</f>
-			<f>NarutoBaryon_Idle_04</f>
-			<f>NarutoBaryon_Idle_05</f>
+			<f>NarutoBaryon_Idle_02</f>
+			<f>NarutoBaryon_Idle_01</f>
+			<e type="setBullet">NarutoBaryonAura</e>
+			<f>NarutoBaryon_Idle_02</f>
+			<f>NarutoBaryon_Idle_03</f>
+			<f>NarutoBaryon_Idle_02</f>
+			<f>NarutoBaryon_Idle_01</f>
+			<f>NarutoBaryon_Idle_02</f>
+			<e type="setBullet">NarutoBaryonAura</e>
+			<f>NarutoBaryon_Idle_03</f>
+			<f>NarutoBaryon_Idle_02</f>
+			<f>NarutoBaryon_Idle_01</f>
+			<f>NarutoBaryon_Idle_02</f>
+			<f>NarutoBaryon_Idle_03</f>
+			<f>NarutoBaryon_Idle_02</f>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
+			<e type="setMove">2</e>
 			<f>NarutoBaryon_Walk_01</f>
+			<e type="setMove">2</e>
+			<e type="setBullet">NarutoBaryonAura</e>
+			<e type="setMove">2</e>
 			<f>NarutoBaryon_Walk_02</f>
-			<e type="setSound">Audio/NarutoHokage/walk.ogg</e>
+			<e type="setMove">2</e>
 			<f>NarutoBaryon_Walk_03</f>
+			<e type="setMove">2</e>
 			<f>NarutoBaryon_Walk_04</f>
+			<e type="setMove">2</e>
 			<f>NarutoBaryon_Walk_05</f>
-			<e type="setSound">Audio/NarutoHokage/walk.ogg</e>
+			<e type="setMove">2</e>
 			<f>NarutoBaryon_Walk_06</f>
+			<e type="setMove">2</e>
 		</frame>
 	</action>
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
 			<f>NarutoBaryon_Hurt_01</f>
-			<f>NarutoBaryon_Hurt_02</f>
-			<e type="setSound">Audio/NarutoHokage/BaryonNaruto_hurt.ogg</e>
+			<f>NarutoBaryon_Baryon_Hurt_02</f>
+			<e type="setBullet">NarutoBaryonHit</e>
 		</frame>
 	</action>
 	<action name="AirHurt">
 		<frame>
 			<f>NarutoBaryon_AirHurt_01</f>
+			<e type="setBullet">NarutoBaryonHit</e>
 		</frame>
 	</action>
 	<action name="KnockDown">
 		<frame>
 			<f>NarutoBaryon_KnockDown_01</f>
 			<f>NarutoBaryon_KnockDown_02</f>
-			<e type="setDelay">10</e>
-			<f>NarutoBaryon_KnockDown_03</f>
 			<e type="setDelay">60</e>
+			<f>NarutoBaryon_KnockDown_03</f>
 			<f>NarutoBaryon_KnockDown_04</f>
 			<f>NarutoBaryon_KnockDown_05</f>
+			<f>NarutoBaryon_KnockDown_06</f>
+			<e type="setBullet">NarutoBaryonBigSmoke</e>
+			<e type="setDelay">60</e>
 		</frame>
 	</action>
 	<action name="Float">
 		<frame>
+			<e type="setBullet">NarutoBaryonHit</e>
 			<f>NarutoBaryon_Float_01</f>
 			<e type="setDelay">10</e>
 			<f>NarutoBaryon_Float_02</f>
+			<e type="setDelay">20</e>
 		</frame>
 	</action>
 	<action name="Dead">
 		<frame>
+			<e type="setBullet">NarutoBaryonBigSmoke</e>
 			<f>NarutoBaryon_KnockDown_01</f>
+			<e type="setSound">Audio/NarutoBaryon/meninggoy.ogg</e>
 			<f>NarutoBaryon_KnockDown_02</f>
-			<f>NarutoBaryon_KnockDown_03</f>
-			<e type="setSound">Audio/NarutoHokage/BaryonNaruto_dead.ogg</e>
 		</frame>
 	</action>
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">130</p>
-			<p type="attackRangeX">32</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">16</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_01</f>
-			<e type="setSound">Audio/NarutoHokage/Base_01.ogg</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_02</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_03</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_04</f>
+			<f>NarutoBaryon_NAttack_01</f>
+			<e type="setBullet">NarutoBaryonAura</e>
+			<f>NarutoBaryon_NAttack_02</f>
+			<e type="setSound">Audio/NarutoBaryon/slash2.ogg</e>
 			<e type="setAttackBox">n_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_05</f>
-			<e type="setSound">Audio/NarutoHokage/Base_02.ogg</e>
+			<e type="setMove">8</e>
+			<f>NarutoBaryon_NAttack_03</f>
 			<e type="setAttackBox">n_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_06</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_07</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_08</f>
-			<e type="setMove">16</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_09</f>
-			<e type="setSound">Audio/NarutoHokage/Base_03.ogg</e>
-			<e type="setAttackBox">n_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_10</f>
-			<e type="setAttackBox">n_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_11</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_12</f>
-			<e type="setSound">Audio/NarutoHokage/Base_05.ogg</e>
+			<f>NarutoBaryon_NAttack_04</f>
+			<f>NarutoBaryon_NAttack_05</f>
+			<f>NarutoBaryon_NAttack_06</f>
+			<e type="setSound">Audio/NarutoBaryon/dug2.ogg</e>
+			<e type="setBullet">NarutoBaryonAura</e>
+			<e type="setMove">20</e>
 			<e type="setAttackBox">l_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_13</f>
+			<f>NarutoBaryon_NAttack_07</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoBaryon_NAttack_08</f>
+			<f>NarutoBaryon_NAttack_09</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoBaryon_NAttack_10</f>
+			<e type="setBullet">NarutoBaryonAura</e>
+			<f>NarutoBaryon_NAttack_11</f>
+			<f>NarutoBaryon_Baryon_Skill02_01</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/NarutoBaryon/Angin.ogg</e>
+			<f>NarutoBaryon_Baryon_Skill02_02</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoBaryon_Baryon_Skill02_03</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoBaryon_Baryon_Skill02_04</f>
 		</frame>
 	</action>
 	<action name="skill01">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">227</p>
-			<p type="attackRangeX">70</p>
-			<p type="attackRangeY">56</p>
+			<p type="attackValue">201</p>
+			<p type="attackRangeX">82</p>
+			<p type="attackRangeY">82</p>
 			<p type="cd">10</p>
-			<p type="combatPoint">1820</p>
 		</data>
 		<frame>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_01</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_02</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_03</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_04</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_05</f>
-			<e type="setSound">Audio/NarutoHokage/DemageC.ogg</e>
-			<e type="setMove">24</e>
-			<e type="setAttackBox">ct_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_06</f>
-			<e type="setAttackBox">b_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_07</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_08</f>
-			<e type="setSound">Audio/NarutoHokage/BaryonNaruto_Skill03.ogg</e>
-			<e type="setMove">24</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_09</f>
-			<e type="setSound">Audio/NarutoHokage/Fx02.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_010</f>
-			<e type="setAttackBox">o_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_011</f>
-			<e type="setAttackBox">f2_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_012</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_013</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_014</f>
+			<e type="setBullet">NarutoBaryonAura</e>
+			<f>NarutoBaryon_Skill01_01</f>
+			<f>NarutoBaryon_Skill01_02</f>
+			<e type="setSound">Audio/NarutoBaryon/dash_effect.ogg</e>
+			<f>NarutoBaryon_Skill01_03</f>
+			<f>NarutoBaryon_Skill01_04</f>
+			<f>NarutoBaryon_Skill01_05</f>
+			<e type="setCommand">setInvincible</e>
+			<f>NarutoBaryon_blank</f>
+			<e type="setDelay">60</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>NarutoBaryon_Skill01_06</f>
+			<e type="setSound">Audio/NarutoBaryon/slash2.ogg</e>
 			<e type="setAttackBox">a_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill03_015</f>
+			<f>NarutoBaryon_Skill01_07</f>
+			<e type="setSound">Audio/NarutoBaryon/slash2.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill01_08</f>
+			<e type="setSound">Audio/NarutoBaryon/slash2.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill01_09</f>
+			<e type="setSound">Audio/NarutoBaryon/slash2.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill01_10</f>
+			<e type="setSound">Audio/NarutoBaryon/slash2.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill01_11</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill01_12</f>
+			<e type="setSound">Audio/NarutoBaryon/sring.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill01_13</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill01_14</f>
+			<f>NarutoBaryon_Skill01_15</f>
+			<f>NarutoBaryon_Skill01_16</f>
+			<f>NarutoBaryon_blank</f>
+			<e type="setDelay">60</e>
+			<e type="setBullet">NarutoBaryonHirashin</e>
+			<e type="setCommand">reInvincible</e>
+			<f>NarutoBaryon_Skill01_17</f>
+			<e type="setMove">-30</e>
+			<f>NarutoBaryon_Skill01_18</f>
+			<e type="setMove">-20</e>
+			<f>NarutoBaryon_Skill01_19</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Skill01_20</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Baryon_Skill02_01</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/NarutoBaryon/Angin.ogg</e>
+			<f>NarutoBaryon_Baryon_Skill02_02</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>NarutoBaryon_Baryon_Skill02_03</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoBaryon_Baryon_Skill02_04</f>
 		</frame>
 	</action>
 	<action name="skill02">
 		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">420</p>
-			<p type="attackRangeX">72</p>
-			<p type="attackRangeY">56</p>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">235</p>
+			<p type="attackRangeX">100</p>
+			<p type="attackRangeY">100</p>
 			<p type="cd">15</p>
-			<p type="combatPoint">2520</p>
 		</data>
 		<frame>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill02_01</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill02_02</f>
-			<e type="setSound">Audio/NarutoHokage/BaryonNaruto_Skill02.ogg</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill02_03</f>
-			<e type="setClone">10</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill01_07</f>
-			<e type="setSound">Audio/NarutoHokage/Bukgh.ogg</e>
-			<e type="setAttackBox">b_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill01_08</f>
+			<f>NarutoBaryon_NAttack_01</f>
+			<e type="setBullet">NarutoBaryonAura</e>
+			<e type="setDelay">30</e>
+			<f>NarutoBaryon_Skill02_01</f>
+			<e type="setSound">Audio/NarutoBaryon/dug3.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>NarutoBaryon_Skill02_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill02_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill02_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill02_05</f>
+			<e type="setDelay">5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill02_06</f>
+			<e type="setDelay">5</e>
+			<e type="setCommand">setInvincible</e>
+			<f>NarutoBaryon_Skill02_07</f>
+			<e type="setSound">Audio/NarutoBaryon/dug4.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill01_09</f>
-			<e type="setAttackBox">f2_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill01_010</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill01_011</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill01_012</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill01_013</f>
+			<f>NarutoBaryon_Skill02_08</f>
 			<e type="setAttackBox">a_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill01_014</f>
+			<f>NarutoBaryon_Skill02_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill02_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill02_11</f>
+			<f>NarutoBaryon_Skill02_12</f>
+			<e type="setSound">Audio/NarutoBaryon/blagar.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoBaryon_Skill02_13</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoBaryon_Skill02_14</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoBaryon_Skill02_15</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoBaryon_Skill02_16</f>
+			<e type="setBullet">NarutoBaryonHirashin</e>
+			<f>NarutoBaryon_Skill02_17</f>
+			<f>NarutoBaryon_Skill02_18</f>
+			<f>NarutoBaryon_Skill02_19</f>
+			<f>NarutoBaryon_Skill02_20</f>
+			<e type="setCommand">reInvincible</e>
+			<f>NarutoBaryon_Skill02_21</f>
 		</frame>
 	</action>
 	<action name="skill03">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">373</p>
-			<p type="attackRangeX">80</p>
-			<p type="attackRangeY">60</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">112</p>
+			<p type="attackRangeY">118</p>
 			<p type="cd">25</p>
-			<p type="combatPoint">3360</p>
 		</data>
 		<frame>
-			<f>NarutoBaryon_Idle_01</f>
-			<e type="setSound">Audio/NarutoHokage/HS2.ogg</e>
+			<f>NarutoBaryon_NAttack_01</f>
+			<e type="setMon">NarutoBaryonYataikuzu</e>
+			<e type="setBullet">NarutoBaryonAura</e>
+			<e type="setBullet">NarutoBaryonHirashin</e>
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setTransport</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_20</f>
-			<e type="setSound">Audio/NarutoHokage/HS.ogg</e>
-			<e type="setAttackBox">b_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_21</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_22</f>
-			<e type="setAttackBox">f2_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_23</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_24</f>
-			<e type="setSound">Audio/NarutoHokage/Rush3.ogg</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_25</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_26</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_27</f>
-			<e type="setSound">Audio/NarutoHokage/Base_06.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_28</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_29</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_30</f>
-			<e type="setSound">Audio/NarutoHokage/Ciah.ogg</e>
+			<f>NarutoBaryon_blank</f>
+			<e type="setDelay">60</e>
+			<e type="setSound">Audio/NarutoBaryon/heaa.ogg</e>
+			<f>NarutoBaryon_Skill03_01</f>
+			<e type="setBullet">NarutoBaryonHirashin</e>
+			<e type="setSound">Audio/NarutoBaryon/dlegem.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill10_31</f>
-			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill03_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill03_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill03_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill03_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/NarutoBaryon/heaa.ogg</e>
+			<f>NarutoBaryon_Skill03_06</f>
+			<e type="setSound">Audio/NarutoBaryon/wakasamakurama.ogg</e>
+			<f>NarutoBaryon_Skill03_07</f>
+			<f>NarutoBaryon_Skill03_08</f>
+			<e type="setSound">Audio/NarutoBaryon/wrrrr.ogg</e>
+			<f>NarutoBaryon_Skill03_09</f>
+			<f>NarutoBaryon_Skill03_10</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setDelay">5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill03_11</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill03_12</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setDelay">5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill03_13</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill03_14</f>
+			<e type="setDelay">5</e>
+			<e type="setCommand">reInvincible</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill03_15</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill03_16</f>
+			<e type="setDelay">5</e>
 		</frame>
 	</action>
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">460</p>
-			<p type="attackRangeX">120</p>
-			<p type="attackRangeY">80</p>
+			<p type="attackValue">140</p>
+			<p type="attackRangeX">154</p>
+			<p type="attackRangeY">156</p>
 			<p type="cd">1</p>
-			<p type="combatPoint">4140</p>
 		</data>
 		<frame>
-			<e type="setCommand">setInvincible</e>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>NarutoBaryon_Idle_01</f>
-			<e type="setSound">Audio/NarutoHokage/3.ogg</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_01</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_02</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_03</f>
-			<e type="setSound">Audio/NarutoHokage/Rush2.ogg</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_04</f>
-			<e type="setSound">Audio/NarutoHokage/DS.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_05</f>
-			<e type="setSound">Audio/NarutoHokage/5.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_06</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_07</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_08</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_09</f>
+			<f>NarutoBaryon_NAttack_12</f>
+			<e type="setSound">Audio/NarutoBaryon/break_sound3.ogg</e>
+			<f>NarutoBaryon_NAttack_13</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoBaryon_NAttack_14</f>
+			<f>NarutoBaryon_NAttack_15</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setBullet">NarutoBaryonAura</e>
+			<f>NarutoBaryon_NAttack_16</f>
+			<f>NarutoBaryon_NAttack_17</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoBaryon_NAttack_18</f>
+			<f>NarutoBaryon_NAttack_19</f>
+			<f>NarutoBaryon_NAttack_20</f>
+			<f>NarutoBaryon_NAttack_01</f>
+			<e type="setBullet">NarutoBaryonAura</e>
+			<e type="setBullet">NarutoBaryonHirashin</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>NarutoBaryon_blank</f>
+			<e type="setDelay">30</e>
+			<e type="setBullet">NarutoBaryonHirashin</e>
+			<f>NarutoBaryon_Skill04_01</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setAttackBox">ct_hit</e>
+			<f>NarutoBaryon_Skill04_02</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setAttackBox">ct_hit</e>
+			<f>NarutoBaryon_Skill04_03</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_04</f>
+			<f>NarutoBaryon_Skill04_05</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_06</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_07</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_08</f>
+			<e type="setDelay">-5</e>
 			<e type="setAttackBox">a_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_10</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_11</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_12</f>
-			<e type="setSound">Audio/NarutoHokage/1.ogg</e>
-			<e type="setAttackBox">ts_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_13</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_14</f>
+			<f>NarutoBaryon_Skill04_09</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoBaryon_Skill04_10</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Skill04_11</f>
+			<f>NarutoBaryon_Skill04_24</f>
+			<e type="setCommand">setInvincible</e>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Skill04_25</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Skill04_26</f>
+			<e type="setSound">Audio/NarutoBaryon/fudon_effect.ogg</e>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Skill04_27</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Skill04_28</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Skill04_29</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/NarutoBaryon/rasen.ogg</e>
+			<f>NarutoBaryon_Skill04_30</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Skill04_31</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Skill04_32</f>
 			<e type="setAttackBox">a_hit</e>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_15</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_16</f>
-			<f>NarutoBaryon_BaryonNaruto_Skill12_17</f>
+			<e type="setSound">Audio/NarutoBaryon/dug4.ogg</e>
+			<f>NarutoBaryon_Skill04_33</f>
+			<f>NarutoBaryon_Skill04_34</f>
+			<f>NarutoBaryon_Skill04_36</f>
+			<f>NarutoBaryon_Skill04_35</f>
+			<f>NarutoBaryon_Skill04_37</f>
+			<f>NarutoBaryon_Skill04_38</f>
+			<e type="setSound">Audio/NarutoBaryon/dash_effect.ogg</e>
+			<f>NarutoBaryon_Skill04_39</f>
+			<f>NarutoBaryon_Skill04_40</f>
+			<f>NarutoBaryon_Skill04_41</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>NarutoBaryon_blank</f>
+			<e type="setDelay">10</e>
+			<f>NarutoBaryon_Skill04_42</f>
+			<e type="setSound">Audio/NarutoBaryon/dash_effect.ogg</e>
+			<f>NarutoBaryon_Skill04_43</f>
+			<f>NarutoBaryon_Skill04_44</f>
+			<f>NarutoBaryon_Skill04_45</f>
+			<f>NarutoBaryon_Skill04_46</f>
+			<e type="setSound">Audio/NarutoBaryon/fudon_effect.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoBaryon_Skill04_47</f>
+			<f>NarutoBaryon_Skill04_48</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill04_49</f>
+			<f>NarutoBaryon_Skill04_50</f>
+			<e type="setSound">Audio/NarutoBaryon/wus.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill04_51</f>
+			<f>NarutoBaryon_Skill04_52</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill04_53</f>
+			<f>NarutoBaryon_Skill04_54</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill04_55</f>
+			<e type="setSound">Audio/NarutoBaryon/dlegem.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>NarutoBaryon_Skill04_56</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill04_57</f>
+			<f>NarutoBaryon_Skill04_58</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoBaryon_Skill04_59</f>
+			<f>NarutoBaryon_Skill04_60</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_61</f>
+			<f>NarutoBaryon_BW_Move_01</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_BW_Move_02</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_BW_Move_03</f>
+			<e type="setAttackBox">ct_hit</e>
+			<f>NarutoBaryon_Skill04_62</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoBaryon_Skill04_63</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>NarutoBaryon_Skill04_64</f>
+			<e type="setSound">Audio/NarutoBaryon/rs.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoBaryon_Skill04_65</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>NarutoBaryon_Skill04_66</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoBaryon_Skill04_67</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>NarutoBaryon_Skill04_68</f>
+			<e type="setSound">Audio/NarutoBaryon/fudon_effect.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoBaryon_Skill04_64</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoBaryon_Skill04_65</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoBaryon_Skill04_66</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>NarutoBaryon_Skill04_67</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_68</f>
+			<e type="setBullet">NarutoBaryonLight</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>NarutoBaryon_Skill04_69</f>
+			<e type="setSound">Audio/NarutoBaryon/dlegem.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoBaryon_Skill04_70</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoBaryon_Skill04_71</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoBaryon_Skill04_72</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill04_73</f>
+			<f>NarutoBaryon_Skill04_74</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill04_75</f>
+			<f>NarutoBaryon_Skill04_76</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Skill04_77</f>
+			<f>NarutoBaryon_Skill04_78</f>
+			<f>NarutoBaryon_Skill04_79</f>
 			<e type="setCommand">reInvincible</e>
+			<f>NarutoBaryon_Skill04_80</f>
 		</frame>
 	</action>
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">880</p>
-			<p type="attackRangeX">130</p>
-			<p type="attackRangeY">90</p>
+			<p type="attackValue">293</p>
+			<p type="attackRangeX">160</p>
+			<p type="attackRangeY">148</p>
 			<p type="cd">1</p>
-			<p type="combatPoint">9680</p>
 		</data>
 		<frame>
 			<e type="setCommand">setInvincible</e>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setOugis">10</e>
+			<f>NarutoBaryon_Baryon_Skill03_01</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/NarutoBaryon/dug3.ogg</e>
+			<f>NarutoBaryon_Baryon_Skill03_02</f>
+			<e type="setSound">Audio/NarutoBaryon/Angin.ogg</e>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Baryon_Skill03_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Baryon_Skill03_04</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Baryon_Skill03_05</f>
+			<f>NarutoBaryon_Baryon_Skill03_06</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Baryon_Skill03_07</f>
+			<f>NarutoBaryon_Baryon_Skill03_08</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Baryon_Skill03_09</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoBaryon_Baryon_Skill03_10</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Baryon_Skill03_11</f>
+			<f>NarutoBaryon_Baryon_Skill03_12</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_Baryon_Skill03_13</f>
+			<e type="setBullet">NarutoBaryonHirashin</e>
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setTransport</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_01</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_02</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_03</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_04</f>
-			<e type="setSound">Audio/NarutoHokage/BaryonNaruto_Skill04.ogg</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_05</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_06</f>
-			<e type="setAttackBox">ab_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_07</f>
-			<e type="setAttackBox">s_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_08</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_09</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_010</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_011</f>
-			<e type="setAttackBox">s_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_012</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_013</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_014</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_015</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_016</f>
-			<e type="setSound">Audio/NarutoHokage/BaryonNaruto_Skill04_1.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_017</f>
+			<f>NarutoBaryon_Baryon_Skill02_01</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/NarutoBaryon/Angin.ogg</e>
+			<f>NarutoBaryon_Baryon_Skill02_02</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoBaryon_Baryon_Skill02_03</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoBaryon_Baryon_Skill02_04</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<e type="setSound">Audio/NarutoBaryon/heaa.ogg</e>
+			<f>NarutoBaryon_Skill03_01</f>
+			<e type="setBullet">NarutoBaryonHirashin</e>
+			<e type="setSound">Audio/NarutoBaryon/dlegem.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_018</f>
+			<f>NarutoBaryon_Skill03_02</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_019</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_020</f>
+			<f>NarutoBaryon_Skill03_03</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_021</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_022</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_023</f>
-			<e type="setSound">Audio/NarutoHokage/BOOM.ogg</e>
-			<e type="setAttackBox">f2_hit</e>
-			<e type="setOugis">10</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_024</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_025</f>
+			<f>NarutoBaryon_Skill03_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill03_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setBullet">NarutoBaryonHirashin</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>NarutoBaryon_NAttack_12</f>
+			<e type="setSound">Audio/NarutoBaryon/break_sound3.ogg</e>
+			<f>NarutoBaryon_NAttack_13</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoBaryon_NAttack_14</f>
+			<f>NarutoBaryon_NAttack_15</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setBullet">NarutoBaryonAura</e>
+			<f>NarutoBaryon_NAttack_16</f>
+			<f>NarutoBaryon_NAttack_17</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoBaryon_NAttack_18</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_NAttack_19</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_NAttack_20</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_NAttack_01</f>
+			<e type="setBullet">NarutoBaryonAura</e>
+			<e type="setBullet">NarutoBaryonHirashin</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>NarutoBaryon_Skill04_01</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setAttackBox">ct_hit</e>
+			<f>NarutoBaryon_Skill04_02</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setAttackBox">ct_hit</e>
+			<f>NarutoBaryon_Skill04_03</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_04</f>
+			<f>NarutoBaryon_Skill04_05</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_06</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_07</f>
+			<e type="setSound">Audio/NarutoBaryon/dug.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_08</f>
+			<e type="setDelay">-5</e>
 			<e type="setAttackBox">a_hit</e>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_026</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_027</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_028</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_029</f>
-			<f>NarutoBaryon_NarutoBaryonMode_Skill04_030</f>
+			<f>NarutoBaryon_Skill04_09</f>
+			<e type="setDelay">-9</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoBaryon_Skill04_10</f>
+			<e type="setDelay">-8</e>
+			<f>NarutoBaryon_Skill04_11</f>
+			<e type="setBullet">NarutoBaryonHirashin</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>NarutoBaryon_Baryon_Skill04_01</f>
+			<f>NarutoBaryon_Baryon_Skill04_02</f>
+			<e type="setSound">Audio/NarutoBaryon/dlegem.ogg</e>
+			<e type="setAttackBox">f2_hit</e>
+			<f>NarutoBaryon_Baryon_Skill04_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Baryon_Skill04_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Baryon_Skill04_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Baryon_Skill04_06</f>
+			<f>NarutoBaryon_Baryon_Skill04_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Baryon_Skill04_08</f>
+			<f>NarutoBaryon_Baryon_Skill04_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Baryon_Skill04_10</f>
+			<f>NarutoBaryon_Baryon_Skill04_11</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>NarutoBaryon_Skill04_12</f>
+			<e type="setSound">Audio/NarutoBaryon/dash_effect.ogg</e>
+			<f>NarutoBaryon_Skill04_13</f>
+			<f>NarutoBaryon_Skill04_14</f>
+			<f>NarutoBaryon_Skill04_15</f>
+			<f>NarutoBaryon_Skill04_16</f>
+			<e type="setSound">Audio/NarutoBaryon/break_sound3.ogg</e>
+			<f>NarutoBaryon_Skill04_17</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_18</f>
+			<e type="setSound">Audio/NarutoBaryon/dash_effect.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_19</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_20</f>
+			<f>NarutoBaryon_Skill04_21</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_22</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Skill04_23</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>NarutoBaryon_Baryon_Skill05_01</f>
+			<e type="setSound">Audio/NarutoBaryon/wus.ogg</e>
+			<f>NarutoBaryon_Baryon_Skill05_02</f>
+			<f>NarutoBaryon_Baryon_Skill05_03</f>
+			<f>NarutoBaryon_Baryon_Skill05_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Baryon_Skill05_05</f>
+			<f>NarutoBaryon_Baryon_Skill05_06</f>
+			<f>NarutoBaryon_BW_Move_01</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_BW_Move_02</f>
+			<e type="setDelay">-5</e>
+			<f>NarutoBaryon_BW_Move_03</f>
+			<e type="setSound">Audio/NarutoBaryon/bum.ogg</e>
+			<f>NarutoBaryon_Baryon_Skill05_07</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>NarutoBaryon_Baryon_Skill05_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Baryon_Skill05_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Baryon_Skill05_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Baryon_Skill05_11</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Baryon_Skill05_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Baryon_Skill05_13</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoBaryon_Baryon_Skill05_14</f>
+			<f>NarutoBaryon_Baryon_Skill05_15</f>
+			<f>NarutoBaryon_Baryon_Skill05_16</f>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>

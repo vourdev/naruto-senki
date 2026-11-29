@@ -58,9 +58,6 @@ public:
 
 	uint32_t			_deadNum;
 	uint32_t			_flogNum;
-	uint32_t			_killStreak = 0;
-	uint32_t			_multiKillCount = 0;
-	double				_lastKillTimeSec = -100.0;
 	PROP_UInt(_killNum, KillNum);
 	PROP_UInt(_coin, Coin);
 
@@ -489,6 +486,7 @@ public:
 	void				clearActiveBuffs();
 	std::string			resolveBuffIconFrame(int skillSlot = 0) const;
 	const std::vector<ActiveBuff> &getActiveBuffs() const { return _activeBuffs; }
+	void				cancelActionFinishCheck() { unschedule(schedule_selector(CharacterBase::checkActionFinish)); }
 
 protected:
 	// Gear05 takes 5 s off skills 1-3; unsigned cooldown must not wrap below 1 s.

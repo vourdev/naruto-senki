@@ -45,15 +45,27 @@ HEROES = {
     "ObitoRikudou": "two_form_base", "ObitoZetsu": "two_form_final",       # ObitoRikudou -> ObitoZetsu
     "Deidara": "one_form",
     "Itachi": "one_form",
-    "NarutoHokage": "two_form_base", "NarutoBaryon": "two_form_final",   # NarutoHokage -> NarutoBaryon                  # kit replaced by Itachi ET (2026-11-27)                 # kit replaced by Deidara ET (2026-11-27)              # replaced ObitoUnmask/ObitoRikudou (2026-11-27)
     "Isshiki": "one_form",
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
-    "MadaraUchiha": "two_form_base", "MadaraSixPaths": "two_form_final",
+    "Jiraiya": "two_form_base", "SageJiraiya": "two_form_final",
+    # three forms: MadaraEMS -> MadaraUchiha (Rebirth) -> MadaraSixPaths
+    "MadaraEMS": "three_form_base", "MadaraUchiha": "three_form_mid", "MadaraSixPaths": "three_form_final",
     # ImmortalSasuke (stock) -> SasukeRinnegan (2-form chain)
     "SasukeRinnegan": "two_form_final",
+    # one form V2 replacements & RoshiEdo
+    "Hiruzen": "one_form",
+    "Tobirama": "one_form",
+    "RoshiEdo": "one_form",
+    "Yamato": "one_form",
+    "Mangetsu": "one_form",
+    "Hamura": "one_form",
+    "NarutoHokage": "two_form_base", "NarutoBaryon": "three_form_final",
+    "Momoshiki": "two_form_base", "MomoshikiImmortal": "two_form_final",
     # ShindenSasuke (standalone Page Extra hero, ougi 2 = 12 s Perfect Susanoo transform using skill11)
     "ShindenSasuke": "one_form",
+    "Boruto": "one_form",
+    "KillerBee": "one_form",
     # three forms: weak early, strong late (first two forms are stock)
     "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm
 }
@@ -62,13 +74,13 @@ HEROES = {
 NOT_ON_CURVE = frozenset([
     "Ao", "Aoba", "Ashura", "Asuma", "Cee", "Chiyo", "Choji", "Chojuro", "Dankato", "Danzo",
     "DanzoAwakened", "Darui", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
-    "Hidan", "Hinata", "Hiruzen", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Izuna",
-    "Jiraiya", "Jirobo", "Jugo", "Juzo", "Kaguya", "Kakashi", "Kakuzu", "Kankuro", "Karin", "Kiba",
+    "Hidan", "Hinata", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Izuna",
+    "Jirobo", "Jugo", "Juzo", "Kaguya", "Kakashi", "Kakuzu", "Kankuro", "Karin", "Kiba",
     "Kidomaru", "Kimimaro", "Kisame", "Konan", "Kushimaru", "Lee", "Menma", "Mifune",
     "MinatoHokage", "Mizuki", "Motoi", "Nagato", "Naruto", "Neji", "Omoi", "Orochimaru",
-    "Pain", "Raido", "RikudoNaruto", "RockLee", "SageJiraiya", "SageNaruto", "Sai", "Sakon&Ukon",
+    "Pain", "Raido", "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
     "Sakura", "Sasori", "Shikamaru", "Shino", "Shisui", "Suigetsu", "Tayuya", "Temari", "Tenten",
-    "Tobirama", "Torune", "Tsunade", "Utakata", "Zabuza", "Zetsu"
+    "Torune", "Tsunade", "Utakata", "Zabuza", "Zetsu"
 ])
 
 # Cooldown bounds (seconds) for skills 1-3 of curve heroes; ougis are chakra-gated (cd 1).
@@ -78,7 +90,7 @@ CD_BOUNDS = {"skill01": (8, 20), "skill02": (10, 25), "skill03": (15, 40)}
 # Their damage = nAttack hits x swings during the clone time (one swing per SWING_INTERVAL s).
 CLONE_SUMMONS = {}
 # Buff-transform forms (e.g. ShindenSasuke skill05 cBuff 18): damage = skill11 hits x swings during attackRangeY s.
-BUFF_TRANSFORM_ATTACK = {"ShindenSasuke": "skill11"}
+BUFF_TRANSFORM_ATTACK = {"ShindenSasuke": "skill11", "Hamura": "skill12"}
 SWING_INTERVAL = 1.5
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
 TOLERANCE = 0.25          # within +-25% of the curve target

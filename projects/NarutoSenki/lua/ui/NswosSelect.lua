@@ -7,22 +7,29 @@ local u = nswos.u
 local TEX_LOCAL = UI_TEX_TYPE_LOCAL or 0
 
 NswosSelect = {
-    SEL_SCALE = 0.33,          -- diamond buttons
+    SEL_SCALE = 0.275,         -- diamond buttons (8 cols x 3 rows, connected border-to-border)
+    CURSOR_SCALE = 0.300,      -- 1P/COM brackets proportioned to SEL_SCALE
     COLS = 8,
     ROWS = 3,
-    GROUP_GAP = 8,             -- gap between the 4+4 column groups
-    ROW_PITCH = 54,            -- room for the section labels above each row
+    GROUP_GAP = 0,             -- uniform column gap across all 8 columns
 }
 
--- diamond size and column pitch in BlackSoul design units
+-- diamond size and center-to-center pitch in BlackSoul design units
 function NswosSelect.cell()
-    return 176 * NswosSelect.SEL_SCALE * nswos.K, u(54)
+    return 176 * NswosSelect.SEL_SCALE * nswos.K, u(46)
 end
 
--- symmetric left (1P preview) and right (COM unknown) centres around the centred 7x3 grid
+function NswosSelect.colX(col)
+    local _, pitch = NswosSelect.cell()
+    local gap = u(NswosSelect.GROUP_GAP or 0)
+    return display.cx + (col - 3.5) * pitch + (col >= 4 and gap / 2 or -gap / 2)
+end
+
+-- symmetric left (1P preview) and right (COM unknown) centres around the centred 8x3 grid
 function NswosSelect.sideCenters()
     local cellW, pitch = NswosSelect.cell()
-    local gridHalfW = 3 * pitch + cellW / 2
+    local gap = u(NswosSelect.GROUP_GAP or 0)
+    local gridHalfW = 3.5 * pitch + gap / 2 + cellW / 2
     local leftX = math.max(u(80), (display.cx - gridHalfW) * 0.5)
     local rightX = display.width - leftX
     return leftX, rightX
@@ -196,7 +203,7 @@ function SelectLayer:nswosCursorKey()
 end
 
 function SelectLayer:createCursor(key)
-    local cursor = nswos.sprite(key, 0.312)
+    local cursor = nswos.sprite(key, NswosSelect.CURSOR_SCALE)
     local fade = CCFadeIn:create(0.6)
     cursor:runAction(CCRepeatForever:create(transition.sequence({fade, fade:reverse()})))
     cursor._key = key

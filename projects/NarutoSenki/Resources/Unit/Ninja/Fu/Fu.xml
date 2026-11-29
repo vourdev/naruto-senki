@@ -336,6 +336,7 @@
         <frame>
       <e type="setSound">Audio/Fu/Fu_SkillB_xzs_head.ogg</e>
         <f>Fu_Skill05_14</f>
+        <e type="setDelay">10</e>
         <f>Fu_Skill05_15</f>
         <f>Fu_Skill05_16</f>
         </frame>

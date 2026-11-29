@@ -56,8 +56,16 @@ public:
 	void setGearType(GearType type);
 	void clearGearType();
 
+	void setDisplayFrame(SpriteFrame *newFrame) override;
+	void draw() override;
+	SpriteFrame *displayIconFrame();
+
 protected:
 	Sprite *gearIcon = nullptr;
+	Sprite *_hdIconSprite = nullptr;
+	CCSize _iconDesignSize = CCSizeZero;
+
+	void applyIconFrame(SpriteFrame *frame);
 
 	PROP_PTR(Action, _freezeAction, FreezeAction);
 	PROP(HudLayer *, _delegate, Delegate);

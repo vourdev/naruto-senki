@@ -258,7 +258,7 @@ bool HostSession::startSelect(uint32_t matchSeed, bool enemyGuardian, bool teamG
 	{
 		SelectSlot slot;
 		slot.slotIndex = uint8_t(i);
-		slot.group = uint8_t(i % 2); // 0 = Konoha, 1 = Akatsuki
+		slot.group = uint8_t(i < totalSlots / 2 ? 0 : 1); // fill Host's team (0 = Konoha) first when teamSize >= 2
 		if (i < st.slots.size())
 		{
 			slot.playerId = st.slots[i].playerId;

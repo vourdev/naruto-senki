@@ -107,12 +107,14 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
                      ("shards", "MinatoEdoKcm", "_Skill", "")],
     "Guy": [("plist", "Unit/Ninja/Guy/MGRed.plist"), ("shards", "MGRed", "", "Guy"),
             ("plist", "Unit/Ninja/Guy/MGRed_Skill.plist"), ("shards", "MGRed_Skill", "", "Guy")],
+    "MadaraEMS": [("char", "MadaraUchiha"), ("char", "MadaraSixPaths")],
     "MadaraUchiha": [("shards", "MadaraUchiha", "_Skill", ""), _ninja("MadaraSixPaths"),
                      ("plist", "Unit/Ninja/MadaraSixPaths/MadaraSixPaths_Skill.plist"),
                      ("shards", "MadaraSixPaths", "_Skill", "")],
     "Hashirama": [("char", "SageHashirama")],
     "ObitoRikudou": [("char", "ObitoZetsu")],
     "NarutoHokage": [("char", "NarutoBaryon")],
+    "Momoshiki": [("char", "MomoshikiImmortal")],
     "Danzo": [("char", "DanzoAwakened")],
     "Fu": [("char", "Torune")],
 }
@@ -1159,6 +1161,33 @@ class Linter:
         self.lint_mon_classes(report)
         self.lint_reachable_portraits(report)
 
+    @staticmethod
+    def _head_portrait_bounds_error(head_path: Path) -> str | None:
+        try:
+            from PIL import Image
+            import numpy as np
+        except ImportError:
+            return None
+        try:
+            with Image.open(head_path) as im:
+                if im.size != (748, 206):
+                    return None
+                arr = np.asarray(im.convert("RGBA").crop((0, 0, 280, 206)))
+        except Exception:
+            return None
+        a = arr[:, :, 3]
+        ys, xs = np.where(a > 24)
+        if len(xs) == 0:
+            return f"{head_path.name}: portrait region (x<280) is empty"
+        w = a[ys, xs].astype(np.float64)
+        mx = float((xs * w).sum() / w.sum())
+        my = float((ys * w).sum() / w.sum())
+        bw = int(xs.max()) - int(xs.min())
+        if bw < 75 or not (85.0 <= mx <= 165.0) or not (68.0 <= my <= 122.0):
+            return (f"{head_path.name}: portrait centroid/width out of HUD bounds "
+                    f"(mean=({mx:.1f},{my:.1f}), w={bw}; expected x in [85,165], y in [68,122], w>=75)")
+        return None
+
     def lint_reachable_portraits(self, report: Report):
         """Every reachable unit must have NSWOS HUD head art and a valid HasSlain portrait."""
         ui = self.ui_frames()
@@ -1166,8 +1195,14 @@ class Linter:
             head_rel = f"UI/NSWOS/hero/head/{u}.png"
             if not self.loader.case.exists(head_rel) or png_size(self.res / head_rel) is None:
                 report.add(u, "ui-head-missing", "error", f"reachable unit missing {head_rel}")
+            else:
+                err = self._head_portrait_bounds_error(self.res / head_rel)
+                if err:
+                    report.add(u, "ui-head-bounds", "error", err)
             slain_rel = f"UI/NSWOS/hero/slain/{u}.png"
-            has_slain = self.loader.case.exists(slain_rel) and png_size(self.res / slain_rel) is not None
+            has_slain = self.loader.case.exists(slain_rel) and png_size(self.res / slain_rel) is None if False else (
+                self.loader.case.exists(slain_rel) and png_size(self.res / slain_rel) is not None
+            )
             has_frame = (
                 self.loader.case.exists(f"UI/{u}_avatar.png")
                 or self.loader.case.exists(f"Report/{u}_rp.png")
@@ -1177,6 +1212,33 @@ class Linter:
             if not (has_slain or has_frame):
                 report.add(u, "ui-slain-missing", "error",
                            f"reachable unit missing HasSlain portrait ({slain_rel}, {u}_avatar.png, or {u}_rp.png)")
+        if self.check_registry and self.res.resolve() == RESOURCES_DIR.resolve():
+            uf_path = Path(__file__).resolve().parent / "user_hero_faces.json"
+            branding = PROJECT_ROOT.parent.parent.parent / "raw_assets" / "branding"
+            if uf_path.exists() and branding.is_dir():
+                try:
+                    from PIL import Image
+                    faces = json.loads(uf_path.read_text(encoding="utf-8"))
+                    for hero, entry in faces.items():
+                        if not isinstance(entry, list) or len(entry) < 4 or entry[3] not in ("heroes", "face_refs"):
+                            report.add(hero, "ui-face-source", "error",
+                                       f"user_hero_faces.json entry must be [ex, ey, s, 'heroes'|'face_refs']")
+                            continue
+                        ex, ey, _, src = float(entry[0]), float(entry[1]), float(entry[2]), entry[3]
+                        img_p = branding / src / f"{hero}.png"
+                        if not img_p.exists():
+                            report.add(hero, "ui-face-source", "error",
+                                       f"user_hero_faces.json source missing: raw_assets/branding/{src}/{hero}.png")
+                            continue
+                        with Image.open(img_p) as src_im:
+                            bb = src_im.getbbox()
+                            cw = (bb[2] - bb[0]) if bb else src_im.width
+                            ch = (bb[3] - bb[1]) if bb else src_im.height
+                        if not (0.0 <= ex < cw and 0.0 <= ey < ch):
+                            report.add(hero, "ui-face-source", "error",
+                                       f"user_hero_faces.json eye ({ex},{ey}) outside cropped {src}/{hero}.png ({cw}x{ch})")
+                except ImportError:
+                    pass
         for rel, line in online_hook_violations(PROJECT_ROOT):
             report.add("Online", "online-hook", "error",
                        f"{rel}:{line} references Online Battle code; only {sorted(ONLINE_HOOK_FILES)} may (isolation rule)")

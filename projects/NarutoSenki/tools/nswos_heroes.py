@@ -44,6 +44,7 @@ FACE_OVERRIDES: dict[str, tuple[float, float, float]] = {
     "Dankato": (85, 58, 1.2), "Cee": (92, 68, 1.05), "Ao": (73, 76, 1.28),
     "Kushimaru": (150, 82, 1.0), "Menma": (110, 62, 1.2),
     "MinatoHokage": (70, 82, 0.95), "Zetsu": (133, 152, 0.95),
+    "Yamato": (106.0, 58.0, 1.38),
 }
 
 
@@ -211,26 +212,31 @@ FORM_BASE = {"SageNaruto": "Naruto", "RikudoNaruto": "Naruto", "SageJiraiya": "J
 
 
 @lru_cache(maxsize=1)
-def load_user_faces() -> dict[str, tuple[float, float, float]]:
+def load_user_faces() -> dict[str, tuple[float, float, float, str]]:
     p = TOOLS_DIR / "user_hero_faces.json"
     if not p.exists():
         return {}
     raw = json.loads(p.read_text(encoding="utf-8"))
-    return {k: (float(v[0]), float(v[1]), float(v[2])) for k, v in raw.items()}
+    out: dict[str, tuple[float, float, float, str]] = {}
+    for k, v in raw.items():
+        src = str(v[3]) if len(v) >= 4 else "heroes"
+        out[k] = (float(v[0]), float(v[1]), float(v[2]), src)
+    return out
 
 
 def user_hero_face(hero: str) -> tuple[Image.Image, tuple[float, float, float, float]] | None:
-    face_ref = USER_FACE_REFS / f"{hero}.png"
-    p = face_ref if face_ref.exists() else USER_HEROES / f"{hero}.png"
-    if not p.exists():
-        return None
     faces = load_user_faces()
     if hero not in faces:
+        return None
+    ex, ey, s, src = faces[hero]
+    # Strict source binding: never mix coordinates measured on heroes/ with face_refs/ (or vice versa)
+    base_dir = USER_FACE_REFS if src == "face_refs" else USER_HEROES
+    p = base_dir / f"{hero}.png"
+    if not p.exists():
         return None
     im = Image.open(p).convert("RGBA")
     if im.getbbox():
         im = im.crop(im.getbbox())
-    ex, ey, s = faces[hero]
     return im, (ex, ey, s, 1.0)
 
 
@@ -261,9 +267,10 @@ def head_canvas(hero: str) -> Image.Image | None:
     px = mask.load()
     for y in range(0, 182):
         fy = 1.0 if y < 140 else max(0.0, 1 - (y - 140) / 42)
-        for x in range(30, 262):
-            fx = 1.0 if x < 222 else max(0.0, 1 - (x - 222) / 40)
-            px[x, y] = int(255 * fy * fx)
+        for x in range(8, 262):
+            fx_l = 1.0 if x >= 24 else max(0.0, (x - 8) / 16.0)
+            fx_r = 1.0 if x < 222 else max(0.0, 1 - (x - 222) / 40)
+            px[x, y] = int(255 * fy * fx_l * fx_r)
     alpha = ImageChops.multiply(canvas.getchannel("A"), mask)
     canvas.putalpha(alpha)
     return canvas
@@ -299,8 +306,6 @@ def sprite_head_canvas(unit: str) -> Image.Image | None:
     if head is None:
         if unit in FORM_BASE:
             return head_canvas(FORM_BASE[unit])
-        if unit == "MG":
-            head = bs_frame("MG_avatar", ("UI",))
         if head is None:
             owners = L.extras_owner_map().get(unit, [])
             for o in owners:
@@ -317,9 +322,10 @@ def sprite_head_canvas(unit: str) -> Image.Image | None:
     px = mask.load()
     for y in range(0, 182):
         fy = 1.0 if y < 140 else max(0.0, 1 - (y - 140) / 42)
-        for x in range(30, 262):
-            fx = 1.0 if x < 222 else max(0.0, 1 - (x - 222) / 40)
-            px[x, y] = int(255 * fy * fx)
+        for x in range(8, 262):
+            fx_l = 1.0 if x >= 24 else max(0.0, (x - 8) / 16.0)
+            fx_r = 1.0 if x < 222 else max(0.0, 1 - (x - 222) / 40)
+            px[x, y] = int(255 * fy * fx_l * fx_r)
     alpha = ImageChops.multiply(canvas.getchannel("A"), mask)
     canvas.putalpha(alpha)
     return canvas
@@ -356,8 +362,33 @@ SLAIN_ALIAS_MAP = {
 }
 
 
+def _slain_circle_mask(sz: int = 144) -> Image.Image:
+    """Alpha circle matching KillBanner/rp_ring inner-to-outer band so no corner pixels leak."""
+    rp_mask = PROJECT_ROOT / "Resources" / "UI" / "KillBanner" / "rp_mask.png"
+    if rp_mask.exists():
+        m = Image.open(rp_mask).convert("RGBA").getchannel("A")
+        if m.size == (138, 138):
+            return m.crop((3, 3, 135, 135)).resize((sz, sz), Image.Resampling.LANCZOS)
+        return m.resize((sz, sz), Image.Resampling.LANCZOS)
+    from PIL import ImageDraw
+    mask = Image.new("L", (sz * 2, sz * 2), 0)
+    pad = round(sz * 2 * (7.0 / 144.0))
+    ImageDraw.Draw(mask).ellipse((pad, pad, sz * 2 - pad, sz * 2 - pad), fill=255)
+    return mask.resize((sz, sz), Image.Resampling.LANCZOS)
+
+
 def slain_portrait(hero: str) -> Image.Image | None:
-    """Centered 144x144 circular-ready HasSlain badge portrait (eyes ~42-44% from top)."""
+    """Centered 144x144 circular-masked HasSlain badge portrait (eyes ~42-44% from top)."""
+    im = _slain_portrait_raw(hero)
+    if im is None:
+        return None
+    from PIL import ImageChops
+    alpha = ImageChops.darker(im.getchannel("A"), _slain_circle_mask(im.width))
+    im.putalpha(alpha)
+    return im
+
+
+def _slain_portrait_raw(hero: str) -> Image.Image | None:
     import make_select_diamond as D
     import narsen_lint as L
 
@@ -370,7 +401,6 @@ def slain_portrait(hero: str) -> Image.Image | None:
     special_specs = {
         "Itachi": (WORKSPACE / "raw_assets" / "ninja_storm_connections_extracted" / "Sliced_Sprites" / "Unit" / "Record" / "ItachiEdo_full.png", 218.0, 66.0, 0.92),
         "ETMadara": (PROJECT_ROOT / "Resources" / "Ougis" / "ETMadara_CutIn.png", 106.0, 86.0, 0.98),
-        "MG": (PROJECT_ROOT / "Resources" / "Ougis" / "MG_CutIn.png", 165.0, 138.0, 1.02),
     }
     if hero in special_specs:
         sp_path, ex, ey, k = special_specs[hero]
@@ -443,10 +473,10 @@ def slain_portrait(hero: str) -> Image.Image | None:
         return out
 
     if hero in FORM_BASE:
-        return slain_portrait(FORM_BASE[hero])
+        return _slain_portrait_raw(FORM_BASE[hero])
     owners = L.extras_owner_map().get(hero, [])
     for o in owners:
-        op = slain_portrait(o)
+        op = _slain_portrait_raw(o)
         if op is not None:
             return op
     return None

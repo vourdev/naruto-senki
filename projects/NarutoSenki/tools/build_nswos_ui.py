@@ -32,7 +32,7 @@ N1 = WORKSPACE / "raw_assets" / "nswos_1.0.2_extracted"
 NL = WORKSPACE / "raw_assets" / "nswos_ninja_legends_extracted"
 
 K = 320.0 / 352.0
-DENSITY = 2.0
+DENSITY = 4.0
 MAX_TEXTURE = 2048
 
 S1 = N1 / "Standalone_PNG" / "UI"
@@ -154,11 +154,12 @@ MANIFEST: dict[str, tuple[Path, float, float]] = {
 # per-hero select art (diamond button + full-body preview), see tools/nswos_heroes.py
 HERO_SEL_SCALE = 0.33   # NSWOS SelectButton scale on the 3v3 select screen
 HERO_HALF_SCALE = 0.358  # NSWOS HeroHalf scale on the 3v3 select screen
-HERO_HALF_DENSITY = 1.5
+HERO_HALF_DENSITY = 4.0
 HUD_PANEL_SCALE = 0.344   # HUD panel / head canvas (748 px wide -> 234 BlackSoul units)
 
 BRANDING = WORKSPACE / "raw_assets" / "branding"
 NSWOS_CARD = (328, 496)  # size of the NSWOS mode cards; user cards are normalised to it
+USER_CARD_HD = (656, 992)  # 2x HD stored size for user/generated cards
 # user-made mode cards (no NSWOS equivalent): key -> source
 # studio splash shown before the title (user art, black background)
 STUDIO_SPLASH = BRANDING / "studio_splash.png"
@@ -180,9 +181,9 @@ FRAME_NAMES: list[str] = []
 def store(key: str, src: Path, nswos_scale: float, density: float) -> float:
     im = Image.open(src).convert("RGBA")
     ratio = min(1.0, nswos_scale * K * density)
+    if max(im.width, im.height) * ratio > MAX_TEXTURE:
+        ratio = MAX_TEXTURE / max(im.width, im.height)
     w, h = max(1, round(im.width * ratio)), max(1, round(im.height * ratio))
-    if max(w, h) > MAX_TEXTURE:
-        raise SystemExit(f"[NSWOS_UI] {key}: {w}x{h} exceeds {MAX_TEXTURE}; lower its density")
     if (w, h) != im.size:
         im = im.resize((w, h), Image.Resampling.LANCZOS)
     out = OUT_DIR / f"{key}.png"
@@ -251,22 +252,21 @@ def card_alpha(im: Image.Image) -> Image.Image:
 
 
 def build_user_cards() -> dict[str, float]:
-    """Trim, fit to the NSWOS card size and store like the NSWOS cards (ratio relative to 328 px)."""
-    import tempfile
+    """Trim, fit to 2x HD NSWOS card size (656x992) and return ratio relative to 328 px base."""
     ratios = {}
-    with tempfile.TemporaryDirectory() as tmp:
-        for key, src in USER_CARDS.items():
-            if not src.exists():
-                print(f"[NSWOS_UI] {key}: {src.name} missing, card skipped")
-                continue
-            im = card_alpha(Image.open(src))
-            bbox = im.getbbox()
-            if bbox:
-                im = im.crop(bbox)
-            im = im.resize(NSWOS_CARD, Image.Resampling.LANCZOS)
-            norm = Path(tmp) / f"{key.replace('/', '_')}.png"
-            im.save(norm)
-            ratios[key] = store(key, norm, 0.32, DENSITY)
+    for key, src in USER_CARDS.items():
+        if not src.exists():
+            print(f"[NSWOS_UI] {key}: {src.name} missing, card skipped")
+            continue
+        im = card_alpha(Image.open(src))
+        bbox = im.getbbox()
+        if bbox:
+            im = im.crop(bbox)
+        im = im.resize(USER_CARD_HD, Image.Resampling.LANCZOS)
+        out = OUT_DIR / f"{key}.png"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        im.save(out, optimize=True)
+        ratios[key] = USER_CARD_HD[0] / float(NSWOS_CARD[0])
     return ratios
 
 
@@ -293,16 +293,44 @@ def clean_black_margin(src: Path) -> Path:
 
 
 def build_record_box() -> dict[str, float]:
-    """Record info box: the record tip frame 9-sliced (corners kept) to the box size."""
+    """Record info box: enlarge top header band (~22 design units) so OUGI/SKILL titles & types sit cleanly above the gold divider."""
     import nswos_overrides
-    # same art as the character card (gold corner ornaments, dark crimson smoke), 9-sliced
     src = BRANDING / "skill_record_bg.png"
     if not src.exists():
         return {}
-    w, h = (round(v * DENSITY) for v in RECORD_INFO_BOX)
-    card = card_alpha(Image.open(src))
-    card = card.resize((card.width // 3, card.height // 3), Image.Resampling.LANCZOS)  # ~400 px: corners ~55 px
-    box = nswos_overrides.nine(card, (w, h), 56)
+    w, h = (round(v * DENSITY) for v in RECORD_INFO_BOX)  # 856 x 480 (4x of 214 x 120)
+    raw = card_alpha(Image.open(src))
+    bbox = raw.getbbox()
+    if bbox:
+        raw = raw.crop(bbox)
+    sw, sh = raw.size  # 1184 x 1285; header divider @ y=134, footer divider @ y=1056
+    hdr_h = round(22.0 * DENSITY)   # 88px (22 design units tall -> plenty of room for titles!)
+    ftr_h = round(19.0 * DENSITY)   # 76px (19 design units bottom footer)
+    mid_h = h - hdr_h - ftr_h       # 316px body
+
+    def _band_h_stretch(band: Image.Image, target_h: int) -> Image.Image:
+        # Preserve left/right gold Konoha corner filigree proportionally, stretch center strip
+        bh_scale = target_h / band.height
+        tw = max(1, round(band.width * bh_scale))
+        scaled = band.resize((tw, target_h), Image.Resampling.LANCZOS)
+        cap = min(tw // 3, w // 3, round(24 * DENSITY))
+        out_b = Image.new("RGBA", (w, target_h), (0, 0, 0, 0))
+        out_b.alpha_composite(scaled.crop((0, 0, cap, target_h)), (0, 0))
+        mid_strip = scaled.crop((cap, 0, tw - cap, target_h)).resize((w - 2 * cap, target_h), Image.Resampling.LANCZOS)
+        out_b.alpha_composite(mid_strip, (cap, 0))
+        out_b.alpha_composite(scaled.crop((tw - cap, 0, tw, target_h)), (w - cap, 0))
+        return out_b
+
+    top_band = _band_h_stretch(raw.crop((0, 0, sw, 138)), hdr_h)
+    mid_src = raw.crop((0, 138, sw, 1054)).resize((sw // 3, (1054 - 138) // 3), Image.Resampling.LANCZOS)
+    mid_band = nswos_overrides.nine(mid_src, (w, mid_h), 12)
+    bot_band = _band_h_stretch(raw.crop((0, 1054, sw, sh)), ftr_h)
+
+    box = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    box.alpha_composite(top_band, (0, 0))
+    box.alpha_composite(mid_band, (0, hdr_h))
+    box.alpha_composite(bot_band, (0, hdr_h + mid_h))
+
     out = OUT_DIR / "record" / "info_box.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     box.save(out, optimize=True)
@@ -312,35 +340,256 @@ def build_record_box() -> dict[str, float]:
 SHOP_SCALE = 0.544  # NSWOS gear shop panel scale (from the NSWOS screenshot, 240/441 of 352)
 
 
+def _draw_nswos_coin(sz: int = 64) -> Image.Image:
+    """Crisp high-res antique-gold Konoha Ryo coin emblem (matching record/icon_coin)."""
+    from PIL import ImageDraw
+    s = 4
+    w = sz * s
+    cn = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    dg = ImageDraw.Draw(cn)
+    pad = round(w * 0.08)
+    dg.ellipse((pad, pad, w - pad, w - pad), fill=(208, 156, 58, 255), outline=(250, 224, 142, 255), width=max(2, round(w * 0.055)))
+    p2 = round(w * 0.19)
+    dg.ellipse((p2, p2, w - p2, w - p2), fill=(158, 106, 32, 255), outline=(244, 204, 112, 230), width=max(1, round(w * 0.03)))
+    h0, h1 = round(w * 0.40), round(w * 0.60)
+    dg.rectangle((h0, h0, h1, h1), fill=(22, 18, 26, 245), outline=(246, 212, 122, 255), width=max(1, round(w * 0.035)))
+    return cn.resize((sz, sz), Image.Resampling.LANCZOS)
+
+
+def _draw_gold_frame_box(canvas: Image.Image, box: tuple[int, int, int, int], fill: tuple[int, int, int, int],
+                         outer_col=(188, 148, 76, 225), inner_col=(64, 52, 34, 210), width: int = 2, corner_pips: bool = False) -> None:
+    """Draw a recessed dark obsidian box with NSWOS double gold rim and optional corner diamond pips."""
+    from PIL import ImageDraw
+    x0, y0, x1, y1 = box
+    overlay = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(overlay)
+    d.rectangle((x0, y0, x1, y1), fill=fill, outline=outer_col, width=width)
+    d.rectangle((x0 + width + 1, y0 + width + 1, x1 - width - 1, y1 - width - 1), outline=inner_col, width=1)
+    if corner_pips:
+        pip = (232, 194, 112, 245)
+        r = max(3, width + 1)
+        for cx, cy in ((x0 + 1, y0 + 1), (x1 - 1, y0 + 1), (x0 + 1, y1 - 1), (x1 - 1, y1 - 1)):
+            d.polygon([(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)], fill=pip)
+    canvas.alpha_composite(overlay)
+
+
+def _gear_item_art(idx: int) -> Image.Image:
+    """Extract highest-clarity transparent icon art for gear `idx` (0..11)."""
+    sg = S1 / "GearUI" / f"smallgear_{idx:02d}.png"
+    if sg.exists() and idx < 9:
+        im = Image.open(sg).convert("RGBA")
+        # 50x42 has slight 4px top margin -> trim to true artwork bbox cleanly
+        bbox = im.getbbox()
+        return im.crop(bbox) if bbox else im
+    src = RESOURCES / "Gears" / f"gear_{idx:02d}.png"
+    im = Image.open(src).convert("RGBA")
+    bbox = im.getbbox()
+    return im.crop(bbox) if bbox else im
+
+
+def _build_gear_medallion(idx: int, sz: int = 248) -> Image.Image:
+    """Unified high-res NSWOS dark obsidian & antique gold gear coin (active=500, passive=1000)."""
+    from PIL import ImageDraw, ImageFont
+    import math
+    active = (idx % 3 == 0)
+    price_str = "500" if active else "1000"
+    w = sz * 2  # 2x supersampled for razor-sharp rims and digits
+    cx = cy = w // 2
+    out = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    d = ImageDraw.Draw(out)
+
+    # Outer bezel & disc palette (active: steel-obsidian + bronze gold; passive: crimson-obsidian + bright gold)
+    rim_hi = (224, 186, 108, 255) if active else (246, 212, 124, 255)
+    rim_lo = (118, 86, 40, 255) if active else (142, 98, 40, 255)
+    bg_outer = (16, 22, 32, 255) if active else (28, 15, 20, 255)
+    bg_inner = (32, 46, 66, 255) if active else (58, 24, 30, 255)
+
+    r_outer = w // 2 - 6
+    r_inner = r_outer - 16
+    # Outer dark shadow + antique gold bevel ring
+    d.ellipse((cx - r_outer - 4, cy - r_outer - 4, cx + r_outer + 4, cy + r_outer + 4), fill=(6, 6, 10, 220))
+    d.ellipse((cx - r_outer, cy - r_outer, cx + r_outer, cy + r_outer), fill=rim_lo, outline=rim_hi, width=6)
+    d.ellipse((cx - r_inner - 6, cy - r_inner - 6, cx + r_inner + 6, cy + r_inner + 6), outline=(54, 40, 22, 240), width=4)
+
+    # Radial disc fill clipped cleanly inside circle
+    disc = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(disc)
+    steps = 28
+    for s in range(steps):
+        t = s / max(1, steps - 1)
+        rr = round(r_inner * (1.0 - t * 0.85))
+        col = tuple(round(bg_outer[c] + (bg_inner[c] - bg_outer[c]) * t) for c in range(3)) + (255,)
+        dd.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=col)
+
+    # Subtle 12-spoke Konoha sunburst rays
+    ray_layer = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(ray_layer)
+    for k in range(12):
+        a0 = math.radians(k * 30 - 5)
+        a1 = math.radians(k * 30 + 5)
+        p1 = (cx + math.cos(a0) * r_inner, cy + math.sin(a0) * r_inner)
+        p2 = (cx + math.cos(a1) * r_inner, cy + math.sin(a1) * r_inner)
+        rd.polygon([(cx, cy), p1, p2], fill=(255, 225, 165, 16))
+    disc.alpha_composite(ray_layer)
+
+    # Bottom dark price ribbon band (clipped to inner disc)
+    rib_y = round(cy + r_inner * 0.44)
+    dd2 = ImageDraw.Draw(disc)
+    dd2.rectangle((cx - r_inner, rib_y, cx + r_inner, cy + r_inner), fill=(10, 10, 15, 228))
+    dd2.line((cx - r_inner, rib_y, cx + r_inner, rib_y), fill=rim_hi, width=5)
+
+    # Clip disc to inner circle
+    c_mask = Image.new("L", (w, w), 0)
+    ImageDraw.Draw(c_mask).ellipse((cx - r_inner, cy - r_inner, cx + r_inner, cy + r_inner), fill=255)
+    out.paste(disc, (0, 0), c_mask)
+
+    # East/West gold stud rivets on ring
+    for rx in (cx - r_outer + 7, cx + r_outer - 7):
+        d.polygon([(rx, cy - 10), (rx + 9, cy), (rx, cy + 10), (rx - 9, cy)], fill=rim_hi, outline=(42, 30, 16, 255))
+
+    # Crisp centered gear icon artwork above ribbon
+    art_im = _gear_item_art(idx)
+    avail_h = rib_y - (cy - r_inner) - 24
+    avail_w = round(r_inner * 1.44)
+    sc = min(avail_w / max(1, art_im.width), avail_h / max(1, art_im.height))
+    aw, ah = max(1, round(art_im.width * sc)), max(1, round(art_im.height * sc))
+    art_rs = art_im.resize((aw, ah), Image.Resampling.LANCZOS)
+    ax = cx - aw // 2
+    ay = (cy - r_inner + rib_y) // 2 - ah // 2 + 2
+    # Subtle soft drop shadow beneath item art
+    sh = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    sh.paste((8, 6, 12, 160), (ax + 4, ay + 6), art_rs.getchannel("A"))
+    out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
+    out.alpha_composite(art_rs, (ax, ay))
+
+    # Price digits in crisp bold outline typography
+    font_path = RESOURCES / "Fonts" / "arial.ttf"
+    try:
+        font = ImageFont.truetype(str(font_path), 76)
+        d.text((cx, (rib_y + cy + r_inner) // 2 - 4), price_str, font=font, anchor="mm",
+               fill=(252, 236, 184, 255), stroke_width=6, stroke_fill=(12, 10, 14, 245))
+    except Exception:
+        import nswos_overrides
+        txt = nswos_overrides.serif_text(price_str)
+        bh = max(1, round((cy + r_inner - rib_y) * 0.65))
+        bw = max(1, round(txt.width * bh / max(1, txt.height)))
+        out.alpha_composite(txt.resize((bw, bh), Image.Resampling.LANCZOS), (cx - bw // 2, rib_y + 6))
+
+    return out.resize((sz, sz), Image.Resampling.LANCZOS)
+
+
 def build_shop() -> dict[str, float]:
-    """NSWOS gear shop art: panel, Buy button, round gear icons (price baked in) and the small
-    gear icons shown in the HUD gear slots. Gears 09-11 exist only in BlackSoul: their round
-    icons reuse an NSWOS ring of the same price with the BlackSoul icon inside."""
+    """NSWOS gear shop art: obsidian/crimson/gold shop panel, crimson BUY button, selection ring,
+    12 cohesive high-res gear medallions, HUD gold pill & slanted HUD gear slot."""
     import tempfile
     from PIL import ImageDraw
-    g = S1 / "GearUI"
-    ratios = {"shop/bg": store("shop/bg", g / "gear_bg.png", SHOP_SCALE, DENSITY),
-              "shop/buy": store("shop/buy", g / "gear_buy.png", SHOP_SCALE, DENSITY)}
+    import nswos_overrides
+
+    ratios: dict[str, float] = {}
+
+    # 1. Shop background (2x HiDPI: 1258x882 for 629x441 design coords -> ratio = 2.0)
+    W, H = 1258, 882
+    card_src = BRANDING / "skill_record_bg.png"
+    if card_src.exists():
+        card = card_alpha(Image.open(card_src))
+        card = card.resize((card.width // 3, card.height // 3), Image.Resampling.LANCZOS)
+        bg = nswos_overrides.nine(card, (W, H), 56)
+    else:
+        bg = Image.new("RGBA", (W, H), (16, 16, 22, 248))
+        _draw_gold_frame_box(bg, (6, 6, W - 7, H - 7), (18, 18, 24, 245), (208, 168, 88, 255), (60, 48, 28, 220), width=4, corner_pips=True)
+
+    # Subtle obsidian darkening inside frame for readable shop list & detail contrast
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(shade).rectangle((28, 28, W - 29, H - 29), fill=(10, 10, 14, 118))
+    bg.alpha_composite(shade)
+
+    # Top header divider rule (y=88 at 2x = y=44 logical; leaves y=14..44 clean for "GEAR SHOP")
+    hdr_band = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(hdr_band)
+    hd.rectangle((22, 16, W - 23, 86), fill=(18, 18, 26, 210))
+    hd.line((26, 86, W - 27, 86), fill=(196, 156, 82, 230), width=3)
+    bg.alpha_composite(hdr_band)
+
+    # Left scrollable gear list recessed tray (contains GearLayer listRect 46..373 x 62..335 -> 2x 92..746 x 124..670)
+    _draw_gold_frame_box(bg, (64, 112, 772, 688), (12, 12, 17, 236),
+                         outer_col=(184, 145, 74, 215), inner_col=(52, 42, 28, 200), width=3, corner_pips=True)
+
+    # Right detail card centered around x=1030 (515 logical -> 842..1218 x 112..714)
+    _draw_gold_frame_box(bg, (842, 112, 1218, 714), (16, 15, 22, 236),
+                         outer_col=(196, 158, 84, 228), inner_col=(58, 45, 28, 210), width=3, corner_pips=True)
+    # Title banner strip on detail card (y=115..192 -> vertical center 153 ~ pt(515, 72) = y=144)
+    _draw_gold_frame_box(bg, (846, 115, 1214, 192), (52, 18, 24, 220),
+                         outer_col=(188, 148, 76, 200), inner_col=(72, 32, 36, 180), width=2, corner_pips=False)
+    # Subtle rule above active/passive tag & BUY button
+    rule = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(rule).line((866, 560, 1194, 560), fill=(140, 112, 62, 150), width=2)
+    bg.alpha_composite(rule)
+
+    # Bottom-left 3 equipped sockets at x={239, 439, 639}, y=791 (logical {119.5, 219.5, 319.5}, y=395.5)
+    for sx in (239, 439, 639):
+        _draw_gold_frame_box(bg, (sx - 58, 791 - 58, sx + 58, 791 + 58), (16, 16, 22, 240),
+                             outer_col=(192, 152, 78, 235), inner_col=(58, 46, 30, 215), width=3, corner_pips=True)
+
+    # Bottom-right Gold Balance pill (842..1218 x 744..838, y_mid=791)
+    _draw_gold_frame_box(bg, (842, 744, 1218, 838), (14, 15, 21, 240),
+                         outer_col=(196, 158, 84, 230), inner_col=(58, 46, 30, 215), width=3, corner_pips=False)
+    coin = _draw_nswos_coin(60)
+    bg.alpha_composite(coin, (862, 791 - 30))
+
+    shop_dir = OUT_DIR / "shop"
+    shop_dir.mkdir(parents=True, exist_ok=True)
+    bg.save(shop_dir / "bg.png", optimize=True)
+    ratios["shop/bg"] = 2.0
+
+    # 2. Crimson/gold NSWOS BUY button (254x86 = 2x of 127x43 -> ratio = 2.0)
+    pri = OUT_DIR / "buttons" / "primary.png"
+    if pri.exists():
+        pim = Image.open(pri).convert("RGBA")
+        # 3-slice horizontally after matching target height so Konoha diamond brackets never squash
+        th = 86
+        tw = round(pim.width * th / max(1, pim.height))
+        prs = pim.resize((tw, th), Image.Resampling.LANCZOS)
+        cap = min(tw // 3, 72)
+        buy_btn = Image.new("RGBA", (254, th), (0, 0, 0, 0))
+        buy_btn.alpha_composite(prs.crop((0, 0, cap, th)), (0, 0))
+        mid = prs.crop((cap, 0, tw - cap, th)).resize((254 - 2 * cap, th), Image.Resampling.LANCZOS)
+        buy_btn.alpha_composite(mid, (cap, 0))
+        buy_btn.alpha_composite(prs.crop((tw - cap, 0, tw, th)), (254 - cap, 0))
+    else:
+        buy_btn = Image.new("RGBA", (254, 86), (112, 24, 28, 245))
+        _draw_gold_frame_box(buy_btn, (0, 0, 253, 85), (112, 24, 28, 245), (218, 178, 92, 255), (150, 48, 44, 220), width=4, corner_pips=True)
+    buy_txt = nswos_overrides.serif_text("BUY")
+    bh = 44
+    bw = max(1, round(buy_txt.width * bh / max(1, buy_txt.height)))
+    buy_glyph = buy_txt.resize((bw, bh), Image.Resampling.LANCZOS)
+    shadow = Image.new("RGBA", buy_btn.size, (0, 0, 0, 0))
+    shadow.paste((12, 6, 8, 200), ((254 - bw) // 2 + 2, (86 - bh) // 2 + 3), buy_glyph.getchannel("A"))
+    buy_btn.alpha_composite(shadow)
+    buy_btn.alpha_composite(buy_glyph, ((254 - bw) // 2, (86 - bh) // 2 - 1))
+    buy_btn.save(shop_dir / "buy.png", optimize=True)
+    ratios["shop/buy"] = 2.0
+
+    # 3. Active selection gold reticle ring (used by GearLayer::highlight)
+    sel_sz = 280
+    sel = Image.new("RGBA", (sel_sz, sel_sz), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sel)
+    sd.ellipse((10, 10, sel_sz - 11, sel_sz - 11), outline=(255, 218, 118, 235), width=6)
+    sd.ellipse((18, 18, sel_sz - 19, sel_sz - 19), outline=(218, 72, 48, 195), width=4)
+    # 4 cardinal diamond markers
+    mc = sel_sz // 2
+    for px, py in ((mc, 10), (mc, sel_sz - 10), (10, mc), (sel_sz - 10, mc)):
+        sd.polygon([(px, py - 9), (px + 9, py), (px, py + 9), (px - 9, py)], fill=(255, 234, 152, 255), outline=(90, 52, 18, 255))
+    sel.save(shop_dir / "selected.png", optimize=True)
+    ratios["shop/selected"] = 1.0
+
+    # 4. 12 Unified NSWOS gear medallions & HUD smallgear icons
     with tempfile.TemporaryDirectory() as tmp:
         for i in range(12):
-            src = g / f"gear_{i:02d}.png"
-            if not src.exists():
-                ring = Image.open(g / ("gear_06.png" if i % 3 == 0 else "gear_07.png")).convert("RGBA")
-                w, h = ring.size
-                inner = Image.new("L", ring.size, 0)
-                ImageDraw.Draw(inner).ellipse((14, 10, w - 14, h * 0.72), fill=255)
-                core = Image.new("RGBA", ring.size, (0, 0, 0, 0))
-                # dark disc behind the icon so the ring art below it does not show through
-                ImageDraw.Draw(core).ellipse((14, 10, w - 14, h * 0.72), fill=(30, 40, 30, 255))
-                icon = Image.open(RESOURCES / "Gears" / f"gear_{i:02d}.png").convert("RGBA")
-                icon = icon.resize((70, 70), Image.Resampling.LANCZOS)
-                core.alpha_composite(icon, ((w - 70) // 2, 14))
-                ring.paste(core, (0, 0), inner)
-                src = Path(tmp) / f"gear_{i:02d}.png"
-                ring.save(src)
-            ratios[f"shop/gear_{i:02d}"] = store(f"shop/gear_{i:02d}", src, SHOP_SCALE * 0.6, DENSITY)
+            med = _build_gear_medallion(i, 248)
+            med.save(shop_dir / f"gear_{i:02d}.png", optimize=True)
+            ratios[f"shop/gear_{i:02d}"] = 1.0
 
-            small = g / f"smallgear_{i:02d}.png"
+            small = S1 / "GearUI" / f"smallgear_{i:02d}.png"
             if not small.exists():
                 im = Image.open(RESOURCES / "Gears" / f"gear_{i:02d}.png").convert("RGBA")
                 canvas = Image.new("RGBA", (50, 42), (0, 0, 0, 0))
@@ -350,12 +599,38 @@ def build_shop() -> dict[str, float]:
                 canvas.save(small)
             ratios[f"hud/smallgear_{i:02d}"] = store(f"hud/smallgear_{i:02d}", small, 0.30, DENSITY)
 
-        # HUD gear slot: the NSWOS slanted gear slot (UI plist gearbg, 81 x 34)
-        sp = P1 / "UI" / "gearbg.png"
-        ratios["hud/gear_slot"] = store("hud/gear_slot", sp, 0.66 * 0.344, 3.0)
+    # 5. HUD Gear Slot (slanted obsidian + antique gold frame, matching NSWOS scale 0.30 -> ratio = 100/81)
+    slot_w, slot_h = 100, 42
+    slot = Image.new("RGBA", (slot_w * 2, slot_h * 2), (0, 0, 0, 0))
+    sld = ImageDraw.Draw(slot)
+    skew = 48
+    pts = [(skew, 8), (slot_w * 2 - 8, 8), (slot_w * 2 - skew, slot_h * 2 - 8), (8, slot_h * 2 - 8)]
+    sld.polygon(pts, fill=(18, 18, 24, 215))
+    sld.line(pts + [pts[0]], fill=(196, 156, 82, 235), width=5)
+    pts_in = [(skew + 5, 13), (slot_w * 2 - 15, 13), (slot_w * 2 - skew - 5, slot_h * 2 - 13), (15, slot_h * 2 - 13)]
+    sld.line(pts_in + [pts_in[0]], fill=(68, 54, 34, 190), width=2)
+    hud_dir = OUT_DIR / "hud"
+    hud_dir.mkdir(parents=True, exist_ok=True)
+    slot.resize((slot_w, slot_h), Image.Resampling.LANCZOS).save(hud_dir / "gear_slot.png", optimize=True)
+    ratios["hud/gear_slot"] = slot_w / 81.0
+
+    # 6. HUD Gold/Shop 9-slice pill (136x62; HudLayer.cpp 9-slices leftCap=34*k, rightCap=10*k, vCap=9*k)
+    si_w, si_h = 136, 62
+    si = Image.new("RGBA", (si_w, si_h), (0, 0, 0, 0))
+    sid = ImageDraw.Draw(si)
+    # Dark obsidian + crimson left cap behind coin; clean uniform stretch band across center (x=52..120)
+    sid.rounded_rectangle((1, 2, si_w - 2, si_h - 3), radius=10, fill=(16, 16, 22, 232), outline=(202, 162, 86, 240), width=2)
+    sid.rounded_rectangle((4, 5, si_w - 5, si_h - 6), radius=8, outline=(62, 48, 30, 200), width=1)
+    # Crimson subtle accent under left coin cap only (x < 50)
+    sid.pieslice((3, 4, 48, si_h - 5), 90, 270, fill=(58, 18, 24, 210))
+    sid.rectangle((26, 4, 49, si_h - 5), fill=(44, 16, 22, 190))
+    sid.line((50, 7, 50, si_h - 8), fill=(160, 128, 66, 150), width=1)
+    si.alpha_composite(_draw_nswos_coin(40), (7, (si_h - 40) // 2))
+    si.save(hud_dir / "shop_icon.png", optimize=True)
+    ratios["hud/shop_icon"] = 1.0
+
     ig = S1 / "InGame"
-    for key, name, sc in (("hud/kill_icon", "kill_icon", 0.30), ("hud/dead_icon", "dead_icon", 0.30),
-                          ("hud/shop_icon", "shop_icon", 0.36)):
+    for key, name, sc in (("hud/kill_icon", "kill_icon", 0.30), ("hud/dead_icon", "dead_icon", 0.30)):
         ratios[key] = store(key, ig / f"{name}.png", sc, DENSITY)
     return ratios
 
@@ -401,18 +676,18 @@ def build_hud() -> dict[str, float]:
         if crop and im.getbbox():
             im = im.crop(im.getbbox())
         im.resize(size, Image.Resampling.LANCZOS).save(out / name, optimize=True)
-    exact(S1 / "SkillButton" / "n_attack.png", (55, 55), "n_attack_1x.png")
-    exact(ui / "JoyStickBg.png", (80, 80), "joy_bg_1x.png", crop=True)
-    # the knob keeps its NSWOS size relative to the base (ball ~1/3 of it) inside the 50 px frame
+    exact(S1 / "SkillButton" / "n_attack.png", (220, 220), "n_attack.png")
+    exact(ui / "JoyStickBg.png", (240, 240), "joy_bg.png", crop=True)
+    # the knob keeps its NSWOS size relative to the base inside a 3x HD 150 px frame (scaled to 50 px in JoyStick.cpp)
     knob = Image.open(ui / "JoyStick.png").convert("RGBA")
     ball = knob.crop(knob.getbbox())
     bg_box = Image.open(ui / "JoyStickBg.png").convert("RGBA").getbbox()
-    ball_px = round(80 * ball.width / (bg_box[2] - bg_box[0]))
-    frame = Image.new("RGBA", (50, 50), (0, 0, 0, 0))
+    ball_px = round(240 * ball.width / (bg_box[2] - bg_box[0]))
+    frame = Image.new("RGBA", (150, 150), (0, 0, 0, 0))
     b = ball.resize((ball_px, ball_px), Image.Resampling.LANCZOS)
-    frame.alpha_composite(b, ((50 - ball_px) // 2, (50 - ball_px) // 2))
-    frame.save(out / "joy_1x.png", optimize=True)
-    exact(ui / "item1.png", (44, 44), "item1_1x.png", crop=True)
+    frame.alpha_composite(b, ((150 - ball_px) // 2, (150 - ball_px) // 2))
+    frame.save(out / "joy.png", optimize=True)
+    exact(ui / "item1.png", (176, 176), "item1.png", crop=True)
     return ratios
 
 
@@ -429,10 +704,13 @@ def build_heroes() -> dict[str, float]:
         "Suigetsu": 0.66,
         "Zetsu": 0.74,
         "Shisui": 0.67,
-        "Fu": 0.63,
         "Kimimaro": 0.65,
         "Ao": 0.60,
         "Jiraiya": 0.71,
+        "SageHashirama": 0.67,
+        "Mangetsu": 0.74,
+        "Hamura": 0.78,
+        "Momoshiki": 0.88,
     }
     ratios = {}
     with tempfile.TemporaryDirectory() as tmp:
@@ -446,7 +724,9 @@ def build_heroes() -> dict[str, float]:
                 else:
                     src = None
             else:
-                src = H.nswos_art(hero, "SelectButton")
+                src = (H.N1_UI / "SelectButton" / "Hashirama.png") if hero == "Hashirama" else H.nswos_art(hero, "SelectButton")
+                if src is not None and not src.exists():
+                    src = None
             if src is None:
                 user_res = H.user_hero_face(hero)
                 if user_res is not None:
@@ -627,6 +907,7 @@ def main() -> int:
     ratios.update(build_user_cards())
     if STUDIO_SPLASH.exists():
         ratios["title/studio"] = store("title/studio", STUDIO_SPLASH, 320 / 939 / K, 1.5)
+    copy_font()
     ratios.update(build_heroes())
     ratios.update(build_hud())
     ratios.update(build_record_box())
@@ -644,7 +925,6 @@ def main() -> int:
     (PROJECT_ROOT / "Classes" / "UI" / "NswosFrames.h").write_text("\n".join(hdr), encoding="utf-8")
     global FRAME_NAMES
     FRAME_NAMES = frame_names
-    copy_font()
     write_tables(ratios)
     total = sum(p.stat().st_size for p in OUT_DIR.rglob("*.png"))
     print(f"[NSWOS_UI] {len(ratios)} assets -> {OUT_DIR.relative_to(PROJECT_ROOT)} ({total / 1e6:.1f} MB)")
