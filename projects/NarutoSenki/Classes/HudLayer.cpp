@@ -1504,16 +1504,13 @@ void HudLayer::setOugis(const string &name, Group group)
 {
 	if (!ougisLayer)
 	{
-		const bool isOnline = getGameLayer() && getGameLayer()->isOnlineGame();
-		if (!isOnline)
+		// online too: the host and every joiner pause for the same CutIn (OugiStart)
+		Ref *pObject;
+		CCArray *childArray = getChildren();
+		CCARRAY_FOREACH(childArray, pObject)
 		{
-			Ref *pObject;
-			CCArray *childArray = getChildren();
-			CCARRAY_FOREACH(childArray, pObject)
-			{
-				Node *object = (Node *)pObject;
-				object->pauseSchedulerAndActions();
-			}
+			Node *object = (Node *)pObject;
+			object->pauseSchedulerAndActions();
 		}
 
 		ougisLayer = Layer::create();
@@ -1534,19 +1531,17 @@ void HudLayer::setOugis(const string &name, Group group)
 
 void HudLayer::removeOugis()
 {
+	if (!ougisLayer)
+		return;
 	ougisLayer->removeFromParent();
 	ougisLayer = nullptr;
 
-	const bool isOnline = getGameLayer() && getGameLayer()->isOnlineGame();
-	if (!isOnline)
+	Ref *pObject;
+	CCArray *childArray = getChildren();
+	CCARRAY_FOREACH(childArray, pObject)
 	{
-		Ref *pObject;
-		CCArray *childArray = getChildren();
-		CCARRAY_FOREACH(childArray, pObject)
-		{
-			Node *object = (Node *)pObject;
-			object->resumeSchedulerAndActions();
-		}
+		Node *object = (Node *)pObject;
+		object->resumeSchedulerAndActions();
 	}
 
 	getGameLayer()->removeOugis();

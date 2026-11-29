@@ -128,6 +128,9 @@ public:
 	uint8_t				_onlineSlot = 255;
 	uint16_t			_onlineFlogId = 0;
 	uint16_t			_onlineActionSeq = 0;
+	uint16_t			_onlineUnitId = 0;		  // guardian/clone/summon id in online snapshots (0 = unbound)
+	uint8_t				_onlineNAttackSeq = 0;	  // host: basic attacks so far; joiner: last one played
+	uint8_t				_onlineUnboundSnaps = 0; // joiner: complete snapshots without a host match
 
 	PROP_Vector(vector<GearType>, _gearArray, GearArray);
 
