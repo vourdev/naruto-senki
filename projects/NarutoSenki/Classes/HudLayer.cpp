@@ -805,12 +805,12 @@ void HudLayer::updateGears()
 	if (!gear1Button && !gear2Button && !gear3Button)
 	{
 		// three NSWOS slanted gear slots filling the black bar under the chakra bar (panel art:
-		// bar y 139..171, x ~200..386 at its centre line; the gearbg slot is 74 art px wide and
-		// 32 tall there, 59 apart, so the three slots fill the bar like the NSWOS HUD)
+		// bar y 139..171, x ~200..386 at its centre line; slots 56 art px wide (24 tall) laid out
+		// "space-around": equal free space around each slot, 62 px between centres)
 		const float panelK = kHudPanelScale * nswos::K;
-		const float slotXs[3] = {236.0f, 295.0f, 354.0f};
+		const float slotXs[3] = {231.0f, 293.0f, 355.0f};
 		const float slotY = 155.0f;
-		const float slotW = 74.0f;
+		const float slotW = 56.0f;
 		ActionButton **btns[3] = {&gear1Button, &gear2Button, &gear3Button};
 		for (int i = 0; i < 3; i++)
 		{
@@ -1090,9 +1090,9 @@ void HudLayer::setReportCache()
 					auto fn = FadeIn::create(0.8f);
 					auto mv = MoveBy::create(0.8f, Vec2(0, 10));
 					auto sp = Spawn::createWithTwoActions(fn, mv);
-					auto delay2 = DelayTime::create(1.6f);
+					auto delay2 = DelayTime::create(0.9f);
 					auto call2 = CallFunc::create(std::bind(&HudLayer::clearSPCReport, this));
-					reportSPCSprite->runAction(newSequence(sp, delay2, call2));
+					reportSPCSprite->runAction(newSequence(sp, delay2, FadeOut::create(0.35f), call2));
 				}
 				else
 				{
@@ -1341,13 +1341,13 @@ void HudLayer::stopSPCReport()
 		reportSPCSprite->stopAllActions();
 		unschedule(schedule_selector(HudLayer::updateSPCReprot));
 		reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 112));
-		// rest at the banner's normal size (the 152 px width it shrank to), like NSWOS; 1.0
-		// snapped the 304 px art to twice its size at the end
+		// keep the banner's normal size (the 152 px width it shrank to) and fade it out right
+		// after the shake; it used to snap to 2x (scale 1.0) and sit still for 1.6 s first
 		const float w = reportSPCSprite->getContentSize().width;
 		reportSPCSprite->setScale(w > 0.0f ? 152.0f / w : 1.0f);
-		auto delay = DelayTime::create(1.6f);
+		auto fade = FadeOut::create(0.35f);
 		auto call = CallFunc::create(std::bind(&HudLayer::clearSPCReport, this));
-		reportSPCSprite->runAction(newSequence(delay, call));
+		reportSPCSprite->runAction(newSequence(DelayTime::create(0.25f), fade, call));
 	}
 }
 
