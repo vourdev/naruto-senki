@@ -804,17 +804,19 @@ void HudLayer::updateGears()
 {
 	if (!gear1Button && !gear2Button && !gear3Button)
 	{
-		// three NSWOS slanted gear slots right under the EXP bar (measured on the NSWOS HUD:
-		// panel art x 233..394, centre y 152, slot 51 x 21.5 art px)
+		// three NSWOS slanted gear slots filling the black bar under the chakra bar (panel art:
+		// bar y 139..171, x ~200..386 at its centre line; the gearbg slot is 74 art px wide and
+		// 32 tall there, 59 apart, so the three slots fill the bar like the NSWOS HUD)
 		const float panelK = kHudPanelScale * nswos::K;
-		const float slotXs[3] = {260.0f, 314.0f, 368.0f};
-		const float slotY = 152.0f;
+		const float slotXs[3] = {236.0f, 295.0f, 354.0f};
+		const float slotY = 155.0f;
+		const float slotW = 74.0f;
 		ActionButton **btns[3] = {&gear1Button, &gear2Button, &gear3Button};
 		for (int i = 0; i < 3; i++)
 		{
 			const Vec2 c(slotXs[i] * panelK, winSize.height - slotY * panelK);
 			auto slot = nswos::sprite("hud/gear_slot", 0.30f);
-			slot->setScale(51.0f * panelK / slot->getContentSize().width);
+			slot->setScale(slotW * panelK / slot->getContentSize().width);
 			slot->setPosition(c);
 			addChild(slot, 199);
 
@@ -823,7 +825,7 @@ void HudLayer::updateGears()
 			btn->setCD(15000);
 			btn->setABType(GearBtn);
 			btn->_gearType = GearType::None;
-			const float s = 9.0f / btn->getContentSize().height;
+			const float s = 9.0f * (slotW / 51.0f) / btn->getContentSize().height;
 			btn->setScale(s);
 			btn->setOpacity(0); // the slot art is the empty state
 			btn->setPosition(c - Vec2(btn->getContentSize().width * s / 2, btn->getContentSize().height * s / 2));
