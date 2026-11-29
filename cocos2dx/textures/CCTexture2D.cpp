@@ -81,8 +81,9 @@ CCTexture2D::CCTexture2D()
 // (they are not in CCTextureCache).
 std::set<CCTexture2D*>& CCTexture2D::liveTextures()
 {
-    static std::set<CCTexture2D*> s_textures;
-    return s_textures;
+    // leaked on purpose: textures can still be released during static destruction at exit
+    static std::set<CCTexture2D*>* s_textures = new std::set<CCTexture2D*>();
+    return *s_textures;
 }
 
 void CCTexture2D::applyDefaultTexParametersToAll()
