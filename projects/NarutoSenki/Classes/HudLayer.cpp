@@ -1332,7 +1332,10 @@ void HudLayer::stopSPCReport()
 		reportSPCSprite->stopAllActions();
 		unschedule(schedule_selector(HudLayer::updateSPCReprot));
 		reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 112));
-		reportSPCSprite->setScale(1.0f);
+		// rest at the banner's normal size (the 152 px width it shrank to), like NSWOS; 1.0
+		// snapped the 304 px art to twice its size at the end
+		const float w = reportSPCSprite->getContentSize().width;
+		reportSPCSprite->setScale(w > 0.0f ? 152.0f / w : 1.0f);
 		auto delay = DelayTime::create(1.6f);
 		auto call = CallFunc::create(std::bind(&HudLayer::clearSPCReport, this));
 		reportSPCSprite->runAction(newSequence(delay, call));
