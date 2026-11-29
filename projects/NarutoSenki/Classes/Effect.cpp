@@ -1,6 +1,7 @@
 #include "Effect.h"
 #include "CharacterBase.h"
 #include "GameLayer.h"
+#include "UI/VoiceSetting.hpp"
 #include <functional>
 #include <unordered_map>
 #include <unordered_set>
@@ -60,7 +61,7 @@ bool Effect::init(const string &name, CharacterBase *attacker)
 		{"Hupo", [&]() { runAnim("Hupo_", 6, 10, false); }},
 		{"hp_restore", [&]() { auto animation = createEffectAnimation(name + "_", 4, 5, false); if (animation) runAction(newSequence(animation, CallFunc::create(std::bind(&CharacterBase::disableEffect, at)))); else effectReady = false; }},
 		{"speedUp", [&]() { auto animation = createEffectAnimation(name + "_", 4, 5, false); if (animation) runAction(newSequence(animation, CallFunc::create(std::bind(&CharacterBase::disableEffect, at)))); else effectReady = false; }},
-		{"smk", [&]() { runAnim("smk_", 4, 10, false); setAnchorPoint(Vec2(0.5f, 0)); setPosition(at->getPosition()); if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice")) SimpleAudioEngine::sharedEngine()->playEffect("Audio/Effect/poof.ogg"); }},
+		{"smk", [&]() { runAnim("smk_", 4, 10, false); setAnchorPoint(Vec2(0.5f, 0)); setPosition(at->getPosition()); if (nswos::options::isVoiceEnabled()) SimpleAudioEngine::sharedEngine()->playEffect("Audio/Effect/poof.ogg"); }},
 		{"tishen", [&]() { runAnim("tishen_", 6, 10, false); setAnchorPoint(Vec2(0.5f, 0)); setPosition(at->getPosition()); }},
 		{"stun", [&]() { runAnim("stun_", 4, 5, false); setAnchorPoint(Vec2(0.5f, 0)); setPosition(Vec2(at->getPositionX(), at->getPositionY() + at->getContentSize().height - 2)); }},
 		{"DarkFlame", [&]() { runAnim("DarkFlame_Effect_", 4, 10, true); setAnchorPoint(Vec2(0.5f, 0)); setPosition(at->getPosition()); runAction(newSequence(DelayTime::create(2.8f), CallFunc::create(std::bind(&Effect::removeEffect, this)))); }},

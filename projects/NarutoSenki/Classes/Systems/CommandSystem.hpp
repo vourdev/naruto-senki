@@ -1,6 +1,7 @@
 #pragma once
 #include "Core/Hero.hpp"
 #include "Enums/Enums.hpp"
+#include "UI/VoiceSetting.hpp"
 
 #include <unordered_map>
 
@@ -297,7 +298,7 @@ private:
 				   getGameLayer()->reorderChild(thiz, -targetPos.y);
 				   getGameLayer()->reorderChild(target, -myPos.y);
 
-				   if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
+				   if (nswos::options::isVoiceEnabled())
 					   SimpleAudioEngine::sharedEngine()->playEffect("Audio/SasukeRinnegan/EffectPiuw.mp3");
 			   }
 			   else
@@ -316,7 +317,7 @@ private:
 				   CCNotificationCenter::sharedNotificationCenter()->postNotification("updateMap", thiz);
 				   getGameLayer()->reorderChild(thiz, -myPos.y);
 
-				   if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
+				   if (nswos::options::isVoiceEnabled())
 					   SimpleAudioEngine::sharedEngine()->playEffect("Audio/SasukeRinnegan/EffectPiuw.mp3");
 			   }
 		   });
