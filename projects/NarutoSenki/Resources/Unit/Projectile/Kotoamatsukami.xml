@@ -55,19 +55,8 @@
         <p type="cd">0</p>
       </data>
       <frame>
-        <e type="setJump">true</e>
-        <e type="setJump">false</e>
-        <e type="setJump">true</e>
-        <e type="setJump">false</e>
-        <e type="setJump">true</e>
-        <e type="setJump">false</e>
-        <f>Shisui_Blank</f>
-        <f>Shisui_Blank</f>
-        <f>Shisui_Blank</f>
-        <f>Shisui_Blank</f>
-        <f>Shisui_Blank</f>
         <e type="setMon">Kotoamatsukami1</e>
-<e type="setDetonation">10</e>
+        <e type="setDetonation">0</e>
       </frame>
     </action>
 

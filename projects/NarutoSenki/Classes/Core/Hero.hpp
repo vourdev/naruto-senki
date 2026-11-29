@@ -456,7 +456,7 @@ public:
 			setHPbar();
 			_state = State::HURT;
 
-			if (getLV() < 4)
+			if (!isOnlineClientPuppet() && getLV() < 4)
 			{
 				if (isKonohaGroup())
 					setEXP(getEXP() + getGameLayer()->kEXPBound);
@@ -532,7 +532,8 @@ public:
 
 		if (!_monsterArray.empty() && !isHiraishinUser())
 		{
-			for (auto mo : _monsterArray)
+			auto mons = _monsterArray;
+			for (auto mo : mons)
 			{
 				if (auto heroMo = dynamic_cast<Hero *>(mo))
 				{

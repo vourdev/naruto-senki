@@ -202,6 +202,8 @@ static inline void registerCustomHeroUISprites()
 	addSingleSprite("UI/MG_skill5.png", "MG_skill5.png");
 	addSingleSprite("UI/Mifune_skill1_1.png", "Mifune_skill1_1.png");
 	addSingleSprite("UI/Mifune_skill3_1.png", "Mifune_skill3_1.png");
+	addSingleSprite("UI/Yamato_skill1_1.png", "Yamato_skill1_1.png");
+	addSingleSprite("UI/Yamato_skill2_1.png", "Yamato_skill2_1.png");
 	addSingleSprite("UI/Hagoromo_skill6.png", "Hagoromo_skill6.png");
 	addSingleSprite("UI/Hagoromo_skill7.png", "Hagoromo_skill7.png");
 	addSingleSprite("Ougis/MG_CutIn.png", "MG_CutIn.png");
@@ -228,14 +230,21 @@ static inline void registerCustomHeroUISprites()
 	addSingleSprite("Report/MinatoHokage_rp.png", "MinatoHokage_rp.png");
 	addSingleSprite("Report/MinatoHokage_rpf.png", "MinatoHokage_rpf.png");
 	addSingleSprite("Record/MinatoHokage_full.png", "Record/MinatoHokage_full.png");
-	// forms / units without atlas icons: SageNaruto, RikudoNaruto (official v1.27), RockLee (Lee's kit)
-	for (auto h : {"SageNaruto", "RikudoNaruto", "RockLee"})
+	// forms / units / stock replacements with HD UI/{h}_skill{i}.png overriding UI.plist frames
+	for (auto h : {"Naruto", "SageNaruto", "RikudoNaruto", "RockLee", "Lee",
+				   "Deidara", "Itachi", "MinatoHokage", "Guy", "Hiruzen", "Tobirama", "Jiraiya",
+				   "Choji", "Fuu", "Hinata", "Kankuro", "Karin", "Kiba", "Nagato",
+				   "Neji", "Shikamaru", "Shino", "Tobi", "SageJiraiya", "ImmortalSasuke", "SasukeImmortal"})
+	{
 		for (int i = 1; i <= 5; ++i)
-			addSingleSprite(format("UI/{}_skill{}.png", h, i), format("{}_skill{}.png", h, i));
-	// stock heroes whose kit or icons were replaced: loose UI/{h}_skill{i}.png override UI.plist frames
-	for (auto h : {"Deidara", "Itachi", "MinatoHokage", "Guy"})
-		for (int i = 1; i <= 5; ++i)
-			addSingleSprite(format("UI/{}_skill{}.png", h, i), format("{}_skill{}.png", h, i));
+		{
+			const string p = format("UI/{}_skill{}.png", h, i);
+			if (FileUtils::sharedFileUtils()->isFileExist(p))
+			{
+				addSingleSprite(p, format("{}_skill{}.png", h, i));
+			}
+		}
+	}
 	addSingleSprite("UI/SasukeImmortal_avatar.png", "SasukeImmortal_avatar.png");
 	addSingleSprite("Select/page_extra_off.png", "page_extra_off.png");
 	addSingleSprite("Select/page_extra_on.png", "page_extra_on.png");

@@ -32,6 +32,67 @@ class AvatarTest(unittest.TestCase):
         hair = (avatar[..., 1] > 180) & (avatar[..., 2] < 100) & (avatar[..., 3] > 20)
         self.assertTrue((hair & outside).any(), "hair connected to the head must still break out")
 
+    def test_user_hero_face_strict_source_binding(self):
+        """user_hero_face() must load the exact image named in user_hero_faces.json (never cross-mix heroes & face_refs)."""
+        import json
+        import tempfile
+        import shutil
+        import nswos_heroes as H
+
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            heroes_dir = tmp / "heroes"
+            refs_dir = tmp / "face_refs"
+            heroes_dir.mkdir()
+            refs_dir.mkdir()
+            # Heroes asset is 400x400 red, face_refs asset is 200x200 blue
+            Image.new("RGBA", (400, 400), (220, 40, 40, 255)).save(heroes_dir / "Darui.png")
+            Image.new("RGBA", (200, 200), (40, 40, 220, 255)).save(refs_dir / "Darui.png")
+            cfg = tmp / "user_hero_faces.json"
+            cfg.write_text(json.dumps({"Darui": [200.0, 120.0, 2.0, "heroes"]}), encoding="utf-8")
+
+            old_h, old_r, old_cfg = H.USER_HEROES, H.USER_FACE_REFS, H.TOOLS_DIR
+            try:
+                H.USER_HEROES, H.USER_FACE_REFS = heroes_dir, refs_dir
+                H.load_user_faces.cache_clear()
+                orig_load = H.load_user_faces
+                H.load_user_faces = lambda: {"Darui": (200.0, 120.0, 2.0, "heroes")}
+                res = H.user_hero_face("Darui")
+                self.assertIsNotNone(res)
+                im, coords = res
+                self.assertEqual(im.size, (400, 400))
+                self.assertEqual(im.getpixel((10, 10)), (220, 40, 40, 255))
+                self.assertEqual(coords[:3], (200.0, 120.0, 2.0))
+            finally:
+                H.USER_HEROES, H.USER_FACE_REFS, H.TOOLS_DIR = old_h, old_r, old_cfg
+                H.load_user_faces = orig_load
+                H.load_user_faces.cache_clear()
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_head_bounds_catches_shifted_hud_avatar(self):
+        """ui-head-bounds check catches severely off-center HUD avatars (like Darui/ShindenSasuke regression)."""
+        import tempfile
+        import shutil
+        import narsen_lint as L
+
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            bad = tmp / "Bad.png"
+            im = Image.new("RGBA", (748, 206), (0, 0, 0, 0))
+            ImageDraw.Draw(im).rectangle((5, 20, 95, 160), fill=(240, 200, 160, 255))  # mean_x = 50 (< 85)
+            im.save(bad)
+            err = L.Linter._head_portrait_bounds_error(bad)
+            self.assertIsNotNone(err)
+
+            good = tmp / "Good.png"
+            im2 = Image.new("RGBA", (748, 206), (0, 0, 0, 0))
+            ImageDraw.Draw(im2).rectangle((60, 10, 200, 160), fill=(240, 200, 160, 255))  # mean_x = 130, mean_y = 85
+            im2.save(good)
+            self.assertIsNone(L.Linter._head_portrait_bounds_error(good))
+        finally:
+            shutil.rmtree(tmp)
+
 
 if __name__ == "__main__":
     unittest.main()

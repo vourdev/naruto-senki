@@ -10,6 +10,7 @@
 #include "KageHand.hpp"
 #include "KageHands.hpp"
 #include "KageBom.hpp"
+#include "MokutonPrison.hpp"
 #include "IbikiKage2.hpp"
 #include "Shenwei.hpp"
 #include "Sabaku.hpp"
@@ -18,6 +19,7 @@
 #include "SandHand.hpp"
 #include "SandWave.hpp"
 #include "Mouse.hpp"
+#include "FinalNarutoFinalMon.hpp"
 #include "InkBird.hpp"
 #include "InkDragon.hpp"
 #include "Snake.hpp"
@@ -25,6 +27,7 @@
 #include "SmallSlug.hpp"
 #include "Gudodama.hpp"
 #include "ScreenBackdrop.hpp"
+#include "NarutoHokageFudonSRK.hpp"
 
 /**
  * MonProvider — resolves a Monster subclass by unit file name or <p type="behaviour">.
@@ -38,6 +41,7 @@ public:
 		if (key == "ItachiSusano") return ItachiSusano::create();
 		if (key == "Gudodama") return Gudodama::create();
 		if (key == "ScreenBackdrop") return ScreenBackdrop::create();
+		if (key == "NarutoHokageFudonSRK") return NarutoHokageFudonSRK::create();
 		if (key == "ShindenSusano") return ShindenSusano::create();
 		if (key == "SasukeSusano") return SasukeSusano::create();
 		if (key == SkillEnum::Kage) return Kage::create();
@@ -46,6 +50,7 @@ public:
 		if (key == SkillEnum::KageHand) return KageHand::create();
 		if (key == "KageHands") return KageHands::create();
 		if (key == SkillEnum::KageBom) return KageBom::create();
+		if (key == "MokutonPrison") return MokutonPrison::create();
 		if (key == "IbikiKage2") return IbikiKage2::create();
 		if (key == "Shenwei") return Shenwei::create();
 		if (key == SkillEnum::Sabaku) return Sabaku::create();
@@ -54,6 +59,7 @@ public:
 		if (key == SkillEnum::SandHand) return SandHand::create();
 		if (key == SkillEnum::SandWave) return SandWave::create();
 		if (key == SkillEnum::Mouse) return Mouse::create();
+		if (key == "FinalNarutoFinalMon") return FinalNarutoFinalMon::create();
 		if (key == SkillEnum::InkBird) return InkBird::create();
 		if (key == SkillEnum::InkDragon) return InkDragon::create();
 		if (key == SkillEnum::Snake) return Snake::create();

@@ -34,8 +34,6 @@ PRIORITY_HEROES = [
     "ObitoZetsu",
     "Deidara",
     "Itachi",
-    "NarutoHokage",
-    "NarutoBaryon",
     "Isshiki",
     "Menma",
     "NarutoKuramaLink",

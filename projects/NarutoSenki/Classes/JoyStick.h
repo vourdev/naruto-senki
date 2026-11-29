@@ -11,6 +11,7 @@ public:
 	Vec2 _defaultPotion;
 
 	bool init();
+	void draw() override;
 	void onEnter();
 	void onExit();
 
@@ -25,6 +26,7 @@ public:
 	CREATE_FUNC(JoyStick);
 
 protected:
+	Sprite *_hdBgSprite = nullptr;
 	int _activeTouchId = -1;
 	bool _hasActiveTouch = false;
 

@@ -258,6 +258,13 @@ bool GearLayer::init(RenderTexture *snapshoot)
 	addChild(gears_bg, 2);
 	_panelOrigin = gears_bg->getPosition() - Vec2(629 * _k / 2, 441 * _k / 2);
 
+	auto header = CCLabelBMFont::create("GEAR SHOP", nswos::kFont);
+	header->setAnchorPoint(Vec2(0.0f, 0.5f));
+	header->setColor(nswos::kColorWarmGold);
+	header->setScale(nswos::textScale(nswos::kFont, nswos::type::Heading));
+	header->setPosition(pt(34, 26));
+	addChild(header, 5);
+
 	auto back = nswos::backButton(this, menu_selector(GearLayer::onResume));
 	addChild(back, 20);
 
@@ -283,9 +290,9 @@ bool GearLayer::init(RenderTexture *snapshoot)
 	// detail column
 	_detailCenterX = pt(515, 0).x;
 	gearTitleLabel = CCLabelBMFont::create("", nswos::kFont);
-	gearTitleLabel->setColor(nswos::kColorText);
+	gearTitleLabel->setColor(nswos::kColorWarmGold);
 	gearTitleLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Body));
-	gearTitleLabel->setPosition(Vec2(_detailCenterX, pt(0, 72).y));
+	gearTitleLabel->setPosition(Vec2(_detailCenterX, pt(0, 76).y));
 	addChild(gearTitleLabel, 5);
 
 	const float detailW = (595 - 436) * _k - 8;
@@ -303,12 +310,12 @@ bool GearLayer::init(RenderTexture *snapshoot)
 
 	auto buyNormal = nswos::sprite("shop/buy", kShopScale * 0.88f);
 	auto buyPressed = nswos::sprite("shop/buy", kShopScale * 0.88f);
-	buyPressed->setColor(ccc3(180, 180, 180));
+	buyPressed->setColor(ccc3(205, 190, 175));
 	auto buyBtn = MenuItemSprite::create(buyNormal, buyPressed, this, menu_selector(GearLayer::onGearBuy));
 	buyNormal->setAnchorPoint(Vec2(0, 0));
 	buyPressed->setAnchorPoint(Vec2(0, 0));
 	buyBtn->setContentSize(buyNormal->boundingBox().size);
-	buyBtn->setPosition(pt(515, 333));
+	buyBtn->setPosition(pt(515, 326));
 	auto menu = Menu::create(buyBtn, nullptr);
 	menu->setPosition(Vec2(0, 0));
 	addChild(menu, 6);
@@ -316,12 +323,18 @@ bool GearLayer::init(RenderTexture *snapshoot)
 	// gold box (coin icon is part of the art)
 	coinLabel = CCLabelBMFont::create("0", nswos::kFont);
 	coinLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Heading));
-	coinLabel->setColor(nswos::kColorText);
-	coinLabel->setPosition(pt(526, 396));
+	coinLabel->setColor(nswos::kColorWarmGold);
+	coinLabel->setPosition(pt(536, 395.5f));
 	addChild(coinLabel, 5);
 	_goldTag = nullptr;
 
-	_selection = nullptr;
+	_selection = Sprite::create(nswos::path("shop/selected").c_str());
+	if (_selection && _screwLayer)
+	{
+		_selection->setScale((kIconD * 1.18f) / _selection->getContentSize().width);
+		_selection->setVisible(false);
+		_screwLayer->addChild(_selection, 10);
+	}
 	gearDetail = nullptr;
 	updatePlayerGear();
 	return true;
@@ -339,6 +352,15 @@ void GearLayer::highlight(GearButton *btn)
 	{
 		btn->setScale(1.08f);
 		btn->runAction(RepeatForever::create(newSequence(ScaleTo::create(0.5f, 1.0f), ScaleTo::create(0.5f, 1.08f))));
+		if (_selection)
+		{
+			_selection->setPosition(btn->getPosition());
+			_selection->setVisible(true);
+		}
+	}
+	else if (_selection)
+	{
+		_selection->setVisible(false);
 	}
 }
 
@@ -505,6 +527,10 @@ void GearLayer::updateGearDetail(GearType type)
 		const auto colon = desc.find("): ");
 		const bool active = desc.rfind("Active", 0) == 0;
 		gearTitleLabel->setString(kGearTitles[idx]);
+		const float maxTitleW = (1210 - 850) * 0.5f * _k - 10.0f;
+		const float rawW = gearTitleLabel->getContentSize().width;
+		const float baseScale = nswos::textScale(nswos::kFont, nswos::type::Body);
+		gearTitleLabel->setScale(rawW > 0.0f ? MIN(baseScale, maxTitleW / rawW) : baseScale);
 		gearDescLabel->setString(colon != string::npos ? desc.substr(colon + 3).c_str() : desc.c_str());
 		gearTagLabel->setString(active ? "ACTIVE" : "PASSIVE");
 		gearTagLabel->setColor(active ? nswos::kColorCyan : nswos::kColorSuccess);

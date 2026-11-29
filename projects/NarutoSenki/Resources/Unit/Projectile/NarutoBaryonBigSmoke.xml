@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoBaryonBigSmoke</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">49</p>
+			<p type="attackRangeY">47</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoBaryon_Poof_Move_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+      </frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">200</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoBaryon_Poof_Move_01</f>
+			<e type="setSound">Audio/NarutoBaryon/wrrrr.ogg</e>
+			<e type="setMove">-12</e>
+			<f>NarutoBaryon_Poof_Move_02</f>
+			<e type="setMove">-12</e>
+			<f>NarutoBaryon_Poof_Move_03</f>
+			<e type="setSound">Audio/NarutoBaryon/poof2.ogg</e>
+			<e type="setMove">-12</e>
+			<f>NarutoBaryon_Poof_Move_04</f>
+			<e type="setMove">-12</e>
+			<f>NarutoBaryon_Poof_Move_05</f>
+			<e type="setMove">-12</e>
+			<f>NarutoBaryon_Poof_Move_06</f>
+			<e type="setMove">-12</e>
+			<f>NarutoBaryon_Poof_Move_07</f>
+			<e type="setMove">-12</e>
+			<f>NarutoBaryon_Poof_Move_08</f>
+			<e type="setMove">-12</e>
+			<f>NarutoBaryon_Poof_Move_09</f>
+			<e type="setMove">-12</e>
+			<f>NarutoBaryon_Poof_Move_10</f>
+			<e type="setMove">-12</e>
+			<f>NarutoBaryon_Poof_Move_11</f>
+			<e type="setMove">-12</e>
+			<f>NarutoBaryon_Poof_Move_12</f>
+			<e type="setMove">-12</e>
+			<f>NarutoBaryon_Poof_Move_13</f>
+			<e type="setMove">-12</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

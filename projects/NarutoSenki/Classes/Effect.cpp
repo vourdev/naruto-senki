@@ -92,34 +92,25 @@ bool Effect::init(const string &name, CharacterBase *attacker)
 		}},
 	};
 
-	// special aliases mapped before fallback
-	if (name == "rinnegan")
-	{
-		// Clean Rinnegan eye effect - do not fallback to sharingan
-		auto frame = getSpriteFrame(name);
-		if (frame)
-		{
-			initWithSpriteFrame(frame);
-			setPosition(Vec2(at->getPositionX() + (at->_isFlipped ? -28 : 28), at->getPositionY() + at->getContentSize().height + 10));
-			setScale(0.5f);
-			auto fade = FadeOut::create(0.2f);
-			runAction(newSequence(fade, CallFunc::create(std::bind(&Effect::removeEffect, this))));
-			return true;
-		}
-		return false;
-	}
-	else if (name == "sharingan" || name == "sharingan2" || name == "sharingan3" || name == "sharingan4")
+	// special aliases mapped before fallback: spin -> pause & scale up -> vanish
+	if (name == "rinnegan" ||
+		name == "sharingan" ||
+		name == "sharingan2" ||
+		name == "sharingan3" ||
+		name == "sharingan4")
 	{
 		auto frame = getSpriteFrame(name);
 		if (frame)
 		{
 			initWithSpriteFrame(frame);
 			setPosition(Vec2(at->getPositionX() + (at->_isFlipped ? -32 : 32), at->getPositionY() + at->getContentSize().height));
-			auto rt = RotateBy::create(0.35f, 360.0f);
-			auto su = ScaleBy::create(0.35f, 1.5f);
-			runAction(newSequence(Spawn::createWithTwoActions(rt, su), CallFunc::create(std::bind(&Effect::removeEffect, this))));
+			auto rt = RotateBy::create(0.3f, 180.0f);
+			auto su = ScaleBy::create(0.2f, 1.6f);
+			runAction(newSequence(rt, su, CallFunc::create(std::bind(&Effect::removeEffect, this))));
 			return true;
 		}
+		if (name == "rinnegan")
+			return false;
 	}
 	if (name == "smk2")
 	{

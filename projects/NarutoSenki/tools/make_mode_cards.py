@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 TOOLS_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = TOOLS_DIR.parent
@@ -21,6 +21,7 @@ FONT_FNT = NL / "_raw_assets" / "Fonts" / "nswos.fnt"
 FONT_PNG = NL / "_raw_assets" / "Fonts" / "nswos.png"
 
 CARD_W, CARD_H = 328, 496
+OUT_W, OUT_H = 656, 992  # 2x HD output matching build_user_cards USER_CARD_HD
 
 
 @dataclass(frozen=True)
@@ -71,34 +72,63 @@ def load_nswos_font() -> tuple[Image.Image, dict[int, Glyph], dict[tuple[int, in
 
 
 def render_nswos_label(text: str, target_h: int = 36) -> Image.Image:
-    """Render uppercase label from NSWOS bitmap font scaled to match 1..6.png (h=36)."""
-    sheet, glyphs, kernings = load_nswos_font()
-    canvas = Image.new("RGBA", (1200, 160), (0, 0, 0, 0))
-    pen_x = 40
-    base_y = 30
-    prev: int | None = None
-    for ch in text:
-        cid = ord(ch)
-        g = glyphs[cid]
-        if prev is not None:
-            pen_x += kernings.get((prev, cid), 0)
-        if g.w > 0 and g.h > 0:
-            crop = sheet.crop((g.x, g.y, g.x + g.w, g.y + g.h))
-            canvas.alpha_composite(crop, (pen_x + g.xoffset, base_y + g.yoffset))
-        pen_x += g.xadvance
-        prev = cid
+    """Render bold condensed Impact label with dark outline to match NSWOS 1..6.png."""
+    font_candidates = [
+        Path("/System/Library/Fonts/Supplemental/Impact.ttf"),
+        Path("/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf"),
+        PROJECT_ROOT / "Resources" / "Fonts" / "SilkRoad.ttf",
+    ]
+    font_path = next((p for p in font_candidates if p.exists()), None)
+    if font_path is None:
+        sheet, glyphs, kernings = load_nswos_font()
+        canvas = Image.new("RGBA", (1200, 160), (0, 0, 0, 0))
+        pen_x, base_y, prev = 40, 30, None
+        for ch in text:
+            g = glyphs[ord(ch)]
+            if prev is not None:
+                pen_x += kernings.get((prev, ord(ch)), 0)
+            if g.w > 0 and g.h > 0:
+                canvas.alpha_composite(sheet.crop((g.x, g.y, g.x + g.w, g.y + g.h)), (pen_x + g.xoffset, base_y + g.yoffset))
+            pen_x += g.xadvance
+            prev = ord(ch)
+        bbox = canvas.getbbox()
+        trimmed = canvas.crop(bbox)
+        w = max(1, round(trimmed.width * (target_h / trimmed.height)))
+        return trimmed.resize((w, target_h), Image.Resampling.LANCZOS)
+
+    ss = 4
+    font = ImageFont.truetype(str(font_path), 44 * ss)
+    canvas = Image.new("RGBA", (1400, 360), (0, 0, 0, 0))
+    d = ImageDraw.Draw(canvas)
+    stroke_w = 4 * ss
+    # Slight drop shadow behind stroked Impact lettering matching 1..6.png
+    shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).text((80, 70 + 2 * ss), text, font=font, fill=(0, 0, 0, 180), stroke_width=stroke_w, stroke_fill=(0, 0, 0, 220))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(1.5 * ss))
+    canvas.alpha_composite(shadow)
+    d.text((80, 70), text, font=font, fill=(255, 255, 255, 255), stroke_width=stroke_w, stroke_fill=(8, 8, 8, 255))
     bbox = canvas.getbbox()
     assert bbox is not None
     trimmed = canvas.crop(bbox)
-    scale = target_h / trimmed.height
-    w = max(1, round(trimmed.width * scale))
-    return trimmed.resize((w, target_h), Image.Resampling.LANCZOS)
+    scale = (target_h * 2) / trimmed.height
+    # Subtle horizontal condense (0.94x) matches NSWOS's Impact proportions on 1..6.png
+    w = max(1, round(trimmed.width * scale * 0.92))
+    out_lbl = trimmed.resize((w, target_h * 2), Image.Resampling.LANCZOS)
+    # Apply subtle vertical white-to-silver inner highlight gradient matching Kartu Bos & 6.png
+    arr = np.array(out_lbl, dtype=np.float32)
+    h_l = arr.shape[0]
+    grad = np.linspace(1.0, 0.84, h_l, dtype=np.float32)[:, None, None]
+    bright_mask = (arr[:, :, :3].min(axis=2, keepdims=True) > 160).astype(np.float32)
+    arr[:, :, :3] = arr[:, :, :3] * (1.0 - bright_mask + bright_mask * grad)
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
 
 
-def _interior_mask() -> Image.Image:
+def _interior_mask(w: int = OUT_W, h: int = OUT_H) -> Image.Image:
     """Return antialiased alpha mask covering the octagonal interior of NSWOS mode cards."""
-    ss = 4
-    m = Image.new("L", (CARD_W * ss, CARD_H * ss), 0)
+    ss = 2
+    sx = w / float(CARD_W)
+    sy = h / float(CARD_H)
+    m = Image.new("L", (w * ss, h * ss), 0)
     d = ImageDraw.Draw(m)
     poly = [
         (30, 11),
@@ -110,38 +140,39 @@ def _interior_mask() -> Image.Image:
         (11, 462),
         (11, 30),
     ]
-    d.polygon([(x * ss, y * ss) for x, y in poly], fill=255)
-    return m.resize((CARD_W, CARD_H), Image.Resampling.LANCZOS)
+    d.polygon([(x * sx * ss, y * sy * ss) for x, y in poly], fill=255)
+    return m.resize((w, h), Image.Resampling.LANCZOS)
 
 
-def _clean_plate_and_flare(accent_rgb: tuple[int, int, int]) -> Image.Image:
-    """Create the NSWOS bottom dark nameplate and glowing horizon flare."""
-    overlay = Image.new("RGBA", (CARD_W, CARD_H), (0, 0, 0, 0))
-    arr = np.zeros((CARD_H, CARD_W, 4), dtype=np.float32)
+def _clean_plate_and_flare(accent_rgb: tuple[int, int, int], w: int = OUT_W, h: int = OUT_H) -> Image.Image:
+    """Create the NSWOS bottom dark nameplate and glowing horizon flare at HD resolution."""
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    arr = np.zeros((h, w, 4), dtype=np.float32)
+    sy = h / float(CARD_H)
+    y0, yf, y1 = int(round(368 * sy)), int(round(409 * sy)), min(h, int(round(486 * sy)))
 
-    # Smooth fade from art into opaque bottom plate so underlying 8.png text never shows through
-    for y in range(385, 486):
-        if y < 424:
-            t = (y - 385) / (424 - 385)
+    # Smooth fade from art into opaque dark nameplate aligned with 1..6.png & Kartu Bos
+    for y in range(y0, y1):
+        if y < yf:
+            t = (y - y0) / max(1, (yf - y0))
             arr[y, :, :3] = (14, 11, 11)
-            arr[y, :, 3] = 250 * (t ** 1.7)
+            arr[y, :, 3] = 248 * (t ** 1.65)
         else:
-            t = (y - 424) / (485 - 424)
-            arr[y, :, 0] = 18 + 22 * t
-            arr[y, :, 1] = 14 + 17 * t
-            arr[y, :, 2] = 14 + 17 * t
+            t = (y - yf) / max(1, (y1 - 1 - yf))
+            arr[y, :, 0] = 14 + 14 * t
+            arr[y, :, 1] = 12 + 12 * t
+            arr[y, :, 2] = 12 + 12 * t
             arr[y, :, 3] = 255
     plate = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
     overlay.alpha_composite(plate)
 
-    # Signature horizontal light beam right above nameplate (y=421)
-    flare = Image.new("RGBA", (CARD_W, CARD_H), (0, 0, 0, 0))
-    farr = np.zeros((CARD_H, CARD_W, 4), dtype=np.float32)
-    xs = np.arange(CARD_W, dtype=np.float32)[None, :]
-    ys = np.arange(CARD_H, dtype=np.float32)[:, None]
-    x_falloff = np.exp(-((xs - 164.0) / 115.0) ** 2)
-    y_outer = np.exp(-((ys - 421.0) / 11.0) ** 2)
-    y_core = np.exp(-((ys - 421.0) / 2.2) ** 2)
+    # Signature horizontal light beam matching NSWOS 1..6.png & Kartu Bos
+    farr = np.zeros((h, w, 4), dtype=np.float32)
+    xs = np.arange(w, dtype=np.float32)[None, :]
+    ys = np.arange(h, dtype=np.float32)[:, None]
+    x_falloff = np.exp(-((xs - (w * 0.5)) / (115.0 * (w / float(CARD_W)))) ** 2)
+    y_outer = np.exp(-((ys - float(yf)) / (10.5 * sy)) ** 2)
+    y_core = np.exp(-((ys - float(yf)) / (2.2 * sy)) ** 2)
     ar, ag, ab = accent_rgb
     farr[:, :, 0] = np.clip(ar * y_outer + 255 * y_core * 0.72, 0, 255)
     farr[:, :, 1] = np.clip(ag * y_outer + 150 * y_core * 0.65, 0, 255)
@@ -229,7 +260,45 @@ def _compose_card(
         scale = 240 / lbl.width
         lbl = lbl.resize((240, max(1, round(lbl.height * scale))), Image.Resampling.LANCZOS)
     lx = (CARD_W - lbl.width) // 2
-    ly = 430 + (37 - lbl.height) // 2
+    ly = 426 + (37 - lbl.height) // 2
+    clipped.alpha_composite(lbl, (lx, ly))
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    clipped.save(out_path)
+
+
+def _compose_scene_card(
+    label: str,
+    scene_path: Path,
+    flare_rgb: tuple[int, int, int],
+    out_path: Path,
+) -> None:
+    """Composite a full-bleed HD scene illustration cleanly into the NSWOS metallic card bevel & nameplate."""
+    frame_base = Image.open(GM_DIR / "8.png").convert("RGBA").resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
+    scene = Image.open(scene_path).convert("RGBA")
+    # Center-crop scene to match OUT_W / OUT_H aspect and resize crisply
+    target_ar = OUT_W / float(OUT_H)
+    src_ar = scene.width / float(scene.height)
+    if src_ar > target_ar:
+        crop_w = round(scene.height * target_ar)
+        x0 = (scene.width - crop_w) // 2
+        scene = scene.crop((x0, 0, x0 + crop_w, scene.height))
+    elif src_ar < target_ar:
+        crop_h = round(scene.width / target_ar)
+        y0 = max(0, round((scene.height - crop_h) * 0.30))
+        scene = scene.crop((0, y0, scene.width, min(scene.height, y0 + crop_h)))
+    interior = scene.resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
+    interior.alpha_composite(_clean_plate_and_flare(flare_rgb, OUT_W, OUT_H))
+
+    mask = _interior_mask(OUT_W, OUT_H)
+    clipped = Image.composite(interior, frame_base, mask)
+
+    lbl = render_nswos_label(label, target_h=39)
+    if lbl.width > 480:
+        scale = 480 / lbl.width
+        lbl = lbl.resize((480, max(1, round(lbl.height * scale))), Image.Resampling.LANCZOS)
+    lx = (OUT_W - lbl.width) // 2
+    ly = 852 + (74 - lbl.height) // 2
     clipped.alpha_composite(lbl, (lx, ly))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -237,31 +306,57 @@ def _compose_card(
 
 
 def generate_all() -> None:
-    # TRAINING: 2D cel Team Guy + Kakashi coaching pose on classic dark charcoal NSWOS card
-    _compose_card(
-        "TRAINING",
-        [
-            ("Lee.png", 300, 84, 38, 0.68, False, (25, 32, 42, 0.14)),
-            ("Kakashi.png", 310, 240, 24, 0.68, True, (25, 32, 42, 0.14)),
-            ("Guy.png", 350, 166, 66, 1.02, False, None),
-        ],
-        bg_tint=(18, 24, 30, 0.25),
-        flare_rgb=(215, 32, 32),
-        out_path=BRANDING / "mode_training_src.png",
-    )
+    # TRAINING: use ChatGPT-generated 2D cel anime scene if present, else crimson NSWOS composition
+    training_scene = BRANDING / "chatgpt_narsen_gen" / "training_scene_clean.png"
+    if training_scene.exists():
+        _compose_scene_card(
+            "TRAINING",
+            training_scene,
+            flare_rgb=(228, 32, 32),
+            out_path=BRANDING / "mode_training_src.png",
+        )
+    else:
+        frame_base = Image.open(GM_DIR / "8.png").convert("RGBA").resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
+        interior = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
+        bg = _apply_atmospheric_bg(frame_base, (95, 10, 14), 0.36)
+        interior.paste(bg, (0, 0))
+        glow = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
+        ImageDraw.Draw(glow).ellipse((68, 96, 588, 696), fill=(225, 28, 28, 90))
+        interior.alpha_composite(glow.filter(ImageFilter.GaussianBlur(64)))
+        for fname, h, cx, top_y, bright, mirror, tint in [
+            ("Lee.png", 600, 168, 76, 0.72, False, (80, 18, 22, 0.16)),
+            ("Kakashi.png", 620, 480, 48, 0.72, True, (80, 18, 22, 0.16)),
+            ("Guy.png", 700, 332, 132, 1.04, False, None),
+        ]:
+            _place_hero(interior, fname, h, cx, top_y, brightness=bright, mirror=mirror, tint=tint)
+        interior.alpha_composite(_clean_plate_and_flare((225, 32, 32), OUT_W, OUT_H))
+        clipped = Image.composite(interior, frame_base, _interior_mask(OUT_W, OUT_H))
+        lbl = render_nswos_label("TRAINING", target_h=39)
+        if lbl.width > 480:
+            scale = 480 / lbl.width
+            lbl = lbl.resize((480, max(1, round(lbl.height * scale))), Image.Resampling.LANCZOS)
+        clipped.alpha_composite(lbl, ((OUT_W - lbl.width) // 2, 852 + (74 - lbl.height) // 2))
+        clipped.save(BRANDING / "mode_training_src.png")
 
-    # BOSS: 2D cel Six Paths endgame bosses on ominous crimson NSWOS card
-    _compose_card(
-        "BOSS",
-        [
-            ("Kaguya.png", 318, 86, 16, 0.72, False, (85, 18, 22, 0.18)),
-            ("Rikudo Obito.png", 315, 248, 24, 0.72, False, (85, 18, 22, 0.18)),
-            ("Rikudo Madara.png", 342, 164, 86, 1.0, False, (95, 18, 18, 0.06)),
-        ],
-        bg_tint=(95, 10, 12, 0.34),
-        flare_rgb=(235, 28, 28),
-        out_path=BRANDING / "mode_boss.png",
-    )
+    # BOSS: Official HD Kartu Bos Madara Rikudou cleanly masked with NSWOS outer octagon alpha
+    kartu_bos = GM_DIR / "Kartu Bos Madara Rikudou Berenergi Merah.png"
+    if kartu_bos.exists():
+        f8 = Image.open(GM_DIR / "8.png").convert("RGBA").resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
+        kb = Image.open(kartu_bos).convert("RGBA").resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
+        kb.putalpha(f8.getchannel("A"))
+        kb.save(BRANDING / "mode_boss.png")
+    else:
+        _compose_card(
+            "BOSS",
+            [
+                ("Kaguya.png", 318, 86, 16, 0.72, False, (85, 18, 22, 0.18)),
+                ("Rikudo Obito.png", 315, 248, 24, 0.72, False, (85, 18, 22, 0.18)),
+                ("Rikudo Madara.png", 342, 164, 86, 1.0, False, (95, 18, 18, 0.06)),
+            ],
+            bg_tint=(95, 10, 12, 0.34),
+            flare_rgb=(235, 28, 28),
+            out_path=BRANDING / "mode_boss.png",
+        )
 
 
 if __name__ == "__main__":

@@ -289,10 +289,9 @@
          <f>Shisui_Skill04_02</f>       
           <e type="setSound">Audio/Shisui/Shisui_Skill04-1.ogg</e>
          <f>Shisui_Skill04_03</f>
-         <e type="setBullet">Kotoamatsukami</e>         
+         <e type="setMon">Kotoamatsukami1</e>
          <f>Shisui_Skill04_04</f>
-         <f>Shisui_Skill04_05</f>         
-         <e type="setDelay">10</e>
+         <f>Shisui_Skill04_05</f>
          <f>Shisui_Skill04_06</f>
          <f>Shisui_Skill04_07</f>       
          <f>Shisui_Skill04_08</f>
@@ -311,13 +310,13 @@
          <f>Shisui_Skill04_15</f>
          <f>Shisui_Skill04_16</f>
            <e type="setAttackBox">c_hit</e>
-         <f>Shisui_Skill04_17</f>       
+         <f>Shisui_Skill04_17</f>
+         <e type="setMon">GroundBreak</e>
          <f>Shisui_Skill04_18</f>
           <e type="setSound">Audio/Effect/break_sound2.ogg</e>
             <e type="setAttackBox">c_hit</e>
          <f>Shisui_Skill04_19</f>
          <f>Shisui_Skill04_20</f>
-         <e type="setMon">GroundBreak</e>  
           <e type="setSound">Audio/Effect/break_sound4.ogg</e>
             <e type="setAttackBox">c_hit</e>
          <f>Shisui_Skill04_21</f>

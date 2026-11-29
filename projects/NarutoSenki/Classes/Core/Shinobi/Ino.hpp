@@ -169,36 +169,38 @@ class Ino : public Hero
 		if (!_isArmored)
 			return;
 
+		if (isPlayer())
+		{
+			getGameLayer()->controlChar = nullptr;
+			getGameLayer()->currentPlayer = this;
+			if (getGameLayer()->getHudLayer())
+				getGameLayer()->getHudLayer()->updateSkillButtons();
+		}
+
 		for (auto hero : getGameLayer()->_CharacterArray)
 		{
-			if (hero->_isControlled)
+			if (hero && hero->_isControlled && (hero->getController() == this || hero->getController() == nullptr))
 			{
 				hero->_isControlled = false;
+				hero->setController(nullptr);
+				hero->changeGroup();
 				if (hero->isPlayer())
 				{
 					hero->_isAI = false;
-					hero->unschedule(schedule_selector(Ino::setAI));
+					hero->unschedule(schedule_selector(CharacterBase::setAI));
 					getGameLayer()->getHudLayer()->_isAllButtonLocked = false;
 					getGameLayer()->reapplyAutoMode(hero);
 				}
-				if (isPlayer())
+				else if (hero->isCom())
 				{
-					// auto controlledHero = getGameLayer()->currentPlayer;
-					// controlledHero->_isAI = true;
-					// controlledHero->doAI();
-					// _isControlled = false;
-
-					// getGameLayer()->currentPlayer = this;
-					getGameLayer()->controlChar = nullptr;
-					// getGameLayer()->getHudLayer()->updateSkillButtons();
+					hero->_isAI = true;
+					hero->doAI();
 				}
-				if (_state != State::DEAD)
-				{
-					idle();
-				}
-				hero->changeGroup();
-				hero->setController(nullptr);
 			}
+		}
+		if (_state != State::DEAD)
+		{
+			idle();
 		}
 
 		_isArmored = false;
@@ -207,26 +209,35 @@ class Ino : public Hero
 
 	void setActionResume() override
 	{
-		unschedule(schedule_selector(Ino::resumeAction));
+		unschedule(schedule_selector(CharacterBase::resumeAction));
+
+		if (isPlayer())
+		{
+			getGameLayer()->controlChar = nullptr;
+			getGameLayer()->currentPlayer = this;
+			if (getGameLayer()->getHudLayer())
+				getGameLayer()->getHudLayer()->updateSkillButtons();
+		}
 
 		for (auto hero : getGameLayer()->_CharacterArray)
 		{
-			if (hero->_isControlled)
+			if (hero && hero->_isControlled && (hero->getController() == this || hero->getController() == nullptr))
 			{
 				hero->_isControlled = false;
+				hero->setController(nullptr);
 				hero->changeGroup();
 				if (hero->isPlayer())
 				{
-					hero->unschedule(schedule_selector(Ino::setAI));
+					hero->unschedule(schedule_selector(CharacterBase::setAI));
 					hero->_isAI = false;
 					getGameLayer()->getHudLayer()->_isAllButtonLocked = false;
 					getGameLayer()->reapplyAutoMode(hero);
 				}
-				if (isPlayer())
+				else if (hero->isCom())
 				{
-					getGameLayer()->controlChar = nullptr;
+					hero->_isAI = true;
+					hero->doAI();
 				}
-				hero->setController(nullptr);
 			}
 		}
 

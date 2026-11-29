@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <unit>
-
 	<action name="Idle">
 		<data>
 			<p type="attackType">Sakura</p>
@@ -16,7 +15,6 @@
 			<f>Sakura_Idle_04</f>
 		</frame>
 	</action>
-
 	<action name="Walk">
 		<frame>
 			<f>Sakura_Walk_01</f>
@@ -27,7 +25,6 @@
 			<f>Sakura_Walk_06</f>
 		</frame>
 	</action>
-
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
@@ -36,13 +33,11 @@
 			<e type="setSound">Audio/Sakura/sakura_hurt.ogg</e>
 		</frame>
 	</action>
-
 	<action name="AirHurt">
 		<frame>
 			<f>Sakura_AirHurt_01</f>
 		</frame>
 	</action>
-
 	<action name="KnockDown">
 		<frame>
 			<f>Sakura_KnockDown_01</f>
@@ -56,7 +51,6 @@
 			<f>Sakura_KnockDown_07</f>
 		</frame>
 	</action>
-
 	<action name="Float">
 		<frame>
 			<f>Sakura_Float_01</f>
@@ -64,7 +58,6 @@
 			<f>Sakura_Float_03</f>
 		</frame>
 	</action>
-
 	<action name="Dead">
 		<frame>
 			<f>Sakura_KnockDown_01</f>
@@ -73,7 +66,6 @@
 			<e type="setSound">Audio/Sakura/sakura_dead.ogg</e>
 		</frame>
 	</action>
-
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
@@ -109,7 +101,6 @@
 			<f>Sakura_NAttack_04</f>
 		</frame>
 	</action>
-
 	<action name="skill01">
 		<data>
 			<p type="attackType">hBuff</p>
@@ -120,21 +111,29 @@
 			<p type="combatPoint">0</p>
 		</data>
 		<frame>
+			<f>Sakura_Skill01_01</f>
+			<f>Sakura_Skill01_02</f>
 			<e type="setSound">Audio/Sakura/sakura_skill1.ogg</e>
 			<f>Sakura_Skill01_03</f>
+			<f>Sakura_Skill01_04</f>
 			<f>Sakura_Skill01_05</f>
 			<e type="setBuff">600</e>
 			<f>Sakura_Skill01_06</f>
 			<f>Sakura_Skill01_07</f>
 			<f>Sakura_Skill01_08</f>
+			<f>Sakura_Skill01_09</f>
 			<f>Sakura_Skill01_10</f>
+			<f>Sakura_Skill01_11</f>
+			<f>Sakura_Skill01_12</f>
+			<f>Sakura_Skill01_13</f>
+			<f>Sakura_Skill01_14</f>
+			<f>Sakura_Skill01_15</f>
 		</frame>
 	</action>
-
 	<action name="skill02">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">560</p>
+			<p type="attackValue">420</p>
 			<p type="attackRangeX">16</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">10</p>
@@ -145,16 +144,27 @@
 			<e type="setSound">Audio/Sakura/sakura_skill2.ogg</e>
 			<f>Sakura_Skill02_02</f>
 			<e type="setSound">Audio/Effect/break_sound.ogg</e>
-			<e type="setAttackBox">a_hit</e>
 			<f>Sakura_Skill02_03</f>
 			<f>Sakura_Skill02_04</f>
 			<e type="setAttackBox">a_hit</e>
 			<f>Sakura_Skill02_05</f>
+			<f>Sakura_Skill02_06</f>
 			<e type="setAttackBox">a_hit</e>
 			<f>Sakura_Skill02_07</f>
+			<f>Sakura_Skill02_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Sakura_Skill02_09</f>
+			<f>Sakura_Skill02_10</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Sakura_Skill02_11</f>
+			<f>Sakura_Skill02_12</f>
+			<f>Sakura_Skill02_13</f>
+			<f>Sakura_Skill02_14</f>
+			<f>Sakura_Skill02_15</f>
+			<f>Sakura_Skill02_16</f>
+			<f>Sakura_Skill02_17</f>
 		</frame>
 	</action>
-
 	<action name="skill03">
 		<data>
 			<p type="attackType">cBuff</p>
@@ -175,7 +185,6 @@
 			<e type="setBuff">17</e>
 		</frame>
 	</action>
-
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
@@ -184,7 +193,6 @@
 			<p type="attackRangeY">32</p>
 			<p type="cd">1</p>
 			<p type="combatPoint">3780</p>
-
 		</data>
 		<frame>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
@@ -242,9 +250,7 @@
 			<e type="setDelay">20</e>
 		</frame>
 	</action>
-
 	<action name="skill05">
-
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">860</p>
@@ -326,19 +332,17 @@
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
-
-
 	<action name="skill06">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill07">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill08">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill09">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill10">
 		<data>
@@ -371,13 +375,10 @@
 			<f>Sakura_Skill10_011</f>
 		</frame>
 	</action>
-
 	<action name="skill11">
-		<frame></frame>
+		<frame />
 	</action>
-
 	<action name="skill12">
-		<frame></frame>
+		<frame />
 	</action>
-
 </unit>

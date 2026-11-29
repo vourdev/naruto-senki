@@ -35,7 +35,6 @@
 #include "Shinobi/Sasuke.hpp"
 #include "Shinobi/ImmortalSasuke.hpp"
 #include "Shinobi/ShindenSasuke.hpp"
-#include "Shinobi/NarutoHokage.hpp"
 #include "Shinobi/Shikamaru.hpp"
 #include "Shinobi/Shino.hpp"
 #include "Shinobi/Suigetsu.hpp"
@@ -81,6 +80,7 @@
 #include "Shinobi/Tsunade.hpp"
 #include "Shinobi/YugitoEdo.hpp"
 #include "Shinobi/MadaraUchiha.hpp"
+#include "Shinobi/MadaraEMS.hpp"
 #include "Shinobi/Fuu.hpp"
 #include "Shinobi/Guy.hpp"
 #include "Shinobi/GenericShinobi.hpp"
@@ -90,9 +90,17 @@
 #include "Shinobi/Juzo.hpp"
 #include "Shinobi/Danzo.hpp"
 #include "Shinobi/HanJinchuriki.hpp"
+#include "Shinobi/RoshiEdo.hpp"
 #include "Shinobi/Torune.hpp"
 #include "Shinobi/Tayuya.hpp"
 #include "Shinobi/Zetsu.hpp"
+#include "Shinobi/Yamato.hpp"
+#include "Shinobi/Mangetsu.hpp"
+#include "Shinobi/Hamura.hpp"
+#include "Shinobi/Momoshiki.hpp"
+#include "Shinobi/NarutoHokage.hpp"
+#include "Shinobi/Boruto.hpp"
+#include "Shinobi/KillerBee.hpp"
 
 // Bunshin
 #include "Shinobi/Bunshin/NarutoClone.hpp"
@@ -239,8 +247,6 @@ public:
 		is("Iruka")							ptr = new Iruka();
 		is("Darui")							ptr = new Darui();
 		is("Ao")							ptr = new Ao();
-		is("NarutoHokage")					ptr = new NarutoHokage();
-		is("NarutoBaryon")					ptr = new NarutoHokage(); // transform form of NarutoHokage: same class
 		is("ObitoRikudou")					ptr = new ObitoRikudou();
 		is("ObitoZetsu")					ptr = new ObitoRikudou(); // transform form of ObitoRikudou: same class
 		is("Mizuki")							ptr = new Mizuki();
@@ -251,9 +257,18 @@ public:
 		is("Raido")							ptr = new Raido();
 		is("Motoi")							ptr = new Motoi();
 		is("Ibiki")							ptr = new Ibiki();
+		is("Yamato")						ptr = new Yamato();
+		is("Mangetsu")						ptr = new Mangetsu();
+		is("Hamura")						ptr = new Hamura();
+		is("Boruto")						ptr = new Boruto();
+		is("KillerBee")						ptr = new KillerBee();
+		else if (name == "NarutoHokage" || name == "NarutoBaryon") ptr = new NarutoHokage();
+		else if (name == "Momoshiki" || name == "MomoshikiImmortal") ptr = new Momoshiki();
+		else if (name == "MadaraEMS") ptr = new MadaraEMS();
 		else if (name == "MadaraUchiha" || name == "MadaraSixPaths" || name == "ETMadara") ptr = new MadaraUchiha();
 		is("Yagura") 						ptr = new Yagura();
 		is("HanJinchuriki") 				ptr = new HanJinchuriki();
+		is("RoshiEdo")						ptr = new RoshiEdo();
 		is("Toneri") 						ptr = new Toneri();
 		is("Isshiki")						ptr = new Isshiki();
 		else								ptr = new DefaultAI();

@@ -96,8 +96,6 @@ public:
 			{"Pain", "PAIN"},
 			{"ObitoRikudou", "UCHIHA OBITO"},
 			{"ObitoZetsu", "UCHIHA OBITO"},
-			{"NarutoHokage", "UZUMAKI NARUTO"},
-			{"NarutoBaryon", "UZUMAKI NARUTO"},
 			{"Tobi", "TOBI"},
 			{"Kimimaro", "KIMIMARO"},
 			{"Fuu", "FUU"},
@@ -106,10 +104,12 @@ public:
 			{"Mei", "TERUMI MEI"},
 			{"Onoki", "ONOKI"},
 			// Page 3: Edo, Otsutsuki & Sound Four
+			{"MadaraEMS", "UCHIHA MADARA"},
 			{"MadaraUchiha", "UCHIHA MADARA"},
 			{"YugitoEdo", "NII YUGITO"},
 			{"Yagura", "KARATACHI YAGURA"},
 			{"HanJinchuriki", "HAN"},
+			{"RoshiEdo", "ROSHI"},
 			{"Toneri", "OTSUTSUKI TONERI"},
 			{"Utakata", "UTAKATA"},
 			{"Mifune", "MIFUNE"},
@@ -146,10 +146,17 @@ public:
 			{"Raido", "NAMIASHI RAIDO"},
 			{"Motoi", "MOTOI"},
 			{"Ibiki", "MORINO IBIKI"},
+			{"Yamato", "YAMATO"},
+			{"Mangetsu", "HOZUKI MANGETSU"},
+			{"NarutoHokage", "UZUMAKI NARUTO"},
+			{"Hamura", "OTSUTSUKI HAMURA"},
+			{"Momoshiki", "OTSUTSUKI MOMOSHIKI"},
+			{"Boruto", "UZUMAKI BORUTO"},
+			{"KillerBee", "KILLER BEE"},
 			// Special entities & NPCs
 			{"Dummy", "DUMMY"},
 			{"Tower", "TOWER"},
-			{"MG", "MECHA NARUTO"},
+			{"MG", "MAITO GAI"},
 		};
 
 		auto it = kDisplayNames.find(canonical);

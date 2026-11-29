@@ -182,10 +182,13 @@ bool HudLayer::init()
 	}
 	nswos::overrideFrames();
 
-	// NSWOS HUD buttons, registered at the 1x size of the BlackSoul frames they replace
+	// NSWOS HUD buttons: prefer full-res HD assets when present, falling back to legacy 1x frames
 	for (auto file : {"n_attack", "joy_bg", "joy", "item1"})
 	{
-		auto tex = TextureCache::sharedTextureCache()->addImage(format("UI/NSWOS/hud/{}_1x.png", file).c_str());
+		const string hdPath = format("UI/NSWOS/hud/{}.png", file);
+		const string fallbackPath = format("UI/NSWOS/hud/{}_1x.png", file);
+		const string &path = FileUtils::sharedFileUtils()->isFileExist(hdPath) ? hdPath : fallbackPath;
+		auto tex = TextureCache::sharedTextureCache()->addImage(path.c_str());
 		if (!tex)
 			continue;
 		const char *name = is_same(file, "n_attack") ? "nswos_n_attack.png" : is_same(file, "joy_bg") ? "nswos_JoyStickBg.png"
@@ -302,26 +305,7 @@ void HudLayer::setSkillIcon(int index, const string &frameName)
 	auto frame = getSpriteFrame(frameName);
 	if (!frame)
 		return;
-	if (uiBatch && btn->getParent() == uiBatch && frame->getTexture() != uiBatch->getTexture())
-	{
-		btn->retain();
-		btn->removeFromParentAndCleanup(false);
-		addChild(btn, 10);
-		btn->release();
-		btn->setDisplayFrame(frame);
-	}
-	else if (uiBatch && btn->getParent() == this && frame->getTexture() == uiBatch->getTexture())
-	{
-		btn->setDisplayFrame(frame);
-		btn->retain();
-		btn->removeFromParentAndCleanup(false);
-		uiBatch->addChild(btn);
-		btn->release();
-	}
-	else
-	{
-		btn->setDisplayFrame(frame);
-	}
+	btn->setDisplayFrame(frame);
 }
 
 void HudLayer::playGameOpeningAnimation()
@@ -454,10 +438,10 @@ void HudLayer::initHeroInterface()
 	addChild(_shopMenu, 5000);
 
 	KonoLabel = CCLabelBMFont::create("0", Fonts::Blue);
-	KonoLabel->setScale(0.48f);
+	KonoLabel->setScale(0.41f);
 
 	AkaLabel = CCLabelBMFont::create("0", Fonts::Red);
-	AkaLabel->setScale(0.48f);
+	AkaLabel->setScale(0.41f);
 
 	// NSWOS score bar at the top centre: Konoha (blue) left, Akatsuki (red) right, symmetrically around "vs"
 	auto killBg = nswos::sprite("hud/kill_bg", 0.5f);
@@ -469,7 +453,7 @@ void HudLayer::initHeroInterface()
 	addChild(KonoLabel, 5000);
 	addChild(AkaLabel, 5000);
 	_vsLabel = CCLabelBMFont::create("vs", nswos::kFont);
-	_vsLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Body * 1.15f));
+	_vsLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Body * 0.96f));
 	_vsLabel->setPosition(Vec2(winWidth / 2, _killScoreY + 0.8f));
 	addChild(_vsLabel, 5000);
 	updateKillScoreLayout();
@@ -754,14 +738,14 @@ void HudLayer::updateKillScoreLayout()
 		return;
 	const float cx = winSize.width * 0.5f;
 	const float vsW = _vsLabel->boundingBox().size.width;
-	float scoreScale = 0.48f;
+	float scoreScale = 0.41f;
 	KonoLabel->setScale(scoreScale);
 	AkaLabel->setScale(scoreScale);
-	const float gap = vsW * 0.5f + 5.5f;
+	const float gap = vsW * 0.5f + 4.5f;
 	const float curDigits = KonoLabel->boundingBox().size.width + AkaLabel->boundingBox().size.width;
-	if (curDigits + gap * 2.0f > 94.0f && curDigits > 0.0f)
+	if (curDigits + gap * 2.0f > 82.0f && curDigits > 0.0f)
 	{
-		scoreScale *= (94.0f - gap * 2.0f) / curDigits;
+		scoreScale *= (82.0f - gap * 2.0f) / curDigits;
 		KonoLabel->setScale(scoreScale);
 		AkaLabel->setScale(scoreScale);
 	}
@@ -1000,24 +984,14 @@ bool HudLayer::offCoin(const char *value)
 	}
 }
 
-void HudLayer::setReport(const string &slayer, const string &dead, uint32_t killNum, int multiKill, int killStreak)
+void HudLayer::setReport(const string &slayer, const string &dead, uint32_t killNum)
 {
-	bool firstBlood = false;
-	if (dead != kRoleTower && (multiKill > 0 || killStreak > 0) && !_hasFirstBlood)
-	{
-		_hasFirstBlood = true;
-		firstBlood = true;
-	}
-
 	bool isDisplay = _reportListArray.empty();
 	ReportData reportData{
 		.slayer = slayer,
 		.dead = dead,
 		.num = 1,
 		.kills = killNum,
-		.multiKill = multiKill,
-		.killStreak = killStreak,
-		.isFirstBlood = firstBlood,
 		.isDisplay = isDisplay,
 	};
 
@@ -1042,7 +1016,6 @@ void HudLayer::setReport(const string &slayer, const string &dead, uint32_t kill
 			// on the next frame so later kill reports are not blocked forever.
 			runAction(CallFunc::create(std::bind(&HudLayer::setReportCache, this)));
 		}
-		playKillAnnouncement(reportData);
 	}
 
 	_reportListArray.push_back(reportData);
@@ -1074,115 +1047,66 @@ void HudLayer::setReportCache()
 			runAction(CallFunc::create(std::bind(&HudLayer::setReportCache, this)));
 		}
 
-		playKillAnnouncement(data);
+		if (data.dead != kRoleTower)
+		{
+			int num2 = 0;
+			for (auto &data2 : _reportListArray)
+			{
+				if (data2.slayer == data.slayer &&
+					data2.dead != kRoleTower &&
+					data2.isDisplay)
+				{
+					num2 += 1;
+				}
+			}
+
+			if (num2 >= 1)
+			{
+				if (reportSPCSprite)
+				{
+					reportSPCSprite->stopAllActions();
+					unschedule(schedule_selector(HudLayer::updateSPCReprot));
+					reportSPCSprite->removeFromParent();
+					reportSPCSprite = nullptr;
+				}
+				reportSPCSprite = createSPCReport(data.kills, num2);
+				const float targetScale = reportSPCSprite->getContentSize().width > 0.0f
+											  ? 152.0f / reportSPCSprite->getContentSize().width
+											  : 1.0f;
+				if (num2 == 1)
+				{
+					reportSPCSprite->setScale(targetScale);
+					reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 118));
+					addChild(reportSPCSprite, 500);
+					auto fn = FadeIn::create(0.8f);
+					auto mv = MoveBy::create(0.8f, Vec2(0, 10));
+					auto sp = Spawn::createWithTwoActions(fn, mv);
+					auto delay2 = DelayTime::create(1.6f);
+					auto call2 = CallFunc::create(std::bind(&HudLayer::clearSPCReport, this));
+					reportSPCSprite->runAction(newSequence(sp, delay2, call2));
+				}
+				else
+				{
+					reportSPCSprite->setScale(targetScale * 2.0f);
+					reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 112));
+					addChild(reportSPCSprite, 500);
+					auto st = ScaleTo::create(0.8f, targetScale, targetScale);
+					auto call2 = CallFunc::create(std::bind(&HudLayer::stopSPCReport, this));
+					reportSPCSprite->runAction(newSequence(st, call2));
+
+					auto sk = RepeatForever::create(CCShake::create(0.2f, 4));
+					reportSPCSprite->runAction(sk);
+
+					schedule(schedule_selector(HudLayer::updateSPCReprot), 0.2f);
+				}
+			}
+		}
+
 		data.isDisplay = true;
 		return;
 	}
 
 	_reportListArray.clear();
-}
-
-void HudLayer::playKillAnnouncement(const ReportData &data)
-{
-	if (data.dead == kRoleTower)
-		return;
-
-	struct AnnouncementTier
-	{
-		const char *nswosFrame;
-		const char *legacyFrame;
-		const char *audio;
-		bool bigPulse;
-	};
-
-	const AnnouncementTier *chosen = nullptr;
-
-	// Priority: multi-kill > streak > first blood (1 announcement per kill).
-	if (data.multiKill >= 2)
-	{
-		static const AnnouncementTier kDouble = {"killbanner_DoubleKill.png", "DoubleKill_rpf.png", "Audio/Menu/DoubleKill.ogg", false};
-		static const AnnouncementTier kTriple = {"killbanner_TripleKill.png", "TripleKill_rpf.png", "Audio/Menu/TripleKill.ogg", true};
-		static const AnnouncementTier kUltra = {"killbanner_UltraKill.png", "UltraKill_rpf.png", "Audio/Menu/UltraKill.ogg", true};
-		static const AnnouncementTier kRampage = {"killbanner_Rampage.png", "Rampage_rpf.png", "Audio/Menu/Rampage.ogg", true};
-		if (data.multiKill == 2)
-			chosen = &kDouble;
-		else if (data.multiKill == 3)
-			chosen = &kTriple;
-		else if (data.multiKill == 4)
-			chosen = &kUltra;
-		else
-			chosen = &kRampage;
-	}
-	else if (data.killStreak >= 3)
-	{
-		static const AnnouncementTier kSpree = {"killbanner_KillingSpree.png", "KillingSpree_rpf.png", "Audio/Menu/KillingSpree.ogg", false};
-		static const AnnouncementTier kDom = {"killbanner_Dominating.png", "Dominating_rpf.png", "Audio/Menu/Dominating.ogg", false};
-		static const AnnouncementTier kMega = {"killbanner_MegaKill.png", "MegaKill_rpf.png", "Audio/Menu/MegaKill.ogg", true};
-		static const AnnouncementTier kUnstop = {"killbanner_Unstoppable.png", "Unstoppable_rpf.png", "Audio/Menu/Unstoppable.ogg", true};
-		static const AnnouncementTier kWicked = {"killbanner_HolyShit.png", "HolyShit_rpf.png", "Audio/Menu/WickedSick.ogg", true};
-		static const AnnouncementTier kMonster = {"killbanner_MonsterKill.png", "MonsterKill_rpf.png", "Audio/Menu/MonsterKill.ogg", true};
-		static const AnnouncementTier kGodlike = {"killbanner_GodLike.png", "GodLike_rpf.png", "Audio/Menu/GodLike.ogg", true};
-		static const AnnouncementTier kBeyond = {"killbanner_HolyShit.png", "HolyShit_rpf.png", "Audio/Menu/HolyShit.ogg", true};
-		switch (data.killStreak)
-		{
-		case 3:  chosen = &kSpree;   break;
-		case 4:  chosen = &kDom;     break;
-		case 5:  chosen = &kMega;    break;
-		case 6:  chosen = &kUnstop;  break;
-		case 7:  chosen = &kWicked;  break;
-		case 8:  chosen = &kMonster; break;
-		case 9:  chosen = &kGodlike; break;
-		default: chosen = &kBeyond;  break;
-		}
-	}
-	else if (data.isFirstBlood)
-	{
-		static const AnnouncementTier kFirstBlood = {"killbanner_FirstBlood.png", "FirstBlood_rpf.png", "Audio/Menu/FirstBlood.ogg", true};
-		chosen = &kFirstBlood;
-	}
-
-	if (!chosen)
-		return;
-
-	if (reportSPCSprite)
-	{
-		reportSPCSprite->stopAllActions();
-		unschedule(schedule_selector(HudLayer::updateSPCReprot));
-		reportSPCSprite->removeFromParent();
-		reportSPCSprite = nullptr;
-	}
-
-	SpriteFrame *frame = getSpriteFrame(chosen->nswosFrame);
-	if (!frame)
-		frame = getSpriteFrame(chosen->legacyFrame);
-	reportSPCSprite = frame ? Sprite::createWithSpriteFrame(frame) : Sprite::create();
-
-	const bool isVoice = UserDefault::sharedUserDefault()->getBoolForKey("isVoice", true);
-	if (isVoice && chosen->audio)
-		SimpleAudioEngine::sharedEngine()->playEffect(chosen->audio);
-
-	if (chosen->bigPulse)
-	{
-		reportSPCSprite->setScale(2.0f);
-		reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 112));
-		addChild(reportSPCSprite, 500);
-		auto st = ScaleTo::create(0.8f, 1.0f, 1.0f);
-		auto call2 = CallFunc::create(std::bind(&HudLayer::stopSPCReport, this));
-		reportSPCSprite->runAction(newSequence(st, call2));
-		reportSPCSprite->runAction(RepeatForever::create(CCShake::create(0.2f, 4)));
-		schedule(schedule_selector(HudLayer::updateSPCReprot), 0.2f);
-	}
-	else
-	{
-		reportSPCSprite->setPosition(Vec2(winSize.width / 2, winSize.height - 118));
-		addChild(reportSPCSprite, 500);
-		auto fn = FadeIn::create(0.8f);
-		auto mv = MoveBy::create(0.8f, Vec2(0, 10));
-		auto sp = Spawn::createWithTwoActions(fn, mv);
-		auto delay2 = DelayTime::create(1.6f);
-		auto call2 = CallFunc::create(std::bind(&HudLayer::clearSPCReport, this));
-		reportSPCSprite->runAction(newSequence(sp, delay2, call2));
-	}
 }
 
 void HudLayer::setBuffDisplay(const char *buffName, float buffStayTime)
@@ -1433,7 +1357,7 @@ static Sprite *createStreakBannerSprite(const char *nswosFrame, const char *lega
 
 Sprite *HudLayer::createSPCReport(uint32_t killNum, int num)
 {
-	const bool isVoice = UserDefault::sharedUserDefault()->getBoolForKey("isVoice");
+	const bool isVoice = UserDefault::sharedUserDefault()->getBoolForKey("isVoice", true);
 
 	struct StreakTier
 	{
@@ -1651,65 +1575,27 @@ void HudLayer::updateSkillButtons()
 	auto cache = SpriteFrameCache::sharedSpriteFrameCache();
 	SpriteFrame *frame;
 
-#define updateButtonInfo(index)                                                    \
-	frame = getSpriteFrame(charName + "_skill" #index ".png");                   \
-	if (skill##index##Button)                                                      \
-	{                                                                              \
-		if (frame != nullptr)                                                      \
-		{                                                                          \
-			if (uiBatch && skill##index##Button->getParent() == uiBatch && frame->getTexture() != uiBatch->getTexture()) \
-			{                                                                      \
-				skill##index##Button->retain();                                    \
-				skill##index##Button->removeFromParentAndCleanup(false);           \
-				addChild(skill##index##Button, 10);                                \
-				skill##index##Button->release();                                   \
-				skill##index##Button->setDisplayFrame(frame);                      \
-			}                                                                      \
-			else if (uiBatch && skill##index##Button->getParent() == this && frame->getTexture() == uiBatch->getTexture()) \
-			{                                                                      \
-				skill##index##Button->setDisplayFrame(frame);                      \
-				skill##index##Button->retain();                                    \
-				skill##index##Button->removeFromParentAndCleanup(false);           \
-				uiBatch->addChild(skill##index##Button);                           \
-				skill##index##Button->release();                                   \
-			}                                                                      \
-			else                                                                   \
-			{                                                                      \
-				skill##index##Button->setDisplayFrame(frame);                      \
-			}                                                                      \
-		}                                                                          \
-		skill##index##Button->setCD(player->_sAttackCD##index * 1000);             \
-		skill##index##Button->_isColdChanged = true;                               \
+#define updateButtonInfo(index)                                        \
+	frame = getSpriteFrame(charName + "_skill" #index ".png");       \
+	if (skill##index##Button)                                          \
+	{                                                                  \
+		if (frame != nullptr)                                          \
+		{                                                              \
+			skill##index##Button->setDisplayFrame(frame);              \
+		}                                                              \
+		skill##index##Button->setCD(player->_sAttackCD##index * 1000); \
+		skill##index##Button->_isColdChanged = true;                   \
 	}
 
-#define updateOugiButtonInfo(index)                                                \
-	frame = getSpriteFrame(charName + "_skill" #index ".png");                   \
-	if (skill##index##Button)                                                      \
-	{                                                                              \
-		if (frame != nullptr)                                                      \
-		{                                                                          \
-			if (uiBatch && skill##index##Button->getParent() == uiBatch && frame->getTexture() != uiBatch->getTexture()) \
-			{                                                                      \
-				skill##index##Button->retain();                                    \
-				skill##index##Button->removeFromParentAndCleanup(false);           \
-				addChild(skill##index##Button, 10);                                \
-				skill##index##Button->release();                                   \
-				skill##index##Button->setDisplayFrame(frame);                      \
-			}                                                                      \
-			else if (uiBatch && skill##index##Button->getParent() == this && frame->getTexture() == uiBatch->getTexture()) \
-			{                                                                      \
-				skill##index##Button->setDisplayFrame(frame);                      \
-				skill##index##Button->retain();                                    \
-				skill##index##Button->removeFromParentAndCleanup(false);           \
-				uiBatch->addChild(skill##index##Button);                           \
-				skill##index##Button->release();                                   \
-			}                                                                      \
-			else                                                                   \
-			{                                                                      \
-				skill##index##Button->setDisplayFrame(frame);                      \
-			}                                                                      \
-		}                                                                          \
-		skill##index##Button->_isColdChanged = true;                               \
+#define updateOugiButtonInfo(index)                              \
+	frame = getSpriteFrame(charName + "_skill" #index ".png"); \
+	if (skill##index##Button)                                    \
+	{                                                            \
+		if (frame != nullptr)                                    \
+		{                                                        \
+			skill##index##Button->setDisplayFrame(frame);        \
+		}                                                        \
+		skill##index##Button->_isColdChanged = true;             \
 	}
 
 	updateButtonInfo(1);
@@ -1759,14 +1645,7 @@ void HudLayer::addActionButton(ActionButton *btn)
 {
 	if (!btn)
 		return;
-	if (uiBatch && btn->getTexture() == uiBatch->getTexture())
-	{
-		uiBatch->addChild(btn);
-	}
-	else
-	{
-		addChild(btn, 10);
-	}
+	addChild(btn, 10);
 }
 
 void HudLayer::applyCustomHudLayout()

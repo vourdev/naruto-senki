@@ -48,9 +48,10 @@ constexpr const char *kHeroList[] = {
 
 	// Page 3: New Shinobi
 	"YugitoEdo",
-	"MadaraUchiha",
+	HeroEnum::MadaraEMS,
 	HeroEnum::Yagura,
 	HeroEnum::HanJinchuriki,
+	HeroEnum::RoshiEdo,
 	HeroEnum::Toneri,
 
 	// v1.27 server characters
@@ -102,9 +103,15 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Raido,
 	HeroEnum::Motoi,
 	HeroEnum::Ibiki,
-	HeroEnum::ShindenSasuke,
+	HeroEnum::Yamato,
+	HeroEnum::Mangetsu,
 	HeroEnum::NarutoHokage,
+	HeroEnum::ShindenSasuke,
+	HeroEnum::Hamura,
+	HeroEnum::Momoshiki,
 	HeroEnum::Isshiki,
+	HeroEnum::Boruto,
+	HeroEnum::KillerBee,
 };
 
 constexpr size_t kHeroNum =  std::size(kHeroList);

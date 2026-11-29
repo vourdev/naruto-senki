@@ -30,11 +30,24 @@ ActionButton::ActionButton()
 	auraSkillSprite = nullptr;
 	gearSign = nullptr;
 	gearIcon = nullptr;
+	_hdIconSprite = nullptr;
+	_iconDesignSize = CCSizeZero;
 }
 
 bool ActionButton::init(const string &szImage)
 {
 	RETURN_FALSE_IF(!Sprite::init());
+	setCascadeColorEnabled(true);
+	setCascadeOpacityEnabled(true);
+
+	if (szImage.find("n_attack") != string::npos)
+	{
+		_iconDesignSize = CCSize(55.0f, 55.0f);
+	}
+	else if (szImage.find("skill") != string::npos || szImage.find("item") != string::npos)
+	{
+		_iconDesignSize = CCSize(44.0f, 44.0f);
+	}
 
 	auto frame = getSpriteFrame(szImage);
 	if (!frame)
@@ -43,11 +56,88 @@ bool ActionButton::init(const string &szImage)
 	}
 	if (frame)
 	{
-		initWithSpriteFrame(frame);
+		applyIconFrame(frame);
 	}
 	setAnchorPoint(Vec2(0, 0));
 
 	return true;
+}
+
+void ActionButton::draw()
+{
+	if (!_hdIconSprite && getTexture())
+	{
+		Sprite::draw();
+	}
+}
+
+SpriteFrame *ActionButton::displayIconFrame()
+{
+	if (_hdIconSprite)
+	{
+		return _hdIconSprite->displayFrame();
+	}
+	return Sprite::displayFrame();
+}
+
+void ActionButton::setDisplayFrame(SpriteFrame *newFrame)
+{
+	applyIconFrame(newFrame);
+}
+
+void ActionButton::applyIconFrame(SpriteFrame *frame)
+{
+	if (!frame)
+	{
+		return;
+	}
+	const CCSize orig = frame->getOriginalSize();
+	const CCSize rectSz = frame->getRect().size;
+	const CCSize srcSize = (orig.width > 0.0f && orig.height > 0.0f) ? orig : rectSz;
+	if (_iconDesignSize.width <= 0.0f || _iconDesignSize.height <= 0.0f)
+	{
+		_iconDesignSize = srcSize;
+	}
+	const CCSize target = _iconDesignSize;
+
+	if (srcSize.width > target.width + 0.5f || srcSize.height > target.height + 0.5f)
+	{
+		setContentSize(target);
+		if (!_hdIconSprite)
+		{
+			_hdIconSprite = Sprite::createWithSpriteFrame(frame);
+			if (_hdIconSprite)
+			{
+				_hdIconSprite->setAnchorPoint(Vec2(0.5f, 0.5f));
+				addChild(_hdIconSprite, 0);
+			}
+		}
+		else
+		{
+			_hdIconSprite->setDisplayFrame(frame);
+		}
+		if (_hdIconSprite)
+		{
+			const CCSize childSz = _hdIconSprite->getContentSize();
+			if (childSz.width > 0.0f && childSz.height > 0.0f)
+			{
+				_hdIconSprite->setScaleX(target.width / childSz.width);
+				_hdIconSprite->setScaleY(target.height / childSz.height);
+			}
+			_hdIconSprite->setPosition(Vec2(target.width * 0.5f, target.height * 0.5f));
+			_hdIconSprite->setColor(getColor());
+			_hdIconSprite->setOpacity(getOpacity());
+		}
+	}
+	else
+	{
+		if (_hdIconSprite)
+		{
+			_hdIconSprite->removeFromParentAndCleanup(true);
+			_hdIconSprite = nullptr;
+		}
+		Sprite::setDisplayFrame(frame);
+	}
 }
 
 void ActionButton::onEnter()
@@ -379,6 +469,13 @@ void ActionButton::setOugisMark()
 	ougismarkSprite->setPosition(getPosition());
 	ougismarkSprite->setAnchorPoint(Vec2(0, 0));
 	_delegate->addChild(ougismarkSprite, 500);
+
+	const CCSize baseSize = getContentSize();
+	const CCSize lockSz = ougismarkSprite->getContentSize();
+	float lockScale = (lockSz.width > 0.0f && lockSz.height > 0.0f &&
+					   (lockSz.width > baseSize.width * 1.1f || lockSz.height > baseSize.height * 1.1f))
+						  ? MIN(baseSize.width / lockSz.width, baseSize.height / lockSz.height)
+						  : 1.0f;
 	if (_abType == OUGIS1)
 	{
 		lockLabel1 = CCLabelBMFont::create("LV2", Fonts::Default);
@@ -389,12 +486,16 @@ void ActionButton::setOugisMark()
 	}
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_LINUX || CC_TARGET_PLATFORM == CC_PLATFORM_WIN32 || CC_TARGET_PLATFORM == CC_PLATFORM_MAC)
-	ougismarkSprite->setScale(DESKTOP_UI_SCALE);
+	ougismarkSprite->setScale(lockScale * DESKTOP_UI_SCALE);
 
 	lockLabel1->setScale(0.3f);
 	lockLabel1->setPosition(Vec2(getPositionX() + getContentSize().width * getScale() / 2,
 								 getPositionY() + getContentSize().height * getScale() / 2));
 #else
+	if (lockScale != 1.0f)
+	{
+		ougismarkSprite->setScale(lockScale);
+	}
 	lockLabel1->setScale(0.4f);
 	lockLabel1->setPosition(Vec2(getPositionX() + getContentSize().width / 2,
 								 getPositionY() + getContentSize().height / 2));

@@ -52,18 +52,19 @@ end
 
 function tools.registerCustomHeroUISprites()
     -- Keep in sync with CharacterRegistry::getCustomHeroes() (C++)
-    local heroes = {'YugitoEdo', 'MadaraUchiha', 'MadaraSixPaths', 'SasukeRinnegan', 'ETMadara', 'Yagura', 'Toneri', 'MinatoEdoKcm',
+    local heroes = {'YugitoEdo', 'MadaraEMS', 'MadaraUchiha', 'MadaraSixPaths', 'SasukeRinnegan', 'ETMadara', 'Yagura', 'Toneri', 'MinatoEdoKcm',
                     'Anko', 'Kabuto', 'Kurenai', 'Hashirama', 'SageHashirama', 'Ay', 'Mei', 'Onoki',
                     'Utakata', 'Ashura', 'Mifune', 'Izuna', 'Kaguya', 'Hagoromo', 'Juzo',
                     'Shisui', 'Zabuza', 'Menma', 'Dankato', 'Genma',
-                    'Cee', 'Hayate', 'Iruka', 'Darui', 'Ao', 'ObitoRikudou', 'ObitoZetsu', 'NarutoHokage', 'NarutoBaryon', 'Isshiki', 'Mizuki', 'Aoba', 'Chojuro',
-                    'Kushimaru', 'Omoi', 'Raido', 'Motoi', 'Ibiki',
+                    'Cee', 'Hayate', 'Iruka', 'Darui', 'Ao', 'ObitoRikudou', 'ObitoZetsu', 'Isshiki', 'Mizuki', 'Aoba', 'Chojuro',
+                    'Kushimaru', 'Omoi', 'Raido', 'Motoi', 'Ibiki', 'Yamato', 'Mangetsu',
+                    'Hamura', 'Momoshiki', 'MomoshikiImmortal', 'NarutoHokage', 'NarutoBaryon', 'Boruto', 'KillerBee',
                     'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
                     'ImmortalSasuke', 'ShindenSasuke',
-                    'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'HanJinchuriki'}
+                    'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'HanJinchuriki', 'RoshiEdo'}
     -- transform-only forms have no card in the select menu, hence no name font
-    local noSelectMenu = {SasukeRinnegan = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
-                          ObitoZetsu = true, DanzoAwakened = true,
+    local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
+                          ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,
                           FinalNaruto = true, NarutoRikudou = true}
     for _, h in ipairs(heroes) do
         tools.addSingleSprite(string.format('Select/%s_select.png', h), string.format('%s_select.png', h))
@@ -98,16 +99,16 @@ function tools.registerCustomHeroUISprites()
     tools.addSingleSprite('Report/MinatoHokage_rp.png', 'MinatoHokage_rp.png')
     tools.addSingleSprite('Report/MinatoHokage_rpf.png', 'MinatoHokage_rpf.png')
     tools.addSingleSprite('Record/MinatoHokage_full.png', 'Record/MinatoHokage_full.png')
-    for _, h in ipairs({'Deidara', 'Itachi', 'MinatoHokage'}) do
+    for _, h in ipairs({'Naruto', 'SageNaruto', 'RikudoNaruto', 'RockLee', 'Lee',
+                        'Deidara', 'Itachi', 'MinatoHokage', 'Guy', 'Hiruzen', 'Tobirama', 'Jiraiya',
+                        'Choji', 'Fuu', 'Hinata', 'Kankuro', 'Karin', 'Kiba', 'Nagato',
+                        'Neji', 'Shikamaru', 'Shino', 'Tobi', 'SageJiraiya', 'ImmortalSasuke', 'SasukeImmortal'}) do
         for s = 1, 5 do
             local p = string.format('UI/%s_skill%d.png', h, s)
             if tools.fileExists(p) then
                 tools.addSingleSprite(p, string.format('%s_skill%d.png', h, s))
             end
         end
-    end
-    for _, s in ipairs({2, 4, 5}) do
-        tools.addSingleSprite(string.format('UI/Guy_skill%d.png', s), string.format('Guy_skill%d.png', s))
     end
     tools.addSingleSprite('Report/Dummy_rp.png', 'Dummy_rp.png')
     tools.addSingleSprite('Select/unknown_half.png', 'unknown_half.png')

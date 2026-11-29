@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Momoshiki</p>
+			<p type="attackValue">5500</p>
+			<p type="attackRangeX">55</p>
+			<p type="attackRangeY">70</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Momoshiki_Idle_01</f>
+			<f>Momoshiki_Idle_02</f>
+			<f>Momoshiki_Idle_03</f>
+			<f>Momoshiki_Idle_04</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Momoshiki_Walk_01</f>
+			<f>Momoshiki_Walk_02</f>
+			<f>Momoshiki_Walk_03</f>
+			<e type="setSound">Audio/Momoshiki/Walk.ogg</e>
+			<f>Momoshiki_Walk_04</f>
+			<f>Momoshiki_Walk_05</f>
+			<f>Momoshiki_Walk_06</f>
+			<e type="setSound">Audio/Momoshiki/Walk.ogg</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Momoshiki_Hurt_01</f>
+			<f>Momoshiki_Hurt_02</f>
+			<f>Momoshiki_Hurt_03</f>
+			<e type="setSound">Audio/Sasuke/sasuke_hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Momoshiki_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Momoshiki_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>Momoshiki_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>Momoshiki_KnockDown_03</f>
+			<f>Momoshiki_KnockDown_04</f>
+			<f>Momoshiki_KnockDown_05</f>
+			<f>Momoshiki_KnockDown_06</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Momoshiki_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Momoshiki_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>Momoshiki_Float_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Momoshiki_KnockDown_01</f>
+			<f>Momoshiki_KnockDown_02</f>
+			<e type="setSound">Audio/Sasuke/sasuke_dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">90</p>
+			<p type="attackRangeX">100</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Momoshiki_NAttack_01</f>
+			<f>Momoshiki_NAttack_02</f>
+			<f>Momoshiki_NAttack_03</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>Momoshiki_NAttack_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Momoshiki/BanshoSFX.ogg</e>
+			<f>Momoshiki_NAttack_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_NAttack_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_NAttack_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_NAttack_08</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Momoshiki_NAttack_09</f>
+			<f>Momoshiki_NAttack_10</f>
+			<f>Momoshiki_NAttack_11</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>Momoshiki_NAttack_12</f>
+			<f>Momoshiki_NAttack_13</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Momoshiki/Attack01.ogg</e>
+			<f>Momoshiki_NAttack_14</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_NAttack_15</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_NAttack_16</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">65</p>
+			<p type="attackRangeX">100</p>
+			<p type="attackRangeY">90</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>Momoshiki_Skill01_01</f>
+			<f>Momoshiki_Skill01_02</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setSound">Audio/Momoshiki/BanshoSFX.ogg</e>
+			<f>Momoshiki_Skill01_03</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Momoshiki_Skill01_04</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Momoshiki_Skill01_05</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Momoshiki_Skill01_06</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Momoshiki_Skill01_07</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Momoshiki_Skill01_08</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Momoshiki_Skill01_09</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Momoshiki_Skill01_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill01_11</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill01_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill01_13</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill01_14</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill01_15</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill01_16</f>
+			<f>Momoshiki_Skill01_17</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Momoshiki/AnginSFX.ogg</e>
+			<f>Momoshiki_Skill01_18</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Momoshiki_Skill01_19</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Momoshiki_Skill01_20</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Momoshiki/AnginSFX.ogg</e>
+			<f>Momoshiki_Skill01_21</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Momoshiki_Skill01_22</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Momoshiki_Skill01_23</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Momoshiki/AnginSFX.ogg</e>
+			<f>Momoshiki_Skill01_24</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Momoshiki_Skill01_25</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Momoshiki_Skill01_26</f>
+			<e type="setSound">Audio/Momoshiki/AnginSFX.ogg</e>
+			<f>Momoshiki_Skill01_27</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">187</p>
+			<p type="attackRangeX">100</p>
+			<p type="attackRangeY">100</p>
+			<p type="cd">19</p>
+		</data>
+		<frame>
+			<f>Momoshiki_Skill02_01</f>
+			<f>Momoshiki_Skill02_02</f>
+			<f>Momoshiki_Skill02_03</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Momoshiki/GoukayuSFX.ogg</e>
+			<f>Momoshiki_Skill02_04</f>
+			<f>Momoshiki_Skill02_05</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Momoshiki/GoukayuSFX.ogg</e>
+			<f>Momoshiki_Skill02_06</f>
+			<f>Momoshiki_Skill02_07</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Momoshiki/GoukayuSFX.ogg</e>
+			<f>Momoshiki_Skill02_08</f>
+			<f>Momoshiki_Skill02_09</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Momoshiki/GoukayuSFX.ogg</e>
+			<f>Momoshiki_Skill02_10</f>
+			<f>Momoshiki_Skill02_11</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Momoshiki/GoukayuSFX.ogg</e>
+			<f>Momoshiki_Skill02_12</f>
+			<f>Momoshiki_Skill02_13</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Momoshiki_Skill02_14</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Momoshiki/Dust.ogg</e>
+			<f>Momoshiki_Skill02_15</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill02_16</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Momoshiki/GoukayuSFX.ogg</e>
+			<f>Momoshiki_Skill02_17</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill02_18</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Momoshiki/FireSFX.ogg</e>
+			<f>Momoshiki_Skill02_19</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill02_20</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Momoshiki/FireSFX.ogg</e>
+			<f>Momoshiki_Skill02_21</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill02_22</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">abAttack</p>
+			<p type="attackValue">138</p>
+			<p type="attackRangeX">150</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>Momoshiki_Skill03_01</f>
+			<f>Momoshiki_Skill03_02</f>
+			<f>Momoshiki_Skill03_03</f>
+			<e type="setSound">Audio/Momoshiki/Transforms.ogg</e>
+			<f>Momoshiki_Skill03_04</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Momoshiki_Skill03_05</f>
+			<f>Momoshiki_Skill03_06</f>
+			<f>Momoshiki_Skill03_07</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>Momoshiki_Skill03_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill03_09</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill03_10</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill03_11</f>
+			<f>Momoshiki_Skill03_12</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Momoshiki/Attack01.ogg</e>
+			<f>Momoshiki_Skill03_13</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Momoshiki_Skill03_14</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Momoshiki_Skill03_15</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Momoshiki_Skill03_16</f>
+			<e type="setDelay">2</e>
+			<f>Momoshiki_Skill03_17</f>
+			<e type="setDelay">2</e>
+			<f>Momoshiki_Skill03_18</f>
+			<e type="setDelay">2</e>
+			<f>Momoshiki_Skill03_19</f>
+			<e type="setDelay">2</e>
+			<f>Momoshiki_Skill03_20</f>
+			<e type="setDelay">2</e>
+			<f>Momoshiki_Skill03_21</f>
+			<e type="setDelay">2</e>
+			<f>Momoshiki_Skill03_22</f>
+			<e type="setDelay">2</e>
+			<f>Momoshiki_Skill03_23</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Momoshiki/Breg.ogg</e>
+			<f>Momoshiki_Skill03_24</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Momoshiki/Breg2.ogg</e>
+			<f>Momoshiki_Skill03_25</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill03_26</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Momoshiki/Boom.ogg</e>
+			<f>Momoshiki_Skill03_27</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill03_28</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill03_29</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill03_30</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill03_31</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill03_32</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill03_33</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill03_34</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill03_35</f>
+			<f>Momoshiki_Skill03_36</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">abAttack</p>
+			<p type="attackValue">130</p>
+			<p type="attackRangeX">150</p>
+			<p type="attackRangeY">140</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>Momoshiki_Skill04_01</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Momoshiki/LightingSFX.ogg</e>
+			<f>Momoshiki_Skill04_02</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Momoshiki_Skill04_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill04_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill04_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill04_06</f>
+			<f>Momoshiki_Skill04_07</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setSound">Audio/Momoshiki/BanshoSFX1.ogg</e>
+			<f>Momoshiki_Skill04_08</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Momoshiki_Skill04_09</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Momoshiki_Skill04_10</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Momoshiki_Skill04_11</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Momoshiki_Skill04_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill04_13</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill04_14</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill04_15</f>
+			<f>Momoshiki_Skill04_16</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Momoshiki/BanshoSFX.ogg</e>
+			<f>Momoshiki_Skill04_17</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill04_18</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Momoshiki_Skill04_19</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill04_20</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill04_21</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill04_22</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill04_23</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill04_24</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill04_25</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill04_26</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Momoshiki_Skill04_27</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Momoshiki_Skill04_28</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Momoshiki_Skill04_29</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Momoshiki_Skill04_30</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill04_31</f>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">469</p>
+			<p type="attackRangeX">100</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<f>Momoshiki_Skill05_01</f>
+			<f>Momoshiki_Skill05_02</f>
+			<f>Momoshiki_Skill05_03</f>
+			<f>Momoshiki_Skill05_04</f>
+			<e type="setDelay">2</e>
+			<f>Momoshiki_Skill05_05</f>
+			<e type="setDelay">2</e>
+			<f>Momoshiki_Skill05_06</f>
+			<e type="setDelay">2</e>
+			<f>Momoshiki_Skill05_07</f>
+			<e type="setDelay">2</e>
+			<f>Momoshiki_Skill05_08</f>
+			<e type="setDelay">2</e>
+			<f>Momoshiki_Skill05_10</f>
+			<e type="setDelay">2</e>
+			<f>Momoshiki_Skill05_011</f>
+			<f>Momoshiki_Skill05_012</f>
+			<e type="setOugis">10</e>
+			<f>Momoshiki_Skill05_013</f>
+			<f>Momoshiki_Skill05_014</f>
+			<f>Momoshiki_Skill05_015</f>
+			<f>Momoshiki_Skill05_016</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Momoshiki_Skill05_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Momoshiki_Skill05_018</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Momoshiki_Skill05_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Momoshiki_Skill05_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Momoshiki_Skill05_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Momoshiki/EffectSkill5.ogg</e>
+			<f>Momoshiki_Skill05_022</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill05_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Momoshiki_Skill05_024</f>
+			<e type="setAttackBox">f2_hit</e>
+			<e type="setSound">Audio/Momoshiki/ExplosiveSFX.ogg</e>
+			<f>Momoshiki_Skill05_025</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill05_026</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill05_027</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill05_028</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill05_029</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill05_030</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Momoshiki_Skill05_031</f>
+			<f>Momoshiki_Skill05_032</f>
+			<f>Momoshiki_Skill05_033</f>
+			<f>Momoshiki_Skill05_034</f>
+			<e type="setTransform">40</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

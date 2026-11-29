@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">TobiramaFakeDeidara</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">FakeDeidara</p>
+		</data>
+		<frame>
+			<f>Tobirama_Skill01_07</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Tobirama_Skill01_07</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">181</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Tobirama/Hiraishin.ogg</e>
+			<f>Tobirama_Skill05_040</f>
+			<f>Tobirama_Skill05_041</f>
+			<f>Tobirama_Skill05_042</f>
+			<f>Tobirama_Skill05_043</f>
+			<f>Tobirama_Skill05_044</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

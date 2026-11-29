@@ -40,6 +40,8 @@ public:
 			return HeroEnum::Lee;
 		if (currentName == HeroEnum::Pain)
 			return HeroEnum::Nagato;
+		if (currentName == HeroEnum::MadaraEMS)
+			return HeroEnum::MadaraUchiha;
 		if (currentName == HeroEnum::MadaraUchiha)
 			return HeroEnum::MadaraSixPaths;
 		if (currentName == HeroEnum::MinatoHokage || currentName == HeroEnum::HokageMinato)
@@ -48,10 +50,12 @@ public:
 			return HeroEnum::SageHashirama;
 		if (currentName == HeroEnum::Danzo)
 			return HeroEnum::DanzoAwakened;
-		if (currentName == HeroEnum::NarutoHokage)
-			return HeroEnum::NarutoBaryon;
 		if (currentName == HeroEnum::ObitoRikudou)
 			return HeroEnum::ObitoZetsu;
+		if (currentName == HeroEnum::NarutoHokage)
+			return HeroEnum::NarutoBaryon;
+		if (currentName == HeroEnum::Momoshiki)
+			return HeroEnum::MomoshikiImmortal;
 		return nullptr;
 	}
 
@@ -70,18 +74,20 @@ public:
 			return HeroEnum::Lee;
 		if (name == HeroEnum::Nagato)
 			return HeroEnum::Pain;
-		if (name == HeroEnum::MadaraSixPaths)
-			return HeroEnum::MadaraUchiha;
+		if (name == HeroEnum::MadaraUchiha || name == HeroEnum::MadaraSixPaths)
+			return HeroEnum::MadaraEMS;
 		if (name == HeroEnum::HokageMinato || name == HeroEnum::MinatoEdoKcm)
 			return HeroEnum::MinatoHokage;
 		if (name == HeroEnum::SageHashirama)
 			return HeroEnum::Hashirama;
 		if (name == HeroEnum::DanzoAwakened)
 			return HeroEnum::Danzo;
-		if (name == HeroEnum::NarutoBaryon)
-			return HeroEnum::NarutoHokage;
 		if (name == HeroEnum::ObitoZetsu)
 			return HeroEnum::ObitoRikudou;
+		if (name == HeroEnum::NarutoBaryon)
+			return HeroEnum::NarutoHokage;
+		if (name == HeroEnum::MomoshikiImmortal)
+			return HeroEnum::Momoshiki;
 		return name.c_str();
 	}
 
@@ -115,7 +121,7 @@ public:
 			config.x = 46.0f;
 			config.y = -14.0f;
 		}
-		else if (uiName == HeroEnum::MadaraUchiha || uiName == HeroEnum::MadaraSixPaths)
+		else if (uiName == HeroEnum::MadaraEMS || uiName == HeroEnum::MadaraUchiha || uiName == HeroEnum::MadaraSixPaths)
 		{
 			config.x = 14.0f;
 			config.y = -8.0f;
@@ -132,11 +138,13 @@ public:
 	{
 		static const std::vector<CustomHeroUI> kCustomHeroes = {
 			{"YugitoEdo", true},
-			{"MadaraUchiha", true},
+			{"MadaraEMS", true},
+			{"MadaraUchiha", false},
 			{"MadaraSixPaths", false},
 			{"ETMadara", false},
 			{"Yagura", true},
 			{"HanJinchuriki", true},
+			{"RoshiEdo", true},
 			{"Toneri", true},
 			{"MinatoEdoKcm", false}, // transform of MinatoHokage (MinatoHokage -> MinatoEdoKcm)
 			// v1.27 server characters
@@ -167,8 +175,6 @@ public:
 			{"Iruka", true},
 			{"Darui", true},
 			{"Ao", true},
-			{"NarutoHokage", true}, // Adult Naruto; ougi 2 ends with the Kurama transform into NarutoBaryon
-			{"NarutoBaryon", false},
 			{"Isshiki", true},
 			{"ObitoRikudou", true},
 			{"ObitoZetsu", false}, // transform form of ObitoRikudou (package "Obito Under Zetsu Control")
@@ -180,6 +186,15 @@ public:
 			{"Raido", true},
 			{"Motoi", true},
 			{"Ibiki", true},
+			{"Yamato", true},
+			{"Mangetsu", true},
+			{"NarutoHokage", true},
+			{"NarutoBaryon", false},
+			{"Hamura", true},
+			{"Momoshiki", true},
+			{"MomoshikiImmortal", false},
+			{"Boruto", true},
+			{"KillerBee", true},
 			// v1.27 official batch
 			{"Danzo", true},
 			{"DanzoAwakened", false},

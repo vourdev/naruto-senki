@@ -63,20 +63,15 @@ function SelectLayer:init()
     local selectNameList = {}
     local selectButtons = {}
 
-    -- NSWOS grid (Ninja Legends SelectLayer.lua, 3v3 screen): heroes in roster order without
-    -- empty slots or group labels, 7 columns x 3 rows per page, 46-unit pitch
-    local charactersList = {}
-    for _, name in ipairs(ns.CharactersLayout) do
-        if name ~= SelectButton.Char_None then charactersList[#charactersList + 1] = name end
-    end
-    local perPage = 21
-    self.pageNum = math.max(1, math.ceil(#charactersList / perPage))
+    -- NSWOS 8x3 grid matching basic.lua (left 4 + right 4 squads per page, preserving None slots)
+    local perPage = NswosSelect.COLS * NswosSelect.ROWS
+    self.pageNum = math.max(1, math.ceil(#ns.CharactersLayout / perPage))
 
     local cellW, pitch = NswosSelect.cell()
     self._cardHalf = cellW / 2 -- half diagonal of a diamond card (touch area, see cardAt)
-    local function colX(col) return display.cx + (col - 3) * pitch end
+    local colX = NswosSelect.colX
     local row0Y = self.enableCustomSelect and u(152) or u(188)
-    local gridLeft, gridRight = colX(0) - cellW / 2, colX(6) + cellW / 2
+    local gridLeft, gridRight = colX(0) - cellW / 2, colX(NswosSelect.COLS - 1) + cellW / 2
     local gridTop, gridBottom = row0Y + cellW / 2 + 6, row0Y - 2 * pitch - cellW / 2 - 6
     local gridWidth = gridRight - gridLeft
 
@@ -103,19 +98,24 @@ function SelectLayer:init()
     end
 
     for i = 1, self.pageNum * perPage do
-        local charName = charactersList[i] or SelectButton.Char_None
-
-        selectNameList[#selectNameList + 1] = charName
+        local charName = ns.CharactersLayout[i] or SelectButton.Char_None
+        if charName ~= SelectButton.Char_None then
+            selectNameList[#selectNameList + 1] = charName
+        end
 
         local idx = i - 1
-        local Column = idx % 7
-        local Row = toint((idx % perPage) / 7)
+        local Column = idx % NswosSelect.COLS
+        local Row = toint((idx % perPage) / NswosSelect.COLS)
         local Page = toint(idx / perPage)
 
         local select_btn = NswosSelect.createButton(charName)
         select_btn._selectLayer = self
         select_btn._charName = charName
         select_btn:setPosition(CCPoint(colX(Column), row0Y - (pitch * Row)))
+        if charName == SelectButton.Char_None then
+            select_btn:setTouchEnabled(false)
+            select_btn:setOpacity(170)
+        end
 
         select_btn._page = Page + 1
         self.pageLayers[Page + 1]:addWidget(select_btn)
@@ -125,7 +125,7 @@ function SelectLayer:init()
 
     -- NSWOS page arrows beside the grid, symmetric around display.cx
     self.pageButtons = {}
-    local arrowOffset = 3 * pitch + cellW / 2 + u(18)
+    local arrowOffset = (gridRight - display.cx) + u(16)
     self:buildPageArrows(display.cx - arrowOffset, display.cx + arrowOffset, row0Y - pitch)
 
     local swipeLayer = CCLayer:create()
@@ -143,7 +143,7 @@ function SelectLayer:init()
 
     -- soft edges: cards fade out as they slide past the outer columns, so the clip window never
     -- shows a hard box edge while the list is dragged
-    self._fadeLeft, self._fadeRight, self._fadeW = colX(0), colX(6), pitch
+    self._fadeLeft, self._fadeRight, self._fadeW = colX(0), colX(NswosSelect.COLS - 1), pitch
     self._lastStripX = nil
     self:scheduleUpdateWithPriorityLua(function() self:updateEdgeFade() end, 0)
     self:setSelectList(table.toCCArray(selectNameList))
@@ -312,7 +312,7 @@ function SelectLayer:cardAt(pt)
     if not pt or not self.selectButtons then return nil end
     local half = self._cardHalf or 0
     for _, btn in ipairs(self.selectButtons) do
-        if btn._page == self.currentPage and btn:getParent() then
+        if btn._page == self.currentPage and btn._charName ~= SelectButton.Char_None and btn:getParent() then
             local c = btn:getParent():convertToWorldSpace(CCPoint(btn:getPositionX(), btn:getPositionY()))
             if math.abs(pt.x - c.x) + math.abs(pt.y - c.y) <= half then return btn end
         end

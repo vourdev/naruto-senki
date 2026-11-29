@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <unit>
-
 	<action name="Idle">
 		<data>
 			<p type="attackType">Tobirama</p>
-			<p type="attackValue">5000</p>
-			<p type="attackRangeX">55</p>
-			<p type="attackRangeY">86</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">74</p>
 			<p type="cd">224</p>
 		</data>
 		<frame>
@@ -16,33 +15,30 @@
 			<f>Tobirama_Idle_04</f>
 		</frame>
 	</action>
-
 	<action name="Walk">
 		<frame>
 			<f>Tobirama_Walk_01</f>
 			<f>Tobirama_Walk_02</f>
+			<e type="setSound">Audio/Tobirama/walksfx.ogg</e>
 			<f>Tobirama_Walk_03</f>
 			<f>Tobirama_Walk_04</f>
 			<f>Tobirama_Walk_05</f>
+			<e type="setSound">Audio/Tobirama/walksfx.ogg</e>
 			<f>Tobirama_Walk_06</f>
 		</frame>
 	</action>
-
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
 			<f>Tobirama_Hurt_01</f>
 			<f>Tobirama_Hurt_02</f>
-			<e type="setSound">Audio/Tobirama/Tobirama_hurt.ogg</e>
 		</frame>
 	</action>
-
 	<action name="AirHurt">
 		<frame>
 			<f>Tobirama_AirHurt_01</f>
 		</frame>
 	</action>
-
 	<action name="KnockDown">
 		<frame>
 			<f>Tobirama_KnockDown_01</f>
@@ -52,9 +48,9 @@
 			<f>Tobirama_KnockDown_03</f>
 			<f>Tobirama_KnockDown_04</f>
 			<f>Tobirama_KnockDown_05</f>
+			<f>Tobirama_KnockDown_06</f>
 		</frame>
 	</action>
-
 	<action name="Float">
 		<frame>
 			<f>Tobirama_Float_01</f>
@@ -64,271 +60,347 @@
 			<f>Tobirama_Float_03</f>
 		</frame>
 	</action>
-
 	<action name="Dead">
 		<frame>
 			<f>Tobirama_KnockDown_01</f>
 			<f>Tobirama_KnockDown_02</f>
-			<e type="setSound">Audio/Tobirama/Tobirama_dead.ogg</e>
 		</frame>
 	</action>
-
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">60</p>
-			<p type="attackRangeX">16</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
 			<f>Tobirama_NAttack_01</f>
 			<f>Tobirama_NAttack_02</f>
 			<f>Tobirama_NAttack_03</f>
+			<e type="setMove">4</e>
 			<f>Tobirama_NAttack_04</f>
+			<e type="setSound">Audio/Tobirama/nattack1.ogg</e>
 			<f>Tobirama_NAttack_05</f>
 			<e type="setAttackBox">n_hit</e>
-			<e type="setSound">Audio/Effect/combo1.ogg</e>
 			<f>Tobirama_NAttack_06</f>
 			<f>Tobirama_NAttack_07</f>
 			<f>Tobirama_NAttack_08</f>
-			<e type="setMove">8</e>
 			<f>Tobirama_NAttack_09</f>
-			<f>Tobirama_NAttack_10</f>
+			<f>Tobirama_NAttack_010</f>
 			<e type="setMove">8</e>
-			<f>Tobirama_NAttack_11</f>
+			<f>Tobirama_NAttack_011</f>
+			<e type="setSound">Audio/Tobirama/nattack2.ogg</e>
+			<f>Tobirama_NAttack_012</f>
 			<e type="setAttackBox">n_hit</e>
-			<e type="setSound">Audio/Effect/combo2.ogg</e>
-			<f>Tobirama_NAttack_12</f>
-			<f>Tobirama_NAttack_13</f>
-			<f>Tobirama_NAttack_14</f>
-			<f>Tobirama_NAttack_15</f>
-			<e type="setMove">16</e>
-			<f>Tobirama_NAttack_16</f>
-			<f>Tobirama_NAttack_17</f>
-			<e type="setSound">Audio/Tobirama/Tobirama_combo.ogg</e>
-			<e type="setAttackBox">l_hit</e>
-			<f>Tobirama_NAttack_18</f>
-			<f>Tobirama_NAttack_19</f>
+			<f>Tobirama_NAttack_013</f>
+			<e type="setSound">Audio/Tobirama/nattack1.ogg</e>
+			<f>Tobirama_NAttack_014</f>
+			<f>Tobirama_NAttack_015</f>
+			<e type="setMove">10</e>
+			<f>Tobirama_NAttack_016</f>
+			<e type="setSound">Audio/Tobirama/Tobirama3.ogg</e>
+			<f>Tobirama_NAttack_017</f>
+			<e type="setSound">Audio/Tobirama/nattack3.ogg</e>
+			<f>Tobirama_NAttack_018</f>
+			<f>Tobirama_NAttack_019</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Tobirama_NAttack_020</f>
+			<f>Tobirama_NAttack_021</f>
 		</frame>
 	</action>
-
 	<action name="skill01">
 		<data>
-			<p type="attackType">Summon</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">30</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">10</p>
 			<p type="cd">10</p>
-			<p type="combatPoint">960</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Tobirama/Tobirama_skill1.ogg</e>
-			<f>Tobirama_Skill05_01</f>
-			<f>Tobirama_Skill05_02</f>
-			<f>Tobirama_Skill05_03</f>
-			<e type="setMon">FakeTobirama</e>
+			<f>Tobirama_Skill02_01</f>
+			<e type="setSound">Audio/Tobirama/Tobirama4.ogg</e>
+			<f>Tobirama_Skill02_02</f>
+			<f>Tobirama_Skill02_07</f>
+			<e type="setMon">TobiramaFakeDeidara</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Tobirama_Skill01_01</f>
+			<f>Tobirama_Skill01_02</f>
+			<e type="setSound">Audio/Tobirama/splash1.ogg</e>
+			<f>Tobirama_Skill01_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill01_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill01_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill01_06</f>
+			<e type="setMon">TobiramaFakeDeidara</e>
+			<e type="setMon">TobiramaFakeKisame</e>
+			<e type="setCommand">setTransport</e>
 		</frame>
 	</action>
-
 	<action name="skill02">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">560</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">20</p>
 			<p type="cd">15</p>
-			<p type="combatPoint">1680</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Tobirama/Tobirama_skill2.ogg</e>
+			<f>Tobirama_Skill02_01</f>
+			<f>Tobirama_Skill02_02</f>
 			<f>Tobirama_Skill02_03</f>
 			<f>Tobirama_Skill02_04</f>
 			<f>Tobirama_Skill02_05</f>
 			<f>Tobirama_Skill02_06</f>
 			<f>Tobirama_Skill02_07</f>
+			<e type="setSound">Audio/Tobirama/Tobirama5.ogg</e>
 			<f>Tobirama_Skill02_08</f>
+			<e type="setSound">Audio/Tobirama/charge1.ogg</e>
 			<f>Tobirama_Skill02_09</f>
-			<e type="setAttackBox">o_hit</e>
-			<f>Tobirama_Skill02_10</f>
-			<e type="setAttackBox">o_hit</e>
-			<f>Tobirama_Skill02_11</f>
-			<e type="setAttackBox">o_hit</e>
-			<f>Tobirama_Skill02_12</f>
+			<f>Tobirama_Skill02_010</f>
+			<f>Tobirama_Skill02_011</f>
+			<f>Tobirama_Skill02_012</f>
+			<f>Tobirama_Skill02_013</f>
+			<f>Tobirama_Skill02_014</f>
+			<e type="setSound">Audio/Tobirama/water1.ogg</e>
+			<f>Tobirama_Skill02_015</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Tobirama/Tobirama6.ogg</e>
+			<f>Tobirama_Skill02_016</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill02_017</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill02_018</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill02_019</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill02_020</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill02_021</f>
 		</frame>
 	</action>
-
 	<action name="skill03">
 		<data>
-			<p type="attackType">Summon</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
-			<p type="cd">25</p>
-			<p type="combatPoint">2580</p>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">20</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Tobirama/Tobirama_skill3.ogg</e>
+			<f>Tobirama_Skill03_01</f>
+			<f>Tobirama_Skill03_02</f>
+			<e type="setSound">Audio/Tobirama/Tobirama7.ogg</e>
 			<f>Tobirama_Skill03_03</f>
 			<f>Tobirama_Skill03_04</f>
 			<f>Tobirama_Skill03_05</f>
 			<f>Tobirama_Skill03_06</f>
-			<e type="setMon">SuiRyuDan</e>
-			<e type="setDelay">70</e>
+			<e type="setSound">Audio/Tobirama/water2.ogg</e>
+			<f>Tobirama_Skill03_07</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill03_08</f>
+			<e type="setSound">Audio/Tobirama/Tobirama8.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill03_09</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill03_010</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill03_011</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill03_012</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill03_013</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill03_014</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill03_015</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Tobirama_Skill03_016</f>
+			<f>Tobirama_Skill03_017</f>
+			<f>Tobirama_Skill03_018</f>
 		</frame>
 	</action>
-
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">460</p>
-			<p type="attackRangeX">16</p>
-			<p type="attackRangeY">32</p>
+			<p type="attackValue">194</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">20</p>
 			<p type="cd">1</p>
-			<p type="combatPoint">3360</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<f>Tobirama_Skill04_01</f>
-			<e type="setSound">Audio/Tobirama/Tobirama_skill4.ogg</e>
+			<e type="setCommand">setInvincible</e>
 			<f>Tobirama_Skill04_02</f>
-			<e type="setMove">64</e>
+			<e type="setSound">Audio/Tobirama/Tobirama9.ogg</e>
 			<f>Tobirama_Skill04_03</f>
-			<e type="setFontEffect">dozu</e>
+			<e type="setSound">Audio/Tobirama/punch1.ogg</e>
 			<f>Tobirama_Skill04_04</f>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setFontEffect">dozu</e>
-			<e type="setDSound">Audio/Effect/damage_o.ogg</e>
 			<f>Tobirama_Skill04_05</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>Tobirama_Skill04_06</f>
-			<e type="setShadow">10</e>
-			<e type="setDelay">10</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Tobirama_Skill04_07</f>
-			<e type="setShadow">10</e>
-			<e type="setAttackBox">bf_hit</e>
-			<e type="setDSound">Audio/Effect/damage_o2.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
 			<f>Tobirama_Skill04_08</f>
-			<e type="setJump">true</e>
 			<f>Tobirama_Skill04_09</f>
-			<e type="setFontEffect">zuga</e>
-			<e type="setShadow">10</e>
+			<f>Tobirama_Skill04_010</f>
+			<e type="setMon">TobiramaFakeDeidara</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Tobirama_Skill04_011</f>
+			<f>Tobirama_Skill04_012</f>
+			<f>Tobirama_Skill04_013</f>
+			<e type="setSound">Audio/Tobirama/Tobirama10.ogg</e>
+			<f>Tobirama_Skill04_014</f>
+			<e type="setSound">Audio/Tobirama/punch1.ogg</e>
+			<f>Tobirama_Skill04_015</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Tobirama_Skill04_10</f>
-			<f>Tobirama_Skill04_11</f>
-			<e type="setFontEffect">zuga</e>
-			<e type="setShadow">10</e>
+			<f>Tobirama_Skill04_016</f>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setDelay">10</e>
-			<f>Tobirama_Skill04_12</f>
-			<e type="setFontEffect">zuga</e>
-			<e type="setShadow">10</e>
-			<e type="setDelay">10</e>
-			<f>Tobirama_Skill04_13</f>
-			<e type="setSound">Audio/Tobirama/Tobirama_skill4_1.ogg</e>
-			<e type="setSound">Audio/Effect/water_effect.ogg</e>
-			<f>Tobirama_Skill04_14</f>
-			<e type="setMon">Suiji</e>
-			<e type="setDelay">10</e>
+			<f>Tobirama_Skill04_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill04_018</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Tobirama_Skill04_019</f>
+			<f>Tobirama_Skill04_020</f>
+			<e type="setMon">TobiramaFakeDeidara</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Tobirama_Skill04_021</f>
+			<f>Tobirama_Skill04_022</f>
+			<e type="setSound">Audio/Tobirama/Tobirama11.ogg</e>
+			<f>Tobirama_Skill04_023</f>
+			<f>Tobirama_Skill04_024</f>
+			<f>Tobirama_Skill04_025</f>
+			<e type="setChargeB">400</e>
+			<f>Tobirama_Skill04_026</f>
+			<e type="setSound">Audio/Tobirama/slash1.ogg</e>
+			<f>Tobirama_Skill04_027</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill04_028</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill04_039</f>
+			<f>Tobirama_Skill04_029</f>
+			<e type="setSound">Audio/Tobirama/slash2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill04_030</f>
+			<e type="setSound">Audio/Tobirama/slash2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill04_031</f>
+			<e type="setSound">Audio/Tobirama/slash2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill04_032</f>
+			<e type="setSound">Audio/Tobirama/slash2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill04_033</f>
+			<e type="setSound">Audio/Tobirama/slash2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill04_034</f>
+			<e type="setSound">Audio/Tobirama/slash2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill04_035</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill04_036</f>
+			<f>Tobirama_Skill04_037</f>
+			<e type="setCommand">reInvincible</e>
+			<f>Tobirama_Skill04_038</f>
 		</frame>
 	</action>
-
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">1260</p>
-			<p type="attackRangeX">32</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">391</p>
+			<p type="attackRangeX">30</p>
+			<p type="attackRangeY">30</p>
 			<p type="cd">1</p>
-			<p type="combatPoint">9080</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setSound">Audio/Tobirama/jutsu.ogg</e>
 			<f>Tobirama_Skill05_01</f>
 			<e type="setCommand">setInvincible</e>
 			<f>Tobirama_Skill05_02</f>
-			<e type="setOugis">10</e>
 			<f>Tobirama_Skill05_03</f>
-			<e type="setCommand">findTarget</e>
-			<e type="setSkillEffect">Hiraishin2</e>
-			<e type="setSound">Audio/Effect/hiraishin_effect.ogg</e>
-			<e type="setCommand">setTransport</e>
+			<e type="setSound">Audio/Tobirama/Tobirama12.ogg</e>
 			<f>Tobirama_Skill05_04</f>
 			<f>Tobirama_Skill05_05</f>
 			<f>Tobirama_Skill05_06</f>
+			<e type="setSound">Audio/Tobirama/danger1.ogg</e>
 			<f>Tobirama_Skill05_07</f>
-			<e type="setMove">16</e>
-			<e type="setSound">Audio/Tobirama/Tobirama_skill5_1.ogg</e>
-			<e type="setAttackBox">o_hit</e>
-			<e type="setDSound">Audio/Effect/damage_o.ogg</e>
 			<f>Tobirama_Skill05_08</f>
 			<f>Tobirama_Skill05_09</f>
-			<e type="setCommand">findTarget</e>
-			<e type="setSkillEffect">Hiraishin2</e>
-			<e type="setSound">Audio/Effect/hiraishin_effect.ogg</e>
-			<e type="setCommand">setTransport</e>
-			<f>Tobirama_Skill05_10</f>
-			<f>Tobirama_Skill05_11</f>
-			<f>Tobirama_Skill05_12</f>
-			<f>Tobirama_Skill05_13</f>
-			<e type="setMove">16</e>
-			<e type="setSound">Audio/Tobirama/Tobirama_skill5_2.ogg</e>
-			<e type="setAttackBox">o_hit</e>
-			<e type="setDSound">Audio/Effect/damage_o.ogg</e>
-			<f>Tobirama_Skill05_14</f>
-			<f>Tobirama_Skill05_15</f>
-			<e type="setCommand">findTarget</e>
-			<e type="setSkillEffect">Hiraishin2</e>
-			<e type="setSound">Audio/Effect/hiraishin_effect.ogg</e>
-			<e type="setCommand">setTransport</e>
-			<f>Tobirama_Skill05_16</f>
-			<f>Tobirama_Skill05_17</f>
-			<f>Tobirama_Skill05_18</f>
-			<f>Tobirama_Skill05_19</f>
-			<e type="setSound">Audio/Tobirama/Tobirama_skill5_3.ogg</e>
-			<e type="setAttackBox">f_hit</e>
-			<e type="setDSound">Audio/Effect/damage_o2.ogg</e>
-			<e type="setJump">true</e>
-			<f>Tobirama_Skill05_19_1</f>
-			<f>Tobirama_Skill05_20</f>
-			<f>Tobirama_Skill05_21</f>
-			<f>Tobirama_Skill05_22</f>
-			<e type="setDelay">50</e>
-			<e type="setCommand">findTarget</e>
-			<e type="setSkillEffect">Hiraishin2</e>
-			<e type="setSound">Audio/HokageMinato/HokageMinato_skill1_1.ogg</e>
-			<e type="setCommand">setTransport</e>
-			<f>Tobirama_Skill05_23</f>
-			<f>Tobirama_Skill05_24</f>
-			<f>Tobirama_Skill05_25</f>
-			<f>Tobirama_Skill05_26</f>
-			<f>Tobirama_Skill05_27</f>
-			<f>Tobirama_Skill05_28</f>
-			<f>Tobirama_Skill05_29</f>
-			<e type="setSound">Audio/Tobirama/Tobirama_skill5_4.ogg</e>
-			<f>Tobirama_Skill05_30</f>
-			<f>Tobirama_Skill05_31</f>
-			<e type="setMon">Suijin</e>
-			<e type="setDelay">80</e>
+			<f>Tobirama_Skill05_010</f>
+			<f>Tobirama_Skill05_011</f>
+			<f>Tobirama_Skill05_012</f>
+			<f>Tobirama_Skill05_013</f>
+			<f>Tobirama_Skill05_014</f>
+			<f>Tobirama_Skill05_015</f>
+			<e type="setOugis">10</e>
+			<f>Tobirama_Skill05_016</f>
+			<f>Tobirama_Skill05_017</f>
+			<f>Tobirama_Skill05_018</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Tobirama_Skill05_019</f>
+			<f>Tobirama_Skill05_020</f>
+			<f>Tobirama_Skill05_021</f>
+			<e type="setSound">Audio/Tobirama/boom1.ogg</e>
+			<f>Tobirama_Skill05_022</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_023</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_024</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_025</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_026</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_027</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_028</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_029</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_030</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_031</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_032</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_033</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_034</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_035</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_036</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_037</f>
+			<e type="setSound">Audio/Tobirama/Tobirama13.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tobirama_Skill05_038</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Tobirama_Skill05_039</f>
+			<f>Tobirama_Skill05_045</f>
+			<f>Tobirama_Skill05_046</f>
+			<f>Tobirama_Skill05_047</f>
+			<f>Tobirama_Skill05_048</f>
+			<f>Tobirama_Skill05_049</f>
+			<f>Tobirama_Skill05_050</f>
+			<f>Tobirama_Skill05_051</f>
+			<f>Tobirama_Skill05_052</f>
+			<f>Tobirama_Skill05_053</f>
+			<f>Tobirama_Skill05_054</f>
+			<f>Tobirama_Skill05_055</f>
 			<e type="setCommand">reInvincible</e>
+			<f>Tobirama_Skill05_056</f>
+			<e type="setSound">Audio/Tobirama/walksfx.ogg</e>
+			<f>Tobirama_Skill05_057</f>
+			<e type="setSound">Audio/Tobirama/walksfx.ogg</e>
 		</frame>
 	</action>
-
-	<action name="skill06">
-		<frame></frame>
-	</action>
-	<action name="skill07">
-		<frame></frame>
-	</action>
-	<action name="skill08">
-		<frame></frame>
-	</action>
-	<action name="skill09">
-		<frame></frame>
-	</action>
-	<action name="skill10">
-		<frame>
-		</frame>
-	</action>
-
-
 </unit>

@@ -205,14 +205,54 @@ def record_pill(size):
 
 
 def training_gear_slot(size):
-    """Dark obsidian gear slot square with subtle antique gold/bronze rim for TrainingInspector."""
+    """Dark obsidian gear slot square with stepped antique bronze/gold rim for TrainingInspector."""
     w, h = size
-    out = Image.new("RGBA", size, (22, 22, 28, 240))
+    out = Image.new("RGBA", size, (18, 18, 25, 242))
     from PIL import ImageDraw
     d = ImageDraw.Draw(out)
-    d.rectangle((0, 0, w - 1, h - 1), outline=(145, 118, 72, 220), width=2)
-    d.rectangle((2, 2, w - 3, h - 3), outline=(42, 42, 52, 200), width=1)
+    d.rectangle((0, 0, w - 1, h - 1), outline=(148, 118, 66, 232), width=3)
+    d.rectangle((3, 3, w - 4, h - 4), outline=(48, 42, 34, 215), width=2)
+    # Corner micro-chamfers & subtle bronze corner studs
+    for cx, cy in ((2, 2), (w - 3, 2), (2, h - 3), (w - 3, h - 3)):
+        d.rectangle((cx - 1, cy - 1, cx + 1, cy + 1), fill=(214, 178, 102, 235))
     return out
+
+
+def training_gear_border_equipped(size):
+    """NSWOS antique gold frame with crisp corner brackets for equipped Training gears."""
+    w, h = size
+    out = Image.new("RGBA", size, (0, 0, 0, 0))
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(out)
+    d.rectangle((1, 1, w - 2, h - 2), outline=(228, 186, 94, 245), width=3)
+    d.rectangle((4, 4, w - 5, h - 5), outline=(140, 96, 40, 215), width=2)
+    arm = max(10, min(w, h) // 5)
+    hi = (255, 228, 148, 255)
+    for (x0, y0, dx, dy) in ((0, 0, 1, 1), (w - 1, 0, -1, 1), (0, h - 1, 1, -1), (w - 1, h - 1, -1, -1)):
+        d.line([(x0, y0), (x0 + dx * arm, y0)], fill=hi, width=4)
+        d.line([(x0, y0), (x0, y0 + dy * arm)], fill=hi, width=4)
+    return out
+
+
+def training_gear_border_selected(size):
+    """NSWOS crimson-and-gold targeting reticle frame for selected gear in Training."""
+    w, h = size
+    out = Image.new("RGBA", size, (0, 0, 0, 0))
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(out)
+    d.rectangle((0, 0, w - 1, h - 1), outline=(218, 66, 48, 240), width=4)
+    d.rectangle((4, 4, w - 5, h - 5), outline=(252, 222, 134, 255), width=3)
+    arm = max(12, min(w, h) // 4)
+    hi = (255, 242, 182, 255)
+    for (x0, y0, dx, dy) in ((0, 0, 1, 1), (w - 1, 0, -1, 1), (0, h - 1, 1, -1), (w - 1, h - 1, -1, -1)):
+        d.line([(x0 + dx * 2, y0 + dy * 2), (x0 + dx * arm, y0 + dy * 2)], fill=hi, width=3)
+        d.line([(x0 + dx * 2, y0 + dy * 2), (x0 + dx * 2, y0 + dy * arm)], fill=hi, width=3)
+    return out
+
+
+def _shop_art_or(rel: str, fallback):
+    p = RESOURCES / "UI" / "NSWOS" / rel
+    return Image.open(p).convert("RGBA") if p.exists() else fallback()
 
 
 FRAME_OVERRIDES = {
@@ -235,10 +275,10 @@ FRAME_OVERRIDES = {
     "no_btn2": lambda s: contain(art(P1 / "UIPause" / "btn_no2.png"), s),
     "close_btn1": lambda s: contain(art(NLS / "Result" / "close_btn1.png").crop((0, 2, 61, 56)), s, fill=0.95),
     "close_btn2": lambda s: dim(contain(art(NLS / "Result" / "close_btn2.png").crop((0, 2, 61, 56)), s, fill=0.95)),
-    # gear shop
-    "gears_bg": panel,
-    "gearBuy_btn": lambda s: contain(art(S1 / "GearUI" / "gear_buy.png"), s, fill=1.0),
-    "gearBuy_btn2": lambda s: dim(contain(art(S1 / "GearUI" / "gear_buy.png"), s, fill=1.0)),
+    # gear shop (reuse redesigned NSWOS shop art)
+    "gears_bg": lambda s: cover(_shop_art_or("shop/bg.png", lambda: art(S1 / "GearUI" / "gear_bg.png")), s),
+    "gearBuy_btn": lambda s: contain(_shop_art_or("shop/buy.png", lambda: art(S1 / "GearUI" / "gear_buy.png")), s, fill=1.0),
+    "gearBuy_btn2": lambda s: dim(contain(_shop_art_or("shop/buy.png", lambda: art(S1 / "GearUI" / "gear_buy.png")), s, fill=1.0)),
     # result
     "result_title": lambda s: caption("RESULT", s),
     "gameover_bg": lambda s: cover(art(P1 / "Rank" / "gameover_bg.png") if (P1 / "Rank" / "gameover_bg.png").exists()
@@ -264,6 +304,8 @@ LOOSE_OVERRIDES = {
     "UI/Training/btn_respawn.png": lambda s: text_button("RESPAWN", s),
     "UI/Training/btn_respawn2.png": lambda s: text_button("RESPAWN", s, True),
     "UI/Training/gearbg.png": training_gear_slot,
+    "UI/Training/gear_border_orange.png": training_gear_border_equipped,
+    "UI/Training/gear_border_selected.png": training_gear_border_selected,
     "UI/option_btn.png": lambda s: text_button("OPTION", s),
     "UI/auto_btn_on.png": lambda s: text_button("AUTO ON", s),
     "UI/auto_btn_off.png": lambda s: text_button("AUTO OFF", s, True),
@@ -286,6 +328,13 @@ def frame_sizes() -> dict[str, tuple[int, int]]:
     return sizes
 
 
+LOOSE_TARGET_SIZES = {
+    "UI/Training/gearbg.png": (88, 84),
+    "UI/Training/gear_border_orange.png": (88, 84),
+    "UI/Training/gear_border_selected.png": (88, 84),
+}
+
+
 def build() -> list[str]:
     OUT.mkdir(parents=True, exist_ok=True)
     names = []
@@ -301,5 +350,6 @@ def build() -> list[str]:
         if not path.exists():
             print(f"[NSWOS_UI] {rel} missing, skipped")
             continue
-        make(Image.open(path).size).save(path, optimize=True)
+        target_sz = LOOSE_TARGET_SIZES.get(rel, Image.open(path).size)
+        make(target_sz).save(path, optimize=True)
     return names

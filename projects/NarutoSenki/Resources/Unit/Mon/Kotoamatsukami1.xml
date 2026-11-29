@@ -8,15 +8,16 @@
         <p type="attackRangeX">51</p>
         <p type="attackRangeY">11</p>
         <p type="cd">224</p>
+        <p type="behaviour">ScreenBackdrop</p>
       </data>
       <frame>
-        <f>Shisui_Blank</f>
+        <f>Kodo_4</f>
       </frame>
     </action>
    
     <action name="Walk">
       <frame>
-          <f>Shisui_Blank</f>
+          <f>Kodo_4</f>
       </frame>
     </action>
    
@@ -43,7 +44,7 @@
    
     <action name="Dead">
       <frame>
-      <f>Shisui_Blank</f>
+      <f>Kodo_4</f>
       </frame>
     </action>
    
@@ -56,21 +57,21 @@
         <p type="cd">0</p>
       </data>
       <frame>
-        
-      <f>Kodo_4</f>
-        <e type="setDelay">-5</e> 
-        <f>Kodo_3</f>
-        <e type="setDelay">-5</e> 
-        <f>Kodo_2</f>
-        <e type="setDelay">-5</e> 
-        <f>Kodo_1</f>
-        <e type="setDelay">210</e>  
-        <f>Kodo_2</f>    
-        <e type="setDelay">-5</e> 
-        <f>Kodo_3</f>
-        <e type="setDelay">-5</e> 
         <f>Kodo_4</f>
-      <e type="setDetonation">0</e></frame>
+        <e type="setDelay">-5</e>
+        <f>Kodo_3</f>
+        <e type="setDelay">-5</e>
+        <f>Kodo_2</f>
+        <e type="setDelay">-5</e>
+        <f>Kodo_1</f>
+        <e type="setDelay">190</e>
+        <f>Kodo_2</f>
+        <e type="setDelay">-5</e>
+        <f>Kodo_3</f>
+        <e type="setDelay">-5</e>
+        <f>Kodo_4</f>
+        <e type="setDetonation">0</e>
+      </frame>
     </action>
 
 </unit>

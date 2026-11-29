@@ -309,18 +309,18 @@ void LoadLayer::perloadCharIMG(const string &name)
 		addSprites("Unit/Ninja/Guy/MGRed_Skill.plist");
 		toggleAtlasShards("MGRed_Skill", "", false, "Guy");
 	}
+	else if (name == HeroEnum::MadaraEMS)
+	{
+		KTools::prepareFileOGG(HeroEnum::MadaraUchiha);
+		toggleCharSheets(HeroEnum::MadaraUchiha, false);
+		toggleCharSheets(HeroEnum::MadaraSixPaths, false);
+	}
 	else if (name == HeroEnum::MadaraUchiha)
 	{
 		toggleSkillAtlasShards(HeroEnum::MadaraUchiha, false);
 		addSprites(mk_ninja_plist("MadaraSixPaths"));
 		addSprites("Unit/Ninja/MadaraSixPaths/MadaraSixPaths_Skill.plist");
 		toggleSkillAtlasShards(HeroEnum::MadaraSixPaths, false);
-	}
-	else if (name == HeroEnum::NarutoHokage)
-	{
-		// NarutoHokage -> NarutoBaryon (setTransform at the end of skill05)
-		toggleCharSheets(HeroEnum::NarutoBaryon, false);
-		KTools::prepareFileOGG(HeroEnum::NarutoBaryon);
 	}
 	else if (name == HeroEnum::Hashirama)
 	{
@@ -343,6 +343,16 @@ void LoadLayer::perloadCharIMG(const string &name)
 		// ObitoRikudou -> ObitoZetsu (setTransform at the end of skill05)
 		toggleCharSheets(HeroEnum::ObitoZetsu, false);
 		KTools::prepareFileOGG(HeroEnum::ObitoZetsu);
+	}
+	else if (name == HeroEnum::NarutoHokage)
+	{
+		toggleCharSheets(HeroEnum::NarutoBaryon, false);
+		KTools::prepareFileOGG(HeroEnum::NarutoBaryon);
+	}
+	else if (name == HeroEnum::Momoshiki)
+	{
+		toggleCharSheets(HeroEnum::MomoshikiImmortal, false);
+		KTools::prepareFileOGG(HeroEnum::MomoshikiImmortal);
 	}
 }
 
@@ -459,28 +469,13 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		removeSprites("Unit/Ninja/Guy/MGRed_Skill.plist");
 		toggleAtlasShards("MGRed_Skill", "", true, "Guy");
 	}
-	else if (name == HeroEnum::MadaraUchiha || name == HeroEnum::MadaraSixPaths)
+	else if (name == HeroEnum::MadaraEMS || name == HeroEnum::MadaraUchiha || name == HeroEnum::MadaraSixPaths)
 	{
+		KTools::prepareFileOGG(HeroEnum::MadaraEMS, true);
 		KTools::prepareFileOGG(HeroEnum::MadaraUchiha, true);
-		if (name == HeroEnum::MadaraSixPaths)
-		{
-			removeSprites(mk_ninja_plist("MadaraUchiha"));
-			removeSprites("Unit/Ninja/MadaraUchiha/MadaraUchiha_Skill.plist");
-		}
-		else
-		{
-			removeSprites(mk_ninja_plist("MadaraSixPaths"));
-			removeSprites("Unit/Ninja/MadaraSixPaths/MadaraSixPaths_Skill.plist");
-		}
-		toggleSkillAtlasShards(HeroEnum::MadaraUchiha, true);
-		toggleSkillAtlasShards(HeroEnum::MadaraSixPaths, true);
-	}
-	else if (name == HeroEnum::NarutoHokage || name == HeroEnum::NarutoBaryon)
-	{
-		toggleCharSheets(HeroEnum::NarutoHokage, true);
-		toggleCharSheets(HeroEnum::NarutoBaryon, true);
-		KTools::prepareFileOGG(HeroEnum::NarutoHokage, true);
-		KTools::prepareFileOGG(HeroEnum::NarutoBaryon, true);
+		toggleCharSheets(HeroEnum::MadaraEMS, true);
+		toggleCharSheets(HeroEnum::MadaraUchiha, true);
+		toggleCharSheets(HeroEnum::MadaraSixPaths, true);
 	}
 	else if (name == HeroEnum::Hashirama || name == HeroEnum::SageHashirama)
 	{
@@ -495,6 +490,20 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		toggleCharSheets(HeroEnum::ObitoZetsu, true);
 		KTools::prepareFileOGG(HeroEnum::ObitoRikudou, true);
 		KTools::prepareFileOGG(HeroEnum::ObitoZetsu, true);
+	}
+	else if (name == HeroEnum::NarutoHokage || name == HeroEnum::NarutoBaryon)
+	{
+		toggleCharSheets(HeroEnum::NarutoHokage, true);
+		toggleCharSheets(HeroEnum::NarutoBaryon, true);
+		KTools::prepareFileOGG(HeroEnum::NarutoHokage, true);
+		KTools::prepareFileOGG(HeroEnum::NarutoBaryon, true);
+	}
+	else if (name == HeroEnum::Momoshiki || name == HeroEnum::MomoshikiImmortal)
+	{
+		toggleCharSheets(HeroEnum::Momoshiki, true);
+		toggleCharSheets(HeroEnum::MomoshikiImmortal, true);
+		KTools::prepareFileOGG(HeroEnum::Momoshiki, true);
+		KTools::prepareFileOGG(HeroEnum::MomoshikiImmortal, true);
 	}
 	else if (name == HeroEnum::Danzo || name == HeroEnum::DanzoAwakened)
 	{

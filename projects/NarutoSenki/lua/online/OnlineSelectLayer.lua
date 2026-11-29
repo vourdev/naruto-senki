@@ -95,17 +95,13 @@ function OnlineSelectLayer:ctor()
     slotMenu:setPosition(0, 0)
     self:addChild(slotMenu, 5)
 
-    -- Center 7x3 paged diamond hero grid (exact NSWOS dimensions)
-    local charactersList = {}
-    for _, name in ipairs(ns.CharactersLayout) do
-        if name ~= SelectButton.Char_None then charactersList[#charactersList + 1] = name end
-    end
-    local perPage = 21
-    self.pageNum = math.max(1, math.ceil(#charactersList / perPage))
+    -- Center 8x3 paged diamond hero grid matching basic.lua squads
+    local perPage = NswosSelect.COLS * NswosSelect.ROWS
+    self.pageNum = math.max(1, math.ceil(#ns.CharactersLayout / perPage))
     local cellW, pitch = NswosSelect.cell()
-    local function colX(col) return display.cx + (col - 3) * pitch end
+    local colX = NswosSelect.colX
     local row0Y = u(196)
-    local gridLeft, gridRight = colX(0) - cellW / 2, colX(6) + cellW / 2
+    local gridLeft, gridRight = colX(0) - cellW / 2, colX(NswosSelect.COLS - 1) + cellW / 2
     local gridTop, gridBottom = row0Y + cellW / 2 + 6, row0Y - 2 * pitch - cellW / 2 - 6
     local gridWidth = gridRight - gridLeft
     self.pageSpacing = gridWidth + 60
@@ -127,11 +123,11 @@ function OnlineSelectLayer:ctor()
     end
 
     self._cardButtons = {}
-    for i = 1, #charactersList do
-        local charName = charactersList[i]
+    for i = 1, self.pageNum * perPage do
+        local charName = ns.CharactersLayout[i] or SelectButton.Char_None
         local idx = i - 1
-        local col = idx % 7
-        local row = toint((idx % perPage) / 7)
+        local col = idx % NswosSelect.COLS
+        local row = toint((idx % perPage) / NswosSelect.COLS)
         local page = toint(idx / perPage) + 1
 
         local btn = NswosSelect.createButton(charName)
@@ -139,16 +135,21 @@ function OnlineSelectLayer:ctor()
         btn._page = page
         btn._clickTime = 0
         btn:setPosition(CCPoint(colX(col), row0Y - pitch * row))
-        btn:addTouchEventListener(function(_, evType)
-            if evType == TOUCH_EVENT_ENDED then
-                self:onCardTapped(btn)
-            end
-        end)
+        if charName == SelectButton.Char_None then
+            btn:setTouchEnabled(false)
+            btn:setOpacity(170)
+        else
+            btn:addTouchEventListener(function(_, evType)
+                if evType == TOUCH_EVENT_ENDED then
+                    self:onCardTapped(btn)
+                end
+            end)
+        end
         self.pageLayers[page]:addWidget(btn)
         self._cardButtons[#self._cardButtons + 1] = btn
     end
 
-    local arrowOffset = 3 * pitch + cellW / 2 + u(18)
+    local arrowOffset = (gridRight - display.cx) + u(16)
     local arrowY = row0Y - pitch
     local arrowL = nswos.imageItem('select/arrow_l', 0.068, function()
         nswos.playUiSfx('page')
@@ -168,7 +169,7 @@ function OnlineSelectLayer:ctor()
     arrows:setPosition(0, 0)
     self:addChild(arrows, 10)
 
-    self._cursor = nswos.sprite('select/1p_select', 0.312)
+    self._cursor = nswos.sprite('select/1p_select', NswosSelect.CURSOR_SCALE)
     self._cursor:setVisible(false)
     self.pageLayers[1]:addChild(self._cursor, 500)
 
@@ -189,7 +190,13 @@ function OnlineSelectLayer:ctor()
     actions:setPosition(display.cx, u(24))
     self:addChild(actions, 10)
 
-    local defaultHero = charactersList[1]
+    local defaultHero
+    for _, name in ipairs(ns.CharactersLayout) do
+        if name ~= SelectButton.Char_None and name ~= SelectButton.Char_None2 then
+            defaultHero = name
+            break
+        end
+    end
     if defaultHero then self:previewHero(defaultHero) end
 
     self:refresh()
@@ -256,6 +263,7 @@ end
 
 function OnlineSelectLayer:onCardTapped(btn)
     local charName = btn._charName
+    if not charName or charName == SelectButton.Char_None then return end
     for _, b in ipairs(self._cardButtons) do
         if b ~= btn then b._clickTime = 0 end
     end

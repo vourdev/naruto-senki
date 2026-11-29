@@ -267,3 +267,41 @@ class UnitFrameScopeTest(unittest.TestCase):
             self.assertEqual(imp.unit_frames(b)["Naruto_Idle_01"].img.width, 33)
         finally:
             shutil.rmtree(tmp)
+
+    def test_pack_audio_finds_root_intro_and_unnested_dirs(self):
+        import xml.etree.ElementTree as ET
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            pkg = tmp / "pkg"
+            (pkg / "Borushiki").mkdir(parents=True)
+            (pkg / "CharBorushikiNMF").mkdir()
+            (pkg / "Effect").mkdir()
+            # Minimal valid Ogg Vorbis headers suffice for L.audio_kind == 'ogg' copy
+            for p in (
+                pkg / "Borushiki.ogg",
+                pkg / "Borushiki_ougis.ogg",
+                pkg / "CharBorushikiNMF" / "Skill01.ogg",
+                pkg / "Effect" / "Boom.ogg",
+            ):
+                p.write_bytes(b"OggS\x00\x02" + b"\x00" * 64)
+            (pkg / "Borushiki" / "Borushiki.xml").write_text("<unit/>")
+            res = tmp / "res"
+            (res / "Audio").mkdir(parents=True)
+            (res / "Audio" / "list.xml").write_text("<file>\n</file>")
+            u = I.UnitSpec(pkg / "Borushiki" / "Borushiki.xml", "Boruto")
+            imp = I.Importer(pkg, [u], res=res)
+            tx = I.Transaction(res, tmp / "bak")
+            jobs, entries = {}, []
+            xml = ET.fromstring(
+                '<unit><action name="skill01"><frame>'
+                '<e type="setSound">Audio/CharBorushikiNMF/Skill01.mp3</e>'
+                '<e type="setSound">Audio/Effect/Boom.wav</e>'
+                '</frame></action></unit>'
+            )
+            imp._fix_audio(tx, u, xml, jobs, entries)
+            sounds = [e.text for e in xml.findall(".//e[@type='setSound']")]
+            self.assertEqual(sounds, ["Audio/Boruto/Skill01.ogg", "Audio/Boruto/Boom.ogg"])
+            self.assertTrue((res / "Audio" / "Boruto" / "Skill01.ogg").exists())
+            self.assertTrue((res / "Audio" / "Boruto" / "Boom.ogg").exists())
+        finally:
+            shutil.rmtree(tmp)

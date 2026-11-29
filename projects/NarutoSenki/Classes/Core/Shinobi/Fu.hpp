@@ -11,4 +11,72 @@
  */
 class Fu : public GenericShinobi
 {
+public:
+	void dead() override
+	{
+		setActionResume();
+		GenericShinobi::dead();
+	}
+
+	void resumeAction(float dt) override
+	{
+		if (!_isArmored)
+			return;
+		if (getSecMaster() && _state != State::DEAD)
+			return;
+
+		releaseControlledHero();
+		if (_state != State::DEAD)
+		{
+			idle();
+		}
+
+		_isArmored = false;
+		GenericShinobi::resumeAction(dt);
+	}
+
+	void setActionResume() override
+	{
+		unschedule(schedule_selector(CharacterBase::resumeAction));
+		releaseControlledHero();
+		_isArmored = false;
+	}
+
+private:
+	void releaseControlledHero()
+	{
+		if (!getGameLayer())
+			return;
+
+		if (isPlayer())
+		{
+			getGameLayer()->controlChar = nullptr;
+			getGameLayer()->currentPlayer = this;
+			if (getGameLayer()->getHudLayer())
+				getGameLayer()->getHudLayer()->updateSkillButtons();
+		}
+
+		for (auto hero : getGameLayer()->_CharacterArray)
+		{
+			if (hero && hero->_isControlled && (hero->getController() == this || hero->getController() == nullptr))
+			{
+				hero->_isControlled = false;
+				hero->setController(nullptr);
+				hero->changeGroup();
+				if (hero->isPlayer())
+				{
+					hero->unschedule(schedule_selector(CharacterBase::setAI));
+					hero->_isAI = false;
+					if (getGameLayer()->getHudLayer())
+						getGameLayer()->getHudLayer()->_isAllButtonLocked = false;
+					getGameLayer()->reapplyAutoMode(hero);
+				}
+				else if (hero->isCom())
+				{
+					hero->_isAI = true;
+					hero->doAI();
+				}
+			}
+		}
+	}
 };

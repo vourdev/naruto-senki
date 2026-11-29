@@ -290,10 +290,12 @@ void TrainingInspectorLayer::setupUI()
 		_gearIcons[i]->setVisible(false);
 		_dialogNode->addChild(_gearIcons[i], 6);
 
-		// Glowing orange border on equipped slot
+		// Glowing antique-gold border on equipped slot
 		_gearBorders[i] = Sprite::create("UI/Training/gear_border_orange.png");
 		if (_gearBorders[i])
 		{
+			_gearBorders[i]->setScaleX(44.0f / _gearBorders[i]->getContentSize().width);
+			_gearBorders[i]->setScaleY(42.0f / _gearBorders[i]->getContentSize().height);
 			_gearBorders[i]->setPosition(Vec2(slotX + 22.0f, slotY + 21.0f));
 			_gearBorders[i]->setVisible(false);
 			_dialogNode->addChild(_gearBorders[i], 7);
@@ -357,10 +359,12 @@ void TrainingInspectorLayer::setupUI()
 			_dialogNode->addChild(_gridIcons[i], 6);
 		}
 
-		// Glowing orange frame on equipped gear
+		// Glowing antique-gold frame on equipped gear
 		_gridEquippedBorders[i] = Sprite::create("UI/Training/gear_border_orange.png");
 		if (_gridEquippedBorders[i])
 		{
+			_gridEquippedBorders[i]->setScaleX(44.0f / _gridEquippedBorders[i]->getContentSize().width);
+			_gridEquippedBorders[i]->setScaleY(42.0f / _gridEquippedBorders[i]->getContentSize().height);
 			_gridEquippedBorders[i]->setPosition(Vec2(cx + 22.0f, cy + 21.0f));
 			_gridEquippedBorders[i]->setVisible(false);
 			_dialogNode->addChild(_gridEquippedBorders[i], 7);
@@ -369,12 +373,14 @@ void TrainingInspectorLayer::setupUI()
 		_gridRects[i] = Rect(_dialogX + cx, _dialogY + cy, 44.0f, 42.0f);
 	}
 
-	// Selection Box (Glowing orange frame with bright corners)
+	// Selection Box (Glowing crimson-and-gold reticle)
 	_selectionBox = Sprite::create("UI/Training/gear_border_selected.png");
 	if (!_selectionBox)
 		_selectionBox = Sprite::create("UI/Training/gear_border_orange.png");
 	if (_selectionBox)
 	{
+		_selectionBox->setScaleX(46.0f / _selectionBox->getContentSize().width);
+		_selectionBox->setScaleY(44.0f / _selectionBox->getContentSize().height);
 		_dialogNode->addChild(_selectionBox, 9);
 	}
 

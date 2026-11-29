@@ -417,6 +417,7 @@
 			<p type="cd">1</p>
 		</data>
 		<frame>
+			<e type="setSkillEffect">sharingan</e>
 			<f>Itachi_Skill04_01</f>
 			<e type="setSound">Audio/Itachi/IS_4_1.ogg</e>
 			<f>Itachi_Skill04_02</f>

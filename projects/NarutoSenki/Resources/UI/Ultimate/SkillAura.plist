@@ -7,234 +7,234 @@
 		<key>nswos_ult_auraSkill_01.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,771},{60,93}}</string>
+			<string>{{1,787},{62,95}}</string>
 			<key>offset</key>
 			<string>{0,-1.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,3},{60,93}}</string>
+			<string>{{6,2},{62,95}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_02.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{62,674},{60,93}}</string>
+			<string>{{64,688},{62,95}}</string>
 			<key>offset</key>
 			<string>{4,-1.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{11,3},{60,93}}</string>
+			<string>{{10,2},{62,95}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_03.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{73,1},{61,92}}</string>
+			<string>{{75,1},{63,94}}</string>
 			<key>offset</key>
 			<string>{4.5,-2}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{11,4},{61,92}}</string>
+			<string>{{10,3},{63,94}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_04.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,579},{64,93}}</string>
+			<string>{{1,591},{66,95}}</string>
 			<key>offset</key>
 			<string>{5,-1.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{10,3},{64,93}}</string>
+			<string>{{9,2},{66,95}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_05.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{67,576},{58,94}}</string>
+			<string>{{69,588},{60,96}}</string>
 			<key>offset</key>
 			<string>{2,-1}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{10,2},{58,94}}</string>
+			<string>{{9,1},{60,96}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_06.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,866},{57,95}}</string>
+			<string>{{1,884},{59,97}}</string>
 			<key>offset</key>
 			<string>{1.5,-0.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{10,1},{57,95}}</string>
+			<string>{{9,0},{59,97}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_07.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,963},{57,95}}</string>
+			<string>{{1,983},{59,97}}</string>
 			<key>offset</key>
 			<string>{2.5,-0.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{11,1},{57,95}}</string>
+			<string>{{10,0},{59,97}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_08.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,674},{59,95}}</string>
+			<string>{{1,688},{61,97}}</string>
 			<key>offset</key>
 			<string>{0.5,-0.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{8,1},{59,95}}</string>
+			<string>{{7,0},{61,97}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_09.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{71,192},{61,96}}</string>
+			<string>{{73,196},{63,98}}</string>
 			<key>offset</key>
 			<string>{0.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,0},{61,96}}</string>
+			<string>{{6,-1},{63,98}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_10.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{71,290},{60,96}}</string>
+			<string>{{73,296},{62,98}}</string>
 			<key>offset</key>
 			<string>{-1,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{6,0},{60,96}}</string>
+			<string>{{5,-1},{62,98}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_11.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,481},{63,96}}</string>
+			<string>{{1,491},{65,98}}</string>
 			<key>offset</key>
 			<string>{-0.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{5,0},{63,96}}</string>
+			<string>{{4,-1},{65,98}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_12.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,384},{67,95}}</string>
+			<string>{{1,392},{69,97}}</string>
 			<key>offset</key>
 			<string>{0.5,-0.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{4,1},{67,95}}</string>
+			<string>{{3,0},{69,97}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_13.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1},{70,93}}</string>
+			<string>{{1,1},{72,95}}</string>
 			<key>offset</key>
 			<string>{-2,-1.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,3},{70,93}}</string>
+			<string>{{-1,2},{72,95}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_14.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{66,481},{64,93}}</string>
+			<string>{{68,491},{66,95}}</string>
 			<key>offset</key>
 			<string>{0,-1.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{5,3},{64,93}}</string>
+			<string>{{4,2},{66,95}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_15.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,192},{68,94}}</string>
+			<string>{{1,196},{70,96}}</string>
 			<key>offset</key>
 			<string>{-1,-1}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,2},{68,94}}</string>
+			<string>{{1,1},{70,96}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_16.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,96},{69,94}}</string>
+			<string>{{1,98},{71,96}}</string>
 			<key>offset</key>
 			<string>{-1.5,-1}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{1,2},{69,94}}</string>
+			<string>{{0,1},{71,96}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_17.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,288},{68,94}}</string>
+			<string>{{1,294},{70,96}}</string>
 			<key>offset</key>
 			<string>{-1,-1}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,2},{68,94}}</string>
+			<string>{{1,1},{70,96}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
 		<key>nswos_ult_auraSkill_18.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{72,96},{62,94}}</string>
+			<string>{{74,98},{64,96}}</string>
 			<key>offset</key>
 			<string>{-1,-1}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{5,2},{62,94}}</string>
+			<string>{{4,1},{64,96}}</string>
 			<key>sourceSize</key>
 			<string>{74,96}</string>
 		</dict>
@@ -246,7 +246,7 @@
 		<key>realTextureFileName</key>
 		<string>SkillAura.png</string>
 		<key>size</key>
-		<string>{136,1060}</string>
+		<string>{140,1082}</string>
 		<key>textureFileName</key>
 		<string>SkillAura.png</string>
 	</dict>

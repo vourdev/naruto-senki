@@ -4,23 +4,70 @@
 bool JoyStick::init()
 {
 	RETURN_FALSE_IF(!Sprite::init());
+	setCascadeColorEnabled(true);
+	setCascadeOpacityEnabled(true);
 
-	// NSWOS art when HudLayer registered it (same 80/50 px frames as the BlackSoul ones)
 	auto cache = SpriteFrameCache::sharedSpriteFrameCache();
-	const bool nswos = cache->spriteFrameByName("nswos_JoyStickBg.png") != nullptr;
-	initWithSpriteFrameName(nswos ? "nswos_JoyStickBg.png" : "JoyStickBg.png");
+	auto nswosBg = cache->spriteFrameByName("nswos_JoyStickBg.png");
+	auto nswosKnob = cache->spriteFrameByName("nswos_JoyStick.png");
+	const CCSize bgDesignSize(80.0f, 80.0f);
+	const CCSize knobDesignSize(50.0f, 50.0f);
+
+	if (nswosBg && (nswosBg->getOriginalSize().width > 82.0f || nswosBg->getOriginalSize().height > 82.0f))
+	{
+		setContentSize(bgDesignSize);
+		_hdBgSprite = Sprite::createWithSpriteFrame(nswosBg);
+		if (_hdBgSprite)
+		{
+			const CCSize bsz = _hdBgSprite->getContentSize();
+			if (bsz.width > 0.0f && bsz.height > 0.0f)
+			{
+				_hdBgSprite->setScaleX(bgDesignSize.width / bsz.width);
+				_hdBgSprite->setScaleY(bgDesignSize.height / bsz.height);
+			}
+			_hdBgSprite->setAnchorPoint(Vec2(0.5f, 0.5f));
+			_hdBgSprite->setPosition(Vec2(bgDesignSize.width * 0.5f, bgDesignSize.height * 0.5f));
+			addChild(_hdBgSprite, 0);
+		}
+	}
+	else
+	{
+		initWithSpriteFrameName(nswosBg ? "nswos_JoyStickBg.png" : "JoyStickBg.png");
+	}
 	setAnchorPoint(Vec2(0, 0));
 
-	_joyStickControl = Sprite::createWithSpriteFrameName(nswos ? "nswos_JoyStick.png" : "JoyStick.png");
+	if (nswosKnob)
+	{
+		_joyStickControl = Sprite::createWithSpriteFrame(nswosKnob);
+	}
+	else
+	{
+		_joyStickControl = Sprite::createWithSpriteFrameName("JoyStick.png");
+	}
 	_joyStickControl->setAnchorPoint(Vec2(0, 0));
+	const CCSize ksz = _joyStickControl->getContentSize();
+	if (ksz.width > knobDesignSize.width + 1.0f || ksz.height > knobDesignSize.height + 1.0f)
+	{
+		_joyStickControl->setScaleX(knobDesignSize.width / ksz.width);
+		_joyStickControl->setScaleY(knobDesignSize.height / ksz.height);
+	}
 
-	_defaultPotion = Vec2(getContentSize().width / 2 - _joyStickControl->getContentSize().width / 2,
-						  getContentSize().height / 2 - _joyStickControl->getContentSize().height / 2);
+	const CCSize knobVisual = _joyStickControl->boundingBox().size;
+	_defaultPotion = Vec2(getContentSize().width / 2 - knobVisual.width / 2,
+						  getContentSize().height / 2 - knobVisual.height / 2);
 
 	_joyStickControl->setPosition(_defaultPotion);
-	addChild(_joyStickControl);
+	addChild(_joyStickControl, 1);
 
 	return true;
+}
+
+void JoyStick::draw()
+{
+	if (!_hdBgSprite && getTexture())
+	{
+		Sprite::draw();
+	}
 }
 
 void JoyStick::onEnter()

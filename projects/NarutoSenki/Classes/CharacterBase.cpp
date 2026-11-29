@@ -51,9 +51,6 @@ CharacterBase::CharacterBase()
 	hearts = 0;
 	_deadNum = 0;
 	_flogNum = 0;
-	_killStreak = 0;
-	_multiKillCount = 0;
-	_lastKillTimeSec = -100.0;
 	isHurtingTower = false;
 	damageEffectCount = 0;
 
@@ -531,14 +528,16 @@ void CharacterBase::acceptAttack(Ref *object)
 				setDamage(attacker);
 
 				if (attacker->getName() == ProjectileEnum::HiraishinKunai ||
-					attacker->getName() == ProjectileEnum::Shintenshin)
+					attacker->getName() == ProjectileEnum::Shintenshin ||
+					attacker->getName() == "Shintenshin2")
 				{
 					if (isPlayerOrCom() && isNotGuardian() && _state != State::DEAD)
 					{
 						attacker->stopAllActions();
 						attacker->dealloc();
 
-						if (attacker->getName() == ProjectileEnum::Shintenshin && !attacker->_isCatchOne)
+						if ((attacker->getName() == ProjectileEnum::Shintenshin || attacker->getName() == "Shintenshin2") &&
+							!attacker->_isCatchOne)
 						{
 							attacker->_isCatchOne = true;
 							if (attacker->_master)
@@ -1886,8 +1885,11 @@ bool CharacterBase::setGear(GearType type)
 			break;
 		case GearType::Gear07:
 			gearRecoverValue += 3000;
-			getGameLayer()->getHudLayer()->item1Button->setCD(3000);
-			getGameLayer()->getHudLayer()->item1Button->_isColdChanged = true;
+			if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer() && getGameLayer()->getHudLayer()->item1Button)
+			{
+				getGameLayer()->getHudLayer()->item1Button->setCD(3000);
+				getGameLayer()->getHudLayer()->item1Button->_isColdChanged = true;
+			}
 			break;
 		case GearType::Gear08:
 			setMaxHPValue(getMaxHP() + 6000);
@@ -5118,9 +5120,6 @@ void CharacterBase::dead()
 	_isInvincible = false;
 	_isHealing = false;
 	_isRestoreScheduled = false;
-	_killStreak = 0;
-	_multiKillCount = 0;
-	_lastKillTimeSec = -100.0;
 	isHurtingTower = false;
 	_aiHealState = AIHealState::Normal;
 	_startPoint = Vec2(0, 0);
@@ -5141,7 +5140,7 @@ void CharacterBase::dead()
 		_isControlled = false;
 		if (_controller->isPlayer())
 		{
-			if (_controller->getName() == HeroEnum::Ino)
+			if (_controller->getName() == HeroEnum::Ino || _controller->getName() == HeroEnum::Fu)
 			{
 				_isAI = true;
 				_isControlled = false;
@@ -5283,12 +5282,12 @@ void CharacterBase::dead()
 		if (isFlog())
 		{
 			auto fadeOut = FadeOut::create(0.5f);
-			auto seq = newSequence(_deadAction, fadeOut, call);
+			auto seq = _deadAction ? newSequence(_deadAction, fadeOut, call) : newSequence(fadeOut, call);
 			runAction(seq);
 		}
 		else
 		{
-			auto seq = newSequence(_deadAction, call);
+			auto seq = _deadAction ? newSequence(_deadAction, call) : static_cast<Action *>(Sequence::createWithTwoActions(DelayTime::create(0.0f), call));
 			runAction(seq);
 		}
 	}

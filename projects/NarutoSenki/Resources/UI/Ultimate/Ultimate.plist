@@ -7,325 +7,325 @@
 		<key>nswos_ult_CutBg.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1},{329,360}}</string>
+			<string>{{1,1},{331,362}}</string>
 			<key>offset</key>
 			<string>{-69,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{329,360}}</string>
+			<string>{{-1,-1},{331,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutBg2.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,363},{329,360}}</string>
+			<string>{{1,365},{331,362}}</string>
 			<key>offset</key>
 			<string>{-69,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{329,360}}</string>
+			<string>{{-1,-1},{331,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_01.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,725},{326,360}}</string>
+			<string>{{1,729},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_02.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1087},{326,360}}</string>
+			<string>{{1,1093},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_03.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1449},{326,360}}</string>
+			<string>{{1,1457},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_04.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{329,725},{326,360}}</string>
+			<string>{{331,729},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_05.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{332,1},{326,360}}</string>
+			<string>{{334,1},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_06.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{332,363},{326,360}}</string>
+			<string>{{334,365},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_07.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{329,1087},{326,360}}</string>
+			<string>{{331,1093},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_08.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{329,1449},{326,360}}</string>
+			<string>{{331,1457},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_09.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{657,725},{326,360}}</string>
+			<string>{{661,729},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_10.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{660,1},{326,360}}</string>
+			<string>{{664,1},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_11.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{660,363},{326,360}}</string>
+			<string>{{664,365},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_12.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{657,1087},{326,360}}</string>
+			<string>{{661,1093},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_13.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{657,1449},{326,360}}</string>
+			<string>{{661,1457},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_14.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{988,1},{326,360}}</string>
+			<string>{{994,1},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_15.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1316,1},{326,360}}</string>
+			<string>{{1324,1},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_16.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1644,1},{326,360}}</string>
+			<string>{{1654,1},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_17.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{988,363},{326,360}}</string>
+			<string>{{994,365},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_18.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1316,363},{326,360}}</string>
+			<string>{{1324,365},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_19.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1644,363},{326,360}}</string>
+			<string>{{1654,365},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_CutLine_20.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{985,725},{326,360}}</string>
+			<string>{{991,729},{328,362}}</string>
 			<key>offset</key>
 			<string>{-70.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{326,360}}</string>
+			<string>{{-1,-1},{328,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_frame_1.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1313,725},{220,349}}</string>
+			<string>{{1321,729},{222,351}}</string>
 			<key>offset</key>
 			<string>{-123.5,-5.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,11},{220,349}}</string>
+			<string>{{-1,10},{222,351}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_frame_2.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1535,725},{218,348}}</string>
+			<string>{{1545,729},{220,350}}</string>
 			<key>offset</key>
 			<string>{-124.5,-6}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,12},{218,348}}</string>
+			<string>{{-1,11},{220,350}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
 		<key>nswos_ult_frame_3.png</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1755,725},{162,360}}</string>
+			<string>{{1767,729},{164,362}}</string>
 			<key>offset</key>
 			<string>{20.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{173,0},{162,360}}</string>
+			<string>{{172,-1},{164,362}}</string>
 			<key>sourceSize</key>
 			<string>{467,360}</string>
 		</dict>
@@ -337,7 +337,7 @@
 		<key>realTextureFileName</key>
 		<string>Ultimate.png</string>
 		<key>size</key>
-		<string>{1972,1811}</string>
+		<string>{1984,1821}</string>
 		<key>textureFileName</key>
 		<string>Ultimate.png</string>
 	</dict>

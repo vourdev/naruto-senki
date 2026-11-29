@@ -7,17 +7,19 @@ local transformList = {
     ['Naruto'] = 'NarutoSage',
     ['NarutoSage'] = 'NarutoRikudo',
     ['SageNaruto'] = 'NarutoRikudo',
-    ['Jiraiya'] = 'JiraiyaSage',
+    ['Jiraiya'] = 'SageJiraiya',
     ['SasukeImmortal'] = 'SasukeRinnegan',
     ['ImmortalSasuke'] = 'SasukeRinnegan',
     ['Pain'] = 'Nagato',
+    ['MadaraEMS'] = 'MadaraUchiha',
     ['MadaraUchiha'] = 'MadaraSixPaths',
     -- keep in sync with CharacterRegistry::getTransformTarget (C++)
     ['MinatoHokage'] = 'MinatoEdoKcm',
     ['Hashirama'] = 'SageHashirama',
     ['ObitoRikudou'] = 'ObitoZetsu',
+    ['Danzo'] = 'DanzoAwakened',
     ['NarutoHokage'] = 'NarutoBaryon',
-    ['Danzo'] = 'DanzoAwakened'
+    ['Momoshiki'] = 'MomoshikiImmortal'
 }
 
 local useFull2ImageList = {
@@ -406,11 +408,18 @@ function SkillLayer:setSkillExplain(buttonType)
     self._skillExplain = layer
 
     local x0, x1 = L.infoLeft + 24, L.infoLeft + INFO_W - 24
-    local heading = label(tagStr, nswos.FONT, T.heading, (slotIdx >= 4) and nswos.COLORS.gold or nswos.COLORS.text, 0)
-    heading:setPosition(x0, box.top - 13)
+    local headerY = box.top - 11.5
+    local heading = label(tagStr, nswos.FONT, 11.5, (slotIdx >= 4) and nswos.COLORS.gold or nswos.COLORS.text, 0)
+    heading:setPosition(x0, headerY)
     layer:addChild(heading)
-    local typeLbl = label(info.typeName, nswos.FONT, T.caption, nswos.COLORS.gold, 1)
-    typeLbl:setPosition(x1, box.top - 13)
+    local typeLbl = label(info.typeName, nswos.FONT, 8.8, nswos.COLORS.gold, 1)
+    local headW = heading:getContentSize().width * heading:getScaleX()
+    local maxTypeW = math.max(40, (x1 - x0) - headW - 8)
+    local typeW = typeLbl:getContentSize().width * typeLbl:getScaleX()
+    if typeW > maxTypeW then
+        typeLbl:setScale(typeLbl:getScale() * (maxTypeW / typeW))
+    end
+    typeLbl:setPosition(x1, headerY)
     layer:addChild(typeLbl)
 
     local rows = {
@@ -419,7 +428,7 @@ function SkillLayer:setSkillExplain(buttonType)
         {'RANGE', info.range},
     }
     for r, row in ipairs(rows) do
-        local y = box.top - 36 - (r - 1) * 17
+        local y = box.top - 41 - (r - 1) * 18.5
         local k = label(row[1], nswos.FONT, T.caption, nswos.COLORS.muted, 0)
         k:setPosition(x0, y)
         layer:addChild(k)
@@ -431,7 +440,7 @@ function SkillLayer:setSkillExplain(buttonType)
     local note = (slotIdx == 4) and 'Unlocks at LV2 - uses chakra'
         or ((slotIdx == 5) and 'Unlocks at LV4 - uses chakra' or 'Ready from the start')
     local noteLbl = label(note, nswos.FONT, T.caption, nswos.COLORS.muted)
-    noteLbl:setPosition(L.infoCX, box.bot + 14)
+    noteLbl:setPosition(L.infoCX, box.bot + 10.5)
     layer:addChild(noteLbl)
 end
 
