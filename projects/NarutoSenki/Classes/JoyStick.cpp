@@ -73,13 +73,26 @@ void JoyStick::draw()
 void JoyStick::onEnter()
 {
 	Sprite::onEnter();
+	resetPosition();
 	Director::sharedDirector()->getTouchDispatcher()->addTargetedDelegate(this, 0, true);
 }
 
+// pushScene (pause, gear shop) runs onExit: removeDelegate drops the claimed touch, so its
+// ccTouchEnded never arrives. Release the stick here, otherwise _hasActiveTouch stayed set and
+// every later touch was rejected until AUTO was toggled (2026-11-29).
 void JoyStick::onExit()
 {
+	releaseActiveTouch();
 	Sprite::onExit();
 	Director::sharedDirector()->getTouchDispatcher()->removeDelegate(this);
+}
+
+void JoyStick::releaseActiveTouch()
+{
+	const bool wasActive = _hasActiveTouch || _direction.x != 0.0f || _direction.y != 0.0f;
+	resetPosition();
+	if (wasActive && _delegate)
+		_delegate->JoyStickRelease();
 }
 
 // Centre of the stick in world space. The HUD editor can move and scale the stick,
@@ -107,7 +120,7 @@ bool JoyStick::isHoldingDirection() const
 
 bool JoyStick::ccTouchBegan(Touch *touch, Event *event)
 {
-	if (!touch || _hasActiveTouch || !_delegate || _delegate->isManualInputBlocked())
+	if (!touch || !_delegate || _delegate->isManualInputBlocked())
 	{
 		return false;
 	}
@@ -123,6 +136,7 @@ bool JoyStick::ccTouchBegan(Touch *touch, Event *event)
 		return false;
 	}
 
+	// a new touch in the stick zone takes over: a lost end/cancel can never lock the stick
 	_hasActiveTouch = true;
 	_activeTouchId = touch->getID();
 	if ((curPoint - center).getLength() >= 6.0f)

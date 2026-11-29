@@ -148,6 +148,10 @@ void ActionButton::onEnter()
 
 void ActionButton::onExit()
 {
+	// a held basic attack loses its release when pause/gear pushes a scene (removeDelegate drops
+	// the claimed touch): release it here so the hero does not keep attacking
+	if (_abType == NAttack && _delegate)
+		_delegate->attackButtonRelease();
 	Sprite::onExit();
 	Director::sharedDirector()->getTouchDispatcher()->removeDelegate(this);
 }

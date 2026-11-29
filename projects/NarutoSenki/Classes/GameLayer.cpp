@@ -1140,6 +1140,8 @@ void GameLayer::setAutoMode(bool enabled)
 	}
 	else
 	{
+		if (_hudLayer && _hudLayer->_joyStick)
+			_hudLayer->_joyStick->resetPosition();
 		currentPlayer->unschedule(schedule_selector(CharacterBase::setAI));
 		currentPlayer->_isAI = false;
 		currentPlayer->_aiHealState = CharacterBase::AIHealState::Normal;

@@ -18,6 +18,7 @@ public:
 	void keyUpdate(float direction);
 	void keyEnded(float direction);
 	void resetPosition();
+	void releaseActiveTouch();
 	bool isHoldingDirection() const;
 	const Vec2 &getDirection() const { return _direction; }
 
