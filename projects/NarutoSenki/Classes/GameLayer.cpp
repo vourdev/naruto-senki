@@ -2731,6 +2731,13 @@ void GameLayer::updateOnlineBattle(float dt)
 			}
 			else if (isDead)
 			{
+				// dead without the skull/timer (died through another path, or the indicator was
+				// cleared by a transform): rebuild it before syncing the seconds
+				if (!hero->hasRebornIndicator() && hero->isNotGuardian())
+				{
+					hero->rebornLabelTime = hs.rebornSec;
+					hero->ensureRebornIndicator();
+				}
 				hero->syncOnlineRebornSeconds(hs.rebornSec);
 			}
 			else if (!isDead && hero->getState() == State::DEAD)

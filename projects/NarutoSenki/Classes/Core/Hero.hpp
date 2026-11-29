@@ -434,11 +434,7 @@ public:
 		// If the character has changed, then cleanup and return
 		if (changeCharId > -1)
 		{
-			if (rebornSprite)
-			{
-				rebornSprite->removeFromParent();
-				rebornSprite = nullptr;
-			}
+			clearRebornIndicator();
 			checkRefCount(0);
 			return;
 		}
@@ -488,12 +484,7 @@ public:
 				}
 			}
 			idle();
-			if (rebornSprite)
-			{
-				unschedule(schedule_selector(Hero::countDown));
-				rebornSprite->removeFromParent();
-				rebornSprite = nullptr;
-			}
+			clearRebornIndicator();
 			if (isNotPlayer())
 			{
 				if (isDummyAIDisabled())
@@ -584,22 +575,7 @@ public:
 			{
 				rebornLabelTime = getRebornTime();
 			}
-			if (!rebornSprite)
-			{
-				rebornSprite = Sprite::create();
-				Sprite *skullSpirte = Sprite::createWithSpriteFrameName("skull.png");
-				skullSpirte->setPosition(Vec2(0, 0));
-				rebornSprite->addChild(skullSpirte);
-
-				rebornLabel = CCLabelBMFont::create(to_cstr(rebornLabelTime), Fonts::Default);
-				rebornLabel->setScale(0.3f);
-				rebornLabel->setPosition(Vec2(skullSpirte->getContentSize().width, 0));
-				rebornSprite->addChild(rebornLabel);
-
-				rebornSprite->setPosition(Vec2(getContentSize().width / 2, getContentSize().height / 2));
-				addChild(rebornSprite);
-			}
-			schedule(schedule_selector(Hero::countDown), 1);
+			ensureRebornIndicator();
 		}
 		// Keep the guardian body
 	}
@@ -719,8 +695,43 @@ public:
 	void syncOnlineRebornSeconds(int sec)
 	{
 		rebornLabelTime = sec;
-		if (rebornLabel)
+		if (rebornSprite && rebornLabel)
 			rebornLabel->setString(to_cstr(rebornLabelTime));
+	}
+
+	bool hasRebornIndicator() const { return rebornSprite != nullptr; }
+
+	// skull + reborn seconds over a dead hero, counting down every second
+	void ensureRebornIndicator()
+	{
+		if (!rebornSprite)
+		{
+			rebornSprite = Sprite::create();
+			Sprite *skullSpirte = Sprite::createWithSpriteFrameName("skull.png");
+			skullSpirte->setPosition(Vec2(0, 0));
+			rebornSprite->addChild(skullSpirte);
+
+			rebornLabel = CCLabelBMFont::create(to_cstr(rebornLabelTime), Fonts::Default);
+			rebornLabel->setScale(0.3f);
+			rebornLabel->setPosition(Vec2(skullSpirte->getContentSize().width, 0));
+			rebornSprite->addChild(rebornLabel);
+
+			rebornSprite->setPosition(Vec2(getContentSize().width / 2, getContentSize().height / 2));
+			addChild(rebornSprite);
+		}
+		schedule(schedule_selector(Hero::countDown), 1);
+	}
+
+	// The reborn label is a child of rebornSprite: both go away together, and the pointers must
+	// be cleared together. A dangling rebornLabel crashed online joiners when the next snapshot
+	// synced the reborn seconds (Hero::syncOnlineRebornSeconds, 2026-11-29).
+	void clearRebornIndicator()
+	{
+		unschedule(schedule_selector(Hero::countDown));
+		if (rebornSprite)
+			rebornSprite->removeFromParent();
+		rebornSprite = nullptr;
+		rebornLabel = nullptr;
 	}
 
 protected:
@@ -728,7 +739,7 @@ protected:
 	{
 		if (rebornLabelTime > 0)
 			rebornLabelTime -= 1;
-		if (rebornLabel)
+		if (rebornSprite && rebornLabel)
 			rebornLabel->setString(to_cstr(rebornLabelTime));
 	}
 
