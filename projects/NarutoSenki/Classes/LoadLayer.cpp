@@ -578,10 +578,11 @@ void LoadLayer::setLoadingAnimation(const char *player, int index)
 	addChild(loadingAvator);
 }
 
+// NSWOS has no loading music: the start jingle plays when the stage is confirmed and the
+// loading screen is silent until the battle music starts
 void LoadLayer::playBGM(float dt)
 {
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM", true))
-		SimpleAudioEngine::sharedEngine()->playBackgroundMusic(LOADING_MUSIC, false);
+	SimpleAudioEngine::sharedEngine()->stopBackgroundMusic();
 }
 
 void LoadLayer::preloadAudio()

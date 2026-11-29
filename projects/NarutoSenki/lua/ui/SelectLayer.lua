@@ -179,10 +179,11 @@ function SelectLayer:init()
     self:addChild(startMenu, 10)
 
     if save.isBGM() then
+        -- same tracks as NSWOS SelectLayer: 1v1 -> select_onevsone, 4v4 -> select_clone, else select
         local bgm = ns.music.SELECT_MUSIC
         if self.is1v1Mode and ns.music.SELECT_ONEVSONE_MUSIC then
             bgm = ns.music.SELECT_ONEVSONE_MUSIC
-        elseif self.mode == GameMode.Clone and ns.music.SELECT_CLONE_MUSIC then
+        elseif self.is4v4Mode and ns.music.SELECT_CLONE_MUSIC then
             bgm = ns.music.SELECT_CLONE_MUSIC
         end
         audio.playMusic(bgm, true)
