@@ -10,6 +10,7 @@
 #include "Utils/Debug/UnitDebug.hpp"
 #include "Utils/Diagnostics.hpp"
 #include "Data/CharacterRegistry.h"
+#include "UI/VoiceSetting.hpp"
 
 bool CharacterBase::isOnlineClientPuppet() const
 {
@@ -2284,7 +2285,7 @@ void CharacterBase::disableEffect()
 
 void CharacterBase::setSound(const string &file)
 {
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
+	if (nswos::options::isVoiceEnabled())
 	{
 		bool _isPlayable = false;
 		if (isPlayer() ||
@@ -2316,7 +2317,7 @@ void CharacterBase::setSound(const string &file)
 
 void CharacterBase::setDSound(const string &file)
 {
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
+	if (nswos::options::isVoiceEnabled())
 	{
 		bool _isPlayable = false;
 		if (isPlayer() ||

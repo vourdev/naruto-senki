@@ -576,7 +576,7 @@ void GameLayer::playGameOpeningAnimation(float dt)
 	getHudLayer()->playGameOpeningAnimation();
 
 	setRand();
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice", true))
+	if (nswos::options::isVoiceEnabled())
 	{
 		auto path = random(2) == 0 ? "Audio/Menu/battle_start1.ogg" : "Audio/Menu/battle_start.ogg";
 		SimpleAudioEngine::sharedEngine()->playEffect(path);
@@ -1285,7 +1285,7 @@ void GameLayer::resumeFromPause()
 	{
 		SimpleAudioEngine::sharedEngine()->resumeBackgroundMusic();
 	}
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
+	if (nswos::options::isVoiceEnabled())
 	{
 		SimpleAudioEngine::sharedEngine()->resumeAllEffects();
 	}
@@ -1581,7 +1581,7 @@ void GameLayer::setOugis(CharacterBase *sender)
 			ougisName = HeroEnum::JiraiyaSage;
 		}
 
-		if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
+		if (nswos::options::isVoiceEnabled())
 		{
 			string ougisSfx = format("Audio/Ougis/{}_ougis.ogg", ougisName);
 			if (FileUtils::sharedFileUtils()->isFileExist(ougisSfx))

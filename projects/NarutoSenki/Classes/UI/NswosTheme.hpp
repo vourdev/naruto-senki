@@ -2,6 +2,7 @@
 #include "Defines.h"
 #include "UI/NswosAssets.h"
 #include "UI/NswosFrames.h"
+#include "UI/VoiceSetting.hpp"
 #include "Utils/CCActionExtensions.hpp"
 #include <unordered_map>
 
@@ -208,7 +209,7 @@ static inline const char *uiSfxPath(UiSfx cue)
 
 static inline void playUiSfx(UiSfx cue)
 {
-	if (!UserDefault::sharedUserDefault()->getBoolForKey("isVoice"))
+	if (!nswos::options::isVoiceEnabled())
 		return;
 	struct cc_timeval now;
 	CCTime::gettimeofdayCocos2d(&now, nullptr);

@@ -15,8 +15,11 @@ public:
 	{
 		unschedule(schedule_selector(NarutoHokage::onBaryonExpire));
 		GenericShinobi::setID(name, role, group);
-		if (name == HeroEnum::NarutoBaryon)
+		// Online clients only mirror the host: the host owns the timer and the death.
+		if (name == HeroEnum::NarutoBaryon && !isOnlineClientPuppet())
 		{
+			// Only hits taken during Baryon Mode can claim the exhaustion kill.
+			_slayer = nullptr;
 			scheduleOnce(schedule_selector(NarutoHokage::onBaryonExpire), kBaryonDuration);
 		}
 	}
@@ -76,12 +79,14 @@ public:
 		}
 
 		GenericShinobi::reborn(dt);
+		// The base form has a different unit height than Baryon.
+		updateHpBarPosition(0);
 	}
 
 private:
 	void onBaryonExpire(float /*dt*/)
 	{
-		if (getName() != HeroEnum::NarutoBaryon || _state == State::DEAD)
+		if (getName() != HeroEnum::NarutoBaryon || _state == State::DEAD || isOnlineClientPuppet())
 			return;
 		// Force lethal exhaustion at the end of Baryon Mode
 		unschedule(schedule_selector(CharacterBase::resumeAction));
@@ -89,11 +94,39 @@ private:
 		_isInvincible = false;
 		_isArmored = false;
 		_isSticking = false;
-		setHPValue(0, false);
 		if (isPlayer() && getGameLayer())
 		{
 			getGameLayer()->setHPLose(0.0f);
 		}
+
+		// Credit the last enemy that hit Naruto during Baryon Mode through the normal
+		// HP-bar death path (kill report, team score, rewards, online kill report).
+		// Otherwise it is an exhaustion death: dead() still records the death.
+		if (_hpBar && isKnownEnemy(_slayer))
+		{
+			setHPValue(0, true);
+			return;
+		}
+		setHPValue(0, false);
 		dead();
+	}
+
+	// _slayer may be a freed bullet/mon: compare pointers only, never dereference unknown ones.
+	bool isKnownEnemy(CharacterBase *slayer)
+	{
+		auto *gl = getGameLayer();
+		if (!slayer || !gl)
+			return false;
+		for (auto hero : gl->_CharacterArray)
+		{
+			if (hero == slayer)
+				return hero->getGroup() != getGroup();
+			for (auto mo : hero->getMonsterArray())
+			{
+				if (mo == slayer)
+					return hero->getGroup() != getGroup();
+			}
+		}
+		return false;
 	}
 };

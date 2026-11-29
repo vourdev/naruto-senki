@@ -113,6 +113,7 @@ public:
 			_baseCD1 = _sAttackCD1;
 			_baseCD2 = _sAttackCD2;
 			_baseCD3 = _sAttackCD3;
+			_baseCDGeared = isGearCD;
 
 			if (skillSPC1Array && skillSPC1Array->count() > 0)
 				setIdleAction(createAnimation(skillSPC1Array, 5, true, false));
@@ -130,7 +131,7 @@ public:
 				_sAttackType1 = _egType1;
 				_sAttackRangeX1 = _egRangeX1;
 				_sAttackRangeY1 = _egRangeY1;
-				_sAttackCD1 = _egCD1;
+				_sAttackCD1 = isGearCD ? gearReducedCD(_egCD1) : _egCD1;
 			}
 			if (_eightGatesSkill2Array && _eightGatesSkill2Array->count() > 0)
 			{
@@ -139,7 +140,7 @@ public:
 				_sAttackType2 = _egType2;
 				_sAttackRangeX2 = _egRangeX2;
 				_sAttackRangeY2 = _egRangeY2;
-				_sAttackCD2 = _egCD2;
+				_sAttackCD2 = isGearCD ? gearReducedCD(_egCD2) : _egCD2;
 			}
 			if (_eightGatesSkill3Array && _eightGatesSkill3Array->count() > 0)
 			{
@@ -148,7 +149,7 @@ public:
 				_sAttackType3 = _egType3;
 				_sAttackRangeX3 = _egRangeX3;
 				_sAttackRangeY3 = _egRangeY3;
-				_sAttackCD3 = _egCD3;
+				_sAttackCD3 = isGearCD ? gearReducedCD(_egCD3) : _egCD3;
 			}
 			else if (skillSPC4Array && skillSPC4Array->count() > 0)
 			{
@@ -336,6 +337,17 @@ private:
 		_sAttackCD1 = _baseCD1;
 		_sAttackCD2 = _baseCD2;
 		_sAttackCD3 = _baseCD3;
+		// Gear05 bought during 8 Gates only reduced the 8 Gates cooldowns: apply it to the kit too.
+		if (isGearCD && !_baseCDGeared)
+		{
+			_sAttackCD1 = gearReducedCD(_sAttackCD1);
+			_sAttackCD2 = gearReducedCD(_sAttackCD2);
+			_sAttackCD3 = gearReducedCD(_sAttackCD3);
+			_baseCD1 = _sAttackCD1;
+			_baseCD2 = _sAttackCD2;
+			_baseCD3 = _sAttackCD3;
+			_baseCDGeared = true;
+		}
 
 		setWalkSpeed(224);
 		_originSpeed = 224;
@@ -376,4 +388,5 @@ private:
 	string _baseSkillType1, _baseSkillType2, _baseSkillType3;
 	int _baseRangeX1 = 0, _baseRangeY1 = 0, _baseRangeX2 = 0, _baseRangeY2 = 0, _baseRangeX3 = 0, _baseRangeY3 = 0;
 	uint32_t _baseCD1 = 0, _baseCD2 = 0, _baseCD3 = 0;
+	bool _baseCDGeared = false;
 };

@@ -240,8 +240,7 @@ void GameModeLayer::showSelection(GameMode mode)
 void GameModeLayer::backToMenu(Ref *sender)
 {
 	nswos::playUiSfx(nswos::UiSfx::Cancel);
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM", true))
-		SimpleAudioEngine::sharedEngine()->playBackgroundMusic(LOBBY_MUSIC, true);
+	// StartMenu::onEnter starts the lobby music
 
 	auto menuScene = Scene::create();
 	auto menuLayer = StartMenu::create();
