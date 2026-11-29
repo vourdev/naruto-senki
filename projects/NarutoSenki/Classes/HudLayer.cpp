@@ -722,6 +722,12 @@ void HudLayer::initHeroInterface()
 
 	_isInitPlayerHud = true;
 
+	// default transform of every button = what the overlay creation formulas assume
+	for (ActionButton *btn : std::initializer_list<ActionButton *>{
+			 nAttackButton, skill1Button, skill2Button, skill3Button, skill4Button, skill5Button,
+			 item1Button, item2Button, item3Button, item4Button})
+		if (btn)
+			btn->captureOverlayBase();
 	applyCustomHudLayout();
 	syncSkillRings();
 	if (skill4Button)
@@ -1704,14 +1710,17 @@ void HudLayer::applyCustomHudLayout()
 	applyBtn(skill3Button, "sk3");
 	applyBtn(skill4Button, "sk4");
 	applyBtn(skill5Button, "sk5");
-	if (skill4Button)
-		skill4Button->syncOugisOverlays();
-	if (skill5Button)
-		skill5Button->syncOugisOverlays();
 	applyBtn(item1Button, "it1");
 	applyBtn(item2Button, "it2");
 	applyBtn(item3Button, "it3");
 	applyBtn(item4Button, "it4");
+	// cooldown marks, ougi lock/progress/blink and gear signs are HudLayer siblings of the
+	// buttons: move and rescale them with their buttons
+	for (ActionButton *btn : std::initializer_list<ActionButton *>{
+			 nAttackButton, skill1Button, skill2Button, skill3Button, skill4Button, skill5Button,
+			 item1Button, item2Button, item3Button, item4Button})
+		if (btn)
+			btn->syncOverlays();
 	syncSkillRings();
 }
 

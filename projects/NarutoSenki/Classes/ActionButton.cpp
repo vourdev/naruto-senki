@@ -337,6 +337,7 @@ void ActionButton::beganAnimation(bool isLock)
 		if (cdLabel)
 		{
 			cdLabel->removeFromParent();
+			cdLabel = nullptr;
 			unschedule(schedule_selector(ActionButton::updateCDLabel));
 		}
 		if (_abType != Item1)
@@ -354,6 +355,7 @@ void ActionButton::beganAnimation(bool isLock)
 #endif
 
 			_delegate->addChild(cdLabel, 200);
+			fitNewOverlay(cdLabel);
 		}
 		schedule(schedule_selector(ActionButton::updateCDLabel), 1.0f);
 
@@ -452,6 +454,7 @@ void ActionButton::setMarkSprite(const char *mark)
 	markSprite->setScale(DESKTOP_UI_MASK_SCALE);
 #endif
 	_delegate->addChild(markSprite, 500);
+	fitNewOverlay(markSprite);
 
 	if (_abType == GearBtn)
 	{
@@ -460,6 +463,7 @@ void ActionButton::setMarkSprite(const char *mark)
 			gearSign = Sprite::createWithSpriteFrameName("gearsign.png");
 			gearSign->setPosition(Vec2(getPositionX() + 17, getPositionY() + 17));
 			_delegate->addChild(gearSign, 500);
+			fitNewOverlay(gearSign);
 		}
 	}
 }
@@ -505,6 +509,8 @@ void ActionButton::setOugisMark()
 								 getPositionY() + getContentSize().height / 2));
 #endif
 	_delegate->addChild(lockLabel1, 501);
+	fitNewOverlay(ougismarkSprite);
+	fitNewOverlay(lockLabel1);
 }
 
 void ActionButton::setProgressMark()
@@ -528,6 +534,7 @@ void ActionButton::setProgressMark()
 	// 50,120,180
 
 	_delegate->addChild(clipper, -50);
+	fitNewOverlay(clipper);
 
 	proressblinkSprite = Sprite::createWithSpriteFrameName("icon_bg3.png");
 	proressblinkSprite->setPosition(getPosition());
@@ -561,6 +568,7 @@ void ActionButton::setProgressMark()
 	progressPointSprite->setScale(0.8f);
 #endif
 	_delegate->addChild(progressPointSprite, -25);
+	fitNewOverlay(progressPointSprite);
 
 	auto fd2 = FadeOut::create(0.5f);
 	proressblinkMask = Sprite::createWithSpriteFrameName("icon_bg6.png");
@@ -572,6 +580,7 @@ void ActionButton::setProgressMark()
 	proressblinkMask->runAction(RepeatForever::create(fd2));
 
 	_delegate->addChild(proressblinkMask, 200);
+	fitNewOverlay(proressblinkMask);
 
 	if (!auraSkillSprite)
 	{
@@ -878,6 +887,55 @@ void ActionButton::syncOugisOverlays()
 	const bool ready = _delegate && (_abType == OUGIS1 || _abType == OUGIS2) &&
 					   _delegate->getOugisEnable(_abType == OUGIS2) && !_isLock;
 	auraSkillSprite->setVisible(ready);
+}
+
+void ActionButton::fitNewOverlay(Node *node)
+{
+	if (_ovlBaseScale <= 0.0f)
+	{
+		_ovlBaseScale = getScale();
+		_ovlPos = getPosition();
+		_ovlScale = getScale();
+	}
+	if (!node || _ovlBaseScale <= 0.0f)
+		return;
+	const float k = getScale() / _ovlBaseScale;
+	if (k == 1.0f)
+		return;
+	node->setPosition(getPosition() + (node->getPosition() - getPosition()) * k);
+	node->setScale(node->getScale() * k);
+}
+
+void ActionButton::captureOverlayBase()
+{
+	if (_ovlBaseScale > 0.0f)
+		return;
+	_ovlBaseScale = getScale();
+	_ovlPos = getPosition();
+	_ovlScale = getScale();
+}
+
+void ActionButton::syncOverlays()
+{
+	if (_ovlScale <= 0.0f)
+	{
+		captureOverlayBase();
+		syncOugisOverlays();
+		return;
+	}
+	const float r = getScale() / _ovlScale;
+	Node *nodes[] = {markSprite, gearSign, ougismarkSprite, lockLabel1, cdLabel,
+					 clipper, progressPointSprite, proressblinkMask};
+	for (Node *n : nodes)
+	{
+		if (!n || !n->getParent())
+			continue;
+		n->setPosition(getPosition() + (n->getPosition() - _ovlPos) * r);
+		n->setScale(n->getScale() * r);
+	}
+	_ovlPos = getPosition();
+	_ovlScale = getScale();
+	syncOugisOverlays();
 }
 
 ActionButton *ActionButton::create(const string &szImage)
