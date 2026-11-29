@@ -1369,7 +1369,7 @@ static Sprite *createStreakBannerSprite(const char *nswosFrame, const char *lega
 
 Sprite *HudLayer::createSPCReport(uint32_t killNum, int num)
 {
-	const bool isVoice = UserDefault::sharedUserDefault()->getBoolForKey("isVoice", true);
+	const bool isVoice = nswos::options::isVoiceEnabled();
 
 	struct StreakTier
 	{

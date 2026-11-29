@@ -26,6 +26,7 @@ THE SOFTWARE.
 #ifndef __CCTEXTURE2D_H__
 #define __CCTEXTURE2D_H__
 
+#include <set>
 #include <string>
 #include "cocoa/CCObject.h"
 #include "cocoa/CCGeometry.h"
@@ -213,6 +214,8 @@ public:
     void applyDefaultTexParameters();
     /** Keep this texture GL_NEAREST whatever the default (tile maps: linear shows tile seams). */
     void setAlwaysAliased(bool alwaysAliased) { m_bAlwaysAliased = alwaysAliased; }
+    /** Re-applies the default filtering to every live texture (cached, labels, render textures). */
+    static void applyDefaultTexParametersToAll();
 
 
     /** Generates mipmap images for the texture.
@@ -307,6 +310,7 @@ private:
     /** shader program used by drawAtPoint and drawInRect */
     CC_PROPERTY(CCGLProgram*, m_pShaderProgram, ShaderProgram);
 private:
+    static std::set<CCTexture2D*>& liveTextures();
     bool m_bAlwaysAliased = false;
 };
 

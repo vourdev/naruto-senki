@@ -85,6 +85,54 @@ function SelectButton:create(image)
     return button
 end
 
+-- NSWOS: clicking a hero plays one of its intro voices (Audio/Intro/<Hero>/<Hero>1..4.ogg).
+-- Heroes whose NSWOS folder has another name also use that folder; the flat
+-- Audio/Intro/<Hero>.ogg / <Hero>2.ogg files cover the heroes added later.
+local INTRO_FOLDER_ALIAS = {
+    NarutoKuramaLink = 'BijuuNaruto',
+    NarutoRikudou = 'RikudoNaruto',
+    ImmortalSasuke = 'Sasuke',
+    MadaraUchiha = 'Madara',
+    MinatoHokage = 'Minato',
+}
+
+local introCache = {}
+
+local function introVoices(charName)
+    local cached = introCache[charName]
+    if cached then return cached end
+
+    local candidates = {}
+    local function add(path)
+        if tools.fileExists(path) then candidates[#candidates + 1] = path end
+    end
+    for _, folder in ipairs({charName, INTRO_FOLDER_ALIAS[charName]}) do
+        for idx = 1, 4 do
+            add(string.format('Audio/Intro/%s/%s%d.ogg', folder, folder, idx))
+        end
+    end
+    add(string.format('Audio/Intro/%s.ogg', charName))
+    add(string.format('Audio/Intro/%s2.ogg', charName))
+
+    introCache[charName] = candidates
+    return candidates
+end
+
+local introToken = 0
+
+local function playIntroVoice(selectLayer, charName)
+    introToken = introToken + 1
+    if not save.isVoice() then return end
+    local voices = introVoices(charName)
+    if #voices == 0 then return end
+    local path = voices[math.random(#voices)]
+    local token = introToken
+    -- NSWOS starts the voice 0.2 s after the click sound; a newer click cancels it
+    selectLayer:performWithDelay(function()
+        if token == introToken and save.isVoice() then audio.playSound(path) end
+    end, 0.20)
+end
+
 function SelectButton:click()
     if self._btnType ~= SelectButton.Type.Menu then
         log(string.format('[SelectButton] skill click: btnType=%s', tostring(self._btnType)))
@@ -117,8 +165,10 @@ function SelectButton:click()
         if self._clickTime == 0 then
             log('Click character ' .. self._charName)
             nswos.playUiSfx('click')
+            playIntroVoice(self._selectLayer, self._charName)
         elseif self._clickTime == 1 then
             log('Selected character ' .. self._charName)
+            introToken = introToken + 1
 
             nswos.playUiSfx('confirm_seal')
             self._isAviable = false

@@ -53,7 +53,7 @@ bool GameOver::init(RenderTexture *snapshoot)
 
 void GameOver::listResult()
 {
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isVoice", true))
+	if (nswos::options::isVoiceEnabled())
 	{
 		if (getGameLayer()->_isHardCoreGame)
 			SimpleAudioEngine::sharedEngine()->playEffect("Audio/Menu/battle_over1.ogg");

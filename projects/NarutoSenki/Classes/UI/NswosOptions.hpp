@@ -1,13 +1,13 @@
 #pragma once
 #include "Defines.h"
 #include "UI/NswosTheme.hpp"
+#include "UI/VoiceSetting.hpp"
 #include <functional>
 #include <vector>
 
 namespace nswos::options
 {
 static constexpr const char *kMusicKey = "isBGM";
-static constexpr const char *kVoiceKey = "isVoice";
 static constexpr const char *kAntiAliasKey = "isAntiAlias";
 static constexpr const char *kEnemyGuardianKey = "isEnemyGuardian";
 static constexpr const char *kTeamGuardianKey = "isTeamGuardian";
@@ -41,7 +41,6 @@ inline void ensureDefaults()
 }
 
 inline bool isBgmEnabled() { return UserDefault::sharedUserDefault()->getBoolForKey(kMusicKey, true); }
-inline bool isVoiceEnabled() { return UserDefault::sharedUserDefault()->getBoolForKey(kVoiceKey, true); }
 inline bool isAntiAliasEnabled() { return UserDefault::sharedUserDefault()->getBoolForKey(kAntiAliasKey, true); }
 inline bool isEnemyGuardianEnabled() { return UserDefault::sharedUserDefault()->getBoolForKey(kEnemyGuardianKey, true); }
 inline bool isTeamGuardianEnabled() { return UserDefault::sharedUserDefault()->getBoolForKey(kTeamGuardianKey, false); }
@@ -53,7 +52,7 @@ inline int getFpsCap()
 inline void applyAntiAliasSetting()
 {
 	Texture2D::setDefaultAntiAlias(isAntiAliasEnabled());
-	TextureCache::sharedTextureCache()->applyDefaultTexParameters();
+	Texture2D::applyDefaultTexParametersToAll();
 }
 
 inline void applyFpsSetting()

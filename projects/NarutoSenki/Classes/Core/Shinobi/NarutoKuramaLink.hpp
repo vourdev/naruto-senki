@@ -27,6 +27,9 @@ public:
 		_triggeredRikudouHold = false;
 		CC_SAFE_RELEASE_NULL(_rikudouHoldAction);
 		GenericShinobi::setID(name, role, group);
+		// setID just loaded the form's XML nAttack; transforms restore the carried value afterwards.
+		if (name == HeroEnum::NarutoKuramaLink || _chainBaseNAttack == 0)
+			_chainBaseNAttack = getNAttackValue();
 	}
 
 	void dead() override
@@ -191,14 +194,24 @@ private:
 			getGameLayer()->setSkillFinish(false);
 		stopAllActions();
 		_state = State::NATTACK;
-		_attackValue = _sAttackValue6;
+		_attackValue = holdSlashValue();
 		_attackType = _sAttackType6;
 		_attackRangeX = _sAttackRangeX6;
 		_attackRangeY = _sAttackRangeY6;
 		runAction(_rikudouHoldAction);
 	}
 
+	// The hold slash gets the same flat bonuses as a basic hit (level, Gear04/Gear10, mode buffs):
+	// everything the basic attack gained over the chain's base nAttack from the XML.
+	uint32_t holdSlashValue()
+	{
+		const uint32_t nAttack = getNAttackValue();
+		const uint32_t bonus = nAttack > _chainBaseNAttack ? nAttack - _chainBaseNAttack : 0;
+		return _sAttackValue6 + bonus;
+	}
+
 	bool _gudodamaArmed = false;
+	uint32_t _chainBaseNAttack = 0;
 	FiniteTimeAction *_rikudouHoldAction = nullptr;
 	float _nAttackHoldTime = 0.0f;
 	bool _inRikudouHold = false;

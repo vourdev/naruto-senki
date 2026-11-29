@@ -49,7 +49,7 @@ constexpr int kOptionsZ = 100;
 
 void playEffect(const char *file)
 {
-	if (!UserDefault::sharedUserDefault()->getBoolForKey("isVoice", true))
+	if (!nswos::options::isVoiceEnabled())
 		return;
 	SimpleAudioEngine::sharedEngine()->stopAllEffects();
 	SimpleAudioEngine::sharedEngine()->playEffect(file);
