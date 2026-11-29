@@ -39,6 +39,7 @@ public:
 	uint8_t addPlayer(const std::string &name, bool isHost);
 	void removePlayer(uint8_t id);
 	bool setMode(uint8_t mode, uint8_t mapId);
+	static uint8_t autoMode(size_t players);
 	void setSlotConnected(uint8_t id, bool connected);
 	void updateSlotName(uint8_t id, const std::string &name);
 	static bool modeAllowed(uint8_t mode, size_t players);

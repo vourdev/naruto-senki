@@ -49,17 +49,32 @@ void Lobby::removePlayer(uint8_t id)
 	}
 }
 
+// The mode is chosen automatically from the player count (autoMode); the host only picks
+// the stage. `mode` is kept for protocol compatibility and ignored.
 bool Lobby::setMode(uint8_t mode, uint8_t mapId)
 {
-	if (!modeAllowed(mode, _state.slots.size()) || mapId > kMaxMapId)
+	(void)mode;
+	if (mapId > kMaxMapId)
 		return false;
-	if (_state.mode != mode || _state.mapId != mapId)
+	if (_state.mapId != mapId)
 	{
-		_state.mode = mode;
 		_state.mapId = mapId;
 		touch();
 	}
 	return true;
+}
+
+uint8_t Lobby::autoMode(size_t players)
+{
+	if (players <= 2)
+		return ModeOneVsOne;
+	if (players <= 4)
+		return ModeDeathmatch; // 2 VS 2
+	if (players <= 6)
+		return ModeClassic;
+	if (players <= 8)
+		return ModeFourVsFour;
+	return ModeFiveVsFive;
 }
 
 void Lobby::setSlotConnected(uint8_t id, bool connected)
@@ -95,19 +110,8 @@ void Lobby::updateSlotName(uint8_t id, const std::string &name)
 
 void Lobby::onPlayerCountChanged()
 {
-	if (modeAllowed(_state.mode, _state.slots.size()))
-		return;
-	static constexpr uint8_t kAscendingModes[] = {
-		ModeOneVsOne, ModeDeathmatch, ModeClassic, ModeFourVsFour, ModeFiveVsFive,
-	};
-	for (uint8_t candidate : kAscendingModes)
-	{
-		if (modeAllowed(candidate, _state.slots.size()))
-		{
-			_state.mode = candidate;
-			return;
-		}
-	}
-	_state.mode = ModeFiveVsFive;
+	// 2 -> 1v1, 3-4 -> 2v2, 5-6 -> 3v3, 7-8 -> 4v4, 9-10 -> 5v5 (up and down); empty slots
+	// are filled with COM when the match starts
+	_state.mode = autoMode(_state.slots.size());
 }
 } // namespace online
