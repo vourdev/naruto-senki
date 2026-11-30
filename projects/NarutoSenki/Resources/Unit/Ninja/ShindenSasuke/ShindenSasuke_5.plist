@@ -59,7 +59,7 @@
 		<key>ShindenSasuke_Skill01_023</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1604,821},{303,235}}</string>
+			<string>{{1603,821},{303,235}}</string>
 			<key>offset</key>
 			<string>{26,-216.5}</string>
 			<key>rotated</key>
@@ -488,7 +488,7 @@
 		<key>ShindenSusanoo_Attack_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1354,598},{248,297}}</string>
+			<string>{{1353,598},{248,297}}</string>
 			<key>offset</key>
 			<string>{20,-21.5}</string>
 			<key>rotated</key>
@@ -540,13 +540,13 @@
 		<key>ShindenSusanoo_Attack_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{759,369},{313,278}}</string>
+			<string>{{759,369},{312,278}}</string>
 			<key>offset</key>
-			<string>{7.5,-30}</string>
+			<string>{7,-30}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{19,61},{313,278}}</string>
+			<string>{{19,61},{312,278}}</string>
 			<key>sourceSize</key>
 			<string>{336,340}</string>
 		</dict>
@@ -670,7 +670,7 @@
 		<key>ShindenSusanoo_Transform_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1074,580},{278,296}}</string>
+			<string>{{1073,580},{278,296}}</string>
 			<key>offset</key>
 			<string>{9,0}</string>
 			<key>rotated</key>
