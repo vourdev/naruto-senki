@@ -1,6 +1,8 @@
 #pragma once
 #include "Hero.hpp"
 
+/** Akamaru — Kiba's summon (Kiba skill01 setClone). Kit from the V5 "Kiba War" package
+ *  (Unit/Kuchiyose/Akamaru): skill01 Tsuga charge, used by Kiba skill02 (setMonAttack 1). */
 class Akamaru : public Hero
 {
 	void perform() override
@@ -99,6 +101,11 @@ class Akamaru : public Hero
 
 	void changeAction() override
 	{
+		// The V5 "Kiba War" Akamaru has no beast-mode actions (skill10-12); only an XML that ships
+		// them may swap the idle / walk / nAttack animations.
+		if (!skillSPC1Array || !skillSPC2Array || !skillSPC3Array)
+			return;
+
 		_powerUPBuffValue = 360;
 		setNAttackValue(getNAttackValue() + _powerUPBuffValue);
 		setIdleAction(createAnimation(skillSPC1Array, 5, true, false));

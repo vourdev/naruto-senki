@@ -2258,4 +2258,7 @@
 	<path src="Shisui">Audio\Shisui\sharinggan1.ogg</path>
 	<path src="Hinata">Audio\Hinata\EffectSkill4_1.ogg</path>
 	<path src="Hinata">Audio\Hinata\EffectSkill4_2.ogg</path>
+	<path src="Kiba">Audio\Kiba\SFX_Skill04_01.ogg</path>
+	<path src="Kiba">Audio\Kiba\Kiba_Walk.ogg</path>
+	<path src="Kiba">Audio\Kiba\Akamaru_skill1.ogg</path>
 </file>

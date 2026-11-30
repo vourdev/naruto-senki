@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <unit>
-
 	<action name="Idle">
 		<data>
 			<p type="attackType">Kiba</p>
@@ -17,7 +16,6 @@
 			<f>Kiba_Idle_003</f>
 		</frame>
 	</action>
-
 	<action name="Walk">
 		<frame>
 			<f>Kiba_Walk_01</f>
@@ -27,7 +25,6 @@
 			<f>Kiba_Walk_05</f>
 		</frame>
 	</action>
-
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
@@ -36,13 +33,11 @@
 			<e type="setSound">Audio/Kiba/Kiba_hurt.ogg</e>
 		</frame>
 	</action>
-
 	<action name="AirHurt">
 		<frame>
 			<f>Kiba_AirHurt_001</f>
 		</frame>
 	</action>
-
 	<action name="KnockDown">
 		<frame>
 			<f>Kiba_KnockDown_001</f>
@@ -55,7 +50,6 @@
 			<f>Kiba_KnockDown_006</f>
 		</frame>
 	</action>
-
 	<action name="Float">
 		<frame>
 			<f>Kiba_Float_001</f>
@@ -65,7 +59,6 @@
 			<f>Kiba_Float_003</f>
 		</frame>
 	</action>
-
 	<action name="Dead">
 		<frame>
 			<f>Kiba_KnockDown_001</f>
@@ -74,7 +67,6 @@
 			<e type="setSound">Audio/Kiba/Kiba_dead.ogg</e>
 		</frame>
 	</action>
-
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
@@ -92,7 +84,6 @@
 			<e type="setDelay">10</e>
 		</frame>
 	</action>
-
 	<action name="skill01">
 		<data>
 			<p type="attackType">cBuff</p>
@@ -107,7 +98,6 @@
 			<e type="setSkillEffect">smk</e>
 			<e type="setClone">0</e>
 			<e type="setBuff">17</e>
-
 		</frame>
 	</action>
 	<action name="skill02">
@@ -122,7 +112,6 @@
 		<frame>
 			<e type="setSound">Audio/Kiba/Kiba_skill2.ogg</e>
 			<e type="setMonAttack">1</e>
-
 		</frame>
 	</action>
 	<action name="skill03">
@@ -142,63 +131,78 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">360</p>
+			<p type="attackValue">275</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
 			<p type="combatPoint">3240</p>
 		</data>
 		<frame>
+			<e type="setCommand">setInvincible</e>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<f>Kiba_Skill04_001</f>
-			<f>Kiba_Skill04_002</f>
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setTransport</e>
-			<f>Kiba_Skill04_003</f>
-			<f>Kiba_Skill04_004</f>
+			<f>Kiba_Skill04_001</f>
+			<f>Kiba_Skill04_002</f>
 			<e type="setSound">Audio/Kiba/Kiba_skill4_1.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kiba_Skill04_005</f>
-			<f>Kiba_Skill04_006</f>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setSound">Audio/Effect/blade_damage2.ogg</e>
-			<f>Kiba_Skill04_007</f>
+			<f>Kiba_Skill04_003</f>
+			<e type="setSound">Audio/Kiba/SFX_Skill04_01.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>Kiba_Skill04_004</f>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setSound">Audio/Effect/blade_damage2.ogg</e>
 			<f>Kiba_Skill04_005</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>Kiba_Skill04_006</f>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setSound">Audio/Effect/blade_damage2.ogg</e>
 			<f>Kiba_Skill04_007</f>
+			<f>Kiba_Skill04_008</f>
 			<f>Kiba_Skill04_009</f>
-			<e type="setSound">Audio/Kiba/Kiba_skill4_2.ogg</e>
-			<e type="setJump">true</e>
-			<e type="setAttackBox">f_hit</e>
 			<f>Kiba_Skill04_010</f>
-			<f>Kiba_Skill04_011</f>
+			<e type="setSound">Audio/Kiba/SFX_Skill04_01.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
-			<e type="setSound">Audio/Effect/blade_damage2.ogg</e>
-			<f>Kiba_Skill04_012</f>
-			<f>Kiba_Skill04_013</f>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setSound">Audio/Effect/blade_damage2.ogg</e>
-			<f>Kiba_Skill04_010</f>
 			<f>Kiba_Skill04_011</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setSound">Audio/Effect/blade_damage2.ogg</e>
-			<f>Kiba_Skill04_012</f>
-			<f>Kiba_Skill04_013</f>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setSound">Audio/Effect/blade_damage2.ogg</e>
+			<f>Kiba_Skill04_012</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Kiba_Skill04_013</f>
 			<f>Kiba_Skill04_014</f>
 			<f>Kiba_Skill04_015</f>
+			<f>Kiba_Skill04_016</f>
+			<f>Kiba_Skill04_017</f>
+			<f>Kiba_Skill04_018</f>
+			<f>Kiba_Skill04_019</f>
+			<e type="setSound">Audio/Kiba/Kiba_skill4_2.ogg</e>
+			<f>Kiba_Skill04_020</f>
+			<f>Kiba_Skill04_021</f>
+			<f>Kiba_Skill04_022</f>
+			<f>Kiba_Skill04_023</f>
+			<f>Kiba_Skill04_024</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Kiba_Skill04_025</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kiba_Skill04_026</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kiba_Skill04_027</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Kiba_Skill04_028</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Kiba_Skill04_029</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Kiba_Skill04_030</f>
+			<f>Kiba_Skill04_031</f>
+			<f>Kiba_Skill04_032</f>
+			<f>Kiba_Skill04_033</f>
+			<f>Kiba_Skill04_034</f>
+			<f>Kiba_Skill04_035</f>
+			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">900</p>
+			<p type="attackValue">782</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
@@ -258,15 +262,14 @@
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
-
 	<action name="skill06">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill07">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill08">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill09">
 		<data>
@@ -319,12 +322,13 @@
 		<frame>
 			<f>Kiba_Run_01</f>
 			<f>Kiba_Run_02</f>
+			<e type="setSound">Audio/Kiba/Kiba_Walk.ogg</e>
 			<f>Kiba_Run_03</f>
 			<f>Kiba_Run_04</f>
 			<f>Kiba_Run_05</f>
+			<e type="setSound">Audio/Kiba/Kiba_Walk.ogg</e>
 			<f>Kiba_Run_06</f>
 		</frame>
-
 	</action>
 	<action name="skill12">
 		<data>

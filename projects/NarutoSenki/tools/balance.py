@@ -52,6 +52,7 @@ HEROES = {
     # V5 kit replacements (Isshiki is listed above)
     "Shisui": "one_form",
     "Hinata": "one_form",
+    "Kiba": "one_form",
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "Jiraiya": "two_form_base", "SageJiraiya": "two_form_final",
@@ -81,7 +82,7 @@ NOT_ON_CURVE = frozenset([
     "Ao", "Aoba", "Ashura", "Asuma", "Cee", "Chiyo", "Choji", "Chojuro", "Dankato", "Danzo",
     "DanzoAwakened", "Darui", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
     "Hidan", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Izuna",
-    "Jirobo", "Jugo", "Juzo", "Kaguya", "Kankuro", "Karin", "Kiba",
+    "Jirobo", "Jugo", "Juzo", "Kaguya", "Kankuro", "Karin",
     "Kidomaru", "Kimimaro", "Kisame", "Konan", "Kushimaru", "Lee", "Menma", "Mifune",
     "MinatoHokage", "Mizuki", "Motoi", "Nagato", "Naruto", "Neji", "Omoi", "Orochimaru",
     "Pain", "Raido", "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
