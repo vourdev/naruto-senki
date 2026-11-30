@@ -1,6 +1,16 @@
 #pragma once
 #include "Hero.hpp"
 
+/**
+ * Hinata — Fourth Great Ninja War kit (package "Hinata War", imported 2026-11-30 with
+ * ./narsen import --replace). Same kit shape as the stock Hinata, so the stock AI is kept
+ * (skill01 Byakugan first, skill02/03 while the Byakugan buff is up).
+ *
+ * Kit (Resources/Unit/Ninja/Hinata/Hinata.xml):
+ *   skill01 Byakugan (hsBuff 200, reveals hidden enemies); skill02 Hakkesho Kaiten dome;
+ *   skill03 Hakke Kusho vacuum palm; skill04 ougi 1 Juho palm barrage; skill05 ougi 2 Twin Lion
+ *   Fists (setOugis). HinataWar (unit, not selectable) still maps to this class.
+ */
 class Hinata : public Hero
 {
 	void perform() override
