@@ -4391,7 +4391,9 @@ void CharacterBase::attack(ABType type)
 
 static void emitOnlineActionCast(CharacterBase *unit, ABType type)
 {
-	if (!unit || !unit->isPlayerOrCom() || !unit->isOnlineBattleHost())
+	// guardians are COM; clones, puppets and summons carry their casts in UnitSnap
+	if (!unit || !(unit->isPlayerOrCom() || unit->isClone() || unit->isKugutsu() || unit->isSummon()) ||
+		!unit->isOnlineBattleHost())
 		return;
 	if (auto *gl = getGameLayer())
 		gl->notifyOnlineActionCast(unit, type);
