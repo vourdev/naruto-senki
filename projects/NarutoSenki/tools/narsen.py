@@ -7,6 +7,7 @@ texture pack/shard tooling, and build automation for Naruto Senki.
 import sys
 import os
 import shutil
+import hashlib
 import argparse
 import plistlib
 import subprocess
@@ -20,6 +21,7 @@ LUA_DIR = PROJECT_ROOT / "lua"
 ASSETS_DIR = PROJECT_ROOT / "proj.android-studio" / "app" / "assets"
 STUDIO_DIR = PROJECT_ROOT / "proj.android-studio"
 APK_DIR = STUDIO_DIR / "app" / "build" / "outputs" / "apk"
+TOOLS_DIR = PROJECT_ROOT / "tools"
 
 IGNORE_EXTENSIONS = {".ds_store", ".tmp", ".bak", ".swp"}
 IGNORE_NAMES = {".ds_store", "thumbs.db", ".git", ".gitignore"}
@@ -156,8 +158,13 @@ def cmd_build(args) -> int:
         return 1
     apk = max(apk_files, key=lambda p: p.stat().st_mtime)
     size_mb = apk.stat().st_size / (1024 * 1024)
+    digest = hashlib.sha256()
+    with apk.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            digest.update(chunk)
     print(f"[NARSEN] Build successful: {apk.name} ({size_mb:.2f} MB)")
     print(f"[NARSEN] Path: {apk}")
+    print(f"[NARSEN] SHA-256: {digest.hexdigest()}")
     return 0
 
 
@@ -404,6 +411,23 @@ def cmd_make_hero_ui(args) -> int:
     return res.returncode
 
 
+def cmd_optimize_assets(args) -> int:
+    """Run the PNG/OGG/WAV resource optimizer with its quality guards."""
+    script = TOOLS_DIR / "optimize_assets.py"
+    if not script.exists():
+        print(f"[NARSEN_ERR] Optimizer not found: {script}")
+        return 1
+    cmd = [sys.executable, str(script)]
+    if getattr(args, "dry_run", False):
+        cmd.append("--dry-run")
+    if getattr(args, "only", None):
+        cmd += ["--only", args.only]
+    if getattr(args, "jobs", 0):
+        cmd += ["--jobs", str(args.jobs)]
+    print("[NARSEN] Optimizing resources...")
+    return subprocess.call(cmd)
+
+
 def cmd_import(args) -> int:
     """Transactional character import (see import_lib.py / AGENTS.md §9)."""
     import import_lib
@@ -444,6 +468,15 @@ def main():
 
     # clean
     subparsers.add_parser("clean", help="Clean build outputs and temporary files")
+
+    # optimize-assets
+    optimize_parser = subparsers.add_parser(
+        "optimize-assets",
+        help="Optimize PNG/OGG/WAV resources with quality guards",
+    )
+    optimize_parser.add_argument("--dry-run", action="store_true", help="Report savings without writing files")
+    optimize_parser.add_argument("--only", choices=["png", "ogg", "wav"], default=None, help="Limit to one asset type")
+    optimize_parser.add_argument("--jobs", type=int, default=0, help="Parallel workers (default: CPU count)")
 
     # pack-sprites
     pack_parser = subparsers.add_parser("pack-sprites", help="Shard or repack oversized sprite sheets")
@@ -508,6 +541,7 @@ def main():
         "install": cmd_install,
         "test": cmd_test,
         "clean": cmd_clean,
+        "optimize-assets": cmd_optimize_assets,
         "pack-sprites": cmd_pack_sprites,
         "extract-sprites": cmd_extract_sprites,
         "make-hero-ui": cmd_make_hero_ui,
