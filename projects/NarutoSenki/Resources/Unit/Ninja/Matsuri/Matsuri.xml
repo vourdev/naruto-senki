@@ -221,7 +221,7 @@
 			<p type="cd">25</p>
 		</data>
 		<frame>
-			<e type="setBuff">300</e>
+			<e type="setBuff">50</e>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<e type="setMon">MatsuriAkar2</e>
 			<e type="setSound">Audio/Matsuri/S3.ogg</e>
@@ -233,7 +233,7 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">305</p>
+			<p type="attackValue">275</p>
 			<p type="attackRangeX">60</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
