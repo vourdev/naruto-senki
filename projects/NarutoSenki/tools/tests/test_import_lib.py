@@ -323,6 +323,38 @@ class PackQuirksTest(unittest.TestCase):
         self.assertFalse(I.media_group_dir("Kakashi", "Intro"))
         self.assertFalse(I.media_group_dir("Introduction", "Intro"))
 
+    def test_sound_folder_counts_as_audio_root(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            pkg = tmp / "pkg"
+            (pkg / "Hero").mkdir(parents=True)
+            (pkg / "Hero" / "Hero.xml").write_text("<unit/>")
+            (pkg / "Sound" / "Pain").mkdir(parents=True)
+            clip = pkg / "Sound" / "Pain" / "SFX_Skill01_01.ogg"
+            clip.write_bytes(b"OggS" + b"\x00" * 64)
+            imp = I.Importer(pkg, [I.UnitSpec(pkg / "Hero" / "Hero.xml", "Hero")], res=tmp / "res")
+            self.assertEqual(imp._find_pack_audio("Audio/Pain/SFX_Skill01_01.ogg"), clip)
+            self.assertEqual(imp._find_pack_audio("Audio/pain/sfx_skill01_01"), clip)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_intro_ougi_clip_names_ignore_case(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            pkg = tmp / "pkg"
+            (pkg / "Kisame").mkdir(parents=True)
+            (pkg / "Kisame" / "Kisame.xml").write_text("<unit/>")
+            media = pkg / "Audio" / "Intro & Ougis"
+            media.mkdir(parents=True)
+            for n in ("Kisame.ogg", "Kisame_Ougis.ogg"):
+                (media / n).write_bytes(b"OggS" + b"\x00" * 64)
+            imp = I.Importer(pkg, [I.UnitSpec(pkg / "Kisame" / "Kisame.xml", "Nagato")], res=tmp / "res")
+            self.assertEqual(imp.media_clip("Intro", "Kisame.ogg"), media / "Kisame.ogg")
+            self.assertEqual(imp.media_clip("Ougis", "Kisame_ougis.ogg"), media / "Kisame_Ougis.ogg")
+            self.assertIsNone(imp.media_clip("Ougis", "Kiba_ougis.ogg"))
+        finally:
+            shutil.rmtree(tmp)
+
     def test_stock_sound_alias(self):
         import xml.etree.ElementTree as ET
         tmp = Path(tempfile.mkdtemp())

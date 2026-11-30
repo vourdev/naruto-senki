@@ -50,6 +50,8 @@ JUNK_FRAMES = re.compile(r"(?i)^(watermark|zanuars)")
 EVENT_TYPOS = {"setDekay": "setDelay"}
 # stock sounds that mod packs reference under another name (path in the source project -> ours)
 SOUND_ALIASES = {"Audio/Effect/ougis_effect.ogg": "Audio/Effect/ougis.ogg"}
+# package folders that hold the clips XMLs reference as Audio/<Folder>/<clip>
+AUDIO_ROOT_DIRS = {"audio", "sound", "sounds"}
 
 
 def media_group_dir(folder: str, group: str) -> bool:
@@ -574,16 +576,23 @@ class Importer:
 
             # intro / ougi clips named after the source slot (either in Intro/Ougis subdirs or pack root)
             for group, pattern in (("Intro", "{}.ogg"), ("Ougis", "{}_ougis.ogg")):
-                cands = [c for c in self.src.rglob(pattern.format(u.stem).replace(".ogg", ".*"))
-                         if c.suffix.lower() in AUDIO_EXT
-                         and (media_group_dir(c.parent.name, group) or c.parent == self.src)]
-                cands.sort(key=lambda c: 0 if media_group_dir(c.parent.name, group) else 1)
-                if cands:
+                clip = self.media_clip(group, pattern.format(u.stem))
+                if clip is not None:
                     dst = self.res / "Audio" / group / pattern.format(u.name)
                     tx.touch(dst)
-                    to_ogg(cands[0], dst)
+                    to_ogg(clip, dst)
                     list_entries.append((group, f"Audio/{group}/{dst.name}"))
         self._register_audio(tx, list_entries)
+
+    def media_clip(self, group: str, name: str) -> Path | None:
+        """Intro/Ougis clip `name` (any audio extension, any case: packs write Kisame_Ougis.ogg) in an
+        Intro/Ougis folder, else at the package root."""
+        want = Path(name).stem.lower()
+        cands = [c for c in self.src.rglob("*")
+                 if c.is_file() and c.suffix.lower() in AUDIO_EXT and c.stem.lower() == want
+                 and (media_group_dir(c.parent.name, group) or c.parent == self.src)]
+        cands.sort(key=lambda c: (0 if media_group_dir(c.parent.name, group) else 1, str(c)))
+        return cands[0] if cands else None
 
     # -- slots / grafts / stats
     def _graft(self, hero: str, slot: str) -> dict:
@@ -859,8 +868,11 @@ class Importer:
                     except ValueError:
                         continue
                     parts = r.parts
-                    if "Audio" in parts:
-                        r = Path(*parts[parts.index("Audio"):])
+                    # packs ship their clips under Audio/ or Sound/ (XML refs always say Audio/...)
+                    root_i = next((i for i, part in enumerate(parts[:-1])
+                                   if part.lower() in AUDIO_ROOT_DIRS), None)
+                    if root_i is not None:
+                        r = Path("Audio", *parts[root_i + 1:])
                     else:
                         a = Path("Audio") / r
                         idx.setdefault(str(a).lower(), p)
