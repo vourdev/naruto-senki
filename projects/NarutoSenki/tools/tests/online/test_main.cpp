@@ -13,6 +13,7 @@
 #include "Online/Net/UdpSocket.h"
 #include "Online/Battle/RemoteController.h"
 #include "Online/Battle/SnapshotAssembler.h"
+#include "Online/Battle/UnitMirror.h"
 
 #include <memory>
 #include <random>
@@ -846,9 +847,11 @@ static BattleSnapshot worstCaseSnapshot(size_t flogCount, size_t unitCount)
 		UnitSnap u;
 		u.unitId = uint16_t(50000 + i);
 		u.ownerSlot = uint8_t(i % 10);
-		u.kind = uint8_t(i % 3);
+		u.kind = uint8_t(i % 4);
 		u.group = uint8_t(i & 1);
-		u.nameHash = nameHash16("Kurama" + std::to_string(i));
+		u.name = "ThirdKazekagePuppetX" + std::to_string(i); // longer than any unit XML name
+		u.action = 8;
+		u.actionSeq = 255;
 		u.x = 3100.0f;
 		u.y = -400.0f;
 		u.hp = u.maxHp = 0x0FFFFFFFu;
@@ -861,8 +864,9 @@ static BattleSnapshot worstCaseSnapshot(size_t flogCount, size_t unitCount)
 
 TEST(snapshot_worst_case_splits_under_mtu_and_reassembles)
 {
-	// 10 heroes, 16 towers, two full waves per side alive on both lanes, clones/summons/guardians
-	const BattleSnapshot full = worstCaseSnapshot(120, 24);
+	// 10 heroes, 16 towers, two full waves per side alive on both lanes, 40 clones/summons/
+	// puppets/guardians with their names and actions
+	const BattleSnapshot full = worstCaseSnapshot(120, 40);
 	bool truncated = true;
 	const auto packets = HostSession::buildSnapshotPackets(full, &truncated);
 	CHECK(!truncated);
@@ -892,10 +896,10 @@ TEST(snapshot_worst_case_splits_under_mtu_and_reassembles)
 	CHECK_EQ(heroes, 10u);
 	CHECK_EQ(towers, 16u);
 	CHECK_EQ(flogs, 120u);
-	CHECK_EQ(units, 24u);
+	CHECK_EQ(units, 40u);
 	CHECK_EQ(completes, 1u);
 	CHECK_EQ(frame.flogIds.size(), 120u);
-	CHECK_EQ(frame.unitIds.size(), 24u);
+	CHECK_EQ(frame.unitIds.size(), 40u);
 
 	// an encoder must refuse an unsplit oversize snapshot instead of truncating it on the wire
 	ByteWriter w;
@@ -1178,7 +1182,9 @@ TEST(kicked_and_unit_snap_roundtrip)
 	u.ownerSlot = 3;
 	u.kind = uint8_t(UnitKind::Summon);
 	u.group = 1;
-	u.nameHash = nameHash16("Kurama");
+	u.name = "Kurama";
+	u.action = 7;
+	u.actionSeq = 200;
 	u.x = -12.0f;
 	u.y = 96.0f;
 	u.hp = 4000;
@@ -1191,10 +1197,110 @@ TEST(kicked_and_unit_snap_roundtrip)
 	CHECK_EQ(u2.ownerSlot, 3);
 	CHECK_EQ(u2.kind, uint8_t(UnitKind::Summon));
 	CHECK_EQ(u2.group, 1);
-	CHECK_EQ(u2.nameHash, nameHash16("Kurama"));
+	CHECK_EQ(u2.name, std::string("Kurama"));
 	CHECK(u2.flipX);
 	CHECK_EQ(u2.hp, 4000u);
-	CHECK(nameHash16("Kurama") != nameHash16("Kurame"));
+	CHECK_EQ(u2.action, 7);
+	CHECK_EQ(u2.actionSeq, 200);
+	u.kind = uint8_t(UnitKind::Kugutsu);
+	CHECK(fromBytes(toBytes(u), u2));
+	CHECK_EQ(u2.kind, uint8_t(UnitKind::Kugutsu));
+}
+
+static UnitSnap unitSnap(uint16_t id, const std::string &name, uint8_t owner, UnitKind kind, float x, uint8_t seq)
+{
+	UnitSnap u;
+	u.unitId = id;
+	u.name = name;
+	u.ownerSlot = owner;
+	u.kind = uint8_t(kind);
+	u.group = 0;
+	u.x = x;
+	u.y = 64.0f;
+	u.action = 4; // SKILL1
+	u.actionSeq = seq;
+	return u;
+}
+
+TEST(unit_mirror_spawns_host_units_the_joiner_lacks)
+{
+	UnitMirror m;
+	std::vector<UnitMirror::Local> locals;
+	const std::vector<UnitSnap> snaps = {unitSnap(7, "Kurama", 2, UnitKind::Summon, 900.0f, 0)};
+	// the puppet's own skill may still create it: wait kSpawnAfterSnaps snapshots first
+	for (int i = 0; i < UnitMirror::kSpawnAfterSnaps; ++i)
+	{
+		const auto steps = m.plan(snaps, locals);
+		CHECK(!steps[0].spawn);
+		CHECK_EQ(steps[0].local, -1);
+	}
+	auto steps = m.plan(snaps, locals);
+	CHECK(steps[0].spawn);
+	m.onSpawned(snaps[0]);
+	UnitMirror::Local spawned;
+	spawned.boundId = 7;
+	spawned.name = "Kurama";
+	spawned.ownerSlot = 2;
+	spawned.x = 900.0f;
+	locals.push_back(spawned);
+	steps = m.plan(snaps, locals);
+	CHECK(!steps[0].spawn);
+	CHECK_EQ(steps[0].local, 0);
+	CHECK(!steps[0].replay); // spawn baseline: the counter it was created with is not replayed
+
+	// a local copy with the right name/owner is bound instead of spawning a duplicate; a copy
+	// owned by another hero or with another name is not
+	UnitMirror m2;
+	std::vector<UnitMirror::Local> locals2(3);
+	locals2[0].name = "Kurama";
+	locals2[0].ownerSlot = 5; // other owner
+	locals2[1].name = "DogWall";
+	locals2[1].ownerSlot = 2; // other unit
+	locals2[2].name = "Kurama";
+	locals2[2].ownerSlot = 2;
+	locals2[2].x = 880.0f;
+	steps = m2.plan(snaps, locals2);
+	CHECK(!steps[0].spawn);
+	CHECK(steps[0].bind);
+	CHECK_EQ(steps[0].local, 2);
+	CHECK_EQ(locals2[2].boundId, 7);
+
+	// guardians spawn at once (GuardianSpawn is reliable: a missing one was lost)
+	UnitMirror m3;
+	std::vector<UnitMirror::Local> none;
+	steps = m3.plan({unitSnap(9, "Han", 255, UnitKind::Guardian, 2800.0f, 0)}, none);
+	CHECK(steps[0].spawn);
+
+	// retain() forgets host units that are gone
+	m.retain({});
+	CHECK_EQ(m.trackedCount(), 0u);
+}
+
+TEST(unit_mirror_replays_every_action_counter_change)
+{
+	UnitMirror m;
+	std::vector<UnitMirror::Local> locals(1);
+	locals[0].name = "Kurama";
+	locals[0].ownerSlot = 2;
+	auto snap = unitSnap(7, "Kurama", 2, UnitKind::Summon, 0.0f, 254);
+	auto steps = m.plan({snap}, locals);
+	CHECK(steps[0].bind);
+	CHECK(!steps[0].replay); // binding: its own animation already runs
+	steps = m.plan({snap}, locals);
+	CHECK(!steps[0].replay); // same counter: nothing new
+	snap.actionSeq = 255;	 // same skill cast again: counter moves, so it replays
+	steps = m.plan({snap}, locals);
+	CHECK(steps[0].replay);
+	snap.actionSeq = 0; // u8 wrap is a new cast too
+	steps = m.plan({snap}, locals);
+	CHECK(steps[0].replay);
+	steps = m.plan({snap}, locals);
+	CHECK(!steps[0].replay);
+	locals[0].dead = true; // a dying copy is left alone
+	snap.actionSeq = 1;
+	steps = m.plan({snap}, locals);
+	CHECK_EQ(steps[0].local, -1);
+	CHECK(!steps[0].replay);
 }
 
 int main()

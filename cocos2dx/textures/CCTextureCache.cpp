@@ -337,22 +337,29 @@ void CCTextureCache::addImageAsyncCallBack(float dt)
         SEL_CallFuncO selector = pAsyncStruct->selector;
         const char* filename = pAsyncStruct->filename.c_str();
 
-        // generate texture in render thread
-        CCTexture2D *texture = new CCTexture2D();
+        // A synchronous addImage of the same file may have finished first (NARSEN: a deferred
+        // transform form made resident before its prefetch completed). Reuse that texture instead
+        // of uploading a second copy and replacing the cache entry.
+        CCTexture2D *texture = (CCTexture2D*)m_pTextures->objectForKey(filename);
+        if (texture == NULL)
+        {
+            // generate texture in render thread
+            texture = new CCTexture2D();
 #if 0 //TODO: (CC_TARGET_PLATFORM == CC_PLATFORM_IOS)
-        texture->initWithImage(pImage, kCCResolutioniPhone);
+            texture->initWithImage(pImage, kCCResolutioniPhone);
 #else
-        texture->initWithImage(pImage);
+            texture->initWithImage(pImage);
 #endif
 
 #if CC_ENABLE_CACHE_TEXTURE_DATA
-       // cache the texture file name
-       VolatileTexture::addImageTexture(texture, filename, pImageInfo->imageType);
+            // cache the texture file name
+            VolatileTexture::addImageTexture(texture, filename, pImageInfo->imageType);
 #endif
 
-        // cache the texture
-        m_pTextures->setObject(texture, filename);
-        texture->autorelease();
+            // cache the texture
+            m_pTextures->setObject(texture, filename);
+            texture->autorelease();
+        }
 
         if (target && selector)
         {

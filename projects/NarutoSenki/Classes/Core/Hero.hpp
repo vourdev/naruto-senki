@@ -1,5 +1,6 @@
 #pragma once
 #include "Element.h"
+#include "Utils/FormSheets.hpp"
 
 extern bool isDummyAIDisabled();
 
@@ -55,6 +56,8 @@ public:
 
 	virtual void setID(const string &name, Role role, Group group)
 	{
+		// a deferred transform form must be resident before its XML frames are resolved
+		formsheets::ensure(name);
 		clearActionData();
 		setRole(role);
 		setGroup(group);

@@ -131,6 +131,8 @@ public:
 	uint16_t			_onlineUnitId = 0;		  // guardian/clone/summon id in online snapshots (0 = unbound)
 	uint8_t				_onlineNAttackSeq = 0;	  // host: basic attacks so far; joiner: last one played
 	uint8_t				_onlineUnboundSnaps = 0; // joiner: complete snapshots without a host match
+	uint8_t				_onlineUnitAction = 0;	  // host: ABType of a guardian/clone/summon's latest cast
+	uint8_t				_onlineUnitActionSeq = 0; // host: casts so far (joiners replay on change)
 
 	PROP_Vector(vector<GearType>, _gearArray, GearArray);
 

@@ -13,7 +13,10 @@
 #include "UI/TrainingInspectorLayer.h"
 #include "Constants/UiFlowKeys.hpp"
 #include "Online/Battle/SnapshotAssembler.h"
+#include "Online/Battle/UnitMirror.h"
 #include "Online/OnlineService.h"
+#include "Utils/Diagnostics.hpp"
+#include <map>
 #include "UI/NswosTheme.hpp"
 #include "UI/NswosOptions.hpp"
 #include "Systems/BattleRuntimeSystem.hpp"
@@ -24,6 +27,8 @@
 struct OnlineSyncState
 {
 	online::SnapshotAssembler assembler;
+	online::UnitMirror units;
+	std::map<std::string, bool> unitSheetLoaded; // unit name -> Idle frame present (checked once)
 };
 
 GameLayer *_gLayer = nullptr;
@@ -2265,14 +2270,75 @@ online::UnitKind onlineUnitKind(CharacterBase *u)
 		return online::UnitKind::Guardian;
 	if (u->isClone())
 		return online::UnitKind::Clone;
+	if (u->isKugutsu())
+		return online::UnitKind::Kugutsu;
 	return online::UnitKind::Summon;
+}
+
+Role onlineUnitRole(uint8_t kind)
+{
+	switch (static_cast<online::UnitKind>(kind))
+	{
+	case online::UnitKind::Clone: return Role::Clone;
+	case online::UnitKind::Kugutsu: return Role::Kugutsu;
+	default: return Role::Summon;
+	}
+}
+
+// Joiner: the unit's XML exists and the first Idle frame is in the frame cache (its sheet
+// was preloaded with the owner's). Creating a unit without it would build empty animations.
+bool onlineUnitSheetLoaded(const std::string &name)
+{
+	auto *fu = FileUtils::sharedFileUtils();
+	std::string path;
+	for (const char *dir : {"Ninja", "Kuchiyose", "Kugutsu", "Guardian"})
+	{
+		const std::string p = fu->fullPathForFilename(format("Unit/{}/{}/{}.xml", dir, name, name).c_str());
+		if (fu->isFileExist(p))
+		{
+			path = p;
+			break;
+		}
+	}
+	if (path.empty())
+		return false;
+	unsigned long size = 0;
+	auto *data = fu->getFileData(path.c_str(), "r", &size);
+	if (!data)
+		return false;
+	const std::string xml(reinterpret_cast<const char *>(data), size);
+	delete[] data;
+	const size_t idle = xml.find("name=\"Idle\"");
+	const size_t open = xml.find("<f>", idle == std::string::npos ? 0 : idle);
+	const size_t close = open == std::string::npos ? std::string::npos : xml.find("</f>", open);
+	if (close == std::string::npos)
+		return false;
+	return getSpriteFrame(xml.substr(open + 3, close - open - 3)) != nullptr;
+}
+
+// Joiner: play a host unit's cast on its puppet copy (damage/hits stay on the host: puppets
+// never accept attacks on joiners)
+void replayOnlineUnitAction(CharacterBase *u, uint8_t action)
+{
+	const ABType ab = static_cast<ABType>(action);
+	if (u->getState() == State::DEAD ||
+		!(ab == NAttack || ab == SKILL1 || ab == SKILL2 || ab == SKILL3 || ab == OUGIS1 || ab == OUGIS2))
+		return;
+	u->_isCanSkill1 = true;
+	u->_isCanSkill2 = true;
+	u->_isCanSkill3 = true;
+	if (u->getState() != State::IDLE && u->getState() != State::WALK)
+		u->setState(State::IDLE);
+	u->attack(ab);
 }
 
 inline uint8_t onlineGroupBit(Group g) { return g == Group::Konoha ? 0 : 1; }
 inline Group onlineGroupOf(uint8_t bit) { return bit == 0 ? Group::Konoha : Group::Akatsuki; }
 
 // Joiner: pull a puppet minion/clone/guardian towards the host's position and basic state.
-void followOnlineState(CharacterBase *unit, float x, float y, bool flipX, State target, float snapDist)
+// Units with an action counter (UnitSnap) replay attacks from it, so playAttack is off for them.
+void followOnlineState(CharacterBase *unit, float x, float y, bool flipX, State target, float snapDist,
+					   bool playAttack = true)
 {
 	const float dx = x - unit->getPositionX();
 	const float dy = y - unit->getPositionY();
@@ -2286,7 +2352,7 @@ void followOnlineState(CharacterBase *unit, float x, float y, bool flipX, State 
 	const State cur = unit->getState();
 	if (target == State::WALK && cur == State::IDLE)
 		unit->walk(Vec2(flipX ? -1.0f : 1.0f, 0.0f));
-	else if (target == State::NATTACK && (cur == State::IDLE || cur == State::WALK))
+	else if (playAttack && target == State::NATTACK && (cur == State::IDLE || cur == State::WALK))
 		unit->attack(NAttack);
 	else if (target == State::IDLE && cur == State::WALK)
 		unit->idle();
@@ -2309,8 +2375,15 @@ bool GameLayer::isOnlineGuardianEnabled(Group guardianGroup) const
 
 void GameLayer::notifyOnlineActionCast(CharacterBase *unit, ABType type)
 {
-	if (!unit || !isOnlineHost() || unit->_onlineSlot == 255)
+	if (!unit || !isOnlineHost())
 		return;
+	if (unit->_onlineSlot == 255)
+	{
+		// guardian/clone/summon: the cast rides in its UnitSnap (action + replay counter)
+		unit->_onlineUnitAction = static_cast<uint8_t>(type);
+		++unit->_onlineUnitActionSeq;
+		return;
+	}
 	if (type == NAttack)
 	{
 		// basic attacks ride in the snapshot (HeroSnap::nAttackSeq): one reliable packet per
@@ -2665,7 +2738,9 @@ void GameLayer::broadcastOnlineSnapshot()
 		us.ownerSlot = onlineOwnerSlot(unit);
 		us.kind = static_cast<uint8_t>(onlineUnitKind(unit));
 		us.group = onlineGroupBit(unit->getGroup());
-		us.nameHash = online::nameHash16(unit->getName());
+		us.name = unit->getName();
+		us.action = unit->_onlineUnitAction;
+		us.actionSeq = unit->_onlineUnitActionSeq;
 		us.x = unit->getPositionX();
 		us.y = unit->getPositionY();
 		us.hp = unit->getHP();
@@ -2980,54 +3055,114 @@ void GameLayer::applyOnlineFlogSnaps(const FlogSnaps &flogs)
 	}
 }
 
+template <class UnitSnap>
+Hero *GameLayer::spawnOnlineUnit(const UnitSnap &us)
+{
+	const Group grp = onlineGroupOf(us.group);
+	if (us.kind == static_cast<uint8_t>(online::UnitKind::Guardian))
+	{
+		if (hasSpawnedGuardian(grp))
+			return nullptr; // the local one is just not bindable (dead/renamed): nothing to add
+		_pendingOnlineGuardianName = us.name;
+		initGard(grp); // preloads the guardian sheets itself
+		for (auto *u : _CharacterArray)
+			if (u && u->isGuardian() && u->getGroup() == grp && u->_onlineUnitId == 0 && u->getName() == us.name)
+				return u;
+		return nullptr;
+	}
+
+	auto &loaded = _onlineSync->unitSheetLoaded;
+	auto known = loaded.find(us.name);
+	if (known == loaded.end())
+	{
+		known = loaded.emplace(us.name, onlineUnitSheetLoaded(us.name)).first;
+		if (!known->second)
+			Diagnostics::logUnitError(us.name.c_str(),
+									  "online: host unit's XML/sheet is not loaded on this device; not shown here");
+	}
+	if (!known->second)
+		return nullptr;
+
+	Hero *unit = Provider::create(us.name, onlineUnitRole(us.kind), grp);
+	if (!unit)
+		return nullptr;
+	Hero *owner = us.ownerSlot < _onlineSlotHeroes.size() ? _onlineSlotHeroes[us.ownerSlot] : nullptr;
+	if (owner)
+	{
+		unit->setMaster(owner);
+		unit->setLV(owner->getLV());
+	}
+	unit->setPosition(Vec2(us.x, us.y));
+	unit->setMaxHPValue(us.maxHp, false);
+	unit->setHPValue(us.hp, false);
+	unit->setHPbar();
+	if (unit->_hpBar)
+		unit->_hpBar->getHPBAR()->setScaleX(unit->getHpPercent());
+	unit->setFlipX(us.flipX);
+	unit->_isFlipped = us.flipX;
+	unit->idle();
+	unit->_onlineUnitId = us.unitId;
+	_CharacterArray.push_back(unit);
+	addChild(unit, -int(us.y));
+	return unit;
+}
+
 template <class UnitSnaps>
 void GameLayer::applyOnlineUnitSnaps(const UnitSnaps &units)
 {
-	for (const auto &us : units)
+	if (units.empty())
+		return;
+	// describe the local guardian/clone/summon copies for the engine-free UnitMirror
+	std::vector<Hero *> copies;
+	std::vector<online::UnitMirror::Local> locals;
+	for (auto *u : _CharacterArray)
 	{
-		Hero *found = nullptr;
-		for (auto *u : _CharacterArray)
-		{
-			if (u && u->_onlineUnitId == us.unitId)
-			{
-				found = u;
-				break;
-			}
-		}
-		if (!found)
-		{
-			// bind the host unit to the local copy the puppet's own skill (or GuardianSpawn)
-			// created: same side, same name, same owner, nearest one
-			const Group grp = onlineGroupOf(us.group);
-			const bool isGuardian = us.kind == static_cast<uint8_t>(online::UnitKind::Guardian);
-			float best = 1e12f;
-			for (auto *u : _CharacterArray)
-			{
-				if (!isOnlineExtraUnit(u) || u->_onlineUnitId != 0 || u->getState() == State::DEAD ||
-					u->getGroup() != grp || online::nameHash16(u->getName()) != us.nameHash)
-					continue;
-				if (isGuardian ? !u->isGuardian() : onlineOwnerSlot(u) != us.ownerSlot)
-					continue;
-				const float dx = u->getPositionX() - us.x;
-				const float dy = u->getPositionY() - us.y;
-				if (dx * dx + dy * dy < best)
-				{
-					best = dx * dx + dy * dy;
-					found = u;
-				}
-			}
-			if (!found)
-				continue; // not spawned here yet: bound on a later snapshot
-			found->_onlineUnitId = us.unitId;
-		}
-		if (found->getState() == State::DEAD)
+		if (!isOnlineExtraUnit(u))
 			continue;
-		found->_onlineUnboundSnaps = 0;
-		found->setMaxHPValue(us.maxHp, false);
-		found->setHPValue(us.hp, false);
-		found->updateHpBar();
-		followOnlineState(found, us.x, us.y, us.flipX, static_cast<State>(us.state), 96.0f);
-		reorderChild(found, -int(found->getPositionY()));
+		online::UnitMirror::Local l;
+		l.boundId = u->_onlineUnitId;
+		l.name = u->getName();
+		l.ownerSlot = onlineOwnerSlot(u);
+		l.group = onlineGroupBit(u->getGroup());
+		l.guardian = u->isGuardian();
+		l.dead = u->getState() == State::DEAD;
+		l.x = u->getPositionX();
+		l.y = u->getPositionY();
+		copies.push_back(u);
+		locals.push_back(std::move(l));
+	}
+
+	const auto steps = _onlineSync->units.plan(units, locals);
+	for (size_t i = 0; i < units.size(); ++i)
+	{
+		const auto &us = units[i];
+		const auto &step = steps[i];
+		Hero *unit = nullptr;
+		if (step.spawn)
+		{
+			unit = spawnOnlineUnit(us);
+			if (!unit)
+				continue;
+			unit->_onlineUnitId = us.unitId;
+			_onlineSync->units.onSpawned(us);
+		}
+		else if (step.local >= 0)
+		{
+			unit = copies[size_t(step.local)];
+			if (step.bind)
+				unit->_onlineUnitId = us.unitId;
+		}
+		if (!unit || unit->getState() == State::DEAD)
+			continue;
+
+		unit->_onlineUnboundSnaps = 0;
+		unit->setMaxHPValue(us.maxHp, false);
+		unit->setHPValue(us.hp, false);
+		unit->updateHpBar();
+		followOnlineState(unit, us.x, us.y, us.flipX, static_cast<State>(us.state), 96.0f, false);
+		if (step.replay)
+			replayOnlineUnitAction(unit, us.action);
+		reorderChild(unit, -int(unit->getPositionY()));
 	}
 }
 
@@ -3047,6 +3182,8 @@ void GameLayer::sweepOnlineMissing(const Frame &frame)
 	sweepFlogs(_KonohaFlogArray);
 	sweepFlogs(_AkatsukiFlogArray);
 
+	if (_onlineSync)
+		_onlineSync->units.retain(frame.unitIds);
 	const std::vector<Hero *> units = _CharacterArray;
 	for (auto *u : units)
 	{

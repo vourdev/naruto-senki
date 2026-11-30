@@ -74,6 +74,9 @@ GLOBAL_SHEETS = [
 #   ("plist", path)         -> addSprites(path)
 #   ("char", name)          -> toggleCharSheets(name)  (main, _Skill, shards, _Skill2)
 #   ("shards", name, suffix, folder) -> toggleAtlasShards(name, suffix, folder)
+#   ("deferred", name)      -> formsheets::defer(name): a transform form whose sheets load on
+#                              demand (Utils/FormSheets.hpp), so they are NOT resident with the
+#                              base hero before setTransform
 # tests/test_narsen_lint.py checks every HeroEnum branch in LoadLayer.cpp is listed here.
 def _ninja(n):
     return ("plist", f"Unit/Ninja/{n}/{n}.plist")
@@ -92,12 +95,12 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "Kankuro": [_kugutsu("Karasu"), _kugutsu("Sanshouuo"), _kugutsu("Saso")],
     "Chiyo": [_kugutsu("Parents")],
     "Naruto": [_ninja("RikudoNaruto"), _ninja("SageNaruto"), _kuchiyose("Kurama")],
-    "NarutoKuramaLink": [("char", "FinalNaruto"), ("char", "NarutoRikudou")],
+    "NarutoKuramaLink": [("deferred", "FinalNaruto"), ("deferred", "NarutoRikudou")],
     "Lee": [_ninja("RockLee")],
     "Tsunade": [_kuchiyose("Slug")],
     "Deidara": [_kuchiyose("Centipede")],
     "Pain": [_ninja("AnimalPath"), _ninja("AsuraPath"), _ninja("NarakaPath"), _ninja("Nagato")],
-    "ImmortalSasuke": [("char", "SasukeRinnegan")],
+    "ImmortalSasuke": [("deferred", "SasukeRinnegan")],
     "Kiba": [_kuchiyose("Akamaru")],
     "Sasori": [_kugutsu("ThirdKazekage")],
     "MinatoHokage": [_ninja("MinatoEdoKcm"), ("shards", "MinatoEdoKcm", "", ""),
@@ -110,8 +113,8 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
                      ("plist", "Unit/Ninja/MadaraSixPaths/MadaraSixPaths_Skill.plist"),
                      ("shards", "MadaraSixPaths", "_Skill", "")],
     "Hashirama": [("char", "SageHashirama")],
-    "ObitoRikudou": [("char", "ObitoZetsu")],
-    "NarutoHokage": [("char", "NarutoBaryon")],
+    "ObitoRikudou": [("deferred", "ObitoZetsu")],
+    "NarutoHokage": [("deferred", "NarutoBaryon")],
     "Momoshiki": [("char", "MomoshikiImmortal")],
     "Danzo": [("char", "DanzoAwakened")],
     "Fu": [("char", "Torune")],
@@ -482,7 +485,7 @@ def extras_owner_map() -> dict[str, list[str]]:
     out: dict[str, list[str]] = {}
     for owner, extras in PRELOAD_EXTRAS.items():
         for e in extras:
-            if e[0] == "char":
+            if e[0] in ("char", "deferred"):
                 unit = e[1]
             elif e[0] == "plist":
                 unit = Path(e[1]).parent.name
