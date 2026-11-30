@@ -123,7 +123,7 @@
 			<e type="setDelay">30</e>
 			<f>Pain_Skill01_04</f>
 			<e type="setDelay">10</e>
-			<e type="setBuff">500</e>
+			<e type="setBuff">230</e>
 		</frame>
 	</action>
 	<action name="skill02">
@@ -207,7 +207,7 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">oAttack</p>
-			<p type="attackValue">150</p>
+			<p type="attackValue">10</p>
 			<p type="attackRangeX">48</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>

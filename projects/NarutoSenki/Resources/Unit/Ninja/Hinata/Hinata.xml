@@ -120,7 +120,7 @@
 			<f>Hinata_Skill01_07</f>
 			<f>Hinata_Skill01_08</f>
 			<f>Hinata_Skill01_09</f>
-			<e type="setBuff">200</e>
+			<e type="setBuff">84</e>
 		</frame>
 	</action>
 	<action name="skill02">

@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">OugaYatsumeDog</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">66</p>
+			<p type="attackRangeY">70</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>OugaYatsumeDog_Idle_001</f>
+			<f>OugaYatsumeDog_Idle_002</f>
+			<f>OugaYatsumeDog_Idle_003</f>
+			<f>OugaYatsumeDog_Idle_004</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>OugaYatsumeDog_Walk_001</f>
+			<f>OugaYatsumeDog_Walk_002</f>
+			<f>OugaYatsumeDog_Walk_003</f>
+			<f>OugaYatsumeDog_Walk_004</f>
+			<f>OugaYatsumeDog_Walk_005</f>
+			<f>OugaYatsumeDog_Walk_006</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<f>OugaYatsumeDog_Idle_001</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>OugaYatsumeDog_Idle_001</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>OugaYatsumeDog_Idle_001</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>OugaYatsumeDog_Idle_001</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>OugaYatsumeDog_Idle_001</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>OugaYatsumeDog_Move_001</f>
+			<e type="setSound">Audio/OugaYatsume/blade_dmg.ogg</e>
+			<f>OugaYatsumeDog_Move_002</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>OugaYatsumeDog_Move_003</f>
+			<e type="setSound">Audio/OugaYatsume/blade_dmg.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>OugaYatsumeDog_Move_004</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>OugaYatsumeDog_Move_001</f>
+			<e type="setSound">Audio/OugaYatsume/blade_dmg.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>OugaYatsumeDog_Move_002</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">90</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">5</p>
+		</data>
+		<frame>
+			<e type="setBullet">OugaYatsumeDogOugaPreDm1</e>
+			<f>OugaYatsumeDog_Skill01_001</f>
+			<e type="setSound">Audio/OugaYatsume/Sign.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>OugaYatsumeDog_Skill01_002</f>
+			<e type="setSound">Audio/OugaYatsume/OugaLaug.ogg</e>
+			<f>OugaYatsumeDog_Skill01_003</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>OugaYatsumeDog_Skill01_004</f>
+			<f>OugaYatsumeDog_Skill01_005</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>OugaYatsumeDog_Skill01_006</f>
+			<f>OugaYatsumeDog_Skill01_007</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>OugaYatsumeDog_Skill01_008</f>
+			<f>OugaYatsumeDog_Skill01_009</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>OugaYatsumeDog_Skill01_010</f>
+			<f>OugaYatsumeDog_Skill01_011</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>OugaYatsumeDog_Skill01_012</f>
+			<e type="setSkillEffect">smk</e>
+			<f>OugaYatsumeDog_Skill01_Down_001</f>
+			<e type="setSound">Audio/OugaYatsume/landing.ogg</e>
+			<f>OugaYatsumeDog_Skill01_Down_002</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>OugaYatsumeDog_Skill01_Down_003</f>
+			<f>OugaYatsumeDog_Skill01_Down_004</f>
+			<f>OugaYatsumeDog_Skill01_Down_005</f>
+			<f>OugaYatsumeDog_Skill01_01</f>
+			<f>OugaYatsumeDog_Skill01_02</f>
+			<e type="setAttackBox">s_hit</e>
+			<e type="setSound">Audio/OugaYatsume/tinit.ogg</e>
+			<f>OugaYatsumeDog_Skill01_03</f>
+			<f>OugaYatsumeDog_Skill01_04</f>
+			<f>OugaYatsumeDog_Skill01_05</f>
+			<f>OugaYatsumeDog_Skill01_06</f>
+			<f>OugaYatsumeDog_Skill01_07</f>
+			<e type="setSound">Audio/OugaYatsume/ouga2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/OugaYatsume/Explosion2.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>OugaYatsumeDog_Skill01_08</f>
+			<f>OugaYatsumeDog_Skill01_09</f>
+			<f>OugaYatsumeDog_Skill01_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>OugaYatsumeDog_Skill01_11</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>OugaYatsumeDog_Skill01_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>OugaYatsumeDog_Skill01_13</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>OugaYatsumeDog_Skill01_14</f>
+			<f>OugaYatsumeDog_Skill01_15</f>
+			<f>OugaYatsumeDog_Skill01_16</f>
+			<f>OugaYatsumeDog_Skill01_17</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">83</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">5</p>
+			<p type="cd">20</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/OugaYatsume/oga4.ogg</e>
+			<e type="setSkillEffect">smk</e>
+			<e type="setBuff">18</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+
+		</frame>
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>OugaYatsumeDog_Skill10_01</f>
+			<f>OugaYatsumeDog_Skill10_02</f>
+			<f>OugaYatsumeDog_Skill10_03</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/OugaYatsume/Kuguts.ogg</e>
+			<f>OugaYatsumeDog_Skill11_01</f>
+			<f>OugaYatsumeDog_Skill11_02</f>
+			<f>OugaYatsumeDog_Skill11_03</f>
+			<f>OugaYatsumeDog_Skill11_04</f>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/OugaYatsume/blade_dmg2.ogg</e>
+			<f>OugaYatsumeDog_Skill11_001</f>
+			<e type="setSound">Audio/OugaYatsume/blade_dmg2.ogg</e>
+			<f>OugaYatsumeDog_Skill11_002</f>
+			<e type="setSound">Audio/OugaYatsume/blade_dmg2.ogg</e>
+			<f>OugaYatsumeDog_Skill11_003</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/OugaYatsume/blade_dmg2.ogg</e>
+			<f>OugaYatsumeDog_Skill11_004</f>
+		</frame>
+	</action>
+</unit>

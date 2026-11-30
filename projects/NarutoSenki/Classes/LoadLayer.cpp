@@ -272,6 +272,10 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		addSprites(mk_kuchiyose_plist("Akamaru"));
 	}
+	else if (name == HeroEnum::OugaYatsume)
+	{
+		addSprites(mk_kuchiyose_plist("OugaYatsumeDog"));
+	}
 	else if (name == HeroEnum::Sasori)
 	{
 		addSprites(mk_kugutsu_plist("ThirdKazekage"));

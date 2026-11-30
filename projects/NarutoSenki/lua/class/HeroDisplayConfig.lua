@@ -38,6 +38,8 @@ HeroDisplayConfig.BaseAlias = {
     MomoshikiImmortal = 'Momoshiki',
     Borushiki        = 'Boruto',
     BorutoAdult      = 'Boruto',
+    KawakiAdult      = 'Kawaki',
+    OugaYatsumeDog   = 'OugaYatsume',
     Dummy1           = 'Dummy',
     Dummy2           = 'Dummy',
 }
@@ -152,6 +154,11 @@ HeroDisplayConfig.Entries = {
     KillerBee      = { kanji = '奇拉比',     name = 'KILLER BEE' },
     Hamura         = { kanji = '大筒木羽村', name = 'OTSUTSUKI HAMURA' },
     Momoshiki      = { kanji = '大筒木桃式', name = 'OTSUTSUKI MOMOSHIKI' },
+    -- V6 (katakana as on the Select/<Hero>_font.png plates)
+    Kawaki         = { kanji = 'カワキ',     name = 'KAWAKI' },
+    Mitsuki        = { kanji = 'ミツキ',     name = 'MITSUKI' },
+    OugaYatsume    = { kanji = 'オウガ ヤツメ', name = 'OUGA YATSUME' },
+    Matsuri        = { kanji = 'マツリ',     name = 'MATSURI' },
     ShindenSasuke  = { kanji = '宇智波佐助', name = 'SHINDEN SASUKE' },
     Dummy          = { kanji = '木桩傀儡',   name = 'DUMMY' },
 }

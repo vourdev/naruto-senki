@@ -10,6 +10,7 @@ TOOLS = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TOOLS))
 import balance  # noqa: E402
 
+V6 = ["Kawaki", "KawakiAdult", "Mitsuki", "OugaYatsume", "Matsuri"]
 SELECTABLE = ["Kurenai", "Kabuto", "Anko", "Ay", "Mei", "Onoki", "YugitoEdo", "Yagura", "Toneri",
               "Hashirama", "MadaraEMS", "HanJinchuriki", "RoshiEdo"]
 
@@ -29,6 +30,24 @@ class PowerCurveTest(unittest.TestCase):
         early = max(o2(h) for h, c in balance.HEROES.items() if c == "one_form")
         self.assertGreater(late, mid)
         self.assertGreater(mid, early)
+
+    def test_ougi2_of_final_forms_is_never_utility(self):
+        """A one-form hero or the last form of a chain must have a damaging ougi 2."""
+        for hero, curve in balance.HEROES.items():
+            if curve != "one_form" and not curve.endswith("_final"):
+                continue  # earlier forms may spend ougi 2 on the transform
+            e = balance.effective(balance.hero_stats(hero), "skill05")
+            with self.subTest(hero=hero):
+                self.assertGreaterEqual(e, balance.UTILITY_FRAC * balance.target(hero, "skill05"))
+
+    def test_v6_skills_all_deal_curve_damage(self):
+        """V6 heroes: every skill 1-5 is within the tolerance (no ~0-damage utility escapes)."""
+        for hero in V6:
+            st = balance.hero_stats(hero)
+            for k in balance.SKILLS:
+                e, t = balance.effective(st, k), balance.target(hero, k)
+                with self.subTest(hero=hero, skill=k):
+                    self.assertLessEqual(abs(e - t), balance.TOLERANCE * t, (round(e), round(t)))
 
     def test_selectable_heroes_start_with_stock_hp(self):
         import narsen_lint as L

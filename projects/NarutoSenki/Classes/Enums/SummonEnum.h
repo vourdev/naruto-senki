@@ -6,6 +6,9 @@ namespace SummonEnum
 	// Kiba
 	mk_const(Akamaru);
 
+	// OugaYatsume
+	mk_const(OugaYatsumeDog);
+
 	// Deidara
 	mk_const(Centipede);
 

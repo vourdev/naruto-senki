@@ -32,6 +32,8 @@ public:
 			{"Kimimaro2", "Kimimaro"},
 			{"Dummy1", "Dummy"},
 			{"Dummy2", "Dummy"},
+			// summons without own portrait art: Has Slain shows the master
+			{"OugaYatsumeDog", "OugaYatsume"},
 		};
 		auto aliasIt = kExtraAliases.find(unitId);
 		if (aliasIt != kExtraAliases.end())
@@ -154,6 +156,10 @@ public:
 			{"Boruto", "UZUMAKI BORUTO"},
 			{"KonohamaruAdult", "SARUTOBI KONOHAMARU"},
 			{"KillerBee", "KILLER BEE"},
+			{"Kawaki", "KAWAKI"}, // KawakiAdult -> Kawaki via CharacterRegistry::getBaseCharacter
+			{"Mitsuki", "MITSUKI"},
+			{"OugaYatsume", "OUGA YATSUME"},
+			{"Matsuri", "MATSURI"},
 			// Special entities & NPCs
 			{"Dummy", "DUMMY"},
 			{"Tower", "TOWER"},

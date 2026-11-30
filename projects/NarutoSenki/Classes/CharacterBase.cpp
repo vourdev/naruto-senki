@@ -1720,7 +1720,8 @@ void CharacterBase::setItem(ABType type)
 
 	if (getName() == HeroEnum::Kankuro ||
 		getName() == HeroEnum::Chiyo ||
-		getName() == HeroEnum::Kiba)
+		getName() == HeroEnum::Kiba ||
+		getName() == HeroEnum::OugaYatsume)
 	{
 		if (hasMonsterArrayAny())
 		{
@@ -2678,8 +2679,10 @@ void CharacterBase::setBuff(int buffValue)
 				scheduleOnce(schedule_selector(CharacterBase::resumeAction), buffStayTime);
 			}
 		}
-		else if (getName() == HeroEnum::Kiba)
+		else if (getName() == HeroEnum::Kiba || getName() == HeroEnum::OugaYatsume)
 		{
+			// rider + summoned beast (Kiba/Akamaru, OugaYatsume/OugaYatsumeDog): buff 17 is the
+			// dismount, which lasts until the beast dies (setActionResume), only 18 is timed
 			if (_skillChangeBuffValue == 18)
 			{
 				scheduleOnce(schedule_selector(CharacterBase::resumeAction), buffStayTime);
@@ -3993,7 +3996,7 @@ void CharacterBase::setMonAttack(int skillNum)
 	{
 		if (mo->getName() != "Traps")
 		{
-			if (getName() == HeroEnum::Kiba)
+			if (getName() == HeroEnum::Kiba || getName() == HeroEnum::OugaYatsume)
 			{
 				mo->attack(SKILL1);
 			}
