@@ -4,6 +4,7 @@
 #include "UI/OugisCutInTemplate.h"
 #include "UI/NswosTheme.hpp"
 #include "UI/NswosOptions.hpp"
+#include "Utils/FormSheets.hpp"
 
 LoadLayer::LoadLayer()
 {
@@ -30,6 +31,7 @@ bool LoadLayer::init()
 void LoadLayer::preloadIMG()
 {
 	registerCustomHeroUISprites();
+	formsheets::reset();
 	auto herosDataVector = getGameModeHandler()->getHerosArray();
 	int count = herosDataVector.size();
 	if (s_GameMode == GameMode::OneVsOne || s_GameMode == GameMode::Training)
@@ -177,20 +179,12 @@ static void toggleSkill2Atlas(const string &heroName, bool unload)
 // Used for transform forms that must be resident before the transform happens mid-battle.
 static void toggleCharSheets(const string &heroName, bool unload)
 {
-	auto fu = FileUtils::sharedFileUtils();
-	for (const auto &path : {format("Unit/Ninja/{}/{}.plist", heroName, heroName),
-							 format("Unit/Ninja/{}/{}_Skill.plist", heroName, heroName)})
-	{
-		if (!fu->isFileExist(path))
-			continue;
+	formsheets::forEachCharSheet(heroName, [unload](const string &path) {
 		if (unload)
 			removeSprites(path);
 		else
 			addSprites(path);
-	}
-	toggleAtlasShards(heroName, "", unload);
-	toggleSkillAtlasShards(heroName, unload);
-	toggleSkill2Atlas(heroName, unload);
+	});
 }
 
 void LoadLayer::perloadCharIMG(const string &name)
@@ -247,8 +241,9 @@ void LoadLayer::perloadCharIMG(const string &name)
 	}
 	else if (name == HeroEnum::NarutoKuramaLink)
 	{
-		toggleCharSheets(HeroEnum::FinalNaruto, false);
-		toggleCharSheets(HeroEnum::NarutoRikudou, false);
+		// big transform forms load on demand (Utils/FormSheets.hpp)
+		formsheets::defer(HeroEnum::FinalNaruto);
+		formsheets::defer(HeroEnum::NarutoRikudou);
 		KTools::prepareFileOGG(HeroEnum::FinalNaruto);
 		KTools::prepareFileOGG(HeroEnum::NarutoRikudou);
 	}
@@ -284,7 +279,7 @@ void LoadLayer::perloadCharIMG(const string &name)
 		// used to borrow from Sasuke's sheets are vendored into ImmortalSasuke_2.
 		// SasukeRinnegan is its transform form.
 		KTools::prepareFileOGG(HeroEnum::SasukeRinnegan);
-		toggleCharSheets(HeroEnum::SasukeRinnegan, false);
+		formsheets::defer(HeroEnum::SasukeRinnegan);
 	}
 	else if (name == HeroEnum::Kiba)
 	{
@@ -341,12 +336,12 @@ void LoadLayer::perloadCharIMG(const string &name)
 	else if (name == HeroEnum::ObitoRikudou)
 	{
 		// ObitoRikudou -> ObitoZetsu (setTransform at the end of skill05)
-		toggleCharSheets(HeroEnum::ObitoZetsu, false);
+		formsheets::defer(HeroEnum::ObitoZetsu);
 		KTools::prepareFileOGG(HeroEnum::ObitoZetsu);
 	}
 	else if (name == HeroEnum::NarutoHokage)
 	{
-		toggleCharSheets(HeroEnum::NarutoBaryon, false);
+		formsheets::defer(HeroEnum::NarutoBaryon);
 		KTools::prepareFileOGG(HeroEnum::NarutoBaryon);
 	}
 	else if (name == HeroEnum::Momoshiki)
