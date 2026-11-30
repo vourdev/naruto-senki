@@ -546,6 +546,7 @@ class Importer:
                 g = self._graft_of.get(id(action))
                 for f in action.iter("f"):
                     f.text = want(strip_png(f.text or ""), g)
+            self._vendor_buff_frames(u, root, needed)
 
             # Mon / Projectile
             for e in events_of(root, "setMon", "setDMon", "setTrap", "setBullet"):
@@ -583,6 +584,26 @@ class Importer:
                     to_ogg(clip, dst)
                     list_entries.append((group, f"Audio/{group}/{dst.name}"))
         self._register_audio(tx, list_entries)
+
+    def _vendor_buff_frames(self, u: UnitSpec, root: ET.Element, needed: dict[str, FrameImg]):
+        """Buff skills (hsBuff, sBuff, ...) make Effect.cpp play fixed-name frames ('hsBuff_Effect_01'..)
+        that no XML lists: copy them under their engine name into the unit's own sheets."""
+        for action in root:
+            data = action.find("data")
+            atype = next((p.text or "" for p in (data if data is not None else []) if p.get("type") == "attackType"), "")
+            spec = L.BUFF_EFFECT_FRAMES.get(atype.strip())
+            if not spec:
+                continue
+            prefix, count = spec
+            for i in range(1, count + 1):
+                name = f"{prefix}{i:02d}"
+                if name in needed:
+                    continue
+                img = self.unit_frames(u).get(name) or self.pack_frames().get(name) or self.resource_frame(name)
+                if img is None:
+                    self.notes.append(f"{u.name}: buff frame '{name}' not found in package or Resources")
+                    continue
+                needed[name] = FrameImg(name, img.img, img.src_w, img.src_h, img.place_x, img.place_y)
 
     def media_clip(self, group: str, name: str) -> Path | None:
         """Intro/Ougis clip `name` (any audio extension, any case: packs write Kisame_Ougis.ogg) in an

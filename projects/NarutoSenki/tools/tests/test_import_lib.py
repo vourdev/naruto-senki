@@ -355,6 +355,26 @@ class PackQuirksTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_buff_effect_frames_are_vendored_under_engine_names(self):
+        import xml.etree.ElementTree as ET
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            pkg = tmp / "pkg"
+            frames = [I.FrameImg(f"hsBuff_Effect_{i:02d}", Image.new("RGBA", (4, 4), (0, 0, 255, 255)), 4, 4, 0, 0)
+                      for i in range(1, 13)]
+            (pkg / "Hinata").mkdir(parents=True)
+            I.pack(frames, pkg / "Hinata", "Hinata")
+            (pkg / "Hinata" / "Hinata.xml").write_text("<unit/>")
+            u = I.UnitSpec(pkg / "Hinata" / "Hinata.xml", "Hinata")
+            imp = I.Importer(pkg, [u], res=tmp / "res")
+            root = ET.fromstring('<unit><action name="skill01"><data><p type="attackType">hsBuff</p></data>'
+                                 '<frame/></action></unit>')
+            needed = {}
+            imp._vendor_buff_frames(u, root, needed)
+            self.assertEqual(sorted(needed), [f"hsBuff_Effect_{i:02d}" for i in range(1, 13)])
+        finally:
+            shutil.rmtree(tmp)
+
     def test_stock_sound_alias(self):
         import xml.etree.ElementTree as ET
         tmp = Path(tempfile.mkdtemp())
