@@ -2462,6 +2462,7 @@
 	<path src="Mitsuki">Audio\Mitsuki\MitsukiTransBom.ogg</path>
 	<path src="Mitsuki">Audio\Mitsuki\mitsukiFuton.ogg</path>
 	<path src="Mitsuki">Audio\Mitsuki\OrochiIkazuchi.ogg</path>
+	<path src="Mitsuki">Audio\Mitsuki\MitsukiHurt.ogg</path>
 	<path src="Intro">Audio\Intro\Mitsuki.ogg</path>
 	<path src="Ougis">Audio\Ougis\Mitsuki_ougis.ogg</path>
 	<path src="OugaYatsume">Audio\OugaYatsume\Hurt.ogg</path>
@@ -2517,4 +2518,17 @@
 	<path src="Matsuri">Audio\Matsuri\Babatuan.ogg</path>
 	<path src="Intro">Audio\Intro\Matsuri.ogg</path>
 	<path src="Ougis">Audio\Ougis\Matsuri_ougis.ogg</path>
+	<path src="OugaYatsume">Audio\OugaYatsume\Chidori2.ogg</path>
+	<path src="OugaYatsume">Audio\OugaYatsume\RtnSfx.ogg</path>
+	<path src="OugaYatsume">Audio\OugaYatsume\yatsuN.ogg</path>
+	<path src="OugaYatsume">Audio\OugaYatsume\blade_dmg.ogg</path>
+	<path src="OugaYatsume">Audio\OugaYatsume\Sign.ogg</path>
+	<path src="OugaYatsume">Audio\OugaYatsume\OugaLaug.ogg</path>
+	<path src="OugaYatsume">Audio\OugaYatsume\landing.ogg</path>
+	<path src="OugaYatsume">Audio\OugaYatsume\tinit.ogg</path>
+	<path src="OugaYatsume">Audio\OugaYatsume\ouga2.ogg</path>
+	<path src="OugaYatsume">Audio\OugaYatsume\Explosion2.ogg</path>
+	<path src="OugaYatsume">Audio\OugaYatsume\oga4.ogg</path>
+	<path src="OugaYatsume">Audio\OugaYatsume\Kuguts.ogg</path>
+	<path src="OugaYatsume">Audio\OugaYatsume\blade_dmg2.ogg</path>
 </file>

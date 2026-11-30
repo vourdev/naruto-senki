@@ -126,6 +126,7 @@
 #include "Kuchiyose/Centipede.hpp"
 #include "Kuchiyose/Karasu.hpp"
 #include "Kuchiyose/Kurama.hpp"
+#include "Kuchiyose/OugaYatsumeDog.hpp"
 #include "Kuchiyose/Parents.hpp"
 #include "Kuchiyose/Sanshouuo.hpp"
 #include "Kuchiyose/Saso.hpp"
@@ -265,6 +266,7 @@ public:
 		else if (name == "Kawaki" || name == "KawakiAdult") ptr = new Kawaki(); // Kawaki -> KawakiAdult
 		is("Mitsuki")						ptr = new Mitsuki();
 		is("OugaYatsume")					ptr = new OugaYatsume();
+		is("OugaYatsumeDog")				ptr = new OugaYatsumeDog();
 		is("Matsuri")						ptr = new Matsuri();
 		is("KillerBee")						ptr = new KillerBee();
 		else if (name == "NarutoHokage" || name == "NarutoBaryon") ptr = new NarutoHokage();
