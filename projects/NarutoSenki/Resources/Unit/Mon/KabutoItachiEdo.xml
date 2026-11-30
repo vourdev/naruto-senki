@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KabutoItachiEdo</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Kabuto_Blank</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">302</p>
+			<p type="attackRangeX">128</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_001</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_14.ogg</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_002</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_003</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_01</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_02</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_38.ogg</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_03</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_37.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_03</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_04</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_05</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_06</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_07</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_08</f>
+			<e type="setChargeB">-50</e>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_14.ogg</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_09</f>
+			<e type="setChargeB">-30</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Dash_Att_10</f>
+			<e type="setChargeB">-10</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Incoming/Left_01</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Hand_01</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Hand_02</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_34.ogg</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Incoming_Sano_01</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Incoming_Sano_02</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Incoming_Sano_03</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Incoming_Sano_04</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Incoming_Sano_05</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Sano_Attack_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_35.ogg</e>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_36.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Sano_Attack_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Sano_Attack_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Sano_Attack_04</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Sano_Attack_05</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Sano_Attack_06</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Sano_Attack_07</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Hand_02</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Hand_01</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Incoming/Left_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_14.ogg</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Incoming/Left_02</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Incoming/Left_03</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Incoming/Left_04</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

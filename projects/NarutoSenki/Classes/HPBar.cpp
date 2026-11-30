@@ -336,69 +336,6 @@ void HPBar::loseHP(float percent)
 		}
 		else if (_delegate->isPlayerOrCom())
 		{
-			if (_delegate->getName() == HeroEnum::Kakuzu && getGameLayer()->_isOugis2Game)
-			{
-				bool reieveAble = false;
-				if (_delegate->getCKR2() >= 25000 && _delegate->hearts > 0)
-				{
-					if (_delegate->isPlayer())
-						reieveAble = true;
-					else if (_delegate->isCom())
-						reieveAble = true;
-				}
-
-				if (reieveAble && _delegate->getState() != State::O2ATTACK && !_delegate->_isInvincible && _delegate->getState() != State::DEAD)
-				{
-					if (_delegate->_isSticking)
-						_delegate->_isSticking = false;
-
-					if (_delegate->getState() == State::FLOAT ||
-						_delegate->getState() == State::AIRHURT)
-					{
-						setPositionY(_delegate->_originY);
-						_delegate->_originY = 0;
-						getGameLayer()->reorderChild(_delegate, -_delegate->getPositionY());
-					}
-
-					if (_delegate->isPlayer())
-					{
-						getGameLayer()->getHudLayer()->skill5Button->unLock();
-						_delegate->setState(State::IDLE);
-						getGameLayer()->setSkillFinish(true);
-						getGameLayer()->getHudLayer()->skill5Button->click();
-						getGameLayer()->getHudLayer()->skill5Button->setLock();
-					}
-					else
-					{
-						if (_delegate->_isCanOugis2)
-						{
-							_delegate->setState(State::IDLE);
-							_delegate->attack(OUGIS2);
-						}
-					}
-					_delegate->hearts -= 1;
-
-					if (_delegate->_heartEffect)
-					{
-						auto frame = getSpriteFrame("Heart_Effect_{:02d}", _delegate->hearts);
-						_delegate->_heartEffect->setDisplayFrame(frame);
-					}
-
-					if (_delegate->hearts < 1)
-					{
-						if (_delegate->isPlayer())
-							getGameLayer()->getHudLayer()->skill4Button->setLock();
-					}
-
-					return;
-				}
-
-				if (_delegate->getState() == State::O2ATTACK)
-				{
-					return;
-				}
-			}
-
 			if (_delegate->_isControlled)
 			{
 				_delegate->_isSuicide = true;
@@ -428,28 +365,6 @@ void HPBar::loseHP(float percent)
 					currentSlayer = _slayer->getController();
 				else
 					currentSlayer = _slayer;
-			}
-
-			if (currentSlayer->getName() == HeroEnum::Kakuzu)
-			{
-				if (currentSlayer->hearts <= 4)
-				{
-					currentSlayer->hearts += 1;
-
-					if (currentSlayer->_heartEffect)
-					{
-						auto frame = getSpriteFrame("Heart_Effect_{:02d}", currentSlayer->hearts);
-						currentSlayer->_heartEffect->setDisplayFrame(frame);
-					}
-
-					if (currentSlayer->isPlayer())
-					{
-						if (currentSlayer->getMonsterArray().size() < 3 && currentSlayer->getLV() >= 2)
-						{
-							getGameLayer()->getHudLayer()->skill4Button->unLock();
-						}
-					}
-				}
 			}
 
 			if (currentSlayer->isNotFlog())

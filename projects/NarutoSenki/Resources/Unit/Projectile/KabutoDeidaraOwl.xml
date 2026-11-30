@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KabutoDeidaraOwl</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">531</p>
+			<p type="attackRangeY">110</p>
+			<p type="cd">1000</p>
+		</data>
+		<frame>
+			<f>Kabuto_Blank</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+	</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+	</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+	</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+	</frame>
+	</action>
+	<action name="Float">
+		<frame>
+	</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Kabuto_Blank</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">100</p>
+			<p type="attackRangeY">100</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCharge">55</e>
+			<f>Kabuto_Blank</f>
+			<e type="setCharge">55</e>
+			<f>Kabuto_Deidara_Bullet_01</f>
+			<e type="setCharge">55</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_02</f>
+			<e type="setCharge">55</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_03</f>
+			<e type="setCharge">55</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_04</f>
+			<e type="setCharge">55</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_05</f>
+			<e type="setCharge">55</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_06</f>
+			<e type="setCharge">55</e>
+			<e type="setMove">-9.5</e>
+			<f>Kabuto_Deidara_Bullet_01</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_Explotion_01</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<f>Kabuto_Deidara_Bullet_Explotion_02</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_Explotion_03</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_Explotion_04</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_Explotion_05</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_Explotion_06</f>
+			<e type="setMove">-9.5</e>
+			<f>Kabuto_Deidara_Bullet_Explotion_07</f>
+			<e type="setMove">-9.5</e>
+			<f>Kabuto_Deidara_Bullet_Explotion_08</f>
+			<e type="setMove">-9.5</e>
+			<f>Kabuto_Blank</f>
+			<e type="setMove">-9.5</e>
+			<f>Kabuto_Blank</f>
+			<e type="setMove">-9.5</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

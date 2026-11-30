@@ -1,324 +1,680 @@
 <?xml version="1.0" encoding="utf-8"?>
- <unit>
- 	
-<!--
-"Dilarang mencuri atau memodifikasi sprite. Terima kasih
-(Please do not steal or modify the sprites. Thank you)."
-– Rifqi AF
--->
-   
-    <action name="Idle">
-	 <data>
-	    <p type="attackType">Kabuto</p>
-        <p type="attackValue">6500</p>
-        <p type="attackRangeX">26</p>
-        <p type="attackRangeY">81.5</p>
-        <p type="cd">224</p>
-      </data>
-      <frame>
-        <f>Kabuto_Idle_01</f>                                                                   	                                	                                                                       	                                        
-        <f>Kabuto_Idle_02</f>            	                                                                        	                                	                                                                       	                                                               
-        <f>Kabuto_Idle_03</f>                                                  	                                	                                                                       	                                                              	                                                            
-        <f>Kabuto_Idle_04</f>                                                               	                                	                                                                       	                                                           	                                                            
-        <f>Kabuto_Idle_05</f>                       	                                                                        	                                	                                                                       	                                                 	                                                           
-        <f>Kabuto_Idle_06</f>                   	                                                                        	                                	                                                                       	                                                                                                    
-      </frame>
-    </action>
-   
-    <action name="Walk">
-      <frame>
-        <f>Kabuto_Walk_01</f>
-        <f>Kabuto_Walk_02</f>
-        <f>Kabuto_Walk_03</f>
-        <f>Kabuto_Walk_04</f>
-        <f>Kabuto_Walk_05</f>
-        <f>Kabuto_Walk_06</f>
-      </frame>
-    </action>
-   
-    <action name="Hurt">
-      <frame>
-        <e type="setMove">32</e>
-        <f>Kabuto_Hurt_01</f>
-        <f>Kabuto_Hurt_02</f>
-      </frame>
-    </action>
-   
-   <action name="AirHurt">
-     <frame>
-         <f>Kabuto_AirHurt_01</f>
-         <f>Kabuto_AirHurt_02</f>         
-     </frame>
-   </action>
-   
-   <action name="KnockDown">
-      <frame>
-          <f>Kabuto_KnockDown_01</f>
-          <e type="setDelay">60</e>          
-          <f>Kabuto_KnockDown_02</f>
-          <f>Kabuto_KnockDown_03</f>
-          <f>Kabuto_KnockDown_04</f>
-      </frame>
-    </action>
-   
-    <action name="Float">
-      <frame>
-          <f>Kabuto_Float_01</f>
-          <e type="setDelay">10</e>
-          <f>Kabuto_Float_02</f>
-          <e type="setDelay">10</e>
-          <f>Kabuto_Float_03</f>
-      </frame>
-    </action>
-   
-    <action name="Dead">
-      <frame>
-          <f>Kabuto_KnockDown_01</f>
-      </frame>
-    </action>
-   
-    <action name="nAttack">
-      <data>
-	    <p type="attackType">nAttack</p>
-        <p type="attackValue">73.5</p>
-        <p type="attackRangeX">0</p>
-        <p type="attackRangeY">38</p>
-        <p type="cd">0</p>
-      </data>
-      <frame>
-          <f>Kabuto_NAttack_01</f>
-          <f>Kabuto_NAttack_02</f>
-          <e type="setMove">8</e>
-          <f>Kabuto_NAttack_03</f>    
-          <e type="setSound">Audio/Effect/combo1.ogg</e>	
-          <e type="setAttackBox">n_hit</e>                           
-          <f>Kabuto_NAttack_04</f>
-          <f>Kabuto_NAttack_05</f>
-          <e type="setSound">Audio/Effect/combo2.ogg</e>      
-          <e type="setAttackBox">n_hit</e>                  
-          <f>Kabuto_NAttack_06</f>
-          <f>Kabuto_NAttack_07</f>
-          <f>Kabuto_NAttack_08</f>
-          <e type="setMove">16</e>
-          <f>Kabuto_NAttack_09</f>
-          <e type="setSound">Audio/Effect/combo3.ogg</e>                             
-          <e type="setAttackBox">l_hit</e>                 
-          <f>Kabuto_NAttack_010</f>
-          <f>Kabuto_NAttack_011</f>          
-      </frame>
-    </action>
-
-   <action name="skill01">
-     <data>
-	   <p type="attackType">stBuff</p>
-       <p type="attackValue">208</p>
-       <p type="attackRangeX">12.5</p>
-       <p type="attackRangeY">9.875</p>
-       <p type="cd">10</p>
-     </data>
-     <frame>
-        <f>Kabuto_Skill01_01</f>                                 
-        <f>Kabuto_Skill01_02</f>                                          
-        <f>Kabuto_Skill01_03</f>
-        <f>Kabuto_Skill01_04</f>
-        <f>Kabuto_Skill01_03</f>        
-        <e type="setBuff">0</e>                                                                  
-     </frame>
-   </action>
-
-    <action name="skill02">
-        <data>
-		    <p type="attackType">cAttack</p>
-            <p type="attackValue">1125</p>
-            <p type="attackRangeX">43</p>
-            <p type="attackRangeY">32.5</p>
-            <p type="cd">15</p>
-        </data>
-        <frame>
-            <f>Kabuto_Skill02_01</f>                                                   
-            <f>Kabuto_Skill02_02</f>    
-            <e type="setChargeB">64</e>                                        
-            <f>Kabuto_Skill02_03</f>
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>                                         
-            <e type="setAttackBox">o_hit</e>                                                                                       
-            <f>Kabuto_Skill02_04</f>      
-            <e type="setAttackBox">c_hit</e>                                                                                                   
-            <f>Kabuto_Skill02_05</f>                                                  
-        </frame>
-    </action>
-
-    <action name="skill03">
-        <data>
-			<p type="attackType">cAttack</p>
-            <p type="attackValue">500</p>
-            <p type="attackRangeX">107</p>
-            <p type="attackRangeY">79.5</p>
-            <p type="cd">25</p>
-        </data>
-        <frame>
-        <f>Kabuto_Skill03_01</f>                                      	        
-        <f>Kabuto_Skill03_02</f>
-        <e type="setSound">Audio/Effect/ougis.ogg</e>       
-        <f>Kabuto_Skill03_03</f>
-        <e type="setAttackBox">c_hit</e>                                               	                                                                  
-        <f>Kabuto_Skill03_04</f>
-        <e type="setAttackBox">c_hit</e>                                             	                                                                            
-        <f>Kabuto_Skill03_05</f>
-        <e type="setAttackBox">c_hit</e>                                               	                                                                           
-        <f>Kabuto_Skill03_06</f>
-        <e type="setAttackBox">f_hit</e>                                            	                                                                              
-        <f>Kabuto_Skill03_07</f>
-        <e type="setAttackBox">c_hit</e>                                          	                                                                               
-        <f>Kabuto_Skill03_08</f>
-        <e type="setAttackBox">c_hit</e>                                              	                                                                                           	        
-        </frame>
-    </action>
-
-   <action name="skill04">
-     <data>
-       <p type="attackType">cBuff</p>
-       <p type="attackValue">296</p>
-       <p type="attackRangeX">28.5</p>
-       <p type="attackRangeY">45.5</p>
-       <p type="cd">1</p>
-     </data>
-     <frame>     	
-      <f>Kabuto_Skill04_01</f>                                      	        
-      <f>Kabuto_Skill04_02</f>
-      <e type="setSound">Audio/Effect/ougis.ogg</e>   
-      <e type="setCommand">setInvincible</e>                                                        	                                                               	                                          	              
-      <f>Kabuto_Skill04_03</f>
-      <f>Kabuto_Skill04_04</f>
-      <e type="setCommand">addHP</e>                                          	                                
-      <f>Kabuto_Skill04_05</f>                                        	              
-      <f>Kabuto_Skill04_06</f>                                        	              
-      <f>Kabuto_Skill04_07</f>       
-      <e type="setCommand">reInvincible</e>   
-     </frame>
-   </action>
-
-    <action name="skill05">
-     <data>
-       <p type="attackType">aAttack</p>
-       <p type="attackValue">378</p>
-       <p type="attackRangeX">49.5</p>
-       <p type="attackRangeY">45</p>
-       <p type="cd">1</p>
-     </data>
-     <frame>          
-            <f>Kabuto_Skill05_01</f>                                            	                    
-            <f>Kabuto_Skill05_02</f>
-            <e type="setSound">Audio/Effect/ougis.ogg</e>       
-            <e type="setCommand">setInvincible</e>                                                                                                      	                                                                                     
-            <f>Kabuto_Skill05_03</f>           
-            <e type="setOugis">10</e>                                         	                                     	                                                                                      	                                                       
-            <f>Kabuto_Skill05_04</f>                                                                                                 
-            <e type="setCommand">findTarget</e>    
-            <e type="setCommand">setTransport</e>    
-            <!--
-            (1)
-            -->                               	                                                                                                                         
-            <f>Kabuto_Skill05_05</f>   
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                              
-            <f>Kabuto_Skill05_06</f>
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>                                                   	                                                                                                                                                                                           
-            <f>Kabuto_Skill05_07</f>     
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                                         
-            <f>Kabuto_Skill05_08</f>
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>   
-            <!--
-            (2)
-            -->                               	                                                                                                                         
-            <f>Kabuto_Skill05_05</f>   
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                              
-            <f>Kabuto_Skill05_06</f>
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>                                                   	                                                                                                                                                                                           
-            <f>Kabuto_Skill05_07</f>     
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                                         
-            <f>Kabuto_Skill05_08</f>
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>   
-            <!--
-            (3)
-            -->                               	                                                                                                                         
-            <f>Kabuto_Skill05_05</f>   
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                              
-            <f>Kabuto_Skill05_06</f>
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>                                                   	                                                                                                                                                                                           
-            <f>Kabuto_Skill05_07</f>     
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                                         
-            <f>Kabuto_Skill05_08</f>
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>    
-            <!--
-            (4)
-            -->                               	                                                                                                                         
-            <f>Kabuto_Skill05_05</f>   
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                              
-            <f>Kabuto_Skill05_06</f>
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>                                                   	                                                                                                                                                                                           
-            <f>Kabuto_Skill05_07</f>     
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>                                                    	                                                                                                                                                                                         
-            <f>Kabuto_Skill05_08</f>
-            <e type="setSound">Audio/Effect/blade_damage2.ogg</e>    
-            <e type="setAttackBox">c_hit</e>   
-            <!--
-            (5)
-            -->                               	                                                                                                                                                   
-            <f>Kabuto_Skill05_09</f>    
-            <e type="setAttackBox">o2_hit</e>                                                   	                                                                   
-            <e type="setDelay">120</e>                                                	                                                                                                                        	                                                                                                                                                                                       
-            <f>Kabuto_Skill05_010</f>
-            <e type="setSound">Audio/Effect/blade_damage.ogg</e>                
-            <e type="setAttackBox">c_hit</e>                                                   	                                                                                                                                         
-            <f>Kabuto_Skill05_011</f>
-            <e type="setAttackBox">c_hit</e>                                                	                                                                                                                                           
-            <f>Kabuto_Skill05_012</f> 
-            <e type="setAttackBox">c_hit</e>                                                    
-            <e type="setAttackBox">b_hit</e>                                                                                 
-            <f>Kabuto_Skill01_01</f>                                 
-            <f>Kabuto_Skill01_02</f>                                          
-            <f>Kabuto_Skill01_03</f>
-            <f>Kabuto_Skill01_04</f>       
-            <f>Kabuto_Skill01_03</f>            
-            <e type="setCommand">reInvincible</e>
-            <!--
-            <f>Kabuto_Skill05_013</f>     	                                                                                                                                                      	                                                                   
-            <f>Kabuto_Skill05_014</f>   
-            <f>Kabuto_Skill05_015</f> 
-            <f>Kabuto_Skill05_014</f>  
-            <e type="setCommand">reInvincible</e>                     	                                                                                          
-            -->
-     </frame>
-   </action>
-    <action name="skill06">
-        <frame></frame>
-    </action>
-    <action name="skill07">
-        <frame></frame>
-    </action>
-    <action name="skill08">
-        <frame></frame>
-    </action>
-    <action name="skill09">
-        <frame></frame>
-    </action>
-    <action name="skill10">
-
-    </action>
-   
-   
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Kabuto</p>
+			<p type="attackValue">6500</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Kabuto_Idle_01</f>
+			<f>Kabuto_Idle_02</f>
+			<f>Kabuto_Idle_03</f>
+			<f>Kabuto_Idle_04</f>
+			<f>Kabuto_Idle_01</f>
+			<f>Kabuto_Idle_02</f>
+			<f>Kabuto_Idle_03</f>
+			<f>Kabuto_Idle_04</f>
+			<f>Kabuto_Idle_01</f>
+			<f>Kabuto_Idle_02</f>
+			<f>Kabuto_Idle_03</f>
+			<f>Kabuto_Idle_04</f>
+			<f>Kabuto_Idle_01</f>
+			<f>Kabuto_Idle_02</f>
+			<f>Kabuto_Idle_03</f>
+			<f>Kabuto_Idle_04</f>
+			<f>Kabuto_Idle_05</f>
+			<f>Kabuto_Idle_06</f>
+			<f>Kabuto_Idle_07</f>
+			<f>Kabuto_Idle_06</f>
+			<f>Kabuto_Idle_05</f>
+			<f>Kabuto_Idle_04</f>
+			<f>Kabuto_Idle_03</f>
+			<f>Kabuto_Idle_02</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Kabuto_Walk_01</f>
+			<f>Kabuto_Walk_02</f>
+			<f>Kabuto_Walk_03</f>
+			<f>Kabuto_Walk_04</f>
+			<f>Kabuto_Walk_05</f>
+			<f>Kabuto_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Kabuto_Hurt_01</f>
+			<f>Kabuto_Hurt_02</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_02.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Kabuto_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Kabuto_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>Kabuto_KnockDown_02</f>
+			<f>Kabuto_KnockDown_03</f>
+			<e type="setDelay">60</e>
+			<f>Kabuto_KnockDown_04</f>
+			<f>Kabuto_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Kabuto_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Kabuto_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>Kabuto_Float_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Kabuto_KnockDown_01</f>
+			<f>Kabuto_KnockDown_02</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_02.ogg</e>
+			<f>Kabuto_KnockDown_03</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_01.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">50</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_03.ogg</e>
+			<f>Kabuto_Snake_Cloak_N_1_01</f>
+			<e type="setCharge">100</e>
+			<f>Kabuto_Snake_Cloak_N_1_02</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_32.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_N_1_03</f>
+			<f>Kabuto_Snake_Cloak_N_1_04</f>
+			<f>Kabuto_Snake_Cloak_N_1_05</f>
+			<f>Kabuto_Snake_Cloak_N_1_06</f>
+			<f>Kabuto_Snake_Cloak_N_2_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_04.ogg</e>
+			<e type="setFlipped">30</e>
+			<e type="setMove">-100</e>
+			<f>Kabuto_Snake_Cloak_N_2_02</f>
+			<f>Kabuto_Snake_Cloak_N_2_03</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_05.ogg</e>
+			<f>Kabuto_Snake_Cloak_N_2_04</f>
+			<f>Kabuto_Snake_Cloak_N_2_05</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_06.ogg</e>
+			<f>Kabuto_Snake_Cloak_N_2_06</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kabuto_Snake_Cloak_N_2_07</f>
+			<f>Kabuto_Snake_Cloak_N_2_08</f>
+			<f>Kabuto_Snake_Cloak_N_2_09</f>
+			<f>Kabuto_Snake_Cloak_N_2_10</f>
+			<f>Kabuto_Snake_Cloak_N_2_11</f>
+			<f>Kabuto_Snake_Cloak_N_2_12</f>
+			<f>Kabuto_Snake_Cloak_N_2_13</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">325</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_07.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_01</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_02</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_03</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_04</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_08.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_05</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_09.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_06</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_07</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_08</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_09</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_10</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_11</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_10.ogg</e>
+			<f>Kabuto_Snake_Cloak_Zabuza_01</f>
+			<f>Kabuto_Snake_Cloak_Zabuza_02</f>
+			<f>Kabuto_Snake_Cloak_Zabuza_03</f>
+			<f>Kabuto_Snake_Cloak_Zabuza_04</f>
+			<f>Kabuto_Snake_Cloak_Zabuza_05</f>
+			<f>Kabuto_Snake_Cloak_Zabuza_06</f>
+			<f>Kabuto_Snake_Cloak_Zabuza_07</f>
+			<f>Kabuto_Snake_Cloak_Zabuza_08</f>
+			<f>Kabuto_Snake_Cloak_Zabuza_Attack_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_11.ogg</e>
+			<f>Kabuto_Snake_Cloak_Zabuza_Attack_02</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_12.ogg</e>
+			<f>Kabuto_Snake_Cloak_Zabuza_Main_Attack_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_13.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Zabuza_Main_Attack_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Zabuza_Main_Attack_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Zabuza_Main_Attack_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Zabuza_Main_Attack_05</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_14.ogg</e>
+			<f>Kabuto_Snake_Cloak_Zabuza_Main_Attack_06</f>
+			<f>Kabuto_Snake_Cloak_Zabuza_Main_Attack_07</f>
+			<f>Kabuto_Snake_Cloak_Zabuza_Main_Attack_08</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_07.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_01</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_02</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_03</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_04</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_08.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_05</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_09.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_06</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_07</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_08</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_09</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_10</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_11</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_01</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_02</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_03</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_04</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_05</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_06</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_07</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_08</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_16.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_04</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_15.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_06</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_07</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_08</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_09</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_10</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_11</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_12</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_14.ogg</e>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_13</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_14</f>
+			<f>Kabuto_Snake_Cloak_Sasorii_Main_Aaatthack_15</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">560</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_07.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_01</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_02</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_03</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_04</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_08.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_05</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_09.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_06</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_07</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_08</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_09</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_10</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_11</f>
+			<e type="setCommand">reInvincible</e>
+			<f>Kabuto_Snake_Cloak_Diedara_01</f>
+			<f>Kabuto_Snake_Cloak_Diedara_02</f>
+			<f>Kabuto_Snake_Cloak_Diedara_03</f>
+			<f>Kabuto_Snake_Cloak_Diedara_04</f>
+			<f>Kabuto_Snake_Cloak_Diedara_05</f>
+			<f>Kabuto_Snake_Cloak_Diedara_06</f>
+			<f>Kabuto_Snake_Cloak_Diedara_07</f>
+			<f>Kabuto_Snake_Cloak_Diedara_08</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Att_01</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Att_02</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Att_03</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_19.ogg</e>
+			<e type="setBullet">KabutoDeidaraOwl</e>
+			<f>Kabuto_Snake_Cloak_Diedara_Left_Dash_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_14.ogg</e>
+			<f>Kabuto_Snake_Cloak_Diedara_Left_Dash_02</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Left_Dash_03</f>
+			<e type="setMon">KabutoDeidaraEdo</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">85</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_07.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_01</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_02</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_03</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_04</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_08.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_05</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_09.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_06</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_07</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_08</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_09</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_10</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_11</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_53.ogg</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_02</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_03</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_04</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_05</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_06</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_07</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_08</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_Incoming_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_54.ogg</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Kotseyose_01</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_Kotseyose_02</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_Kotseyose_03</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_55.ogg</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Kotseyose_04</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_Kotseyose_05</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_Kotseyose_06</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_Kotseyose_06</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_58.ogg</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_46.ogg</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_02</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_44.ogg</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_03</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_45.ogg</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_04</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_56.ogg</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_05</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_06</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_07</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_33.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_33.ogg</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_06</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_59.ogg</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_07</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_09</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_10</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_11</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_12</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_13</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_47.ogg</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_14</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_15</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_14.ogg</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_16</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_57.ogg</e>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_17</f>
+			<f>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_18</f>
+			<f>Kabuto_Idle_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_07.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_01</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_02</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_03</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_04</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_08.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_05</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_09.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_06</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_07</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_08</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_09</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_10</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_11</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_18.ogg</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_02</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_03</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_04</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_05</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_06</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_07</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_08</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Incoming_Attack_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_21.ogg</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Incoming_Attack_02</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Incoming_Attack_03</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Incoming_Attack_04</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Incoming_Attack_05</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Incoming_Attack_06</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_01</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_02</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_16.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_06</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_07</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_09</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_10</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_11</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_12</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_13</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_14</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_15</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_16</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_33.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_17</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_18</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_19</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_20</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_21</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_22</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_23</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_24</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_25</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_26</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_27</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_28</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_29</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_14.ogg</e>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_30</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_31</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_32</f>
+			<f>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_33</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">120</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_07.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_01</f>
+			<e type="setOugis">10</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_02</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_03</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_04</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_08.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_05</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_09.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_06</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_07</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_08</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_09</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_10</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_11</f>
+			<f>Kabuto_Snake_Cloak_Itachi_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_27.ogg</e>
+			<f>Kabuto_Snake_Cloak_Itachi_02</f>
+			<f>Kabuto_Snake_Cloak_Itachi_03</f>
+			<f>Kabuto_Snake_Cloak_Itachi_04</f>
+			<f>Kabuto_Snake_Cloak_Itachi_05</f>
+			<f>Kabuto_Snake_Cloak_Itachi_06</f>
+			<f>Kabuto_Snake_Cloak_Itachi_07</f>
+			<f>Kabuto_Snake_Cloak_Itachi_08</f>
+			<f>Kabuto_Snake_Cloak_Itachi_09</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Incoming_Att_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_28.ogg</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Incoming_Att_02</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Incoming_Att_03</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Amaterasu_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_30.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_29.ogg</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Amaterasu_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Amaterasu_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Amaterasu_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Amaterasu_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Amaterasu_06</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_14.ogg</e>
+			<f>Kabuto_Snake_Cloak_Itachi_Amaterasu_07</f>
+			<f>Kabuto_Snake_Cloak_Itachi_Amaterasu_08</f>
+			<e type="setMon">KabutoItachiEdo</e>
+			<f>Kabuto_Idle_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_07.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_01</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_02</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_03</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_04</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_08.ogg</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_05</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_09.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_06</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_07</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_08</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_09</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_10</f>
+			<f>Kabuto_Snake_Cloak_Coffin_Start_11</f>
+			<f>Kabuto_Snake_Cloak_Nagato_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_40.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_02</f>
+			<f>Kabuto_Snake_Cloak_Nagato_03</f>
+			<f>Kabuto_Snake_Cloak_Nagato_04</f>
+			<f>Kabuto_Snake_Cloak_Nagato_05</f>
+			<f>Kabuto_Snake_Cloak_Nagato_06</f>
+			<f>Kabuto_Snake_Cloak_Nagato_07</f>
+			<f>Kabuto_Snake_Cloak_Nagato_08</f>
+			<f>Kabuto_Snake_Cloak_Nagato_09</f>
+			<f>Kabuto_Snake_Cloak_Nagato_10</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_41.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_11</f>
+			<f>Kabuto_Snake_Cloak_Nagato_12</f>
+			<f>Kabuto_Snake_Cloak_Nagato_13</f>
+			<f>Kabuto_Snake_Cloak_Nagato_13</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_34.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_09</f>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Incoming_Att_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_42.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Incoming_Att_02</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_46.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Incoming_Att_03</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Incoming_Att_04</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Incoming_Att_05</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Incoming_Att_06</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Main_Attack_01</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_43.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Main_Attack_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_44.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Main_Attack_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_45.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Main_Attack_Left_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_47.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Main_Attack_Left_02</f>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Main_Attack_Left_03</f>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Main_Attack_Left_04</f>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Main_Attack_Left_05</f>
+			<f>Kabuto_Snake_Cloak_Nagato_Big_Bird_Main_Attack_Left_06</f>
+			<f>Kabuto_Snake_Cloak_Nagato_Shinra_Tensei_Coming_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_49.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Shinra_Tensei_Coming_01</f>
+			<f>Kabuto_Snake_Cloak_Nagato_Shira_T_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_50.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Shira_T_02</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Shira_T_03</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Shira_T_04</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_14.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Shira_T_05</f>
+			<f>Kabuto_Snake_Cloak_Nagato_Shira_T_06</f>
+			<e type="setMon">KabutoNagatoEdo</e>
+			<f>Kabuto_Idle_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_26.ogg</e>
+			<f>Kabuto_Idle_01</f>
+			<f>Kabuto_Idle_02</f>
+			<f>Kabuto_Idle_02</f>
+			<f>Kabuto_Idle_03</f>
+			<f>Kabuto_Idle_03</f>
+			<f>Kabuto_Idle_04</f>
+			<f>Kabuto_Idle_04</f>
+			<f>Kabuto_Idle_05</f>
+			<f>Kabuto_Idle_05</f>
+			<f>Kabuto_Idle_06</f>
+			<f>Kabuto_Idle_06</f>
+			<f>Kabuto_Idle_07</f>
+			<f>Kabuto_Idle_07</f>
+			<f>Kabuto_Changing_Mode_01</f>
+			<f>Kabuto_Changing_Mode_02</f>
+			<f>Kabuto_Changing_Mode_03</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_17.ogg</e>
+			<f>Kabuto_Changing_Mode_04</f>
+			<f>Kabuto_Changing_Mode_05</f>
+			<f>Kabuto_Changing_Mode_06</f>
+			<f>Kabuto_Changing_Mode_07</f>
+			<f>Kabuto_Changing_Mode_08</f>
+			<f>Kabuto_Changing_Mode_09</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_31.ogg</e>
+			<f>Kabuto_Changing_Mode_09</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_25.ogg</e>
+			<f>Kabuto_Changing_Mode_09</f>
+			<f>Kabuto_Changing_Mode_09</f>
+			<f>Kabuto_Changing_Mode_09</f>
+			<e type="setBullet">KabutoDragonBigLight</e>
+			<f>Kabuto_Changing_Mode_10</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kabuto_Changing_Mode_11</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kabuto_Changing_Mode_11</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kabuto_Changing_Mode_11</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kabuto_Changing_Mode_11</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setMon">KabutoLighStun</e>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_11</f>
+			<f>Kabuto_Changing_Mode_08</f>
+			<f>Kabuto_Changing_Mode_02</f>
+			<f>Kabuto_Changing_Mode_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_39.ogg</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
 </unit>

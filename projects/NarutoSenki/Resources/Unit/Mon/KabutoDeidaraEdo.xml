@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KabutoDeidaraEdo</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Kabuto_Blank</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">128</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Dash_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_14.ogg</e>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Dash_02</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Dash_03</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Att_07</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Att_04</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Att_05</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Att_06</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Att_07</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_20.ogg</e>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Att_08</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Att_09</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Att_10</f>
+			<f>Kabuto_Snake_Cloak_Diedara_Incoming_Att_11</f>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_01</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_05</f>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_06</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_07</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_08</f>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_09</f>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_10</f>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_11</f>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_12</f>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_13</f>
+			<f>Kabuto_Deidara_Bullet_Big_Explotion_14</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

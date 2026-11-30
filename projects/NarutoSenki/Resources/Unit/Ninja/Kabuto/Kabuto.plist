@@ -4,915 +4,486 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>Kabuto_AirHurt_01</key>
+		<key>Kabuto_Blank</key>
 		<dict>
 			<key>frame</key>
-			<string>{{740,34},{70,56}}</string>
-			<key>offset</key>
-			<string>{-16,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{70,56}}</string>
-			<key>sourceSize</key>
-			<string>{70,56}</string>
-		</dict>
-		<key>Kabuto_AirHurt_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{687,26},{43,64}}</string>
+			<string>{{0,0},{0,0}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{43,64}}</string>
+			<string>{{0,0},{0,0}}</string>
 			<key>sourceSize</key>
-			<string>{43,64}</string>
+			<string>{1,1}</string>
 		</dict>
-		<key>Kabuto_Float_01</key>
+		<key>Kabuto_Changing_Mode_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{900,34},{70,56}}</string>
+			<string>{{1989,1667},{57,79}}</string>
 			<key>offset</key>
-			<string>{-16,0}</string>
+			<string>{1.5,-6}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{70,56}}</string>
+			<string>{{16,10},{57,79}}</string>
 			<key>sourceSize</key>
-			<string>{70,56}</string>
+			<string>{87,87}</string>
 		</dict>
-		<key>Kabuto_Float_02</key>
+		<key>Kabuto_Deidara_Bullet_Explotion_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{980,67},{77,26}}</string>
+			<string>{{1864,1817},{166,168}}</string>
 			<key>offset</key>
-			<string>{0,-3}</string>
+			<string>{1,15.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{77,26}}</string>
+			<string>{{99,48},{166,168}}</string>
 			<key>sourceSize</key>
-			<string>{77,26}</string>
-		</dict>
-		<key>Kabuto_Float_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1068,69},{82,25}}</string>
-			<key>offset</key>
-			<string>{0,-4}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{82,25}}</string>
-			<key>sourceSize</key>
-			<string>{82,25}</string>
-		</dict>
-		<key>Kabuto_Hurt_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{632,19},{51,71}}</string>
-			<key>offset</key>
-			<string>{1,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{51,71}}</string>
-			<key>sourceSize</key>
-			<string>{51,71}</string>
+			<string>{362,295}</string>
 		</dict>
 		<key>Kabuto_Hurt_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{687,26},{43,64}}</string>
+			<string>{{1989,1498},{58,81}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-0.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{43,64}}</string>
+			<string>{{6,0},{58,81}}</string>
 			<key>sourceSize</key>
-			<string>{43,64}</string>
-		</dict>
-		<key>Kabuto_Idle_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{6,10},{30,80}}</string>
-			<key>offset</key>
-			<string>{1,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{30,80}}</string>
-			<key>sourceSize</key>
-			<string>{30,80}</string>
-		</dict>
-		<key>Kabuto_Idle_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{46,10},{30,80}}</string>
-			<key>offset</key>
-			<string>{1,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{30,80}}</string>
-			<key>sourceSize</key>
-			<string>{30,80}</string>
-		</dict>
-		<key>Kabuto_Idle_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{86,10},{30,80}}</string>
-			<key>offset</key>
-			<string>{1,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{30,80}}</string>
-			<key>sourceSize</key>
-			<string>{30,80}</string>
-		</dict>
-		<key>Kabuto_Idle_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{126,10},{30,80}}</string>
-			<key>offset</key>
-			<string>{1,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{30,80}}</string>
-			<key>sourceSize</key>
-			<string>{30,80}</string>
-		</dict>
-		<key>Kabuto_Idle_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{166,10},{30,80}}</string>
-			<key>offset</key>
-			<string>{1,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{30,80}}</string>
-			<key>sourceSize</key>
-			<string>{30,80}</string>
-		</dict>
-		<key>Kabuto_Idle_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{206,10},{30,80}}</string>
-			<key>offset</key>
-			<string>{1,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{30,80}}</string>
-			<key>sourceSize</key>
-			<string>{30,80}</string>
-		</dict>
-		<key>Kabuto_KnockDown_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1068,69},{82,25}}</string>
-			<key>offset</key>
-			<string>{0,-4}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{82,25}}</string>
-			<key>sourceSize</key>
-			<string>{82,25}</string>
+			<string>{71,81}</string>
 		</dict>
 		<key>Kabuto_KnockDown_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1161,62},{79,30}}</string>
+			<string>{{1864,1987},{93,51}}</string>
+			<key>offset</key>
+			<string>{0,-0.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{1,1},{93,51}}</string>
+			<key>sourceSize</key>
+			<string>{95,52}</string>
+		</dict>
+		<key>Kabuto_KnockDown_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1989,1748},{53,60}}</string>
+			<key>offset</key>
+			<string>{0.5,0.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{2,0},{53,60}}</string>
+			<key>sourceSize</key>
+			<string>{56,61}</string>
+		</dict>
+		<key>Kabuto_LightStun</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{0,0}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{79,30}}</string>
+			<string>{{0,0},{0,0}}</string>
 			<key>sourceSize</key>
-			<string>{79,30}</string>
+			<string>{2000,700}</string>
 		</dict>
-		<key>Kabuto_KnockDown_03</key>
+		<key>Kabuto_Snake_Cloak_Big_Dragon_Lightning_Start_Exp_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1249,49},{51,41}}</string>
-			<key>offset</key>
-			<string>{3.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{51,41}}</string>
-			<key>sourceSize</key>
-			<string>{51,41}</string>
-		</dict>
-		<key>Kabuto_KnockDown_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1310,23},{45,67}}</string>
-			<key>offset</key>
-			<string>{2.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{45,67}}</string>
-			<key>sourceSize</key>
-			<string>{45,67}</string>
-		</dict>
-		<key>Kabuto_NAttack_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{10,99},{42,71}}</string>
-			<key>offset</key>
-			<string>{2,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{42,71}}</string>
-			<key>sourceSize</key>
-			<string>{42,71}</string>
-		</dict>
-		<key>Kabuto_NAttack_010</key>
-		<dict>
-			<key>frame</key>
-			<string>{{624,96},{66,74}}</string>
+			<string>{{1,1},{2002,702}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{66,74}}</string>
+			<string>{{-1,-1},{2002,702}}</string>
 			<key>sourceSize</key>
-			<string>{66,74}</string>
+			<string>{2000,700}</string>
 		</dict>
-		<key>Kabuto_NAttack_011</key>
+		<key>Kabuto_Snake_Cloak_Big_Dragon_Lightning_Start_Exp_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{697,99},{43,71}}</string>
+			<string>{{1,705},{2002,702}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{43,71}}</string>
+			<string>{{-1,-1},{2002,702}}</string>
 			<key>sourceSize</key>
-			<string>{43,71}</string>
+			<string>{2000,700}</string>
 		</dict>
-		<key>Kabuto_NAttack_02</key>
+		<key>Kabuto_Snake_Cloak_Big_Dragon_Sart_Spining_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{58,106},{69,64}}</string>
+			<string>{{1,1409},{562,568}}</string>
 			<key>offset</key>
-			<string>{12.5,0}</string>
+			<string>{-1,-1}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{69,64}}</string>
+			<string>{{18,17},{562,568}}</string>
 			<key>sourceSize</key>
-			<string>{69,64}</string>
+			<string>{600,600}</string>
 		</dict>
-		<key>Kabuto_NAttack_03</key>
+		<key>Kabuto_Snake_Cloak_Diedara_Incoming_Att_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{130,106},{66,64}}</string>
+			<string>{{2005,796},{32,84}}</string>
 			<key>offset</key>
-			<string>{13,0}</string>
+			<string>{42,-3.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{66,64}}</string>
+			<string>{{90,6},{32,84}}</string>
 			<key>sourceSize</key>
-			<string>{66,64}</string>
+			<string>{128,89}</string>
 		</dict>
-		<key>Kabuto_NAttack_04</key>
+		<key>Kabuto_Snake_Cloak_Diedara_Incoming_Dash_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{206,100},{46,70}}</string>
+			<string>{{2005,1},{32,115}}</string>
 			<key>offset</key>
-			<string>{2,0}</string>
+			<string>{32,55.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{46,70}}</string>
+			<string>{{31,2},{32,115}}</string>
 			<key>sourceSize</key>
-			<string>{46,70}</string>
+			<string>{30,230}</string>
 		</dict>
-		<key>Kabuto_NAttack_05</key>
+		<key>Kabuto_Snake_Cloak_Diedara_Incoming_Dash_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{255,105},{82,65}}</string>
+			<string>{{2005,231},{32,105}}</string>
 			<key>offset</key>
-			<string>{18.5,0}</string>
+			<string>{32,-10.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{82,65}}</string>
+			<string>{{31,73},{32,105}}</string>
 			<key>sourceSize</key>
-			<string>{82,65}</string>
+			<string>{30,230}</string>
 		</dict>
-		<key>Kabuto_NAttack_06</key>
+		<key>Kabuto_Snake_Cloak_Diedara_Incoming_Dash_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{344,105},{80,65}}</string>
+			<string>{{2005,620},{32,92}}</string>
 			<key>offset</key>
-			<string>{17,0}</string>
+			<string>{32,-71}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{80,65}}</string>
+			<string>{{31,140},{32,92}}</string>
 			<key>sourceSize</key>
-			<string>{80,65}</string>
+			<string>{30,230}</string>
 		</dict>
-		<key>Kabuto_NAttack_07</key>
+		<key>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{426,110},{49,60}}</string>
+			<string>{{565,1409},{710,406}}</string>
 			<key>offset</key>
-			<string>{2.5}</string>
+			<string>{322,-47}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{49,60}}</string>
+			<string>{{321,46},{710,406}}</string>
 			<key>sourceSize</key>
-			<string>{49,60}</string>
+			<string>{708,404}</string>
 		</dict>
-		<key>Kabuto_NAttack_08</key>
+		<key>Kabuto_Snake_Cloak_Hanzou_Main_Summon_Attack_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{479,94},{71,76}}</string>
+			<string>{{1277,1409},{710,406}}</string>
+			<key>offset</key>
+			<string>{322,-47}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{321,46},{710,406}}</string>
+			<key>sourceSize</key>
+			<string>{708,404}</string>
+		</dict>
+		<key>Kabuto_Snake_Cloak_Itachi_Dash_Att_001</key>
+		<dict>
+			<key>frame</key>
+			<string>{{83,1979},{80,63}}</string>
+			<key>offset</key>
+			<string>{0.5,0.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,-1},{80,63}}</string>
+			<key>sourceSize</key>
+			<string>{79,62}</string>
+		</dict>
+		<key>Kabuto_Snake_Cloak_Itachi_Dash_Att_002</key>
+		<dict>
+			<key>frame</key>
+			<string>{{165,1979},{71,63}}</string>
+			<key>offset</key>
+			<string>{1,0.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{5,-1},{71,63}}</string>
+			<key>sourceSize</key>
+			<string>{79,62}</string>
+		</dict>
+		<key>Kabuto_Snake_Cloak_Itachi_Dash_Att_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{512,1979},{50,63}}</string>
+			<key>offset</key>
+			<string>{-3.5,-0.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,0},{50,63}}</string>
+			<key>sourceSize</key>
+			<string>{55,62}</string>
+		</dict>
+		<key>Kabuto_Snake_Cloak_Itachi_Dash_Att_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1959,1987},{75,54}}</string>
+			<key>offset</key>
+			<string>{0.5,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,-1},{75,54}}</string>
+			<key>sourceSize</key>
+			<string>{74,52}</string>
+		</dict>
+		<key>Kabuto_Snake_Cloak_Itachi_Dash_Att_10</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{0,0}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{71,76}}</string>
+			<string>{{0,0},{0,0}}</string>
 			<key>sourceSize</key>
-			<string>{71,76}</string>
+			<string>{83,45}</string>
 		</dict>
-		<key>Kabuto_NAttack_09</key>
+		<key>Kabuto_Snake_Cloak_Itachi_Hand_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{557,95},{63,75}}</string>
+			<string>{{2005,714},{36,80}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-84.5,-67}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{63,75}}</string>
+			<string>{{70,133},{36,80}}</string>
 			<key>sourceSize</key>
-			<string>{63,75}</string>
+			<string>{344,212}</string>
 		</dict>
-		<key>Kabuto_Skill01_01</key>
+		<key>Kabuto_Snake_Cloak_Itachi_Hand_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{8,180},{25,80}}</string>
+			<string>{{2005,964},{32,80}}</string>
 			<key>offset</key>
-			<string>{0.5,0}</string>
+			<string>{-84.5,-67}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{25,80}}</string>
+			<string>{{72,133},{32,80}}</string>
 			<key>sourceSize</key>
-			<string>{25,80}</string>
+			<string>{344,212}</string>
 		</dict>
-		<key>Kabuto_Skill01_02</key>
+		<key>Kabuto_Snake_Cloak_Itachi_Incoming/Left_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{38,180},{25,80}}</string>
+			<string>{{2005,882},{33,80}}</string>
 			<key>offset</key>
-			<string>{0.5,0}</string>
+			<string>{-88,-67}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{25,80}}</string>
+			<string>{{68,133},{33,80}}</string>
 			<key>sourceSize</key>
-			<string>{25,80}</string>
+			<string>{344,212}</string>
 		</dict>
-		<key>Kabuto_Skill01_03</key>
+		<key>Kabuto_Snake_Cloak_Itachi_Incoming/Left_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{68,180},{25,80}}</string>
+			<string>{{2005,527},{33,91}}</string>
 			<key>offset</key>
-			<string>{0.5,0}</string>
+			<string>{-88,-66.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{25,80}}</string>
+			<string>{{68,127},{33,91}}</string>
 			<key>sourceSize</key>
-			<string>{25,80}</string>
+			<string>{344,212}</string>
 		</dict>
-		<key>Kabuto_Skill01_04</key>
+		<key>Kabuto_Snake_Cloak_Itachi_Incoming/Left_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{98,180},{25,80}}</string>
+			<string>{{2005,424},{33,101}}</string>
 			<key>offset</key>
-			<string>{0.5,0}</string>
+			<string>{-88,-25.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{25,80}}</string>
+			<string>{{68,81},{33,101}}</string>
 			<key>sourceSize</key>
-			<string>{25,80}</string>
+			<string>{344,212}</string>
 		</dict>
-		<key>Kabuto_Skill02_01</key>
+		<key>Kabuto_Snake_Cloak_Itachi_Incoming/Left_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{9,267},{90,65}}</string>
+			<string>{{2005,118},{33,111}}</string>
 			<key>offset</key>
-			<string>{19.5,-2}</string>
+			<string>{-88,9.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{90,65}}</string>
+			<string>{{68,41},{33,111}}</string>
 			<key>sourceSize</key>
-			<string>{90,65}</string>
+			<string>{344,212}</string>
 		</dict>
-		<key>Kabuto_Skill02_02</key>
+		<key>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_25</key>
 		<dict>
 			<key>frame</key>
-			<string>{{100,265},{90,65}}</string>
+			<string>{{1198,1817},{664,212}}</string>
 			<key>offset</key>
-			<string>{19.5,-2}</string>
+			<string>{299,-136}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{90,65}}</string>
+			<string>{{317,215},{664,212}}</string>
 			<key>sourceSize</key>
-			<string>{90,65}</string>
+			<string>{700,370}</string>
 		</dict>
-		<key>Kabuto_Skill02_03</key>
+		<key>Kabuto_Snake_Cloak_Kakuzo_Main_Attack_26</key>
 		<dict>
 			<key>frame</key>
-			<string>{{200,265},{90,65}}</string>
+			<string>{{565,1817},{631,224}}</string>
 			<key>offset</key>
-			<string>{19.5,-2}</string>
+			<string>{282.5,-130}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{90,65}}</string>
+			<string>{{317,203},{631,224}}</string>
 			<key>sourceSize</key>
-			<string>{90,65}</string>
+			<string>{700,370}</string>
 		</dict>
-		<key>Kabuto_Skill02_04</key>
+		<key>Kabuto_Snake_Cloak_N_2_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{300,265},{90,65}}</string>
+			<string>{{1989,1409},{58,87}}</string>
 			<key>offset</key>
-			<string>{19.5,-2}</string>
+			<string>{-9,-36.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{90,65}}</string>
+			<string>{{52,72},{58,87}}</string>
 			<key>sourceSize</key>
-			<string>{90,65}</string>
+			<string>{179,158}</string>
 		</dict>
-		<key>Kabuto_Skill02_05</key>
+		<key>Kabuto_Snake_Cloak_Nagato_Incoming_Dash_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{400,265},{90,65}}</string>
+			<string>{{1989,1581},{55,84}}</string>
 			<key>offset</key>
-			<string>{19.5,-2}</string>
+			<string>{50.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{90,65}}</string>
+			<string>{{50,-1},{55,84}}</string>
 			<key>sourceSize</key>
-			<string>{90,65}</string>
+			<string>{54,82}</string>
 		</dict>
-		<key>Kabuto_Skill03_01</key>
+		<key>Kabuto_Snake_Cloak_Nagato_Incoming_Dash_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{13,342},{205,170}}</string>
+			<string>{{2005,338},{40,84}}</string>
 			<key>offset</key>
-			<string>{89,-2}</string>
+			<string>{51,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{205,170}}</string>
+			<string>{{58,-1},{40,84}}</string>
 			<key>sourceSize</key>
-			<string>{205,170}</string>
-		</dict>
-		<key>Kabuto_Skill03_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{223,342},{205,170}}</string>
-			<key>offset</key>
-			<string>{89,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{205,170}}</string>
-			<key>sourceSize</key>
-			<string>{205,170}</string>
-		</dict>
-		<key>Kabuto_Skill03_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{433,342},{205,170}}</string>
-			<key>offset</key>
-			<string>{89,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{205,170}}</string>
-			<key>sourceSize</key>
-			<string>{205,170}</string>
-		</dict>
-		<key>Kabuto_Skill03_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{643,342},{205,170}}</string>
-			<key>offset</key>
-			<string>{89,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{205,170}}</string>
-			<key>sourceSize</key>
-			<string>{205,170}</string>
-		</dict>
-		<key>Kabuto_Skill03_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{853,342},{205,170}}</string>
-			<key>offset</key>
-			<string>{89,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{205,170}}</string>
-			<key>sourceSize</key>
-			<string>{205,170}</string>
-		</dict>
-		<key>Kabuto_Skill03_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1063,342},{205,170}}</string>
-			<key>offset</key>
-			<string>{89,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{205,170}}</string>
-			<key>sourceSize</key>
-			<string>{205,170}</string>
-		</dict>
-		<key>Kabuto_Skill03_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1273,342},{205,170}}</string>
-			<key>offset</key>
-			<string>{89,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{205,170}}</string>
-			<key>sourceSize</key>
-			<string>{205,170}</string>
-		</dict>
-		<key>Kabuto_Skill03_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1483,342},{205,170}}</string>
-			<key>offset</key>
-			<string>{89,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{205,170}}</string>
-			<key>sourceSize</key>
-			<string>{205,170}</string>
-		</dict>
-		<key>Kabuto_Skill04_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{8,516},{55,105}}</string>
-			<key>offset</key>
-			<string>{-1,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{55,105}}</string>
-			<key>sourceSize</key>
-			<string>{55,105}</string>
-		</dict>
-		<key>Kabuto_Skill04_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{68,516},{55,105}}</string>
-			<key>offset</key>
-			<string>{-1,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{55,105}}</string>
-			<key>sourceSize</key>
-			<string>{55,105}</string>
-		</dict>
-		<key>Kabuto_Skill04_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{128,516},{55,105}}</string>
-			<key>offset</key>
-			<string>{-1,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{55,105}}</string>
-			<key>sourceSize</key>
-			<string>{55,105}</string>
-		</dict>
-		<key>Kabuto_Skill04_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{188,516},{55,105}}</string>
-			<key>offset</key>
-			<string>{-1,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{55,105}}</string>
-			<key>sourceSize</key>
-			<string>{55,105}</string>
-		</dict>
-		<key>Kabuto_Skill04_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{248,516},{55,105}}</string>
-			<key>offset</key>
-			<string>{-1,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{55,105}}</string>
-			<key>sourceSize</key>
-			<string>{55,105}</string>
-		</dict>
-		<key>Kabuto_Skill04_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{308,516},{55,105}}</string>
-			<key>offset</key>
-			<string>{-1,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{55,105}}</string>
-			<key>sourceSize</key>
-			<string>{55,105}</string>
-		</dict>
-		<key>Kabuto_Skill04_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{368,516},{55,105}}</string>
-			<key>offset</key>
-			<string>{-1,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{55,105}}</string>
-			<key>sourceSize</key>
-			<string>{55,105}</string>
-		</dict>
-		<key>Kabuto_Skill05_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{8,625},{105,95}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{105,95}}</string>
-			<key>sourceSize</key>
-			<string>{105,95}</string>
-		</dict>
-		<key>Kabuto_Skill05_010</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1018,625},{105,95}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{105,95}}</string>
-			<key>sourceSize</key>
-			<string>{105,95}</string>
-		</dict>
-		<key>Kabuto_Skill05_011</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1128,625},{105,95}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{105,95}}</string>
-			<key>sourceSize</key>
-			<string>{105,95}</string>
-		</dict>
-		<key>Kabuto_Skill05_012</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1238,625},{105,95}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{105,95}}</string>
-			<key>sourceSize</key>
-			<string>{105,95}</string>
-		</dict>
-		<key>Kabuto_Skill05_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{118,625},{105,95}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{105,95}}</string>
-			<key>sourceSize</key>
-			<string>{105,95}</string>
-		</dict>
-		<key>Kabuto_Skill05_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{228,625},{105,95}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{105,95}}</string>
-			<key>sourceSize</key>
-			<string>{105,95}</string>
-		</dict>
-		<key>Kabuto_Skill05_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{338,625},{105,95}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{105,95}}</string>
-			<key>sourceSize</key>
-			<string>{105,95}</string>
-		</dict>
-		<key>Kabuto_Skill05_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{448,625},{105,95}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{105,95}}</string>
-			<key>sourceSize</key>
-			<string>{105,95}</string>
-		</dict>
-		<key>Kabuto_Skill05_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{558,625},{105,95}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{105,95}}</string>
-			<key>sourceSize</key>
-			<string>{105,95}</string>
-		</dict>
-		<key>Kabuto_Skill05_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{668,625},{105,95}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{105,95}}</string>
-			<key>sourceSize</key>
-			<string>{105,95}</string>
-		</dict>
-		<key>Kabuto_Skill05_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{778,625},{105,95}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{105,95}}</string>
-			<key>sourceSize</key>
-			<string>{105,95}</string>
-		</dict>
-		<key>Kabuto_Skill05_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{898,625},{105,95}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{105,95}}</string>
-			<key>sourceSize</key>
-			<string>{105,95}</string>
+			<string>{54,82}</string>
 		</dict>
 		<key>Kabuto_Walk_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{244,38},{66,52}}</string>
+			<string>{{1,1979},{80,66}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{66,52}}</string>
+			<string>{{-1,-1},{80,66}}</string>
 			<key>sourceSize</key>
-			<string>{66,52}</string>
+			<string>{78,64}</string>
 		</dict>
 		<key>Kabuto_Walk_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{313,40},{67,50}}</string>
+			<string>{{375,1979},{67,64}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{67,50}}</string>
+			<string>{{-1,-1},{67,64}}</string>
 			<key>sourceSize</key>
-			<string>{67,50}</string>
+			<string>{65,62}</string>
 		</dict>
 		<key>Kabuto_Walk_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{383,42},{47,48}}</string>
+			<string>{{444,1979},{66,64}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{47,48}}</string>
+			<string>{{-1,-1},{66,64}}</string>
 			<key>sourceSize</key>
-			<string>{47,48}</string>
+			<string>{64,62}</string>
 		</dict>
 		<key>Kabuto_Walk_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{434,39},{66,51}}</string>
+			<string>{{308,1979},{65,66}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{66,51}}</string>
+			<string>{{-1,-1},{65,66}}</string>
 			<key>sourceSize</key>
-			<string>{66,51}</string>
+			<string>{63,64}</string>
 		</dict>
 		<key>Kabuto_Walk_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{503,40},{67,50}}</string>
+			<string>{{238,1979},{68,65}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{67,50}}</string>
+			<string>{{-1,-1},{68,65}}</string>
 			<key>sourceSize</key>
-			<string>{67,50}</string>
-		</dict>
-		<key>Kabuto_Walk_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{573,41},{47,49}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{47,49}}</string>
-			<key>sourceSize</key>
-			<string>{47,49}</string>
+			<string>{66,63}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -922,9 +493,7 @@
 		<key>realTextureFileName</key>
 		<string>Kabuto.png</string>
 		<key>size</key>
-		<string>{1700,800}</string>
-		<key>smartupdate</key>
-		<string>$TexturePacker:SmartUpdate:09c14608f2b9d5598e40d3f979b48bb7$</string>
+		<string>{2048,2047}</string>
 		<key>textureFileName</key>
 		<string>Kabuto.png</string>
 	</dict>
