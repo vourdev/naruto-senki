@@ -13,7 +13,6 @@ namespace SkillEnum
 	mk_const(Crash);
 	mk_const(Crash2);
 	mk_const(DeidaraBom);
-	mk_const(Dogs);
 	mk_const(DotonPillar);
 	mk_const(FakeDeidara);
 	mk_const(FakeItachi);
@@ -41,7 +40,6 @@ namespace SkillEnum
 	mk_const(LeeBom);
 	mk_const(Mine);
 	mk_const(Mouse);
-	mk_const(Paku);
 	mk_const(PaperRain);
 	mk_const(Qilin);
 	mk_const(QuanRen);
@@ -69,7 +67,6 @@ namespace SkillEnum
 	mk_const(SuiRyuDan);
 	mk_const(TamaBomb);
 	mk_const(Tenmu);
-	mk_const(ThunderWave);
 	mk_const(Tiger);
 	mk_const(Traps);
 	mk_const(Tsukuyomi);

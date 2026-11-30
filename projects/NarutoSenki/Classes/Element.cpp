@@ -281,8 +281,7 @@ void Monster::setAI(float dt)
 		}
 		else if (abs(sp.x) > 32 || abs(sp.y) > 16)
 		{
-			if (charName != "Dogs" &&
-				charName != "Mine" &&
+			if (charName != "Mine" &&
 				charName != "ExpPapper" &&
 				charName != "Traps" &&
 				charName != "Yominuma" &&

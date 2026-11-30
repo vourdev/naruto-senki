@@ -9,9 +9,6 @@ namespace SummonEnum
 	// Deidara
 	mk_const(Centipede);
 
-	// Kakashi
-	mk_const(DogWall);
-
 	// Naruto
 	mk_const(Kurama);
 

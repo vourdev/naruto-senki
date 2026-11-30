@@ -3592,12 +3592,6 @@ void CharacterBase::setMon(const string &monFile)
 		_monsterArray.push_back(monster);
 		monster->attack(NAttack);
 	}
-	else if (monName == "ThunderWave")
-	{
-		monster->setPosition(Vec2(getPositionX(), getPositionY() - 1));
-		_monsterArray.push_back(monster);
-		monster->attack(NAttack);
-	}
 	else if (monName == "Jibaku" ||
 			 monName == "JibakuEX")
 	{
@@ -3648,7 +3642,6 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "Yataikuzu" ||
 			 monName == "MadaraYataikuzu" ||
 			 monName == "Yominuma" ||
-			 monName == "Dogs" ||
 			 monName == "Sanbao" ||
 			 monName == "Tsukuyomi" ||
 			 monName == "Shark")
