@@ -49,6 +49,8 @@ HEROES = {
     # V4 kit replacements (Kakashi War, Kakuzu Edo Tensei; Kabuto Snake Cloak is listed above)
     "Kakashi": "one_form",
     "Kakuzu": "one_form",
+    # V5 kit replacements (Isshiki is listed above)
+    "Shisui": "one_form",
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "Jiraiya": "two_form_base", "SageJiraiya": "two_form_final",
@@ -82,7 +84,7 @@ NOT_ON_CURVE = frozenset([
     "Kidomaru", "Kimimaro", "Kisame", "Konan", "Kushimaru", "Lee", "Menma", "Mifune",
     "MinatoHokage", "Mizuki", "Motoi", "Nagato", "Naruto", "Neji", "Omoi", "Orochimaru",
     "Pain", "Raido", "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
-    "Sakura", "Sasori", "Shikamaru", "Shino", "Shisui", "Suigetsu", "Tayuya", "Temari", "Tenten",
+    "Sakura", "Sasori", "Shikamaru", "Shino", "Suigetsu", "Tayuya", "Temari", "Tenten",
     "Torune", "Tsunade", "Utakata", "Zabuza", "Zetsu"
 ])
 
