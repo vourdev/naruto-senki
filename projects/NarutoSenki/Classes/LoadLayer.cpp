@@ -334,6 +334,14 @@ void LoadLayer::perloadCharIMG(const string &name)
 		formsheets::defer(HeroEnum::NarutoBaryon);
 		KTools::prepareFileOGG(HeroEnum::NarutoBaryon);
 	}
+	else if (name == HeroEnum::Boruto)
+	{
+		// Boruto -> Borushiki -> BorutoAdult (setTransform at the end of skill05); forms load on demand
+		formsheets::defer(HeroEnum::Borushiki);
+		formsheets::defer(HeroEnum::BorutoAdult);
+		KTools::prepareFileOGG(HeroEnum::Borushiki);
+		KTools::prepareFileOGG(HeroEnum::BorutoAdult);
+	}
 	else if (name == HeroEnum::Momoshiki)
 	{
 		toggleCharSheets(HeroEnum::MomoshikiImmortal, false);
@@ -476,6 +484,15 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		toggleCharSheets(HeroEnum::NarutoBaryon, true);
 		KTools::prepareFileOGG(HeroEnum::NarutoHokage, true);
 		KTools::prepareFileOGG(HeroEnum::NarutoBaryon, true);
+	}
+	else if (name == HeroEnum::Boruto || name == HeroEnum::Borushiki || name == HeroEnum::BorutoAdult)
+	{
+		toggleCharSheets(HeroEnum::Boruto, true);
+		toggleCharSheets(HeroEnum::Borushiki, true);
+		toggleCharSheets(HeroEnum::BorutoAdult, true);
+		KTools::prepareFileOGG(HeroEnum::Boruto, true);
+		KTools::prepareFileOGG(HeroEnum::Borushiki, true);
+		KTools::prepareFileOGG(HeroEnum::BorutoAdult, true);
 	}
 	else if (name == HeroEnum::Momoshiki || name == HeroEnum::MomoshikiImmortal)
 	{

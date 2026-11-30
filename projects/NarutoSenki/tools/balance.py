@@ -67,7 +67,8 @@ HEROES = {
     "Momoshiki": "two_form_base", "MomoshikiImmortal": "two_form_final",
     # ShindenSasuke (standalone Page Extra hero, ougi 2 = 12 s Perfect Susanoo transform using skill11)
     "ShindenSasuke": "one_form",
-    "Boruto": "one_form",
+    "Boruto": "three_form_base", "Borushiki": "three_form_mid", "BorutoAdult": "three_form_final",
+    "KonohamaruAdult": "one_form",
     "KillerBee": "one_form",
     # three forms: weak early, strong late (first two forms are stock)
     "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm

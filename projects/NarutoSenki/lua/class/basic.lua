@@ -48,7 +48,7 @@ ns.CharactersLayout = {
     -- Row 1: Movie & Shinden (left) | Otsutsuki / Mythical (right)
     'Toneri',       'Menma',        'ShindenSasuke', 'NarutoHokage', 'Kaguya',      'Hagoromo',     'Ashura',       'Isshiki',
     -- Row 2: New Era & Otsutsuki II
-    'Boruto',       _None,          _None,          _None,          'Hamura',       'Momoshiki',    _None,          _None,
+    'Boruto',       'KonohamaruAdult', _None,       _None,          'Hamura',       'Momoshiki',    _None,          _None,
     -- Row 3: Empty '?' slots
     _None,          _None,          _None,          _None,          _None,          _None,          _None,          _None,
 }
@@ -104,7 +104,7 @@ ns.RosterPages = {
         sections = {
             { row = 0, col = 0, cols = 4, label = 'MOVIE & SHINDEN' },
             { row = 0, col = 4, cols = 4, label = 'OTSUTSUKI' },
-            { row = 1, col = 0, cols = 1, label = 'NEW ERA' },
+            { row = 1, col = 0, cols = 2, label = 'NEW ERA' },
             { row = 1, col = 4, cols = 2, label = 'OTSUTSUKI II' },
         },
     },

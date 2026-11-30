@@ -19,7 +19,9 @@ local transformList = {
     ['ObitoRikudou'] = 'ObitoZetsu',
     ['Danzo'] = 'DanzoAwakened',
     ['NarutoHokage'] = 'NarutoBaryon',
-    ['Momoshiki'] = 'MomoshikiImmortal'
+    ['Momoshiki'] = 'MomoshikiImmortal',
+    ['Boruto'] = 'Borushiki',
+    ['Borushiki'] = 'BorutoAdult'
 }
 
 local useFull2ImageList = {

@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Borushiki</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">47</p>
+			<p type="attackRangeY">90</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Borushiki_Idle_01</f>
+			<f>Borushiki_Idle_02</f>
+			<f>Borushiki_Idle_03</f>
+			<f>Borushiki_Idle_04</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Borushiki_Walk_01</f>
+			<e type="setSound">Audio/Borushiki/lari.ogg</e>
+			<f>Borushiki_Walk_02</f>
+			<f>Borushiki_Walk_03</f>
+			<f>Borushiki_Walk_04</f>
+			<e type="setSound">Audio/Borushiki/lari.ogg</e>
+			<f>Borushiki_Walk_05</f>
+			<f>Borushiki_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Borushiki_Hurt_01</f>
+			<f>Borushiki_Hurt_02</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Borushiki_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Borushiki_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>Borushiki_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>Borushiki_KnockDown_03</f>
+			<f>Borushiki_KnockDown_04</f>
+			<f>Borushiki_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Borushiki_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Borushiki_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>Borushiki_Float_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Borushiki_KnockDown_01</f>
+			<f>Borushiki_KnockDown_02</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">120</p>
+			<p type="attackRangeX">6</p>
+			<p type="attackRangeY">12</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Borushiki_NAttack_01</f>
+			<e type="setMove">25</e>
+			<f>Borushiki_NAttack_02</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Borushiki/NAttack02.ogg</e>
+			<f>Borushiki_NAttack_03</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Borushiki_NAttack_04</f>
+			<f>Borushiki_NAttack_05</f>
+			<e type="setMove">-10</e>
+			<f>Borushiki_NAttack_06</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Borushiki/NAttack02.ogg</e>
+			<f>Borushiki_NAttack_07</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Borushiki_NAttack_08</f>
+			<f>Borushiki_NAttack_09</f>
+			<f>Borushiki_NAttack_010</f>
+			<e type="setMove">30</e>
+			<e type="setSound">Audio/Borushiki/Combo1.ogg</e>
+			<f>Borushiki_NAttack_011</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Borushiki_NAttack_012</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Borushiki_NAttack_013</f>
+			<e type="setSound">Audio/Borushiki/NAttack02.ogg</e>
+			<f>Borushiki_NAttack_014</f>
+			<f>Borushiki_NAttack_015</f>
+			<f>Borushiki_NAttack_016</f>
+			<e type="setSound">Audio/Borushiki/dash.ogg</e>
+			<f>Borushiki_Blank</f>
+			<f>Borushiki_Blank</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Borushiki_Blank</f>
+			<f>Borushiki_Blank</f>
+			<f>Borushiki_NAttack_017</f>
+			<e type="setMove">10</e>
+			<f>Borushiki_NAttack_018</f>
+			<f>Borushiki_NAttack_019</f>
+			<e type="setSound">Audio/Borushiki/Combo1.ogg</e>
+			<f>Borushiki_NAttack_020</f>
+			<e type="setSound">Audio/Borushiki/NAttack02.ogg</e>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Borushiki_NAttack_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Borushiki_NAttack_022</f>
+			<e type="setMove">10</e>
+			<f>Borushiki_NAttack_023</f>
+			<e type="setSound">Audio/Borushiki/Combo1.ogg</e>
+			<f>Borushiki_NAttack_024</f>
+			<e type="setSound">Audio/Borushiki/NAttack02.ogg</e>
+			<e type="setMove">25</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Borushiki_NAttack_025</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Borushiki_NAttack_026</f>
+			<e type="setMove">10</e>
+			<f>Borushiki_NAttack_027</f>
+			<f>Borushiki_NAttack_028</f>
+			<e type="setMove">10</e>
+			<f>Borushiki_NAttack_029</f>
+			<e type="setSound">Audio/Borushiki/Combo2.ogg</e>
+			<f>Borushiki_NAttack_030</f>
+			<e type="setSound">Audio/Borushiki/NAttack02.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setMove">15</e>
+			<f>Borushiki_NAttack_031</f>
+			<f>Borushiki_NAttack_032</f>
+			<f>Borushiki_NAttack_033</f>
+			<e type="setMove">10</e>
+			<f>Borushiki_NAttack_034</f>
+			<e type="setSound">Audio/Borushiki/dash.ogg</e>
+			<f>Borushiki_NAttack_035</f>
+			<f>Borushiki_NAttack_036</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">125</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">10</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>Borushiki_BorushikiNMF_Skill01_01</f>
+			<e type="setDelay">10</e>
+			<f>Borushiki_BorushikiNMF_Skill01_01</f>
+			<e type="setCommand">setInvincible</e>
+			<f>Borushiki_BorushikiNMF_Skill01_02</f>
+			<e type="setSound">Audio/Borushiki/dash.ogg</e>
+			<e type="setMove">250</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill01_03</f>
+			<f>Borushiki_BorushikiNMF_Skill01_04</f>
+			<e type="setCommand">reInvincible</e>
+			<e type="setSound">Audio/Borushiki/Skill01.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill01_05</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Borushiki/Skill04_03.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill01_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill01_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/Skill04_03.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill01_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill01_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/Skill04_03.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill01_010</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill01_011</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Borushiki/Skill04_03.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill01_012</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill01_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/Skill04_03.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill01_014</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill01_015</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Borushiki/Skill04_03.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill01_016</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill01_017</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">107</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>Borushiki_BorushikiNMF_Skill02_01</f>
+			<e type="setSound">Audio/Borushiki/Skill02.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_02</f>
+			<e type="setSound">Audio/Borushiki/chargerasen.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_03</f>
+			<f>Borushiki_BorushikiNMF_Skill02_04</f>
+			<f>Borushiki_BorushikiNMF_Skill02_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_010</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Borushiki/Anginn.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_011</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill02_012</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill02_013</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill02_014</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/EXrasen.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill02_015</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill02_016</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill02_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill02_018</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill02_019</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill02_020</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill02_021</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">109</p>
+			<p type="attackRangeX">30</p>
+			<p type="attackRangeY">30</p>
+			<p type="cd">20</p>
+		</data>
+		<frame>
+			<f>Borushiki_BorushikiNMF_Skill03_01</f>
+			<e type="setSound">Audio/Borushiki/Skill03_01.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill03_02</f>
+			<f>Borushiki_BorushikiNMF_Skill03_03</f>
+			<e type="setSound">Audio/Borushiki/dash.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<f>Borushiki_Blank</f>
+			<f>Borushiki_Blank</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Borushiki_Blank</f>
+			<f>Borushiki_Blank</f>
+			<e type="setCommand">reInvincible</e>
+			<f>Borushiki_BorushikiNMF_Skill03_04</f>
+			<f>Borushiki_BorushikiNMF_Skill03_05</f>
+			<f>Borushiki_BorushikiNMF_Skill03_06</f>
+			<e type="setSound">Audio/Borushiki/Skill03_02.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill03_07</f>
+			<f>Borushiki_BorushikiNMF_Skill03_08</f>
+			<f>Borushiki_BorushikiNMF_Skill03_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/Bukgh.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill03_010</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_011</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_012</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_014</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_015</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_016</f>
+			<f>Borushiki_BorushikiNMF_Skill03_017</f>
+			<f>Borushiki_BorushikiNMF_Skill03_018</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_019</f>
+			<f>Borushiki_BorushikiNMF_Skill03_020</f>
+			<f>Borushiki_BorushikiNMF_Skill03_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/chargerasen.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill03_022</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_024</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_025</f>
+			<f>Borushiki_BorushikiNMF_Skill03_026</f>
+			<f>Borushiki_BorushikiNMF_Skill03_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/chargerasen.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill03_022</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_023</f>
+			<e type="setSound">Audio/Borushiki/Skill03_03.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_024</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_025</f>
+			<f>Borushiki_BorushikiNMF_Skill03_026</f>
+			<f>Borushiki_BorushikiNMF_Skill03_027</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/fx_Skill02.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill03_028</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_029</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_030</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_031</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_032</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill03_033</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">114</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">40</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill04_01</f>
+			<f>Borushiki_BorushikiNMF_Skill04_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/chargerasen.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill04_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_04</f>
+			<e type="setSound">Audio/Borushiki/Skill04.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill04_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill04_010</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_011</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill04_012</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill04_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill04_010</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_011</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/DemageC.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill04_012</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/rsledak1.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill04_014</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_015</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_016</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_018</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_021</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_022</f>
+			<e type="setSound">Audio/Borushiki/rsledak2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_023</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_024</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill04_025</f>
+			<f>Borushiki_BorushikiNMF_Skill04_026</f>
+			<f>Borushiki_BorushikiNMF_Skill04_027</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">168</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">50</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill05_01</f>
+			<f>Borushiki_BorushikiNMF_Skill05_02</f>
+			<e type="setSound">Audio/Borushiki/chargechakra.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill05_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_04</f>
+			<f>Borushiki_BorushikiNMF_Skill05_05</f>
+			<e type="setSound">Audio/Borushiki/Skill05.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill05_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_07</f>
+			<f>Borushiki_BorushikiNMF_Skill05_08</f>
+			<f>Borushiki_BorushikiNMF_Skill05_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_010</f>
+			<f>Borushiki_BorushikiNMF_Skill05_011</f>
+			<f>Borushiki_BorushikiNMF_Skill05_012</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_013</f>
+			<e type="setSound">Audio/Borushiki/dash.ogg</e>
+			<f>Borushiki_Blank</f>
+			<f>Borushiki_Blank</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Borushiki_Blank</f>
+			<f>Borushiki_Blank</f>
+			<f>Borushiki_BorushikiNMF_Skill05_014</f>
+			<f>Borushiki_BorushikiNMF_Skill05_015</f>
+			<f>Borushiki_BorushikiNMF_Skill05_016</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/Bukgh.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill05_017</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_018</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_021</f>
+			<f>Borushiki_BorushikiNMF_Skill05_022</f>
+			<f>Borushiki_BorushikiNMF_Skill05_023</f>
+			<f>Borushiki_BorushikiNMF_Skill05_024</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/Skill04_03.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill05_025</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_026</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/Skill04_03.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill05_027</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_028</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/Skill04_03.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill05_029</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_030</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/Skill04_03.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill05_031</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_032</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/Skill04_03.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill05_033</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_034</f>
+			<e type="setSound">Audio/Borushiki/dash.ogg</e>
+			<f>Borushiki_Blank</f>
+			<f>Borushiki_Blank</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Borushiki_Blank</f>
+			<f>Borushiki_Blank</f>
+			<f>Borushiki_BorushikiNMF_Skill05_035</f>
+			<f>Borushiki_BorushikiNMF_Skill05_036</f>
+			<f>Borushiki_BorushikiNMF_Skill05_037</f>
+			<f>Borushiki_BorushikiNMF_Skill05_038</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Borushiki/chargerasen.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill05_039</f>
+			<f>Borushiki_BorushikiNMF_Skill05_040</f>
+			<f>Borushiki_BorushikiNMF_Skill05_041</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_042</f>
+			<e type="setOugis">10</e>
+			<f>Borushiki_BorushikiNMF_Skill05_043</f>
+			<f>Borushiki_BorushikiNMF_Skill05_044</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_045</f>
+			<f>Borushiki_BorushikiNMF_Skill05_046</f>
+			<f>Borushiki_BorushikiNMF_Skill05_047</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_048</f>
+			<f>Borushiki_BorushikiNMF_Skill05_049</f>
+			<f>Borushiki_BorushikiNMF_Skill05_050</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_051</f>
+			<f>Borushiki_BorushikiNMF_Skill05_052</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Borushiki/BOOM.ogg</e>
+			<f>Borushiki_BorushikiNMF_Skill05_053</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_054</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_055</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_056</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_057</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_058</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_059</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_060</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_061</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_062</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_063</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_064</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_065</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_066</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_067</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_068</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_069</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Borushiki_BorushikiNMF_Skill05_070</f>
+			<e type="setTransform">40</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

@@ -111,6 +111,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Momoshiki,
 	HeroEnum::Isshiki,
 	HeroEnum::Boruto,
+	HeroEnum::KonohamaruAdult,
 	HeroEnum::KillerBee,
 };
 

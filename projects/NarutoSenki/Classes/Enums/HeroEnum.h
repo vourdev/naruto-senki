@@ -152,6 +152,9 @@ namespace HeroEnum
 	mk_const(NarutoHokage);
 	mk_const(NarutoBaryon);
 	mk_const(Boruto);
+	mk_const(Borushiki);
+	mk_const(BorutoAdult);
+	mk_const(KonohamaruAdult);
 	mk_const(KillerBee);
 
 	// v1.27 official batch characters

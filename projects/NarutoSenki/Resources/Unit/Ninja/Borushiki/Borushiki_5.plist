@@ -4,7 +4,7 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>Boruto_BorushikiNMF_Skill01_010</key>
+		<key>Borushiki_BorushikiNMF_Skill01_010</key>
 		<dict>
 			<key>frame</key>
 			<string>{{910,1},{408,320}}</string>
@@ -17,7 +17,7 @@
 			<key>sourceSize</key>
 			<string>{492,356}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill01_011</key>
+		<key>Borushiki_BorushikiNMF_Skill01_011</key>
 		<dict>
 			<key>frame</key>
 			<string>{{435,1731},{432,129}}</string>
@@ -30,7 +30,7 @@
 			<key>sourceSize</key>
 			<string>{492,356}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill01_012</key>
+		<key>Borushiki_BorushikiNMF_Skill01_012</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,547},{432,228}}</string>
@@ -43,7 +43,7 @@
 			<key>sourceSize</key>
 			<string>{492,356}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill01_013</key>
+		<key>Borushiki_BorushikiNMF_Skill01_013</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1},{465,314}}</string>
@@ -56,7 +56,7 @@
 			<key>sourceSize</key>
 			<string>{492,356}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill01_015</key>
+		<key>Borushiki_BorushikiNMF_Skill01_015</key>
 		<dict>
 			<key>frame</key>
 			<string>{{468,1},{440,311}}</string>
@@ -69,7 +69,7 @@
 			<key>sourceSize</key>
 			<string>{492,356}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill01_016</key>
+		<key>Borushiki_BorushikiNMF_Skill01_016</key>
 		<dict>
 			<key>frame</key>
 			<string>{{468,314},{388,308}}</string>
@@ -82,7 +82,7 @@
 			<key>sourceSize</key>
 			<string>{492,356}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill01_05</key>
+		<key>Borushiki_BorushikiNMF_Skill01_05</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1865},{432,129}}</string>
@@ -95,7 +95,7 @@
 			<key>sourceSize</key>
 			<string>{492,356}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill01_06</key>
+		<key>Borushiki_BorushikiNMF_Skill01_06</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,317},{438,228}}</string>
@@ -108,7 +108,7 @@
 			<key>sourceSize</key>
 			<string>{492,356}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill02_011</key>
+		<key>Borushiki_BorushikiNMF_Skill02_011</key>
 		<dict>
 			<key>frame</key>
 			<string>{{435,1862},{408,122}}</string>
@@ -121,7 +121,7 @@
 			<key>sourceSize</key>
 			<string>{486,210}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill02_012</key>
+		<key>Borushiki_BorushikiNMF_Skill02_012</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1731},{432,132}}</string>
@@ -134,7 +134,7 @@
 			<key>sourceSize</key>
 			<string>{486,210}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill02_013</key>
+		<key>Borushiki_BorushikiNMF_Skill02_013</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1596},{434,133}}</string>
@@ -147,7 +147,7 @@
 			<key>sourceSize</key>
 			<string>{486,210}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill02_015</key>
+		<key>Borushiki_BorushikiNMF_Skill02_015</key>
 		<dict>
 			<key>frame</key>
 			<string>{{880,1268},{395,183}}</string>
@@ -160,7 +160,7 @@
 			<key>sourceSize</key>
 			<string>{486,210}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill02_016</key>
+		<key>Borushiki_BorushikiNMF_Skill02_016</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1616,1265},{383,197}}</string>
@@ -173,7 +173,7 @@
 			<key>sourceSize</key>
 			<string>{486,210}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill02_017</key>
+		<key>Borushiki_BorushikiNMF_Skill02_017</key>
 		<dict>
 			<key>frame</key>
 			<string>{{493,1123},{385,195}}</string>
@@ -186,7 +186,7 @@
 			<key>sourceSize</key>
 			<string>{486,210}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill02_018</key>
+		<key>Borushiki_BorushikiNMF_Skill02_018</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1616,1067},{385,196}}</string>
@@ -199,7 +199,7 @@
 			<key>sourceSize</key>
 			<string>{486,210}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill02_019</key>
+		<key>Borushiki_BorushikiNMF_Skill02_019</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1226,1067},{388,199}}</string>
@@ -212,7 +212,7 @@
 			<key>sourceSize</key>
 			<string>{486,210}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill02_020</key>
+		<key>Borushiki_BorushikiNMF_Skill02_020</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1238},{376,194}}</string>
@@ -225,7 +225,7 @@
 			<key>sourceSize</key>
 			<string>{486,210}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill03_016</key>
+		<key>Borushiki_BorushikiNMF_Skill03_016</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1465,631},{339,260}}</string>
@@ -238,7 +238,7 @@
 			<key>sourceSize</key>
 			<string>{382,472}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill03_017</key>
+		<key>Borushiki_BorushikiNMF_Skill03_017</key>
 		<dict>
 			<key>frame</key>
 			<string>{{379,1320},{338,203}}</string>
@@ -251,7 +251,7 @@
 			<key>sourceSize</key>
 			<string>{382,472}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill03_027</key>
+		<key>Borushiki_BorushikiNMF_Skill03_027</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1434},{368,160}}</string>
@@ -264,7 +264,7 @@
 			<key>sourceSize</key>
 			<string>{536,180}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill03_028</key>
+		<key>Borushiki_BorushikiNMF_Skill03_028</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1465,893},{491,172}}</string>
@@ -277,7 +277,7 @@
 			<key>sourceSize</key>
 			<string>{536,180}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill03_031</key>
+		<key>Borushiki_BorushikiNMF_Skill03_031</key>
 		<dict>
 			<key>frame</key>
 			<string>{{734,953},{490,168}}</string>
@@ -290,7 +290,7 @@
 			<key>sourceSize</key>
 			<string>{536,180}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill03_032</key>
+		<key>Borushiki_BorushikiNMF_Skill03_032</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1076},{490,160}}</string>
@@ -303,7 +303,7 @@
 			<key>sourceSize</key>
 			<string>{536,180}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill04_010</key>
+		<key>Borushiki_BorushikiNMF_Skill04_010</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1465,332},{306,297}}</string>
@@ -316,7 +316,7 @@
 			<key>sourceSize</key>
 			<string>{692,542}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill04_011</key>
+		<key>Borushiki_BorushikiNMF_Skill04_011</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1157,631},{306,297}}</string>
@@ -329,7 +329,7 @@
 			<key>sourceSize</key>
 			<string>{692,542}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill04_012</key>
+		<key>Borushiki_BorushikiNMF_Skill04_012</key>
 		<dict>
 			<key>frame</key>
 			<string>{{734,654},{306,297}}</string>
@@ -342,7 +342,7 @@
 			<key>sourceSize</key>
 			<string>{692,542}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill04_07</key>
+		<key>Borushiki_BorushikiNMF_Skill04_07</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,777},{306,297}}</string>
@@ -355,7 +355,7 @@
 			<key>sourceSize</key>
 			<string>{692,542}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill04_08</key>
+		<key>Borushiki_BorushikiNMF_Skill04_08</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1157,332},{306,297}}</string>
@@ -368,7 +368,7 @@
 			<key>sourceSize</key>
 			<string>{692,542}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill05_045</key>
+		<key>Borushiki_BorushikiNMF_Skill05_045</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1320,1},{297,329}}</string>
@@ -381,7 +381,7 @@
 			<key>sourceSize</key>
 			<string>{662,482}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill05_046</key>
+		<key>Borushiki_BorushikiNMF_Skill05_046</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1619,1},{297,329}}</string>
@@ -394,7 +394,7 @@
 			<key>sourceSize</key>
 			<string>{662,482}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill05_047</key>
+		<key>Borushiki_BorushikiNMF_Skill05_047</key>
 		<dict>
 			<key>frame</key>
 			<string>{{858,323},{297,329}}</string>
@@ -407,7 +407,7 @@
 			<key>sourceSize</key>
 			<string>{662,482}</string>
 		</dict>
-		<key>Boruto_BorushikiNMF_Skill05_048</key>
+		<key>Borushiki_BorushikiNMF_Skill05_048</key>
 		<dict>
 			<key>frame</key>
 			<string>{{435,624},{297,329}}</string>
@@ -426,11 +426,11 @@
 		<key>format</key>
 		<integer>2</integer>
 		<key>realTextureFileName</key>
-		<string>Boruto_5.png</string>
+		<string>Borushiki_5.png</string>
 		<key>size</key>
 		<string>{2003,1996}</string>
 		<key>textureFileName</key>
-		<string>Boruto_5.png</string>
+		<string>Borushiki_5.png</string>
 	</dict>
 </dict>
 </plist>
