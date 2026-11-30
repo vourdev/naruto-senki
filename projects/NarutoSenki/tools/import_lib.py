@@ -50,6 +50,8 @@ JUNK_FRAMES = re.compile(r"(?i)^(watermark|zanuars)")
 EVENT_TYPOS = {"setDekay": "setDelay"}
 # stock sounds that mod packs reference under another name (path in the source project -> ours)
 SOUND_ALIASES = {"Audio/Effect/ougis_effect.ogg": "Audio/Effect/ougis.ogg"}
+# package folders that hold the clips XMLs reference as Audio/<Folder>/<clip>
+AUDIO_ROOT_DIRS = {"audio", "sound", "sounds"}
 
 
 def media_group_dir(folder: str, group: str) -> bool:
@@ -369,6 +371,7 @@ class UnitSpec:
     stats_from: str | None = None
     append_events: list[tuple[str, str, str]] = field(default_factory=list)  # (action, type, value)
     prefer_sheet: str | None = None   # among the unit's own sheets, those whose path contains this win
+    folder: str = "Ninja"             # Unit/<folder>/<name>: Ninja, or Kuchiyose for a summon (--unit-folder)
 
 
 class Importer:
@@ -497,11 +500,11 @@ class Importer:
         stats_ref = {u.name: self._stats(u.stats_from) for u in self.units if u.stats_from}
 
         for u in self.units:
-            unit_dir = self.res / "Unit" / "Ninja" / u.name
+            unit_dir = self.res / "Unit" / u.folder / u.name
             if unit_dir.exists():
                 if not self.replace:
-                    raise SystemExit(f"[IMPORT] Unit/Ninja/{u.name} already exists (pass --replace to swap it)")
-                log(f"replacing Unit/Ninja/{u.name}")
+                    raise SystemExit(f"[IMPORT] Unit/{u.folder}/{u.name} already exists (pass --replace to swap it)")
+                log(f"replacing Unit/{u.folder}/{u.name}")
                 tx.remove_tree(unit_dir)
             unit_dir.mkdir(parents=True, exist_ok=True)
 
@@ -544,6 +547,7 @@ class Importer:
                 g = self._graft_of.get(id(action))
                 for f in action.iter("f"):
                     f.text = want(strip_png(f.text or ""), g)
+            self._vendor_buff_frames(u, root, needed)
 
             # Mon / Projectile
             for e in events_of(root, "setMon", "setDMon", "setTrap", "setBullet"):
@@ -574,16 +578,43 @@ class Importer:
 
             # intro / ougi clips named after the source slot (either in Intro/Ougis subdirs or pack root)
             for group, pattern in (("Intro", "{}.ogg"), ("Ougis", "{}_ougis.ogg")):
-                cands = [c for c in self.src.rglob(pattern.format(u.stem).replace(".ogg", ".*"))
-                         if c.suffix.lower() in AUDIO_EXT
-                         and (media_group_dir(c.parent.name, group) or c.parent == self.src)]
-                cands.sort(key=lambda c: 0 if media_group_dir(c.parent.name, group) else 1)
-                if cands:
+                clip = self.media_clip(group, pattern.format(u.stem))
+                if clip is not None:
                     dst = self.res / "Audio" / group / pattern.format(u.name)
                     tx.touch(dst)
-                    to_ogg(cands[0], dst)
+                    to_ogg(clip, dst)
                     list_entries.append((group, f"Audio/{group}/{dst.name}"))
         self._register_audio(tx, list_entries)
+
+    def _vendor_buff_frames(self, u: UnitSpec, root: ET.Element, needed: dict[str, FrameImg]):
+        """Buff skills (hsBuff, sBuff, ...) make Effect.cpp play fixed-name frames ('hsBuff_Effect_01'..)
+        that no XML lists: copy them under their engine name into the unit's own sheets."""
+        for action in root:
+            data = action.find("data")
+            atype = next((p.text or "" for p in (data if data is not None else []) if p.get("type") == "attackType"), "")
+            spec = L.BUFF_EFFECT_FRAMES.get(atype.strip())
+            if not spec:
+                continue
+            prefix, count = spec
+            for i in range(1, count + 1):
+                name = f"{prefix}{i:02d}"
+                if name in needed:
+                    continue
+                img = self.unit_frames(u).get(name) or self.pack_frames().get(name) or self.resource_frame(name)
+                if img is None:
+                    self.notes.append(f"{u.name}: buff frame '{name}' not found in package or Resources")
+                    continue
+                needed[name] = FrameImg(name, img.img, img.src_w, img.src_h, img.place_x, img.place_y)
+
+    def media_clip(self, group: str, name: str) -> Path | None:
+        """Intro/Ougis clip `name` (any audio extension, any case: packs write Kisame_Ougis.ogg) in an
+        Intro/Ougis folder, else at the package root."""
+        want = Path(name).stem.lower()
+        cands = [c for c in self.src.rglob("*")
+                 if c.is_file() and c.suffix.lower() in AUDIO_EXT and c.stem.lower() == want
+                 and (media_group_dir(c.parent.name, group) or c.parent == self.src)]
+        cands.sort(key=lambda c: (0 if media_group_dir(c.parent.name, group) else 1, str(c)))
+        return cands[0] if cands else None
 
     # -- slots / grafts / stats
     def _graft(self, hero: str, slot: str) -> dict:
@@ -800,7 +831,7 @@ class Importer:
     def _needs_vendor(self, root, u) -> bool:
         """Existing entity whose frames live in a sheet this unit will not load."""
         frames = set(frames_of(root))
-        loaded = self.loader.frame_set(self.loader.sheets_for(u.name)) if (self.res / "Unit/Ninja" / u.name).exists() else set()
+        loaded = self.loader.frame_set(self.loader.sheets_for(u.name)) if (self.res / "Unit" / u.folder / u.name).exists() else set()
         loaded |= self.loader.frame_set(L.GLOBAL_SHEETS)
         return bool(frames - loaded)
 
@@ -859,8 +890,11 @@ class Importer:
                     except ValueError:
                         continue
                     parts = r.parts
-                    if "Audio" in parts:
-                        r = Path(*parts[parts.index("Audio"):])
+                    # packs ship their clips under Audio/ or Sound/ (XML refs always say Audio/...)
+                    root_i = next((i for i, part in enumerate(parts[:-1])
+                                   if part.lower() in AUDIO_ROOT_DIRS), None)
+                    if root_i is not None:
+                        r = Path("Audio", *parts[root_i + 1:])
                     else:
                         a = Path("Audio") / r
                         idx.setdefault(str(a).lower(), p)
@@ -936,6 +970,11 @@ def main(args) -> int:
     for v in args.stats_from or []:
         name, _, hero = v.partition(":")
         by_name[name].stats_from = hero
+    for v in getattr(args, "unit_folder", None) or []:
+        name, _, folder = v.partition("=")
+        if folder not in L.UNIT_FOLDERS:
+            raise SystemExit(f"--unit-folder: '{folder}' is not one of {', '.join(L.UNIT_FOLDERS)}")
+        by_name[name].folder = folder
     scratch = Path(args.scratch) if args.scratch else Path("/tmp")
     graft_dirs = {}
     for v in getattr(args, "graft_from", None) or []:

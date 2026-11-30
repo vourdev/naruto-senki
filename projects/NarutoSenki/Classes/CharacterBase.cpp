@@ -704,13 +704,6 @@ void CharacterBase::acceptAttack(Ref *object)
 								setKnockLength(1);
 							}
 
-							if (attacker->getName() == HeroEnum::Nagato && _sticker)
-							{
-								CharacterBase *stHero = _sticker;
-								if (stHero->getName() == HeroEnum::Nagato && stHero->hearts <= 2)
-									attacker->hearts += 1;
-							}
-
 							hurt();
 						}
 						else if (hitType == "ts_hit")
@@ -891,20 +884,6 @@ void CharacterBase::acceptAttack(Ref *object)
 											{
 												attacker->_isCatchOne = true;
 												setPosition(Vec2(attacker->getPositionX() + 2, attacker->getPositionY() - 2));
-												getGameLayer()->reorderChild(this, -getPositionY());
-											}
-										}
-										else if (attacker->_master->getName() == HeroEnum::Nagato)
-										{
-											bool underAttack = false;
-
-											if (attacker->getName() == HeroEnum::NarakaPath)
-												underAttack = hardHurt(2000, false, false, true, false);
-
-											if (underAttack)
-											{
-												attacker->_isCatchOne = true;
-												setPosition(Vec2(getPositionX() + (_isFlipped ? -30 : 30), getPositionY() - 10));
 												getGameLayer()->reorderChild(this, -getPositionY());
 											}
 										}
@@ -2372,26 +2351,6 @@ void CharacterBase::setAttackBox(const string &effectType)
 			_attackRangeX = _spcAttackRangeX1;
 			_attackRangeY = _spcAttackRangeY1;
 		}
-		// else if (getName() == HeroEnum::Nagato)
-		// {
-		// 	uint realValue;
-
-		// 	CharacterBase *attacker = _slayer;
-		// 	CharacterBase *currentAttacker = attacker->_master ? attacker->_master : attacker;
-		// 	float gainValue = 0;
-
-		// 	if (attacker->getName() == HeroEnum::Nagato)
-		// 	{
-		// 		if (currentAttacker->isAttackGainCKR)
-		// 			gainValue = realValue * 80 / 100;
-		// 		else
-		// 			gainValue = realValue * 65 / 100;
-		// 	}
-		// 	else if (currentAttacker->isAttackGainCKR)
-		// 	{
-		// 		gainValue = realValue * 15 / 100;
-		// 	}
-		// }
 	}
 
 	if (!isOnlineClientPuppet())
@@ -2758,8 +2717,7 @@ void CharacterBase::setBuff(int buffValue)
 				getName() != HeroEnum::Kisame &&
 				getName() != KugutsuEnum::Parents &&
 				getName() != HeroEnum::Lee &&
-				getName() != HeroEnum::RockLee &&
-				getName() != HeroEnum::Nagato)
+				getName() != HeroEnum::RockLee)
 			{
 				scheduleOnce(schedule_selector(CharacterBase::resumeAction), buffStayTime);
 			}
@@ -2789,13 +2747,6 @@ void CharacterBase::setBuff(int buffValue)
 	else if (_attackType == "gBuff")
 	{
 		_skillChangeBuffValue = buffValue;
-		if (getName() == HeroEnum::Nagato)
-		{
-			if (_skillChangeBuffValue == 18 && hearts == 1)
-			{
-				scheduleOnce(schedule_selector(CharacterBase::resumeAction), buffStayTime);
-			}
-		}
 		changeAction2();
 	}
 	else if (_attackType == "stBuff")
@@ -3215,13 +3166,6 @@ void CharacterBase::changeAction2()
 
 		setSkill2Action(createAnimation(skillSPC2Array, 10, false, true));
 	}
-	else if (getName() == HeroEnum::Nagato)
-	{
-		if (_skillChangeBuffValue == 18)
-		{
-			setHurtAction(createAnimation(skillSPC4Array, 10, false, true));
-		}
-	}
 }
 
 // Release catched characters
@@ -3252,17 +3196,6 @@ void CharacterBase::setActionResume2()
 	if (isHiraishinUser())
 	{
 		setSkill2Action(createAnimation(skill2Array, 10, false, true));
-	}
-	else if (getName() == HeroEnum::Nagato)
-	{
-		if (_skillChangeBuffValue == 18)
-		{
-			hearts -= 1;
-			setHurtAction(createAnimation(hurtArray, 10, false, true));
-		}
-		_skillChangeBuffValue = 0;
-		removeActiveBuff("cBuff");
-		removeActiveBuff("gBuff");
 	}
 }
 
@@ -5131,7 +5064,7 @@ void CharacterBase::dead()
 		_controller = nullptr;
 	}
 
-	if (isHiraishinUser() || getName() == HeroEnum::Nagato)
+	if (isHiraishinUser())
 	{
 		setActionResume2();
 	}

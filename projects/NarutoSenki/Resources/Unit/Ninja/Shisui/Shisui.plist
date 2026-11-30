@@ -4,7 +4,59 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>Shisui_Blank</key>
+		<key>Shisui_Float_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{628,603},{81,41}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{81,41}}</string>
+			<key>sourceSize</key>
+			<string>{79,39}</string>
+		</dict>
+		<key>Shisui_Handseal_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1117,888},{28,82}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{28,82}}</string>
+			<key>sourceSize</key>
+			<string>{26,80}</string>
+		</dict>
+		<key>Shisui_Handseal_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1117,804},{29,82}}</string>
+			<key>offset</key>
+			<string>{0.5,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,-1},{29,82}}</string>
+			<key>sourceSize</key>
+			<string>{27,80}</string>
+		</dict>
+		<key>Shisui_Hurt_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1991,1887},{52,75}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{52,75}}</string>
+			<key>sourceSize</key>
+			<string>{50,73}</string>
+		</dict>
+		<key>Shisui_KageBom_Move_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{0,0},{0,0}}</string>
@@ -15,995 +67,1268 @@
 			<key>sourceColorRect</key>
 			<string>{{0,0},{0,0}}</string>
 			<key>sourceSize</key>
-			<string>{0,0}</string>
+			<string>{95,21}</string>
 		</dict>
-		<key>Shisui_Idle_01</key>
+		<key>Shisui_KageBom_Move_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1812,1877},{25,80}}</string>
+			<string>{{782,1355},{125,25}}</string>
+			<key>offset</key>
+			<string>{0,-22.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,44},{125,25}}</string>
+			<key>sourceSize</key>
+			<string>{123,68}</string>
+		</dict>
+		<key>Shisui_KageBom_Move_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1386,1127},{119,52}}</string>
+			<key>offset</key>
+			<string>{0,7}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{119,52}}</string>
+			<key>sourceSize</key>
+			<string>{117,64}</string>
+		</dict>
+		<key>Shisui_KageBom_Move_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{641,932},{70,48}}</string>
+			<key>offset</key>
+			<string>{20,15}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{39,-1},{70,48}}</string>
+			<key>sourceSize</key>
+			<string>{108,76}</string>
+		</dict>
+		<key>Shisui_KageBom_Move_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{0,0}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{25,80}}</string>
+			<string>{{0,0},{0,0}}</string>
 			<key>sourceSize</key>
-			<string>{25,80}</string>
+			<string>{117,84}</string>
 		</dict>
-		<key>Shisui_NAttack_04</key>
+		<key>Shisui_KageBom_Move_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1968,1877},{32,77}}</string>
+			<string>{{0,0},{0,0}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{32,77}}</string>
+			<string>{{0,0},{0,0}}</string>
 			<key>sourceSize</key>
-			<string>{32,77}</string>
+			<string>{117,84}</string>
 		</dict>
-		<key>Shisui_NAttack_05</key>
+		<key>Shisui_KageBom_Move_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1874,1877},{45,78}}</string>
+			<string>{{1139,1329},{39,24}}</string>
+			<key>offset</key>
+			<string>{34,-28.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{67,56},{39,24}}</string>
+			<key>sourceSize</key>
+			<string>{105,79}</string>
+		</dict>
+		<key>Shisui_KnockDown_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1610,1276},{75,43}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{45,78}}</string>
+			<string>{{-1,-1},{75,43}}</string>
 			<key>sourceSize</key>
-			<string>{45,78}</string>
+			<string>{73,41}</string>
 		</dict>
-		<key>Shisui_NAttack_06</key>
+		<key>Shisui_KnockDown_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1921,1877},{45,78}}</string>
+			<string>{{1168,588},{81,41}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{45,78}}</string>
+			<string>{{-1,-1},{81,41}}</string>
 			<key>sourceSize</key>
-			<string>{45,78}</string>
+			<string>{79,39}</string>
 		</dict>
-		<key>Shisui_NAttack_07</key>
+		<key>Shisui_KnockDown_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1839,1877},{33,78}}</string>
+			<string>{{909,1355},{85,28}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{33,78}}</string>
+			<string>{{-1,-1},{85,28}}</string>
 			<key>sourceSize</key>
-			<string>{33,78}</string>
+			<string>{83,26}</string>
 		</dict>
-		<key>Shisui_NAttack_08</key>
+		<key>Shisui_KnockDown_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1669,1877},{52,81}}</string>
+			<string>{{713,932},{41,48}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{52,81}}</string>
+			<string>{{-1,-1},{41,48}}</string>
 			<key>sourceSize</key>
-			<string>{52,81}</string>
+			<string>{39,46}</string>
+		</dict>
+		<key>Shisui_KnockDown_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1539,1276},{69,47}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{69,47}}</string>
+			<key>sourceSize</key>
+			<string>{67,45}</string>
+		</dict>
+		<key>Shisui_KnockDown_07</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1988,361},{57,64}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{57,64}}</string>
+			<key>sourceSize</key>
+			<string>{55,62}</string>
+		</dict>
+		<key>Shisui_Knockdown_08</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1687,1276},{38,47}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{38,47}}</string>
+			<key>sourceSize</key>
+			<string>{36,45}</string>
 		</dict>
 		<key>Shisui_NAttack_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1723,1877},{52,81}}</string>
+			<string>{{1106,636},{39,83}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-4,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{52,81}}</string>
+			<string>{{-5,-1},{39,83}}</string>
 			<key>sourceSize</key>
-			<string>{52,81}</string>
+			<string>{37,81}</string>
 		</dict>
 		<key>Shisui_NAttack_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1777,1877},{33,81}}</string>
+			<string>{{628,340},{83,81}}</string>
+			<key>offset</key>
+			<string>{-15,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-16,-1},{83,81}}</string>
+			<key>sourceSize</key>
+			<string>{81,79}</string>
+		</dict>
+		<key>Shisui_NAttack_11</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1611,1038},{78,81}}</string>
+			<key>offset</key>
+			<string>{-15,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-16,-1},{78,81}}</string>
+			<key>sourceSize</key>
+			<string>{76,79}</string>
+		</dict>
+		<key>Shisui_Skill01_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1746,1276},{178,127}}</string>
+			<key>offset</key>
+			<string>{66.5,-16}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{66,15},{178,127}}</string>
+			<key>sourceSize</key>
+			<string>{176,125}</string>
+		</dict>
+		<key>Shisui_Skill01_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1362,1472},{153,116}}</string>
+			<key>offset</key>
+			<string>{54,-9}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{53,8},{153,116}}</string>
+			<key>sourceSize</key>
+			<string>{151,114}</string>
+		</dict>
+		<key>Shisui_Skill01_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1168,337},{127,103}}</string>
+			<key>offset</key>
+			<string>{41,-6}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{40,5},{127,103}}</string>
+			<key>sourceSize</key>
+			<string>{125,101}</string>
+		</dict>
+		<key>Shisui_Skill01_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1881,1405},{38,62}}</string>
+			<key>offset</key>
+			<string>{2,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{1,-1},{38,62}}</string>
+			<key>sourceSize</key>
+			<string>{36,60}</string>
+		</dict>
+		<key>Shisui_Skill01_06</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1168,517},{115,69}}</string>
+			<key>offset</key>
+			<string>{-25,-2}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-26,1},{115,69}}</string>
+			<key>sourceSize</key>
+			<string>{113,67}</string>
+		</dict>
+		<key>Shisui_Skill02_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1903,1796},{86,159}}</string>
+			<key>offset</key>
+			<string>{26.5,-44}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{26,43},{86,159}}</string>
+			<key>sourceSize</key>
+			<string>{84,157}</string>
+		</dict>
+		<key>Shisui_Skill02_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1611,906},{73,130}}</string>
+			<key>offset</key>
+			<string>{31,-9}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{30,8},{73,130}}</string>
+			<key>sourceSize</key>
+			<string>{71,128}</string>
+		</dict>
+		<key>Shisui_Skill02_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1386,636},{73,143}}</string>
+			<key>offset</key>
+			<string>{31,-16}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{30,15},{73,143}}</string>
+			<key>sourceSize</key>
+			<string>{71,141}</string>
+		</dict>
+		<key>Shisui_Skill02_06</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1385,781},{64,112}}</string>
+			<key>offset</key>
+			<string>{26.5,20}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{26,-21},{64,112}}</string>
+			<key>sourceSize</key>
+			<string>{62,110}</string>
+		</dict>
+		<key>Shisui_Skill02_07</key>
+		<dict>
+			<key>frame</key>
+			<string>{{628,499},{62,102}}</string>
+			<key>offset</key>
+			<string>{25.5,25}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{24,-26},{62,102}}</string>
+			<key>sourceSize</key>
+			<string>{60,100}</string>
+		</dict>
+		<key>Shisui_Skill02_08</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1106,721},{39,81}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{33,81}}</string>
+			<string>{{-1,-1},{39,81}}</string>
 			<key>sourceSize</key>
-			<string>{33,81}</string>
-		</dict>
-		<key>Shisui_Skill01_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2,1328},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{246,1328},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{490,1328},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{734,1328},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{978,1328},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1222,1328},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1466,1328},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1710,1328},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2,1519},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{246,1519},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_11</key>
-		<dict>
-			<key>frame</key>
-			<string>{{490,1519},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_12</key>
-		<dict>
-			<key>frame</key>
-			<string>{{734,1519},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_13</key>
-		<dict>
-			<key>frame</key>
-			<string>{{978,1519},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_14</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1222,1519},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_15</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1466,1519},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill01_16</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1710,1519},{242,189}}</string>
-			<key>offset</key>
-			<string>{22,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{242,189}}</string>
-			<key>sourceSize</key>
-			<string>{242,189}</string>
-		</dict>
-		<key>Shisui_Skill02_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{285,1877},{171,97}}</string>
-			<key>offset</key>
-			<string>{-10.5,-13}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{171,97}}</string>
-			<key>sourceSize</key>
-			<string>{171,97}</string>
-		</dict>
-		<key>Shisui_Skill02_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{458,1877},{171,97}}</string>
-			<key>offset</key>
-			<string>{-10.5,-13}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{171,97}}</string>
-			<key>sourceSize</key>
-			<string>{171,97}</string>
-		</dict>
-		<key>Shisui_Skill02_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{631,1877},{171,97}}</string>
-			<key>offset</key>
-			<string>{-10.5,-13}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{171,97}}</string>
-			<key>sourceSize</key>
-			<string>{171,97}</string>
-		</dict>
-		<key>Shisui_Skill02_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{804,1877},{171,97}}</string>
-			<key>offset</key>
-			<string>{-10.5,-13}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{171,97}}</string>
-			<key>sourceSize</key>
-			<string>{171,97}</string>
-		</dict>
-		<key>Shisui_Skill02_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{977,1877},{171,97}}</string>
-			<key>offset</key>
-			<string>{-10.5,-13}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{171,97}}</string>
-			<key>sourceSize</key>
-			<string>{171,97}</string>
-		</dict>
-		<key>Shisui_Skill02_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1150,1877},{171,97}}</string>
-			<key>offset</key>
-			<string>{-10.5,-13}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{171,97}}</string>
-			<key>sourceSize</key>
-			<string>{171,97}</string>
-		</dict>
-		<key>Shisui_Skill02_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1323,1877},{171,97}}</string>
-			<key>offset</key>
-			<string>{-10.5,-13}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{171,97}}</string>
-			<key>sourceSize</key>
-			<string>{171,97}</string>
-		</dict>
-		<key>Shisui_Skill02_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1496,1877},{171,97}}</string>
-			<key>offset</key>
-			<string>{-10.5,-13}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{171,97}}</string>
-			<key>sourceSize</key>
-			<string>{171,97}</string>
+			<string>{37,79}</string>
 		</dict>
 		<key>Shisui_Skill02_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,2},{318,222}}</string>
+			<string>{{721,1990},{48,53}}</string>
 			<key>offset</key>
-			<string>{107,-60}</string>
+			<string>{-7,160}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
+			<string>{{-8,-161},{48,53}}</string>
 			<key>sourceSize</key>
-			<string>{318,222}</string>
+			<string>{46,51}</string>
 		</dict>
 		<key>Shisui_Skill02_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{322,2},{318,222}}</string>
+			<string>{{1926,1276},{106,187}}</string>
 			<key>offset</key>
-			<string>{107,-60}</string>
+			<string>{1,102.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
+			<string>{{0,-103},{106,187}}</string>
 			<key>sourceSize</key>
-			<string>{318,222}</string>
+			<string>{104,186}</string>
 		</dict>
 		<key>Shisui_Skill02_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{642,2},{318,222}}</string>
+			<string>{{998,636},{106,199}}</string>
 			<key>offset</key>
-			<string>{107,-60}</string>
+			<string>{2,66}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
+			<string>{{1,-67},{106,199}}</string>
 			<key>sourceSize</key>
-			<string>{318,222}</string>
+			<string>{104,197}</string>
 		</dict>
 		<key>Shisui_Skill02_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{962,2},{318,222}}</string>
+			<string>{{1924,1465},{106,187}}</string>
 			<key>offset</key>
-			<string>{107,-60}</string>
+			<string>{2,26}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
+			<string>{{1,-27},{106,187}}</string>
 			<key>sourceSize</key>
-			<string>{318,222}</string>
+			<string>{104,185}</string>
 		</dict>
 		<key>Shisui_Skill02_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1282,2},{318,222}}</string>
+			<string>{{409,659},{230,281}}</string>
 			<key>offset</key>
-			<string>{107,-60}</string>
+			<string>{-7,-68}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
+			<string>{{-8,67},{230,281}}</string>
 			<key>sourceSize</key>
-			<string>{318,222}</string>
+			<string>{228,279}</string>
 		</dict>
 		<key>Shisui_Skill02_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1602,2},{318,222}}</string>
+			<string>{{400,340},{226,275}}</string>
 			<key>offset</key>
-			<string>{107,-60}</string>
+			<string>{-7,-62}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
+			<string>{{-8,61},{226,275}}</string>
 			<key>sourceSize</key>
-			<string>{318,222}</string>
+			<string>{224,273}</string>
 		</dict>
 		<key>Shisui_Skill02_15</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,226},{318,222}}</string>
+			<string>{{1461,636},{230,268}}</string>
 			<key>offset</key>
-			<string>{107,-60}</string>
+			<string>{-10,-55}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
+			<string>{{-11,54},{230,268}}</string>
 			<key>sourceSize</key>
-			<string>{318,222}</string>
+			<string>{228,266}</string>
 		</dict>
 		<key>Shisui_Skill02_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{322,226},{318,222}}</string>
+			<string>{{1148,636},{235,262}}</string>
 			<key>offset</key>
-			<string>{107,-60}</string>
+			<string>{-7.5,-49}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
+			<string>{{-8,48},{235,262}}</string>
 			<key>sourceSize</key>
-			<string>{318,222}</string>
+			<string>{233,260}</string>
 		</dict>
 		<key>Shisui_Skill02_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{642,226},{318,222}}</string>
+			<string>{{1148,900},{236,259}}</string>
 			<key>offset</key>
-			<string>{107,-60}</string>
+			<string>{-7,-46}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
+			<string>{{-8,45},{236,259}}</string>
 			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill02_18</key>
-		<dict>
-			<key>frame</key>
-			<string>{{962,226},{318,222}}</string>
-			<key>offset</key>
-			<string>{107,-60}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
-			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill02_19</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1282,226},{318,222}}</string>
-			<key>offset</key>
-			<string>{107,-60}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
-			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill02_20</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1602,226},{318,222}}</string>
-			<key>offset</key>
-			<string>{107,-60}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
-			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill02_21</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2,450},{318,222}}</string>
-			<key>offset</key>
-			<string>{107,-60}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
-			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill02_22</key>
-		<dict>
-			<key>frame</key>
-			<string>{{322,450},{318,222}}</string>
-			<key>offset</key>
-			<string>{107,-60}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
-			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill02_23</key>
-		<dict>
-			<key>frame</key>
-			<string>{{642,450},{318,222}}</string>
-			<key>offset</key>
-			<string>{107,-60}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
-			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill02_24</key>
-		<dict>
-			<key>frame</key>
-			<string>{{962,450},{318,222}}</string>
-			<key>offset</key>
-			<string>{107,-60}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
-			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill02_25</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1282,450},{318,222}}</string>
-			<key>offset</key>
-			<string>{107,-60}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
-			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill02_26</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1602,450},{318,222}}</string>
-			<key>offset</key>
-			<string>{107,-60}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
-			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill02_27</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2,674},{318,222}}</string>
-			<key>offset</key>
-			<string>{107,-60}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
-			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill02_28</key>
-		<dict>
-			<key>frame</key>
-			<string>{{322,674},{318,222}}</string>
-			<key>offset</key>
-			<string>{107,-60}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
-			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill02_29</key>
-		<dict>
-			<key>frame</key>
-			<string>{{642,674},{318,222}}</string>
-			<key>offset</key>
-			<string>{107,-60}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
-			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill02_30</key>
-		<dict>
-			<key>frame</key>
-			<string>{{962,674},{318,222}}</string>
-			<key>offset</key>
-			<string>{107,-60}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{318,222}}</string>
-			<key>sourceSize</key>
-			<string>{318,222}</string>
-		</dict>
-		<key>Shisui_Skill03_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2,1710},{281,165}}</string>
-			<key>offset</key>
-			<string>{36.5,-33}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{281,165}}</string>
-			<key>sourceSize</key>
-			<string>{281,165}</string>
+			<string>{234,257}</string>
 		</dict>
 		<key>Shisui_Skill03_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{285,1710},{281,165}}</string>
+			<string>{{1875,149},{147,69}}</string>
 			<key>offset</key>
-			<string>{36.5,-33}</string>
+			<string>{50.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{281,165}}</string>
+			<string>{{50,-1},{147,69}}</string>
 			<key>sourceSize</key>
-			<string>{281,165}</string>
+			<string>{145,67}</string>
 		</dict>
 		<key>Shisui_Skill03_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{568,1710},{281,165}}</string>
+			<string>{{1875,220},{146,69}}</string>
 			<key>offset</key>
-			<string>{36.5,-33}</string>
+			<string>{50,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{281,165}}</string>
+			<string>{{49,-1},{146,69}}</string>
 			<key>sourceSize</key>
-			<string>{281,165}</string>
-		</dict>
-		<key>Shisui_Skill03_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{851,1710},{281,165}}</string>
-			<key>offset</key>
-			<string>{36.5,-33}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{281,165}}</string>
-			<key>sourceSize</key>
-			<string>{281,165}</string>
+			<string>{144,67}</string>
 		</dict>
 		<key>Shisui_Skill03_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1134,1710},{281,165}}</string>
+			<string>{{1988,291},{57,68}}</string>
 			<key>offset</key>
-			<string>{36.5,-33}</string>
+			<string>{5.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{281,165}}</string>
+			<string>{{4,-1},{57,68}}</string>
 			<key>sourceSize</key>
-			<string>{281,165}</string>
+			<string>{55,66}</string>
 		</dict>
 		<key>Shisui_Skill03_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1417,1710},{281,165}}</string>
+			<string>{{1985,1964},{47,72}}</string>
 			<key>offset</key>
-			<string>{36.5,-33}</string>
+			<string>{1.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{281,165}}</string>
+			<string>{{0,-1},{47,72}}</string>
 			<key>sourceSize</key>
-			<string>{281,165}</string>
+			<string>{45,70}</string>
 		</dict>
 		<key>Shisui_Skill03_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1700,1710},{281,165}}</string>
+			<string>{{1875,1},{151,146}}</string>
 			<key>offset</key>
-			<string>{36.5,-33}</string>
+			<string>{3.5,-22}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{281,165}}</string>
+			<string>{{2,21},{151,146}}</string>
 			<key>sourceSize</key>
-			<string>{281,165}</string>
+			<string>{149,144}</string>
 		</dict>
 		<key>Shisui_Skill03_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,1877},{281,165}}</string>
+			<string>{{1904,1654},{138,140}}</string>
 			<key>offset</key>
-			<string>{36.5,-33}</string>
+			<string>{10,-18}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{281,165}}</string>
+			<string>{{9,17},{138,140}}</string>
 			<key>sourceSize</key>
-			<string>{281,165}</string>
+			<string>{136,138}</string>
 		</dict>
 		<key>Shisui_Skill03_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1282,674},{338,213}}</string>
+			<string>{{1943,1136},{104,136}}</string>
 			<key>offset</key>
-			<string>{65.5,-21}</string>
+			<string>{25,-14}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
+			<string>{{24,13},{104,136}}</string>
 			<key>sourceSize</key>
-			<string>{338,213}</string>
+			<string>{102,134}</string>
 		</dict>
 		<key>Shisui_Skill03_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1622,674},{338,213}}</string>
+			<string>{{1949,659},{97,130}}</string>
 			<key>offset</key>
-			<string>{65.5,-21}</string>
+			<string>{25.5,-8}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
+			<string>{{24,7},{97,130}}</string>
 			<key>sourceSize</key>
-			<string>{338,213}</string>
+			<string>{95,128}</string>
 		</dict>
 		<key>Shisui_Skill03_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,898},{338,213}}</string>
+			<string>{{1949,791},{97,122}}</string>
 			<key>offset</key>
-			<string>{65.5,-21}</string>
+			<string>{25.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
+			<string>{{24,-1},{97,122}}</string>
 			<key>sourceSize</key>
-			<string>{338,213}</string>
+			<string>{95,120}</string>
 		</dict>
 		<key>Shisui_Skill03_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{342,898},{338,213}}</string>
+			<string>{{1948,915},{96,121}}</string>
 			<key>offset</key>
-			<string>{65.5,-21}</string>
+			<string>{25,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
+			<string>{{24,-1},{96,121}}</string>
 			<key>sourceSize</key>
-			<string>{338,213}</string>
+			<string>{94,119}</string>
 		</dict>
 		<key>Shisui_Skill03_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{682,898},{338,213}}</string>
+			<string>{{1988,554},{46,73}}</string>
 			<key>offset</key>
-			<string>{65.5,-21}</string>
+			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
+			<string>{{-1,-1},{46,73}}</string>
 			<key>sourceSize</key>
-			<string>{338,213}</string>
+			<string>{44,71}</string>
 		</dict>
 		<key>Shisui_Skill03_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1022,898},{338,213}}</string>
+			<string>{{1948,1038},{98,93}}</string>
 			<key>offset</key>
-			<string>{65.5,-21}</string>
+			<string>{-4.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
+			<string>{{-6,-1},{98,93}}</string>
 			<key>sourceSize</key>
-			<string>{338,213}</string>
+			<string>{96,91}</string>
 		</dict>
 		<key>Shisui_Skill03_15</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1362,898},{338,213}}</string>
+			<string>{{641,840},{99,90}}</string>
 			<key>offset</key>
-			<string>{65.5,-21}</string>
+			<string>{-5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
+			<string>{{-6,-1},{99,90}}</string>
 			<key>sourceSize</key>
-			<string>{338,213}</string>
-		</dict>
-		<key>Shisui_Skill03_16</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1702,898},{338,213}}</string>
-			<key>offset</key>
-			<string>{65.5,-21}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
-			<key>sourceSize</key>
-			<string>{338,213}</string>
+			<string>{97,88}</string>
 		</dict>
 		<key>Shisui_Skill03_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,1113},{338,213}}</string>
+			<string>{{1991,1796},{56,89}}</string>
 			<key>offset</key>
-			<string>{65.5,-21}</string>
+			<string>{6.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
+			<string>{{6,-1},{56,89}}</string>
 			<key>sourceSize</key>
-			<string>{338,213}</string>
+			<string>{54,87}</string>
 		</dict>
 		<key>Shisui_Skill03_18</key>
 		<dict>
 			<key>frame</key>
-			<string>{{342,1113},{338,213}}</string>
+			<string>{{1168,442},{113,73}}</string>
 			<key>offset</key>
-			<string>{65.5,-21}</string>
+			<string>{26,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
+			<string>{{25,-1},{113,73}}</string>
 			<key>sourceSize</key>
-			<string>{338,213}</string>
+			<string>{111,71}</string>
 		</dict>
 		<key>Shisui_Skill03_19</key>
 		<dict>
 			<key>frame</key>
-			<string>{{682,1113},{338,213}}</string>
+			<string>{{1091,1962},{445,74}}</string>
 			<key>offset</key>
-			<string>{65.5,-21}</string>
+			<string>{-96,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
+			<string>{{-97,-1},{445,74}}</string>
 			<key>sourceSize</key>
-			<string>{338,213}</string>
+			<string>{443,72}</string>
 		</dict>
 		<key>Shisui_Skill03_20</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1022,1113},{338,213}}</string>
+			<string>{{1538,1962},{445,74}}</string>
 			<key>offset</key>
-			<string>{65.5,-21}</string>
+			<string>{-95,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
+			<string>{{-96,-1},{445,74}}</string>
 			<key>sourceSize</key>
-			<string>{338,213}</string>
-		</dict>
-		<key>Shisui_Skill03_21</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1362,1113},{338,213}}</string>
-			<key>offset</key>
-			<string>{65.5,-21}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
-			<key>sourceSize</key>
-			<string>{338,213}</string>
+			<string>{443,72}</string>
 		</dict>
 		<key>Shisui_Skill03_22</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1702,1113},{338,213}}</string>
+			<string>{{628,423},{90,74}}</string>
 			<key>offset</key>
-			<string>{65.5,-21}</string>
+			<string>{22.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{338,213}}</string>
+			<string>{{22,-1},{90,74}}</string>
 			<key>sourceSize</key>
-			<string>{338,213}</string>
+			<string>{88,72}</string>
+		</dict>
+		<key>Shisui_Skill04_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1362,1329},{382,141}}</string>
+			<key>offset</key>
+			<string>{133.5,-110.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{142,190},{382,141}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{760,1018},{386,161}}</string>
+			<key>offset</key>
+			<string>{141.5,-100.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{148,170},{386,161}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{728,1595},{386,181}}</string>
+			<key>offset</key>
+			<string>{141.5,-90.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{148,150},{386,181}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{395,1187},{385,201}}</string>
+			<key>offset</key>
+			<string>{142,-80.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{150,130},{385,201}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_06</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,340},{385,220}}</string>
+			<key>offset</key>
+			<string>{142,-70}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{150,110},{385,220}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_07</key>
+		<dict>
+			<key>frame</key>
+			<string>{{747,1390},{357,191}}</string>
+			<key>offset</key>
+			<string>{156,-55.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{178,110},{357,191}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_08</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1598},{362,215}}</string>
+			<key>offset</key>
+			<string>{130.5,-42.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{150,85},{362,215}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_09</key>
+		<dict>
+			<key>frame</key>
+			<string>{{396,1390},{349,203}}</string>
+			<key>offset</key>
+			<string>{137,-48.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{162,97},{349,203}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_10</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1815},{355,215}}</string>
+			<key>offset</key>
+			<string>{134,-42.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{156,85},{355,215}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_11</key>
+		<dict>
+			<key>frame</key>
+			<string>{{721,1797},{368,191}}</string>
+			<key>offset</key>
+			<string>{127.5,-85.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{144,140},{368,191}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_12</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1091,1778},{368,181}}</string>
+			<key>offset</key>
+			<string>{127.5,-90.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{144,150},{368,181}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_13</key>
+		<dict>
+			<key>frame</key>
+			<string>{{760,840},{355,176}}</string>
+			<key>offset</key>
+			<string>{134,-93}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{156,155},{355,176}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_14</key>
+		<dict>
+			<key>frame</key>
+			<string>{{641,659},{355,179}}</string>
+			<key>offset</key>
+			<string>{134,-91.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{156,152},{355,179}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_15</key>
+		<dict>
+			<key>frame</key>
+			<string>{{782,1181},{355,172}}</string>
+			<key>offset</key>
+			<string>{134,-95}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{156,159},{355,172}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_18</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1520,1607},{382,128}}</string>
+			<key>offset</key>
+			<string>{133.5,-117}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{142,203},{382,128}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_19</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1520,1472},{402,133}}</string>
+			<key>offset</key>
+			<string>{133.5,-114.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{132,198},{402,133}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_20</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1539,1136},{402,138}}</string>
+			<key>offset</key>
+			<string>{133.5,-112}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{132,193},{402,138}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_21</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1116,1594},{402,144}}</string>
+			<key>offset</key>
+			<string>{133.5,-109}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{132,187},{402,144}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Skill04_22</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1139,1181},{398,146}}</string>
+			<key>offset</key>
+			<string>{131.5,-106}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{132,183},{398,146}}</string>
+			<key>sourceSize</key>
+			<string>{400,300}</string>
+		</dict>
+		<key>Shisui_Susanoo_08</key>
+		<dict>
+			<key>frame</key>
+			<string>{{397,982},{361,197}}</string>
+			<key>offset</key>
+			<string>{-13.5,-23}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-14,22},{361,197}}</string>
+			<key>sourceSize</key>
+			<string>{359,195}</string>
+		</dict>
+		<key>Shisui_Susanoo_09</key>
+		<dict>
+			<key>frame</key>
+			<string>{{358,1815},{361,197}}</string>
+			<key>offset</key>
+			<string>{-13.5,-23}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-14,22},{361,197}}</string>
+			<key>sourceSize</key>
+			<string>{359,195}</string>
+		</dict>
+		<key>Shisui_Susanoo_10</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1393},{393,203}}</string>
+			<key>offset</key>
+			<string>{2.5,-23}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{2,22},{393,203}}</string>
+			<key>sourceSize</key>
+			<string>{391,201}</string>
+		</dict>
+		<key>Shisui_Susanoo_11</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1187},{392,204}}</string>
+			<key>offset</key>
+			<string>{2,-23}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{1,22},{392,204}}</string>
+			<key>sourceSize</key>
+			<string>{390,202}</string>
+		</dict>
+		<key>Shisui_Susanoo_12</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,562},{397,211}}</string>
+			<key>offset</key>
+			<string>{4.5,-35}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{4,34},{397,211}}</string>
+			<key>sourceSize</key>
+			<string>{395,209}</string>
+		</dict>
+		<key>Shisui_Susanoo_13</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,775},{406,205}}</string>
+			<key>offset</key>
+			<string>{9,-31}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{8,30},{406,205}}</string>
+			<key>sourceSize</key>
+			<string>{404,203}</string>
+		</dict>
+		<key>Shisui_Susanoo_14</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,982},{394,203}}</string>
+			<key>offset</key>
+			<string>{3,-29}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{2,28},{394,203}}</string>
+			<key>sourceSize</key>
+			<string>{392,201}</string>
+		</dict>
+		<key>Shisui_Susanoo_15</key>
+		<dict>
+			<key>frame</key>
+			<string>{{365,1598},{361,197}}</string>
+			<key>offset</key>
+			<string>{-13.5,-23}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-14,22},{361,197}}</string>
+			<key>sourceSize</key>
+			<string>{359,195}</string>
+		</dict>
+		<key>Shisui_Susanoo_17</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1682,1737},{219,219}}</string>
+			<key>offset</key>
+			<string>{-10.5,-45}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-12,44},{219,219}}</string>
+			<key>sourceSize</key>
+			<string>{217,217}</string>
+		</dict>
+		<key>Shisui_Susanoo_18</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1461,1740},{219,220}}</string>
+			<key>offset</key>
+			<string>{-10.5,-45}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-12,44},{219,220}}</string>
+			<key>sourceSize</key>
+			<string>{217,218}</string>
+		</dict>
+		<key>Shisui_Susanoo_19</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1386,906},{223,219}}</string>
+			<key>offset</key>
+			<string>{-13.5,-45}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-14,44},{223,219}}</string>
+			<key>sourceSize</key>
+			<string>{221,217}</string>
+		</dict>
+		<key>Shisui_Susanoo_20</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1745,331},{241,326}}</string>
+			<key>offset</key>
+			<string>{-22.5,-45}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-24,44},{241,326}}</string>
+			<key>sourceSize</key>
+			<string>{239,324}</string>
+		</dict>
+		<key>Shisui_Susanoo_21</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1},{718,337}}</string>
+			<key>offset</key>
+			<string>{-44,-103}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-45,102},{718,337}}</string>
+			<key>sourceSize</key>
+			<string>{716,335}</string>
+		</dict>
+		<key>Shisui_Susanoo_22</key>
+		<dict>
+			<key>frame</key>
+			<string>{{721,1},{575,334}}</string>
+			<key>offset</key>
+			<string>{28.5,-110}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{28,109},{575,334}}</string>
+			<key>sourceSize</key>
+			<string>{573,332}</string>
+		</dict>
+		<key>Shisui_Susanoo_23</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1298,1},{575,328}}</string>
+			<key>offset</key>
+			<string>{28.5,-116}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{28,115},{575,328}}</string>
+			<key>sourceSize</key>
+			<string>{573,326}</string>
+		</dict>
+		<key>Shisui_Susanoo_24</key>
+		<dict>
+			<key>frame</key>
+			<string>{{721,337},{445,297}}</string>
+			<key>offset</key>
+			<string>{93.5,-122}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{92,121},{445,297}}</string>
+			<key>sourceSize</key>
+			<string>{443,295}</string>
+		</dict>
+		<key>Shisui_Susanoo_25</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1298,331},{445,303}}</string>
+			<key>offset</key>
+			<string>{93.5,-128}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{92,127},{445,303}}</string>
+			<key>sourceSize</key>
+			<string>{443,301}</string>
+		</dict>
+		<key>Shisui_Susanoo_26</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1106,1355},{254,237}}</string>
+			<key>offset</key>
+			<string>{26,-62}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{25,61},{254,237}}</string>
+			<key>sourceSize</key>
+			<string>{252,235}</string>
+		</dict>
+		<key>Shisui_Susanoo_27</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1693,659},{254,237}}</string>
+			<key>offset</key>
+			<string>{26,-62}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{25,61},{254,237}}</string>
+			<key>sourceSize</key>
+			<string>{252,235}</string>
+		</dict>
+		<key>Shisui_Susanoo_28</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1693,898},{253,236}}</string>
+			<key>offset</key>
+			<string>{25.5,-61}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{24,60},{253,236}}</string>
+			<key>sourceSize</key>
+			<string>{251,234}</string>
+		</dict>
+		<key>Shisui_Walk_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1813,1405},{66,64}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{66,64}}</string>
+			<key>sourceSize</key>
+			<string>{64,62}</string>
+		</dict>
+		<key>Shisui_Walk_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1988,427},{56,63}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{56,63}}</string>
+			<key>sourceSize</key>
+			<string>{54,61}</string>
+		</dict>
+		<key>Shisui_Walk_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1746,1405},{65,65}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{65,65}}</string>
+			<key>sourceSize</key>
+			<string>{63,63}</string>
+		</dict>
+		<key>Shisui_Walk_06</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1988,492},{57,60}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{57,60}}</string>
+			<key>sourceSize</key>
+			<string>{55,58}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -1013,7 +1338,7 @@
 		<key>realTextureFileName</key>
 		<string>Shisui.png</string>
 		<key>size</key>
-		<string>{2042,2044}</string>
+		<string>{2048,2045}</string>
 		<key>textureFileName</key>
 		<string>Shisui.png</string>
 	</dict>

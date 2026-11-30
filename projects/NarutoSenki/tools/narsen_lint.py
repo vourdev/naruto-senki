@@ -99,7 +99,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "Lee": [_ninja("RockLee")],
     "Tsunade": [_kuchiyose("Slug")],
     "Deidara": [_kuchiyose("Centipede")],
-    "Pain": [_ninja("AnimalPath"), _ninja("AsuraPath"), _ninja("NarakaPath"), _ninja("Nagato")],
+    "Pain": [("deferred", "Nagato")],
     "ImmortalSasuke": [("deferred", "SasukeRinnegan")],
     "Kiba": [_kuchiyose("Akamaru")],
     "Sasori": [_kugutsu("ThirdKazekage")],

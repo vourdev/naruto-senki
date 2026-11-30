@@ -9,7 +9,7 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>Isshiki_Skill01_014</f>
+			<f>Isshiki_Shakujou1_Move_01</f>
 		</frame>
 	</action>
 	<action name="Walk">
@@ -41,38 +41,39 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">165</p>
+			<p type="attackValue">17</p>
 			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">0</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>Isshiki_Skill01_014</f>
-			<e type="setSound">Audio/Isshiki/Isshiki_skill01_3.ogg</e>
+			<f>Isshiki_Shakujou1_Move_03</f>
 			<e type="setAttackBox">bl_hit</e>
-			<f>Isshiki_Skill01_015</f>
+			<e type="setMove">25</e>
+			<f>Isshiki_Shakujou1_Move_02</f>
 			<e type="setAttackBox">bl_hit</e>
-			<f>Isshiki_Skill01_016</f>
+			<e type="setMove">25</e>
+			<f>Isshiki_Shakujou1_Move_01</f>
 			<e type="setAttackBox">bl_hit</e>
-			<f>Isshiki_Skill01_016</f>
-			<e type="setSound">Audio/Isshiki/Isshiki_skill01_4.ogg</e>
+			<e type="setMove">50</e>
+			<f>Isshiki_Shakujou1_Move_01</f>
 			<e type="setAttackBox">bl_hit</e>
-			<e type="setMove">60</e>
-			<f>Isshiki_Skill01_016</f>
+			<e type="setMove">50</e>
+			<f>Isshiki_Shakujou1_Move_01</f>
 			<e type="setAttackBox">bl_hit</e>
-			<e type="setMove">60</e>
-			<f>Isshiki_Skill01_016</f>
+			<e type="setMove">50</e>
+			<f>Isshiki_Shakujou1_Move_01</f>
 			<e type="setAttackBox">bl_hit</e>
-			<e type="setMove">60</e>
-			<f>Isshiki_Skill01_016</f>
+			<e type="setMove">50</e>
+			<f>Isshiki_Shakujou1_Move_01</f>
 			<e type="setAttackBox">bl_hit</e>
-			<e type="setMove">60</e>
-			<f>Isshiki_Skill01_016</f>
+			<e type="setMove">50</e>
+			<f>Isshiki_Shakujou1_Move_02</f>
 			<e type="setAttackBox">bl_hit</e>
-			<e type="setMove">60</e>
-			<f>Isshiki_Skill01_016</f>
+			<e type="setMove">50</e>
+			<f>Isshiki_Shakujou1_Move_03</f>
 			<e type="setAttackBox">bl_hit</e>
-			<e type="setMove">60</e>
+			<e type="setMove">50</e>
 		</frame>
 	</action>
 </unit>
