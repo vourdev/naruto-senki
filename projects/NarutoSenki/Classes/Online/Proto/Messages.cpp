@@ -384,20 +384,23 @@ bool encode(const UnitSnap &u, ByteWriter &w)
 	w.u16(u.unitId);
 	w.u8(u.ownerSlot);
 	w.u8(uint8_t((u.group & 1) | (u.flipX ? 2 : 0) | ((u.kind & 3) << 2)));
-	w.u16(u.nameHash);
+	w.str(u.name);
 	w.f32q(u.x, 1.0f);
 	w.f32q(u.y, 1.0f);
 	w.varint(u.hp);
 	w.varint(u.maxHp);
 	w.u8(u.state);
+	w.u8(u.action);
+	w.u8(u.actionSeq);
 	return true;
 }
 
 bool decode(ByteReader &r, UnitSnap &u)
 {
 	uint8_t packed = 0;
-	if (!(r.u16(u.unitId) && r.u8(u.ownerSlot) && r.u8(packed) && r.u16(u.nameHash) && r.f32q(u.x, 1.0f) &&
-		  r.f32q(u.y, 1.0f) && r.varint(u.hp) && r.varint(u.maxHp) && r.u8(u.state)))
+	if (!(r.u16(u.unitId) && r.u8(u.ownerSlot) && r.u8(packed) && r.str(u.name) && r.f32q(u.x, 1.0f) &&
+		  r.f32q(u.y, 1.0f) && r.varint(u.hp) && r.varint(u.maxHp) && r.u8(u.state) && r.u8(u.action) &&
+		  r.u8(u.actionSeq)))
 		return false;
 	u.group = packed & 1;
 	u.flipX = (packed & 2) != 0;

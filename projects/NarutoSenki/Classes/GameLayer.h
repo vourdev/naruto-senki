@@ -307,6 +307,7 @@ private:
 	template <class TowerSnaps> void applyOnlineTowerSnaps(const TowerSnaps &towers);
 	template <class FlogSnaps> void applyOnlineFlogSnaps(const FlogSnaps &flogs);
 	template <class UnitSnaps> void applyOnlineUnitSnaps(const UnitSnaps &units);
+	template <class UnitSnap> Hero *spawnOnlineUnit(const UnitSnap &us);
 	template <class Frame> void sweepOnlineMissing(const Frame &frame);
 	// returns true when a MatchEnd ended the battle
 	bool processOnlineBattleEvents();
