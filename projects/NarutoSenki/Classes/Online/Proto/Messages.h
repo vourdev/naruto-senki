@@ -9,7 +9,8 @@
 namespace online
 {
 constexpr uint32_t kMagic = 0x424F534E; // "NSOB" little-endian
-constexpr uint8_t kProtocolVersion = 3; // 3: split snapshots, unit snaps, nAttackSeq, Kicked, Surrender
+constexpr uint8_t kProtocolVersion = 4; // 3: split snapshots, unit snaps, nAttackSeq, Kicked, Surrender
+										// 4: UnitSnap carries the unit name and its current action + replay counter
 constexpr uint16_t kDiscoveryPort = 47800;
 constexpr uint16_t kGamePort = 47801;
 constexpr uint8_t kMaxPlayers = 10;
@@ -308,6 +309,7 @@ enum class UnitKind : uint8_t
 	Guardian = 0,
 	Clone = 1,
 	Summon = 2,
+	Kugutsu = 3,
 };
 
 struct UnitSnap
@@ -316,13 +318,15 @@ struct UnitSnap
 	uint8_t ownerSlot = 255; // lineup slot of the master hero, 255 = none (guardian)
 	uint8_t kind = 0;		 // UnitKind
 	uint8_t group = 0;
-	uint16_t nameHash = 0; // nameHash16(unit name)
+	std::string name; // unit XML name: lets a joiner spawn a copy it does not have yet
 	float x = 0;
 	float y = 0;
 	uint32_t hp = 0;
 	uint32_t maxHp = 0;
 	uint8_t state = 0;
 	bool flipX = false;
+	uint8_t action = 0;	   // ABType of the unit's latest attack/skill/ougi
+	uint8_t actionSeq = 0; // bumped on every cast on the host: a change means "play `action` again"
 };
 
 // One snapshot tick is sent as 1..kMaxSnapshotParts datagrams. Part 0 carries the clock,
@@ -341,18 +345,6 @@ struct BattleSnapshot
 	std::vector<FlogSnap> flogs;
 	std::vector<UnitSnap> units;
 };
-
-// 16-bit FNV-1a of a unit name: lets a joiner match a host unit to its local copy cheaply.
-inline uint16_t nameHash16(const std::string &name)
-{
-	uint32_t h = 2166136261u;
-	for (unsigned char c : name)
-	{
-		h ^= c;
-		h *= 16777619u;
-	}
-	return uint16_t((h >> 16) ^ (h & 0xFFFFu));
-}
 
 // Splits a full snapshot (no caps) into parts that each encode to <= budget bytes.
 // Entries beyond kMaxSnapshotParts parts are dropped (and reported by the return flag).
