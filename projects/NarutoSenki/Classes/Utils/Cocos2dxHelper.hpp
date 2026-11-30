@@ -234,7 +234,8 @@ static inline void registerCustomHeroUISprites()
 	for (auto h : {"Naruto", "SageNaruto", "RikudoNaruto", "RockLee", "Lee",
 				   "Deidara", "Itachi", "MinatoHokage", "Guy", "Hiruzen", "Tobirama", "Jiraiya",
 				   "Choji", "Fuu", "Hinata", "Kankuro", "Karin", "Kiba", "Nagato",
-				   "Neji", "Shikamaru", "Shino", "Tobi", "SageJiraiya", "ImmortalSasuke", "SasukeImmortal"})
+				   "Neji", "Shikamaru", "Shino", "Tobi", "SageJiraiya", "ImmortalSasuke", "SasukeImmortal",
+				   "Kakashi", "Kakuzu", "Kabuto"})
 	{
 		for (int i = 1; i <= 5; ++i)
 		{
