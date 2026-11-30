@@ -225,12 +225,6 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		addSprites(mk_kugutsu_plist("Parents"));
 	}
-	else if (name == HeroEnum::Kakuzu)
-	{
-		addSprites(mk_kugutsu_plist("MaskRaiton"));
-		addSprites(mk_kugutsu_plist("MaskFuton"));
-		addSprites(mk_kugutsu_plist("MaskKaton"));
-	}
 	else if (name == HeroEnum::Naruto)
 	{
 		addSprites(mk_ninja_plist("RikudoNaruto"));
@@ -254,10 +248,6 @@ void LoadLayer::perloadCharIMG(const string &name)
 	else if (name == HeroEnum::Tsunade)
 	{
 		addSprites(mk_kuchiyose_plist("Slug"));
-	}
-	else if (name == HeroEnum::Kakashi)
-	{
-		addSprites(mk_kuchiyose_plist("DogWall"));
 	}
 	else if (name == HeroEnum::Deidara)
 	{
@@ -385,12 +375,6 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		removeSprites(mk_kugutsu_plist("Karasu"));
 		removeSprites(mk_kugutsu_plist("Sanshouuo"));
 		removeSprites(mk_kugutsu_plist("Saso"));
-	}
-	else if (name == HeroEnum::Kakuzu)
-	{
-		removeSprites(mk_kugutsu_plist("MaskFuton"));
-		removeSprites(mk_kugutsu_plist("MaskRaiton"));
-		removeSprites(mk_kugutsu_plist("MaskKaton"));
 	}
 	else if (name == HeroEnum::Naruto)
 	{

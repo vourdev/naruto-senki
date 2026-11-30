@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <unit>
-
 	<action name="Idle">
 		<data>
 			<p type="attackType">Kakuzu</p>
 			<p type="attackValue">5000</p>
-			<p type="attackRangeX">63</p>
+			<p type="attackRangeX">43</p>
 			<p type="attackRangeY">80</p>
 			<p type="cd">224</p>
 		</data>
 		<frame>
-			<f>Kakuzu_Idle_001</f>
-			<f>Kakuzu_Idle_002</f>
-			<f>Kakuzu_Idle_003</f>
-			<f>Kakuzu_Idle_004</f>
+			<f>Kakuzu_Idle_01</f>
+			<f>Kakuzu_Idle_02</f>
+			<f>Kakuzu_Idle_03</f>
+			<f>Kakuzu_Idle_04</f>
+			<f>Kakuzu_Idle_05</f>
+			<f>Kakuzu_Idle_06</f>
+			<f>Kakuzu_Idle_07</f>
 		</frame>
 	</action>
-
 	<action name="Walk">
 		<frame>
 			<f>Kakuzu_Walk_01</f>
@@ -27,259 +28,523 @@
 			<f>Kakuzu_Walk_06</f>
 		</frame>
 	</action>
-
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
 			<f>Kakuzu_Hurt_01</f>
 			<f>Kakuzu_Hurt_02</f>
-			<!-- <e type="setSound">Audio/Kakuzu/Kakuzu_hurt.ogg</e> -->
-		</frame>
-	</action>
-
-	<action name="AirHurt">
-		<frame>
-			<f>Kakuzu_AirHurt_001</f>
-		</frame>
-	</action>
-
-	<action name="KnockDown">
-		<frame>
-			<f>Kakuzu_KnockDown_001</f>
-			<e type="setDelay">10</e>
-			<f>Kakuzu_KnockDown_002</f>
-			<e type="setDelay">60</e>
-			<f>Kakuzu_KnockDown_003</f>
-			<f>Kakuzu_KnockDown_004</f>
-			<f>Kakuzu_KnockDown_005</f>
-		</frame>
-	</action>
-
-	<action name="Float">
-		<frame>
-			<f>Kakuzu_Float_001</f>
-			<e type="setDelay">10</e>
-			<f>Kakuzu_Float_002</f>
-			<e type="setDelay">10</e>
-			<f>Kakuzu_Float_003</f>
-		</frame>
-	</action>
-
-	<action name="Dead">
-		<frame>
-			<f>Kakuzu_KnockDown_001</f>
-			<f>Kakuzu_KnockDown_002</f>
 			<e type="setSound">Audio/Kakuzu/Kakuzu_dead.ogg</e>
 		</frame>
 	</action>
-
+	<action name="AirHurt">
+		<frame>
+			<f>Kakuzu_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Kakuzu_KnockDown_01</f>
+			<f>Kakuzu_KnockDown_02</f>
+			<f>Kakuzu_KnockDown_03</f>
+			<f>Kakuzu_KnockDown_04</f>
+			<e type="setDelay">70</e>
+			<f>Kakuzu_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Kakuzu_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Kakuzu_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>Kakuzu_Float_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Kakuzu_KnockDown_01</f>
+			<f>Kakuzu_KnockDown_02</f>
+			<f>Kakuzu_KnockDown_03</f>
+			<f>Kakuzu_KnockDown_04</f>
+			<e type="setSound">Audio/Kakuzu/Kakuzu_dead.ogg</e>
+		</frame>
+	</action>
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">80</p>
+			<p type="attackValue">100</p>
 			<p type="attackRangeX">16</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>Kakuzu_NAttack_001</f>
-			<f>Kakuzu_NAttack_002</f>
-			<f>Kakuzu_NAttack_003</f>
-			<e type="setAttackBox">n_hit</e>
-			<e type="setSound">Audio/Effect/combo1.ogg</e>
-			<f>Kakuzu_NAttack_004</f>
-			<f>Kakuzu_NAttack_005</f>
-			<e type="setMove">8</e>
-			<f>Kakuzu_NAttack_006</f>
-			<e type="setAttackBox">n_hit</e>
-			<e type="setSound">Audio/Effect/combo2.ogg</e>
-			<e type="setDelay">10</e>
-			<f>Kakuzu_NAttack_007</f>
-			<f>Kakuzu_NAttack_008</f>
-			<f>Kakuzu_NAttack_009</f>
-			<e type="setSound">Audio/Kakuzu/Kakuzu_combo.ogg</e>
-			<e type="setMove">16</e>
-			<f>Kakuzu_NAttack_012</f>
-			<f>Kakuzu_NAttack_010</f>
+			<f>Kakuzu_Nattack_01_01</f>
+			<f>Kakuzu_Nattack_01_02</f>
+			<e type="setSound">Audio/Kakuzu/N2.ogg</e>
 			<e type="setAttackBox">l_hit</e>
-			<f>Kakuzu_NAttack_011</f>
-			<e type="setSound">Audio/Effect/kong.ogg</e>
-			<e type="setDelay">10</e>
+			<f>Kakuzu_Nattack_01_03</f>
+			<f>Kakuzu_Nattack_01_04</f>
+			<f>Kakuzu_Nattack_01_05</f>
+			<f>Kakuzu_Nattack_01_06</f>
+			<f>Kakuzu_Nattack_02_01</f>
+			<e type="setSound">Audio/Kakuzu/Kakuzu_skill5_2.ogg</e>
+			<f>Kakuzu_Nattack_02_02</f>
+			<e type="setSound">Audio/Kakuzu/Base_02.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Kakuzu/Ciah.ogg</e>
+			<f>Kakuzu_Nattack_02_03</f>
+			<f>Kakuzu_Nattack_02_04</f>
+			<f>Kakuzu_Nattack_02_05</f>
+			<f>Kakuzu_Nattack_02_06</f>
 		</frame>
 	</action>
-
 	<action name="skill01">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
-			<p type="cd">10</p>
-			<p type="combatPoint">0</p>
-		</data>
-		<frame>
-			<f>Kakuzu_Skill01_001</f>
-			<e type="setSound">Audio/Kakuzu/Kakuzu_skill1.ogg</e>
-			<f>Kakuzu_Skill01_002</f>
-			<e type="setCommand">setTrade</e>
-			<e type="setDelay">20</e>
-			<f>Kakuzu_Skill01_001</f>
-			<f>Kakuzu_Skill01_003</f>
-			<f>Kakuzu_Skill01_004</f>
-			<f>Kakuzu_Skill01_005</f>
-		</frame>
-	</action>
-	<action name="skill02">
-		<data>
-			<p type="attackType">cAttack</p>
-			<p type="attackValue">460</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
-			<p type="cd">15</p>
-			<p type="combatPoint">1840</p>
-		</data>
-		<frame>
-			<f>Kakuzu_Skill03_001</f>
-			<e type="setSound">Audio/Kakuzu/Kakuzu_skill2.ogg</e>
-			<f>Kakuzu_Skill03_002</f>
-			<e type="setAttackBox">o_hit</e>
-			<f>Kakuzu_Skill03_003</f>
-			<f>Kakuzu_Skill03_004</f>
-			<e type="setAttackBox">ab_hit</e>
-			<f>Kakuzu_Skill03_005</f>
-			<f>Kakuzu_Skill03_006</f>
-			<e type="setAttackBox">ct_hit</e>
-			<f>Kakuzu_Skill03_007</f>
-			<e type="setDelay">10</e>
-			<f>Kakuzu_Skill03_008</f>
-			<f>Kakuzu_Skill03_009</f>
-			<e type="setDelay">10</e>
-			<f>Kakuzu_Skill03_010</f>
-			<e type="setSound">Audio/Kakuzu/Kakuzu_skill2_1.ogg</e>
-			<e type="setAttackBox">bc_hit</e>
-			<f>Kakuzu_Skill03_011</f>
-			<e type="setDelay">10</e>
-			<f>Kakuzu_Skill03_012</f>
-			<e type="setDelay">30</e>
-		</frame>
-	</action>
-	<action name="skill03">
-		<data>
-			<p type="attackType">cBuff</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">15</p>
-			<p type="cd">20</p>
-			<p type="combatPoint">0</p>
-		</data>
-		<frame>
-			<e type="setSound">Audio/Kakuzu/Kakuzu_skill3.ogg</e>
-			<f>Kakuzu_Skill02_001</f>
-			<f>Kakuzu_Skill02_002</f>
-			<e type="setDelay">10</e>
-			<f>Kakuzu_Skill02_003</f>
-			<e type="setDelay">10</e>
-			<f>Kakuzu_Skill02_004</f>
-			<e type="setBuff">17</e>
-			<e type="setDelay">20</e>
-		</frame>
-	</action>
-	<action name="skill04">
-		<data>
-			<p type="attackType">Summon</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
-			<p type="cd">1</p>
-			<p type="combatPoint">0</p>
-		</data>
-		<frame>
-			<e type="setCommand">setInvincible</e>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>Kakuzu_Skill04_001</f>
-			<e type="setSound">Audio/Kakuzu/Kakuzu_skill4.ogg</e>
-			<f>Kakuzu_Skill04_002</f>
-			<f>Kakuzu_Skill04_003</f>
-			<e type="setClone">0</e>
-			<e type="setCommand">reInvincible</e>
-		</frame>
-	</action>
-	<action name="skill05">
-		<data>
-			<p type="attackType">cBuff</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">15</p>
-			<p type="cd">1</p>
-			<p type="combatPoint">0</p>
-		</data>
-		<frame>
-			<e type="setCommand">setInvincible</e>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>Kakuzu_KnockDown_001</f>
-			<e type="setDelay">10</e>
-			<f>Kakuzu_KnockDown_002</f>
-			<e type="setDelay">50</e>
-			<f>Kakuzu_KnockDown_003</f>
-			<e type="setDelay">10</e>
-			<f>Kakuzu_KnockDown_004</f>
-			<e type="setOugis">10</e>
-			<f>Kakuzu_KnockDown_005</f>
-			<e type="setCommand">addHP</e>
-			<f>Kakuzu_Skill05_001</f>
-			<e type="setDelay">10</e>
-			<f>Kakuzu_Skill05_002</f>
-			<e type="setCommand">reInvincible</e>
-		</frame>
-	</action>
-
-	<action name="skill06">
-		<frame></frame>
-	</action>
-	<action name="skill07">
-		<frame></frame>
-	</action>
-	<action name="skill08">
-		<frame></frame>
-	</action>
-	<action name="skill09">
-		<frame></frame>
-	</action>
-	<action name="skill10">
-		<data>
-			<p type="attackType">Idle</p>
-			<p type="attackValue">660</p>
-			<p type="attackRangeX">16</p>
+			<p type="attackValue">90</p>
+			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">10</p>
 		</data>
 		<frame>
-
+			<f>Kakuzu_Skill_01_01</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_01_02</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_01_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_01_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Kakuzu/Sklll1Kakuzuet.ogg</e>
+			<f>Kakuzu_Skill_01_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_01_06</f>
+			<e type="setSound">Audio/Kakuzu/thunder_effect.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_01_07</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_01_08</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Kakuzu_Skill_01_09</f>
+			<e type="setSound">Audio/Kakuzu/thunder_effect.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_01_10</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_01_11</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_01_12</f>
+			<e type="setSound">Audio/Kakuzu/thunder_effect.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_01_13</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Kakuzu_Skill_01_14</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_01_15</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_01_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_01_04</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_01_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_01_02</f>
+			<f>Kakuzu_Skill_01_01</f>
 		</frame>
 	</action>
-	<action name="skill11">
+	<action name="skill02">
 		<data>
-			<p type="attackType">Walk</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">107</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
 			<p type="cd">15</p>
 		</data>
 		<frame>
-
+			<f>Kakuzu_Skill_02_01</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_02_02</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_02_03</f>
+			<e type="setSound">Audio/Kakuzu/Kakuzu_skill2.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_02_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_02_05</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_02_06</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_02_07</f>
+			<f>Kakuzu_Skill_02_08</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_02_09</f>
+			<f>Kakuzu_Skill_02_10</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_02_11</f>
+			<f>Kakuzu_Skill_02_12</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Kakuzu/wind_effect.ogg</e>
+			<f>Kakuzu_Skill_02_13</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_02_14</f>
+			<f>Kakuzu_Skill_02_15</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_02_16</f>
+			<f>Kakuzu_Skill_02_17</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_02_18</f>
+			<e type="setSound">Audio/Kakuzu/1_1.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Kakuzu_Skill_02_19</f>
+			<e type="setSound">Audio/Kakuzu/gratak2.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_02_20</f>
+			<e type="setSound">Audio/Kakuzu/Ciah.ogg</e>
+			<f>Kakuzu_Skill_02_21</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_02_22</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_02_23</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_02_24</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_02_05</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_02_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_02_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_02_02</f>
+			<f>Kakuzu_Skill_02_01</f>
 		</frame>
-
 	</action>
-	<action name="skill12">
+	<action name="skill03">
 		<data>
-			<p type="attackType">nAttack</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
-			<p type="cd">0</p>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">94</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">25</p>
 		</data>
 		<frame>
-
+			<e type="setSound">Audio/Kakuzu/Kakuzu1_2.ogg</e>
+			<f>Kakuzu_Skill_03_01</f>
+			<f>Kakuzu_Skill_03_02</f>
+			<f>Kakuzu_Skill_03_03</f>
+			<f>Kakuzu_Skill_03_04</f>
+			<f>Kakuzu_Skill_03_05</f>
+			<e type="setSound">Audio/Kakuzu/Tobi_Izanagi_16.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kakuzu_Skill_03_06</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_07</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kakuzu_Skill_03_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_09</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_10</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_03_11</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_12</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_13</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_14</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_03_15</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_16</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_17</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_18</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_03_19</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_20</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_21</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_22</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_03_23</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_24</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_25</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_26</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Kakuzu/goukakyu.ogg</e>
+			<f>Kakuzu_Skill_03_27</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_28</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_29</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_30</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_03_31</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_32</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_33</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kakuzu_Skill_03_34</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_35</f>
+			<f>Kakuzu_Skill_03_36</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_37</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_03_38</f>
+			<f>Kakuzu_Skill_03_39</f>
+			<f>Kakuzu_Skill_03_40</f>
+			<f>Kakuzu_Skill_03_41</f>
+			<f>Kakuzu_Skill_03_03</f>
+			<f>Kakuzu_Skill_03_02</f>
+			<f>Kakuzu_Skill_03_01</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">92</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>Kakuzu_Nattack_01_01</f>
+			<f>Kakuzu_Skill_04_01_01</f>
+			<e type="setSound">Audio/Kakuzu/slash_03.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kakuzu_Skill_04_01_02</f>
+			<f>Kakuzu_Skill_04_01_03</f>
+			<f>Kakuzu_Skill_04_01_04</f>
+			<f>Kakuzu_Skill_04_01_05</f>
+			<e type="setAttackBox">i_hit</e>
+			<f>Kakuzu_Skill_04_01_06</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_01_07</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Kakuzu/Kakuzu_skill1.ogg</e>
+			<f>Kakuzu_Skill_04_01_08</f>
+			<e type="setSound">Audio/Kakuzu/Rush4.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kakuzu_Skill_04_01_09</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_01_10</f>
+			<f>Kakuzu_Skill_04_01_11</f>
+			<f>Kakuzu_Skill_04_01_12</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kakuzu_Skill_04_01_13</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_01_14</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_01_15</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_01_16</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_01_17</f>
+			<e type="setAttackBox">i_hit</e>
+			<f>Kakuzu_Skill_04_01_18</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_01</f>
+			<e type="setSound">Audio/Kakuzu/wind_effect.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kakuzu_Skill_04_02_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_03</f>
+			<e type="setSound">Audio/Kakuzu/Tobi_Izanagi_16.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_04</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_02_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_06</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_07</f>
+			<e type="setAttackBox">i_hit</e>
+			<f>Kakuzu_Skill_04_02_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_09</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_02_10</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_11</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_12</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_02_13</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_14</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_15</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_02_16</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_17</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_18</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_19</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_20</f>
+			<f>Kakuzu_Skill_04_02_21</f>
+			<f>Kakuzu_Skill_04_02_22</f>
+			<e type="setSound">Audio/Kakuzu/Rush4.ogg</e>
+			<e type="setAttackBox">i_hit</e>
+			<f>Kakuzu_Skill_04_02_23</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_24</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_02_25</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_26</f>
+			<f>Kakuzu_Skill_04_02_27</f>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">133</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>Kakuzu_Nattack_01_01</f>
+			<e type="setOugis">10</e>
+			<f>Kakuzu_Skill_04_01_01</f>
+			<e type="setSound">Audio/Kakuzu/slash_03.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kakuzu_Skill_04_01_02</f>
+			<f>Kakuzu_Skill_04_01_03</f>
+			<f>Kakuzu_Skill_04_01_04</f>
+			<f>Kakuzu_Skill_04_01_05</f>
+			<e type="setAttackBox">i_hit</e>
+			<f>Kakuzu_Skill_04_01_06</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_01_07</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_01_01</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_01_02</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_01_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_01_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Kakuzu/Sklll1Kakuzuet.ogg</e>
+			<f>Kakuzu_Skill_01_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_01_06</f>
+			<e type="setSound">Audio/Kakuzu/thunder_effect.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_01_07</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_01_08</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Kakuzu_Skill_01_09</f>
+			<e type="setSound">Audio/Kakuzu/thunder_effect.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_01_10</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_01_11</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_01_12</f>
+			<e type="setSound">Audio/Kakuzu/thunder_effect.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_01_13</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Kakuzu_Skill_01_14</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_01_15</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_01_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_01_04</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Kakuzu_Skill_01_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_01_02</f>
+			<f>Kakuzu_Skill_01_01</f>
+			<e type="setSound">Audio/Kakuzu/Kakuzu_skill5_1.ogg</e>
+			<f>Kakuzu_Skill_04_01_08</f>
+			<e type="setSound">Audio/Kakuzu/Rush4.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kakuzu_Skill_04_01_09</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_01_10</f>
+			<f>Kakuzu_Skill_04_01_11</f>
+			<f>Kakuzu_Skill_04_01_12</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kakuzu_Skill_04_01_13</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_01_14</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_01_15</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_01_16</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_01_17</f>
+			<e type="setAttackBox">i_hit</e>
+			<f>Kakuzu_Skill_04_01_18</f>
+			<f>Kakuzu_Skill_04_02_01</f>
+			<e type="setSound">Audio/Kakuzu/wind_effect.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kakuzu_Skill_04_02_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_03</f>
+			<e type="setSound">Audio/Kakuzu/Tobi_Izanagi_16.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_04</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_02_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_06</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_07</f>
+			<e type="setAttackBox">i_hit</e>
+			<f>Kakuzu_Skill_04_02_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_09</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_02_10</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_11</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_12</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_02_13</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_14</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_15</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_02_16</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_17</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_18</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_19</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_20</f>
+			<f>Kakuzu_Skill_04_02_21</f>
+			<f>Kakuzu_Skill_04_02_22</f>
+			<e type="setSound">Audio/Kakuzu/Rush4.ogg</e>
+			<e type="setAttackBox">i_hit</e>
+			<f>Kakuzu_Skill_04_02_23</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_24</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kakuzu_Skill_04_02_25</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kakuzu_Skill_04_02_26</f>
+			<f>Kakuzu_Skill_04_02_27</f>
 		</frame>
 	</action>
 </unit>

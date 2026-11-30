@@ -704,38 +704,7 @@ void CharacterBase::acceptAttack(Ref *object)
 								setKnockLength(1);
 							}
 
-							if (attacker->getName() == HeroEnum::Kakuzu && _sticker)
-							{
-								CharacterBase *stHero = _sticker;
-								if (stHero->getName() == HeroEnum::Kakuzu && stHero->hearts <= 4)
-								{
-									attacker->hearts += 1;
-
-									if (attacker->_heartEffect)
-									{
-										auto frame = getSpriteFrame("Heart_Effect_{:02d}", attacker->hearts);
-										attacker->_heartEffect->setDisplayFrame(frame);
-									}
-								}
-
-								if (attacker->isPlayer() && attacker->hearts > 0)
-								{
-									int monCount = 0;
-									for (auto mo : attacker->getMonsterArray())
-									{
-										if (mo->getName() != "Traps")
-										{
-											monCount++;
-										}
-									}
-
-									if (monCount < 3 && attacker->getLV() >= 2)
-									{
-										getGameLayer()->getHudLayer()->skill4Button->unLock();
-									}
-								}
-							}
-							else if (attacker->getName() == HeroEnum::Nagato && _sticker)
+							if (attacker->getName() == HeroEnum::Nagato && _sticker)
 							{
 								CharacterBase *stHero = _sticker;
 								if (stHero->getName() == HeroEnum::Nagato && stHero->hearts <= 2)
@@ -949,24 +918,6 @@ void CharacterBase::acceptAttack(Ref *object)
 											{
 												attacker->_isCatchOne = true;
 												scheduleOnce(schedule_selector(CharacterBase::reCatched), 1.1f);
-											}
-										}
-										else if (attacker->getName() == HeroEnum::Kakuzu)
-										{
-											bool underAttack = false;
-
-											if (!_isArmored)
-											{
-												setKnockLength(1);
-											}
-											underAttack = hardHurt(1500, false, false, true, true);
-
-											if (underAttack)
-											{
-												attacker->_isCatchOne = true;
-												setPosition(Vec2(attacker->getPositionX() + (attacker->_isFlipped ? -28 : 28), attacker->getPositionY() - 1));
-												setFlipX(attacker->_isFlipped ? false : true);
-												getGameLayer()->reorderChild(this, -getPositionY());
 											}
 										}
 										else if (attacker->getName() == HeroEnum::Tobi)
@@ -1480,9 +1431,6 @@ void CharacterBase::setDamage(CharacterBase *attacker, const string &effectType,
 				if (hasArmor)
 					decreaseRating += 0.25f;
 
-				if (getName() == HeroEnum::Kakuzu && _skillChangeBuffValue)
-					decreaseRating += 0.25f;
-
 				if (getName() == HeroEnum::Chiyo)
 				{
 					for (auto mo : _monsterArray)
@@ -1793,8 +1741,7 @@ void CharacterBase::setItem(ABType type)
 
 	if (getName() == HeroEnum::Kankuro ||
 		getName() == HeroEnum::Chiyo ||
-		getName() == HeroEnum::Kiba ||
-		getName() == HeroEnum::Kakuzu)
+		getName() == HeroEnum::Kiba)
 	{
 		if (hasMonsterArrayAny())
 		{
@@ -3469,10 +3416,6 @@ void CharacterBase::setClone(int cloneTime)
 		{
 			clone->_hpBar->setPositionY(120);
 		}
-		clone->setNAttackValue(1060);
-	}
-	else if (getName() == HeroEnum::Kakashi)
-	{
 		clone->setNAttackValue(1060);
 	}
 

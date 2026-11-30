@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KabutoNagatoEdo</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<f>Kabuto_Blank</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Kabuto_Blank</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">abAttack</p>
+			<p type="attackValue">151</p>
+			<p type="attackRangeX">128</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Kabuto_Snake_Cloak_Nagato_Incoming_Dash_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_14.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_Incoming_Dash_02</f>
+			<f>Kabuto_Snake_Cloak_Nagato_Incoming_Dash_03</f>
+			<f>Kabuto_Snake_Cloak_Nagato_Incoming_Dash_04</f>
+			<f>Kabuto_Snake_Cloak_Nagato_Incoming_Dash_05</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_52.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_01</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_51.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_02</f>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_03</f>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_04</f>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_05</f>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_06</f>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_07</f>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_08</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_48.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_09</f>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_10</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_11</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_12</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_13</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_14</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_47.ogg</e>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_15</f>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_16</f>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_17</f>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_18</f>
+			<f>Kabuto_Snake_Cloak_Nagato_ShibuKuto_19</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

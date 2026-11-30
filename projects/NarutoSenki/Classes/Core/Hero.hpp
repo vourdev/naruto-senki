@@ -281,12 +281,6 @@ public:
 		{
 			_isArmored = true;
 		}
-		else if (name == HeroEnum::Kakuzu)
-		{
-			_heartEffect = Sprite::createWithSpriteFrameName("Heart_Effect_00");
-			_heartEffect->setPosition(Vec2(getContentSize().width + 40, 70));
-			addChild(_heartEffect);
-		}
 
 		// Heroes have 50 coins by default
 		if (getLV() == 1 && getCoin() == 0) // TODO: Move to game layer

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KabutoDragonBigLight</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">531</p>
+			<p type="attackRangeY">110</p>
+			<p type="cd">1000</p>
+		</data>
+		<frame>
+			<f>Kabuto_Blank</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+	</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+	</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+	</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+	</frame>
+	</action>
+	<action name="Float">
+		<frame>
+	</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Kabuto_Blank</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">91</p>
+			<p type="attackRangeX">320</p>
+			<p type="attackRangeY">128</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCharge">1</e>
+			<f>Kabuto_Blank</f>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_22.ogg</e>
+			<e type="setCharge">84</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_01</f>
+			<e type="setCharge">85</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_02</f>
+			<e type="setCharge">85</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_03</f>
+			<e type="setCharge">85</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_04</f>
+			<e type="setCharge">85</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setMove">-9.5</e>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_24.ogg</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Sart_Spining_01</f>
+			<e type="setMove">-9.6</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Sart_Spining_02</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Sart_Spining_03</f>
+			<e type="setMove">-9.6</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Sart_Spining_04</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Sart_Spining_05</f>
+			<e type="setMove">-9.6</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_23.ogg</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Lightning_Start_Exp_01</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Lightning_Start_Exp_02</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Lightning_Start_Exp_03</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Lightning_Start_Exp_04</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Lightning_Start_Exp_05</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Lightning_Start_Exp_05</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Lightning_Start_Exp_05</f>
+			<e type="setMove">-9.5</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Lightning_Start_Exp_06</f>
+			<e type="setMove">-9.5</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Lightning_Start_Exp_07</f>
+			<e type="setMove">-9.5</e>
+			<f>Kabuto_Snake_Cloak_Big_Dragon_Lightning_Start_Exp_08</f>
+			<e type="setMove">-9.5</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
