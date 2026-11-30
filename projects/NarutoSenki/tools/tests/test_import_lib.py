@@ -305,3 +305,39 @@ class UnitFrameScopeTest(unittest.TestCase):
             self.assertTrue((res / "Audio" / "Boruto" / "Boom.ogg").exists())
         finally:
             shutil.rmtree(tmp)
+
+
+class PackQuirksTest(unittest.TestCase):
+    def test_misspelled_event_type_is_fixed(self):
+        root = I.parse_unit('<unit><action name="skill02"><data/><frame>'
+                            '<e type="setDekay">3</e></frame></action></unit>')
+        notes = []
+        I.clean_unit(root, "T", notes)
+        self.assertEqual([e.get("type") for e in root.iter("e")], ["setDelay"])
+        self.assertTrue(notes)
+
+    def test_combined_intro_ougis_folder(self):
+        self.assertTrue(I.media_group_dir("Intro + Ougis", "Intro"))
+        self.assertTrue(I.media_group_dir("Intro + Ougis", "Ougis"))
+        self.assertTrue(I.media_group_dir("Intro", "Intro"))
+        self.assertFalse(I.media_group_dir("Kakashi", "Intro"))
+        self.assertFalse(I.media_group_dir("Introduction", "Intro"))
+
+    def test_stock_sound_alias(self):
+        import xml.etree.ElementTree as ET
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            pkg = tmp / "pkg"
+            (pkg / "Hero").mkdir(parents=True)
+            (pkg / "Hero" / "Hero.xml").write_text("<unit/>")
+            res = tmp / "res"
+            (res / "Audio" / "Effect").mkdir(parents=True)
+            (res / "Audio" / "Effect" / "ougis.ogg").write_bytes(b"OggS" + b"\x00" * 64)
+            u = I.UnitSpec(pkg / "Hero" / "Hero.xml", "Hero")
+            imp = I.Importer(pkg, [u], res=res)
+            xml = ET.fromstring('<unit><action name="skill05"><frame>'
+                                '<e type="setSound">Audio/Effect/ougis_effect.ogg</e></frame></action></unit>')
+            imp._fix_audio(I.Transaction(res, tmp / "bak"), u, xml, {}, [])
+            self.assertEqual(xml.find(".//e").text, "Audio/Effect/ougis.ogg")
+        finally:
+            shutil.rmtree(tmp)

@@ -46,6 +46,15 @@ SELECTABLE_MAX_HP = 6500  # stock max (Naruto); keep in sync with balance.py
 DEFAULT_HP = 6000
 DEFAULT_HEIGHT = 80       # Idle attackRangeY of stock heroes
 JUNK_FRAMES = re.compile(r"(?i)^(watermark|zanuars)")
+# misspelled event types seen in mod packs (the engine silently ignores unknown events)
+EVENT_TYPOS = {"setDekay": "setDelay"}
+# stock sounds that mod packs reference under another name (path in the source project -> ours)
+SOUND_ALIASES = {"Audio/Effect/ougis_effect.ogg": "Audio/Effect/ougis.ogg"}
+
+
+def media_group_dir(folder: str, group: str) -> bool:
+    """Intro/Ougis clips sit in 'Intro', 'Ougis' or a combined folder such as 'Intro + Ougis'."""
+    return group.lower() in re.split(r"[^a-z]+", folder.lower())
 
 
 def log(msg):
@@ -103,6 +112,9 @@ def clean_unit(root: ET.Element, label: str, notes: list[str]):
                 continue
             if t == "setMon2":
                 e.set("type", "setMon")
+            if t in EVENT_TYPOS:
+                e.set("type", EVENT_TYPOS[t])
+                notes.append(f"{label} '{action.get('name')}': event type {t} -> {EVENT_TYPOS[t]}")
             if t == "setCommand":
                 if val in ("setInvicible", "reInvicible"):
                     e.text = val.replace("Invicible", "Invincible")
@@ -563,8 +575,9 @@ class Importer:
             # intro / ougi clips named after the source slot (either in Intro/Ougis subdirs or pack root)
             for group, pattern in (("Intro", "{}.ogg"), ("Ougis", "{}_ougis.ogg")):
                 cands = [c for c in self.src.rglob(pattern.format(u.stem).replace(".ogg", ".*"))
-                         if c.suffix.lower() in AUDIO_EXT and (c.parent.name == group or c.parent == self.src)]
-                cands.sort(key=lambda c: 0 if c.parent.name == group else 1)
+                         if c.suffix.lower() in AUDIO_EXT
+                         and (media_group_dir(c.parent.name, group) or c.parent == self.src)]
+                cands.sort(key=lambda c: 0 if media_group_dir(c.parent.name, group) else 1)
                 if cands:
                     dst = self.res / "Audio" / group / pattern.format(u.name)
                     tx.touch(dst)
@@ -803,6 +816,10 @@ class Importer:
             rel = "Audio/Effect/" + rel + ("" if Path(rel).suffix else ".ogg")
         parts = rel.split("/")
         src = self._find_pack_audio(rel)
+        if src is None and rel in SOUND_ALIASES and L.CaseIndex(self.res).exists(SOUND_ALIASES[rel]):
+            jobs[ref] = SOUND_ALIASES[rel]
+            self.notes.append(f"{u.name}: sound '{ref}' -> {jobs[ref]} (stock alias)")
+            return jobs[ref]
         if src is None:
             # not shipped by the package: keep a valid Resources path (fixing case / extension)
             case = L.CaseIndex(self.res)
