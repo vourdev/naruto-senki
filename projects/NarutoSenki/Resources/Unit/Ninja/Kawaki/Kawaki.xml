@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Kawaki</p>
+			<p type="attackValue">5000</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">100</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Kawaki_Idle_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Kawaki_Walk_01</f>
+			<e type="setMove">1</e>
+			<f>Kawaki_Walk_02</f>
+			<e type="setSound">Audio/Effect/step1.mp3</e>
+			<e type="setMove">1</e>
+			<f>Kawaki_Walk_03</f>
+			<e type="setMove">1</e>
+			<f>Kawaki_Walk_04</f>
+			<e type="setMove">1</e>
+			<f>Kawaki_Walk_05</f>
+			<e type="setSound">Audio/Effect/step1.mp3</e>
+			<e type="setMove">1</e>
+			<f>Kawaki_Walk_06</f>
+			<e type="setMove">1</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Kawaki_Hurt_01</f>
+			<f>Kawaki_Hurt_01</f>
+			<e type="setSound">Audio/Kawaki/KawakiHurt.ogg</e>
+			<f>Kawaki_Hurt_02</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Kawaki_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Kawaki_KnockDown_001</f>
+			<e type="setDelay">10</e>
+			<f>Kawaki_KnockDown_002</f>
+			<e type="setDelay">60</e>
+			<f>Kawaki_Wake_01</f>
+			<e type="setSkillEffect">Hiraishin</e>
+			<f>Kawaki_Wake_01</f>
+			<f>Kawaki_Wake_01</f>
+			<f>Kawaki_Wake_01</f>
+			<f>Kawaki_Wake_01</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Kawaki_Float_001</f>
+			<e type="setFont">dbtx</e>
+			<e type="setDelay">10</e>
+			<f>Kawaki_Float_001</f>
+			<e type="setDelay">10</e>
+			<f>Kawaki_Float_001</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Kawaki_KnockDown_001</f>
+			<f>Kawaki_KnockDown_002</f>
+			<e type="setSound">Audio/Kawaki/Die1.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Kawaki_PunchA_01</f>
+			<f>Kawaki_PunchA_02</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Kawaki_PunchA_03</f>
+			<e type="setDelay">5</e>
+			<f>Kawaki_PunchA_01</f>
+			<e type="setMove">6</e>
+			<f>Kawaki_PunchB_01</f>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Kawaki_PunchB_02</f>
+			<e type="setDelay">5</e>
+			<f>Kawaki_Kick_01</f>
+			<e type="setMove">12</e>
+			<f>Kawaki_KickA_01</f>
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Kawaki/Nn.ogg</e>
+			<f>Kawaki_Kick_01</f>
+			<f>Kawaki_KickB_01</f>
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Kick_01</f>
+			<f>Kawaki_KickA_01</f>
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Kick_01</f>
+			<f>Kawaki_KickB_01</f>
+			<e type="setSound">Audio/Effect/damage_i.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">20</e>
+			<e type="setMove">-25</e>
+			<f>Kawaki_NEx_01</f>
+			<e type="setSound">Audio/Kawaki/CyborgTranshand2.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setBullet">KawakiNExBlt</e>
+			<e type="setDelay">20</e>
+			<f>Kawaki_NEx_01</f>
+			<e type="setBullet">KawakiNExBlt2</e>
+			<e type="setDelay">30</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">35</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">20</p>
+			<p type="combatPoint">600</p>
+		</data>
+		<frame>
+			<f>Kawaki_Absorb_01</f>
+			<e type="setSound">Audio/Kawaki/absorb_efx.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Absorb_02</f>
+			<e type="setSound">Audio/Kawaki/amayo.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Absorb_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Absorb_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Absorb_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Absorb_06</f>
+			<e type="setCommand">setGainCKR</e>
+			<f>Kawaki_Absorb_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Absorb_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Absorb_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Absorb_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Absorb_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Absorb_06</f>
+			<e type="setCommand">setGainCKR</e>
+			<f>Kawaki_Laserine_01</f>
+			<e type="setSound">Audio/Kawaki/KawakiVo0.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Laserine_02</f>
+			<e type="setSound">Audio/Kawaki/kawaki_ulti.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Laserine_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Laserine_04</f>
+			<e type="setSound">Audio/Kawaki/kawaki_bom.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Laserine_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Laserine_06</f>
+			<f>Kawaki_Laserine_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Laserine_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Laserine_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kawaki_Laserine_10</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">207</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+			<p type="combatPoint">1600</p>
+		</data>
+		<frame>
+			<f>Kawaki_Skill2_Chg_01</f>
+			<e type="setSound">Audio/Kawaki/CyborgTranshand2.ogg</e>
+			<e type="setDelay">20</e>
+			<e type="setCharge">380</e>
+			<f>Kawaki_Skill2_Chg_01</f>
+			<f>Kawaki_Skill2_01</f>
+			<e type="setSound">Audio/Kawaki/gda_wktu.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Kawaki/Kawaki_superhit.ogg</e>
+			<f>Kawaki_Skill2_02</f>
+			<f>Kawaki_Skill2_03</f>
+			<f>Kawaki_Skill2_04</f>
+			<f>Kawaki_Skill2_05</f>
+			<e type="setDelay">20</e>
+			<e type="setChargeB">20</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Kawaki/EfxJump2.ogg</e>
+			<f>Kawaki_JumpBack_01</f>
+			<e type="setChargeB">-30</e>
+			<f>Kawaki_JumpBack_02</f>
+			<e type="setChargeB">-30</e>
+			<f>Kawaki_JumpBack_01</f>
+			<e type="setChargeB">-30</e>
+			<f>Kawaki_JumpBack_02</f>
+			<e type="setChargeB">-30</e>
+			<f>Kawaki_JumpBack_03</f>
+			<f>Kawaki_JumpBack_04</f>
+			<e type="setSound">Audio/Kawaki/landing2.ogg</e>
+			<e type="setDelay">10</e>
+			<f>Kawaki_Katon_01</f>
+			<e type="setSound">Audio/Kawaki/fireblaze.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Katon_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Katon_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Katon_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Katon_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Katon_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Katon_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Katon_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Katon_09</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Katon_10</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Katon_11</f>
+			<e type="setDelay">3</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">260</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">25</p>
+			<p type="combatPoint">2604</p>
+		</data>
+		<frame>
+			<f>Kawaki_Skill4_Chg_01</f>
+			<e type="setDelay">10</e>
+			<e type="setCharge">280</e>
+			<f>Kawaki_Skill3_Move_01</f>
+			<f>Kawaki_Skill3_Hit_01</f>
+			<e type="setSound">Audio/Kawaki/berisik.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Kawaki/hyper_punch.ogg</e>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill3_Hit_02</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill3_Hit_03</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill3_Hit_04</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill3_Hit_05</f>
+			<e type="setDelay">20</e>
+			<e type="setSkillEffect">Hiraishin2</e>
+			<f>Kawaki_Skill3_SpinJump_01</f>
+			<e type="setSound">Audio/Kawaki/triak1.ogg</e>
+			<e type="setSound">Audio/Kawaki/dash.ogg</e>
+			<f>Kawaki_Skill3_SpinJump_02</f>
+			<e type="setSound">Audio/Kawaki/01.ogg</e>
+			<f>Kawaki_Skill3_SpinJump_01</f>
+			<e type="setSound">Audio/Kawaki/01.ogg</e>
+			<f>Kawaki_Skill3_SpinJump_02</f>
+			<e type="setSound">Audio/Kawaki/01.ogg</e>
+			<f>Kawaki_Skill3_SpinJump_01</f>
+			<e type="setSound">Audio/Kawaki/01.ogg</e>
+			<f>Kawaki_Skill3_SpinJump_03</f>
+			<e type="setSound">Audio/Kawaki/01.ogg</e>
+			<f>Kawaki_Skill3_SpinJumpAtk_01</f>
+			<e type="setSound">Audio/Kawaki/Punch.ogg</e>
+			<e type="setAttackBox">bf_hit</e>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill3_SpinJumpAtk_02</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill3_SpinJumpAtk_03</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill3_SpinJumpAtk_04</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill3_SpinJumpAtk_05</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill3_AirChg_01</f>
+			<e type="setDelay">20</e>
+			<f>Kawaki_Skill3_GroundHit_01</f>
+			<e type="setSound">Audio/Kawaki/BugPillar.ogg</e>
+			<f>Kawaki_Skill3_GroundHit_02</f>
+			<f>Kawaki_Skill3_GroundHit_03</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Kawaki_Skill3_GroundHit_04</f>
+			<f>Kawaki_Skill3_GroundHit_05</f>
+			<f>Kawaki_Skill3_GroundHit_06</f>
+			<f>Kawaki_Skill3_GroundHit_07</f>
+			<f>Kawaki_Skill3_GroundHit_08</f>
+			<e type="setSound">Audio/Kawaki/dash.ogg</e>
+			<f>Kawaki_Skill3_GroundHit_09</f>
+			<e type="setDelay">5</e>
+			<f>Kawaki_JumpBack_04</f>
+			<e type="setDelay">20</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">500</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">3560</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Kawaki/CyborgTranshand2.ogg</e>
+			<f>Kawaki_Skill4_Chg_01</f>
+			<f>Kawaki_Skill4_Chg_02</f>
+			<e type="setDelay">10</e>
+			<e type="setMove">6</e>
+			<f>Kawaki_Skill4_move_01</f>
+			<e type="setCharge">380</e>
+			<e type="setSound">Audio/Kawaki/Hrgh.ogg</e>
+			<f>Kawaki_Skill4_Hit_01</f>
+			<e type="setSound">Audio/Kawaki/Kawaki_superhit.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill4_Hit_02</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill4_Hit_03</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill4_Hit_04</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill4_Hit_05</f>
+			<e type="setDelay">20</e>
+			<e type="setCharge">320</e>
+			<f>Kawaki_Skill4_JumpSlash_01</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Kawaki/triak.ogg</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<e type="setJump">true</e>
+			<f>Kawaki_Skill4_JumpSlash_02</f>
+			<f>Kawaki_Skill4_JumpSlash_03</f>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Kawaki_Skill4_JumpSlash_04</f>
+			<f>Kawaki_Skill4_JumpSlash_05</f>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Kawaki_Skill4_JumpSlash_06</f>
+			<f>Kawaki_Skill4_JumpSlash_07</f>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Kawaki_Skill4_JumpSlash_08</f>
+			<f>Kawaki_Skill4_JumpSlash_09</f>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Kawaki_Skill4_JumpSlash_10</f>
+			<f>Kawaki_Skill4_HitSlash_01</f>
+			<e type="setAttackBox">f2_hit</e>
+			<e type="setSound">Audio/Kawaki/tings3_1.ogg</e>
+			<f>Kawaki_Skill4_HitSlash_02</f>
+			<f>Kawaki_Skill4_HitSlash_03</f>
+			<f>Kawaki_Skill4_HitSlash_04</f>
+			<f>Kawaki_Skill4_HitSlash_05</f>
+			<f>Kawaki_Sukona_01</f>
+			<e type="setSound">Audio/Kawaki/Kawaki_Eye.ogg</e>
+			<e type="setMon">KawakiKokugan</e>
+			<e type="setMon">KawakiSansyoGreen</e>
+			<e type="setDelay">30</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">460</p>
+			<p type="attackRangeX">25</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">9500</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Kawaki/CyborgTranshand2.ogg</e>
+			<f>Kawaki_Skill5_chg_01</f>
+			<f>Kawaki_Skill5_chg_02</f>
+			<f>Kawaki_Skill5_chg_03</f>
+			<f>Kawaki_Skill5_chg_04</f>
+			<e type="setChargeB">250</e>
+			<f>Kawaki_Skill5_Slash01_01</f>
+			<e type="setSound">Audio/Kawaki/Blade_Damage.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Kawaki/saatny.ogg</e>
+			<f>Kawaki_Skill5_Slash01_02</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kawaki_Skill5_Slash01_03</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kawaki_Skill5_Slash01_04</f>
+			<f>Kawaki_Skill5_Slash01_05</f>
+			<e type="setChargeB">390</e>
+			<f>Kawaki_Skill5_Slash02_01</f>
+			<e type="setSound">Audio/Kawaki/Blade_Damage.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kawaki_Skill5_Slash02_02</f>
+			<f>Kawaki_Skill5_Slash02_03</f>
+			<f>Kawaki_Skill5_Slash02_04</f>
+			<f>Kawaki_Skill5_Slash02_05</f>
+			<e type="setFlipped">0</e>
+			<e type="setChargeB">500</e>
+			<f>Kawaki_Skill3_Move_01</f>
+			<e type="setSound">Audio/Kawaki/berisik.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Kawaki/hyper_punch.ogg</e>
+			<e type="setChargeB">0</e>
+			<f>Kawaki_Skill3_Hit_01</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill3_Hit_02</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill3_Hit_03</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill3_Hit_04</f>
+			<e type="setDelay">3</e>
+			<f>Kawaki_Skill3_Hit_05</f>
+			<e type="setDelay">3</e>
+			<e type="setFlipped">0</e>
+			<f>Kawaki_IdleKarma_01</f>
+			<e type="setSound">Audio/Kawaki/karma.ogg</e>
+			<e type="setDelay">30</e>
+			<e type="setOugis">10</e>
+			<f>Kawaki_IdleKarma_01</f>
+			<f>Kawaki_IdleKarmaAtk_01</f>
+			<e type="setBullet">KawakiBesiHtm</e>
+			<e type="setDelay">10</e>
+			<e type="setBullet">KawakiBesiHtm</e>
+			<e type="setDelay">10</e>
+			<e type="setBullet">KawakiBesiHtm</e>
+			<e type="setDelay">10</e>
+			<e type="setBullet">KawakiBesiHtm</e>
+			<e type="setDelay">10</e>
+			<f>Kawaki_IdleKarma_01</f>
+			<e type="setSound">Audio/Kawaki/Kawaki_Eye.ogg</e>
+			<e type="setMon">KawakiKokugan</e>
+			<e type="setMon">KawakiKubusB</e>
+			<e type="setMon">KawakiKubusA</e>
+			<e type="setDelay">120</e>
+			<e type="setTransform">40</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

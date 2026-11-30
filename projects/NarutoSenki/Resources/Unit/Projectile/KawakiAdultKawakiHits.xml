@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KawakiAdultKawakiHits</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">57</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>KawakiAdult_Skill03_009</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+      </frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>KawakiAdult_Skill03_009</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">-9.5</e>
+			<f>KawakiAdult_Skill03_009</f>
+			<e type="setMove">-9.5</e>
+			<f>KawakiAdult_Skill03_010</f>
+			<e type="setMove">-9.5</e>
+			<f>KawakiAdult_Skill03_011</f>
+			<e type="setMove">-9.5</e>
+			<f>KawakiAdult_Skill03_012</f>
+			<e type="setMove">-9.5</e>
+			<f>KawakiAdult_Skill03_013</f>
+			<e type="setMove">-9.5</e>
+			<f>KawakiAdult_Skill03_014</f>
+			<e type="setMove">-9.5</e>
+			<f>KawakiAdult_Skill03_015</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

@@ -21,7 +21,8 @@ local transformList = {
     ['NarutoHokage'] = 'NarutoBaryon',
     ['Momoshiki'] = 'MomoshikiImmortal',
     ['Boruto'] = 'Borushiki',
-    ['Borushiki'] = 'BorutoAdult'
+    ['Borushiki'] = 'BorutoAdult',
+    ['Kawaki'] = 'KawakiAdult'
 }
 
 local useFull2ImageList = {

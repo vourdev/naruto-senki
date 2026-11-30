@@ -102,6 +102,10 @@
 #include "Shinobi/NarutoHokage.hpp"
 #include "Shinobi/Boruto.hpp"
 #include "Shinobi/KonohamaruAdult.hpp"
+#include "Shinobi/Kawaki.hpp"
+#include "Shinobi/Mitsuki.hpp"
+#include "Shinobi/OugaYatsume.hpp"
+#include "Shinobi/Matsuri.hpp"
 #include "Shinobi/KillerBee.hpp"
 
 // Bunshin
@@ -258,6 +262,10 @@ public:
 		is("Hamura")						ptr = new Hamura();
 		else if (name == "Boruto" || name == "Borushiki" || name == "BorutoAdult") ptr = new Boruto(); // Boruto -> Borushiki -> BorutoAdult
 		is("KonohamaruAdult")				ptr = new KonohamaruAdult();
+		else if (name == "Kawaki" || name == "KawakiAdult") ptr = new Kawaki(); // Kawaki -> KawakiAdult
+		is("Mitsuki")						ptr = new Mitsuki();
+		is("OugaYatsume")					ptr = new OugaYatsume();
+		is("Matsuri")						ptr = new Matsuri();
 		is("KillerBee")						ptr = new KillerBee();
 		else if (name == "NarutoHokage" || name == "NarutoBaryon") ptr = new NarutoHokage();
 		else if (name == "Momoshiki" || name == "MomoshikiImmortal") ptr = new Momoshiki();

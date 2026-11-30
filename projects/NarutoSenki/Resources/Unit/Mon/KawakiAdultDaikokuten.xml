@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KawakiAdultDaikokuten</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">0</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<e type="setCommand">setDead</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<e type="setCommand">setDead</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<e type="setMove">-30</e>
+			<e type="setCommand">reTransport</e>
+			<e type="setSound">Audio/KawakiAdult/Gas.ogg</e>
+			<f>KawakiAdult_DaikokutenDim_001</f>
+			<f>KawakiAdult_DaikokutenDim_002</f>
+			<f>KawakiAdult_DaikokutenDim_003</f>
+			<e type="setDelay">360</e>
+			<f>KawakiAdult_DaikokutenDim_003</f>
+			<f>KawakiAdult_DaikokutenDim_002</f>
+			<f>KawakiAdult_DaikokutenDim_001</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">reTransport</e>
+			<e type="setSound">Audio/KawakiAdult/Gas.ogg</e>
+			<f>KawakiAdult_DaikokutenDim_001</f>
+			<f>KawakiAdult_DaikokutenDim_002</f>
+			<f>KawakiAdult_DaikokutenDim_003</f>
+			<e type="setDelay">360</e>
+			<f>KawakiAdult_DaikokutenDim_003</f>
+			<f>KawakiAdult_DaikokutenDim_002</f>
+			<f>KawakiAdult_DaikokutenDim_001</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

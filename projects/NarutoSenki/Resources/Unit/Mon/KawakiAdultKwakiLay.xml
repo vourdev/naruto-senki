@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KawakiAdultKwakiLay</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">0</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<e type="setCommand">setDead</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<e type="setCommand">setDead</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<e type="setCommand">reTransport</e>
+			<f>KawakiAdult_layer_01</f>
+			<f>KawakiAdult_KawakiNol</f>
+			<e type="setDelay">70</e>
+			<f>KawakiAdult_layer_02</f>
+			<f>KawakiAdult_KawakiNol</f>
+			<e type="setDelay">110</e>
+			<f>KawakiAdult_layer_03</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">reTransport</e>
+			<f>KawakiAdult_layer_01</f>
+			<f>KawakiAdult_KawakiNol</f>
+			<e type="setDelay">70</e>
+			<f>KawakiAdult_layer_02</f>
+			<f>KawakiAdult_KawakiNol</f>
+			<e type="setDelay">110</e>
+			<f>KawakiAdult_layer_03</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

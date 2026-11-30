@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Matsuri</p>
+			<p type="attackValue">5000</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">100</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Matsuri_Idle_01</f>
+			<f>Matsuri_Idle_01</f>
+			<f>Matsuri_Idle_01</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Idle_02</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Idle_03</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Idle_04</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Idle_03</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Idle_02</f>
+			<e type="setDelay">5</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Matsuri_Walk_01</f>
+			<e type="setDelay">4</e>
+			<f>Matsuri_Walk_02</f>
+			<e type="setSound">Audio/Matsuri/step2.ogg</e>
+			<e type="setDelay">4</e>
+			<f>Matsuri_Walk_03</f>
+			<e type="setDelay">4</e>
+			<f>Matsuri_Walk_04</f>
+			<e type="setDelay">4</e>
+			<f>Matsuri_Walk_05</f>
+			<e type="setSound">Audio/Matsuri/step2.ogg</e>
+			<e type="setDelay">4</e>
+			<f>Matsuri_Walk_06</f>
+			<e type="setDelay">4</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Matsuri_Hurt_01</f>
+			<f>Matsuri_Hurt_02</f>
+			<e type="setSound">Audio/Matsuri/hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Matsuri_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Matsuri_Knock_01</f>
+			<e type="setSound">Audio/Matsuri/landing.ogg</e>
+			<f>Matsuri_Knock_02</f>
+			<e type="setDelay">60</e>
+			<f>Matsuri_Knock_03</f>
+			<e type="setDelay">10</e>
+			<f>Matsuri_Knock_04</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Matsuri_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Matsuri_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Matsuri_Float_01</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Matsuri_Knock_01</f>
+			<f>Matsuri_Knock_02</f>
+			<e type="setSound">Audio/Matsuri/dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">70</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Matsuri_Nattack_01</f>
+			<e type="setDelay">10</e>
+			<f>Matsuri_Nattack_02</f>
+			<e type="setMove">8</e>
+			<f>Matsuri_Nattack_03</f>
+			<e type="setSound">Audio/Matsuri/blade_dmg2.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Matsuri/N2.ogg</e>
+			<f>Matsuri_Nattack_04</f>
+			<f>Matsuri_Nattack_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Nattack_06</f>
+			<f>Matsuri_Nattack_07</f>
+			<f>Matsuri_Nattack_08</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Nattack_09</f>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Matsuri/N2.ogg</e>
+			<f>Matsuri_Nattack_10</f>
+			<f>Matsuri_Nattack_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Nattack_12</f>
+			<f>Matsuri_Nattack_13</f>
+			<f>Matsuri_Nattack_14</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Nattack_15</f>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Matsuri/N3.ogg</e>
+			<f>Matsuri_Nattack_16</f>
+			<f>Matsuri_Nattack_17</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Nattack_18</f>
+			<f>Matsuri_Nattack_19</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">460</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setMon">MatsuriAkar</e>
+			<f>Matsuri_Skill01_01</f>
+			<e type="setSound">Audio/Matsuri/S1.ogg</e>
+			<f>Matsuri_Skill01_02</f>
+			<f>Matsuri_Skill01_03</f>
+			<f>Matsuri_Skill01_04</f>
+			<f>Matsuri_Skill01_05</f>
+			<f>Matsuri_Skill01_06</f>
+			<f>Matsuri_Skill01_05</f>
+			<f>Matsuri_Skill01_04</f>
+			<f>Matsuri_Skill01_03</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">60</p>
+			<p type="attackRangeX">500</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Matsuri/suiton.ogg</e>
+			<f>Matsuri_Skill02_01</f>
+			<e type="setSound">Audio/Matsuri/water2.ogg</e>
+			<f>Matsuri_Skill02_02</f>
+			<f>Matsuri_Skill02_03</f>
+			<e type="setSound">Audio/Matsuri/water2.ogg</e>
+			<f>Matsuri_Skill02_04</f>
+			<f>Matsuri_Skill02_05</f>
+			<e type="setCommand">reInvincible</e>
+			<f>Matsuri_Skill02_06</f>
+			<e type="setBullet">MatsuriStnMatsuri01</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Skill02_07</f>
+			<e type="setBullet">MatsuriStnMatsuri02</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Matsuri/mizuarare.ogg</e>
+			<f>Matsuri_Skill02_08</f>
+			<e type="setBullet">MatsuriStnMatsuri03</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Skill02_09</f>
+			<e type="setBullet">MatsuriStnMatsuri04</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Skill02_06</f>
+			<e type="setBullet">MatsuriStnMatsuri01</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Skill02_07</f>
+			<e type="setBullet">MatsuriStnMatsuri02</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Skill02_08</f>
+			<e type="setBullet">MatsuriStnMatsuri03</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Skill02_09</f>
+			<e type="setBullet">MatsuriStnMatsuri04</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Skill02_06</f>
+			<e type="setBullet">MatsuriStnMatsuri01</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Skill02_07</f>
+			<e type="setBullet">MatsuriStnMatsuri02</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Skill02_08</f>
+			<e type="setBullet">MatsuriHugeStnMatsuri</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Skill02_09</f>
+			<e type="setBullet">MatsuriStnMatsuri04</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Matsuri_Skill02_10</f>
+			<f>Matsuri_Skill02_11</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">sBuff</p>
+			<p type="attackValue">1500</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">15</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<e type="setBuff">300</e>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setMon">MatsuriAkar2</e>
+			<e type="setSound">Audio/Matsuri/S3.ogg</e>
+			<f>Matsuri_Skill03_01</f>
+			<f>Matsuri_Skill03_02</f>
+			<e type="setDelay">50</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">305</p>
+			<p type="attackRangeX">60</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>Matsuri_Skill04_Ex_01</f>
+			<f>Matsuri_Skill04_Ex_02</f>
+			<f>Matsuri_Skill04_Ex_03</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setSound">Audio/Matsuri/Blade_Damage.ogg</e>
+			<f>Matsuri_Skill04_Ex_04</f>
+			<f>Matsuri_Skill04_Ex_05</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Matsuri_Skill04_Ex_06</f>
+			<f>Matsuri_Skill04_Ex_07</f>
+			<f>Matsuri_Skill04_Ex_08</f>
+			<e type="setDelay">30</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Matsuri_Skill04_Ex_02</f>
+			<f>Matsuri_Skill04_Ex_01</f>
+			<f>Matsuri_Skill04_Kick_01</f>
+			<e type="setDelay">10</e>
+			<e type="setCharge">250</e>
+			<f>Matsuri_Skill04_Kick_02</f>
+			<e type="setSound">Audio/Matsuri/N2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Matsuri/rock_hit.ogg</e>
+			<f>Matsuri_Skill04_Kick_03</f>
+			<f>Matsuri_Skill04_Kick_04</f>
+			<f>Matsuri_Skill04_01</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Skill04_02</f>
+			<e type="setDelay">10</e>
+			<f>Matsuri_Skill04_03</f>
+			<e type="setSound">Audio/Matsuri/doton.ogg</e>
+			<e type="setDelay">30</e>
+			<f>Matsuri_Skill04_04</f>
+			<f>Matsuri_Skill04_05</f>
+			<e type="setSound">Audio/Matsuri/slap.ogg</e>
+			<e type="setDelay">20</e>
+			<f>Matsuri_Skill04_06</f>
+			<e type="setSound">Audio/Matsuri/DotonFx.ogg</e>
+			<f>Matsuri_Skill04_07</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Matsuri/Sazareshi.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_08</f>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_11</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_12</f>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_13</f>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_14</f>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_15</f>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_16</f>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_17</f>
+			<e type="setDelay">60</e>
+			<f>Matsuri_Skill04_18</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Matsuri/BugPillar.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_19</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Matsuri/BugPillar.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_20</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Matsuri/BugPillar.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_21</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Matsuri/BugPillar.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_22</f>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_23</f>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_24</f>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_25</f>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_26</f>
+			<e type="setDelay">2</e>
+			<f>Matsuri_Skill04_27</f>
+			<e type="setDelay">2</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">243</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">50</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<f>Matsuri_Skill05_Tran_01</f>
+			<e type="setSound">Audio/Matsuri/codeClawEfx.ogg</e>
+			<f>Matsuri_Skill05_Tran_02</f>
+			<f>Matsuri_Skill05_Tran_03</f>
+			<f>Matsuri_Skill05_Tran_04</f>
+			<f>Matsuri_Skill05_Tran_05</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<e type="setSound">Audio/Matsuri/codeClawEfx.ogg</e>
+			<f>Matsuri_Skill05_Tran_05</f>
+			<f>Matsuri_Skill05_Tran_06</f>
+			<f>Matsuri_Skill05_Tran_07</f>
+			<f>Matsuri_Skill05_Hit_01</f>
+			<f>Matsuri_Skill05_Hit_02</f>
+			<e type="setSound">Audio/Matsuri/04.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Effect/blade_damage.ogg</e>
+			<f>Matsuri_Skill05_Hit_03</f>
+			<f>Matsuri_Skill05_Hit_04</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Matsuri_Skill05_Hit_05</f>
+			<f>Matsuri_Skill05_Hit_06</f>
+			<f>Matsuri_Skill05_Hit_07</f>
+			<f>Matsuri_Skill05_Hit_08</f>
+			<e type="setChargeB">40</e>
+			<f>Matsuri_Skill05_Kick01_01</f>
+			<e type="setSound">Audio/Matsuri/N2.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Matsuri/rock_hit3.ogg</e>
+			<f>Matsuri_Skill05_Kick01_02</f>
+			<f>Matsuri_Skill05_Kick01_03</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Matsuri_Skill05_Kick01_04</f>
+			<f>Matsuri_Skill05_Kick01_05</f>
+			<f>Matsuri_Skill05_Kick01_06</f>
+			<f>Matsuri_Skill05_Kick02_01</f>
+			<f>Matsuri_Skill05_Kick02_02</f>
+			<e type="setChargeB">40</e>
+			<f>Matsuri_Skill05_Kick02_03</f>
+			<e type="setSound">Audio/Matsuri/N2.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Matsuri/rock_hit.ogg</e>
+			<f>Matsuri_Skill05_Kick02_04</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Matsuri_Skill05_Kick02_05</f>
+			<f>Matsuri_Skill05_Kick02_06</f>
+			<f>Matsuri_Skill05_Kick02_07</f>
+			<f>Matsuri_Skill05_Kick02_08</f>
+			<f>Matsuri_Skill05_Kick02_09</f>
+			<e type="setChargeB">40</e>
+			<f>Matsuri_Skill05_Kick03_01</f>
+			<e type="setSound">Audio/Matsuri/yoa.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Matsuri/rock_hit2.ogg</e>
+			<f>Matsuri_Skill05_Kick03_02</f>
+			<f>Matsuri_Skill05_Kick03_03</f>
+			<f>Matsuri_Skill05_Kick03_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Matsuri_Skill05_Kick03_05</f>
+			<f>Matsuri_Skill05_Kick03_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setOugis">20</e>
+			<f>Matsuri_Skill05_Pre_01</f>
+			<f>Matsuri_Skill05_Pre_02</f>
+			<f>Matsuri_Skill05_Pre_03</f>
+			<f>Matsuri_Skill05_Pre_04</f>
+			<f>Matsuri_Skill05_Pre_05</f>
+			<f>Matsuri_Skill05_Pre_06</f>
+			<f>Matsuri_Skill05_Pre_06</f>
+			<e type="setSound">Audio/Matsuri/slap.ogg</e>
+			<f>Matsuri_Skill05_01</f>
+			<e type="setSound">Audio/Matsuri/05.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setSound">Audio/Effect/bom.ogg</e>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Skill05_02</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Skill05_03</f>
+			<e type="setSound">Audio/Matsuri/mokutonMsv.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Matsuri_Skill05_04</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Skill05_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Skill05_06</f>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setDelay">100</e>
+			<f>Matsuri_Skill05_07</f>
+			<e type="setSound">Audio/Matsuri/Babatuan.ogg</e>
+			<e type="setAttackBox">f2_hit</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Skill05_08</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Skill05_09</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Skill05_10</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Skill05_11</f>
+			<e type="setDelay">5</e>
+			<f>Matsuri_Skill05_12</f>
+			<e type="setDelay">5</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

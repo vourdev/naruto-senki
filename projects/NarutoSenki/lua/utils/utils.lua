@@ -58,14 +58,15 @@ function tools.registerCustomHeroUISprites()
                     'Shisui', 'Zabuza', 'Menma', 'Dankato', 'Genma',
                     'Cee', 'Hayate', 'Iruka', 'Darui', 'Ao', 'ObitoRikudou', 'ObitoZetsu', 'Isshiki', 'Mizuki', 'Aoba', 'Chojuro',
                     'Kushimaru', 'Omoi', 'Raido', 'Motoi', 'Ibiki', 'Yamato', 'Mangetsu',
-                    'Hamura', 'Momoshiki', 'MomoshikiImmortal', 'NarutoHokage', 'NarutoBaryon', 'Boruto', 'Borushiki', 'BorutoAdult', 'KonohamaruAdult', 'KillerBee',
+                    'Hamura', 'Momoshiki', 'MomoshikiImmortal', 'NarutoHokage', 'NarutoBaryon', 'Boruto', 'Borushiki', 'BorutoAdult', 'KonohamaruAdult', 'Kawaki', 'KawakiAdult', 'Mitsuki', 'OugaYatsume', 'Matsuri', 'KillerBee',
                     'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
                     'ImmortalSasuke', 'ShindenSasuke',
                     'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'HanJinchuriki', 'RoshiEdo'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,
-                          FinalNaruto = true, NarutoRikudou = true, Borushiki = true, BorutoAdult = true}
+                          FinalNaruto = true, NarutoRikudou = true, Borushiki = true, BorutoAdult = true,
+                          KawakiAdult = true}
     for _, h in ipairs(heroes) do
         tools.addSingleSprite(string.format('Select/%s_select.png', h), string.format('%s_select.png', h))
         if not noSelectMenu[h] then

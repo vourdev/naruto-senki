@@ -60,6 +60,8 @@ public:
 			return HeroEnum::Borushiki;
 		if (currentName == HeroEnum::Borushiki)
 			return HeroEnum::BorutoAdult;
+		if (currentName == HeroEnum::Kawaki)
+			return HeroEnum::KawakiAdult;
 		return nullptr;
 	}
 
@@ -94,6 +96,8 @@ public:
 			return HeroEnum::Momoshiki;
 		if (name == HeroEnum::Borushiki || name == HeroEnum::BorutoAdult)
 			return HeroEnum::Boruto;
+		if (name == HeroEnum::KawakiAdult)
+			return HeroEnum::Kawaki;
 		return name.c_str();
 	}
 
@@ -204,6 +208,11 @@ public:
 			{"Borushiki", false},
 			{"BorutoAdult", false},
 			{"KonohamaruAdult", true},
+			{"Kawaki", true},
+			{"KawakiAdult", false},
+			{"Mitsuki", true},
+			{"OugaYatsume", true},
+			{"Matsuri", true},
 			{"KillerBee", true},
 			// v1.27 official batch
 			{"Danzo", true},

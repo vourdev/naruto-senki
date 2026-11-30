@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KawakiKubusB</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">700</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1902</p>
+			<p type="attackRangeX">60</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<e type="setChargeB">200</e>
+			<f>Kawaki_KubusAppear_01</f>
+			<e type="setSound">Audio/Kawaki/Kubus.ogg</e>
+			<f>Kawaki_KubusAppear_02</f>
+			<f>Kawaki_KubusAppear_03</f>
+			<f>Kawaki_KubusAppear_04</f>
+			<e type="setDelay">20</e>
+			<f>Kawaki_KubusJatuh_01</f>
+			<f>Kawaki_KubusJatuh_02</f>
+			<f>Kawaki_KubusBom_01</f>
+			<e type="setSound">Audio/Kawaki/lander.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kawaki_KubusBom_02</f>
+			<f>Kawaki_KubusBom_03</f>
+			<f>Kawaki_KubusBom_04</f>
+			<f>Kawaki_KubusBom_05</f>
+			<f>Kawaki_KubusBom_06</f>
+			<f>Kawaki_KubusIdle_01</f>
+			<e type="setDelay">100</e>
+			<f>Kawaki_KubusIdle_02</f>
+			<f>Kawaki_KubusIdle_03</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

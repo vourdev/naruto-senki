@@ -400,5 +400,35 @@
     275.0,
     4.8,
     "heroes"
+  ],
+  "Kawaki": [
+    70.5,
+    60.6,
+    1.29,
+    "heroes"
+  ],
+  "KawakiAdult": [
+    72.0,
+    60.0,
+    1.09,
+    "heroes"
+  ],
+  "Mitsuki": [
+    70.5,
+    85.1,
+    0.95,
+    "heroes"
+  ],
+  "OugaYatsume": [
+    66.0,
+    68.5,
+    0.97,
+    "heroes"
+  ],
+  "Matsuri": [
+    74.0,
+    59.7,
+    1.15,
+    "heroes"
   ]
 }

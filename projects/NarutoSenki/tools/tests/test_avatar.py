@@ -70,6 +70,25 @@ class AvatarTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    @unittest.skipUnless((Path(__file__).resolve().parent.parent / "user_hero_faces.json").exists(),
+                         "face calibration config missing")
+    def test_v6_heads_use_explicit_calibrated_sources(self):
+        """Every V6 HUD head must come from an explicit [ex, ey, s, source] binding."""
+        import json
+        import nswos_heroes as H
+        import narsen_lint as L
+
+        raw = json.loads((Path(__file__).resolve().parent.parent / "user_hero_faces.json").read_text(encoding="utf-8"))
+        for hero in ("Kawaki", "KawakiAdult", "Mitsuki", "OugaYatsume", "Matsuri"):
+            self.assertIn(hero, raw)
+            self.assertEqual(len(raw[hero]), 4, hero)
+            self.assertEqual(raw[hero][3], "heroes", hero)
+            self.assertTrue((H.USER_HEROES / f"{hero}.png").exists(), hero)
+            H.load_user_faces.cache_clear()
+            self.assertIsNotNone(H.user_hero_face(hero), hero)
+            head = Path(__file__).resolve().parent.parent.parent / "Resources" / "UI" / "NSWOS" / "hero" / "head" / f"{hero}.png"
+            self.assertIsNone(L.Linter._head_portrait_bounds_error(head), hero)
+
     def test_head_bounds_catches_shifted_hud_avatar(self):
         """ui-head-bounds check catches severely off-center HUD avatars (like Darui/ShindenSasuke regression)."""
         import tempfile

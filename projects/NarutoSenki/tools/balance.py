@@ -74,6 +74,11 @@ HEROES = {
     "ShindenSasuke": "one_form",
     "Boruto": "three_form_base", "Borushiki": "three_form_mid", "BorutoAdult": "three_form_final",
     "KonohamaruAdult": "one_form",
+    # V6 Boruto-era packages
+    "Kawaki": "two_form_base", "KawakiAdult": "two_form_final",
+    "Mitsuki": "one_form",
+    "OugaYatsume": "one_form",
+    "Matsuri": "one_form",
     "KillerBee": "one_form",
     # three forms: weak early, strong late (first two forms are stock)
     "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm

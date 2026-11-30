@@ -339,6 +339,12 @@ void LoadLayer::perloadCharIMG(const string &name)
 		KTools::prepareFileOGG(HeroEnum::Borushiki);
 		KTools::prepareFileOGG(HeroEnum::BorutoAdult);
 	}
+	else if (name == HeroEnum::Kawaki)
+	{
+		// Kawaki -> KawakiAdult (setTransform at the end of skill05); form loads on demand
+		formsheets::defer(HeroEnum::KawakiAdult);
+		KTools::prepareFileOGG(HeroEnum::KawakiAdult);
+	}
 	else if (name == HeroEnum::Momoshiki)
 	{
 		toggleCharSheets(HeroEnum::MomoshikiImmortal, false);
@@ -482,6 +488,13 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		KTools::prepareFileOGG(HeroEnum::Boruto, true);
 		KTools::prepareFileOGG(HeroEnum::Borushiki, true);
 		KTools::prepareFileOGG(HeroEnum::BorutoAdult, true);
+	}
+	else if (name == HeroEnum::Kawaki || name == HeroEnum::KawakiAdult)
+	{
+		toggleCharSheets(HeroEnum::Kawaki, true);
+		toggleCharSheets(HeroEnum::KawakiAdult, true);
+		KTools::prepareFileOGG(HeroEnum::Kawaki, true);
+		KTools::prepareFileOGG(HeroEnum::KawakiAdult, true);
 	}
 	else if (name == HeroEnum::Momoshiki || name == HeroEnum::MomoshikiImmortal)
 	{

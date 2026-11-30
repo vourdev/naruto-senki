@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KawakiSansyoGreen</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">SansyoGreen</p>
+		</data>
+		<frame>
+			<f>Kawaki_Pillars_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Kawaki_Pillars_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Kawaki_Pillars_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">543</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Kawaki/hao_chg.ogg</e>
+			<f>Kawaki_Pillars_01</f>
+			<f>Kawaki_Pillars_02</f>
+			<f>Kawaki_Pillars_03</f>
+			<f>Kawaki_Pillars_04</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<f>Kawaki_Pillars_05</f>
+			<e type="setSound">Audio/Kawaki/hao_chg.ogg</e>
+			<f>Kawaki_Pillars_06</f>
+			<f>Kawaki_Pillars_07</f>
+			<f>Kawaki_Pillars_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<f>Kawaki_Pillars_09</f>
+			<e type="setSound">Audio/Kawaki/hao_chg.ogg</e>
+			<f>Kawaki_Pillars_10</f>
+			<f>Kawaki_Pillars_11</f>
+			<f>Kawaki_Pillars_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<f>Kawaki_Pillars_13</f>
+			<f>Kawaki_Pillars_14</f>
+			<f>Kawaki_Pillars_15</f>
+			<f>Kawaki_Pillars_16</f>
+			<f>Kawaki_Pillars_17</f>
+			<f>Kawaki_Pillars_18</f>
+			<f>Kawaki_Pillars_19</f>
+			<e type="setDelay">500</e>
+			<f>Kawaki_Pillars_20</f>
+			<f>Kawaki_Pillars_21</f>
+			<f>Kawaki_Pillars_22</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

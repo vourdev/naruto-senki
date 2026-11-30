@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KawakiAdultThunderWave</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>KawakiAdult_Skill04_040</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>KawakiAdult_Skill04_040</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">236</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>KawakiAdult_Skill04_040</f>
+			<e type="setSound">Audio/KawakiAdult/shuriken.ogg</e>
+			<f>KawakiAdult_Skill04_041</f>
+			<f>KawakiAdult_Skill04_042</f>
+			<f>KawakiAdult_Skill04_043</f>
+			<f>KawakiAdult_Skill04_044</f>
+			<e type="setDelay">20</e>
+			<e type="setSound">Audio/KawakiAdult/kubus2.ogg</e>
+			<f>KawakiAdult_Skill04_045</f>
+			<f>KawakiAdult_Skill04_046</f>
+			<f>KawakiAdult_Skill04_047</f>
+			<e type="setSound">Audio/KawakiAdult/kubus_jatuh.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>KawakiAdult_Skill04_048</f>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>KawakiAdult_Skill04_049</f>
+			<f>KawakiAdult_Skill04_050</f>
+			<f>KawakiAdult_Skill04_051</f>
+			<f>KawakiAdult_Skill04_052</f>
+			<e type="setDelay">200</e>
+			<f>KawakiAdult_Skill04_053</f>
+			<e type="setSound">Audio/KawakiAdult/sukonaMini.ogg</e>
+			<f>KawakiAdult_Skill04_054</f>
+			<f>KawakiAdult_Skill04_055</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

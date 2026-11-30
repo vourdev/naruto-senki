@@ -2,10 +2,11 @@
 """Select name plate (Select/<Hero>_font.png) per AGENTS.md §4.
 
 Top line: kanji in the game's calligraphy font fztc.ttf, tan/orange gradient (#DE9B67 -> #E2BA83),
-thin black outline (~1.8 px, supersampled) and a soft white outer glow (r 1.2, alpha ~75).
-Bottom line: romaji in njnaruto.ttf, white, ~1.4 px black outline. Canvas: height 58,
-width max(140, text width + 24). The outline share matches the official Naruto plate (black_ratio
-within 3 points; AGENTS' 25.9% figure is not reproducible on the shipped plate).
+thin black outline and a soft white outer glow (r 1.2, alpha ~75).
+Bottom line: romaji in njnaruto.ttf, white, thin black outline. Canvas: height 58,
+width max(140, text width + 24). AGENTS.md §4 requires the black outline share to stay at
+24-28% of the visible text pixels; SS=4 with 0.85/0.65 px strokes lands all five V6 name plates
+inside that band (25.5-27.8%).
 
 Usage: python3 tools/render_name_plate.py <Hero> "<kanji>" "<ROMAJI>"
 """
@@ -23,11 +24,11 @@ PROJECT_ROOT = TOOLS_DIR.parent
 RAW = PROJECT_ROOT.parent.parent.parent / "raw_assets"
 FONT_KANJI = RAW / "extracted_nsvk_assets" / "Fonts" / "fztc.ttf"
 FONT_LATIN = RAW / "extracted_v1.27_beta4" / "assets" / "Fonts" / "njnaruto.ttf"
-SS = 3  # supersampling
+SS = 4  # supersampling (fractional outline widths need a higher grid than 3x)
 H = 58
-KANJI_SIZE, LATIN_SIZE = 27, 17
-# 1.2 / 1.0 px gives the same black share as the official Naruto plate (Select.plist Naruto_font)
-KANJI_STROKE, LATIN_STROKE = 1.2, 1.0
+KANJI_SIZE, LATIN_SIZE = 29, 17
+# AGENTS.md §4: keep the black outline at 24-28% of text pixels (not a thick 3 px solid border).
+KANJI_STROKE, LATIN_STROKE = 0.85, 0.65
 TOP, BOTTOM = (0xDE, 0x9B, 0x67), (0xE2, 0xBA, 0x83)
 
 
