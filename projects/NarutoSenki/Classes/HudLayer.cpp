@@ -439,10 +439,10 @@ void HudLayer::initHeroInterface()
 	addChild(_shopMenu, 5000);
 
 	KonoLabel = CCLabelBMFont::create("0", Fonts::Blue);
-	KonoLabel->setScale(0.41f);
+	KonoLabel->setScale(0.34f);
 
 	AkaLabel = CCLabelBMFont::create("0", Fonts::Red);
-	AkaLabel->setScale(0.41f);
+	AkaLabel->setScale(0.34f);
 
 	// NSWOS score bar at the top centre: Konoha (blue) left, Akatsuki (red) right, symmetrically around "vs"
 	auto killBg = nswos::sprite("hud/kill_bg", 0.5f);
@@ -745,7 +745,8 @@ void HudLayer::updateKillScoreLayout()
 		return;
 	const float cx = winSize.width * 0.5f;
 	const float vsW = _vsLabel->boundingBox().size.width;
-	float scoreScale = 0.41f;
+	// NSWOS score digits (Fonts blue/red, lineHeight 44): 0.34 keeps them close to the "vs" size
+	float scoreScale = 0.34f;
 	KonoLabel->setScale(scoreScale);
 	AkaLabel->setScale(scoreScale);
 	const float gap = vsW * 0.5f + 4.5f;
@@ -756,8 +757,11 @@ void HudLayer::updateKillScoreLayout()
 		KonoLabel->setScale(scoreScale);
 		AkaLabel->setScale(scoreScale);
 	}
-	KonoLabel->setPosition(Vec2(cx - gap, _killScoreY));
-	AkaLabel->setPosition(Vec2(cx + gap, _killScoreY));
+	// the NSWOS digit glyphs sit 8 font px below the label's vertical centre (yoffset 9,
+	// height 42 in a 44 px line): lift them so they are centred on "vs"
+	const float y = _killScoreY + 8.0f * scoreScale;
+	KonoLabel->setPosition(Vec2(cx - gap, y));
+	AkaLabel->setPosition(Vec2(cx + gap, y));
 }
 
 void HudLayer::addMapIcon(Hero *guardian)
