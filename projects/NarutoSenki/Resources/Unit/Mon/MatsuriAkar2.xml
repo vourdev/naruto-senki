@@ -43,7 +43,7 @@
 	<action name="Dead">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">650</p>
+			<p type="attackValue">520</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">0</p>
@@ -83,7 +83,7 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">750</p>
+			<p type="attackValue">600</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">0</p>

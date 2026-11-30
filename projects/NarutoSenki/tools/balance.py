@@ -101,8 +101,17 @@ NOT_ON_CURVE = frozenset([
 CD_BOUNDS = {"skill01": (8, 20), "skill02": (10, 25), "skill03": (15, 40)}
 
 # Summons spawned with setClone (walking Kuchiyose units): hero -> unit XML under Unit/.
-# Their damage = nAttack hits x swings during the clone time (one swing per SWING_INTERVAL s).
-CLONE_SUMMONS = {}
+# CharacterBase::setClone copies the master's nAttack value onto the clone, so their damage =
+# clone nAttack hits x master nAttack value x swings during the clone time (one swing per
+# SWING_INTERVAL s). setClone 0 = the summon stays until it is killed: counted over the skill's cd.
+# setMonAttack N (Kiba-style rider skills) adds the clone's skill0N damage (its own attackValue).
+CLONE_SUMMONS = {"OugaYatsume": "Kuchiyose/OugaYatsumeDog/OugaYatsumeDog.xml"}
+# Beast-mode stance (cBuff 18 of a rider hero, see Classes/Core/Shinobi/OugaYatsume.hpp): for
+# attackRangeY s the hero's nAttack plays `nattack` and the summon's `summon_nattack`, every hit with
+# the master's nAttack value + a bonus (hero: the stance skill's attackValue, summon: its
+# `summon_bonus` action's attackValue). Damage = swings during the stance x both nAttacks.
+BEAST_MODE = {"OugaYatsume": {"skill": "skill03", "nattack": "skill09",
+                              "summon_nattack": "skill12", "summon_bonus": "skill02"}}
 # Buff-transform forms (e.g. ShindenSasuke skill05 cBuff 18): damage = skill11 hits x swings during attackRangeY s.
 BUFF_TRANSFORM_ATTACK = {"ShindenSasuke": "skill11", "Hamura": "skill12"}
 SWING_INTERVAL = 1.5
@@ -154,14 +163,83 @@ def summon_damage(name, depth=0):
     return 0.0
 
 
-def clone_damage(hero, clone_time):
+def _hits(ev):
+    return sum(1 for t, _ in ev if t == "setAttackBox")
+
+
+def _clone_actions(hero):
     rel = CLONE_SUMMONS.get(hero)
     root = _load(os.path.join(ROOT, rel)) if rel else None
-    if root is None or clone_time <= 0:
+    return _actions(root) if root is not None else None
+
+
+def clone_damage(hero, clone_time, nattack_value, skill_cd):
+    acts = _clone_actions(hero)
+    if acts is None:
         return 0.0
-    p, ev = _actions(root).get("nAttack", ({}, []))
-    per_swing = _num(p.get("attackValue")) * sum(1 for t, _ in ev if t == "setAttackBox")
-    return per_swing * max(1, int(clone_time / SWING_INTERVAL))
+    window = clone_time if clone_time > 0 else skill_cd
+    if window <= 0:
+        return 0.0
+    _, ev = acts.get("nAttack", ({}, []))
+    return nattack_value * _hits(ev) * max(1, int(window / SWING_INTERVAL))
+
+
+def mon_attack_damage(hero, skill_num):
+    """setMonAttack N: the clone plays its skill0N (attackValue x hits + its own summons)."""
+    acts = _clone_actions(hero)
+    if acts is None:
+        return 0.0
+    p, ev = acts.get(f"skill{int(skill_num):02d}", ({}, []))
+    dmg = _num(p.get("attackValue")) * _hits(ev)
+    return dmg + sum(summon_damage(x) for t, x in ev if t in ("setMon", "setBullet", "setDMon"))
+
+
+def beast_mode_damage(hero, acts, skill, nattack_value):
+    cfg = BEAST_MODE.get(hero)
+    if not cfg or cfg["skill"] != skill:
+        return 0.0
+    p, _ = acts[skill]
+    stay_s = _num(p.get("attackRangeY"))
+    swings = max(1, int(stay_s / SWING_INTERVAL)) if stay_s > 0 else 0
+    per_swing = _hits(acts.get(cfg["nattack"], ({}, []))[1]) * (nattack_value + _num(p.get("attackValue")))
+    sacts = _clone_actions(hero) or {}
+    if sacts:
+        bonus = _num(sacts.get(cfg["summon_bonus"], ({}, []))[0].get("attackValue"))
+        per_swing += _hits(sacts.get(cfg["summon_nattack"], ({}, []))[1]) * (nattack_value + bonus)
+    return per_swing * swings
+
+
+SKILL_UP_BUFFS = ("sBuff", "rsBuff", "hsBuff", "dcBuff")
+
+
+def skill_up_damage(acts, skill):
+    """CharacterBase::setBuff sBuff/rsBuff/hsBuff/dcBuff adds the setBuff value to every own hit of
+    skills 1-3 for attackRangeY s: count it on the casting skill, as the other skills' hits during the
+    buff (each cast at least once, more when its cd fits the buff time)."""
+    p, ev = acts[skill]
+    if p.get("attackType") not in SKILL_UP_BUFFS:
+        return 0.0
+    bonus = sum(_num(x) for t, x in ev if t == "setBuff")
+    stay_s = _num(p.get("attackRangeY"))
+    extra = 0.0
+    for k in ("skill01", "skill02", "skill03"):
+        if k == skill:
+            continue
+        kp, kev = acts[k]
+        cd = float(int(_num(kp.get("cd"))))
+        casts = max(1, int(stay_s / cd)) if cd > 0 else 1
+        extra += bonus * _hits(kev) * casts
+    return extra
+
+
+def extra_damage(hero, acts, skill):
+    """Damage a skill deals through the hero's summon / stance / skill buff (not its own hits)."""
+    p, ev = acts[skill]
+    nattack_value = _num(acts["nAttack"][0].get("attackValue"))
+    cd = float(int(_num(p.get("cd"))))
+    dmg = sum(clone_damage(hero, _num(x), nattack_value, cd) for t, x in ev if t == "setClone")
+    dmg += sum(mon_attack_damage(hero, _num(x)) for t, x in ev if t == "setMonAttack")
+    return dmg + beast_mode_damage(hero, acts, skill, nattack_value) + skill_up_damage(acts, skill)
 
 
 def hero_stats(hero):
@@ -175,7 +253,7 @@ def hero_stats(hero):
         hits = sum(1 for t, _ in ev if t == "setAttackBox")
         dmg = _num(p.get("attackValue")) * hits
         dmg += sum(summon_damage(x) for t, x in ev if t in ("setMon", "setBullet", "setDMon"))
-        dmg += sum(clone_damage(hero, _num(x)) for t, x in ev if t == "setClone")
+        dmg += extra_damage(hero, acts, k)
         if k == "skill05" and hero in BUFF_TRANSFORM_ATTACK and p.get("attackType") == "cBuff":
             stay_s = _num(p.get("attackRangeY"))
             tr_act = acts.get(BUFF_TRANSFORM_ATTACK[hero])
@@ -255,15 +333,11 @@ def fit(hero):
         summons = [x for typ, x in ev if typ in ("setMon", "setBullet", "setDMon")]
         summon_dmg = sum(summon_damage(x) for x in summons)
         own_dmg = _num(p.get("attackValue")) * hits
-        clones = [_num(x) for typ, x in ev if typ == "setClone"]
-        if clones and CLONE_SUMMONS.get(hero):
-            path = os.path.join(ROOT, CLONE_SUMMONS[hero])
-            swings = max(1, int(clones[0] / SWING_INTERVAL))
-            hits_per_swing = sum(1 for typ, _ in _actions(_load(path))["nAttack"][1] if typ == "setAttackBox")
-            _set_attack_value(path, "nAttack", (raw_target - own_dmg - summon_dmg) / swings / max(1, hits_per_swing))
-            changes.append((k, round(e), round(effective(hero_stats(hero), k))))
+        fixed_dmg = extra_damage(hero, acts, k)   # clone / beast-mode damage: tuned by hand
+        if fixed_dmg and not hits:
             continue
-        if hits and own_dmg >= summon_dmg:
+        summon_dmg += fixed_dmg
+        if hits and own_dmg >= summon_dmg - fixed_dmg:
             new = max(1.0, (raw_target - summon_dmg) / hits)
             _set_attack_value(xml, k, new)
         else:

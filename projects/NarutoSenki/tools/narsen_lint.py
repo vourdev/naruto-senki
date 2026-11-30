@@ -102,6 +102,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "Pain": [("deferred", "Nagato")],
     "ImmortalSasuke": [("deferred", "SasukeRinnegan")],
     "Kiba": [_kuchiyose("Akamaru")],
+    "OugaYatsume": [_kuchiyose("OugaYatsumeDog")],
     "Sasori": [_kugutsu("ThirdKazekage")],
     "MinatoHokage": [_ninja("MinatoEdoKcm"), ("shards", "MinatoEdoKcm", "", ""),
                      ("plist", "Unit/Ninja/MinatoEdoKcm/MinatoEdoKcm_Skill.plist"),
@@ -513,6 +514,13 @@ def resident_with(hero: str) -> list[str]:
 
 
 @lru_cache(maxsize=None)
+def display_aliases() -> dict[str, str]:
+    """CharacterDisplayMeta::resolveCanonicalBase kExtraAliases (unit -> base for portraits/names)."""
+    text = _read(CLASSES_DIR / "Data" / "CharacterDisplayMeta.h")
+    m = re.search(r"kExtraAliases\s*=\s*\{(.*?)\};", text, re.S)
+    return dict(re.findall(r'\{"([^"]+)",\s*"([^"]+)"\}', m.group(1))) if m else {}
+
+
 def reachable_units() -> set[str]:
     """Units the game can actually spawn as heroes: select roster, random COM
     pool, transform closure and LoadLayer-preloaded forms."""
@@ -1192,9 +1200,14 @@ class Linter:
         return None
 
     def lint_reachable_portraits(self, report: Report):
-        """Every reachable unit must have NSWOS HUD head art and a valid HasSlain portrait."""
+        """Every reachable unit must have NSWOS HUD head art and a valid HasSlain portrait.
+        A summon listed in CharacterDisplayMeta kExtraAliases (no HUD of its own) may use the
+        art of the unit it aliases: HasSlainTemplate falls back to resolveCanonicalBase()."""
         ui = self.ui_frames()
+        aliases = display_aliases()
         for u in sorted(reachable_units()):
+            if u in aliases and (self.res / "Unit" / "Kuchiyose" / u).is_dir():
+                u = aliases[u]
             head_rel = f"UI/NSWOS/hero/head/{u}.png"
             if not self.loader.case.exists(head_rel) or png_size(self.res / head_rel) is None:
                 report.add(u, "ui-head-missing", "error", f"reachable unit missing {head_rel}")
