@@ -4,6 +4,19 @@
 <dict>
 	<key>frames</key>
 	<dict>
+		<key>ShindenSasuke_Skill02_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{217,101},{227,130}}</string>
+			<key>offset</key>
+			<string>{73.5,-143}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{284,278},{227,130}}</string>
+			<key>sourceSize</key>
+			<string>{648,400}</string>
+		</dict>
 		<key>ShindenSasuke_Skill03_011</key>
 		<dict>
 			<key>frame</key>
@@ -20,7 +33,7 @@
 		<key>ShindenSasuke_Skill03_012</key>
 		<dict>
 			<key>frame</key>
-			<string>{{683,1},{208,125}}</string>
+			<string>{{1,147},{208,125}}</string>
 			<key>offset</key>
 			<string>{77,-107.5}</string>
 			<key>rotated</key>
@@ -30,23 +43,23 @@
 			<key>sourceSize</key>
 			<string>{444,308}</string>
 		</dict>
-		<key>ShindenSasuke_Skill03_07</key>
+		<key>ShindenSasuke_Skill03_034</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,147},{193,143}}</string>
+			<string>{{217,1},{312,98}}</string>
 			<key>offset</key>
-			<string>{61.5,-96.5}</string>
+			<string>{129,-108}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{187,179},{193,143}}</string>
+			<string>{{195,213},{312,98}}</string>
 			<key>sourceSize</key>
 			<string>{444,308}</string>
 		</dict>
 		<key>ShindenSasuke_Skill03_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{217,1},{209,145}}</string>
+			<string>{{531,1},{209,145}}</string>
 			<key>offset</key>
 			<string>{69.5,-97.5}</string>
 			<key>rotated</key>
@@ -59,7 +72,7 @@
 		<key>ShindenSasuke_Skill05_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{428,113},{225,92}}</string>
+			<string>{{997,1},{225,92}}</string>
 			<key>offset</key>
 			<string>{-1.5,-281}</string>
 			<key>rotated</key>
@@ -72,7 +85,7 @@
 		<key>ShindenSasuke_Skill05_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{428,1},{253,110}}</string>
+			<string>{{742,1},{253,110}}</string>
 			<key>offset</key>
 			<string>{-2.5,-272}</string>
 			<key>rotated</key>
@@ -90,7 +103,7 @@
 		<key>realTextureFileName</key>
 		<string>ShindenSasuke_6.png</string>
 		<key>size</key>
-		<string>{893,292}</string>
+		<string>{1224,274}</string>
 		<key>textureFileName</key>
 		<string>ShindenSasuke_6.png</string>
 	</dict>
