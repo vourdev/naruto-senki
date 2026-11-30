@@ -8,6 +8,7 @@
 #include "MyUtils/CCShake.h"
 #include "Systems/CommandSystem.hpp"
 #include "Utils/Debug/UnitDebug.hpp"
+#include "Utils/FormSheets.hpp"
 #include "Utils/Diagnostics.hpp"
 #include "Data/CharacterRegistry.h"
 #include "UI/VoiceSetting.hpp"
@@ -1040,6 +1041,25 @@ FiniteTimeAction *CharacterBase::createAnimation(CCArray *ationArray, uint8_t fp
 	Vector<SpriteFrame *> spriteFrames;
 	Vector<FiniteTimeAction *> list;
 	Animation *tempAnimation;
+
+	// An action that transforms starts loading the form's textures on the loader thread right
+	// away, so setTransform at its end finds them ready (Utils/FormSheets.hpp).
+	{
+		Ref *scanObject;
+		CCARRAY_FOREACH(ationArray, scanObject)
+		{
+			auto scanDic = (CCDictionary *)scanObject;
+			if (scanDic->objectForKey("setTransform"))
+			{
+				if (auto target = CharacterRegistry::getTransformTarget(getName()))
+				{
+					const string form(target);
+					list.pushBack(CallFunc::create([form]() { formsheets::prefetch(form); }));
+				}
+				break;
+			}
+		}
+	}
 	FiniteTimeAction *tempAction;
 	FiniteTimeAction *seq;
 	Ref *tObject;
