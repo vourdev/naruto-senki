@@ -36,6 +36,8 @@ HeroDisplayConfig.BaseAlias = {
     Kimimaro2        = 'Kimimaro',
     NarutoBaryon     = 'NarutoHokage',
     MomoshikiImmortal = 'Momoshiki',
+    Borushiki        = 'Boruto',
+    BorutoAdult      = 'Boruto',
     Dummy1           = 'Dummy',
     Dummy2           = 'Dummy',
 }
@@ -146,6 +148,7 @@ HeroDisplayConfig.Entries = {
     Mangetsu       = { kanji = '鬼灯满月',   name = 'HOZUKI MANGETSU' },
     NarutoHokage   = { kanji = '七代火影鸣人', name = 'UZUMAKI NARUTO' },
     Boruto         = { kanji = '漩涡博人',   name = 'UZUMAKI BORUTO' },
+    KonohamaruAdult = { kanji = '猿飞木叶丸', name = 'SARUTOBI KONOHAMARU' }, -- fztc.ttf draws these as 猿飛木葉丸 (no glyphs for 飛 葉 ノ)
     KillerBee      = { kanji = '奇拉比',     name = 'KILLER BEE' },
     Hamura         = { kanji = '大筒木羽村', name = 'OTSUTSUKI HAMURA' },
     Momoshiki      = { kanji = '大筒木桃式', name = 'OTSUTSUKI MOMOSHIKI' },

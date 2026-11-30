@@ -152,6 +152,7 @@ public:
 			{"Hamura", "OTSUTSUKI HAMURA"},
 			{"Momoshiki", "OTSUTSUKI MOMOSHIKI"},
 			{"Boruto", "UZUMAKI BORUTO"},
+			{"KonohamaruAdult", "SARUTOBI KONOHAMARU"},
 			{"KillerBee", "KILLER BEE"},
 			// Special entities & NPCs
 			{"Dummy", "DUMMY"},

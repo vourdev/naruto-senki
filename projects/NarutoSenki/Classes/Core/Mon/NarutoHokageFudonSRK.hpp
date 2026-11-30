@@ -42,11 +42,14 @@ public:
 		{
 			runAction(spinAct);
 		}
-		setSound("Audio/NarutoHokage/3.ogg");
+		setSound(spawnSound());
 		schedule(schedule_selector(NarutoHokageFudonSRK::stepFlight), 0.0f);
 	}
 
 	bool shouldReturnAfterNAttack() override { return false; }
+
+	/** Throw sound played when the shuriken leaves the caster's hand (subclasses reuse the flight). */
+	virtual const char *spawnSound() const { return "Audio/NarutoHokage/3.ogg"; }
 
 	void dealloc() override
 	{

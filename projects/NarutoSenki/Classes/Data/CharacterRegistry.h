@@ -56,6 +56,10 @@ public:
 			return HeroEnum::NarutoBaryon;
 		if (currentName == HeroEnum::Momoshiki)
 			return HeroEnum::MomoshikiImmortal;
+		if (currentName == HeroEnum::Boruto)
+			return HeroEnum::Borushiki;
+		if (currentName == HeroEnum::Borushiki)
+			return HeroEnum::BorutoAdult;
 		return nullptr;
 	}
 
@@ -88,6 +92,8 @@ public:
 			return HeroEnum::NarutoHokage;
 		if (name == HeroEnum::MomoshikiImmortal)
 			return HeroEnum::Momoshiki;
+		if (name == HeroEnum::Borushiki || name == HeroEnum::BorutoAdult)
+			return HeroEnum::Boruto;
 		return name.c_str();
 	}
 
@@ -193,7 +199,11 @@ public:
 			{"Hamura", true},
 			{"Momoshiki", true},
 			{"MomoshikiImmortal", false},
+			// Boruto -> Borushiki -> BorutoAdult (V5 packages; Borushiki = the former Boruto unit)
 			{"Boruto", true},
+			{"Borushiki", false},
+			{"BorutoAdult", false},
+			{"KonohamaruAdult", true},
 			{"KillerBee", true},
 			// v1.27 official batch
 			{"Danzo", true},

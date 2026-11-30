@@ -235,7 +235,7 @@ static inline void registerCustomHeroUISprites()
 				   "Deidara", "Itachi", "MinatoHokage", "Guy", "Hiruzen", "Tobirama", "Jiraiya",
 				   "Choji", "Fuu", "Hinata", "Kankuro", "Karin", "Kiba", "Nagato",
 				   "Neji", "Shikamaru", "Shino", "Tobi", "SageJiraiya", "ImmortalSasuke", "SasukeImmortal",
-				   "Kakashi", "Kakuzu", "Kabuto"})
+				   "Kakashi", "Kakuzu", "Kabuto", "Kiba", "Hinata", "Nagato"})
 	{
 		for (int i = 1; i <= 5; ++i)
 		{
@@ -244,6 +244,26 @@ static inline void registerCustomHeroUISprites()
 			{
 				addSingleSprite(p, format("{}_skill{}.png", h, i));
 			}
+		}
+	}
+	// stock heroes whose kit was replaced by a pack with another costume (V5: Kiba/Hinata War,
+	// Nagato Edo Tensei): loose UI art made from their NSWOS portraits overrides the atlas frames
+	for (const string h : {"Kiba", "Hinata", "Nagato"})
+	{
+		// {folder, suffix}: <folder>/<hero><suffix> overrides frame <hero><suffix>
+		for (const auto &pair : {std::pair<const char *, const char *>{"Select/", "_select.png"},
+								 {"Select/", "_half.png"},
+								 {"UI/", "_avatar.png"},
+								 {"Ougis/", "_CutIn.png"},
+								 {"Record/", "_full.png"},
+								 {"Result/", "_small.png"},
+								 {"Report/", "_rp.png"},
+								 {"Report/", "_rpf.png"}})
+		{
+			const string frame = h + pair.second;
+			const string p = string(pair.first) + frame;
+			if (FileUtils::sharedFileUtils()->isFileExist(p))
+				addSingleSprite(p, frame);
 		}
 	}
 	addSingleSprite("UI/SasukeImmortal_avatar.png", "SasukeImmortal_avatar.png");

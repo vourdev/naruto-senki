@@ -255,12 +255,9 @@ void LoadLayer::perloadCharIMG(const string &name)
 	}
 	else if (name == HeroEnum::Pain)
 	{
-		addSprites(mk_ninja_plist("AnimalPath"));
-		addSprites(mk_ninja_plist("AsuraPath"));
-		addSprites(mk_ninja_plist("NarakaPath"));
-		// addSprites(mk_ninja_plist("HumanPath"));
-		// addSprites(mk_ninja_plist("PertaPath"));
-		addSprites(mk_ninja_plist("Nagato"));
+		// Pain -> Nagato (setTransform at the end of skill05). Nagato (Edo Tensei kit, 5 sheets)
+		// loads on demand; no Path units are summoned any more.
+		formsheets::defer(HeroEnum::Nagato);
 		KTools::prepareFileOGG(HeroEnum::Nagato);
 	}
 	else if (name == HeroEnum::ImmortalSasuke)
@@ -333,6 +330,14 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		formsheets::defer(HeroEnum::NarutoBaryon);
 		KTools::prepareFileOGG(HeroEnum::NarutoBaryon);
+	}
+	else if (name == HeroEnum::Boruto)
+	{
+		// Boruto -> Borushiki -> BorutoAdult (setTransform at the end of skill05); forms load on demand
+		formsheets::defer(HeroEnum::Borushiki);
+		formsheets::defer(HeroEnum::BorutoAdult);
+		KTools::prepareFileOGG(HeroEnum::Borushiki);
+		KTools::prepareFileOGG(HeroEnum::BorutoAdult);
 	}
 	else if (name == HeroEnum::Momoshiki)
 	{
@@ -413,21 +418,13 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		KTools::prepareFileOGG(HeroEnum::ShindenSasuke, true);
 		toggleCharSheets(HeroEnum::ShindenSasuke, true);
 	}
-	else if (name == HeroEnum::Pain)
+	else if (name == HeroEnum::Pain || name == HeroEnum::Nagato)
 	{
+		// The unit may still be transformed when the match ends: release both forms.
+		KTools::prepareFileOGG(HeroEnum::Pain, true);
 		KTools::prepareFileOGG(HeroEnum::Nagato, true);
-		removeSprites(mk_ninja_plist("AnimalPath"));
-		removeSprites(mk_ninja_plist("AsuraPath"));
-		removeSprites(mk_ninja_plist("NarakaPath"));
-		// addSprites(mk_ninja_plist("HumanPath"));
-		// addSprites(mk_ninja_plist("PertaPath"));
-		removeSprites(mk_ninja_plist("Nagato"));
-	}
-	else if (name == HeroEnum::Nagato)
-	{
-		removeSprites(mk_ninja_plist("AnimalPath"));
-		removeSprites(mk_ninja_plist("AsuraPath"));
-		removeSprites(mk_ninja_plist("NarakaPath"));
+		toggleCharSheets(HeroEnum::Pain, true);
+		toggleCharSheets(HeroEnum::Nagato, true);
 	}
 	else if (name == HeroEnum::Sasori)
 	{
@@ -476,6 +473,15 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		toggleCharSheets(HeroEnum::NarutoBaryon, true);
 		KTools::prepareFileOGG(HeroEnum::NarutoHokage, true);
 		KTools::prepareFileOGG(HeroEnum::NarutoBaryon, true);
+	}
+	else if (name == HeroEnum::Boruto || name == HeroEnum::Borushiki || name == HeroEnum::BorutoAdult)
+	{
+		toggleCharSheets(HeroEnum::Boruto, true);
+		toggleCharSheets(HeroEnum::Borushiki, true);
+		toggleCharSheets(HeroEnum::BorutoAdult, true);
+		KTools::prepareFileOGG(HeroEnum::Boruto, true);
+		KTools::prepareFileOGG(HeroEnum::Borushiki, true);
+		KTools::prepareFileOGG(HeroEnum::BorutoAdult, true);
 	}
 	else if (name == HeroEnum::Momoshiki || name == HeroEnum::MomoshikiImmortal)
 	{

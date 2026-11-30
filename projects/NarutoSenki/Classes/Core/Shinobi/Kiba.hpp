@@ -2,6 +2,15 @@
 #include "Hero.hpp"
 #include "Kuchiyose/Akamaru.hpp"
 
+/**
+ * Kiba — Fourth Great Ninja War kit (package "Kiba War", imported 2026-11-30 with
+ * ./narsen import --replace). The pack keeps the stock 20-action layout, so this stock class and its
+ * engine hooks stay (CharacterBase setMonAttack / item share / buff 18 timer, Hero::setID armour):
+ *   Idle/Walk/nAttack = Kiba riding Akamaru; skill01 summons Akamaru (setClone 0, buff 17 -> Kiba on
+ *   foot: skill10 idle, skill11 walk, skill12 nAttack); skill02 Akamaru Tsuga charge (setMonAttack 1);
+ *   skill03 beast-mode claws (buff 18 -> skill09 nAttack); skill04 ougi 1 Gatsuga; skill05 ougi 2
+ *   Garoga (setOugis). Summon: Unit/Kuchiyose/Akamaru (pack Akamaru, 13 actions).
+ */
 class Kiba : public Hero
 {
 	void setID(const string &name, Role role, Group group) override

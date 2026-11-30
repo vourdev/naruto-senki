@@ -323,6 +323,58 @@ class PackQuirksTest(unittest.TestCase):
         self.assertFalse(I.media_group_dir("Kakashi", "Intro"))
         self.assertFalse(I.media_group_dir("Introduction", "Intro"))
 
+    def test_sound_folder_counts_as_audio_root(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            pkg = tmp / "pkg"
+            (pkg / "Hero").mkdir(parents=True)
+            (pkg / "Hero" / "Hero.xml").write_text("<unit/>")
+            (pkg / "Sound" / "Pain").mkdir(parents=True)
+            clip = pkg / "Sound" / "Pain" / "SFX_Skill01_01.ogg"
+            clip.write_bytes(b"OggS" + b"\x00" * 64)
+            imp = I.Importer(pkg, [I.UnitSpec(pkg / "Hero" / "Hero.xml", "Hero")], res=tmp / "res")
+            self.assertEqual(imp._find_pack_audio("Audio/Pain/SFX_Skill01_01.ogg"), clip)
+            self.assertEqual(imp._find_pack_audio("Audio/pain/sfx_skill01_01"), clip)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_intro_ougi_clip_names_ignore_case(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            pkg = tmp / "pkg"
+            (pkg / "Kisame").mkdir(parents=True)
+            (pkg / "Kisame" / "Kisame.xml").write_text("<unit/>")
+            media = pkg / "Audio" / "Intro & Ougis"
+            media.mkdir(parents=True)
+            for n in ("Kisame.ogg", "Kisame_Ougis.ogg"):
+                (media / n).write_bytes(b"OggS" + b"\x00" * 64)
+            imp = I.Importer(pkg, [I.UnitSpec(pkg / "Kisame" / "Kisame.xml", "Nagato")], res=tmp / "res")
+            self.assertEqual(imp.media_clip("Intro", "Kisame.ogg"), media / "Kisame.ogg")
+            self.assertEqual(imp.media_clip("Ougis", "Kisame_ougis.ogg"), media / "Kisame_Ougis.ogg")
+            self.assertIsNone(imp.media_clip("Ougis", "Kiba_ougis.ogg"))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_buff_effect_frames_are_vendored_under_engine_names(self):
+        import xml.etree.ElementTree as ET
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            pkg = tmp / "pkg"
+            frames = [I.FrameImg(f"hsBuff_Effect_{i:02d}", Image.new("RGBA", (4, 4), (0, 0, 255, 255)), 4, 4, 0, 0)
+                      for i in range(1, 13)]
+            (pkg / "Hinata").mkdir(parents=True)
+            I.pack(frames, pkg / "Hinata", "Hinata")
+            (pkg / "Hinata" / "Hinata.xml").write_text("<unit/>")
+            u = I.UnitSpec(pkg / "Hinata" / "Hinata.xml", "Hinata")
+            imp = I.Importer(pkg, [u], res=tmp / "res")
+            root = ET.fromstring('<unit><action name="skill01"><data><p type="attackType">hsBuff</p></data>'
+                                 '<frame/></action></unit>')
+            needed = {}
+            imp._vendor_buff_frames(u, root, needed)
+            self.assertEqual(sorted(needed), [f"hsBuff_Effect_{i:02d}" for i in range(1, 13)])
+        finally:
+            shutil.rmtree(tmp)
+
     def test_stock_sound_alias(self):
         import xml.etree.ElementTree as ET
         tmp = Path(tempfile.mkdtemp())

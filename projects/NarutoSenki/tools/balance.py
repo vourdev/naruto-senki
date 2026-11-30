@@ -49,6 +49,11 @@ HEROES = {
     # V4 kit replacements (Kakashi War, Kakuzu Edo Tensei; Kabuto Snake Cloak is listed above)
     "Kakashi": "one_form",
     "Kakuzu": "one_form",
+    # V5 kit replacements (Isshiki is listed above)
+    "Shisui": "one_form",
+    "Hinata": "one_form",
+    "Kiba": "one_form",
+    "Pain": "two_form_base", "Nagato": "two_form_final",   # Pain -> Nagato (Edo Tensei, V5)
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "Jiraiya": "two_form_base", "SageJiraiya": "two_form_final",
@@ -67,7 +72,8 @@ HEROES = {
     "Momoshiki": "two_form_base", "MomoshikiImmortal": "two_form_final",
     # ShindenSasuke (standalone Page Extra hero, ougi 2 = 12 s Perfect Susanoo transform using skill11)
     "ShindenSasuke": "one_form",
-    "Boruto": "one_form",
+    "Boruto": "three_form_base", "Borushiki": "three_form_mid", "BorutoAdult": "three_form_final",
+    "KonohamaruAdult": "one_form",
     "KillerBee": "one_form",
     # three forms: weak early, strong late (first two forms are stock)
     "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm
@@ -77,12 +83,12 @@ HEROES = {
 NOT_ON_CURVE = frozenset([
     "Ao", "Aoba", "Ashura", "Asuma", "Cee", "Chiyo", "Choji", "Chojuro", "Dankato", "Danzo",
     "DanzoAwakened", "Darui", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
-    "Hidan", "Hinata", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Izuna",
-    "Jirobo", "Jugo", "Juzo", "Kaguya", "Kankuro", "Karin", "Kiba",
+    "Hidan", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Izuna",
+    "Jirobo", "Jugo", "Juzo", "Kaguya", "Kankuro", "Karin",
     "Kidomaru", "Kimimaro", "Kisame", "Konan", "Kushimaru", "Lee", "Menma", "Mifune",
-    "MinatoHokage", "Mizuki", "Motoi", "Nagato", "Naruto", "Neji", "Omoi", "Orochimaru",
-    "Pain", "Raido", "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
-    "Sakura", "Sasori", "Shikamaru", "Shino", "Shisui", "Suigetsu", "Tayuya", "Temari", "Tenten",
+    "MinatoHokage", "Mizuki", "Motoi", "Naruto", "Neji", "Omoi", "Orochimaru",
+    "Raido", "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
+    "Sakura", "Sasori", "Shikamaru", "Shino", "Suigetsu", "Tayuya", "Temari", "Tenten",
     "Torune", "Tsunade", "Utakata", "Zabuza", "Zetsu"
 ])
 

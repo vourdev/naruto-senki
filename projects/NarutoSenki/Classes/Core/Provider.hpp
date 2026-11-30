@@ -30,6 +30,7 @@
 #include "Shinobi/Neji.hpp"
 #include "Shinobi/Orochimaru.hpp"
 #include "Shinobi/Pain.hpp"
+#include "Shinobi/NarakaPath.hpp" // Naraka/Animal/Asura/Human/Perta Path units (no longer spawned by Nagato)
 #include "Shinobi/Sai.hpp"
 #include "Shinobi/Sakura.hpp"
 #include "Shinobi/Sasuke.hpp"
@@ -100,6 +101,7 @@
 #include "Shinobi/Momoshiki.hpp"
 #include "Shinobi/NarutoHokage.hpp"
 #include "Shinobi/Boruto.hpp"
+#include "Shinobi/KonohamaruAdult.hpp"
 #include "Shinobi/KillerBee.hpp"
 
 // Bunshin
@@ -254,7 +256,8 @@ public:
 		is("Yamato")						ptr = new Yamato();
 		is("Mangetsu")						ptr = new Mangetsu();
 		is("Hamura")						ptr = new Hamura();
-		is("Boruto")						ptr = new Boruto();
+		else if (name == "Boruto" || name == "Borushiki" || name == "BorutoAdult") ptr = new Boruto(); // Boruto -> Borushiki -> BorutoAdult
+		is("KonohamaruAdult")				ptr = new KonohamaruAdult();
 		is("KillerBee")						ptr = new KillerBee();
 		else if (name == "NarutoHokage" || name == "NarutoBaryon") ptr = new NarutoHokage();
 		else if (name == "Momoshiki" || name == "MomoshikiImmortal") ptr = new Momoshiki();
