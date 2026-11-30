@@ -371,6 +371,7 @@ class UnitSpec:
     stats_from: str | None = None
     append_events: list[tuple[str, str, str]] = field(default_factory=list)  # (action, type, value)
     prefer_sheet: str | None = None   # among the unit's own sheets, those whose path contains this win
+    folder: str = "Ninja"             # Unit/<folder>/<name>: Ninja, or Kuchiyose for a summon (--unit-folder)
 
 
 class Importer:
@@ -499,11 +500,11 @@ class Importer:
         stats_ref = {u.name: self._stats(u.stats_from) for u in self.units if u.stats_from}
 
         for u in self.units:
-            unit_dir = self.res / "Unit" / "Ninja" / u.name
+            unit_dir = self.res / "Unit" / u.folder / u.name
             if unit_dir.exists():
                 if not self.replace:
-                    raise SystemExit(f"[IMPORT] Unit/Ninja/{u.name} already exists (pass --replace to swap it)")
-                log(f"replacing Unit/Ninja/{u.name}")
+                    raise SystemExit(f"[IMPORT] Unit/{u.folder}/{u.name} already exists (pass --replace to swap it)")
+                log(f"replacing Unit/{u.folder}/{u.name}")
                 tx.remove_tree(unit_dir)
             unit_dir.mkdir(parents=True, exist_ok=True)
 
@@ -830,7 +831,7 @@ class Importer:
     def _needs_vendor(self, root, u) -> bool:
         """Existing entity whose frames live in a sheet this unit will not load."""
         frames = set(frames_of(root))
-        loaded = self.loader.frame_set(self.loader.sheets_for(u.name)) if (self.res / "Unit/Ninja" / u.name).exists() else set()
+        loaded = self.loader.frame_set(self.loader.sheets_for(u.name)) if (self.res / "Unit" / u.folder / u.name).exists() else set()
         loaded |= self.loader.frame_set(L.GLOBAL_SHEETS)
         return bool(frames - loaded)
 
@@ -969,6 +970,11 @@ def main(args) -> int:
     for v in args.stats_from or []:
         name, _, hero = v.partition(":")
         by_name[name].stats_from = hero
+    for v in getattr(args, "unit_folder", None) or []:
+        name, _, folder = v.partition("=")
+        if folder not in L.UNIT_FOLDERS:
+            raise SystemExit(f"--unit-folder: '{folder}' is not one of {', '.join(L.UNIT_FOLDERS)}")
+        by_name[name].folder = folder
     scratch = Path(args.scratch) if args.scratch else Path("/tmp")
     graft_dirs = {}
     for v in getattr(args, "graft_from", None) or []:
