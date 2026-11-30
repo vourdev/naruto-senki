@@ -53,6 +53,7 @@ HEROES = {
     "Shisui": "one_form",
     "Hinata": "one_form",
     "Kiba": "one_form",
+    "Pain": "two_form_base", "Nagato": "two_form_final",   # Pain -> Nagato (Edo Tensei, V5)
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "Jiraiya": "two_form_base", "SageJiraiya": "two_form_final",
@@ -84,8 +85,8 @@ NOT_ON_CURVE = frozenset([
     "Hidan", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Izuna",
     "Jirobo", "Jugo", "Juzo", "Kaguya", "Kankuro", "Karin",
     "Kidomaru", "Kimimaro", "Kisame", "Konan", "Kushimaru", "Lee", "Menma", "Mifune",
-    "MinatoHokage", "Mizuki", "Motoi", "Nagato", "Naruto", "Neji", "Omoi", "Orochimaru",
-    "Pain", "Raido", "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
+    "MinatoHokage", "Mizuki", "Motoi", "Naruto", "Neji", "Omoi", "Orochimaru",
+    "Raido", "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
     "Sakura", "Sasori", "Shikamaru", "Shino", "Suigetsu", "Tayuya", "Temari", "Tenten",
     "Torune", "Tsunade", "Utakata", "Zabuza", "Zetsu"
 ])

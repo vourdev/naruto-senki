@@ -30,6 +30,7 @@
 #include "Shinobi/Neji.hpp"
 #include "Shinobi/Orochimaru.hpp"
 #include "Shinobi/Pain.hpp"
+#include "Shinobi/NarakaPath.hpp" // Naraka/Animal/Asura/Human/Perta Path units (no longer spawned by Nagato)
 #include "Shinobi/Sai.hpp"
 #include "Shinobi/Sakura.hpp"
 #include "Shinobi/Sasuke.hpp"

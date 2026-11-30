@@ -255,12 +255,9 @@ void LoadLayer::perloadCharIMG(const string &name)
 	}
 	else if (name == HeroEnum::Pain)
 	{
-		addSprites(mk_ninja_plist("AnimalPath"));
-		addSprites(mk_ninja_plist("AsuraPath"));
-		addSprites(mk_ninja_plist("NarakaPath"));
-		// addSprites(mk_ninja_plist("HumanPath"));
-		// addSprites(mk_ninja_plist("PertaPath"));
-		addSprites(mk_ninja_plist("Nagato"));
+		// Pain -> Nagato (setTransform at the end of skill05). Nagato (Edo Tensei kit, 5 sheets)
+		// loads on demand; no Path units are summoned any more.
+		formsheets::defer(HeroEnum::Nagato);
 		KTools::prepareFileOGG(HeroEnum::Nagato);
 	}
 	else if (name == HeroEnum::ImmortalSasuke)
@@ -413,21 +410,13 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		KTools::prepareFileOGG(HeroEnum::ShindenSasuke, true);
 		toggleCharSheets(HeroEnum::ShindenSasuke, true);
 	}
-	else if (name == HeroEnum::Pain)
+	else if (name == HeroEnum::Pain || name == HeroEnum::Nagato)
 	{
+		// The unit may still be transformed when the match ends: release both forms.
+		KTools::prepareFileOGG(HeroEnum::Pain, true);
 		KTools::prepareFileOGG(HeroEnum::Nagato, true);
-		removeSprites(mk_ninja_plist("AnimalPath"));
-		removeSprites(mk_ninja_plist("AsuraPath"));
-		removeSprites(mk_ninja_plist("NarakaPath"));
-		// addSprites(mk_ninja_plist("HumanPath"));
-		// addSprites(mk_ninja_plist("PertaPath"));
-		removeSprites(mk_ninja_plist("Nagato"));
-	}
-	else if (name == HeroEnum::Nagato)
-	{
-		removeSprites(mk_ninja_plist("AnimalPath"));
-		removeSprites(mk_ninja_plist("AsuraPath"));
-		removeSprites(mk_ninja_plist("NarakaPath"));
+		toggleCharSheets(HeroEnum::Pain, true);
+		toggleCharSheets(HeroEnum::Nagato, true);
 	}
 	else if (name == HeroEnum::Sasori)
 	{
