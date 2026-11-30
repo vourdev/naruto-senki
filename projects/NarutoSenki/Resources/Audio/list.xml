@@ -215,24 +215,12 @@
 	<path src="Kakashi">Audio\Kakashi\kakashi_dead.ogg</path>
 	<path src="Kakashi">Audio\Kakashi\kakashi_hurt.ogg</path>
 	<path src="Kakashi">Audio\Kakashi\kakashi_skill1.ogg</path>
-	<path src="Kakashi">Audio\Kakashi\kakashi_skill10.ogg</path>
-	<path src="Kakashi">Audio\Kakashi\kakashi_skill11.ogg</path>
 	<path src="Kakashi">Audio\Kakashi\kakashi_skill2.ogg</path>
 	<path src="Kakashi">Audio\Kakashi\kakashi_skill3.ogg</path>
 	<path src="Kakashi">Audio\Kakashi\kakashi_skill4.ogg</path>
-	<path src="Kakashi">Audio\Kakashi\kakashi_skill5_1.ogg</path>
-	<path src="Kakashi">Audio\Kakashi\kakashi_skill5_3.ogg</path>
-	<path src="Kakashi">Audio\Kakashi\kakashi_skill5_4.ogg</path>
-	<path src="Kakashi">Audio\Kakashi\kakashi_skill5_5.ogg</path>
-	<path src="Kakashi">Audio\Kakashi\leiqie.ogg</path>
-	<path src="Kakashi">Audio\Kakashi\leiqie2.ogg</path>
-	<path src="Kakuzu">Audio\Kakuzu\Kakuzu_combo.ogg</path>
 	<path src="Kakuzu">Audio\Kakuzu\Kakuzu_dead.ogg</path>
 	<path src="Kakuzu">Audio\Kakuzu\Kakuzu_skill1.ogg</path>
 	<path src="Kakuzu">Audio\Kakuzu\Kakuzu_skill2.ogg</path>
-	<path src="Kakuzu">Audio\Kakuzu\Kakuzu_skill2_1.ogg</path>
-	<path src="Kakuzu">Audio\Kakuzu\Kakuzu_skill3.ogg</path>
-	<path src="Kakuzu">Audio\Kakuzu\Kakuzu_skill4.ogg</path>
 	<path src="Kankuro">Audio\Kankuro\kankuro_combo.ogg</path>
 	<path src="Kankuro">Audio\Kankuro\kankuro_dead.ogg</path>
 	<path src="Kankuro">Audio\Kankuro\kankuro_hurt.ogg</path>
@@ -1447,8 +1435,6 @@
 	<path src="Motoi">Audio\Effect\combo3.ogg</path>
 	<path src="Motoi">Audio\Effect\damage_o.ogg</path>
 	<path src="Motoi">Audio\Effect\ougis.ogg</path>
-	<path src="Motoi">Audio\Kakashi\leiqie.ogg</path>
-	<path src="Motoi">Audio\Kakashi\leiqie2.ogg</path>
 	<path src="Motoi">Audio\Motoi\Dth.ogg</path>
 	<path src="Motoi">Audio\Motoi\Dum.ogg</path>
 	<path src="Motoi">Audio\Motoi\Skil02FX.ogg</path>
@@ -2263,4 +2249,4 @@
 	<path src="Kabuto">Audio\Kabuto\Kabuto_Snake_Cloak_25.ogg</path>
 	<path src="Kabuto">Audio\Kabuto\Kabuto_Snake_Cloak_39.ogg</path>
 	<path src="Intro">Audio\Intro\Kabuto.ogg</path>
-</file>
+<path src="Kakashi">Audio\Kakashi\leiqie.ogg</path><path src="Kakashi">Audio\Kakashi\leiqie2.ogg</path></file>

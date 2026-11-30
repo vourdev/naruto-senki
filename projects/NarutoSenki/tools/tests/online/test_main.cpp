@@ -1254,7 +1254,7 @@ TEST(unit_mirror_spawns_host_units_the_joiner_lacks)
 	std::vector<UnitMirror::Local> locals2(3);
 	locals2[0].name = "Kurama";
 	locals2[0].ownerSlot = 5; // other owner
-	locals2[1].name = "DogWall";
+	locals2[1].name = "Centipede";
 	locals2[1].ownerSlot = 2; // other unit
 	locals2[2].name = "Kurama";
 	locals2[2].ownerSlot = 2;

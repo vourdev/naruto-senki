@@ -127,8 +127,7 @@ private:
 
 			   if (thiz->_mainTarget)
 			   {
-				   if (thiz->getName() == SkillEnum::Dogs ||
-					   thiz->getName() == SkillEnum::Yominuma ||
+				   if (thiz->getName() == SkillEnum::Yominuma ||
 					   thiz->getName() == "SageJiraiyaYominuma" ||
 					   thiz->getName() == SkillEnum::SandBall ||
 					   thiz->getName() == SkillEnum::Sabaku ||

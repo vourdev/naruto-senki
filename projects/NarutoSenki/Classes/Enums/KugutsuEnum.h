@@ -8,10 +8,5 @@ namespace KugutsuEnum
 	mk_const(Sanshouuo);
 	mk_const(Saso);
 
-	// Kakuzu
-	mk_const(MaskRaiton);
-	mk_const(MaskFuton);
-	mk_const(MaskKaton);
-
 	mk_const(Parents);
 } // namespace Kugutsu

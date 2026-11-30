@@ -118,10 +118,8 @@
 // Kuchiyose
 #include "Kuchiyose/Akamaru.hpp"
 #include "Kuchiyose/Centipede.hpp"
-#include "Kuchiyose/DogWall.hpp"
 #include "Kuchiyose/Karasu.hpp"
 #include "Kuchiyose/Kurama.hpp"
-#include "Kuchiyose/Mask.hpp"
 #include "Kuchiyose/Parents.hpp"
 #include "Kuchiyose/Sanshouuo.hpp"
 #include "Kuchiyose/Saso.hpp"
@@ -151,7 +149,6 @@ public:
 		is("Chiyo") 						ptr = new Chiyo();
 		is_or("Choji", "Choji2") 			ptr = new Choji();
 		is("Deidara") 						ptr = new Deidara();
-		is("DogWall") 						ptr = new DogWall();
 		is("Gaara") 						ptr = new Gaara();
 		is("Hidan") 						ptr = new Hidan();
 		is_or("Hinata", "HinataWar") 		ptr = new Hinata();
@@ -172,9 +169,6 @@ public:
 		is("Kurama") 						ptr = new Kurama();
 		else if (name == "Lee" || name == "RockLee") ptr = new Lee();
 		else if (name == "Guy") ptr = new Guy();
-		is("MaskFuton") 					ptr = new Mask();
-		is("MaskKaton") 					ptr = new Mask();
-		is("MaskRaiton") 					ptr = new Mask();
 		else if (name == "MinatoHokage" || name == "HokageMinato" || name == "MinatoEdoKcm") ptr = new MinatoHokage();
 		is_or("Naruto", "NarutoHarem") 		is_role(Role::Clone) ptr = new NarutoClone();		else ptr = new Naruto();
 		is_or("RikudoNaruto", "NarutoRikudo") is_role(Role::Clone) ptr = new RikudoNarutoClone(); else ptr = new Naruto();
