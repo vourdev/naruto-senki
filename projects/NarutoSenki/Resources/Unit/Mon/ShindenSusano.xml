@@ -10,19 +10,19 @@
 			<p type="cd">224</p>
 		</data>
 		<frame>
-			<f>ShindenSusanoo_Move_01</f>
+			<f>ShindenSusanoo_Idle_01</f>
 			<e type="setDelay">15</e>
-			<f>ShindenSusanoo_Move_02</f>
+			<f>ShindenSusanoo_Idle_02</f>
 			<e type="setDelay">12</e>
-			<f>ShindenSusanoo_Move_03</f>
+			<f>ShindenSusanoo_Idle_03</f>
 			<e type="setDelay">12</e>
-			<f>ShindenSusanoo_Move_02</f>
+			<f>ShindenSusanoo_Idle_02</f>
 			<e type="setDelay">12</e>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
-			<f>ShindenSusanoo_Move_01</f>
+			<f>ShindenSusanoo_Idle_01</f>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -43,7 +43,7 @@
 	</action>
 	<action name="Dead">
 		<frame>
-			<f>ShindenSusanoo_Move_01</f>
+			<f>ShindenSusanoo_Idle_01</f>
 		</frame>
 	</action>
 	<action name="nAttack">
@@ -56,13 +56,13 @@
 		</data>
 		<frame>
 			<e type="setSound">Audio/ShindenSasuke/Susanoo.ogg</e>
-			<f>ShindenSusanoo_Move_04</f>
+			<f>ShindenSusanoo_Attack_03</f>
 			<e type="setDelay">4</e>
-			<f>ShindenSusanoo_Move_05</f>
+			<f>ShindenSusanoo_Attack_04</f>
 			<e type="setDelay">4</e>
-			<f>ShindenSusanoo_Move_06</f>
+			<f>ShindenSusanoo_Attack_05</f>
 			<e type="setDelay">6</e>
-			<f>ShindenSusanoo_Move_07</f>
+			<f>ShindenSusanoo_Attack_06</f>
 			<e type="setDelay">10</e>
 		</frame>
 	</action>

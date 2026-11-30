@@ -410,9 +410,15 @@
 			<e type="setSkillEffect">Kujiyose</e>
 			<e type="setSkillEffect">smk2</e>
 			<e type="setSound">Audio/Effect/susano1.ogg</e>
-			<e type="setBuff">18</e>
-			<f>ShindenSusanoo_Move_01</f>
+			<f>ShindenSusanoo_Transform_01</f>
+			<f>ShindenSusanoo_Transform_02</f>
+			<f>ShindenSusanoo_Transform_03</f>
+			<f>ShindenSusanoo_Transform_04</f>
+			<f>ShindenSusanoo_Transform_05</f>
+			<f>ShindenSusanoo_Transform_06</f>
 			<e type="setDelay">10</e>
+			<e type="setBuff">18</e>
+			<f>ShindenSusanoo_Idle_01</f>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
@@ -443,8 +449,10 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>ShindenSusanoo_Move_01</f>
-			<e type="setDelay">20</e>
+			<f>ShindenSusanoo_Idle_01</f>
+			<f>ShindenSusanoo_Idle_02</f>
+			<f>ShindenSusanoo_Idle_03</f>
+			<f>ShindenSusanoo_Idle_04</f>
 		</frame>
 	</action>
 	<action name="skill10">
@@ -469,16 +477,19 @@
 		</data>
 		<frame>
 			<e type="setSound">Audio/ShindenSasuke/Susanoo.ogg</e>
-			<f>ShindenSusanoo_Move_04</f>
-			<e type="setDelay">12</e>
-			<f>ShindenSusanoo_Move_05</f>
+			<f>ShindenSusanoo_Attack_01</f>
+			<f>ShindenSusanoo_Attack_02</f>
 			<e type="setDelay">6</e>
-			<f>ShindenSusanoo_Move_06</f>
+			<f>ShindenSusanoo_Attack_03</f>
+			<e type="setDelay">8</e>
+			<f>ShindenSusanoo_Attack_04</f>
+			<f>ShindenSusanoo_Attack_05</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDSound">Audio/Effect/damage_l.ogg</e>
-			<e type="setDelay">8</e>
-			<f>ShindenSusanoo_Move_07</f>
-			<e type="setDelay">14</e>
+			<e type="setDelay">6</e>
+			<f>ShindenSusanoo_Attack_06</f>
+			<f>ShindenSusanoo_Attack_07</f>
+			<f>ShindenSusanoo_Attack_08</f>
 		</frame>
 	</action>
 	<action name="skill12">
@@ -490,10 +501,12 @@
 			<p type="cd">128</p>
 		</data>
 		<frame>
-			<f>ShindenSusanoo_Move_02</f>
-			<e type="setDelay">10</e>
-			<f>ShindenSusanoo_Move_03</f>
-			<e type="setDelay">10</e>
+			<f>ShindenSusanoo_Walk_01</f>
+			<f>ShindenSusanoo_Walk_02</f>
+			<f>ShindenSusanoo_Walk_03</f>
+			<f>ShindenSusanoo_Walk_04</f>
+			<f>ShindenSusanoo_Walk_05</f>
+			<f>ShindenSusanoo_Walk_06</f>
 		</frame>
 	</action>
 </unit>
