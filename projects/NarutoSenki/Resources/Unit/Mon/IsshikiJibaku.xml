@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">IsshikiJibaku</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Jibaku</p>
+		</data>
+		<frame>
+			<f>Isshiki_Isshiki's_Box_Move_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Isshiki_Isshiki's_Box_Move_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Isshiki_Isshiki's_Box_Move_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">200</p>
+			<p type="attackRangeX">192</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Isshiki_Isshiki's_Box_Move_01</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Isshiki_Isshiki's_Box_Move_02</f>
+			<f>Isshiki_Isshiki's_Box_Move_03</f>
+			<f>Isshiki_Isshiki's_Box_Move_04</f>
+			<f>Isshiki_Isshiki's_Box_Move_05</f>
+			<f>Isshiki_Isshiki's_Box_Move_06</f>
+			<e type="setSound">Audio/Isshiki/SFX_Skill03_02.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_11</f>
+			<e type="setSound">Audio/Isshiki/SFX_Skill03_02_1.ogg</e>
+			<f>Isshiki_Isshiki's_Box_Move_12</f>
+			<f>Isshiki_Isshiki's_Box_Move_13</f>
+			<f>Isshiki_Isshiki's_Box_Move_14</f>
+			<f>Isshiki_Isshiki's_Box_Move_15</f>
+			<f>Isshiki_Isshiki's_Box_Move_16</f>
+			<f>Isshiki_Isshiki's_Box_Move_17</f>
+			<f>Isshiki_Isshiki's_Box_Move_18</f>
+			<f>Isshiki_Isshiki's_Box_Move_19</f>
+			<f>Isshiki_Isshiki's_Box_Move_20</f>
+			<f>Isshiki_Isshiki's_Box_Move_21</f>
+			<f>Isshiki_Ap</f>
+			<e type="setDelay">100</e>
+			<f>Isshiki_Ap</f>
+			<e type="setMove">150</e>
+			<f>Isshiki_Isshiki's_Box_Move_01</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Isshiki_Isshiki's_Box_Move_02</f>
+			<f>Isshiki_Isshiki's_Box_Move_03</f>
+			<f>Isshiki_Isshiki's_Box_Move_04</f>
+			<f>Isshiki_Isshiki's_Box_Move_05</f>
+			<f>Isshiki_Isshiki's_Box_Move_06</f>
+			<e type="setSound">Audio/Isshiki/SFX_Skill03_02.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_11</f>
+			<e type="setSound">Audio/Isshiki/SFX_Skill03_02_1.ogg</e>
+			<f>Isshiki_Isshiki's_Box_Move_12</f>
+			<f>Isshiki_Isshiki's_Box_Move_13</f>
+			<f>Isshiki_Isshiki's_Box_Move_14</f>
+			<f>Isshiki_Isshiki's_Box_Move_15</f>
+			<f>Isshiki_Isshiki's_Box_Move_16</f>
+			<f>Isshiki_Isshiki's_Box_Move_17</f>
+			<f>Isshiki_Isshiki's_Box_Move_18</f>
+			<f>Isshiki_Isshiki's_Box_Move_19</f>
+			<f>Isshiki_Isshiki's_Box_Move_20</f>
+			<f>Isshiki_Isshiki's_Box_Move_21</f>
+			<f>Isshiki_Ap</f>
+			<e type="setDelay">100</e>
+			<f>Isshiki_Ap</f>
+			<e type="setMove">150</e>
+			<f>Isshiki_Isshiki's_Box_Move_01</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Isshiki_Isshiki's_Box_Move_02</f>
+			<f>Isshiki_Isshiki's_Box_Move_03</f>
+			<f>Isshiki_Isshiki's_Box_Move_04</f>
+			<f>Isshiki_Isshiki's_Box_Move_05</f>
+			<f>Isshiki_Isshiki's_Box_Move_06</f>
+			<e type="setSound">Audio/Isshiki/SFX_Skill03_02.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Isshiki_Isshiki's_Box_Move_11</f>
+			<e type="setSound">Audio/Isshiki/SFX_Skill03_02_1.ogg</e>
+			<f>Isshiki_Isshiki's_Box_Move_12</f>
+			<f>Isshiki_Isshiki's_Box_Move_13</f>
+			<f>Isshiki_Isshiki's_Box_Move_14</f>
+			<f>Isshiki_Isshiki's_Box_Move_15</f>
+			<f>Isshiki_Isshiki's_Box_Move_16</f>
+			<f>Isshiki_Isshiki's_Box_Move_17</f>
+			<f>Isshiki_Isshiki's_Box_Move_18</f>
+			<f>Isshiki_Isshiki's_Box_Move_19</f>
+			<f>Isshiki_Isshiki's_Box_Move_20</f>
+			<f>Isshiki_Isshiki's_Box_Move_21</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
