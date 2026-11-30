@@ -104,10 +104,9 @@ ns.RosterPages = {
         sections = {
             { row = 0, col = 0, cols = 4, label = 'MOVIE & SHINDEN' },
             { row = 0, col = 4, cols = 4, label = 'OTSUTSUKI' },
-            { row = 1, col = 0, cols = 2, label = 'NEW ERA' },
+            { row = 1, col = 0, cols = 4, label = 'NEW ERA' },
             { row = 1, col = 4, cols = 2, label = 'OTSUTSUKI II' },
-            { row = 2, col = 2, cols = 2, label = 'NEW ERA II' },
-            { row = 3, col = 0, cols = 2, label = 'NEW ERA III' },
+            { row = 2, col = 0, cols = 2, label = 'NEW ERA II' },
         },
     },
 }
