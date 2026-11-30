@@ -114,7 +114,7 @@
 	</action>
 	<action name="skill01">
 		<data>
-			<p type="attackType">cBuff</p>
+			<p type="attackType">cAttack</p>
 			<p type="attackValue">161</p>
 			<p type="attackRangeX">480</p>
 			<p type="attackRangeY">40</p>
@@ -132,17 +132,14 @@
 			<f>KawakiAdult_Skill01_004</f>
 			<f>KawakiAdult_Skill01_005</f>
 			<e type="setAttackBox">s_hit</e>
-			<e type="setCommand">setGainCKR</e>
 			<f>KawakiAdult_Skill01_006</f>
 			<f>KawakiAdult_Skill01_001</f>
 			<f>KawakiAdult_Skill01_002</f>
 			<e type="setAttackBox">sl_hit</e>
-			<e type="setCommand">setGainCKR</e>
 			<f>KawakiAdult_Skill01_003</f>
 			<f>KawakiAdult_Skill01_004</f>
 			<f>KawakiAdult_Skill01_005</f>
 			<e type="setAttackBox">s_hit</e>
-			<e type="setCommand">setGainCKR</e>
 			<f>KawakiAdult_Skill01_006</f>
 			<f>KawakiAdult_Skill01_007</f>
 			<f>KawakiAdult_Skill01_008</f>
@@ -190,7 +187,6 @@
 			<e type="setBullet">KawakiAdultKawaRods</e>
 			<e type="setAttackBox">o2_hit</e>
 			<e type="setDelay">30</e>
-			<e type="setBuff">17</e>
 		</frame>
 	</action>
 	<action name="skill02">
