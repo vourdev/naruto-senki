@@ -496,17 +496,21 @@
 		</data>
 		<frame>
 			<f>ShindenSusanoo_Walk_01</f>
-			<e type="setDelay">6</e>
+			<e type="setDelay">5</e>
 			<f>ShindenSusanoo_Walk_02</f>
-			<e type="setDelay">6</e>
+			<e type="setDelay">5</e>
 			<f>ShindenSusanoo_Walk_03</f>
-			<e type="setDelay">6</e>
+			<e type="setDelay">5</e>
 			<f>ShindenSusanoo_Walk_04</f>
-			<e type="setDelay">6</e>
+			<e type="setDelay">5</e>
 			<f>ShindenSusanoo_Walk_05</f>
-			<e type="setDelay">6</e>
+			<e type="setDelay">5</e>
 			<f>ShindenSusanoo_Walk_06</f>
-			<e type="setDelay">6</e>
+			<e type="setDelay">5</e>
+			<f>ShindenSusanoo_Walk_07</f>
+			<e type="setDelay">5</e>
+			<f>ShindenSusanoo_Walk_08</f>
+			<e type="setDelay">5</e>
 		</frame>
 	</action>
 </unit>
