@@ -176,6 +176,14 @@ class EntityTest(LintFixture):
         self.make_hero("Owner", extra={"skill01": '<e type="setMon">Pet</e>'})
         self.assertIn("mon-frame-missing", self.lint("Owner")[0])
 
+    def test_negative_attack_value_is_rejected(self):
+        data = [("attackType", "aAttack"), ("attackValue", "-660"), ("attackRangeX", "10"),
+                ("attackRangeY", "10"), ("cd", "0")]
+        mon = [action(n, ["Neg_Idle_01"], data=data) for n in L.HERO_ACTION_NAMES[:8]]
+        (self.res / "Unit" / "Mon" / "NegMon.xml").write_text("<unit>" + "".join(mon) + "</unit>")
+        self.make_hero("Neg", extra={"skill01": '<e type="setMon">NegMon</e>'})
+        self.assertIn("stat-negative", self.lint("Neg")[0])
+
     def test_effect_mon_without_detonation_never_ends(self):
         mon = ['<action name="%s"><data>%s</data><frame><f>Owner2_Idle_01</f></frame></action>'
                % (n, '<p type="behaviour">Effect</p>' if n == "Idle" else "") for n in L.HERO_ACTION_NAMES[:8]]

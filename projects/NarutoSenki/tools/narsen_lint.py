@@ -706,6 +706,17 @@ def parse_unit_xml(path: Path, hero: str, report: Report, label: str) -> list[Ac
                         continue
                     data.append((next(iter(de.attrib.values())), (de.text or "").strip()))
         actions.append(Action(idx, act.get("name") or act.tag, data, frames, events, has_frame))
+        for k, v in data:
+            if k != "attackValue":
+                continue
+            try:
+                negative = float(v) < 0
+            except ValueError:
+                negative = False
+            if negative:
+                # CharacterBase::readData reads it with uintValue(): -660 becomes ~4.29e9
+                report.add(hero, "stat-negative", "error",
+                           f"{label} '{act.get('name')}': attackValue {v} < 0 (read as unsigned -> huge value)")
     return actions
 
 
