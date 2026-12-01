@@ -686,8 +686,8 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">141</p>
-			<p type="attackRangeX">350</p>
-			<p type="attackRangeY">450</p>
+			<p type="attackRangeX">240</p>
+			<p type="attackRangeY">120</p>
 			<p type="cd">1</p>
 			<p type="combatPoint">3000</p>
 		</data>
