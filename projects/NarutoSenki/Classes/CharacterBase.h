@@ -468,8 +468,13 @@ public:
 	void				setOugis();
 
 	virtual Hero*		createClone(int cloneTime);
+	// setClone/setSpawn hook: the summon already copied the caster's HP/level/defense; a class
+	// may scale it here (runs before the summon's HP bar is built).
+	virtual void		initSummon(Hero *summon) {}
 	void				setClone(int cloneTime);
 	void				setSpawnHero(const string &spec);
+	// One live summon per unit name and caster: kills the previous one before a recast.
+	void				replaceSummon(const string &name);
 	void				setMon(const string &monName);
 	void				setMonPer(float dt);
 	void				setBullet(const string &bulletName);
