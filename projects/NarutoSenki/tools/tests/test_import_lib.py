@@ -133,7 +133,8 @@ class PivotTest(unittest.TestCase):
                                "metadata": {"format": 2, "textureFileName": "src.png"}}, f)
             fr = I.read_sheet(tmp / "src.plist")["A"]
             out = I.pack([fr], tmp, "Out")
-            new_fd = plistlib.load(open(tmp / "Out.plist", "rb"))["frames"]["A"]
+            with open(tmp / "Out.plist", "rb") as f:
+                new_fd = plistlib.load(f)["frames"]["A"]
             # engine position of the opaque block (bottom-left, y up) before and after
             sx, sy, _, sh_ = engine_rect(src_fd)
             src_block = (sx + 5, sy + (30 - 26))          # block bottom = 30-(20+6) rows above rect bottom
@@ -156,7 +157,8 @@ class MarginTest(unittest.TestCase):
         try:
             art = Image.new("RGBA", (12, 9), (0, 0, 0, 255))
             out = I.pack([I.FrameImg("B", art, 20, 20, 4, 5)], tmp, "Out")
-            fd = plistlib.load(open(tmp / "Out.plist", "rb"))["frames"]["B"]
+            with open(tmp / "Out.plist", "rb") as f:
+                fd = plistlib.load(f)["frames"]["B"]
             x, y, w, h = (int(v) for v in fd["frame"].replace("{", "").replace("}", "").split(","))
             a = np.asarray(Image.open(tmp / "Out.png").convert("RGBA"))[y:y + h, x:x + w, 3]
             self.assertFalse(a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any())

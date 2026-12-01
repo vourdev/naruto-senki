@@ -10,7 +10,6 @@ function StartMenu:init()
 
     tools.addSprites('Menu.plist')
     tools.addSprites('Result.plist')
-    tools.addSprites('NamePlate.plist')
 
     -- -- produce groud
     -- local gold_left = display.newSprite('#gold_left.png', 0, 20)

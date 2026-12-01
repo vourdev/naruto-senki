@@ -63,7 +63,6 @@ bool StartMenu::init()
 	// Frames still used by other front-end screens (credits text, result icons).
 	addSprites("Menu.plist");
 	addSprites("Result.plist");
-	addSprites("NamePlate.plist");
 
 	const float w = winSize.width;
 

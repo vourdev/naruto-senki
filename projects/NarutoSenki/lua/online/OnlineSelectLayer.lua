@@ -21,7 +21,7 @@ function OnlineSelectLayer:ctor()
     self.pageLayers = {}
     self.pageButtons = {}
 
-    tools.addSprites('Record.plist', 'Record2.plist', 'Select.plist',
+    tools.addSprites('Record.plist', 'Select.plist',
                      'UI.plist', 'Report.plist', 'Ougis.plist', 'Ougis2.plist',
                      'Map.plist', 'Gears.plist')
     tools.registerCustomHeroUISprites()

@@ -17,6 +17,7 @@ Usage:  tools/optimize_assets.py [--dry-run] [--only png|ogg|wav] [--jobs N]
 Needs:  pngquant, oggenc (brew install pngquant vorbis-tools), ffmpeg/ffprobe, Pillow, numpy.
 """
 import argparse
+import io
 import os
 import re
 import shutil
@@ -85,6 +86,29 @@ def optimize_png(path: Path, dry: bool):
         if not dry:
             shutil.copyfile(out, path)
         return ("png", path, size0, size1, f"ok:psnr={p:.1f}")
+
+
+def optimize_png_lossless(path: Path, dry: bool):
+    """Losslessly recompress PNG with zlib level 9 only if decoded pixels stay 100% identical."""
+    size0 = path.stat().st_size
+    try:
+        with Image.open(path) as im:
+            raw_bytes = im.tobytes()
+            mode, size = im.mode, im.size
+            buf = io.BytesIO()
+            im.save(buf, format="PNG", optimize=True, compress_level=9)
+        size1 = buf.tell()
+        if size1 >= size0 - 512:
+            return ("png", path, size0, size0, "keep:small-gain")
+        buf.seek(0)
+        with Image.open(buf) as check:
+            if check.mode != mode or check.size != size or check.tobytes() != raw_bytes:
+                return ("png", path, size0, size0, "keep:pixel-mismatch")
+        if not dry:
+            path.write_bytes(buf.getvalue())
+        return ("png", path, size0, size1, "ok:lossless")
+    except Exception as e:
+        return ("png", path, size0, size0, f"keep:read-error {e}")
 
 
 def ogg_kbps(path: Path) -> int:
@@ -166,21 +190,26 @@ def rewrite_wav_refs(converted, dry: bool) -> int:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--lossless", action="store_true",
+                    help="Losslessly recompress PNGs (zlib 9, pixel-identical) without lossy pngquant/ogg.")
     ap.add_argument("--only", choices=["png", "ogg", "wav"])
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     args = ap.parse_args()
 
-    for tool in ("pngquant", "oggenc", "ffmpeg", "ffprobe"):
-        if not shutil.which(tool):
-            sys.exit(f"missing tool: {tool} (brew install pngquant vorbis-tools ffmpeg)")
-
-    jobs = []
-    if args.only in (None, "png"):
-        jobs += [(optimize_png, p) for p in RES.rglob("*.png")]
-    if args.only in (None, "ogg"):
-        jobs += [(optimize_ogg, p) for p in RES.rglob("*.ogg")]
-    wavs = list(RES.rglob("*.wav")) if args.only in (None, "wav") else []
-    jobs += [(optimize_wav, p) for p in wavs]
+    if args.lossless:
+        png_fn = optimize_png_lossless
+        jobs = [(png_fn, p) for p in RES.rglob("*.png")]
+    else:
+        for tool in ("pngquant", "oggenc", "ffmpeg", "ffprobe"):
+            if not shutil.which(tool):
+                sys.exit(f"missing tool: {tool} (brew install pngquant vorbis-tools ffmpeg)")
+        jobs = []
+        if args.only in (None, "png"):
+            jobs += [(optimize_png, p) for p in RES.rglob("*.png")]
+        if args.only in (None, "ogg"):
+            jobs += [(optimize_ogg, p) for p in RES.rglob("*.ogg")]
+        wavs = list(RES.rglob("*.wav")) if args.only in (None, "wav") else []
+        jobs += [(optimize_wav, p) for p in wavs]
 
     with ThreadPoolExecutor(args.jobs) as ex:
         results = list(ex.map(lambda j: j[0](j[1], args.dry_run), jobs))
