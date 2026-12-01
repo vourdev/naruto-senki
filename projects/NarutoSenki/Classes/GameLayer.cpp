@@ -1276,16 +1276,20 @@ void GameLayer::attackButtonRelease()
 
 void GameLayer::onPause()
 {
-	if (_isPause)
+	if (_isPause || _isGear || _isExiting || (_hudLayer && _hudLayer->ougisLayer))
 		return;
 
 	_isPause = true;
 	RenderTexture *snapshoot = RenderTexture::create(winSize.width, winSize.height);
-	Scene *f = Director::sharedDirector()->getRunningScene();
-	Ref *pObject = f->getChildren()->objectAtIndex(0);
-	BGLayer *bg = (BGLayer *)pObject;
+	Scene *f = dynamic_cast<Scene *>(getParent());
+	if (!f)
+		f = Director::sharedDirector()->getRunningScene();
+	BGLayer *bg = (f && f->getChildren() && f->getChildren()->count() > 0)
+					  ? dynamic_cast<BGLayer *>(f->getChildren()->objectAtIndex(0))
+					  : nullptr;
 	snapshoot->begin();
-	bg->visit();
+	if (bg)
+		bg->visit();
 
 	visit();
 	snapshoot->end();
@@ -1319,16 +1323,20 @@ void GameLayer::onGear()
 	extern GameMode s_GameMode;
 	if (s_GameMode != GameMode::Training && !_enableGear)
 		return;
-	if (_isGear)
+	if (_isGear || _isPause || _isExiting || (_hudLayer && _hudLayer->ougisLayer))
 		return;
 	_isGear = true;
 
 	RenderTexture *snapshoot = RenderTexture::create(winSize.width, winSize.height);
-	Scene *f = Director::sharedDirector()->getRunningScene();
-	Ref *pObject = f->getChildren()->objectAtIndex(0);
-	BGLayer *bg = (BGLayer *)pObject;
+	Scene *f = dynamic_cast<Scene *>(getParent());
+	if (!f)
+		f = Director::sharedDirector()->getRunningScene();
+	BGLayer *bg = (f && f->getChildren() && f->getChildren()->count() > 0)
+					  ? dynamic_cast<BGLayer *>(f->getChildren()->objectAtIndex(0))
+					  : nullptr;
 	snapshoot->begin();
-	bg->visit();
+	if (bg)
+		bg->visit();
 
 	visit();
 	snapshoot->end();
@@ -1344,7 +1352,6 @@ void GameLayer::onGear()
 	{
 		GearLayer *layer = GearLayer::create(snapshoot);
 		_gearLayer = layer;
-		layer->updatePlayerGear();
 		pscene->addChild(layer);
 	}
 	Director::sharedDirector()->pushScene(pscene);
@@ -1391,15 +1398,20 @@ void GameLayer::onGameOver(bool isWin)
 	if (_isGear)
 	{
 		_isGear = false;
+		_gearLayer = nullptr;
 		Director::sharedDirector()->popScene();
 	}
 
 	RenderTexture *snapshoot = RenderTexture::create(winSize.width, winSize.height);
-	Scene *f = Director::sharedDirector()->getRunningScene();
-	Ref *pObject = f->getChildren()->objectAtIndex(0);
-	BGLayer *bg = (BGLayer *)pObject;
+	Scene *f = dynamic_cast<Scene *>(getParent());
+	if (!f)
+		f = Director::sharedDirector()->getRunningScene();
+	BGLayer *bg = (f && f->getChildren() && f->getChildren()->count() > 0)
+					  ? dynamic_cast<BGLayer *>(f->getChildren()->objectAtIndex(0))
+					  : nullptr;
 	snapshoot->begin();
-	bg->visit();
+	if (bg)
+		bg->visit();
 	visit();
 	snapshoot->end();
 

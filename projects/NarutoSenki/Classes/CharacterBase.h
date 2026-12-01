@@ -172,6 +172,7 @@ public:
 	bool				_isCanGear00;
 	bool				_isCanGear03;
 	bool				_isCanGear06;
+	bool				_isGear00SpeedUp = false;
 
 	VPROP(int,_walkSpeed,WalkSpeed);
 	int					_originSpeed;

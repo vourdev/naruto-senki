@@ -682,7 +682,7 @@ void ActionButton::updateProgressMark()
 		}
 		else
 		{
-			if (proressblinkSprite)
+			if (proressmarkSprite)
 				proressmarkSprite->setRotation(-180);
 
 			if (proressblinkSprite)
