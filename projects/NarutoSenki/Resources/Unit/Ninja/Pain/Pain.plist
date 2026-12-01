@@ -4,85 +4,7 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>Pain_AirHurt_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{516,150},{47,68}}</string>
-			<key>offset</key>
-			<string>{-2,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{4,7},{47,68}}</string>
-			<key>sourceSize</key>
-			<string>{59,81}</string>
-		</dict>
-		<key>Pain_Float_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{579,129},{81,42}}</string>
-			<key>offset</key>
-			<string>{-0.5,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{4,11},{81,42}}</string>
-			<key>sourceSize</key>
-			<string>{90,63}</string>
-		</dict>
-		<key>Pain_Float_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{365,260},{68,47}}</string>
-			<key>offset</key>
-			<string>{-0.5,-3}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{5,9},{68,47}}</string>
-			<key>sourceSize</key>
-			<string>{79,59}</string>
-		</dict>
-		<key>Pain_Float_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{451,194},{47,68}}</string>
-			<key>offset</key>
-			<string>{1,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{7,7},{47,68}}</string>
-			<key>sourceSize</key>
-			<string>{59,82}</string>
-		</dict>
-		<key>Pain_Hurt_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{797,67},{47,81}}</string>
-			<key>offset</key>
-			<string>{-2.5,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{5,6},{47,81}}</string>
-			<key>sourceSize</key>
-			<string>{62,92}</string>
-		</dict>
-		<key>Pain_Hurt_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{316,194},{47,81}}</string>
-			<key>offset</key>
-			<string>{-2.5,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{5,6},{47,81}}</string>
-			<key>sourceSize</key>
-			<string>{62,92}</string>
-		</dict>
-		<key>Pain_Hurt_03</key>
+		<key>Pain_Blank_Move_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{0,0},{0,0}}</string>
@@ -93,12 +15,12 @@
 			<key>sourceColorRect</key>
 			<string>{{0,0},{0,0}}</string>
 			<key>sourceSize</key>
-			<string>{51,79}</string>
+			<string>{1,1}</string>
 		</dict>
 		<key>Pain_Idle_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{107,281},{47,85}}</string>
+			<string>{{1632,1945},{47,85}}</string>
 			<key>offset</key>
 			<string>{1,0}</string>
 			<key>rotated</key>
@@ -108,49 +30,10 @@
 			<key>sourceSize</key>
 			<string>{47,83}</string>
 		</dict>
-		<key>Pain_Idle_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{468,107},{46,85}}</string>
-			<key>offset</key>
-			<string>{1.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{2,-1},{46,85}}</string>
-			<key>sourceSize</key>
-			<string>{47,83}</string>
-		</dict>
-		<key>Pain_Idle_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{404,173},{45,85}}</string>
-			<key>offset</key>
-			<string>{2,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{3,-1},{45,85}}</string>
-			<key>sourceSize</key>
-			<string>{47,83}</string>
-		</dict>
-		<key>Pain_Idle_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,400},{46,85}}</string>
-			<key>offset</key>
-			<string>{1.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{2,-1},{46,85}}</string>
-			<key>sourceSize</key>
-			<string>{47,83}</string>
-		</dict>
 		<key>Pain_Idle_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{56,365},{47,85}}</string>
+			<string>{{1681,1945},{47,85}}</string>
 			<key>offset</key>
 			<string>{1,0}</string>
 			<key>rotated</key>
@@ -163,7 +46,7 @@
 		<key>Pain_Idle_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{354,107},{48,85}}</string>
+			<string>{{1989,1782},{48,85}}</string>
 			<key>offset</key>
 			<string>{0.5,0}</string>
 			<key>rotated</key>
@@ -176,7 +59,7 @@
 		<key>Pain_Idle_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{132,194},{49,85}}</string>
+			<string>{{1989,1528},{49,85}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -189,7 +72,7 @@
 		<key>Pain_Idle_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{266,171},{48,85}}</string>
+			<string>{{1989,1869},{48,85}}</string>
 			<key>offset</key>
 			<string>{0.5,0}</string>
 			<key>rotated</key>
@@ -199,23 +82,10 @@
 			<key>sourceSize</key>
 			<string>{47,83}</string>
 		</dict>
-		<key>Pain_Idle_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{34,83}</string>
-		</dict>
 		<key>Pain_KnockDown_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{707,87},{82,43}}</string>
+			<string>{{1344,1999},{82,43}}</string>
 			<key>offset</key>
 			<string>{-1.5,-19.5}</string>
 			<key>rotated</key>
@@ -228,7 +98,7 @@
 		<key>Pain_KnockDown_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{662,132},{87,37}}</string>
+			<string>{{609,2010},{87,37}}</string>
 			<key>offset</key>
 			<string>{-4,-16.5}</string>
 			<key>rotated</key>
@@ -238,49 +108,10 @@
 			<key>sourceSize</key>
 			<string>{95,80}</string>
 		</dict>
-		<key>Pain_KnockDown_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{219,320},{64,47}}</string>
-			<key>offset</key>
-			<string>{7.5,-6.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{23,23},{64,47}}</string>
-			<key>sourceSize</key>
-			<string>{95,80}</string>
-		</dict>
-		<key>Pain_KnockDown_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{156,358},{54,55}}</string>
-			<key>offset</key>
-			<string>{3.5,-3.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{24,16},{54,55}}</string>
-			<key>sourceSize</key>
-			<string>{95,80}</string>
-		</dict>
-		<key>Pain_KnockDown_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{49,452},{41,70}}</string>
-			<key>offset</key>
-			<string>{0,5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{27,0},{41,70}}</string>
-			<key>sourceSize</key>
-			<string>{95,80}</string>
-		</dict>
 		<key>Pain_NAttack_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{80,107},{59,82}}</string>
+			<string>{{1205,1945},{59,82}}</string>
 			<key>offset</key>
 			<string>{-5.5,-2}</string>
 			<key>rotated</key>
@@ -293,7 +124,7 @@
 		<key>Pain_NAttack_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,107},{77,63}}</string>
+			<string>{{1126,1945},{77,63}}</string>
 			<key>offset</key>
 			<string>{3.5,-11.5}</string>
 			<key>rotated</key>
@@ -306,7 +137,7 @@
 		<key>Pain_NAttack_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,172},{76,63}}</string>
+			<string>{{1266,1945},{76,63}}</string>
 			<key>offset</key>
 			<string>{3,-11.5}</string>
 			<key>rotated</key>
@@ -319,7 +150,7 @@
 		<key>Pain_NAttack_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{183,225},{58,69}}</string>
+			<string>{{1572,1945},{58,69}}</string>
 			<key>offset</key>
 			<string>{-36,-8.5}</string>
 			<key>rotated</key>
@@ -329,23 +160,10 @@
 			<key>sourceSize</key>
 			<string>{132,84}</string>
 		</dict>
-		<key>Pain_NAttack_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{861,1},{57,69}}</string>
-			<key>offset</key>
-			<string>{-26.5,-8.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{11,16},{57,69}}</string>
-			<key>sourceSize</key>
-			<string>{132,84}</string>
-		</dict>
 		<key>Pain_NAttack_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,320},{53,78}}</string>
+			<string>{{1989,1702},{53,78}}</string>
 			<key>offset</key>
 			<string>{-29.5,-4}</string>
 			<key>rotated</key>
@@ -358,7 +176,7 @@
 		<key>Pain_NAttack_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{621,66},{84,61}}</string>
+			<string>{{916,1945},{84,61}}</string>
 			<key>offset</key>
 			<string>{-7,-12.5}</string>
 			<key>rotated</key>
@@ -371,7 +189,7 @@
 		<key>Pain_NAttack_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{196,107},{84,52}}</string>
+			<string>{{1344,1945},{84,52}}</string>
 			<key>offset</key>
 			<string>{-9,-17}</string>
 			<key>rotated</key>
@@ -384,7 +202,7 @@
 		<key>Pain_NAttack_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{56,278},{49,85}}</string>
+			<string>{{1989,1615},{49,85}}</string>
 			<key>offset</key>
 			<string>{-24.5,-0.5}</string>
 			<key>rotated</key>
@@ -397,7 +215,7 @@
 		<key>Pain_NAttack_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{723,1},{72,84}}</string>
+			<string>{{711,1945},{72,84}}</string>
 			<key>offset</key>
 			<string>{-9,-1}</string>
 			<key>rotated</key>
@@ -410,7 +228,7 @@
 		<key>Pain_NAttack_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,237},{53,81}}</string>
+			<string>{{1989,1275},{53,81}}</string>
 			<key>offset</key>
 			<string>{-12.5,-2.5}</string>
 			<key>rotated</key>
@@ -423,7 +241,7 @@
 		<key>Pain_NAttack_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{517,67},{60,81}}</string>
+			<string>{{1002,1945},{60,81}}</string>
 			<key>offset</key>
 			<string>{-6,-2.5}</string>
 			<key>rotated</key>
@@ -436,7 +254,7 @@
 		<key>Pain_NAttack_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{517,1},{102,64}}</string>
+			<string>{{505,1945},{102,64}}</string>
 			<key>offset</key>
 			<string>{16,-11}</string>
 			<key>rotated</key>
@@ -449,7 +267,7 @@
 		<key>Pain_NAttack_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{621,1},{100,63}}</string>
+			<string>{{609,1945},{100,63}}</string>
 			<key>offset</key>
 			<string>{15,-11.5}</string>
 			<key>rotated</key>
@@ -459,244 +277,270 @@
 			<key>sourceSize</key>
 			<string>{132,84}</string>
 		</dict>
-		<key>Pain_NAttack_15</key>
+		<key>Pain_Nagato_Skill05_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{1,1945},{145,101}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{0.5,-121}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{238,239},{145,101}}</string>
 			<key>sourceSize</key>
-			<string>{55,81}</string>
+			<string>{620,337}</string>
 		</dict>
-		<key>Pain_Skill01_01</key>
+		<key>Pain_Nagato_Skill05_20</key>
 		<dict>
 			<key>frame</key>
-			<string>{{105,368},{34,85}}</string>
+			<string>{{1730,1945},{37,85}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-4,-183}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{15,-1},{34,85}}</string>
+			<string>{{352,365},{37,85}}</string>
 			<key>sourceSize</key>
-			<string>{64,83}</string>
+			<string>{750,449}</string>
+		</dict>
+		<key>Pain_Nagato_Skill05_22</key>
+		<dict>
+			<key>frame</key>
+			<string>{{426,1945},{77,86}}</string>
+			<key>offset</key>
+			<string>{5,-182.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{342,364},{77,86}}</string>
+			<key>sourceSize</key>
+			<string>{750,449}</string>
+		</dict>
+		<key>Pain_Six_Path_Of_Pain_07</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1769,1},{268,425}}</string>
+			<key>offset</key>
+			<string>{-19,-119}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-20,118},{268,425}}</string>
+			<key>sourceSize</key>
+			<string>{266,423}</string>
+		</dict>
+		<key>Pain_Six_Path_Of_Pain_24</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1989,1188},{51,85}}</string>
+			<key>offset</key>
+			<string>{10.5,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{10,-1},{51,85}}</string>
+			<key>sourceSize</key>
+			<string>{49,83}</string>
 		</dict>
 		<key>Pain_Skill01_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{141,107},{53,85}}</string>
+			<string>{{338,1945},{86,80}}</string>
 			<key>offset</key>
-			<string>{6.5,0}</string>
+			<string>{-10.5,-68.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{12,-1},{53,85}}</string>
+			<string>{{214,136},{86,80}}</string>
 			<key>sourceSize</key>
-			<string>{64,83}</string>
+			<string>{534,215}</string>
 		</dict>
-		<key>Pain_Skill01_03</key>
+		<key>Pain_Skill01_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{79,191},{51,85}}</string>
+			<string>{{852,1945},{62,84}}</string>
 			<key>offset</key>
-			<string>{7.5,0}</string>
+			<string>{-8.5,-66.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{14,-1},{51,85}}</string>
+			<string>{{227,132},{62,84}}</string>
 			<key>sourceSize</key>
-			<string>{64,83}</string>
+			<string>{533,215}</string>
 		</dict>
-		<key>Pain_Skill01_04</key>
+		<key>Pain_Skill01_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{751,132},{37,85}}</string>
+			<string>{{785,1945},{65,84}}</string>
 			<key>offset</key>
-			<string>{0.5,0}</string>
+			<string>{-9,-66.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{14,-1},{37,85}}</string>
+			<string>{{225,132},{65,84}}</string>
 			<key>sourceSize</key>
-			<string>{64,83}</string>
+			<string>{533,215}</string>
 		</dict>
-		<key>Pain_Skill05_01</key>
+		<key>Pain_Skill01_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,487},{46,54}}</string>
+			<string>{{1989,1441},{50,85}}</string>
+			<key>offset</key>
+			<string>{-7,-66}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{234,131},{50,85}}</string>
+			<key>sourceSize</key>
+			<string>{533,215}</string>
+		</dict>
+		<key>Pain_Skill01_11</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1989,1358},{53,81}}</string>
+			<key>offset</key>
+			<string>{-2,-68}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{238,135},{53,81}}</string>
+			<key>sourceSize</key>
+			<string>{533,215}</string>
+		</dict>
+		<key>Pain_Skill01_12</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1064,1945},{60,81}}</string>
+			<key>offset</key>
+			<string>{-0.5,-68}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{236,135},{60,81}}</string>
+			<key>sourceSize</key>
+			<string>{533,215}</string>
+		</dict>
+		<key>Pain_Skill02_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1989,1956},{50,81}}</string>
+			<key>offset</key>
+			<string>{0,-135}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{250,269},{50,81}}</string>
+			<key>sourceSize</key>
+			<string>{549,349}</string>
+		</dict>
+		<key>Pain_Skill02_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{234,1945},{102,77}}</string>
+			<key>offset</key>
+			<string>{26.5,-137}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{250,273},{102,77}}</string>
+			<key>sourceSize</key>
+			<string>{549,349}</string>
+		</dict>
+		<key>Pain_Skill04_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{148,1945},{84,99}}</string>
+			<key>offset</key>
+			<string>{30,-262}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{290,523},{84,99}}</string>
+			<key>sourceSize</key>
+			<string>{604,621}</string>
+		</dict>
+		<key>Pain_Tuji2_Move_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1},{1766,322}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{46,54}}</string>
+			<string>{{-1,-1},{1766,322}}</string>
 			<key>sourceSize</key>
-			<string>{44,52}</string>
+			<string>{1764,320}</string>
 		</dict>
-		<key>Pain_Skill05_02</key>
+		<key>Pain_Tuji2_Move_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1},{127,104}}</string>
+			<string>{{1,325},{1766,322}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{127,104}}</string>
+			<string>{{-1,-1},{1766,322}}</string>
 			<key>sourceSize</key>
-			<string>{125,102}</string>
+			<string>{1764,320}</string>
 		</dict>
-		<key>Pain_Skill05_03</key>
+		<key>Pain_Tuji2_Move_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{130,1},{127,104}}</string>
+			<string>{{1,649},{1766,322}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{127,104}}</string>
+			<string>{{-1,-1},{1766,322}}</string>
 			<key>sourceSize</key>
-			<string>{125,102}</string>
+			<string>{1764,320}</string>
 		</dict>
-		<key>Pain_Skill05_04</key>
+		<key>Pain_Tuji2_Move_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{259,1},{127,104}}</string>
+			<string>{{1,973},{1766,322}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{127,104}}</string>
+			<string>{{-1,-1},{1766,322}}</string>
 			<key>sourceSize</key>
-			<string>{125,102}</string>
+			<string>{1764,320}</string>
 		</dict>
-		<key>Pain_Skill05_05</key>
+		<key>Pain_Tuji2_Move_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{388,1},{127,104}}</string>
+			<string>{{1,1297},{1766,322}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{127,104}}</string>
+			<string>{{-1,-1},{1766,322}}</string>
 			<key>sourceSize</key>
-			<string>{125,102}</string>
+			<string>{1764,320}</string>
 		</dict>
-		<key>Pain_Skill05_06</key>
+		<key>Pain_Tuji2_Move_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{500,220},{26,82}}</string>
+			<string>{{1,1621},{1766,322}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{26,82}}</string>
+			<string>{{-1,-1},{1766,322}}</string>
 			<key>sourceSize</key>
-			<string>{24,80}</string>
-		</dict>
-		<key>Pain_Skill05_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{694,171},{29,82}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{29,82}}</string>
-			<key>sourceSize</key>
-			<string>{27,80}</string>
-		</dict>
-		<key>Pain_Skill05_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{528,220},{26,82}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{26,82}}</string>
-			<key>sourceSize</key>
-			<string>{24,80}</string>
-		</dict>
-		<key>Pain_Skill05_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{565,173},{27,82}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{27,82}}</string>
-			<key>sourceSize</key>
-			<string>{25,80}</string>
-		</dict>
-		<key>Pain_Skill05_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{662,171},{30,80}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{30,80}}</string>
-			<key>sourceSize</key>
-			<string>{28,78}</string>
-		</dict>
-		<key>Pain_Skill05_11</key>
-		<dict>
-			<key>frame</key>
-			<string>{{306,277},{38,82}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{38,82}}</string>
-			<key>sourceSize</key>
-			<string>{36,80}</string>
-		</dict>
-		<key>Pain_Skill05_12</key>
-		<dict>
-			<key>frame</key>
-			<string>{{435,264},{25,82}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{25,82}}</string>
-			<key>sourceSize</key>
-			<string>{23,80}</string>
-		</dict>
-		<key>Pain_Walk_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{404,107},{62,64}}</string>
-			<key>offset</key>
-			<string>{2.5,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{6,0},{62,64}}</string>
-			<key>sourceSize</key>
-			<string>{69,63}</string>
+			<string>{1764,320}</string>
 		</dict>
 		<key>Pain_Walk_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{196,161},{68,62}}</string>
+			<string>{{1502,1945},{68,62}}</string>
 			<key>offset</key>
 			<string>{1.5,-1.5}</string>
 			<key>rotated</key>
@@ -706,36 +550,10 @@
 			<key>sourceSize</key>
 			<string>{69,63}</string>
 		</dict>
-		<key>Pain_Walk_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{243,258},{61,60}}</string>
-			<key>offset</key>
-			<string>{2,-2.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{6,4},{61,60}}</string>
-			<key>sourceSize</key>
-			<string>{69,63}</string>
-		</dict>
-		<key>Pain_Walk_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{797,1},{62,64}}</string>
-			<key>offset</key>
-			<string>{2.5,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{6,0},{62,64}}</string>
-			<key>sourceSize</key>
-			<string>{69,63}</string>
-		</dict>
 		<key>Pain_Walk_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{282,107},{70,62}}</string>
+			<string>{{1430,1945},{70,62}}</string>
 			<key>offset</key>
 			<string>{0.5,-1.5}</string>
 			<key>rotated</key>
@@ -745,148 +563,57 @@
 			<key>sourceSize</key>
 			<string>{69,63}</string>
 		</dict>
-		<key>Pain_Walk_06</key>
+		<key>Pain_thunder2_Move_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{156,296},{61,60}}</string>
+			<string>{{1769,428},{257,380}}</string>
 			<key>offset</key>
-			<string>{2,-2.5}</string>
+			<string>{-200,131}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{6,4},{61,60}}</string>
+			<string>{{-201,-132},{257,380}}</string>
 			<key>sourceSize</key>
-			<string>{69,63}</string>
+			<string>{255,378}</string>
 		</dict>
-		<key>sBuff_Effect_01</key>
+		<key>Pain_thunder2_Move_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{365,248},{27,8}}</string>
+			<string>{{1769,810},{256,376}}</string>
 			<key>offset</key>
-			<string>{-0.5,-15.5}</string>
+			<string>{-200.5,133}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,30},{27,8}}</string>
+			<string>{{-201,-132},{256,376}}</string>
 			<key>sourceSize</key>
-			<string>{26,37}</string>
+			<string>{255,378}</string>
 		</dict>
-		<key>sBuff_Effect_02</key>
+		<key>Pain_thunder3_Move_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{365,232},{30,14}}</string>
+			<string>{{1769,1615},{218,425}}</string>
 			<key>offset</key>
-			<string>{0,-12.5}</string>
+			<string>{225.5,108}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,24},{30,14}}</string>
+			<string>{{268,-108},{218,425}}</string>
 			<key>sourceSize</key>
-			<string>{28,37}</string>
+			<string>{303,425}</string>
 		</dict>
-		<key>sBuff_Effect_03</key>
+		<key>Pain_thunder_Move_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{579,67},{29,13}}</string>
+			<string>{{1769,1188},{218,425}}</string>
 			<key>offset</key>
-			<string>{0,-13}</string>
+			<string>{25.5,108}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,25},{29,13}}</string>
+			<string>{{68,-108},{218,425}}</string>
 			<key>sourceSize</key>
-			<string>{27,37}</string>
-		</dict>
-		<key>sBuff_Effect_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{316,171},{30,20}}</string>
-			<key>offset</key>
-			<string>{0,-9.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,18},{30,20}}</string>
-			<key>sourceSize</key>
-			<string>{28,37}</string>
-		</dict>
-		<key>sBuff_Effect_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{365,194},{30,17}}</string>
-			<key>offset</key>
-			<string>{0,-11}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,21},{30,17}}</string>
-			<key>sourceSize</key>
-			<string>{28,37}</string>
-		</dict>
-		<key>sBuff_Effect_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{365,213},{28,17}}</string>
-			<key>offset</key>
-			<string>{0,-11}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,21},{28,17}}</string>
-			<key>sourceSize</key>
-			<string>{26,37}</string>
-		</dict>
-		<key>sBuff_Effect_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{462,264},{29,24}}</string>
-			<key>offset</key>
-			<string>{0,-7.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,14},{29,24}}</string>
-			<key>sourceSize</key>
-			<string>{27,37}</string>
-		</dict>
-		<key>sBuff_Effect_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{462,290},{28,20}}</string>
-			<key>offset</key>
-			<string>{0,-2.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,11},{28,20}}</string>
-			<key>sourceSize</key>
-			<string>{26,37}</string>
-		</dict>
-		<key>sBuff_Effect_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{725,171},{24,9}}</string>
-			<key>offset</key>
-			<string>{0,10}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,4},{24,9}}</string>
-			<key>sourceSize</key>
-			<string>{22,37}</string>
-		</dict>
-		<key>sBuff_Effect_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{219,296},{22,7}}</string>
-			<key>offset</key>
-			<string>{0,13}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,2},{22,7}}</string>
-			<key>sourceSize</key>
-			<string>{20,37}</string>
+			<string>{303,425}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -896,7 +623,7 @@
 		<key>realTextureFileName</key>
 		<string>Pain.png</string>
 		<key>size</key>
-		<string>{920,543}</string>
+		<string>{2044,2048}</string>
 		<key>textureFileName</key>
 		<string>Pain.png</string>
 	</dict>

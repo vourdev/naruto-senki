@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PainKepiting</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">34</p>
+			<p type="attackRangeY">83</p>
+			<p type="cd">234</p>
+		</data>
+		<frame>
+			<f>PainKepiting_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<e type="setSound">Audio/Effect/step1.mp3</e>
+			<f>PainKepiting_01</f>
+			<e type="setDelay">5</e>
+			<f>PainKepiting_02</f>
+			<e type="setDelay">5</e>
+			<f>PainKepiting_03</f>
+			<e type="setDelay">5</e>
+			<f>PainKepiting_04</f>
+			<e type="setDelay">5</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<f>PainKepiting_01</f>
+			<e type="setMove">-18</e>
+			<f>PainKepiting_02</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>PainKepiting_01</f>
+			<e type="setMove">-18</e>
+			<f>PainKepiting_02</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>PainKepiting_01</f>
+			<e type="setMove">-18</e>
+			<f>PainKepiting_02</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>PainKepiting_01</f>
+			<e type="setMove">-18</e>
+			<f>PainKepiting_02</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>PainKepiting_01</f>
+			<e type="setSkillEffect">smk2</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>PainKepiting_01</f>
+			<e type="setDelay">5</e>
+			<f>PainKepiting_04</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Effect/combo4.ogg</e>
+			<e type="setDelay">5</e>
+			<f>PainKepiting_01</f>
+			<e type="setDelay">5</e>
+			<f>PainKepiting_04</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">5</e>
+			<f>PainKepiting_01</f>
+			<e type="setDelay">5</e>
+			<f>PainKepiting_04</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setDelay">5</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>PainKepiting_01</f>
+			<e type="setDelay">5</e>
+			<f>PainKepiting_02</f>
+			<e type="setDelay">5</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Effect/damage_l.ogg</e>
+			<f>PainKepiting_03</f>
+			<e type="setDelay">5</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainKepiting_04</f>
+			<e type="setDelay">5</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainKepiting_03</f>
+			<e type="setDelay">5</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>PainKepiting_02</f>
+			<e type="setDelay">5</e>
+			<f>PainKepiting_01</f>
+			<e type="setDelay">5</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainKepiting_02</f>
+			<e type="setDelay">5</e>
+			<f>PainKepiting_01</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">abAttack</p>
+			<p type="attackValue">900</p>
+			<p type="attackRangeX">192</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>PainKepiting_AsuraPain_Skill01_01</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">320</p>
+			<p type="attackRangeX">160</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>PainKepiting_AsuraPain_Skill01_01</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame />
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame />
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<frame />
+	</action>
+</unit>

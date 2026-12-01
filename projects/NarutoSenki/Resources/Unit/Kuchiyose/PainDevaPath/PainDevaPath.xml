@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PainDevaPath</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">34</p>
+			<p type="attackRangeY">83</p>
+			<p type="cd">234</p>
+		</data>
+		<frame>
+			<f>PainDevaPath_Idle_01</f>
+			<f>PainDevaPath_Idle_02</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>PainDevaPath_Walk_01</f>
+			<f>PainDevaPath_Walk_02</f>
+			<f>PainDevaPath_Walk_03</f>
+			<f>PainDevaPath_Walk_04</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<f>PainDevaPath_Hurt_01</f>
+			<e type="setDelay">10</e>
+			<f>PainDevaPath_Hurt_02</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>PainDevaPath_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>PainDevaPath_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>PainDevaPath_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>PainDevaPath_KnockDown_03</f>
+			<f>PainDevaPath_KnockDown_04</f>
+			<f>PainDevaPath_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>PainDevaPath_Float_01</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>PainDevaPath_KnockDown_01</f>
+			<f>PainDevaPath_KnockDown_02</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">260</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>PainDevaPath_NAttack_01</f>
+			<f>PainDevaPath_NAttack_02</f>
+			<f>PainDevaPath_NAttack_03</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainDevaPath_NAttack_04</f>
+			<f>PainDevaPath_NAttack_05</f>
+			<f>PainDevaPath_NAttack_06</f>
+			<f>PainDevaPath_NAttack_07</f>
+			<e type="setMove">8</e>
+			<f>PainDevaPath_NAttack_08</f>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainDevaPath_NAttack_09</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">14</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>PainDevaPath_Skill01_01</f>
+			<e type="setDelay">10</e>
+			<f>PainDevaPath_Skill01_02</f>
+			<e type="setSkillEffect">Kujiyose</e>
+			<f>PainDevaPath_Skill01_03</f>
+			<f>PainDevaPath_Skill01_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainDevaPath_Skill01_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainDevaPath_Skill01_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainDevaPath_Skill01_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">50</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">abAttack</p>
+			<p type="attackValue">500</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">5</p>
+		</data>
+		<frame>
+			<f>PainDevaPath_Skill01_01</f>
+			<e type="setDelay">10</e>
+			<f>PainDevaPath_Skill01_02</f>
+			<e type="setSkillEffect">Kujiyose</e>
+			<f>PainDevaPath_Skill01_03</f>
+			<f>PainDevaPath_Skill01_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainDevaPath_Skill01_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainDevaPath_Skill01_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainDevaPath_Skill01_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">50</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">320</p>
+			<p type="attackRangeX">160</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>PainDevaPath_Skill01_01</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+    
+     </frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+       
+     </frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">450</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>PainDevaPath_Hurt_01</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainDevaPath_Hurt_02</f>
+			<e type="setAttackBox">c_hit</e>
+		</frame>
+	</action>
+</unit>

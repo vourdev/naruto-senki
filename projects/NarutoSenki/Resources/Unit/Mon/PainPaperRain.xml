@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PainPaperRain</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">9999999</p>
+			<p type="attackRangeY">999999</p>
+			<p type="cd">224</p>
+			<p type="behaviour">PaperRain</p>
+		</data>
+		<frame>
+			<f>Pain_Rinegan_Move_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+      </frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Pain_Rinegan_Move_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">13</p>
+			<p type="attackRangeX">116</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Pain_Rinegan_Move_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Pain_Rinegan_Move_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">10</e>
+			<f>Pain_Rinegan_Move_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Pain_Rinegan_Move_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Pain_Rinegan_Move_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Pain_Rinegan_Move_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Pain_Rinegan_Move_07</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

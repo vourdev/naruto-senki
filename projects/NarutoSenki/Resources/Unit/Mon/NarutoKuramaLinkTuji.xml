@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoKuramaLinkTuji</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">57</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+			<p type="behaviour">Tuji</p>
+		</data>
+		<frame>
+			<f>NarutoKuramaLink_Biji_Meledak_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NarutoKuramaLink_Biji_Meledak_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>NarutoKuramaLink_Biji_Meledak_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">200</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/NarutoKuramaLink/JAMUR.ogg</e>
+			<f>NarutoKuramaLink_Biji_Meledak_01</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>NarutoKuramaLink_Biji_Meledak_02</f>
+			<f>NarutoKuramaLink_Biji_Meledak_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoKuramaLink_Biji_Meledak_04</f>
+			<f>NarutoKuramaLink_Biji_Meledak_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoKuramaLink_Biji_Meledak_06</f>
+			<f>NarutoKuramaLink_Biji_Meledak_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoKuramaLink_Biji_Meledak_08</f>
+			<f>NarutoKuramaLink_Biji_Meledak_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoKuramaLink_Biji_Meledak_010</f>
+			<f>NarutoKuramaLink_Biji_Meledak_011</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoKuramaLink_Biji_Meledak_012</f>
+			<f>NarutoKuramaLink_Biji_Meledak_013</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

@@ -11,6 +11,11 @@
  * nAttack animation (the panorama that stays) covers the visible game area, and positioned so
  * that panorama is centred on the screen. The other frames (the opening curtain) keep their
  * placement relative to it. Drawn just above the map, behind every unit. No hitboxes.
+ *
+ * Art whose edges fade to transparent (OugaYatsume dimension, Mon OugaYatsumeDogOugaDm1 /
+ * OugaYatsumeOugaDm2) declares the faded band in its Idle data,
+ *   <p type="backdropInset">left,right,top,bottom</p>   (px of the reference frame's rect)
+ * and only the opaque core inside it is scaled to cover the view.
  */
 class ScreenBackdrop : public CustomSpawnMonster
 {
@@ -52,6 +57,16 @@ private:
 				_refSize = frame->getRect().size;
 				_refCentre = drawnCentre(frame);
 			}
+		}
+
+		float l = 0, r = 0, t = 0, b = 0;
+		const string &inset = getBackdropInset();
+		if (!inset.empty() && sscanf(inset.c_str(), "%f,%f,%f,%f", &l, &r, &t, &b) == 4 &&
+			l + r < _refSize.width && t + b < _refSize.height)
+		{
+			// opaque core: smaller box, centre moved by half the difference of the insets (y up)
+			_refSize = CCSize(_refSize.width - l - r, _refSize.height - t - b);
+			_refCentre = _refCentre + Vec2((l - r) * 0.5f, (b - t) * 0.5f);
 		}
 	}
 

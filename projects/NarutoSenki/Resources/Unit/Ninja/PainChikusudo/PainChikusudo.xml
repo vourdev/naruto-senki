@@ -1,0 +1,311 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PainChikusudo</p>
+			<p type="attackValue">6500</p>
+			<p type="attackRangeX">45</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>PainChikusudo_Idle_01</f>
+			<f>PainChikusudo_Idle_02</f>
+			<f>PainChikusudo_Idle_03</f>
+			<f>PainChikusudo_Idle_04</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>PainChikusudo_Walk_01</f>
+			<f>PainChikusudo_Walk_02</f>
+			<f>PainChikusudo_Walk_03</f>
+			<f>PainChikusudo_Walk_04</f>
+			<f>PainChikusudo_Walk_05</f>
+			<f>PainChikusudo_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>PainChikusudo_Hurt_01</f>
+			<f>PainChikusudo_Hurt_02</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>PainChikusudo_AirHurt_01</f>
+			<f>PainChikusudo_AirHurt_02</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>PainChikusudo_KnockDown_01</f>
+			<f>PainChikusudo_KnockDown_02</f>
+			<f>PainChikusudo_KnockDown_03</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setDelay">60</e>
+			<f>PainChikusudo_KnockDown_04</f>
+			<f>PainChikusudo_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>PainChikusudo_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>PainChikusudo_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>PainChikusudo_Float_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>PainChikusudo_KnockDown_01</f>
+			<f>PainChikusudo_KnockDown_02</f>
+			<f>PainChikusudo_KnockDown_03</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">90</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMonAttack">2</e>
+			<f>PainChikusudo_NAttack_01</f>
+			<f>PainChikusudo_NAttack_02</f>
+			<f>PainChikusudo_NAttack_03</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>PainChikusudo_NAttack_04</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>PainChikusudo_NAttack_05</f>
+			<f>PainChikusudo_NAttack_06</f>
+			<f>PainChikusudo_NAttack_07</f>
+			<f>PainChikusudo_NAttack_08</f>
+			<e type="setMove">18</e>
+			<e type="setSound">Audio/PainChikusudo/Combo.ogg</e>
+			<f>PainChikusudo_NAttack_09</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>PainChikusudo_NAttack_10</f>
+			<e type="setMonAttack">2</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">10</p>
+			<p type="cd">10</p>
+			<p type="combatPoint">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/PainChikusudo/Kuchiyose.ogg</e>
+			<f>PainChikusudo_Skill01_01</f>
+			<f>PainChikusudo_Skill01_02</f>
+			<f>PainChikusudo_Skill01_03</f>
+			<e type="setSkillEffect">Kujiyose</e>
+			<e type="setClone">9</e>
+			<e type="setSkillEffect">smk2</e>
+			<e type="setDelay">30</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">14</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/PainChikusudo/Kuchiyose.ogg</e>
+			<f>PainChikusudo_Skill01_01</f>
+			<e type="setDelay">20</e>
+			<f>PainChikusudo_Skill01_02</f>
+			<e type="setDelay">20</e>
+			<f>PainChikusudo_Skill01_03</f>
+			<e type="setSkillEffect">Kujiyose</e>
+			<e type="setDelay">10</e>
+			<e type="setClone">12</e>
+			<e type="setSkillEffect">smk2</e>
+			<e type="setDelay">30</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">350</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>PainChikusudo_NAttack_11</f>
+			<e type="setSound">Audio/Effect/blade_damage.ogg</e>
+			<f>PainChikusudo_NAttack_12</f>
+			<e type="setChargeB">200</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>PainChikusudo_NAttack_13</f>
+			<f>PainChikusudo_NAttack_14</f>
+			<f>PainChikusudo_NAttack_15</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>PainChikusudo_NAttack_16</f>
+			<f>PainChikusudo_NAttack_17</f>
+			<e type="setSound">Audio/PainChikusudo/Kuchiyose.ogg</e>
+			<f>PainChikusudo_Skill01_01</f>
+			<e type="setDelay">10</e>
+			<f>PainChikusudo_Skill01_02</f>
+			<e type="setDelay">20</e>
+			<f>PainChikusudo_Skill01_03</f>
+			<e type="setSkillEffect">Kujiyose</e>
+			<e type="setDelay">10</e>
+			<e type="setMon">PainChikusudoAnimalPain_Panda</e>
+			<e type="setDelay">30</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">217</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/PainChikusudo/AnimalPain_skill1.ogg</e>
+			<f>PainChikusudo_Skill03_01</f>
+			<f>PainChikusudo_Skill03_02</f>
+			<f>PainChikusudo_Skill03_03</f>
+			<e type="setSkillEffect">Kujiyose</e>
+			<e type="setSkillEffect">smk3</e>
+			<f>PainChikusudo_Mon03_07</f>
+			<e type="setDelay">3</e>
+			<f>PainChikusudo_Mon03_08</f>
+			<e type="setDelay">3</e>
+			<f>PainChikusudo_Mon03_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Mon03_10</f>
+			<e type="setDelay">3</e>
+			<e type="setSound">Audio/PainChikusudo/break.ogg</e>
+			<f>PainChikusudo_Mon03_11</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>PainChikusudo_Mon03_12</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>PainChikusudo_Mon03_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Mon03_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Mon03_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Mon03_16</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Mon03_17</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Mon03_18</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSkillEffect">smk3</e>
+			<e type="setClone">8</e>
+			<e type="setDelay">3</e>
+			<f>PainChikusudo_Skill03_04</f>
+			<e type="setDelay">15</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">292</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">7990</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis2.ogg</e>
+			<f>PainChikusudo_Skill03_01</f>
+			<e type="setOugis">10</e>
+			<f>PainChikusudo_Skill03_02</f>
+			<e type="setSound">Audio/PainChikusudo/AnimalPain_skill1.ogg</e>
+			<f>PainChikusudo_Skill01_01</f>
+			<f>PainChikusudo_Skill01_02</f>
+			<f>PainChikusudo_Skill01_03</f>
+			<e type="setSkillEffect">Kujiyose</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/PainChikusudo/Water2.ogg</e>
+			<f>PainChikusudo_Skill05_01</f>
+			<f>PainChikusudo_Skill05_02</f>
+			<f>PainChikusudo_Skill05_03</f>
+			<f>PainChikusudo_Skill05_04</f>
+			<f>PainChikusudo_Skill05_05</f>
+			<f>PainChikusudo_Skill05_06</f>
+			<f>PainChikusudo_Skill05_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Effect/water_effect.ogg</e>
+			<f>PainChikusudo_Skill05_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_10</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_16</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_17</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_18</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_19</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_20</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_21</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_22</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainChikusudo_Skill05_23</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>PainChikusudo_Skill05_24</f>
+			<e type="setSpawn">PainChikusudoNaraka,2</e>
+			<f>PainChikusudo_Skill05_25</f>
+			<f>PainChikusudo_Skill05_26</f>
+			<e type="setSpawn">PainDevaPath,2</e>
+			<f>PainChikusudo_Skill05_27</f>
+			<e type="setSkillEffect">Kujiyose</e>
+			<e type="setClone">10</e>
+			<f>PainChikusudo_Skill05_28</f>
+			<e type="setCommand">reInvincible</e>
+			<f>PainChikusudo_Skill03_03</f>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<frame />
+	</action>
+</unit>

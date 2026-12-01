@@ -1127,6 +1127,11 @@ FiniteTimeAction *CharacterBase::createAnimation(CCArray *ationArray, uint8_t fp
 					auto call = CallFunc::create(std::bind(&CharacterBase::setClone, this, cloneTime));
 					list.pushBack(call);
 				}
+				else if (key == "setSpawn")
+				{
+					auto call = CallFunc::create(std::bind(&CharacterBase::setSpawnHero, this, keyValue));
+					list.pushBack(call);
+				}
 				else if (key == "setMon")
 				{
 					auto call = CallFunc::create(std::bind(&CharacterBase::setMon, this, keyValue));
@@ -3345,8 +3350,10 @@ void CharacterBase::setClone(int cloneTime)
 	clone->setNAttackValue(getNAttackValue());
 	clone->_defense = _defense;
 	clone->_level = _level;
+	initSummon(clone);
 	clone->setHPbar();
-	clone->_hpBar->getHPBAR()->setScaleX(clone->getHpPercent());
+	if (clone->_hpBar)
+		clone->_hpBar->getHPBAR()->setScaleX(clone->getHpPercent());
 
 	if (getName() == HeroEnum::RikudoNaruto && cloneTime == 9)
 	{
@@ -3384,6 +3391,94 @@ void CharacterBase::setClone(int cloneTime)
 void CharacterBase::removeClone(float dt)
 {
 	dead();
+}
+
+// `setSpawn <Unit>,<seconds>` — spawn a *named* unit (a Kuchiyose summon that is not the caster's
+// own clone template). 0 or missing seconds = stays until killed. Used by PainChikusudo skill05
+// (PainChikusudoNaraka + PainDevaPath). The unit XML must be preloaded by
+// LoadLayer::perloadCharIMG for the caster. The unit copies the caster's stats like setClone and
+// is tracked in the caster's _monsterArray, so it dies with the caster (Hero::dealloc) and a
+// recast replaces it instead of stacking. Online: it is a Role::Clone unit with this caster as
+// master, so the host mirrors it to joiners through UnitSnap (GameLayer::isOnlineExtraUnit).
+void CharacterBase::setSpawnHero(const string &spec)
+{
+	auto *gameLayer = getGameLayer();
+	if (gameLayer == nullptr || _state == State::DEAD)
+		return;
+
+	string name = spec;
+	int stayTime = 0;
+
+	auto comma = spec.find(',');
+	if (comma != string::npos)
+	{
+		name = spec.substr(0, comma);
+		stayTime = atoi(spec.substr(comma + 1).c_str());
+	}
+
+	while (!name.empty() && (name.front() == ' ' || name.front() == '\t'))
+		name.erase(name.begin());
+	while (!name.empty() && (name.back() == ' ' || name.back() == '\t'))
+		name.pop_back();
+
+	if (name.empty())
+		return;
+
+	replaceSummon(name);
+
+	Hero *spawn = Provider::create(name, Role::Clone, _group);
+	if (spawn == nullptr)
+	{
+		Diagnostics::logUnitError(getName().c_str(), format("setSpawn: unknown unit '{}'", name).c_str());
+		return;
+	}
+
+	spawn->setMaster(this);
+	if (_master)
+		spawn->setSecMaster(_master);
+	spawn->_masterSkillSlot = _currentActionSlot ? _currentActionSlot : _masterSkillSlot;
+
+	spawn->setPosition(Vec2(getPositionX() + (_isFlipped ? -40 : 40), getPositionY() - 1));
+	spawn->setMaxHPValue(getMaxHP(), false);
+	spawn->setHPValue(getMaxHP(), false);
+	spawn->setNAttackValue(getNAttackValue());
+	spawn->_exp = _exp;
+	spawn->_defense = _defense;
+	spawn->_level = _level;
+	if (hasArmorBroken)
+		spawn->hasArmorBroken = true;
+	if (hasArmor)
+		spawn->hasArmor = true;
+	initSummon(spawn);
+	spawn->setHPbar();
+	if (spawn->_hpBar)
+		spawn->_hpBar->getHPBAR()->setScaleX(spawn->getHpPercent());
+	spawn->setFlipX(_isFlipped);
+	spawn->_isFlipped = _isFlipped;
+	spawn->setSkillEffect("smk");
+	spawn->idle();
+	_monsterArray.push_back(spawn);
+	gameLayer->_CharacterArray.push_back(spawn);
+	gameLayer->addChild(spawn, -spawn->getPositionY());
+	spawn->doAI();
+
+	if (stayTime > 0)
+	{
+		spawn->scheduleOnce(schedule_selector(Hero::removeClone), stayTime);
+	}
+}
+
+void CharacterBase::replaceSummon(const string &name)
+{
+	// collect first: dead() -> dealloc() erases the unit from _monsterArray
+	vector<CharacterBase *> previous;
+	for (auto mo : _monsterArray)
+	{
+		if (mo && mo->getName() == name && mo->getState() != State::DEAD)
+			previous.push_back(mo);
+	}
+	for (auto mo : previous)
+		mo->dead();
 }
 
 void CharacterBase::removeAllClones()

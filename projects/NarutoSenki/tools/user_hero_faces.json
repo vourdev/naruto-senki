@@ -430,5 +430,17 @@
     292.0,
     4.6,
     "heroes"
+  ],
+  "PainNingendo": [
+    388.0,
+    187.0,
+    2.7,
+    "heroes"
+  ],
+  "PainRoninSamurai": [
+    505.0,
+    182.0,
+    3.6,
+    "heroes"
   ]
 }

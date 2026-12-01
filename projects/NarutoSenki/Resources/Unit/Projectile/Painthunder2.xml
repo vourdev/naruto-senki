@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Painthunder2</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">57</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Pain_thunder2_Move_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+      </frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Pain_thunder2_Move_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">-10</e>
+			<e type="setCommand">reTransport</e>
+			<f>Pain_thunder2_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_thunder2_Move_02</f>
+			<e type="setSound">Audio/Pain/duarr.ogg</e>
+			<e type="setMove">-10</e>
+			<e type="setMon">PainShoryu</e>
+			<f>Pain_thunder2_Move_03</f>
+			<e type="setMove">-10</e>
+			<f>Pain_thunder2_Move_04</f>
+			<e type="setMove">-10</e>
+			<f>Pain_thunder2_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_thunder2_Move_05</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+			<f>Pain_Blank_Move_01</f>
+			<e type="setMove">-10</e>
+		</frame>
+	</action>
+</unit>

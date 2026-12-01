@@ -253,12 +253,16 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		addSprites(mk_kuchiyose_plist("Centipede"));
 	}
-	else if (name == HeroEnum::Pain)
+	else if (name == HeroEnum::PainChikusudo)
 	{
-		// Pain -> Nagato (setTransform at the end of skill05). Nagato (Edo Tensei kit, 5 sheets)
-		// loads on demand; no Path units are summoned any more.
-		formsheets::defer(HeroEnum::Nagato);
-		KTools::prepareFileOGG(HeroEnum::Nagato);
+		// Animal Path: skill01/02/04/05 setClone one species each and skill05 setSpawn
+		// PainChikusudoNaraka + PainDevaPath, so every summon sheet must be resident up front (one sheet each).
+		addSprites(mk_kuchiyose_plist("PainBanteng"));
+		addSprites(mk_kuchiyose_plist("PainBadak"));
+		addSprites(mk_kuchiyose_plist("PainKepiting"));
+		addSprites(mk_kuchiyose_plist("PainKadal"));
+		addSprites(mk_kuchiyose_plist("PainDevaPath"));
+		addSprites(mk_kuchiyose_plist("PainChikusudoNaraka"));
 	}
 	else if (name == HeroEnum::ImmortalSasuke)
 	{
@@ -428,13 +432,14 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		KTools::prepareFileOGG(HeroEnum::ShindenSasuke, true);
 		toggleCharSheets(HeroEnum::ShindenSasuke, true);
 	}
-	else if (name == HeroEnum::Pain || name == HeroEnum::Nagato)
+	else if (name == HeroEnum::PainChikusudo)
 	{
-		// The unit may still be transformed when the match ends: release both forms.
-		KTools::prepareFileOGG(HeroEnum::Pain, true);
-		KTools::prepareFileOGG(HeroEnum::Nagato, true);
-		toggleCharSheets(HeroEnum::Pain, true);
-		toggleCharSheets(HeroEnum::Nagato, true);
+		removeSprites(mk_kuchiyose_plist("PainBanteng"));
+		removeSprites(mk_kuchiyose_plist("PainBadak"));
+		removeSprites(mk_kuchiyose_plist("PainKepiting"));
+		removeSprites(mk_kuchiyose_plist("PainKadal"));
+		removeSprites(mk_kuchiyose_plist("PainDevaPath"));
+		removeSprites(mk_kuchiyose_plist("PainChikusudoNaraka"));
 	}
 	else if (name == HeroEnum::Sasori)
 	{

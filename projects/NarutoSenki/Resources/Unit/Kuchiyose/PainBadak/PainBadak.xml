@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PainBadak</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">34</p>
+			<p type="attackRangeY">83</p>
+			<p type="cd">234</p>
+		</data>
+		<frame>
+			<f>PainBadak_04</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>PainBadak_06</f>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<f>PainBadak_07</f>
+			<f>PainBadak_06</f>
+			<f>PainBadak_07</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<f>PainBadak_16</f>
+			<f>PainBadak_17</f>
+			<f>PainBadak_18</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>PainBadak_16</f>
+			<f>PainBadak_17</f>
+			<f>PainBadak_18</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>PainBadak_16</f>
+			<f>PainBadak_17</f>
+			<f>PainBadak_18</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>PainBadak_16</f>
+			<f>PainBadak_17</f>
+			<f>PainBadak_18</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>PainBadak_16</f>
+			<f>PainBadak_17</f>
+			<e type="setSkillEffect">smk2</e>
+			<f>PainBadak_18</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>PainBadak_11</f>
+			<e type="setMove">10</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setDelay">10</e>
+			<f>PainBadak_12</f>
+			<e type="setMove">10</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainBadak_13</f>
+			<e type="setMove">10</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainBadak_14</f>
+			<e type="setDelay">20</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>PainBadak_06</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Effect/damage_o.ogg</e>
+			<e type="setDelay">10</e>
+			<f>PainBadak_07</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainBadak_08</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainBadak_09</f>
+			<e type="setDelay">10</e>
+			<f>PainBadak_14</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainBadak_06</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainBadak_07</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">10</e>
+			<f>PainBadak_08</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">abAttack</p>
+			<p type="attackValue">900</p>
+			<p type="attackRangeX">192</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>PainBadak_AsuraPain_Skill01_01</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">320</p>
+			<p type="attackRangeX">160</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>PainBadak_AsuraPain_Skill01_01</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame />
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame />
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<frame />
+	</action>
+</unit>

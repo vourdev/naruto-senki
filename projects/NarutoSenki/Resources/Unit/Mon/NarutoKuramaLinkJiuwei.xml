@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoKuramaLinkJiuwei</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>NarutoKuramaLink_Biji_Lagi_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NarutoKuramaLink_Biji_Lagi_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>NarutoKuramaLink_Biji_Lagi_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">350</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/NarutoKuramaLink/CHARGE.ogg</e>
+			<f>NarutoKuramaLink_Biji_Lagi_01</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoKuramaLink_Biji_Lagi_02</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoKuramaLink_Biji_Lagi_03</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoKuramaLink_Biji_Lagi_04</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoKuramaLink_Biji_Lagi_05</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoKuramaLink_Biji_Lagi_06</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoKuramaLink_Biji_Lagi_07</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoKuramaLink_Biji_Lagi_08</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoKuramaLink_Biji_Lagi_09</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoKuramaLink_Biji_Lagi_010</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoKuramaLink_Biji_Lagi_011</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoKuramaLink_Biji_Lagi_012</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoKuramaLink_Biji_Lagi_013</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoKuramaLink_Biji_Lagi_014</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoKuramaLink_Biji_Lagi_015</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoKuramaLink_Biji_Lagi_016</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/NarutoKuramaLink/JAMUR.ogg</e>
+			<f>NarutoKuramaLink_Biji_Lagi_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoKuramaLink_Biji_Lagi_018</f>
+			<f>NarutoKuramaLink_Biji_Lagi_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoKuramaLink_Biji_Lagi_020</f>
+			<f>NarutoKuramaLink_Biji_Lagi_021</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoKuramaLink_Biji_Lagi_022</f>
+			<f>NarutoKuramaLink_Biji_Lagi_023</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoKuramaLink_Biji_Lagi_024</f>
+			<f>NarutoKuramaLink_Biji_Lagi_025</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoKuramaLink_Biji_Lagi_026</f>
+			<f>NarutoKuramaLink_Biji_Lagi_027</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

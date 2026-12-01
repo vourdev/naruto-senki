@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PainRoninSamuraiDoom</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">49</p>
+			<p type="attackRangeY">47</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>PainRoninSamurai_Doom_Animation_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">reTransport</e>
+			<f>PainRoninSamurai_Doom_Animation_01</f>
+			<e type="setMove">-8</e>
+			<f>PainRoninSamurai_Doom_Animation_02</f>
+			<e type="setMove">-8</e>
+			<f>PainRoninSamurai_Doom_Animation_03</f>
+			<e type="setMove">-8</e>
+			<f>PainRoninSamurai_Doom_Animation_04</f>
+			<e type="setMove">-8</e>
+			<f>PainRoninSamurai_Doom_Animation_05</f>
+			<e type="setMove">-8</e>
+			<f>PainRoninSamurai_Doom_Animation_06</f>
+			<e type="setMove">-8</e>
+			<f>PainRoninSamurai_Doom_Animation_07</f>
+			<e type="setMove">-8</e>
+			<f>PainRoninSamurai_Doom_Animation_08</f>
+			<e type="setMove">-8</e>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+		</frame>
+	</action>
+</unit>

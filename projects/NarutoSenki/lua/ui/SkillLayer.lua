@@ -10,7 +10,6 @@ local transformList = {
     ['Jiraiya'] = 'SageJiraiya',
     ['SasukeImmortal'] = 'SasukeRinnegan',
     ['ImmortalSasuke'] = 'SasukeRinnegan',
-    ['Pain'] = 'Nagato',
     ['MadaraEMS'] = 'MadaraUchiha',
     ['MadaraUchiha'] = 'MadaraSixPaths',
     -- keep in sync with CharacterRegistry::getTransformTarget (C++)

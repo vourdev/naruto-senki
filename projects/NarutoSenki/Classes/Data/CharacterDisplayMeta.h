@@ -34,6 +34,8 @@ public:
 			{"Dummy2", "Dummy"},
 			// summons without own portrait art: Has Slain shows the master
 			{"OugaYatsumeDog", "OugaYatsume"},
+			// PainChikusudo skill05 cameo: the stock Naraka Path re-imported under its own namespace
+			{"PainChikusudoNaraka", "NarakaPath"},
 		};
 		auto aliasIt = kExtraAliases.find(unitId);
 		if (aliasIt != kExtraAliases.end())
@@ -95,7 +97,11 @@ public:
 			{"Kakuzu", "KAKUZU"},
 			{"Hidan", "HIDAN"},
 			{"Konan", "KONAN"},
-			{"Pain", "PAIN"},
+			{"Pain", "PAIN TENDO"},
+			{"Nagato", "NAGATO EDO TENSEI"},
+			{"PainChikusudo", "PAIN CHIKUSUDO"},
+			{"PainNingendo", "PAIN NINGENDO"},
+			{"PainRoninSamurai", "PAIN RONIN SAMURAI"},
 			{"ObitoRikudou", "UCHIHA OBITO"},
 			{"ObitoZetsu", "UCHIHA OBITO"},
 			{"Tobi", "TOBI"},

@@ -18,4 +18,12 @@ namespace SummonEnum
 	// Tsunade
 	mk_const(Slug);
 	mk_const(SmallSlug);
+
+	// Pain (Chikusudo / Animal Path) — V7 "Chikusudo" package
+	mk_const(PainBanteng);
+	mk_const(PainBadak);
+	mk_const(PainKepiting);
+	mk_const(PainKadal);
+	mk_const(PainDevaPath);
+	mk_const(PainChikusudoNaraka);
 } // namespace SummonEnum

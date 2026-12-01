@@ -176,6 +176,14 @@ class EntityTest(LintFixture):
         self.make_hero("Owner", extra={"skill01": '<e type="setMon">Pet</e>'})
         self.assertIn("mon-frame-missing", self.lint("Owner")[0])
 
+    def test_negative_attack_value_is_rejected(self):
+        data = [("attackType", "aAttack"), ("attackValue", "-660"), ("attackRangeX", "10"),
+                ("attackRangeY", "10"), ("cd", "0")]
+        mon = [action(n, ["Neg_Idle_01"], data=data) for n in L.HERO_ACTION_NAMES[:8]]
+        (self.res / "Unit" / "Mon" / "NegMon.xml").write_text("<unit>" + "".join(mon) + "</unit>")
+        self.make_hero("Neg", extra={"skill01": '<e type="setMon">NegMon</e>'})
+        self.assertIn("stat-negative", self.lint("Neg")[0])
+
     def test_effect_mon_without_detonation_never_ends(self):
         mon = ['<action name="%s"><data>%s</data><frame><f>Owner2_Idle_01</f></frame></action>'
                % (n, '<p type="behaviour">Effect</p>' if n == "Idle" else "") for n in L.HERO_ACTION_NAMES[:8]]
@@ -183,6 +191,43 @@ class EntityTest(LintFixture):
         self.make_hero("Owner2", extra={"skill01": '<e type="setMon">Gate</e>'})
         _, rep = self.lint("Owner2")
         self.assertIn("mon-no-end", {i.code for i in rep.issues})
+
+
+class SummonClosureTest(LintFixture):
+    """Kuchiyose units a hero spawns (setSpawn / setClone) are linted with the hero."""
+
+    def make_summon(self, unit, sound):
+        d = self.res / "Unit" / "Kuchiyose" / unit
+        d.mkdir(parents=True, exist_ok=True)
+        acts = [action(n, [f"{unit}_{n}_01"], f'<e type="setSound">{sound}</e>' if n == "nAttack" else "")
+                for n in L.HERO_ACTION_NAMES]
+        (d / f"{unit}.xml").write_text("<unit>" + "".join(acts) + "</unit>")
+        write_sheet(d / f"{unit}.plist", {f"{unit}_{n}_01": (0, 0, 4, 4) for n in L.HERO_ACTION_NAMES})
+        (self.res / "Audio" / "Effect" / "break.ogg").write_bytes(b"OggS" + b"\0" * 20)
+
+    def test_setspawn_summon_sound_case_is_reported_on_the_caster(self):
+        from unittest import mock
+        self.make_summon("Toad", "Audio/Effect/Break.ogg")
+        self.make_hero("Caller", extra={"skill05": '<e type="setSpawn">Toad,2</e>'})
+        with mock.patch.dict(L.PRELOAD_EXTRAS, {"Caller": [("plist", "Unit/Kuchiyose/Toad/Toad.plist")]}):
+            errors, rep = self.lint("Caller")
+        self.assertIn("sound-case", errors)
+        self.assertTrue(any("summon Toad" in i.message for i in rep.issues), [i.fmt() for i in rep.issues])
+
+    def test_setclone_summon_from_preload_is_linted(self):
+        from unittest import mock
+        self.make_summon("Frog", "Audio/Effect/Break.ogg")
+        self.make_hero("Cloner", extra={"skill01": '<e type="setClone">8</e>'})
+        with mock.patch.dict(L.PRELOAD_EXTRAS, {"Cloner": [("plist", "Unit/Kuchiyose/Frog/Frog.plist")]}):
+            self.assertIn("sound-case", self.lint("Cloner")[0])
+
+    def test_clean_summon_adds_nothing(self):
+        from unittest import mock
+        self.make_summon("Slugling", "Audio/Effect/break.ogg")
+        self.make_hero("Healer", extra={"skill01": '<e type="setSpawn">Slugling,0</e>'})
+        with mock.patch.dict(L.PRELOAD_EXTRAS, {"Healer": [("plist", "Unit/Kuchiyose/Slugling/Slugling.plist")]}):
+            errors, rep = self.lint("Healer")
+        self.assertEqual(errors, set(), [i.fmt() for i in rep.issues])
 
 
 class AudioTest(LintFixture):
@@ -235,6 +280,24 @@ class PivotTest(LintFixture):
         _, rep = self.lint(hero)
         msgs = [i.message for i in rep.issues if i.code == "pivot-drift"]
         self.assertFalse(any("skill01_02" in m for m in msgs), msgs)
+
+    def test_cinematic_backdrop_frame_is_not_flagged_as_a_jump(self):
+        # PainRoninSamurai skill05 opens on a 515x370 arena panel drawn around the caster (the
+        # hero body is inside the art at a different pivot). Panels an order of magnitude larger
+        # than the Idle frame are backdrops, not the hero leaving the ground.
+        hero = "NarutoRikudou"
+        d = self.res / "Unit" / "Ninja" / hero
+        d.mkdir(parents=True, exist_ok=True)
+        acts = [action(n, [f"{hero}_{n}_01", f"{hero}_{n}_02"] if n == "skill01" else [f"{hero}_{n}_01"])
+                for n in L.HERO_ACTION_NAMES]
+        (d / f"{hero}.xml").write_text('<?xml version="1.0" encoding="utf-8"?><unit>' + "".join(acts) + "</unit>")
+        frames = {f"{hero}_{n}_01": (0, 0, 8, 8, "{0,0}", "{8,8}") for n in L.HERO_ACTION_NAMES}
+        frames[f"{hero}_skill01_02"] = (0, 0, 8, 8, "{0,0}", "{8,8}")
+        frames[f"{hero}_skill01_01"] = (0, 0, 8, 8, "{0,-80}", "{200,200}")
+        write_sheet(d / f"{hero}.plist", frames, alpha=255)
+        _, rep = self.lint(hero)
+        msgs = [i.message for i in rep.issues if i.code == "pivot-drift"]
+        self.assertFalse(any("skill01_01" in m for m in msgs), msgs)
 
     def test_ougi2_without_setougis_is_flagged(self):
         hero = "NarutoRikudou"

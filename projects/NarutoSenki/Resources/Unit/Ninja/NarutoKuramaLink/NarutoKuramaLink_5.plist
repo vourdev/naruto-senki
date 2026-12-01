@@ -4,642 +4,538 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>NarutoKuramaLink_Idle_01</key>
+		<key>NarutoKuramaLink_Biji_Lagi_017</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1922,1404},{61,86}}</string>
+			<string>{{1,1807},{413,240}}</string>
 			<key>offset</key>
-			<string>{-3.5,-14.5}</string>
+			<string>{-56,-151}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{8,24},{61,86}}</string>
+			<string>{{-50,217},{413,240}}</string>
 			<key>sourceSize</key>
-			<string>{83,105}</string>
+			<string>{425,372}</string>
 		</dict>
-		<key>NarutoKuramaLink_Idle_03</key>
+		<key>NarutoKuramaLink_Biji_Lagi_021</key>
 		<dict>
 			<key>frame</key>
-			<string>{{775,594},{57,86}}</string>
+			<string>{{1306,1267},{425,327}}</string>
 			<key>offset</key>
-			<string>{-4.5,-14.5}</string>
+			<string>{-51,-123.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{8,24},{57,86}}</string>
+			<string>{{-51,146},{425,327}}</string>
 			<key>sourceSize</key>
-			<string>{83,105}</string>
+			<string>{425,372}</string>
 		</dict>
-		<key>NarutoKuramaLink_NAttack_01</key>
+		<key>NarutoKuramaLink_Biji_Lagi_022</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1989,888},{58,80}}</string>
+			<string>{{1,1476},{427,328}}</string>
 			<key>offset</key>
-			<string>{-3.5,-76.5}</string>
+			<string>{-50,-123}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{145,148},{58,80}}</string>
+			<string>{{-51,145},{427,328}}</string>
 			<key>sourceSize</key>
-			<string>{355,223}</string>
+			<string>{425,372}</string>
+		</dict>
+		<key>NarutoKuramaLink_Biji_Lagi_023</key>
+		<dict>
+			<key>frame</key>
+			<string>{{721,1145},{427,329}}</string>
+			<key>offset</key>
+			<string>{-50,-122.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-51,144},{427,329}}</string>
+			<key>sourceSize</key>
+			<string>{425,372}</string>
+		</dict>
+		<key>NarutoKuramaLink_Biji_Lagi_024</key>
+		<dict>
+			<key>frame</key>
+			<string>{{880,1476},{424,329}}</string>
+			<key>offset</key>
+			<string>{-51.5,-122.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-51,144},{424,329}}</string>
+			<key>sourceSize</key>
+			<string>{425,372}</string>
+		</dict>
+		<key>NarutoKuramaLink_Biji_Lagi_025</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1306,1596},{421,330}}</string>
+			<key>offset</key>
+			<string>{-50,-122}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-48,143},{421,330}}</string>
+			<key>sourceSize</key>
+			<string>{425,372}</string>
+		</dict>
+		<key>NarutoKuramaLink_Biji_Meledak_012</key>
+		<dict>
+			<key>frame</key>
+			<string>{{721,887},{557,256}}</string>
+			<key>offset</key>
+			<string>{206,-115.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{217,190},{557,256}}</string>
+			<key>sourceSize</key>
+			<string>{579,405}</string>
+		</dict>
+		<key>NarutoKuramaLink_NAttack_016</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1150,1145},{127,126}}</string>
+			<key>offset</key>
+			<string>{16.5,-36}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{17,35},{127,126}}</string>
+			<key>sourceSize</key>
+			<string>{128,124}</string>
+		</dict>
+		<key>NarutoKuramaLink_NAttack_017</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1904,631},{128,121}}</string>
+			<key>offset</key>
+			<string>{17,-38.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{17,40},{128,121}}</string>
+			<key>sourceSize</key>
+			<string>{128,124}</string>
 		</dict>
 		<key>NarutoKuramaLink_NAttack_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{775,501},{57,91}}</string>
+			<string>{{1904,380},{135,124}}</string>
 			<key>offset</key>
-			<string>{1,-75}</string>
+			<string>{7.5,-24.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{150,141},{57,91}}</string>
+			<string>{{8,26},{135,124}}</string>
 			<key>sourceSize</key>
-			<string>{355,223}</string>
+			<string>{137,127}</string>
 		</dict>
-		<key>NarutoKuramaLink_NAttack_16</key>
+		<key>NarutoKuramaLink_NAttack_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1868,776},{172,110}}</string>
+			<string>{{1905,257},{139,121}}</string>
 			<key>offset</key>
-			<string>{106.5,-55.5}</string>
+			<string>{9.5,-27}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{198,112},{172,110}}</string>
+			<string>{{8,30},{139,121}}</string>
 			<key>sourceSize</key>
-			<string>{355,223}</string>
+			<string>{137,127}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill01_13</key>
+		<key>NarutoKuramaLink_NAttack_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1859,1513},{182,110}}</string>
+			<string>{{1905,131},{136,124}}</string>
 			<key>offset</key>
-			<string>{46.8,-59.5}</string>
+			<string>{8,-23.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{134,90},{182,110}}</string>
+			<string>{{8,25},{136,124}}</string>
 			<key>sourceSize</key>
-			<string>{356,171}</string>
+			<string>{137,127}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill01_14</key>
+		<key>NarutoKuramaLink_NAttack_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{591,1517},{218,106}}</string>
+			<string>{{1160,1807},{137,119}}</string>
 			<key>offset</key>
-			<string>{50.8,-61.5}</string>
+			<string>{8.5,-18}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{120,94},{218,106}}</string>
+			<string>{{8,22},{137,119}}</string>
 			<key>sourceSize</key>
-			<string>{356,171}</string>
+			<string>{137,127}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill01_15</key>
+		<key>NarutoKuramaLink_Skill01_013</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1636,1513},{221,111}}</string>
+			<string>{{476,1330},{226,134}}</string>
 			<key>offset</key>
-			<string>{50.3,-64}</string>
+			<string>{69,-59.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{118,94},{221,111}}</string>
+			<string>{{92,80},{226,134}}</string>
 			<key>sourceSize</key>
-			<string>{356,171}</string>
+			<string>{271,175}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill01_16</key>
+		<key>NarutoKuramaLink_Skill01_014</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1479},{215,121}}</string>
+			<string>{{1,1330},{252,125}}</string>
 			<key>offset</key>
-			<string>{46.3,-69}</string>
+			<string>{82,-54}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{117,94},{215,121}}</string>
+			<string>{{92,79},{252,125}}</string>
 			<key>sourceSize</key>
-			<string>{356,171}</string>
+			<string>{271,175}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill02_06</key>
+		<key>NarutoKuramaLink_Skill01_015</key>
 		<dict>
 			<key>frame</key>
-			<string>{{367,1223},{318,219}}</string>
+			<string>{{1729,1906},{257,124}}</string>
 			<key>offset</key>
-			<string>{100,-97.5}</string>
+			<string>{84.5,-54.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{316,173},{318,219}}</string>
+			<string>{{92,80},{257,124}}</string>
 			<key>sourceSize</key>
-			<string>{750,370}</string>
+			<string>{271,175}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill02_07</key>
+		<key>NarutoKuramaLink_Skill01_022</key>
 		<dict>
 			<key>frame</key>
-			<string>{{449,232},{384,267}}</string>
+			<string>{{1904,860},{131,85}}</string>
 			<key>offset</key>
-			<string>{140,-86.5}</string>
+			<string>{33,-72}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{323,138},{384,267}}</string>
+			<string>{{122,131},{131,85}}</string>
 			<key>sourceSize</key>
-			<string>{750,370}</string>
+			<string>{308,203}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill02_09</key>
+		<key>NarutoKuramaLink_Skill01_023</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1605,1},{423,285}}</string>
+			<string>{{1150,1382},{148,90}}</string>
 			<key>offset</key>
-			<string>{319.5,-81.5}</string>
+			<string>{41.5,-69.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{483,124},{423,285}}</string>
+			<string>{{122,126},{148,90}}</string>
 			<key>sourceSize</key>
-			<string>{750,370}</string>
+			<string>{308,203}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill02_14</key>
+		<key>NarutoKuramaLink_Skill01_024</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1},{446,331}}</string>
+			<string>{{1551,1928},{172,105}}</string>
 			<key>offset</key>
-			<string>{192,-105.5}</string>
+			<string>{53.5,-62}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{344,125},{446,331}}</string>
+			<string>{{122,111},{172,105}}</string>
 			<key>sourceSize</key>
-			<string>{750,370}</string>
+			<string>{308,203}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill03_16</key>
+		<key>NarutoKuramaLink_Skill01_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{325,1444},{264,109}}</string>
+			<string>{{1905,1},{139,128}}</string>
 			<key>offset</key>
-			<string>{47.5,-72}</string>
+			<string>{25.5,-69.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{145,124},{264,109}}</string>
+			<string>{{92,93},{139,128}}</string>
 			<key>sourceSize</key>
-			<string>{459,213}</string>
+			<string>{271,175}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill03_21</key>
+		<key>NarutoKuramaLink_Skill02_010</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1647,1404},{273,107}}</string>
+			<string>{{1356,1928},{193,102}}</string>
 			<key>offset</key>
-			<string>{51,-71}</string>
+			<string>{69.5,-14}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{144,124},{273,107}}</string>
+			<string>{{69,14},{193,102}}</string>
 			<key>sourceSize</key>
-			<string>{459,213}</string>
+			<string>{192,102}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill03_22</key>
+		<key>NarutoKuramaLink_Skill02_020</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1371,1402},{274,107}}</string>
+			<string>{{787,1807},{371,235}}</string>
 			<key>offset</key>
-			<string>{54.5,-70}</string>
+			<string>{122,-81}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{147,123},{274,107}}</string>
+			<string>{{133,101},{371,235}}</string>
 			<key>sourceSize</key>
-			<string>{459,213}</string>
+			<string>{393,275}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill03_24</key>
+		<key>NarutoKuramaLink_Skill02_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1371,1511},{263,110}}</string>
+			<string>{{1904,754},{141,104}}</string>
 			<key>offset</key>
-			<string>{62,-71.5}</string>
+			<string>{43.5,-15}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{160,123},{263,110}}</string>
+			<string>{{69,14},{141,104}}</string>
 			<key>sourceSize</key>
-			<string>{459,213}</string>
+			<string>{192,102}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill03_25</key>
+		<key>NarutoKuramaLink_Skill02_037</key>
 		<dict>
 			<key>frame</key>
-			<string>{{687,1404},{260,111}}</string>
+			<string>{{255,1330},{219,141}}</string>
 			<key>offset</key>
-			<string>{64.5,-72}</string>
+			<string>{108,-96}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{164,123},{260,111}}</string>
+			<string>{{180,190},{219,141}}</string>
 			<key>sourceSize</key>
-			<string>{459,213}</string>
+			<string>{362,329}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill03_26</key>
+		<key>NarutoKuramaLink_Skill02_047</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1422,1229},{290,171}}</string>
+			<string>{{1441,638},{461,311}}</string>
 			<key>offset</key>
-			<string>{80.5,-57}</string>
+			<string>{138,-48}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{165,78},{290,171}}</string>
+			<string>{{150,50},{461,311}}</string>
 			<key>sourceSize</key>
-			<string>{459,213}</string>
+			<string>{485,315}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill03_28</key>
+		<key>NarutoKuramaLink_Skill02_050</key>
 		<dict>
 			<key>frame</key>
-			<string>{{735,1196},{353,206}}</string>
+			<string>{{430,1476},{448,312}}</string>
 			<key>offset</key>
-			<string>{101,-48.5}</string>
+			<string>{129.5,-48.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{154,52},{353,206}}</string>
+			<string>{{148,50},{448,312}}</string>
 			<key>sourceSize</key>
-			<string>{459,213}</string>
+			<string>{485,315}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill03_29</key>
+		<key>NarutoKuramaLink_Skill02_052</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1496,1025},{370,202}}</string>
+			<string>{{1280,951},{454,314}}</string>
 			<key>offset</key>
-			<string>{108.5,-44.5}</string>
+			<string>{137.5,-48.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{153,50},{370,202}}</string>
+			<string>{{153,49},{454,314}}</string>
 			<key>sourceSize</key>
-			<string>{459,213}</string>
+			<string>{485,315}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill03_30</key>
+		<key>NarutoKuramaLink_Skill02_053</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1112,990},{382,204}}</string>
+			<string>{{1441,320},{460,316}}</string>
 			<key>offset</key>
-			<string>{114.5,-47.5}</string>
+			<string>{141.5,-48.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{153,52},{382,204}}</string>
+			<string>{{154,48},{460,316}}</string>
 			<key>sourceSize</key>
-			<string>{459,213}</string>
+			<string>{485,315}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill03_33</key>
+		<key>NarutoKuramaLink_Skill02_054</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1307},{322,170}}</string>
+			<string>{{1441,1},{462,317}}</string>
 			<key>offset</key>
-			<string>{130.5,-55.5}</string>
+			<string>{144.5,-48}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{199,77},{322,170}}</string>
+			<string>{{156,47},{462,317}}</string>
 			<key>sourceSize</key>
-			<string>{459,213}</string>
+			<string>{485,315}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill03_34</key>
+		<key>NarutoKuramaLink_Skill02_057</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1090,1360},{279,171}}</string>
+			<string>{{1733,1291},{312,303}}</string>
 			<key>offset</key>
-			<string>{109,-54}</string>
+			<string>{151.5,-47}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{199,75},{279,171}}</string>
+			<string>{{238,53},{312,303}}</string>
 			<key>sourceSize</key>
-			<string>{459,213}</string>
+			<string>{485,315}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill03_35</key>
+		<key>NarutoKuramaLink_Skill02_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1714,1229},{273,173}}</string>
+			<string>{{1160,1928},{194,102}}</string>
 			<key>offset</key>
-			<string>{105,-53}</string>
+			<string>{70,-14}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{198,73},{273,173}}</string>
+			<string>{{69,14},{194,102}}</string>
 			<key>sourceSize</key>
-			<string>{459,213}</string>
+			<string>{192,102}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill04_12</key>
+		<key>NarutoKuramaLink_Skill03_020</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1509,776},{331,247}}</string>
+			<string>{{1729,1596},{316,308}}</string>
 			<key>offset</key>
-			<string>{302.5,-175.5}</string>
+			<string>{128,-68}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{604,301},{331,247}}</string>
+			<string>{{154,82},{316,308}}</string>
 			<key>sourceSize</key>
-			<string>{934,498}</string>
+			<string>{368,336}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill04_13</key>
+		<key>NarutoKuramaLink_Skill03_022</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1090,1196},{330,162}}</string>
+			<string>{{1736,951},{303,338}}</string>
 			<key>offset</key>
-			<string>{299,-222}</string>
+			<string>{131.5,-68}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{601,390},{330,162}}</string>
+			<string>{{164,67},{303,338}}</string>
 			<key>sourceSize</key>
-			<string>{934,498}</string>
+			<string>{368,336}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill04_30</key>
+		<key>NarutoKuramaLink_Skill04_020</key>
 		<dict>
 			<key>frame</key>
-			<string>{{449,1},{576,229}}</string>
+			<string>{{430,1790},{355,257}}</string>
 			<key>offset</key>
-			<string>{257,-248.5}</string>
+			<string>{107.5,-57}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{436,383},{576,229}}</string>
+			<string>{{125,76},{355,257}}</string>
 			<key>sourceSize</key>
-			<string>{934,498}</string>
-		</dict>
-		<key>NarutoKuramaLink_Skill04_31</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1027,1},{576,229}}</string>
-			<key>offset</key>
-			<string>{257,-248.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{436,383},{576,229}}</string>
-			<key>sourceSize</key>
-			<string>{934,498}</string>
-		</dict>
-		<key>NarutoKuramaLink_Skill05_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1076},{364,229}}</string>
-			<key>offset</key>
-			<string>{-11,-137.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{320,230},{364,229}}</string>
-			<key>sourceSize</key>
-			<string>{1027,414}</string>
+			<string>{390,295}</string>
 		</dict>
 		<key>NarutoKuramaLink_Skill05_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1212,525},{372,229}}</string>
+			<string>{{1903,506},{130,123}}</string>
 			<key>offset</key>
-			<string>{-18,-135.5}</string>
+			<string>{24,-69}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{310,228},{372,229}}</string>
+			<string>{{109,125},{130,123}}</string>
 			<key>sourceSize</key>
-			<string>{1027,414}</string>
+			<string>{300,235}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill05_04</key>
+		<key>NarutoKuramaLink_Skill05_053</key>
 		<dict>
 			<key>frame</key>
-			<string>{{775,728},{365,232}}</string>
+			<string>{{1,1},{718,441}}</string>
 			<key>offset</key>
-			<string>{-18.5,-146}</string>
+			<string>{-197,-52.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{312,237},{365,232}}</string>
+			<string>{{-174,87},{718,441}}</string>
 			<key>sourceSize</key>
-			<string>{1027,414}</string>
+			<string>{765,510}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill05_05</key>
+		<key>NarutoKuramaLink_Skill05_058</key>
 		<dict>
 			<key>frame</key>
-			<string>{{378,755},{365,232}}</string>
+			<string>{{721,1},{718,441}}</string>
 			<key>offset</key>
-			<string>{-18.5,-146}</string>
+			<string>{-197,-63.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{312,237},{365,232}}</string>
+			<string>{{-188,109},{718,441}}</string>
 			<key>sourceSize</key>
-			<string>{1027,414}</string>
+			<string>{736,532}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill05_06</key>
+		<key>NarutoKuramaLink_Skill05_067</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,842},{365,232}}</string>
+			<string>{{1,444},{718,441}}</string>
 			<key>offset</key>
-			<string>{-18.5,-146}</string>
+			<string>{-197,-63.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{312,237},{365,232}}</string>
+			<string>{{-188,109},{718,441}}</string>
 			<key>sourceSize</key>
-			<string>{1027,414}</string>
+			<string>{736,532}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill05_07</key>
+		<key>NarutoKuramaLink_Skill05_076</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1586,542},{365,232}}</string>
+			<string>{{721,444},{718,441}}</string>
 			<key>offset</key>
-			<string>{-18.5,-146}</string>
+			<string>{-197,-63.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{312,237},{365,232}}</string>
+			<string>{{-188,109},{718,441}}</string>
 			<key>sourceSize</key>
-			<string>{1027,414}</string>
+			<string>{736,532}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill05_08</key>
+		<key>NarutoKuramaLink_Skill05_077</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1142,756},{365,232}}</string>
+			<string>{{1,887},{718,441}}</string>
 			<key>offset</key>
-			<string>{-18.5,-146}</string>
+			<string>{-197,-63.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{312,237},{365,232}}</string>
+			<string>{{-188,109},{718,441}}</string>
 			<key>sourceSize</key>
-			<string>{1027,414}</string>
+			<string>{736,532}</string>
 		</dict>
-		<key>NarutoKuramaLink_Skill05_09</key>
+		<key>NarutoKuramaLink_Skill05_085</key>
 		<dict>
 			<key>frame</key>
-			<string>{{745,962},{365,232}}</string>
+			<string>{{1150,1273},{149,107}}</string>
 			<key>offset</key>
-			<string>{-18.5,-146}</string>
+			<string>{-33.5,-54}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{312,237},{365,232}}</string>
+			<string>{{-3,94},{149,107}}</string>
 			<key>sourceSize</key>
-			<string>{1027,414}</string>
-		</dict>
-		<key>NarutoKuramaLink_Skill05_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{368,989},{365,232}}</string>
-			<key>offset</key>
-			<string>{-18.5,-146}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{312,237},{365,232}}</string>
-			<key>sourceSize</key>
-			<string>{1027,414}</string>
-		</dict>
-		<key>NarutoKuramaLink_Skill05_11</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1244,288},{407,235}}</string>
-			<key>offset</key>
-			<string>{6.5,-142.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{316,232},{407,235}}</string>
-			<key>sourceSize</key>
-			<string>{1027,414}</string>
-		</dict>
-		<key>NarutoKuramaLink_Skill05_12</key>
-		<dict>
-			<key>frame</key>
-			<string>{{835,232},{407,240}}</string>
-			<key>offset</key>
-			<string>{5.5,-145}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{316,232},{407,240}}</string>
-			<key>sourceSize</key>
-			<string>{1027,414}</string>
-		</dict>
-		<key>NarutoKuramaLink_Skill05_14</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,334},{395,252}}</string>
-			<key>offset</key>
-			<string>{-4.5,-137}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{312,218},{395,252}}</string>
-			<key>sourceSize</key>
-			<string>{1027,414}</string>
-		</dict>
-		<key>NarutoKuramaLink_Skill05_16</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1653,288},{375,252}}</string>
-			<key>offset</key>
-			<string>{-14.5,-137}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{312,218},{375,252}}</string>
-			<key>sourceSize</key>
-			<string>{1027,414}</string>
-		</dict>
-		<key>NarutoKuramaLink_Skill05_17</key>
-		<dict>
-			<key>frame</key>
-			<string>{{835,474},{375,252}}</string>
-			<key>offset</key>
-			<string>{-14.5,-137}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{312,218},{375,252}}</string>
-			<key>sourceSize</key>
-			<string>{1027,414}</string>
-		</dict>
-		<key>NarutoKuramaLink_Skill05_18</key>
-		<dict>
-			<key>frame</key>
-			<string>{{398,501},{375,252}}</string>
-			<key>offset</key>
-			<string>{-14.5,-137}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{312,218},{375,252}}</string>
-			<key>sourceSize</key>
-			<string>{1027,414}</string>
-		</dict>
-		<key>NarutoKuramaLink_Skill05_19</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,588},{375,252}}</string>
-			<key>offset</key>
-			<string>{-14.5,-137}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{312,218},{375,252}}</string>
-			<key>sourceSize</key>
-			<string>{1027,414}</string>
-		</dict>
-		<key>NarutoKuramaLink_Walk_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1953,542},{66,79}}</string>
-			<key>offset</key>
-			<string>{0,-8}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{3,12},{66,79}}</string>
-			<key>sourceSize</key>
-			<string>{72,87}</string>
-		</dict>
-		<key>NarutoKuramaLink_Walk_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{218,1479},{67,77}}</string>
-			<key>offset</key>
-			<string>{0.5,-10}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{3,15},{67,77}}</string>
-			<key>sourceSize</key>
-			<string>{72,87}</string>
-		</dict>
-		<key>NarutoKuramaLink_Walk_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1953,623},{66,79}}</string>
-			<key>offset</key>
-			<string>{1,-9}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{4,13},{66,79}}</string>
-			<key>sourceSize</key>
-			<string>{72,87}</string>
-		</dict>
-		<key>NarutoKuramaLink_Walk_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1842,888},{66,75}}</string>
-			<key>offset</key>
-			<string>{0,-11}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{3,17},{66,75}}</string>
-			<key>sourceSize</key>
-			<string>{72,87}</string>
+			<string>{210,187}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -649,7 +545,7 @@
 		<key>realTextureFileName</key>
 		<string>NarutoKuramaLink_5.png</string>
 		<key>size</key>
-		<string>{2048,1626}</string>
+		<string>{2047,2048}</string>
 		<key>textureFileName</key>
 		<string>NarutoKuramaLink_5.png</string>
 	</dict>

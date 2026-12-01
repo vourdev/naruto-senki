@@ -30,8 +30,13 @@ public:
 	const string &getBehaviour() const { return _behaviour; }
 	static string peekBehaviour(const string &monFile);
 
+	// Optional Idle data <p type="backdropInset">left,right,top,bottom</p>: px of the ScreenBackdrop
+	// reference frame (its texture rect) that are faded/transparent and must stay off-screen.
+	const string &getBackdropInset() const { return _backdropInset; }
+
 private:
 	string _behaviour;
+	string _backdropInset;
 
 protected:
 	void dealloc() override;

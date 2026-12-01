@@ -235,7 +235,8 @@ static inline void registerCustomHeroUISprites()
 				   "Deidara", "Itachi", "MinatoHokage", "Guy", "Hiruzen", "Tobirama", "Jiraiya",
 				   "Choji", "Fuu", "Hinata", "Kankuro", "Karin", "Kiba", "Nagato",
 				   "Neji", "Shikamaru", "Shino", "Tobi", "SageJiraiya", "ImmortalSasuke", "SasukeImmortal",
-				   "Kakashi", "Kakuzu", "Kabuto", "Kiba", "Hinata", "Nagato"})
+				   "Kakashi", "Kakuzu", "Kabuto", "Kiba", "Hinata", "Nagato",
+				   "Pain", "PainChikusudo", "PainNingendo", "PainRoninSamurai", "NarutoKuramaLink"})
 	{
 		for (int i = 1; i <= 5; ++i)
 		{
@@ -247,12 +248,14 @@ static inline void registerCustomHeroUISprites()
 		}
 	}
 	// stock heroes whose kit was replaced by a pack with another costume (V5: Kiba/Hinata War,
-	// Nagato Edo Tensei): loose UI art made from their NSWOS portraits overrides the atlas frames
-	for (const string h : {"Kiba", "Hinata", "Nagato"})
+	// Nagato Edo Tensei; V7: Pain Tendo): loose UI art made from their NSWOS portraits overrides the
+	// atlas frames (Select.plist ships its own Pain_font.png plate: the loose V7 one wins)
+	for (const string h : {"Kiba", "Hinata", "Nagato", "Pain"})
 	{
 		// {folder, suffix}: <folder>/<hero><suffix> overrides frame <hero><suffix>
 		for (const auto &pair : {std::pair<const char *, const char *>{"Select/", "_select.png"},
 								 {"Select/", "_half.png"},
+								 {"Select/", "_font.png"},
 								 {"UI/", "_avatar.png"},
 								 {"Ougis/", "_CutIn.png"},
 								 {"Record/", "_full.png"},

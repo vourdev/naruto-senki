@@ -44,6 +44,16 @@ namespace HeroEnum
 	mk_const(Orochimaru);
 	// Pain
 	mk_const(Pain);
+	mk_const(PainChikusudo);
+	mk_const(PainNingendo);
+	mk_const(PainRoninSamurai);
+
+	// Pain Chikusudo summons (V7 "Chikusudo")
+	mk_const(PainBanteng);
+	mk_const(PainBadak);
+	mk_const(PainKepiting);
+	mk_const(PainKadal);
+	mk_const(PainDevaPath);
 	mk_const(AnimalPath);
 	mk_const(AsuraPath);
 	mk_const(HumanPath);

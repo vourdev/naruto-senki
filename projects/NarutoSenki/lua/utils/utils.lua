@@ -61,7 +61,8 @@ function tools.registerCustomHeroUISprites()
                     'Hamura', 'Momoshiki', 'MomoshikiImmortal', 'NarutoHokage', 'NarutoBaryon', 'Boruto', 'Borushiki', 'BorutoAdult', 'KonohamaruAdult', 'Kawaki', 'KawakiAdult', 'Mitsuki', 'OugaYatsume', 'Matsuri', 'KillerBee',
                     'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
                     'ImmortalSasuke', 'ShindenSasuke',
-                    'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'HanJinchuriki', 'RoshiEdo'}
+                    'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'HanJinchuriki', 'RoshiEdo',
+                    'Nagato', 'PainChikusudo', 'PainNingendo', 'PainRoninSamurai'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,
@@ -103,11 +104,26 @@ function tools.registerCustomHeroUISprites()
     for _, h in ipairs({'Naruto', 'SageNaruto', 'RikudoNaruto', 'RockLee', 'Lee',
                         'Deidara', 'Itachi', 'MinatoHokage', 'Guy', 'Hiruzen', 'Tobirama', 'Jiraiya',
                         'Choji', 'Fuu', 'Hinata', 'Kankuro', 'Karin', 'Kiba', 'Nagato',
+                        'Pain', 'PainChikusudo', 'PainNingendo', 'PainRoninSamurai', 'NarutoKuramaLink',
                         'Neji', 'Shikamaru', 'Shino', 'Tobi', 'SageJiraiya', 'ImmortalSasuke', 'SasukeImmortal'}) do
         for s = 1, 5 do
             local p = string.format('UI/%s_skill%d.png', h, s)
             if tools.fileExists(p) then
                 tools.addSingleSprite(p, string.format('%s_skill%d.png', h, s))
+            end
+        end
+    end
+    -- stock heroes whose kit was replaced by a pack (mirror of Cocos2dxHelper.hpp
+    -- registerCustomHeroUISprites): loose UI art overrides their atlas frames, e.g. the V7
+    -- Select/Pain_font.png plate over the one in Select.plist
+    for _, h in ipairs({'Kiba', 'Hinata', 'Nagato', 'Pain'}) do
+        for _, fs in ipairs({{'Select/', '_select.png'}, {'Select/', '_half.png'}, {'Select/', '_font.png'},
+                             {'UI/', '_avatar.png'}, {'Ougis/', '_CutIn.png'}, {'Record/', '_full.png'},
+                             {'Result/', '_small.png'}, {'Report/', '_rp.png'}, {'Report/', '_rpf.png'}}) do
+            local frame = h .. fs[2]
+            local p = fs[1] .. frame
+            if tools.fileExists(p) then
+                tools.addSingleSprite(p, frame)
             end
         end
     end

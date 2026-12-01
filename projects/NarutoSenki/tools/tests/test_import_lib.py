@@ -226,6 +226,40 @@ class NestedEntityTest(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+class EntityFolderNamesTest(unittest.TestCase):
+    """Packs name their entity folders Mons/ (V5 Shisui) or Blt/ (V6 Ouga Yatsume). The package's own
+    Mon must win over the game's unrelated Mon of the same name (Shisui KageBom eye flash vs
+    Shikamaru's KageBom trap)."""
+
+    def test_mons_and_blt_folders_are_package_entities(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            res, pkg = tmp / "res", tmp / "pkg"
+            (res / "Unit" / "Mon").mkdir(parents=True)
+            (res / "Unit" / "Mon" / "KageBom.xml").write_text(
+                '<unit><action name="Idle"><frame><f>KageBom_Move_01</f></frame></action></unit>')
+            (pkg / "Mons").mkdir(parents=True)
+            (pkg / "Blt").mkdir(parents=True)
+            (pkg / "Mons" / "KageBom.xml").write_text(
+                '<unit><action name="Idle"><data><p type="attackType">Tiger</p></data>'
+                '<frame><f>Sharinggan_Shisui_01</f></frame></action></unit>')
+            (pkg / "Blt" / "PreDm.xml").write_text(
+                '<unit><action name="Idle"><frame><f>Nol</f></frame></action></unit>')
+            (pkg / "Hero.xml").write_text("<unit/>")
+            u = I.UnitSpec(pkg / "Hero.xml", "Shisui")
+            imp = I.Importer(pkg, [u], res=res)
+            self.assertIn("KageBom", imp.mon_defs)
+            self.assertIn("PreDm", imp.bullet_defs)
+            tx = I.Transaction(res, tmp / "_bk")
+            new = imp._entity(tx, u, "Mon", "KageBom", imp.mon_defs, lambda f, *_: f)
+            self.assertEqual(new, "ShisuiKageBom")
+            mon = (res / "Unit" / "Mon" / "ShisuiKageBom.xml").read_text()
+            self.assertIn("Sharinggan_Shisui_01", mon)
+            self.assertNotIn("KageBom_Move_01", mon)
+        finally:
+            shutil.rmtree(tmp)
+
+
 class SlotGraftTest(unittest.TestCase):
     """--slot-map may graft slots the package does not have (keeps a hero's skill11/skill12)."""
 
