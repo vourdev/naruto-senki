@@ -10,7 +10,7 @@ replaced, then the main sheets are repacked (placement of every other frame is u
 Wire them in the hero XML, e.g. skill09 (SPC4 idle), skill12 (SPC3 walk), skill11 (SPC2
 attack) and the transform frames at the end of the ougi that starts the Susanoo.
 
-Usage: python3 tools/install_susanoo.py <Hero> [--prefix NAME] [--color purple]
+Usage: python3 tools/install_susanoo.py <Hero> [--prefix NAME] [--color purple|green] [--no-transform]
 """
 from __future__ import annotations
 
@@ -73,6 +73,8 @@ def main() -> int:
     ap.add_argument("hero")
     ap.add_argument("--prefix")
     ap.add_argument("--color", default="purple")
+    ap.add_argument("--no-transform", action="store_true",
+                    help="skip Transform_* (hero has its own transform frames)")
     a = ap.parse_args()
     prefix = a.prefix or f"{a.hero}Susanoo"
     sheets = main_sheets(a.hero)
@@ -84,6 +86,8 @@ def main() -> int:
             if not name.startswith(prefix + "_"):
                 frames.setdefault(name, f)
     for stem, f in load_set(a.color).items():
+        if a.no_transform and stem.startswith("Transform_"):
+            continue
         n = f"{prefix}_{stem}"
         frames[n] = IL.FrameImg(n, f.img, f.src_w, f.src_h, f.place_x, f.place_y)
     with tempfile.TemporaryDirectory() as tmp:
