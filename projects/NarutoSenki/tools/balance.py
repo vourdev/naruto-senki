@@ -53,7 +53,10 @@ HEROES = {
     "Shisui": "one_form",
     "Hinata": "one_form",
     "Kiba": "one_form",
-    "Pain": "two_form_base", "Nagato": "two_form_final",   # Pain -> Nagato (Edo Tensei, V5)
+    # V7 Pain batch: Tendo replaces the old Pain kit, Nagato Edo Tensei is its own hero and the
+    # three Paths are stand-alone one-form heroes (there is no Pain -> Nagato transform any more).
+    "Pain": "one_form", "Nagato": "one_form",
+    "PainChikusudo": "one_form", "PainNingendo": "one_form", "PainRoninSamurai": "one_form",
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "Jiraiya": "two_form_base", "SageJiraiya": "two_form_final",

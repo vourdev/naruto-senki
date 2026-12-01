@@ -34,7 +34,10 @@ KANJI_SIZE, LATIN_SIZE = 27, 17
 KANJI_STROKE, LATIN_STROKE = 1.2, 1.0
 # thinner style used for the V6 plates (render(..., **V6_STYLE)); SS 4 for the fractional strokes
 V6_STYLE = {"ss": 4, "kanji_size": 29, "latin_size": 17, "kanji_stroke": 0.85, "latin_stroke": 0.65}
-STYLES = {"default": {}, "v6": V6_STYLE}
+# V7 plates (long romaji names): ss 4 rounds the stroke to 4/4 px like V6_STYLE's 4/3, so the black
+# share lands at 24-26% for names whose Latin line is much wider than the kanji (AGENTS.md §4 range).
+V7_STYLE = {"ss": 4, "kanji_size": 29, "latin_size": 17, "kanji_stroke": 1.0, "latin_stroke": 0.75}
+STYLES = {"default": {}, "v6": V6_STYLE, "v7": V7_STYLE}
 TOP, BOTTOM = (0xDE, 0x9B, 0x67), (0xE2, 0xBA, 0x83)
 
 

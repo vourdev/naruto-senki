@@ -236,6 +236,24 @@ class PivotTest(LintFixture):
         msgs = [i.message for i in rep.issues if i.code == "pivot-drift"]
         self.assertFalse(any("skill01_02" in m for m in msgs), msgs)
 
+    def test_cinematic_backdrop_frame_is_not_flagged_as_a_jump(self):
+        # PainRoninSamurai skill05 opens on a 515x370 arena panel drawn around the caster (the
+        # hero body is inside the art at a different pivot). Panels an order of magnitude larger
+        # than the Idle frame are backdrops, not the hero leaving the ground.
+        hero = "NarutoRikudou"
+        d = self.res / "Unit" / "Ninja" / hero
+        d.mkdir(parents=True, exist_ok=True)
+        acts = [action(n, [f"{hero}_{n}_01", f"{hero}_{n}_02"] if n == "skill01" else [f"{hero}_{n}_01"])
+                for n in L.HERO_ACTION_NAMES]
+        (d / f"{hero}.xml").write_text('<?xml version="1.0" encoding="utf-8"?><unit>' + "".join(acts) + "</unit>")
+        frames = {f"{hero}_{n}_01": (0, 0, 8, 8, "{0,0}", "{8,8}") for n in L.HERO_ACTION_NAMES}
+        frames[f"{hero}_skill01_02"] = (0, 0, 8, 8, "{0,0}", "{8,8}")
+        frames[f"{hero}_skill01_01"] = (0, 0, 8, 8, "{0,-80}", "{200,200}")
+        write_sheet(d / f"{hero}.plist", frames, alpha=255)
+        _, rep = self.lint(hero)
+        msgs = [i.message for i in rep.issues if i.code == "pivot-drift"]
+        self.assertFalse(any("skill01_01" in m for m in msgs), msgs)
+
     def test_ougi2_without_setougis_is_flagged(self):
         hero = "NarutoRikudou"
         d = self.res / "Unit" / "Ninja" / hero

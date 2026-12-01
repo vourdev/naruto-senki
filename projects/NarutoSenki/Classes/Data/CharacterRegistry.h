@@ -38,8 +38,7 @@ public:
 			return HeroEnum::RockLee;
 		if (currentName == HeroEnum::RockLee)
 			return HeroEnum::Lee;
-		if (currentName == HeroEnum::Pain)
-			return HeroEnum::Nagato;
+		// Nagato is a stand-alone roster hero since the V7 kit import: Pain no longer transforms.
 		if (currentName == HeroEnum::MadaraEMS)
 			return HeroEnum::MadaraUchiha;
 		if (currentName == HeroEnum::MadaraUchiha)
@@ -78,8 +77,7 @@ public:
 			return HeroEnum::ImmortalSasuke;
 		if (name == HeroEnum::RockLee)
 			return HeroEnum::Lee;
-		if (name == HeroEnum::Nagato)
-			return HeroEnum::Pain;
+
 		if (name == HeroEnum::MadaraUchiha || name == HeroEnum::MadaraSixPaths)
 			return HeroEnum::MadaraEMS;
 		if (name == HeroEnum::HokageMinato || name == HeroEnum::MinatoEdoKcm)
@@ -228,6 +226,11 @@ public:
 			{"ShindenSasuke", true},
 			// Base Sasuke left the roster: ImmortalSasuke is selectable with the official SasukeImmortal art
 			{"ImmortalSasuke", true},
+			// V7 Pain batch: Tendo replaces the old Pain kit; the other Paths + Nagato are roster heroes
+			{"Nagato", true},
+			{"PainChikusudo", true},
+			{"PainNingendo", true},
+			{"PainRoninSamurai", true},
 			// Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
 			{"NarutoKuramaLink", true},
 			{"FinalNaruto", false},

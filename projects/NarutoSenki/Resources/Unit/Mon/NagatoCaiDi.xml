@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NagatoCaiDi</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Nagato_Jigokudo_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Nagato_Jigokudo_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Nagato_Jigokudo_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">28</p>
+			<p type="attackRangeX">52</p>
+			<p type="attackRangeY">68</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Nagato/piuw.ogg</e>
+			<f>Nagato_Jigokudo_01</f>
+			<f>Nagato_Jigokudo_02</f>
+			<f>Nagato_Jigokudo_03</f>
+			<f>Nagato_Jigokudo_04</f>
+			<f>Nagato_Jigokudo_05</f>
+			<f>Nagato_Jigokudo_06</f>
+			<f>Nagato_Jigokudo_07</f>
+			<f>Nagato_Jigokudo_08</f>
+			<f>Nagato_Jigokudo_09</f>
+			<e type="setSound">Audio/Nagato/2.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Nagato_Jigokudo_10</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Nagato_Jigokudo_11</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Nagato_Jigokudo_12</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Nagato_Jigokudo_13</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Nagato_Jigokudo_14</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Nagato_Jigokudo_15</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Nagato_Jigokudo_16</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Nagato_Jigokudo_17</f>
+			<f>Nagato_Jigokudo_18</f>
+			<f>Nagato_Jigokudo_19</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

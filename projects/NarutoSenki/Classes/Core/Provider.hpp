@@ -24,12 +24,20 @@
 #include "Shinobi/Konan.hpp"
 #include "Shinobi/Lee.hpp"
 #include "Shinobi/MinatoHokage.hpp"
-// #include "Shinobi/Nagato.hpp"
+#include "Shinobi/Nagato.hpp"
 #include "Shinobi/Naruto.hpp"
 #include "Shinobi/NarutoKuramaLink.hpp"
 #include "Shinobi/Neji.hpp"
 #include "Shinobi/Orochimaru.hpp"
 #include "Shinobi/Pain.hpp"
+#include "Shinobi/PainChikusudo.hpp"
+#include "Shinobi/PainNingendo.hpp"
+#include "Shinobi/PainRoninSamurai.hpp"
+#include "Kuchiyose/PainBanteng.hpp"
+#include "Kuchiyose/PainBadak.hpp"
+#include "Kuchiyose/PainKepiting.hpp"
+#include "Kuchiyose/PainKadal.hpp"
+#include "Kuchiyose/PainDevaPath.hpp"
 #include "Shinobi/NarakaPath.hpp" // Naraka/Animal/Asura/Human/Perta Path units (no longer spawned by Nagato)
 #include "Shinobi/Sai.hpp"
 #include "Shinobi/Sakura.hpp"
@@ -183,7 +191,16 @@ public:
 		else if (name == "NarutoKuramaLink" || name == "FinalNaruto" || name == "NarutoRikudou") ptr = new NarutoKuramaLink();
 		is("Neji") 							ptr = new Neji();
 		is("Orochimaru") 					ptr = new Orochimaru();
-		else if (name == "Pain" || name == "Nagato" || name == "DevaPath") ptr = new Pain();
+		else if (name == "Pain" || name == "DevaPath") ptr = new Pain();
+		is("Nagato") ptr = new Nagato();
+		is("PainChikusudo") ptr = new PainChikusudo();
+		is("PainNingendo") ptr = new PainNingendo();
+		is("PainRoninSamurai") ptr = new PainRoninSamurai();
+		is("PainBanteng") ptr = new PainBanteng();
+		is("PainBadak") ptr = new PainBadak();
+		is("PainKepiting") ptr = new PainKepiting();
+		is("PainKadal") ptr = new PainKadal();
+		is("PainDevaPath") ptr = new PainDevaPath();
 		is("AnimalPath") 					ptr = new AnimalPath();
 		is("AsuraPath") 					ptr = new AsuraPath();
 		is("NarakaPath") 					ptr = new NarakaPath();

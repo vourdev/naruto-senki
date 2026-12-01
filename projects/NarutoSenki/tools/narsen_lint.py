@@ -58,7 +58,7 @@ UNIT_FOLDERS = ["Ninja", "Kuchiyose", "Kugutsu", "Guardian"]
 KNOWN_EVENTS = {
     "setDelay", "setAttackBox", "setSound", "setDSound", "setRandomSound", "setMove",
     "setSkillEffect", "setJump", "setCharge", "setChargeM", "setChargeB", "setChargeMB",
-    "setSlideL", "setClone", "setMon", "setDMon", "setFont", "setBuff", "setCommand",
+    "setSlideL", "setClone", "setSpawn", "setMon", "setDMon", "setFont", "setBuff", "setCommand",
     "setDetonation", "setBullet", "setMonAttack", "setTrap", "setActionResume",
     "setActionResume2", "setShadow", "setTransform", "setOugis", "stopJump", "stopFall",
     "setFlipped",
@@ -99,7 +99,9 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "Lee": [_ninja("RockLee")],
     "Tsunade": [_kuchiyose("Slug")],
     "Deidara": [_kuchiyose("Centipede")],
-    "Pain": [("deferred", "Nagato")],
+    "PainChikusudo": [_kuchiyose("PainBanteng"), _kuchiyose("PainBadak"),
+                      _kuchiyose("PainKepiting"), _kuchiyose("PainKadal"),
+                      _kuchiyose("PainDevaPath"), _ninja("NarakaPath")],
     "ImmortalSasuke": [("deferred", "SasukeRinnegan")],
     "Kiba": [_kuchiyose("Akamaru")],
     "OugaYatsume": [_kuchiyose("OugaYatsumeDog")],
@@ -870,6 +872,8 @@ class Linter:
                     pass
                 elif key in ("setMon", "setDMon", "setTrap") and val:
                     self.lint_entity(hero, "Mon", val, available, report, a.name, key)
+                elif key == "setSpawn" and val:
+                    self.lint_spawn(hero, val, report, a.name)
                 elif key == "setBullet" and val:
                     self.lint_entity(hero, "Projectile", val, available, report, a.name, key)
                 elif key == "setTransform":
@@ -957,6 +961,24 @@ class Linter:
             report.add(hero, "mon-frame-missing", "error",
                        f"'{action}': {folder}/{name} frames not in sheets loaded for {hero}: {missing[:5]}")
 
+    def lint_spawn(self, hero, spec, report, action):
+        """`setSpawn <Unit>,<seconds>`: the named unit must exist and be resident (one-sheet summons
+        are preloaded by LoadLayer::perloadCharIMG; a missing preload = invisible spawn)."""
+        unit = spec.split(",")[0].strip()
+        if not unit:
+            report.add(hero, "spawn-missing", "error", f"'{action}': setSpawn without a unit name")
+            return
+        folder = next((f for f in UNIT_FOLDERS if self.loader.case.exists(f"Unit/{f}/{unit}/{unit}.xml")), None)
+        if folder is None:
+            report.add(hero, "spawn-missing", "error",
+                       f"'{action}': setSpawn '{unit}' but no Unit/{'{Ninja,Kuchiyose,Kugutsu,Guardian}'}/{unit}/{unit}.xml exists")
+            return
+        plist = f"Unit/{folder}/{unit}/{unit}.plist"
+        if self.loader.case.exists(plist) and plist not in self.loader.sheets_for(hero):
+            report.add(hero, "spawn-unloaded", "error",
+                       f"'{action}': setSpawn '{unit}' but {plist} is not preloaded for {hero} "
+                       f"(add a LoadLayer branch + PRELOAD_EXTRAS entry)")
+
     def lint_sound(self, hero, action, snd, report):
         rel = snd.replace("\\", "/").lstrip("/")
         if not rel.startswith("Audio/"):
@@ -1018,6 +1040,31 @@ class Linter:
             return (sh - h) / 2 + oy + bottom_gap
         return None
 
+    def _frame_size(self, sheets, name):
+        """sourceSize (w, h) of a frame, the way the engine draws it. None when unknown."""
+        if not name:
+            return None
+        for rel in sheets:
+            fd = self.loader.frames_of(rel).get(name) or self.loader.frames_of(rel).get(name + ".png")
+            if fd is None or "frame" not in fd:
+                continue
+            nums = lambda k: [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", str(fd.get(k, "")))]
+            rect = nums("frame")
+            if len(rect) < 4:
+                return None
+            sw, sh = (nums("sourceSize") + rect[2:4])[:2]
+            return sw, sh
+        return None
+
+    @staticmethod
+    def _is_backdrop(size, base) -> bool:
+        """A cinematic / arena panel drawn around the caster (e.g. PainRoninSamurai skill05's
+        515x370 ougi panels) is not the hero body: its first-frame foot says nothing about the
+        hero's pivot, so it must not be reported as a jump."""
+        if not size or not base:
+            return False
+        return size[0] > base[0] * 2.0 and size[1] > base[1] * 1.5
+
     def lint_pivot(self, hero, actions, sheets, report):
         """Skill frames drawn far above the Idle feet = lost pivot (the 'jumps to the top of the
         screen when casting' bug), and Walk frames drifting vertically from the Idle feet."""
@@ -1025,6 +1072,7 @@ class Linter:
             self._png_cache = {}
         idle = next((norm_frame(f) for f in actions[0].frames if f.strip()), None) if actions else None
         base = self._frame_foot(sheets, idle) if idle else None
+        base_size = self._frame_size(sheets, idle)
         if base is None:
             return
         if len(actions) > 1:
@@ -1037,6 +1085,8 @@ class Linter:
                     break
         for a in actions[7:]:
             first = next((norm_frame(f) for f in a.frames if f.strip()), None)
+            if self._is_backdrop(self._frame_size(sheets, first), base_size):
+                continue
             foot = self._frame_foot(sheets, first) if first else None
             if foot is not None and foot - base > PIVOT_TOLERANCE:
                 report.add(hero, "pivot-drift", "warning",

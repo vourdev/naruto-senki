@@ -469,6 +469,7 @@ public:
 
 	virtual Hero*		createClone(int cloneTime);
 	void				setClone(int cloneTime);
+	void				setSpawnHero(const string &spec);
 	void				setMon(const string &monName);
 	void				setMonPer(float dt);
 	void				setBullet(const string &bulletName);

@@ -1127,6 +1127,11 @@ FiniteTimeAction *CharacterBase::createAnimation(CCArray *ationArray, uint8_t fp
 					auto call = CallFunc::create(std::bind(&CharacterBase::setClone, this, cloneTime));
 					list.pushBack(call);
 				}
+				else if (key == "setSpawn")
+				{
+					auto call = CallFunc::create(std::bind(&CharacterBase::setSpawnHero, this, keyValue));
+					list.pushBack(call);
+				}
 				else if (key == "setMon")
 				{
 					auto call = CallFunc::create(std::bind(&CharacterBase::setMon, this, keyValue));
@@ -3382,6 +3387,63 @@ void CharacterBase::setClone(int cloneTime)
 void CharacterBase::removeClone(float dt)
 {
 	dead();
+}
+
+// `setSpawn <Unit>,<seconds>` — spawn a *named* unit (a Kuchiyose summon that is not the caster's
+// own clone template). 0 or missing seconds = stays until killed. Used by PainChikusudo skill05
+// (V7 pack spawned Nagato/NarakaPath/DevaPain the same way). The unit XML must be preloaded by
+// LoadLayer::perloadCharIMG for the caster.
+void CharacterBase::setSpawnHero(const string &spec)
+{
+	string name = spec;
+	int stayTime = 0;
+
+	auto comma = spec.find(',');
+	if (comma != string::npos)
+	{
+		name = spec.substr(0, comma);
+		stayTime = atoi(spec.substr(comma + 1).c_str());
+	}
+
+	while (!name.empty() && (name.front() == ' ' || name.front() == '\t'))
+		name.erase(name.begin());
+	while (!name.empty() && (name.back() == ' ' || name.back() == '\t'))
+		name.pop_back();
+
+	if (name.empty())
+		return;
+
+	Hero *spawn = Provider::create(name, Role::Clone, _group);
+	if (spawn == nullptr)
+	{
+		Diagnostics::logUnitError(getName().c_str(), format("setSpawn: unknown unit '%s'", name.c_str()).c_str());
+		return;
+	}
+
+	spawn->setMaster(this);
+	if (_master)
+		spawn->setSecMaster(_master);
+	spawn->_masterSkillSlot = _currentActionSlot ? _currentActionSlot : _masterSkillSlot;
+
+	spawn->setPosition(Vec2(getPositionX() + (_isFlipped ? -40 : 40), getPositionY() - 1));
+	spawn->setMaxHPValue(getMaxHP(), false);
+	spawn->setHPValue(getMaxHP(), false);
+	spawn->setNAttackValue(getNAttackValue());
+	spawn->setHPbar();
+	if (spawn->_hpBar)
+		spawn->_hpBar->getHPBAR()->setScaleX(spawn->getHpPercent());
+	spawn->setFlipX(_isFlipped);
+	spawn->_isFlipped = _isFlipped;
+	spawn->setSkillEffect("smk");
+	spawn->idle();
+	getGameLayer()->_CharacterArray.push_back(spawn);
+	getGameLayer()->addChild(spawn, -spawn->getPositionY());
+	spawn->doAI();
+
+	if (stayTime > 0)
+	{
+		spawn->scheduleOnce(schedule_selector(Hero::removeClone), stayTime);
+	}
 }
 
 void CharacterBase::removeAllClones()

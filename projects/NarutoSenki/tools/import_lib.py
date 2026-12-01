@@ -70,6 +70,7 @@ def legacy_to_engine_xml(text: str) -> str:
     text = re.sub(r"(?m)^[ \t]*//[^\n]*\n", "", text)
     text = re.sub(r'encoding="utf8"', 'encoding="utf-8"', text)
     for a, b in ((r"<animation>", "<unit>"), (r"</animation>", "</unit>"),
+                 (r'(<action\s+)neme="', r'\1name="'),  # mod packs misspell the attribute
                  (r'<action\s+value="', '<action name="'), (r"<date>", "<data>"), (r"</date>", "</data>"),
                  (r'<coldName\s+type="coldDown">', '<p type="cd">'), (r"</coldName>", "</p>"),
                  (r"<dateName\s+", "<p "), (r"</dateName>", "</p>"),

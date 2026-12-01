@@ -4,616 +4,824 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>Nagato_Idle_01</key>
+		<key>Nagato_Hurt_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2008,1273},{38,83}}</string>
+			<string>{{443,831},{39,82}}</string>
 			<key>offset</key>
-			<string>{-2,-1.5}</string>
+			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{4,2},{38,83}}</string>
+			<string>{{-1,-1},{39,82}}</string>
 			<key>sourceSize</key>
-			<string>{51,84}</string>
+			<string>{37,80}</string>
+		</dict>
+		<key>Nagato_Idle_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1379,1139},{38,83}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{38,83}}</string>
+			<key>sourceSize</key>
+			<string>{36,81}</string>
 		</dict>
 		<key>Nagato_Idle_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{611,1030},{35,84}}</string>
+			<string>{{1501,508},{38,83}}</string>
 			<key>offset</key>
-			<string>{0.5,-1}</string>
+			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{8,1},{35,84}}</string>
+			<string>{{-1,-1},{38,83}}</string>
 			<key>sourceSize</key>
-			<string>{51,84}</string>
+			<string>{36,81}</string>
 		</dict>
-		<key>Nagato_Idle_05</key>
+		<key>Nagato_Jigokudo_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1206,925},{40,84}}</string>
+			<string>{{1814,1781},{231,249}}</string>
 			<key>offset</key>
-			<string>{-1,-1}</string>
+			<string>{-36,-27.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{4,1},{40,84}}</string>
+			<string>{{24,41},{231,249}}</string>
 			<key>sourceSize</key>
-			<string>{51,84}</string>
+			<string>{350,276}</string>
 		</dict>
-		<key>Nagato_Idle_11</key>
+		<key>Nagato_Jigokudo_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2008,1358},{37,81}}</string>
+			<string>{{1814,1524},{231,255}}</string>
 			<key>offset</key>
-			<string>{-5.5,-2.5}</string>
+			<string>{-36,-22.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,4},{37,81}}</string>
+			<string>{{24,33},{231,255}}</string>
 			<key>sourceSize</key>
-			<string>{51,84}</string>
+			<string>{350,276}</string>
+		</dict>
+		<key>Nagato_KnockDown_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{521,1469},{78,45}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{78,45}}</string>
+			<key>sourceSize</key>
+			<string>{76,43}</string>
+		</dict>
+		<key>Nagato_KnockDown_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{437,1469},{82,43}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{82,43}}</string>
+			<key>sourceSize</key>
+			<string>{80,41}</string>
 		</dict>
 		<key>Nagato_KnockDown_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,2020},{80,25}}</string>
+			<string>{{1884,1204},{82,25}}</string>
 			<key>offset</key>
-			<string>{-1.5,-12}</string>
+			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,23},{80,25}}</string>
+			<string>{{-1,-1},{82,25}}</string>
 			<key>sourceSize</key>
-			<string>{81,47}</string>
+			<string>{80,23}</string>
 		</dict>
-		<key>Nagato_KnockDown_05</key>
+		<key>Nagato_KnockDown_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1206,1011},{43,50}}</string>
+			<string>{{601,1469},{46,46}}</string>
 			<key>offset</key>
-			<string>{-1.5,-2.5}</string>
+			<string>{-10,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,4},{43,50}}</string>
+			<string>{{-1,-1},{46,46}}</string>
 			<key>sourceSize</key>
-			<string>{44,53}</string>
+			<string>{64,44}</string>
 		</dict>
-		<key>Nagato_KnockDown_06</key>
+		<key>Nagato_NAttack_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{680,1621},{44,54}}</string>
+			<string>{{1884,1097},{152,105}}</string>
 			<key>offset</key>
-			<string>{1,0.5}</string>
+			<string>{-3,-15.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{1,-1},{44,54}}</string>
+			<string>{{4,18},{152,105}}</string>
 			<key>sourceSize</key>
-			<string>{44,53}</string>
+			<string>{167,110}</string>
 		</dict>
-		<key>Nagato_NAttack_01</key>
+		<key>Nagato_NAttack_15</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1206,594},{45,82}}</string>
+			<string>{{1424,846},{72,76}}</string>
 			<key>offset</key>
-			<string>{-11,-0.5}</string>
+			<string>{0,-20}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{26,0},{45,82}}</string>
+			<string>{{48,37},{72,76}}</string>
 			<key>sourceSize</key>
-			<string>{119,81}</string>
+			<string>{167,110}</string>
 		</dict>
-		<key>Nagato_NAttack_02</key>
+		<key>Nagato_NAttack_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1081,1482},{95,79}}</string>
+			<string>{{1424,760},{73,84}}</string>
 			<key>offset</key>
-			<string>{23,-2}</string>
+			<string>{-0.5,-17}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{35,3},{95,79}}</string>
+			<string>{{46,30},{73,84}}</string>
 			<key>sourceSize</key>
-			<string>{119,81}</string>
+			<string>{167,110}</string>
 		</dict>
-		<key>Nagato_NAttack_12</key>
+		<key>Nagato_Skill01_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{536,792},{97,74}}</string>
+			<string>{{1834,1388},{204,128}}</string>
 			<key>offset</key>
-			<string>{28,-4.5}</string>
+			<string>{5.5,-72.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{39,8},{97,74}}</string>
+			<string>{{130,117},{204,128}}</string>
 			<key>sourceSize</key>
-			<string>{119,81}</string>
+			<string>{454,217}</string>
 		</dict>
-		<key>Nagato_NAttack_13</key>
+		<key>Nagato_Skill01_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{536,868},{97,74}}</string>
+			<string>{{924,1880},{403,163}}</string>
 			<key>offset</key>
-			<string>{26,-4.5}</string>
+			<string>{44,-55}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{37,8},{97,74}}</string>
+			<string>{{70,82},{403,163}}</string>
 			<key>sourceSize</key>
-			<string>{119,81}</string>
+			<string>{454,217}</string>
 		</dict>
-		<key>Nagato_PandaPath_Move_01</key>
+		<key>Nagato_Skill01_26</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1081,1117},{119,183}}</string>
+			<string>{{948,1564},{402,314}}</string>
 			<key>offset</key>
-			<string>{-5,49}</string>
+			<string>{80,-57}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{117,49},{119,183}}</string>
+			<string>{{79,56},{402,314}}</string>
 			<key>sourceSize</key>
-			<string>{363,379}</string>
+			<string>{400,312}</string>
 		</dict>
-		<key>Nagato_PandaPath_Move_02</key>
+		<key>Nagato_Skill02_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1081,1302},{119,178}}</string>
+			<string>{{1834,1238},{187,148}}</string>
 			<key>offset</key>
-			<string>{-6,9.5}</string>
+			<string>{1.5,-122.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{116,91},{119,178}}</string>
+			<string>{{183,228},{187,148}}</string>
 			<key>sourceSize</key>
-			<string>{363,379}</string>
+			<string>{550,359}</string>
+		</dict>
+		<key>Nagato_Skill02_10</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1063,338},{436,318}}</string>
+			<key>offset</key>
+			<string>{2,-151.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{59,172},{436,318}}</string>
+			<key>sourceSize</key>
+			<string>{550,359}</string>
+		</dict>
+		<key>Nagato_Skill02_11</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1352,1809},{460,236}}</string>
+			<key>offset</key>
+			<string>{15,-107.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{60,169},{460,236}}</string>
+			<key>sourceSize</key>
+			<string>{550,359}</string>
+		</dict>
+		<key>Nagato_Skill02_12</key>
+		<dict>
+			<key>frame</key>
+			<string>{{456,1785},{466,253}}</string>
+			<key>offset</key>
+			<string>{21,-108}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{63,161},{466,253}}</string>
+			<key>sourceSize</key>
+			<string>{550,359}</string>
+		</dict>
+		<key>Nagato_Skill02_13</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1247},{434,272}}</string>
+			<key>offset</key>
+			<string>{9,-116.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{67,160},{434,272}}</string>
+			<key>sourceSize</key>
+			<string>{550,359}</string>
 		</dict>
 		<key>Nagato_Skill02_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1597,1929},{450,96}}</string>
+			<string>{{561,367},{500,279}}</string>
 			<key>offset</key>
-			<string>{124,-63}</string>
+			<string>{-11,-119}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{190,90},{450,96}}</string>
+			<string>{{14,159},{500,279}}</string>
 			<key>sourceSize</key>
-			<string>{581,150}</string>
+			<string>{550,359}</string>
 		</dict>
-		<key>Nagato_Skill02_23</key>
+		<key>Nagato_Skill02_15</key>
 		<dict>
 			<key>frame</key>
-			<string>{{536,710},{107,80}}</string>
+			<string>{{491,648},{496,265}}</string>
 			<key>offset</key>
-			<string>{4.5,-44}</string>
+			<string>{-10,-121}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{40,56},{107,80}}</string>
+			<string>{{17,168},{496,265}}</string>
 			<key>sourceSize</key>
-			<string>{179,104}</string>
+			<string>{550,359}</string>
 		</dict>
-		<key>Nagato_Skill02_24</key>
+		<key>Nagato_Skill02_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{536,625},{110,83}}</string>
+			<string>{{1,371},{488,279}}</string>
 			<key>offset</key>
-			<string>{4,-45.5}</string>
+			<string>{-3,-115}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{38,56},{110,83}}</string>
+			<string>{{28,155},{488,279}}</string>
 			<key>sourceSize</key>
-			<string>{179,104}</string>
+			<string>{550,359}</string>
 		</dict>
-		<key>Nagato_Skill02_26</key>
+		<key>Nagato_Skill02_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{728,1945},{181,90}}</string>
+			<string>{{1547,324},{474,315}}</string>
 			<key>offset</key>
-			<string>{6.5,-49}</string>
+			<string>{-4,-107}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{6,56},{181,90}}</string>
+			<string>{{34,129},{474,315}}</string>
 			<key>sourceSize</key>
-			<string>{179,104}</string>
+			<string>{550,359}</string>
 		</dict>
-		<key>Nagato_Skill02_29</key>
+		<key>Nagato_Skill02_18</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1831,218},{215,178}}</string>
+			<string>{{1501,641},{444,311}}</string>
 			<key>offset</key>
-			<string>{23.5,-80}</string>
+			<string>{-7,-105}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{27,82},{215,178}}</string>
+			<string>{{46,129},{444,311}}</string>
 			<key>sourceSize</key>
-			<string>{222,182}</string>
+			<string>{550,359}</string>
 		</dict>
-		<key>Nagato_Skill02_36</key>
+		<key>Nagato_Skill03_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1785,1472},{230,78}}</string>
+			<string>{{491,571},{67,74}}</string>
 			<key>offset</key>
-			<string>{52,-68.5}</string>
+			<string>{-2,-47}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{124,133},{230,78}}</string>
+			<string>{{124,93},{67,74}}</string>
 			<key>sourceSize</key>
-			<string>{373,207}</string>
+			<string>{320,166}</string>
 		</dict>
-		<key>Nagato_Skill02_45</key>
+		<key>Nagato_Skill03_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1831,398},{205,178}}</string>
+			<string>{{1947,875},{86,75}}</string>
 			<key>offset</key>
-			<string>{28.5,-80}</string>
+			<string>{-1.5,-47.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{32,82},{205,178}}</string>
+			<string>{{116,93},{86,75}}</string>
 			<key>sourceSize</key>
-			<string>{212,182}</string>
+			<string>{320,166}</string>
 		</dict>
-		<key>Nagato_Skill02_46</key>
+		<key>Nagato_Skill03_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1828,755},{208,159}}</string>
+			<string>{{491,481},{59,88}}</string>
 			<key>offset</key>
-			<string>{36,-66.5}</string>
+			<string>{-2,-41}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{38,78},{208,159}}</string>
+			<string>{{128,80},{59,88}}</string>
 			<key>sourceSize</key>
-			<string>{212,182}</string>
+			<string>{320,166}</string>
 		</dict>
-		<key>Nagato_Skill03_02</key>
+		<key>Nagato_Skill03_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{530,1621},{76,58}}</string>
+			<string>{{1501,338},{44,83}}</string>
 			<key>offset</key>
-			<string>{-9.5,-63.5}</string>
+			<string>{-10.5,-41.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{50,126},{76,58}}</string>
+			<string>{{128,83},{44,83}}</string>
 			<key>sourceSize</key>
-			<string>{196,183}</string>
+			<string>{320,166}</string>
 		</dict>
-		<key>Nagato_Skill03_09</key>
+		<key>Nagato_Skill04_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{911,1945},{152,101}}</string>
+			<string>{{443,747},{46,82}}</string>
 			<key>offset</key>
-			<string>{26.5,-52}</string>
+			<string>{-4,-106}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{48,93},{152,101}}</string>
+			<string>{{218,209},{46,82}}</string>
 			<key>sourceSize</key>
-			<string>{196,183}</string>
+			<string>{489,288}</string>
 		</dict>
-		<key>Nagato_Skill03_14</key>
+		<key>Nagato_Skill04_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{536,1030},{73,84}}</string>
+			<string>{{1,1810},{415,237}}</string>
 			<key>offset</key>
-			<string>{-14,-50.5}</string>
+			<string>{-2.5,-65.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{48,100},{73,84}}</string>
+			<string>{{34,91},{415,237}}</string>
 			<key>sourceSize</key>
-			<string>{196,183}</string>
+			<string>{489,288}</string>
 		</dict>
-		<key>Nagato_Skill03_17</key>
+		<key>Nagato_Skill04_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1828,916},{197,149}}</string>
+			<string>{{1379,1238},{453,284}}</string>
 			<key>offset</key>
-			<string>{30,-18}</string>
+			<string>{-0.5,-89}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{30,35},{197,149}}</string>
+			<string>{{18,91},{453,284}}</string>
 			<key>sourceSize</key>
-			<string>{196,183}</string>
+			<string>{489,288}</string>
 		</dict>
-		<key>Nagato_Skill03_22</key>
+		<key>Nagato_Skill04_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{536,944},{77,84}}</string>
+			<string>{{1,1524},{453,284}}</string>
 			<key>offset</key>
-			<string>{5,0}</string>
+			<string>{-0.5,-89}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{4,-1},{77,84}}</string>
+			<string>{{18,91},{453,284}}</string>
 			<key>sourceSize</key>
-			<string>{75,82}</string>
-		</dict>
-		<key>Nagato_Skill03_25</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1828,578},{190,175}}</string>
-			<key>offset</key>
-			<string>{3.5,-58}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{54,86},{190,175}}</string>
-			<key>sourceSize</key>
-			<string>{290,231}</string>
-		</dict>
-		<key>Nagato_Skill03_26</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1785,1273},{221,197}}</string>
-			<key>offset</key>
-			<string>{4,-57}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{38,74},{221,197}}</string>
-			<key>sourceSize</key>
-			<string>{290,231}</string>
-		</dict>
-		<key>Nagato_Skill03_40</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1785,1076},{246,195}}</string>
-			<key>offset</key>
-			<string>{-4.5,-34}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{18,52},{246,195}}</string>
-			<key>sourceSize</key>
-			<string>{290,231}</string>
+			<string>{489,288}</string>
 		</dict>
 		<key>Nagato_Skill04_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1831,1},{184,215}}</string>
+			<string>{{1424,954},{458,282}}</string>
 			<key>offset</key>
-			<string>{6.5,-64.5}</string>
+			<string>{2,-90}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{134,128},{184,215}}</string>
+			<string>{{18,93},{458,282}}</string>
 			<key>sourceSize</key>
-			<string>{440,342}</string>
+			<string>{489,288}</string>
 		</dict>
-		<key>Nagato_Skill04_11</key>
+		<key>Nagato_Skill04_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{728,1621},{342,322}}</string>
+			<string>{{913,960},{464,278}}</string>
 			<key>offset</key>
-			<string>{0.5,-67}</string>
+			<string>{5,-92}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{50,77},{342,322}}</string>
+			<string>{{18,97},{464,278}}</string>
 			<key>sourceSize</key>
-			<string>{440,342}</string>
+			<string>{489,288}</string>
 		</dict>
-		<key>Nagato_Skill04_35</key>
+		<key>Nagato_Skill04_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1685},{725,333}}</string>
+			<string>{{443,915},{468,277}}</string>
 			<key>offset</key>
-			<string>{177,-83.5}</string>
+			<string>{7,-92.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{192,104},{725,333}}</string>
+			<string>{{18,98},{468,277}}</string>
 			<key>sourceSize</key>
-			<string>{754,374}</string>
+			<string>{489,288}</string>
+		</dict>
+		<key>Nagato_Skill04_08</key>
+		<dict>
+			<key>frame</key>
+			<string>{{440,1194},{470,273}}</string>
+			<key>offset</key>
+			<string>{8,-93.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{18,101},{470,273}}</string>
+			<key>sourceSize</key>
+			<string>{489,288}</string>
+		</dict>
+		<key>Nagato_Skill04_12</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1379,960},{41,92}}</string>
+			<key>offset</key>
+			<string>{-0.5,-100}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{224,198},{41,92}}</string>
+			<key>sourceSize</key>
+			<string>{489,288}</string>
 		</dict>
 		<key>Nagato_Skill05_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1206,760},{44,81}}</string>
+			<string>{{1501,423},{44,83}}</string>
 			<key>offset</key>
-			<string>{-1,-0.5}</string>
+			<string>{-2,-147}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{3,0},{44,81}}</string>
+			<string>{{256,293},{44,83}}</string>
 			<key>sourceSize</key>
-			<string>{52,80}</string>
+			<string>{560,375}</string>
 		</dict>
 		<key>Nagato_Skill05_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1206,843},{44,80}}</string>
+			<string>{{1379,1054},{40,83}}</string>
 			<key>offset</key>
-			<string>{-2,-1}</string>
+			<string>{-3,-147}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,1},{44,80}}</string>
+			<string>{{257,293},{40,83}}</string>
 			<key>sourceSize</key>
-			<string>{52,80}</string>
+			<string>{560,375}</string>
 		</dict>
 		<key>Nagato_Skill05_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1206,678},{46,80}}</string>
+			<string>{{1424,658},{70,100}}</string>
 			<key>offset</key>
-			<string>{-3,-1}</string>
+			<string>{-18,-155.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,1},{46,80}}</string>
+			<string>{{227,293},{70,100}}</string>
 			<key>sourceSize</key>
-			<string>{52,80}</string>
+			<string>{560,375}</string>
 		</dict>
-		<key>Nagato_Skill05_13</key>
+		<key>Nagato_Skill05_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,625},{533,542}}</string>
+			<string>{{1947,771},{97,102}}</string>
 			<key>offset</key>
-			<string>{230.5,-112}</string>
+			<string>{-12.5,-156.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{286,151},{533,542}}</string>
+			<string>{{219,293},{97,102}}</string>
 			<key>sourceSize</key>
-			<string>{643,620}</string>
+			<string>{560,375}</string>
 		</dict>
-		<key>Nagato_Skill05_14</key>
+		<key>Nagato_Skill05_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1},{645,622}}</string>
+			<string>{{443,652},{45,93}}</string>
 			<key>offset</key>
-			<string>{282.5,-77}</string>
+			<string>{-0.5,-142}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{282,76},{645,622}}</string>
+			<string>{{257,283},{45,93}}</string>
 			<key>sourceSize</key>
-			<string>{643,620}</string>
+			<string>{560,375}</string>
+		</dict>
+		<key>Nagato_Skill05_09</key>
+		<dict>
+			<key>frame</key>
+			<string>{{491,371},{56,108}}</string>
+			<key>offset</key>
+			<string>{5,-134.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{257,268},{56,108}}</string>
+			<key>sourceSize</key>
+			<string>{560,375}</string>
+		</dict>
+		<key>Nagato_Skill05_10</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1947,641},{95,128}}</string>
+			<key>offset</key>
+			<string>{23.5,-124.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{256,248},{95,128}}</string>
+			<key>sourceSize</key>
+			<string>{560,375}</string>
+		</dict>
+		<key>Nagato_Skill05_11</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1884,954},{140,141}}</string>
+			<key>offset</key>
+			<string>{46,-118}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{256,235},{140,141}}</string>
+			<key>sourceSize</key>
+			<string>{560,375}</string>
 		</dict>
 		<key>Nagato_Skill05_15</key>
 		<dict>
 			<key>frame</key>
-			<string>{{648,1},{605,591}}</string>
+			<string>{{989,658},{433,300}}</string>
 			<key>offset</key>
-			<string>{274.5,-92.5}</string>
+			<string>{185.5,-76.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{294,107},{605,591}}</string>
+			<string>{{249,114},{433,300}}</string>
 			<key>sourceSize</key>
-			<string>{643,620}</string>
+			<string>{560,375}</string>
 		</dict>
 		<key>Nagato_Skill05_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1255,1},{574,552}}</string>
+			<string>{{1547,1},{483,321}}</string>
 			<key>offset</key>
-			<string>{259,-110}</string>
+			<string>{164.5,-66}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{294,144},{574,552}}</string>
+			<string>{{203,93},{483,321}}</string>
 			<key>sourceSize</key>
-			<string>{643,620}</string>
+			<string>{560,375}</string>
 		</dict>
 		<key>Nagato_Skill05_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1169},{527,514}}</string>
+			<string>{{1,951},{437,294}}</string>
 			<key>offset</key>
-			<string>{239.5,-116}</string>
+			<string>{188.5,-78.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{298,169},{527,514}}</string>
+			<string>{{250,119},{437,294}}</string>
 			<key>sourceSize</key>
-			<string>{643,620}</string>
+			<string>{560,375}</string>
 		</dict>
-		<key>Nagato_Skill05_29</key>
+		<key>Nagato_Skill05_18</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1597,1570},{430,357}}</string>
+			<string>{{1,652},{440,297}}</string>
 			<key>offset</key>
-			<string>{194,-6.5}</string>
+			<string>{187,-75}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{220,12},{430,357}}</string>
+			<string>{{247,114},{440,297}}</string>
 			<key>sourceSize</key>
-			<string>{482,368}</string>
+			<string>{560,375}</string>
 		</dict>
-		<key>Nagato_Skill05_33</key>
+		<key>Nagato_Skill05_22</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1081,1570},{514,473}}</string>
+			<string>{{561,1},{484,364}}</string>
 			<key>offset</key>
-			<string>{237,-28}</string>
+			<string>{172,-100.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{270,55},{514,473}}</string>
+			<string>{{210,106},{484,364}}</string>
 			<key>sourceSize</key>
-			<string>{581,527}</string>
+			<string>{560,375}</string>
 		</dict>
-		<key>Nagato_Skill05_35</key>
+		<key>Nagato_Skill05_23</key>
 		<dict>
 			<key>frame</key>
-			<string>{{536,1117},{543,502}}</string>
+			<string>{{1047,1},{498,335}}</string>
 			<key>offset</key>
-			<string>{251.5,-15.5}</string>
+			<string>{132,-115}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{270,28},{543,502}}</string>
+			<string>{{163,135},{498,335}}</string>
 			<key>sourceSize</key>
-			<string>{581,527}</string>
+			<string>{560,375}</string>
 		</dict>
-		<key>Nagato_Skill05_36</key>
+		<key>Nagato_Skill05_24</key>
 		<dict>
 			<key>frame</key>
-			<string>{{648,594},{556,521}}</string>
+			<string>{{456,1524},{490,259}}</string>
 			<key>offset</key>
-			<string>{258,-14}</string>
+			<string>{169,-61}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{270,17},{556,521}}</string>
+			<string>{{204,119},{490,259}}</string>
 			<key>sourceSize</key>
-			<string>{581,527}</string>
+			<string>{560,375}</string>
 		</dict>
-		<key>Nagato_Skill05_37</key>
+		<key>Nagato_Skill05_25</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1255,555},{571,519}}</string>
+			<string>{{1,1},{558,368}}</string>
 			<key>offset</key>
-			<string>{261.5,-5}</string>
+			<string>{131,-89.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{266,9},{571,519}}</string>
+			<string>{{132,93},{558,368}}</string>
 			<key>sourceSize</key>
-			<string>{581,527}</string>
+			<string>{560,375}</string>
 		</dict>
-		<key>Nagato_Skill05_38</key>
+		<key>Nagato_Skill05_26</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1206,1076},{577,492}}</string>
+			<string>{{1352,1524},{444,283}}</string>
 			<key>offset</key>
-			<string>{266.5,-18.5}</string>
+			<string>{186,-47}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{268,36},{577,492}}</string>
+			<string>{{244,93},{444,283}}</string>
 			<key>sourceSize</key>
-			<string>{581,527}</string>
+			<string>{560,375}</string>
 		</dict>
-		<key>Nagato_Walk_05</key>
+		<key>Nagato_Skill05_31</key>
 		<dict>
 			<key>frame</key>
-			<string>{{608,1621},{70,62}}</string>
+			<string>{{948,1240},{394,322}}</string>
 			<key>offset</key>
-			<string>{-0.5,-1}</string>
+			<string>{156,-66.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,1},{70,62}}</string>
+			<string>{{239,93},{394,322}}</string>
 			<key>sourceSize</key>
-			<string>{69,62}</string>
+			<string>{560,375}</string>
+		</dict>
+		<key>Nagato_Skill10_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>sourceSize</key>
+			<string>{39,78}</string>
+		</dict>
+		<key>Nagato_Skill10_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>sourceSize</key>
+			<string>{77,78}</string>
+		</dict>
+		<key>Nagato_Skill10_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>sourceSize</key>
+			<string>{39,78}</string>
+		</dict>
+		<key>Nagato_Skill10_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>sourceSize</key>
+			<string>{91,78}</string>
+		</dict>
+		<key>Nagato_Skill10_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>sourceSize</key>
+			<string>{91,78}</string>
+		</dict>
+		<key>Nagato_Skill10_06</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>sourceSize</key>
+			<string>{79,78}</string>
+		</dict>
+		<key>Nagato_Skill10_07</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>sourceSize</key>
+			<string>{39,78}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -623,7 +831,7 @@
 		<key>realTextureFileName</key>
 		<string>Nagato.png</string>
 		<key>size</key>
-		<string>{2048,2048}</string>
+		<string>{2047,2048}</string>
 		<key>textureFileName</key>
 		<string>Nagato.png</string>
 	</dict>
