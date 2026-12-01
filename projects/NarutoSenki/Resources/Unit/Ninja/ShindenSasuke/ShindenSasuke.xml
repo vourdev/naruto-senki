@@ -410,15 +410,9 @@
 			<e type="setSkillEffect">Kujiyose</e>
 			<e type="setSkillEffect">smk2</e>
 			<e type="setSound">Audio/Effect/susano1.ogg</e>
-			<f>ShindenSusanoo_Transform_01</f>
-			<f>ShindenSusanoo_Transform_02</f>
-			<f>ShindenSusanoo_Transform_03</f>
-			<f>ShindenSusanoo_Transform_04</f>
-			<f>ShindenSusanoo_Transform_05</f>
-			<f>ShindenSusanoo_Transform_06</f>
-			<e type="setDelay">10</e>
 			<e type="setBuff">18</e>
 			<f>ShindenSusanoo_Idle_01</f>
+			<e type="setDelay">10</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
