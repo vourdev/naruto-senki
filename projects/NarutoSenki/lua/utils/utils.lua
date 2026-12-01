@@ -113,6 +113,20 @@ function tools.registerCustomHeroUISprites()
             end
         end
     end
+    -- stock heroes whose kit was replaced by a pack (mirror of Cocos2dxHelper.hpp
+    -- registerCustomHeroUISprites): loose UI art overrides their atlas frames, e.g. the V7
+    -- Select/Pain_font.png plate over the one in Select.plist
+    for _, h in ipairs({'Kiba', 'Hinata', 'Nagato', 'Pain'}) do
+        for _, fs in ipairs({{'Select/', '_select.png'}, {'Select/', '_half.png'}, {'Select/', '_font.png'},
+                             {'UI/', '_avatar.png'}, {'Ougis/', '_CutIn.png'}, {'Record/', '_full.png'},
+                             {'Result/', '_small.png'}, {'Report/', '_rp.png'}, {'Report/', '_rpf.png'}}) do
+            local frame = h .. fs[2]
+            local p = fs[1] .. frame
+            if tools.fileExists(p) then
+                tools.addSingleSprite(p, frame)
+            end
+        end
+    end
     tools.addSingleSprite('Report/Dummy_rp.png', 'Dummy_rp.png')
     tools.addSingleSprite('Select/unknown_half.png', 'unknown_half.png')
     tools.addSingleSprite('Select/left_arrow.png', 'left_arrow.png')
