@@ -1597,7 +1597,7 @@
 	<path src="ShindenSasuke">Audio\ShindenSasuke\SFX_Skill05_01.ogg</path>
 	<path src="ShindenSasuke">Audio\ShindenSasuke\BOOM.ogg</path>
 	<path src="NarutoKuramaLink">Audio\NarutoKuramaLink\hurt.ogg</path>
-	<path src="NarutoKuramaLink">Audio\NarutoKuramaLink\DEAD.ogg</path>
+	<path src="NarutoKuramaLink">Audio\NarutoKuramaLink\dead.ogg</path>
 	<path src="NarutoKuramaLink">Audio\NarutoKuramaLink\na.ogg</path>
 	<path src="NarutoKuramaLink">Audio\NarutoKuramaLink\kurama_combo.ogg</path>
 	<path src="NarutoKuramaLink">Audio\NarutoKuramaLink\skill1.ogg</path>
@@ -2598,7 +2598,6 @@
 	<path src="Ougis">Audio\Ougis\PainNingendo_ougis.ogg</path>
 	<path src="NarutoKuramaLink">Audio\NarutoKuramaLink\JAMUR.ogg</path>
 	<path src="NarutoKuramaLink">Audio\NarutoKuramaLink\CHARGE.ogg</path>
-	<path src="NarutoKuramaLink">Audio\NarutoKuramaLink\DEAD.ogg</path>
 	<path src="NarutoKuramaLink">Audio\NarutoKuramaLink\ATTACK1.ogg</path>
 	<path src="NarutoKuramaLink">Audio\NarutoKuramaLink\N3.ogg</path>
 	<path src="NarutoKuramaLink">Audio\NarutoKuramaLink\ATTACK2.ogg</path>
