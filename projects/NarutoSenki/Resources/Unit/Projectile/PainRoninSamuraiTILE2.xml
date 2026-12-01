@@ -59,7 +59,7 @@
 			<e type="setMove">-46</e>
 			<f>PainRoninSamurai_blank</f>
 			<e type="setMove">-33</e>
-			<e type="setBullet">PainRoninSamuraiTILEBG2</e>
+			<e type="setMon">PainRoninSamuraiTILEBG2</e>
 			<f>PainRoninSamurai_blank</f>
 			<e type="setMove">-18</e>
 			<f>PainRoninSamurai_blank</f>

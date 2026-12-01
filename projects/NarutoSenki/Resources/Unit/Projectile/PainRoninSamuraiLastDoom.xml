@@ -84,7 +84,7 @@
 			<e type="setMove">-8</e>
 			<f>PainRoninSamurai_Skill_5_Ultimate_End2_06</f>
 			<e type="setMove">-8</e>
-			<e type="setBullet">PainRoninSamuraiBEFORETILE</e>
+			<e type="setMon">PainRoninSamuraiBEFORETILE</e>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>

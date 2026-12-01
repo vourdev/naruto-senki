@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -7,6 +7,8 @@
 			<p type="attackRangeX">49</p>
 			<p type="attackRangeY">47</p>
 			<p type="cd">0</p>
+			<p type="behaviour">ScreenBackdrop</p>
+			<p type="backdropInset">24,31,1,1</p>
 		</data>
 		<frame>
 			<f>PainRoninSamurai_blank</f>
@@ -41,94 +43,52 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">100</p>
+			<p type="attackValue">0</p>
 			<p type="attackRangeX">52</p>
 			<p type="attackRangeY">50</p>
 			<p type="cd">100</p>
 		</data>
 		<frame>
-			<e type="setCommand">reTransport</e>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Tile_BG_02</f>
-			<e type="setMove">-10</e>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>
