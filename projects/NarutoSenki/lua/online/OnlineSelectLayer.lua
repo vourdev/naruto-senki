@@ -352,7 +352,7 @@ function OnlineSelectLayer:onAutoComClick()
     end
     local pool = {}
     for _, name in ipairs(ns.CharactersLayout) do
-        if name ~= SelectButton.Char_None and not used[name] then
+        if name ~= SelectButton.Char_None and name ~= SelectButton.Char_None2 and not used[name] then
             pool[#pool + 1] = name
         end
     end

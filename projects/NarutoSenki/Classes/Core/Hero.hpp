@@ -443,6 +443,12 @@ public:
 			_isHealing = false;
 			_isRestoreScheduled = false;
 			_aiHealState = AIHealState::Normal;
+			unschedule(schedule_selector(CharacterBase::disableGear1));
+			if (_isGear00SpeedUp)
+			{
+				_isGear00SpeedUp = false;
+				setWalkSpeed(getWalkSpeed() > 96 ? getWalkSpeed() - 96 : _originSpeed);
+			}
 			CCNotificationCenter::sharedNotificationCenter()->addObserver(this, callfuncO_selector(CharacterBase::acceptAttack), "acceptAttack", nullptr);
 			setOpacity(255);
 			setHPValue(getMaxHP(), false);

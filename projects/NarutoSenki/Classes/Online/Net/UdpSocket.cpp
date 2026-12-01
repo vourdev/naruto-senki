@@ -2,6 +2,7 @@
 
 #include "Online/Core/Log.h"
 
+#include <algorithm>
 #include <arpa/inet.h>
 #include <cerrno>
 #include <cstring>
@@ -137,13 +138,13 @@ std::vector<IfaceInfo> UdpSocket::interfaces()
 	const int fd = ::socket(AF_INET, SOCK_DGRAM, 0);
 	if (fd < 0)
 		return out;
-	ifreq reqs[16];
+	std::vector<ifreq> reqs(64);
 	ifconf conf{};
-	conf.ifc_len = sizeof(reqs);
-	conf.ifc_req = reqs;
+	conf.ifc_len = int(reqs.size() * sizeof(ifreq));
+	conf.ifc_req = reqs.data();
 	if (ioctl(fd, SIOCGIFCONF, &conf) == 0)
 	{
-		const int count = conf.ifc_len / int(sizeof(ifreq));
+		const int count = std::min(int(reqs.size()), conf.ifc_len / int(sizeof(ifreq)));
 		for (int i = 0; i < count; ++i)
 		{
 			ifreq req = reqs[i];

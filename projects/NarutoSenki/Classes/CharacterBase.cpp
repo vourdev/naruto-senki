@@ -95,6 +95,7 @@ CharacterBase::CharacterBase()
 	_isCanGear00 = false;
 	_isCanGear03 = false;
 	_isCanGear06 = false;
+	_isGear00SpeedUp = false;
 
 	enemyCombatPoint = 0;
 	// totalCombatPoint = 0;
@@ -1936,6 +1937,11 @@ bool CharacterBase::removeGear(GearType type, bool refundGold)
 		break;
 	case GearType::Gear07:
 		gearRecoverValue = (gearRecoverValue >= 3000 ? gearRecoverValue - 3000 : 0);
+		if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer() && getGameLayer()->getHudLayer()->item1Button)
+		{
+			getGameLayer()->getHudLayer()->item1Button->setCD(5000);
+			getGameLayer()->getHudLayer()->item1Button->_isColdChanged = true;
+		}
 		break;
 	case GearType::Gear08:
 		if (getMaxHP() > 6000)
@@ -1990,9 +1996,10 @@ void CharacterBase::useGear(GearType type)
 			_state == State::WALK ||
 			_state == State::IDLE)
 		{
-			if (getWalkSpeed() == 224)
+			if (!_isGear00SpeedUp)
 			{
-				setWalkSpeed(320);
+				_isGear00SpeedUp = true;
+				setWalkSpeed(getWalkSpeed() + 96);
 
 				_isCanGear00 = noCooldown;
 
@@ -2098,9 +2105,10 @@ void CharacterBase::disableGear1(float dt)
 	else
 	{
 		unschedule(schedule_selector(CharacterBase::disableGear1));
-		if (getWalkSpeed() == 320)
+		if (_isGear00SpeedUp)
 		{
-			setWalkSpeed(224);
+			_isGear00SpeedUp = false;
+			setWalkSpeed(getWalkSpeed() > 96 ? getWalkSpeed() - 96 : _originSpeed);
 		}
 		removeActiveBuff("gear00");
 	}
@@ -4144,6 +4152,8 @@ void CharacterBase::setTransform()
 {
 	CCNotificationCenter::sharedNotificationCenter()->removeObserver(this, "acceptAttack");
 	unschedule(schedule_selector(CharacterBase::dehealBuff));
+	unschedule(schedule_selector(CharacterBase::disableGear1));
+	_isGear00SpeedUp = false;
 	clearActiveBuffs();
 
 	if (getName() == HeroEnum::Lee ||
@@ -4224,8 +4234,8 @@ void CharacterBase::setTransform()
 
 float CharacterBase::getHpPercent()
 {
-	float percent = 1.0f * getHP() / getMaxHP();
-	return percent;
+	const uint32_t maxHp = getMaxHP();
+	return maxHp > 0 ? (1.0f * getHP() / maxHp) : 0.0f;
 }
 
 void CharacterBase::attack(ABType type)
@@ -5376,7 +5386,7 @@ CharacterBase::findEnemyBy(const vector<T *> &list, int searchRange, bool master
 		}
 
 		if ((_state == State::OATTACK || _state == State::O2ATTACK) ||
-			(_master && (_master->_state == State::OATTACK || _state == State::O2ATTACK)))
+			(_master && (_master->_state == State::OATTACK || _master->_state == State::O2ATTACK)))
 		{
 			if (target->isClone() ||
 				target->isSummon() ||

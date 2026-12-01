@@ -510,14 +510,14 @@ void GearLayer::updateGearDetail(GearType type)
 		"Sage Scroll"
 	};
 	static const char *kGearDescs[] = {
-		"Active (500): Boosts move speed and turns invisible for 3s.",
+		"Active (500): Turns invisible for 3s & boosts move speed for 6s.",
 		"Passive (1000): Grants +25% bonus Chakra gain from all sources.",
 		"Passive (1000): Hits on enemies or guardians grant +15% Chakra.",
 		"Active (500): Places a hidden trap that knocks down & damages foes.",
 		"Passive (1000): Normal attacks pierce DEF and deal +160 DMG.",
 		"Passive (1000): Reduces skill CD by 5s & boosts crit rate/DMG.",
 		"Active (500): Instantly escapes hitstun & stealths for 1.5s.",
-		"Passive (1000): Increases Ramen heal to 3000 HP & cuts CD to 3s.",
+		"Passive (1000): Increases Ramen heal by +3000 HP & cuts CD to 3s.",
 		"Passive (1000): Grants +6000 Max HP & reduces damage taken by 25%.",
 		"Passive (500): Grants +4000 Max HP & +1500 Ramen heal bonus.",
 		"Passive (1000): Grants +40 Move Speed & +120 Normal Attack DMG.",
