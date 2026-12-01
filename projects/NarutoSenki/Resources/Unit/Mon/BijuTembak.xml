@@ -8,6 +8,7 @@
         <p type="attackRangeX">117</p>
         <p type="attackRangeY">111</p>
         <p type="cd">900</p>
+        <p type="behaviour">AutoAI</p>
       </data>
       <frame>
         <f>BijuDama_Move_01</f>

@@ -464,7 +464,6 @@
             <e type="setOugis">10</e>
             <f>Ashura_Skill05_25</f>
             <e type="setSound">Audio/Ashura/S5_1.ogg</e>
-            <e type="setZoomOut">10</e>
             <f>Ashura_Skill05_26</f>
             <e type="setDelay">-1.2</e>
             <f>Ashura_Skill05_27</f>
@@ -546,7 +545,6 @@
             <e type="setDelay">-1.2</e>
             <f>Ashura_Skill05_60</f>
             <e type="setDelay">-1.2</e>
-            <e type="setZoomIn">10</e>
             <f>Ashura_Skill05_61</f>
             <e type="setDelay">-1.2</e>
             <f>Ashura_Skill05_62</f>

@@ -266,12 +266,10 @@
 			<e type="setCommand">setInvincible</e>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<f>Naruto_Skill04_001</f>
-			<e type="setFontEffect">jiuwei</e>
 			<e type="setDelay">10</e>
 			<f>Naruto_Skill04_002</f>
 			<e type="setOugis">10</e>
 			<f>Naruto_Skill04_003</f>
-			<e type="setFontEffect">jwzl</e>
 			<e type="setBuff">17</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>

@@ -189,7 +189,6 @@
 		<frame>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<e type="setSound">Audio/Suigetsu/suigetsu_skill4.ogg</e>
-			<e type="setFontEffect">stp</e>
 			<f>Suigetsu_Skill04_01</f>
 			<f>Suigetsu_Skill04_02</f>
 			<f>Suigetsu_Skill04_03</f>
@@ -198,12 +197,10 @@
 			<f>Suigetsu_Skill04_02</f>
 			<f>Suigetsu_Skill04_03</f>
 			<f>Suigetsu_Skill04_04</f>
-			<e type="setFontEffect">kurae</e>
 			<e type="setMon">WaterBullet</e>
 			<f>Suigetsu_Skill04_02</f>
 			<e type="setDelay">30</e>
 			<f>Suigetsu_Skill04_05</f>
-			<e type="setFontEffect">dokong</e>
 			<e type="setMon">WaterBom</e>
 			<e type="setDelay">20</e>
 		</frame>

@@ -199,34 +199,26 @@
 			<f>Sakura_Skill04_01</f>
 			<e type="setSound">Audio/Sakura/sakura_skill4_1.ogg</e>
 			<f>Sakura_Skill04_02</f>
-			<e type="setFontEffect">kaifang</e>
 			<f>Sakura_Skill04_03</f>
 			<f>Sakura_Skill04_04</f>
-			<e type="setFontEffect">yhlw</e>
 			<f>Sakura_Skill04_05</f>
-			<e type="setFontEffect">kyu</e>
 			<e type="setShadow">10</e>
 			<e type="setMove">32</e>
 			<f>Sakura_Skill04_06</f>
 			<e type="setShadow">10</e>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setSound">Audio/Effect/damage_o.ogg</e>
-			<e type="setFontEffect">dozu</e>
 			<f>Sakura_Skill04_07</f>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setFontEffect">dozu</e>
 			<e type="setDelay">10</e>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setFontEffect">dozu</e>
 			<f>Sakura_Skill04_08</f>
 			<f>Sakura_Skill04_09</f>
-			<e type="setFontEffect">shyadaro</e>
 			<e type="setDelay">10</e>
 			<e type="setAttackBox">f_hit</e>
 			<e type="setSound">Audio/Effect/damage_o2.ogg</e>
 			<e type="setJump">true</e>
 			<f>Sakura_Skill04_10</f>
-			<e type="setFontEffect">gozu</e>
 			<e type="setShadow">10</e>
 			<e type="setDelay">10</e>
 			<e type="setAttackBox">c_hit</e>
@@ -238,15 +230,12 @@
 			<e type="setShadow">10</e>
 			<e type="setAttackBox">c_hit</e>
 			<f>Sakura_Skill04_13</f>
-			<e type="setFontEffect">kurae</e>
 			<e type="setShadow">10</e>
 			<e type="setSound">Audio/Sakura/sakura_skill4_2.ogg</e>
 			<f>Sakura_Skill04_14</f>
 			<f>Sakura_Skill04_15</f>
 			<e type="setMon">Tuji</e>
 			<e type="setSound">Audio/Effect/break_sound2.ogg</e>
-			<e type="setFontEffect">zuko</e>
-			<e type="setFontEffect">doka</e>
 			<e type="setDelay">20</e>
 		</frame>
 	</action>

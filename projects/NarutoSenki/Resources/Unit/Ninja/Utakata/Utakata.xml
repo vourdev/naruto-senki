@@ -405,7 +405,6 @@
             <f>Utakata_Idle_02</f>
             <e type="setCommand">setInvincible</e>
             <f>Utakata_Skill05_02</f>
-            <e type="setZoomOut">10</e>
             <e type="setSound">Audio/SFX/transform.ogg</e>
             <f>Utakata_Skill05_03</f>
             <f>Utakata_Skill05_04</f>
@@ -452,7 +451,6 @@
             <e type="setAttackBox">f_hit</e>
             <e type="setMon">BijuuBubble</e>
             <e type="setCommand">reInvincible</e>
-            <e type="setZoomIn">10</e>
         </frame>
     </action>
     <action name="skill06">

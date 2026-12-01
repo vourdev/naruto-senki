@@ -105,6 +105,7 @@ namespace HeroEnum
 	mk_const(MadaraSixPaths);
 
 	// Custom Shinobi from NS PACK V2
+	mk_const(YugitoEdo);
 	mk_const(Yagura);
 	mk_const(HanJinchuriki);
 	mk_const(Toneri);

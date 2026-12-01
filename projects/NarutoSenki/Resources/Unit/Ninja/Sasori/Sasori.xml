@@ -135,7 +135,6 @@
 	<action name="skill02">
 		<data>
 			<p type="attackType">cBuff</p>
-			<p type="BuffType">reSummon</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">15</p>
@@ -176,7 +175,6 @@
 			<e type="setChargeB">64</e>
 			<e type="setSound">Audio/Effect/damage_c.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setControl">unlock</e>
 			<f>Sasori_Skill03_04</f>
 			<e type="setChargeB">64</e>
 			<f>Sasori_Skill03_05</f>
@@ -194,7 +192,6 @@
 			<f>Sasori_Skill03_05</f>
 			<e type="setChargeB">64</e>
 			<f>Sasori_Skill03_06</f>
-			<e type="setControl">lock</e>
 			<f>Sasori_Skill03_07</f>
 			<e type="setDelay">10</e>
 			<f>Sasori_Skill03_08</f>
@@ -205,11 +202,10 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">GroupBuff</p>
-			<p type="BuffType">reSummon</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">15</p>
-			<p type="cd">0</p>
+			<p type="cd">1</p>
 			<p type="combatPoint">0</p>
 		</data>
 		<frame>
@@ -244,11 +240,10 @@
 	<action name="skill05">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="BuffType">reSummon</p>
 			<p type="attackValue">660</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">48</p>
-			<p type="cd">0</p>
+			<p type="cd">1</p>
 			<p type="combatPoint">0</p>
 		</data>
 		<frame>	

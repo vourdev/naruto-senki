@@ -3905,6 +3905,11 @@ void CharacterBase::setMon(const string &monFile)
 		_monsterArray.push_back(monster);
 		monster->attack(NAttack);
 	}
+	else if (monName == "AutoAI") // explicit homing/proximity Monster AI (behaviour=AutoAI)
+	{
+		_monsterArray.push_back(monster);
+		monster->doAI();
+	}
 	else
 	{
 		_monsterArray.push_back(monster);

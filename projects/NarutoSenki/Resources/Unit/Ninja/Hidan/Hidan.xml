@@ -101,8 +101,6 @@
 	<action name="skill01">
 		<data>
 			<p type="attackType">Summon</p>
-			<p type="buffType">cBuff</p>
-			<p type="buffValue">17</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">0</p>
@@ -328,7 +326,6 @@
 		</data>
 		<frame>
 			<f>Hidan_Skill10_001</f>
-			<e type="setAura">5,1</e>
 			<e type="setDelay">10</e>
 			<f>Hidan_Skill10_002</f>
 			<e type="setDelay">10</e>

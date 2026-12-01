@@ -8,6 +8,7 @@
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">11</p>
 			<p type="cd">999</p>
+			<p type="behaviour">AutoAI</p>
 		</data>
 		<frame>
 			<e type="setCommand">findTarget</e>
