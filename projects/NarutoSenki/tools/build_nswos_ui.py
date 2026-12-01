@@ -373,115 +373,9 @@ def _draw_gold_frame_box(canvas: Image.Image, box: tuple[int, int, int, int], fi
     canvas.alpha_composite(overlay)
 
 
-def _gear_item_art(idx: int) -> Image.Image:
-    """Extract highest-clarity transparent icon art for gear `idx` (0..11)."""
-    sg = S1 / "GearUI" / f"smallgear_{idx:02d}.png"
-    if sg.exists() and idx < 9:
-        im = Image.open(sg).convert("RGBA")
-        # 50x42 has slight 4px top margin -> trim to true artwork bbox cleanly
-        bbox = im.getbbox()
-        return im.crop(bbox) if bbox else im
-    src = RESOURCES / "Gears" / f"gear_{idx:02d}.png"
-    im = Image.open(src).convert("RGBA")
-    bbox = im.getbbox()
-    return im.crop(bbox) if bbox else im
-
-
-def _build_gear_medallion(idx: int, sz: int = 248) -> Image.Image:
-    """Unified high-res NSWOS dark obsidian & antique gold gear coin (active=500, passive=1000)."""
-    from PIL import ImageDraw, ImageFont
-    import math
-    active = (idx % 3 == 0)
-    price_str = "500" if active else "1000"
-    w = sz * 2  # 2x supersampled for razor-sharp rims and digits
-    cx = cy = w // 2
-    out = Image.new("RGBA", (w, w), (0, 0, 0, 0))
-    d = ImageDraw.Draw(out)
-
-    # Outer bezel & disc palette (active: steel-obsidian + bronze gold; passive: crimson-obsidian + bright gold)
-    rim_hi = (224, 186, 108, 255) if active else (246, 212, 124, 255)
-    rim_lo = (118, 86, 40, 255) if active else (142, 98, 40, 255)
-    bg_outer = (16, 22, 32, 255) if active else (28, 15, 20, 255)
-    bg_inner = (32, 46, 66, 255) if active else (58, 24, 30, 255)
-
-    r_outer = w // 2 - 6
-    r_inner = r_outer - 16
-    # Outer dark shadow + antique gold bevel ring
-    d.ellipse((cx - r_outer - 4, cy - r_outer - 4, cx + r_outer + 4, cy + r_outer + 4), fill=(6, 6, 10, 220))
-    d.ellipse((cx - r_outer, cy - r_outer, cx + r_outer, cy + r_outer), fill=rim_lo, outline=rim_hi, width=6)
-    d.ellipse((cx - r_inner - 6, cy - r_inner - 6, cx + r_inner + 6, cy + r_inner + 6), outline=(54, 40, 22, 240), width=4)
-
-    # Radial disc fill clipped cleanly inside circle
-    disc = Image.new("RGBA", (w, w), (0, 0, 0, 0))
-    dd = ImageDraw.Draw(disc)
-    steps = 28
-    for s in range(steps):
-        t = s / max(1, steps - 1)
-        rr = round(r_inner * (1.0 - t * 0.85))
-        col = tuple(round(bg_outer[c] + (bg_inner[c] - bg_outer[c]) * t) for c in range(3)) + (255,)
-        dd.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=col)
-
-    # Subtle 12-spoke Konoha sunburst rays
-    ray_layer = Image.new("RGBA", (w, w), (0, 0, 0, 0))
-    rd = ImageDraw.Draw(ray_layer)
-    for k in range(12):
-        a0 = math.radians(k * 30 - 5)
-        a1 = math.radians(k * 30 + 5)
-        p1 = (cx + math.cos(a0) * r_inner, cy + math.sin(a0) * r_inner)
-        p2 = (cx + math.cos(a1) * r_inner, cy + math.sin(a1) * r_inner)
-        rd.polygon([(cx, cy), p1, p2], fill=(255, 225, 165, 16))
-    disc.alpha_composite(ray_layer)
-
-    # Bottom dark price ribbon band (clipped to inner disc)
-    rib_y = round(cy + r_inner * 0.44)
-    dd2 = ImageDraw.Draw(disc)
-    dd2.rectangle((cx - r_inner, rib_y, cx + r_inner, cy + r_inner), fill=(10, 10, 15, 228))
-    dd2.line((cx - r_inner, rib_y, cx + r_inner, rib_y), fill=rim_hi, width=5)
-
-    # Clip disc to inner circle
-    c_mask = Image.new("L", (w, w), 0)
-    ImageDraw.Draw(c_mask).ellipse((cx - r_inner, cy - r_inner, cx + r_inner, cy + r_inner), fill=255)
-    out.paste(disc, (0, 0), c_mask)
-
-    # East/West gold stud rivets on ring
-    for rx in (cx - r_outer + 7, cx + r_outer - 7):
-        d.polygon([(rx, cy - 10), (rx + 9, cy), (rx, cy + 10), (rx - 9, cy)], fill=rim_hi, outline=(42, 30, 16, 255))
-
-    # Crisp centered gear icon artwork above ribbon
-    art_im = _gear_item_art(idx)
-    avail_h = rib_y - (cy - r_inner) - 24
-    avail_w = round(r_inner * 1.44)
-    sc = min(avail_w / max(1, art_im.width), avail_h / max(1, art_im.height))
-    aw, ah = max(1, round(art_im.width * sc)), max(1, round(art_im.height * sc))
-    art_rs = art_im.resize((aw, ah), Image.Resampling.LANCZOS)
-    ax = cx - aw // 2
-    ay = (cy - r_inner + rib_y) // 2 - ah // 2 + 2
-    # Subtle soft drop shadow beneath item art
-    sh = Image.new("RGBA", (w, w), (0, 0, 0, 0))
-    sh.paste((8, 6, 12, 160), (ax + 4, ay + 6), art_rs.getchannel("A"))
-    out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
-    out.alpha_composite(art_rs, (ax, ay))
-
-    # Price digits in crisp bold outline typography
-    font_path = RESOURCES / "Fonts" / "arial.ttf"
-    try:
-        font = ImageFont.truetype(str(font_path), 76)
-        d.text((cx, (rib_y + cy + r_inner) // 2 - 4), price_str, font=font, anchor="mm",
-               fill=(252, 236, 184, 255), stroke_width=6, stroke_fill=(12, 10, 14, 245))
-    except Exception:
-        import nswos_overrides
-        txt = nswos_overrides.serif_text(price_str)
-        bh = max(1, round((cy + r_inner - rib_y) * 0.65))
-        bw = max(1, round(txt.width * bh / max(1, txt.height)))
-        out.alpha_composite(txt.resize((bw, bh), Image.Resampling.LANCZOS), (cx - bw // 2, rib_y + 6))
-
-    return out.resize((sz, sz), Image.Resampling.LANCZOS)
-
-
 def build_shop() -> dict[str, float]:
     """NSWOS gear shop art: obsidian/crimson/gold shop panel, crimson BUY button, selection ring,
-    12 cohesive high-res gear medallions, HUD gold pill & slanted HUD gear slot."""
-    import tempfile
+    plus ratio placeholders for official NSWOS gear icons & HUD gear/shop art installed by nswos_gear_ui."""
     from PIL import ImageDraw
     import nswos_overrides
 
@@ -582,52 +476,14 @@ def build_shop() -> dict[str, float]:
     sel.save(shop_dir / "selected.png", optimize=True)
     ratios["shop/selected"] = 1.0
 
-    # 4. 12 Unified NSWOS gear medallions & HUD smallgear icons
-    with tempfile.TemporaryDirectory() as tmp:
-        for i in range(12):
-            med = _build_gear_medallion(i, 248)
-            med.save(shop_dir / f"gear_{i:02d}.png", optimize=True)
-            ratios[f"shop/gear_{i:02d}"] = 1.0
-
-            small = S1 / "GearUI" / f"smallgear_{i:02d}.png"
-            if not small.exists():
-                im = Image.open(RESOURCES / "Gears" / f"gear_{i:02d}.png").convert("RGBA")
-                canvas = Image.new("RGBA", (50, 42), (0, 0, 0, 0))
-                im = im.resize((40, 40), Image.Resampling.LANCZOS)
-                canvas.alpha_composite(im, (5, 1))
-                small = Path(tmp) / f"small_{i:02d}.png"
-                canvas.save(small)
-            ratios[f"hud/smallgear_{i:02d}"] = store(f"hud/smallgear_{i:02d}", small, 0.30, DENSITY)
-
-    # 5. HUD Gear Slot (slanted obsidian + antique gold frame, matching NSWOS scale 0.30 -> ratio = 100/81)
-    slot_w, slot_h = 100, 42
-    slot = Image.new("RGBA", (slot_w * 2, slot_h * 2), (0, 0, 0, 0))
-    sld = ImageDraw.Draw(slot)
-    skew = 48
-    pts = [(skew, 8), (slot_w * 2 - 8, 8), (slot_w * 2 - skew, slot_h * 2 - 8), (8, slot_h * 2 - 8)]
-    sld.polygon(pts, fill=(18, 18, 24, 215))
-    sld.line(pts + [pts[0]], fill=(196, 156, 82, 235), width=5)
-    pts_in = [(skew + 5, 13), (slot_w * 2 - 15, 13), (slot_w * 2 - skew - 5, slot_h * 2 - 13), (15, slot_h * 2 - 13)]
-    sld.line(pts_in + [pts_in[0]], fill=(68, 54, 34, 190), width=2)
-    hud_dir = OUT_DIR / "hud"
-    hud_dir.mkdir(parents=True, exist_ok=True)
-    slot.resize((slot_w, slot_h), Image.Resampling.LANCZOS).save(hud_dir / "gear_slot.png", optimize=True)
-    ratios["hud/gear_slot"] = slot_w / 81.0
-
-    # 6. HUD Gold/Shop 9-slice pill (136x62; HudLayer.cpp 9-slices leftCap=34*k, rightCap=10*k, vCap=9*k)
-    si_w, si_h = 136, 62
-    si = Image.new("RGBA", (si_w, si_h), (0, 0, 0, 0))
-    sid = ImageDraw.Draw(si)
-    # Dark obsidian + crimson left cap behind coin; clean uniform stretch band across center (x=52..120)
-    sid.rounded_rectangle((1, 2, si_w - 2, si_h - 3), radius=10, fill=(16, 16, 22, 232), outline=(202, 162, 86, 240), width=2)
-    sid.rounded_rectangle((4, 5, si_w - 5, si_h - 6), radius=8, outline=(62, 48, 30, 200), width=1)
-    # Crimson subtle accent under left coin cap only (x < 50)
-    sid.pieslice((3, 4, 48, si_h - 5), 90, 270, fill=(58, 18, 24, 210))
-    sid.rectangle((26, 4, 49, si_h - 5), fill=(44, 16, 22, 190))
-    sid.line((50, 7, 50, si_h - 8), fill=(160, 128, 66, 150), width=1)
-    si.alpha_composite(_draw_nswos_coin(40), (7, (si_h - 40) // 2))
-    si.save(hud_dir / "shop_icon.png", optimize=True)
-    ratios["hud/shop_icon"] = 1.0
+    # 4. HUD smallgear 00..08 from S1/GearUI (09..11, shop/gear_00..11, gear_slot, shop_icon & item2..4 are installed by nswos_gear_ui)
+    for i in range(9):
+        small = S1 / "GearUI" / f"smallgear_{i:02d}.png"
+        ratios[f"hud/smallgear_{i:02d}"] = store(f"hud/smallgear_{i:02d}", small, 0.30, DENSITY)
+    for i in range(12):
+        ratios[f"shop/gear_{i:02d}"] = 1.0
+    for i in (9, 10, 11):
+        ratios[f"hud/smallgear_{i:02d}"] = 1.0
 
     ig = S1 / "InGame"
     for key, name, sc in (("hud/kill_icon", "kill_icon", 0.30), ("hud/dead_icon", "dead_icon", 0.30)):
