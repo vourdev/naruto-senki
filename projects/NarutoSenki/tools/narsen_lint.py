@@ -101,7 +101,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "Deidara": [_kuchiyose("Centipede")],
     "PainChikusudo": [_kuchiyose("PainBanteng"), _kuchiyose("PainBadak"),
                       _kuchiyose("PainKepiting"), _kuchiyose("PainKadal"),
-                      _kuchiyose("PainDevaPath"), _ninja("NarakaPath")],
+                      _kuchiyose("PainDevaPath"), _kuchiyose("PainChikusudoNaraka")],
     "ImmortalSasuke": [("deferred", "SasukeRinnegan")],
     "Kiba": [_kuchiyose("Akamaru")],
     "OugaYatsume": [_kuchiyose("OugaYatsumeDog")],
@@ -393,6 +393,25 @@ def provider_classes() -> dict[str, set[str]]:
 
 def class_name(unit: str) -> str:
     return re.sub(r"[^A-Za-z0-9]", "", unit)
+
+
+_CREATE_SUMMON = re.compile(r'create(?:Clone|Summon)Hero<\w+>\(\s*(?:\w+::(\w+)|"([^"]+)")\s*\)')
+
+
+@lru_cache(maxsize=None)
+def class_summons(unit: str) -> tuple[str, ...]:
+    """Units the unit's C++ class creates in createClone() (createCloneHero<T>(SummonEnum::X) /
+    createSummonHero<T>("X")): what its setClone events actually spawn."""
+    out: list[str] = []
+    for cls in sorted(provider_classes().get(unit, set()) | {class_name(unit)}):
+        for sub in ("Shinobi", "Kuchiyose"):
+            path = CLASSES_DIR / "Core" / sub / f"{cls}.hpp"
+            if path.exists():
+                for enum_name, literal in _CREATE_SUMMON.findall(_read(path)):
+                    name = enum_name or literal
+                    if name not in out:
+                        out.append(name)
+    return tuple(out)
 
 
 @lru_cache(maxsize=None)
@@ -687,6 +706,17 @@ def parse_unit_xml(path: Path, hero: str, report: Report, label: str) -> list[Ac
                         continue
                     data.append((next(iter(de.attrib.values())), (de.text or "").strip()))
         actions.append(Action(idx, act.get("name") or act.tag, data, frames, events, has_frame))
+        for k, v in data:
+            if k != "attackValue":
+                continue
+            try:
+                negative = float(v) < 0
+            except ValueError:
+                negative = False
+            if negative:
+                # CharacterBase::readData reads it with uintValue(): -660 becomes ~4.29e9
+                report.add(hero, "stat-negative", "error",
+                           f"{label} '{act.get('name')}': attackValue {v} < 0 (read as unsigned -> huge value)")
     return actions
 
 
@@ -743,6 +773,8 @@ class Linter:
         self.loader = Loader(resources)
         self.check_registry = check_registry
         self._entity_cache: dict[tuple, list[Action] | None] = {}
+        self._summon_cache: dict[str, list[Issue]] = {}
+        self._summon_stack: set[str] = set()
 
     # -- helpers
     def kind(self, hero) -> str:
@@ -928,6 +960,46 @@ class Linter:
         if is_ninja and hero not in reachable_units():
             report.add(hero, "unreachable", "warning",
                        "not in select roster, kHeroList or any transform/preload chain: game never spawns it")
+        self.lint_summons(hero, actions, report)
+
+    def spawned_summons(self, hero, actions) -> list[str]:
+        """Kuchiyose/Kugutsu/Guardian units the hero puts on the field: every `setSpawn <Unit>` target,
+        and for `setClone` the units its class creates in createClone() plus the Kuchiyose sheets its
+        LoadLayer branch preloads. Ninja units are left out (they are linted as heroes themselves)."""
+        names: list[str] = []
+        events = [(k, v) for a in actions for k, v in a.events]
+        for k, v in events:
+            if k == "setSpawn" and v and v.split(",")[0].strip():
+                names.append(v.split(",")[0].strip())
+        if any(k == "setClone" for k, _ in events):
+            names += list(class_summons(hero))
+            names += [Path(e[1]).parent.name for e in PRELOAD_EXTRAS.get(hero, [])
+                      if e[0] == "plist" and e[1].startswith("Unit/Kuchiyose/")]
+        out = []
+        for n in names:
+            if n == hero or n in out:
+                continue
+            if any(self.loader.case.exists(f"Unit/{f}/{n}/{n}.xml") for f in UNIT_FOLDERS[1:]):
+                out.append(n)
+        return out
+
+    def lint_summons(self, hero, actions, report):
+        """A summon's broken data (case-mismatched sound, missing frame) is the summoner's bug: lint
+        each spawned unit like a hero and report its issues under the summoner, so `check <Hero>
+        --strict` and `check --all` both catch it."""
+        for unit in self.spawned_summons(hero, actions):
+            if unit in self._summon_stack:
+                continue
+            if unit not in self._summon_cache:
+                sub = Report()
+                self._summon_stack.add(unit)
+                try:
+                    self._lint_hero(unit, sub)
+                finally:
+                    self._summon_stack.discard(unit)
+                self._summon_cache[unit] = sub.issues
+            for i in self._summon_cache[unit]:
+                report.add(hero, i.code, i.severity, f"summon {unit}: {i.message}")
 
     def lint_entity(self, hero, folder, name, available, report, action, key):
         acts = self._entity(folder, name, hero, report)

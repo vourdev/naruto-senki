@@ -96,7 +96,6 @@
 			<f>PainDevaPath_Skill01_02</f>
 			<e type="setSkillEffect">Kujiyose</e>
 			<f>PainDevaPath_Skill01_03</f>
-			<e type="setClone">0</e>
 			<f>PainDevaPath_Skill01_04</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">10</e>
@@ -125,7 +124,6 @@
 			<f>PainDevaPath_Skill01_02</f>
 			<e type="setSkillEffect">Kujiyose</e>
 			<f>PainDevaPath_Skill01_03</f>
-			<e type="setClone">1</e>
 			<f>PainDevaPath_Skill01_04</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">10</e>

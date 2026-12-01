@@ -256,13 +256,13 @@ void LoadLayer::perloadCharIMG(const string &name)
 	else if (name == HeroEnum::PainChikusudo)
 	{
 		// Animal Path: skill01/02/04/05 setClone one species each and skill05 setSpawn
-		// NarakaPath + PainDevaPath, so every summon sheet must be resident up front (one sheet each).
+		// PainChikusudoNaraka + PainDevaPath, so every summon sheet must be resident up front (one sheet each).
 		addSprites(mk_kuchiyose_plist("PainBanteng"));
 		addSprites(mk_kuchiyose_plist("PainBadak"));
 		addSprites(mk_kuchiyose_plist("PainKepiting"));
 		addSprites(mk_kuchiyose_plist("PainKadal"));
 		addSprites(mk_kuchiyose_plist("PainDevaPath"));
-		addSprites(mk_ninja_plist("NarakaPath"));
+		addSprites(mk_kuchiyose_plist("PainChikusudoNaraka"));
 	}
 	else if (name == HeroEnum::ImmortalSasuke)
 	{
@@ -439,7 +439,7 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		removeSprites(mk_kuchiyose_plist("PainKepiting"));
 		removeSprites(mk_kuchiyose_plist("PainKadal"));
 		removeSprites(mk_kuchiyose_plist("PainDevaPath"));
-		removeSprites(mk_ninja_plist("NarakaPath"));
+		removeSprites(mk_kuchiyose_plist("PainChikusudoNaraka"));
 	}
 	else if (name == HeroEnum::Sasori)
 	{

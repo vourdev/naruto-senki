@@ -34,6 +34,8 @@ public:
 			{"Dummy2", "Dummy"},
 			// summons without own portrait art: Has Slain shows the master
 			{"OugaYatsumeDog", "OugaYatsume"},
+			// PainChikusudo skill05 cameo: the stock Naraka Path re-imported under its own namespace
+			{"PainChikusudoNaraka", "NarakaPath"},
 		};
 		auto aliasIt = kExtraAliases.find(unitId);
 		if (aliasIt != kExtraAliases.end())

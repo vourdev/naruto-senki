@@ -38,6 +38,7 @@
 #include "Kuchiyose/PainKepiting.hpp"
 #include "Kuchiyose/PainKadal.hpp"
 #include "Kuchiyose/PainDevaPath.hpp"
+#include "Kuchiyose/PainChikusudoNaraka.hpp"
 #include "Shinobi/NarakaPath.hpp" // Naraka/Animal/Asura/Human/Perta Path units (no longer spawned by Nagato)
 #include "Shinobi/Sai.hpp"
 #include "Shinobi/Sakura.hpp"
@@ -201,6 +202,7 @@ public:
 		is("PainKepiting") ptr = new PainKepiting();
 		is("PainKadal") ptr = new PainKadal();
 		is("PainDevaPath") ptr = new PainDevaPath();
+		is("PainChikusudoNaraka") ptr = new PainChikusudoNaraka();
 		is("AnimalPath") 					ptr = new AnimalPath();
 		is("AsuraPath") 					ptr = new AsuraPath();
 		is("NarakaPath") 					ptr = new NarakaPath();

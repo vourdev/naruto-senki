@@ -95,7 +95,7 @@
 			<f>PainKadal_Attack_02</f>
 			<e type="setDelay">5</e>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setSound">Audio/PainChikusudo/Break.ogg</e>
+			<e type="setSound">Audio/PainChikusudo/break.ogg</e>
 			<f>PainKadal_Attack_03</f>
 			<e type="setDelay">5</e>
 			<e type="setAttackBox">c_hit</e>

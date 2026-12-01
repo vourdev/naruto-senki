@@ -1,7 +1,7 @@
 #pragma once
-#include "Shinobi/GenericShinobi.hpp"
+#include "Kuchiyose/PainSummon.hpp"
 
-/** Pain Chikusudo summon (setClone slot 4, stays until killed). Imported from V7 "Chikusudo". */
-class PainKadal : public GenericShinobi
+/** Pain Chikusudo summon (skill04 / ougi 1 setClone, timed). Imported from the V7 "Chikusudo" pack. */
+class PainKadal : public PainSummon
 {
 };
