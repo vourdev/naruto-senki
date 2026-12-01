@@ -127,7 +127,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
 PRELOAD_EXTRAS["HokageMinato"] = PRELOAD_EXTRAS["MinatoHokage"]
 
 # Sheets holding UI art for original heroes (frames named {Hero}_avatar.png etc.).
-UI_ATLASES = ["UI.plist", "Select.plist", "Record.plist", "Record2.plist", "Report.plist",
+UI_ATLASES = ["UI.plist", "Select.plist", "Record.plist", "Report.plist",
               "Result.plist", "Ougis.plist", "Ougis2.plist"]
 
 # (label, loose path template, frame name template, accepted sizes or None)
@@ -485,8 +485,11 @@ def mon_behaviour(acts) -> str | None:
 
 @lru_cache(maxsize=None)
 def special_traps() -> set[str]:
-    """setTrap names handled in C++ without a Unit/Mon XML (CharacterBase::setTrap)."""
-    return set(re.findall(r'trapName == "([^"]+)"', _read(CLASSES_DIR / "CharacterBase.cpp")))
+    """setTrap names handled in C++ without a Unit/Mon XML (CharacterBase::setTrap & onSetTrap)."""
+    traps = set(re.findall(r'trapName == "([^"]+)"', _read(CLASSES_DIR / "CharacterBase.cpp")))
+    for p in (CLASSES_DIR / "Core" / "Shinobi").glob("*.hpp"):
+        traps.update(re.findall(r'trapType == "([^"]+)"', _read(p)))
+    return traps
 
 
 def base_chain(hero: str) -> list[str]:

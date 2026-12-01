@@ -2,6 +2,7 @@
 #include "MyUtils/CMD5Checksum.h"
 #include "Utils/Cocos2dxHelper.hpp"
 #include "UI/NswosTheme.hpp"
+#include <unordered_map>
 #include <unordered_set>
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
 #include "../../../cocos2dx/platform/android/jni/JniHelper.h"
@@ -9,6 +10,14 @@
 
 bool KTools::readXMLToArray(const string &filePath, CCArray *&array)
 {
+	static std::unordered_map<std::string, CCArray *> s_xmlCache;
+	if (auto it = s_xmlCache.find(filePath); it != s_xmlCache.end())
+	{
+		if (array)
+			array->addObjectsFromArray(it->second);
+		return true;
+	}
+
 	unsigned long nSize;
 	auto data = (const char *)FileUtils::sharedFileUtils()->getFileData(filePath.c_str(), "r", &nSize);
 	if (data == nullptr)
@@ -104,6 +113,16 @@ bool KTools::readXMLToArray(const string &filePath, CCArray *&array)
 
 		array->addObject(actionArray);
 		actionEle = actionEle->NextSiblingElement();
+	}
+
+	if (array)
+	{
+		auto *cached = CCArray::createWithArray(array);
+		if (cached)
+		{
+			cached->retain();
+			s_xmlCache.emplace(filePath, cached);
+		}
 	}
 
 	return true;
@@ -258,23 +277,34 @@ void KTools::initColumeInDB()
 		return;
 	}
 
-	char **result2;
+	char **result2 = nullptr;
 	int row = 0;
 	int column = 0;
 
 	string sql = "select coin from GameRecord";
-	sqlite3_get_table(pDB, sql.c_str(), &result2, &row, &column, nullptr);
-	string str2 = result2[1];
-	decode(str2);
-
-	string str3 = "uuuuu<";
-	decode(str3);
-	if (to_int(str2.c_str()) > to_int(str3.c_str()))
+	if (sqlite3_get_table(pDB, sql.c_str(), &result2, &row, &column, nullptr) == SQLITE_OK && result2 && row > 0)
 	{
-		auto coin = "uuuuu<";
-		sql = format("update GameRecord set coin='{}'", coin);
-		sqlite3_exec(pDB, sql.c_str(), nullptr, nullptr, &errorMsg);
+		string str2 = result2[1] ? result2[1] : "";
+		if (!str2.empty())
+			decode(str2);
+
+		string str3 = "uuuuu<";
+		decode(str3);
+		if (to_int(str2.c_str()) > to_int(str3.c_str()))
+		{
+			auto coin = "uuuuu<";
+			sql = format("update GameRecord set coin='{}'", coin);
+			sqlite3_exec(pDB, sql.c_str(), nullptr, nullptr, &errorMsg);
+			if (errorMsg)
+			{
+				sqlite3_free(errorMsg);
+				errorMsg = nullptr;
+			}
+		}
 	}
+	if (result2)
+		sqlite3_free_table(result2);
+	sqlite3_close(pDB);
 }
 
 void KTools::prepareFileOGG(const string & /*listName*/, bool /*unload*/)
@@ -313,14 +343,15 @@ bool KTools::saveToSQLite(const char *table /* ="GameRecord"*/, const char *colu
 
 		if (errorMsg != nullptr)
 		{
+			sqlite3_free(errorMsg);
 			sqlite3_close(pDB);
 			return false;
 		}
 
+		sqlite3_close(pDB);
 		return true;
 	}
 
-	sqlite3_close(pDB);
 	return false;
 }
 
@@ -437,21 +468,31 @@ void KTools::saveSQLite(const char *table, const char *relatedColumn, const char
 
 		if (isPlus)
 		{
-			char **result2;
+			char **result2 = nullptr;
 			sql = "select coin from GameRecord";
-			sqlite3_get_table(pDB, sql.c_str(), &result2, &row, &column, nullptr);
-			string str2 = result2[1];
-			decode(str2);
-
-			string str3 = "uuuuu<";
-			decode(str3);
-
-			if (to_int(str2.c_str()) > to_int(str3.c_str()))
+			if (sqlite3_get_table(pDB, sql.c_str(), &result2, &row, &column, nullptr) == SQLITE_OK && result2 && row > 0)
 			{
-				auto coin = "uuuuu<";
-				sql = format("update GameRecord set coin='{}'", coin);
-				sqlite3_exec(pDB, sql.c_str(), nullptr, nullptr, &errorMsg);
+				string str2 = result2[1] ? result2[1] : "";
+				if (!str2.empty())
+					decode(str2);
+
+				string str3 = "uuuuu<";
+				decode(str3);
+
+				if (to_int(str2.c_str()) > to_int(str3.c_str()))
+				{
+					auto coin = "uuuuu<";
+					sql = format("update GameRecord set coin='{}'", coin);
+					sqlite3_exec(pDB, sql.c_str(), nullptr, nullptr, &errorMsg);
+					if (errorMsg)
+					{
+						sqlite3_free(errorMsg);
+						errorMsg = nullptr;
+					}
+				}
 			}
+			if (result2)
+				sqlite3_free_table(result2);
 		}
 
 		sqlite3_free_table(result);

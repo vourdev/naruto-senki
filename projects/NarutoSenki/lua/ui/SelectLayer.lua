@@ -43,7 +43,7 @@ function SelectLayer:init()
     self._playerSelect = nil
     self.selectHero = nil
 
-    tools.addSprites('Record.plist', 'Record2.plist', 'Select.plist',
+    tools.addSprites('Record.plist', 'Select.plist',
                      'UI.plist', 'Report.plist', 'Ougis.plist', 'Ougis2.plist',
                      'Map.plist', 'Gears.plist')
     tools.registerCustomHeroUISprites()
