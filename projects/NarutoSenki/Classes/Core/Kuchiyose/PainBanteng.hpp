@@ -1,7 +1,7 @@
 #pragma once
-#include "Shinobi/GenericShinobi.hpp"
+#include "Kuchiyose/PainSummon.hpp"
 
-/** Pain Chikusudo summon (setClone slot 1, timed 8 s). Imported from the V7 "Chikusudo" pack. */
-class PainBanteng : public GenericShinobi
+/** Pain Chikusudo summon (skill01 setClone, timed). Imported from the V7 "Chikusudo" pack. */
+class PainBanteng : public PainSummon
 {
 };

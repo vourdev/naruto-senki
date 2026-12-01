@@ -101,7 +101,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "Deidara": [_kuchiyose("Centipede")],
     "PainChikusudo": [_kuchiyose("PainBanteng"), _kuchiyose("PainBadak"),
                       _kuchiyose("PainKepiting"), _kuchiyose("PainKadal"),
-                      _kuchiyose("PainDevaPath"), _ninja("NarakaPath")],
+                      _kuchiyose("PainDevaPath"), _kuchiyose("PainChikusudoNaraka")],
     "ImmortalSasuke": [("deferred", "SasukeRinnegan")],
     "Kiba": [_kuchiyose("Akamaru")],
     "OugaYatsume": [_kuchiyose("OugaYatsumeDog")],

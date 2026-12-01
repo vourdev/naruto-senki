@@ -49,6 +49,20 @@ class PowerCurveTest(unittest.TestCase):
                 with self.subTest(hero=hero, skill=k):
                     self.assertLessEqual(abs(e - t), balance.TOLERANCE * t, (round(e), round(t)))
 
+    def test_slot_summon_skills_count_their_summon(self):
+        """PainChikusudo skill01/02 deal all their damage through the slot-picked summon
+        (createClone by _currentActionSlot): it must be counted and on the curve."""
+        st = balance.hero_stats("PainChikusudo")
+        for k in ("skill01", "skill02"):
+            e, t = balance.effective(st, k), balance.target("PainChikusudo", k)
+            with self.subTest(skill=k):
+                self.assertGreater(st[k]["dmg"], 0)
+                self.assertLessEqual(abs(e - t), balance.TOLERANCE * t, (round(e), round(t)))
+
+    def test_setspawn_unit_damage_is_counted(self):
+        self.assertGreater(balance.spawn_damage("PainDevaPath,2", 100, 1), 0)
+        self.assertEqual(balance.spawn_damage("NoSuchUnit,2", 100, 1), 0)
+
     def test_selectable_heroes_start_with_stock_hp(self):
         import narsen_lint as L
         roster = {h for h in L.select_heroes_lua() if h != "None"} | set(SELECTABLE)

@@ -2698,4 +2698,7 @@
 	<path src="PainRoninSamurai">Audio\PainRoninSamurai\Buff_Nattack_2.ogg</path>
 	<path src="PainRoninSamurai">Audio\PainRoninSamurai\Buff_Nattack_3.ogg</path>
 	<path src="Intro">Audio\Intro\PainRoninSamurai.ogg</path>
+	<path src="PainChikusudo">Audio\PainChikusudo\NarakaPath_combo.ogg</path>
+	<path src="PainChikusudo">Audio\PainChikusudo\NarakaPath_skill1.ogg</path>
+	<path src="PainChikusudo">Audio\PainChikusudo\NarakaPath_skill2.ogg</path>
 </file>

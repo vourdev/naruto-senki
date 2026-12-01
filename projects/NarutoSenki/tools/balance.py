@@ -109,6 +109,17 @@ CD_BOUNDS = {"skill01": (8, 20), "skill02": (10, 25), "skill03": (15, 40)}
 # SWING_INTERVAL s). setClone 0 = the summon stays until it is killed: counted over the skill's cd.
 # setMonAttack N (Kiba-style rider skills) adds the clone's skill0N damage (its own attackValue).
 CLONE_SUMMONS = {"OugaYatsume": "Kuchiyose/OugaYatsumeDog/OugaYatsumeDog.xml"}
+# Heroes whose createClone() picks the summon by the casting skill slot (_currentActionSlot), see
+# Classes/Core/Shinobi/PainChikusudo.hpp: hero -> {skill: unit XML}. Counted like CLONE_SUMMONS.
+SLOT_CLONE_SUMMONS = {"PainChikusudo": {
+    "skill01": "Kuchiyose/PainBanteng/PainBanteng.xml",
+    "skill02": "Kuchiyose/PainBadak/PainBadak.xml",
+    "skill04": "Kuchiyose/PainKadal/PainKadal.xml",
+    "skill05": "Kuchiyose/PainKepiting/PainKepiting.xml",
+}}
+# `setSpawn <Unit>,<s>` (CharacterBase::setSpawnHero) copies the master's nAttack value like setClone:
+# the unit's nAttack hits x master nAttack value x swings during <s> (0 = until killed: the skill's cd).
+SPAWN_FOLDERS = ("Kuchiyose", "Ninja", "Kugutsu", "Guardian")
 # Beast-mode stance (cBuff 18 of a rider hero, see Classes/Core/Shinobi/OugaYatsume.hpp): for
 # attackRangeY s the hero's nAttack plays `nattack` and the summon's `summon_nattack`, every hit with
 # the master's nAttack value + a bonus (hero: the stance skill's attackValue, summon: its
@@ -170,20 +181,35 @@ def _hits(ev):
     return sum(1 for t, _ in ev if t == "setAttackBox")
 
 
-def _clone_actions(hero):
-    rel = CLONE_SUMMONS.get(hero)
+def _clone_actions(hero, skill=None):
+    rel = SLOT_CLONE_SUMMONS.get(hero, {}).get(skill) or CLONE_SUMMONS.get(hero)
     root = _load(os.path.join(ROOT, rel)) if rel else None
     return _actions(root) if root is not None else None
 
 
-def clone_damage(hero, clone_time, nattack_value, skill_cd):
-    acts = _clone_actions(hero)
+def clone_damage(hero, clone_time, nattack_value, skill_cd, skill=None):
+    acts = _clone_actions(hero, skill)
     if acts is None:
         return 0.0
     window = clone_time if clone_time > 0 else skill_cd
     if window <= 0:
         return 0.0
     _, ev = acts.get("nAttack", ({}, []))
+    return nattack_value * _hits(ev) * max(1, int(window / SWING_INTERVAL))
+
+
+def spawn_damage(spec, nattack_value, skill_cd):
+    unit, _, secs = spec.partition(",")
+    unit = unit.strip()
+    root = next((r for r in (_load(os.path.join(ROOT, f, unit, unit + ".xml")) for f in SPAWN_FOLDERS)
+                 if r is not None), None)
+    if root is None:
+        return 0.0
+    stay = _num(secs)
+    window = stay if stay > 0 else skill_cd
+    if window <= 0:
+        return 0.0
+    _, ev = _actions(root).get("nAttack", ({}, []))
     return nattack_value * _hits(ev) * max(1, int(window / SWING_INTERVAL))
 
 
@@ -240,7 +266,8 @@ def extra_damage(hero, acts, skill):
     p, ev = acts[skill]
     nattack_value = _num(acts["nAttack"][0].get("attackValue"))
     cd = float(int(_num(p.get("cd"))))
-    dmg = sum(clone_damage(hero, _num(x), nattack_value, cd) for t, x in ev if t == "setClone")
+    dmg = sum(clone_damage(hero, _num(x), nattack_value, cd, skill) for t, x in ev if t == "setClone")
+    dmg += sum(spawn_damage(x, nattack_value, cd) for t, x in ev if t == "setSpawn")
     dmg += sum(mon_attack_damage(hero, _num(x)) for t, x in ev if t == "setMonAttack")
     return dmg + beast_mode_damage(hero, acts, skill, nattack_value) + skill_up_damage(acts, skill)
 
@@ -315,6 +342,33 @@ def _set_attack_value(path, action, value):
     return True
 
 
+def _fit_clone_time(hero, xml, skill, acts, raw_target):
+    """Clone-only skill of a SLOT_CLONE_SUMMONS hero: retune the setClone lifetime (s) so the summon
+    swings enough times to reach raw_target, never past the skill's cd (a recast replaces it)."""
+    import math
+    import re
+    summon = _clone_actions(hero, skill) if skill in SLOT_CLONE_SUMMONS.get(hero, {}) else None
+    if summon is None:
+        return False
+    p, ev = acts[skill]
+    per_swing = _num(acts["nAttack"][0].get("attackValue")) * _hits(summon.get("nAttack", ({}, []))[1])
+    if per_swing <= 0:
+        return False
+    swings = max(1, round(raw_target / per_swing))
+    secs = math.ceil(swings * SWING_INTERVAL)
+    cd = int(_num(p.get("cd")))
+    if cd > 0:
+        secs = min(secs, cd)
+    text = open(xml, encoding="utf-8").read()
+    i = text.index(f'name="{skill}"')
+    j = text.index("</action>", i)
+    seg, n = re.subn(r'(<e type="setClone">)\s*[0-9]+\s*(</e>)', rf"\g<1>{secs}\g<2>", text[i:j], count=1)
+    if not n:
+        return False
+    open(xml, "w", encoding="utf-8").write(text[:i] + seg + text[j:])
+    return True
+
+
 def fit(hero):
     """Move every out-of-curve skill of `hero` onto its curve target (reported as (skill, before, after)).
 
@@ -338,6 +392,8 @@ def fit(hero):
         own_dmg = _num(p.get("attackValue")) * hits
         fixed_dmg = extra_damage(hero, acts, k)   # clone / beast-mode damage: tuned by hand
         if fixed_dmg and not hits:
+            if _fit_clone_time(hero, xml, k, acts, raw_target):
+                changes.append((k, round(e), round(effective(hero_stats(hero), k))))
             continue
         summon_dmg += fixed_dmg
         if hits and own_dmg >= summon_dmg - fixed_dmg:
