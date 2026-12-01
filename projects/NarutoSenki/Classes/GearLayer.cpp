@@ -213,9 +213,13 @@ GearLayer::GearLayer()
 
 GearLayer::~GearLayer()
 {
-	if (_screwLayer)
-		_screwLayer->release();
-	getGameLayer()->_isGear = false;
+	// _screwLayer is owned by its ClippingNode parent (never manually retained).
+	if (auto *gl = getGameLayer())
+	{
+		if (gl->_gearLayer == this)
+			gl->_gearLayer = nullptr;
+		gl->_isGear = false;
+	}
 }
 
 int GearLayer::priceOf(GearType type)

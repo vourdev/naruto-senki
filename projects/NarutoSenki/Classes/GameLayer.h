@@ -200,7 +200,7 @@ public:
 	bool _isGear;
 	bool _isPause;
 	bool _isAutoMode = false;
-	GearLayer *_gearLayer;
+	GearLayer *_gearLayer = nullptr;
 
 	bool isAutoMode() const { return _isAutoMode; }
 	void setAutoMode(bool enabled);
