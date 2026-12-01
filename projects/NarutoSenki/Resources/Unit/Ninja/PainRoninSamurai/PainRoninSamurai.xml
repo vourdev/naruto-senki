@@ -9,23 +9,9 @@
 			<p type="cd">224</p>
 		</data>
 		<frame>
-			<f>PainRoninSamurai_Dash_1</f>
-			<e type="setDelay">-20</e>
-			<f>PainRoninSamurai_Dash_2</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_Idle_01</f>
-			<e type="setDelay">-15</e>
 			<f>PainRoninSamurai_Idle_02</f>
-			<e type="setDelay">-10</e>
 			<f>PainRoninSamurai_Idle_03</f>
-			<e type="setDelay">-5</e>
 			<f>PainRoninSamurai_Idle_04</f>
 			<f>PainRoninSamurai_Idle_05</f>
 			<f>PainRoninSamurai_Idle_06</f>
@@ -306,8 +292,6 @@
 			<f>PainRoninSamurai_NAttack_049</f>
 			<e type="setAttackBox">f2_hit</e>
 			<f>PainRoninSamurai_NAttack_050</f>
-			<f>PainRoninSamurai_Impact_Frame</f>
-			<e type="setDelay">5</e>
 			<f>PainRoninSamurai_NAttack_051</f>
 			<f>PainRoninSamurai_NAttack_052</f>
 			<f>PainRoninSamurai_NAttack_053</f>
@@ -476,8 +460,6 @@
 			<e type="setMove">150</e>
 			<f>PainRoninSamurai_Buff_Nattack4_06</f>
 			<f>PainRoninSamurai_Buff_Nattack4_07</f>
-			<f>PainRoninSamurai_Impact_Frame</f>
-			<e type="setDelay">5</e>
 			<f>PainRoninSamurai_Buff_Nattack4_08</f>
 			<e type="setAttackBox">f2_hit</e>
 			<f>PainRoninSamurai_Buff_Nattack4_09</f>
@@ -662,8 +644,6 @@
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setCommand">reInvincible</e>
 			<f>PainRoninSamurai_Skill01_36</f>
-			<f>PainRoninSamurai_Impact_Frame</f>
-			<e type="setDelay">5</e>
 			<f>PainRoninSamurai_Skill01_37</f>
 			<e type="setAttackBox">f2_hit</e>
 			<f>PainRoninSamurai_Skill01_38</f>
@@ -722,12 +702,12 @@
 			<e type="setBullet">PainRoninSamuraiFireTransform</e>
 			<e type="setSound">Audio/PainRoninSamurai/2_FireIntro.ogg</e>
 			<e type="setDelay">65</e>
-			<e type="setBullet">PainRoninSamuraiBEFORETILE</e>
+			<e type="setMon">PainRoninSamuraiBEFORETILE</e>
 			<e type="setSound">Audio/PainRoninSamurai/5_2.ogg</e>
 			<e type="setDelay">20</e>
 			<e type="setBullet">PainRoninSamuraiTILE</e>
 			<f>PainRoninSamurai_Skill05_Part01_11</f>
-			<e type="setBullet">PainRoninSamuraiActionBanner</e>
+			<e type="setMon">PainRoninSamuraiActionBanner</e>
 			<e type="setDelay">55</e>
 			<f>PainRoninSamurai_Skill05_Part01_11</f>
 			<e type="setCommand">setInvincible</e>
@@ -745,7 +725,7 @@
 			<e type="setAttackBox">n_hit</e>
 			<e type="setDelay">8</e>
 			<e type="setBullet">PainRoninSamuraiTILE</e>
-			<e type="setBullet">PainRoninSamuraiActionBanner</e>
+			<e type="setMon">PainRoninSamuraiActionBanner</e>
 			<f>PainRoninSamurai_Skill05_Ultimate_05</f>
 			<e type="setAttackBox">n_hit</e>
 			<e type="setDelay">5</e>
@@ -764,7 +744,6 @@
 			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_Skill05_Ultimate_12</f>
 			<e type="setAttackBox">n_hit</e>
-			<f>PainRoninSamurai_Impact_Frame</f>
 			<e type="setSound">Audio/PainRoninSamurai/6_Skill05_2.ogg</e>
 			<e type="setSound">Audio/PainRoninSamurai/7_Skill05_3.ogg</e>
 			<e type="setAttackBox">f2_hit</e>
@@ -784,13 +763,13 @@
 			<f>PainRoninSamurai_Skill05_Ultimate_18</f>
 			<f>PainRoninSamurai_Skill05_Ultimate_19</f>
 			<f>PainRoninSamurai_Skill05_Ultimate_20</f>
-			<e type="setBullet">PainRoninSamuraiBEFORETILE</e>
+			<e type="setMon">PainRoninSamuraiBEFORETILE</e>
 			<e type="setSound">Audio/PainRoninSamurai/5_2.ogg</e>
 			<f>PainRoninSamurai_Skill05_Ultimate_21</f>
 			<e type="setDelay">20</e>
 			<e type="setBullet">PainRoninSamuraiTILE2</e>
 			<e type="setMove">-34</e>
-			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_Skill05_Ultimate_21</f>
 			<e type="setDelay">10</e>
 			<e type="setMove">16</e>
 			<e type="setCommand">reInvincible</e>
