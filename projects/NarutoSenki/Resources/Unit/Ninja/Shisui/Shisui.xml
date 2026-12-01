@@ -469,10 +469,6 @@
 			<e type="setDelay">5</e>
 			<f>ShisuiSusanoo_Walk_06</f>
 			<e type="setDelay">5</e>
-			<f>ShisuiSusanoo_Walk_07</f>
-			<e type="setDelay">5</e>
-			<f>ShisuiSusanoo_Walk_08</f>
-			<e type="setDelay">5</e>
 		</frame>
 	</action>
 </unit>
