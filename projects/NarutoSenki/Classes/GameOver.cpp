@@ -177,7 +177,7 @@ void GameOver::listResult()
 	auto tempTime = format("{:02d}:{:02d}:{:02d}", _hour, _minute, getGameLayer()->_second);
 	uint32_t _totalSecond = getGameLayer()->_minute * 60 + getGameLayer()->_second;
 	float resultScore = 0;
-	uint32_t killDead = currPlayer->getKillNum() - currPlayer->_deadNum;
+	int32_t killDead = static_cast<int32_t>(currPlayer->getKillNum()) - static_cast<int32_t>(currPlayer->_deadNum);
 
 	const bool isOnline = getGameLayer() && getGameLayer()->isOnlineGame();
 
@@ -202,13 +202,6 @@ void GameOver::listResult()
 			resultScore = ((killDead / (_totalSecond / 60.0f)) / 4) * 100;
 		else
 			resultScore = ((killDead - ((_totalSecond / 60.0f - 10) * 4)) / 40) * 100;
-	}
-
-	if (!isOnline && _totalSecond < 1 * 60 + 5 && _isWin)
-	{
-		SimpleAudioEngine::sharedEngine()->stopBackgroundMusic(true);
-		Director::sharedDirector()->end();
-		return;
 	}
 
 	uint32_t konohaKill = 0;
