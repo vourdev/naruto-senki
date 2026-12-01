@@ -7,7 +7,8 @@
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">11</p>
 			<p type="cd">224</p>
-			<p type="behaviour">Effect</p>
+			<p type="behaviour">ScreenBackdrop</p>
+			<p type="backdropInset">97,98,1,1</p>
 		</data>
 		<frame>
 			<e type="setCommand">setDead</e>
@@ -55,7 +56,6 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setCommand">reTransport</e>
 			<f>OugaYatsumeDog_OugaDm1_01</f>
 			<f>OugaYatsumeDog_OugaDm1_02</f>
 			<f>OugaYatsumeDog_OugaDm1_03</f>

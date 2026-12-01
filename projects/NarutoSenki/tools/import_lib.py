@@ -375,6 +375,14 @@ class UnitSpec:
     folder: str = "Ninja"             # Unit/<folder>/<name>: Ninja, or Kuchiyose for a summon (--unit-folder)
 
 
+# Package folders holding Mon / Projectile XMLs (case-insensitive). Packs vary: V5 "Shisui" ships
+# "Mons/", V6 "Ouga Yatsume" ships "Blt/". A folder missing here makes setMon/setBullet fall back to
+# the game's own entity of the same name (Shisui's eye flash became Shikamaru's KageBom trap,
+# whose frame names hit stale rects in the pack sheet = sliced Sharingan pieces).
+MON_DIRS = ("monster", "monsters", "mon", "mons")
+BULLET_DIRS = ("bullet", "bullets", "projectile", "projectiles", "blt")
+
+
 class Importer:
     def __init__(self, src: Path, units: list[UnitSpec], replace=False, res: Path = RES, base: str | None = None,
                  graft_dirs: dict[str, Path] | None = None):
@@ -390,13 +398,13 @@ class Importer:
             u.stem = u.stem or u.src_xml.stem
         self.pack_sheets = [p for p in src.rglob("*.plist") if not self._is_entity_dir(p)]
         self._pack_frames: dict[str, FrameImg] | None = None
-        self.mon_defs = self._defs(("monster", "mon"))
-        self.bullet_defs = self._defs(("bullet", "projectile"))
+        self.mon_defs = self._defs(MON_DIRS)
+        self.bullet_defs = self._defs(BULLET_DIRS)
         self.loader = L.Loader(res)
         self._graft_of: dict[int, dict] = {}
 
     def _is_entity_dir(self, p: Path) -> bool:
-        return any(part.lower() in ("monster", "mon", "bullet", "projectile") for part in p.relative_to(self.src).parts[:-1])
+        return any(part.lower() in MON_DIRS + BULLET_DIRS for part in p.relative_to(self.src).parts[:-1])
 
     def _defs(self, names) -> dict[str, Path]:
         out = {}

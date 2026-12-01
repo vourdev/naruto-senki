@@ -93,6 +93,7 @@ void Monster::setID(const string &name, Role role, Group group)
 	setRole(role);
 	setGroup(group);
 	_behaviour = name;
+	_backdropInset.clear();
 
 	CCArray *animationArray = CCArray::create();
 	auto filePath = format("Unit/Mon/{}.xml", name);
@@ -124,6 +125,9 @@ void Monster::setID(const string &name, Role role, Group group)
 		auto value = dict->valueForKey("behaviour");
 		if (value && value->length() > 0)
 			_behaviour = value->getCString();
+		auto inset = dict->valueForKey("backdropInset");
+		if (inset && inset->length() > 0)
+			_backdropInset = inset->getCString();
 	}
 
 	setMaxHPValue(maxHP, false);
