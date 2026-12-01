@@ -59,7 +59,7 @@
 		<frame>
 			<f>NarutoKuramaLink_KnockDown_01</f>
 			<f>NarutoKuramaLink_KnockDown_02</f>
-			<e type="setSound">Audio/NarutoKuramaLink/DEAD.ogg</e>
+			<e type="setSound">Audio/NarutoKuramaLink/dead.ogg</e>
 		</frame>
 	</action>
 	<action name="nAttack">
