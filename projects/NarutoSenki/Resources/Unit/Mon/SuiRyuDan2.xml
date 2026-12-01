@@ -8,6 +8,7 @@
         <p type="attackRangeX">29</p>
         <p type="attackRangeY">15</p>
         <p type="cd">224</p>
+        <p type="behaviour">AutoAI</p>
       </data>
       <frame>
         <f>SuiRyuDan_Move_01</f>

@@ -7,6 +7,7 @@
       <p type="attackRangeX">126</p>
       <p type="attackRangeY">76</p>
       <p type="cd">224</p>
+      <p type="behaviour">AutoAI</p>
     </data>
     <frame>
       <f>Owl_BirdOwl_Walk_01</f>

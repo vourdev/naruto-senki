@@ -352,7 +352,6 @@
             <f>Hagoromo_Skill04_05</f>
             <e type="setDelay">30</e>
             <e type="setChargeMB">-250</e>
-            <e type="setZoomOut">10</e>
             <f>Hagoromo_Skill04_06</f>
             <e type="setDelay">-1.5</e>
             <f>Hagoromo_Skill04_07</f>
@@ -378,7 +377,6 @@
             <e type="setDelay">-1.5</e>
             <f>Hagoromo_Skill04_16</f>
             <e type="setDelay">-1.5</e>
-            <e type="setZoomIn">10</e>
             <e type="setCommand">reInvincible</e>
         </frame>
     </action>
@@ -400,7 +398,6 @@
             <e type="setDelay">-1.5</e>
             <f>Hagoromo_Skill05_03</f>
             <e type="setDelay">-1.5</e>
-            <e type="setZoomOut">10</e>
             <e type="setSound">Audio/Hagoromo/h_s5-sfx_1.ogg</e>
             <f>Hagoromo_Skill05_04</f>
             <e type="setDelay">-1.5</e>
@@ -462,7 +459,6 @@
             <e type="setDelay">-1.5</e>
             <f>Hagoromo_Skill05_30</f>
             <e type="setDelay">-1.5</e>
-            <e type="setZoomIn">10</e>
             <f>Hagoromo_Skill05_31</f>
             <e type="setDelay">-1.5</e>
             <f>Hagoromo_Skill05_32</f>

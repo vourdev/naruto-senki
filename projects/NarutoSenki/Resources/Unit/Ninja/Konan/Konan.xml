@@ -187,12 +187,10 @@
 			<e type="setCommand">setInvincible</e>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<e type="setSound">Audio/Konan/konan_skill4.ogg</e>
-			<e type="setFontEffect">orewa</e>
 			<f>Konan_Skill04_04</f>
 			<f>Konan_Skill04_05</f>
 			<e type="setSkillEffect">smk</e>
 			<f>Konan_Skill04_06</f>
-			<e type="setFontEffect">szzw</e>
 			<e type="setBuff">17</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>

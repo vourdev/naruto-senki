@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
  <unit>
    
-    <action value="Idle">
+    <action name="Idle">
 	 <date>
 	<p type="attackType">Tsunade</p>
         <p type="attackValue">6000</p>
@@ -17,7 +17,7 @@
       </frame>
     </action>
    
-    <action value="Walk">
+    <action name="Walk">
       <frame>
         <f>Tsunade_Walk_01</f>
         <f>Tsunade_Walk_02</f>
@@ -28,7 +28,7 @@
       </frame>
     </action>
    
-    <action value="Hurt">
+    <action name="Hurt">
       <frame>
         <e type="setMove">32</e>
         <f>Tsunade_Hurt_01</f>
@@ -37,13 +37,13 @@
       </frame>
     </action>
    
-   <action value="AirHurt">
+   <action name="AirHurt">
      <frame>
          <f>Tsunade_AirHurt_01</f>
      </frame>
    </action>
    
-   <action value="KnockDown">
+   <action name="KnockDown">
       <frame>
           <f>Tsunade_KnockDown_01</f>
           <e type="setDelay">10</e>
@@ -56,7 +56,7 @@
       </frame>
     </action>
    
-    <action value="Float">
+    <action name="Float">
       <frame>
           <f>Tsunade_Float_01</f>
           <f>Tsunade_Float_02</f>
@@ -64,7 +64,7 @@
       </frame>
     </action>
    
-    <action value="Dead">
+    <action name="Dead">
       <frame>
           <f>Tsunade_KnockDown_01</f>
           <f>Tsunade_KnockDown_02</f>
@@ -73,7 +73,7 @@
       </frame>
     </action>
    
-    <action value="nAttack">
+    <action name="nAttack">
       <date>
 	    <p type="attackType">nAttack</p>
         <p type="attackValue">120</p>
@@ -108,7 +108,7 @@
       </frame>
     </action>
 
-   <action value="skill01">
+   <action name="skill01">
       <date>
           <p type="attackType">aAttack</p>
           <p type="attackValue">260</p>
@@ -144,7 +144,7 @@
      </frame>
    </action>
 
-    <action value="skill02">
+    <action name="skill02">
       <date>
         <p type="attackType">aAttack</p>
         <p type="attackValue">660</p>
@@ -175,7 +175,7 @@
         </frame>
     </action>
 
-    <action value="skill03">
+    <action name="skill03">
       <date>
             <p type="attackType">Summon</p>
             <p type="attackValue">0</p>
@@ -194,7 +194,7 @@
         </frame>
     </action>
 
-   <action value="skill04">
+   <action name="skill04">
      <date>
        <p type="attackType">aAttack</p>
        <p type="attackValue">560</p>
@@ -250,7 +250,7 @@
      </frame>
    </action>
 
-    <action value="skill05">
+    <action name="skill05">
         <date>
       <p type="attackType">cBuff</p>
         <p type="attackValue">0</p>
@@ -278,19 +278,19 @@
         </frame>
     </action> 
 
-    <action value="skill06">
+    <action name="skill06">
         <frame></frame>
     </action>
-    <action value="skill07">
+    <action name="skill07">
         <frame></frame>
     </action>
-    <action value="skill08">
+    <action name="skill08">
         <frame></frame>
     </action>
-    <action value="skill09">
+    <action name="skill09">
         <frame></frame>
     </action>
-    <action value="skill10">
+    <action name="skill10">
         <date>
             <p type="attackType">Idle</p>
             <p type="attackValue">0</p>
@@ -308,7 +308,7 @@
         </frame>
     </action>
 
-    <action value="skill11">
+    <action name="skill11">
         <date>
             <p type="attackType">Walk</p>
             <p type="attackValue">0</p>
@@ -328,7 +328,7 @@
           <f>Tsunade_Skill11_06</f>
         </frame>
     </action>
-    <action value="skill12">
+    <action name="skill12">
         <date>
             <p type="attackType">aAttack</p>
             <p type="attackValue">0</p>

@@ -262,7 +262,7 @@
        <p type="attackValue">0</p>
        <p type="attackRangeX">0</p>
        <p type="attackRangeY">9</p>
-       <p type="cd">0</p>
+       <p type="cd">1</p>
          <p type="combatPoint">800</p>
      </data>
       <frame>

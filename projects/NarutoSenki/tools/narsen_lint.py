@@ -337,12 +337,22 @@ def _read(path: Path) -> str:
 @lru_cache(maxsize=None)
 def hero_enum() -> dict[str, str]:
     text = _read(CLASSES_DIR / "Enums" / "HeroEnum.h")
-    return {m: m for m in re.findall(r"mk_const\((\w+)\)", text)}
+    out = {m: m for m in re.findall(r"mk_const\((\w+)\)", text)}
+    for val in re.findall(r'constexpr\s+const\s+char\s*\*\s*\w+\s*=\s*"([^"]+)"', text):
+        out[val] = val
+    return out
+
+
+@lru_cache(maxsize=None)
+def _hero_enum_aliases() -> dict[str, str]:
+    text = _read(CLASSES_DIR / "Enums" / "HeroEnum.h")
+    return dict(re.findall(r'constexpr\s+const\s+char\s*\*\s*(\w+)\s*=\s*"([^"]+)"', text))
 
 
 def _resolve_names(expr: str) -> list[str]:
+    aliases = _hero_enum_aliases()
     names = re.findall(r'"([^"]+)"', expr)
-    names += re.findall(r"HeroEnum::(\w+)", expr)
+    names += [aliases.get(c, c) for c in re.findall(r"HeroEnum::(\w+)", expr)]
     return names
 
 
@@ -1259,6 +1269,12 @@ class Linter:
                 if label == "font" and (h not in (58, 63) or w < 140):
                     report.add(hero, "ui-size", "error", f"{rel} is {w}x{h}, expected height 58 (legacy 63) and width >= 140")
             elif norm_frame(fname) not in ui:
+                # Transform forms render NSWOS HUD head (HudLayer::setGearAvatar) and NSWOS CutIn
+                # (OugisCutInTemplate::resolveNswosCutInFrame) directly at runtime.
+                if kind == "form" and label == "avatar" and self.loader.case.exists(f"UI/NSWOS/hero/head/{hero}.png"):
+                    continue
+                if kind == "form" and label == "CutIn" and self.loader.case.exists(f"OugisNSWOS/{hero}_CutIn.png"):
+                    continue
                 sev = "error" if kind == "select" else "warning"
                 report.add(hero, "ui-missing", sev, f"no {label} art ({rel} or frame {fname} in UI atlases)")
         # skill icons: present and not the same placeholder copied five times
