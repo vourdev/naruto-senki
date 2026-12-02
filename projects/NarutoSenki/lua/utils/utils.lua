@@ -62,7 +62,8 @@ function tools.registerCustomHeroUISprites()
                     'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
                     'ImmortalSasuke', 'ShindenSasuke',
                     'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'HanJinchuriki', 'RoshiEdo',
-                    'Nagato', 'PainChikusudo', 'PainNingendo', 'PainRoninSamurai'}
+                    'Nagato', 'PainChikusudo', 'PainNingendo', 'PainRoninSamurai', 'PainShurado',
+                    'Fugaku', 'Gengetsu', 'KinkakuGinkaku', 'KashinKoji'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,

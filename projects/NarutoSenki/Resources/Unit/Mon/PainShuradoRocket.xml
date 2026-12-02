@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PainShuradoRocket</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">300</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>PainShurado_Pain_TendoAkatsukiIdle_01</f>
+			<f>PainShurado_Pain_TendoAkatsukiIdle_02</f>
+			<f>PainShurado_Pain_TendoAkatsukiIdle_03</f>
+			<f>PainShurado_Pain_TendoAkatsukiIdle_04</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>PainShurado_Pain_Tendo_Akatsuki_Move_01</f>
+			<f>PainShurado_Pain_Tendo_Akatsuki_Move_02</f>
+			<e type="setSound">Audio/PainShurado/Walk.ogg</e>
+			<f>PainShurado_Pain_Tendo_Akatsuki_Move_03</f>
+			<f>PainShurado_Pain_Tendo_Akatsuki_Move_04</f>
+			<f>PainShurado_Pain_Tendo_Akatsuki_Move_05</f>
+			<e type="setSound">Audio/PainShurado/Walk.ogg</e>
+			<f>PainShurado_Pain_Tendo_Akatsuki_Move_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">110</p>
+			<p type="attackRangeY">123</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>PainShurado_Pain_Tendo_MoveSlash_01</f>
+			<f>PainShurado_Pain_Tendo_MoveSlash_02</f>
+			<e type="setSound">Audio/PainShurado/Pain_Tendo_Eff.ogg</e>
+			<f>PainShurado_Pain_Tendo_MoveSlash_03</f>
+			<f>PainShurado_Pain_Tendo_MoveSlash_04</f>
+			<f>PainShurado_Pain_Tendo_MoveSlash_05</f>
+			<f>PainShurado_Pain_Tendo_MoveSlash_06</f>
+			<f>PainShurado_Pain_Tendo_MoveSlash_07</f>
+			<e type="setSound">Audio/PainShurado/Pain_Tendo.ogg</e>
+			<e type="setSound">Audio/PainShurado/Pain_Tendo.ogg</e>
+			<f>PainShurado_Pain_Tendo_Slash_01</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/PainShurado/Pain_Tendo_EffSlash.ogg</e>
+			<f>PainShurado_Pain_Tendo_Slash_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>PainShurado_Pain_Tendo_Slash_03</f>
+			<f>PainShurado_Pain_Tendo_Slash_04</f>
+			<f>PainShurado_Pain_Tendo_MoveSlash_08</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

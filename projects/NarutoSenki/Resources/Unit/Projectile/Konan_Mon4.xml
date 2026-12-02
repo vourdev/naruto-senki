@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Konan_Mon4</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">49</p>
+			<p type="attackRangeY">47</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Konan_Mon4_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Konan_Mon4_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">35</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setChargeB">-29</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon4_01</f>
+			<e type="setChargeB">-29</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon4_02</f>
+			<e type="setChargeB">-29</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon4_03</f>
+			<e type="setChargeB">-29</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon4_04</f>
+			<e type="setChargeB">-29</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon4_05</f>
+			<e type="setChargeB">-29</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon4_06</f>
+			<e type="setChargeB">-29</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon4_07</f>
+			<e type="setChargeB">-29</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon4_08</f>
+			<e type="setChargeB">-29</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon4_09</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageFilter
@@ -749,6 +750,15 @@ def main() -> int:
     if missing:
         print("[NSWOS_UI] missing sources:\n  " + "\n  ".join(missing))
         return 1
+    # HUD head/slain art for units that have no sprite sheets (AnimalPath, AsuraPath, NarakaPath,
+    # SakonUkon) is hand-made and cannot be regenerated; keep it across the full rebuild.
+    preserved: dict[str, Path] = {}
+    for sub in ("hero/head", "hero/slain"):
+        for png in sorted((OUT_DIR / sub).glob("*.png")):
+            preserved[f"{sub}/{png.stem}"] = png
+    stash = Path(tempfile.mkdtemp(prefix="nswos_keep_"))
+    for key, src in preserved.items():
+        shutil.copy2(src, stash / f"{key.replace('/', '__')}.png")
     if OUT_DIR.exists():
         shutil.rmtree(OUT_DIR)
     card_src = BRANDING / "skill_record_bg.png"
@@ -765,6 +775,18 @@ def main() -> int:
         ratios["title/studio"] = store("title/studio", STUDIO_SPLASH, 320 / 939 / K, 1.5)
     copy_font()
     ratios.update(build_heroes())
+    kept = []
+    for key, src in preserved.items():
+        if key in ratios:
+            continue
+        dst = OUT_DIR / f"{key}.png"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(stash / f"{key.replace('/', '__')}.png", dst)
+        ratios[key] = 1.0
+        kept.append(key)
+    shutil.rmtree(stash, ignore_errors=True)
+    if kept:
+        print(f"[NSWOS_UI] kept {len(kept)} hand-made portrait(s): " + ", ".join(k.split('/', 2)[-1] for k in kept))
     ratios.update(build_hud())
     ratios.update(build_record_box())
     ratios.update(build_shop())

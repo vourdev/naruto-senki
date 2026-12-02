@@ -33,6 +33,11 @@
 #include "Shinobi/PainChikusudo.hpp"
 #include "Shinobi/PainNingendo.hpp"
 #include "Shinobi/PainRoninSamurai.hpp"
+#include "Shinobi/PainShurado.hpp"
+#include "Shinobi/Fugaku.hpp"
+#include "Shinobi/Gengetsu.hpp"
+#include "Shinobi/KinkakuGinkaku.hpp"
+#include "Shinobi/KashinKoji.hpp"
 #include "Kuchiyose/PainBanteng.hpp"
 #include "Kuchiyose/PainBadak.hpp"
 #include "Kuchiyose/PainKepiting.hpp"
@@ -197,6 +202,12 @@ public:
 		is("PainChikusudo") ptr = new PainChikusudo();
 		is("PainNingendo") ptr = new PainNingendo();
 		is("PainRoninSamurai") ptr = new PainRoninSamurai();
+		is("PainShurado") ptr = new PainShurado();
+		// V8 sprite pack batch
+		is("Fugaku") ptr = new Fugaku();
+		is("Gengetsu") ptr = new Gengetsu();
+		is("KinkakuGinkaku") ptr = new KinkakuGinkaku();
+		is("KashinKoji") ptr = new KashinKoji();
 		is("PainBanteng") ptr = new PainBanteng();
 		is("PainBadak") ptr = new PainBadak();
 		is("PainKepiting") ptr = new PainKepiting();

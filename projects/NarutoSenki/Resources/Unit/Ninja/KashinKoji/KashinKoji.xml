@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KashinKoji</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">34</p>
+			<p type="attackRangeY">83</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>KashinKoji_Idle_01</f>
+			<f>KashinKoji_Idle_02</f>
+			<f>KashinKoji_Idle_03</f>
+			<f>KashinKoji_Idle_04</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>KashinKoji_Walk_01</f>
+			<f>KashinKoji_Walk_02</f>
+			<e type="setSound">Audio/KashinKoji/Walk.ogg</e>
+			<f>KashinKoji_Walk_03</f>
+			<f>KashinKoji_Walk_04</f>
+			<f>KashinKoji_Walk_05</f>
+			<e type="setSound">Audio/KashinKoji/Walk.ogg</e>
+			<f>KashinKoji_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<e type="setSound">Audio/KashinKoji/KashinKoji_Hurt.ogg</e>
+			<f>KashinKoji_Hurt_01</f>
+			<f>KashinKoji_Hurt_02</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>KashinKoji_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>KashinKoji_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>KashinKoji_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>KashinKoji_KnockDown_03</f>
+			<f>KashinKoji_KnockDown_04</f>
+			<f>KashinKoji_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>KashinKoji_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>KashinKoji_Float_02</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<e type="setSound">Audio/KashinKoji/KashinKoji_Dead.ogg</e>
+			<f>KashinKoji_KnockDown_01</f>
+			<f>KashinKoji_KnockDown_02</f>
+			<f>KashinKoji_KnockDown_03</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>KashinKoji_NAttack_01</f>
+			<f>KashinKoji_NAttack_02</f>
+			<f>KashinKoji_NAttack_03</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>KashinKoji_NAttack_04</f>
+			<e type="setSound">Audio/KashinKoji/Sw1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>KashinKoji_NAttack_05</f>
+			<f>KashinKoji_NAttack_06</f>
+			<f>KashinKoji_NAttack_07</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>KashinKoji_NAttack_08</f>
+			<e type="setSound">Audio/KashinKoji/Sw2.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>KashinKoji_NAttack_09</f>
+			<f>KashinKoji_NAttack_10</f>
+			<f>KashinKoji_NAttack_11</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">232</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>KashinKoji_Skill01_01</f>
+			<e type="setSound">Audio/KashinKoji/PreRasenggan_Effect.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill01_02</f>
+			<f>KashinKoji_Skill01_03</f>
+			<f>KashinKoji_Skill01_04</f>
+			<f>KashinKoji_Skill01_05</f>
+			<f>KashinKoji_Skill01_06</f>
+			<e type="setSound">Audio/KashinKoji/MassiveRasengan.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill01_07</f>
+			<e type="setMove">75</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill01_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill01_09</f>
+			<f>KashinKoji_Skill01_10</f>
+			<f>KashinKoji_Skill01_11</f>
+			<f>KashinKoji_Skill01_12</f>
+			<f>KashinKoji_Skill01_13</f>
+			<f>KashinKoji_Skill01_14</f>
+			<e type="setSound">Audio/KashinKoji/DamageRasen.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill01_15</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill01_16</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill01_17</f>
+			<f>KashinKoji_Skill01_18</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">500</p>
+			<p type="attackRangeX">128</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>KashinKoji_Skill02_01</f>
+			<f>KashinKoji_Skill02_02</f>
+			<f>KashinKoji_Skill02_03</f>
+			<e type="setSound">Audio/KashinKoji/FlameBombs1.ogg</e>
+			<f>KashinKoji_Skill02_04</f>
+			<f>KashinKoji_Skill02_05</f>
+			<e type="setSound">Audio/KashinKoji/Fire.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill02_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill02_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill02_08</f>
+			<f>KashinKoji_Skill02_09</f>
+			<f>KashinKoji_Skill02_10</f>
+			<f>KashinKoji_Skill02_11</f>
+			<f>KashinKoji_Skill02_12</f>
+			<f>KashinKoji_Skill02_13</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">429</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>KashinKoji_Skill03_01</f>
+			<e type="setSound">Audio/KashinKoji/DarkSwamp.ogg</e>
+			<f>KashinKoji_Skill03_02</f>
+			<f>KashinKoji_Skill03_03</f>
+			<e type="setSound">Audio/KashinKoji/suiryudan.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill03_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill03_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill03_06</f>
+			<f>KashinKoji_Skill03_07</f>
+			<f>KashinKoji_Skill03_08</f>
+			<e type="setSound">Audio/KashinKoji/FlameBombs1.ogg</e>
+			<f>KashinKoji_Skill03_09</f>
+			<f>KashinKoji_Skill03_10</f>
+			<e type="setSound">Audio/KashinKoji/Flame2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill03_11</f>
+			<f>KashinKoji_Skill03_12</f>
+			<f>KashinKoji_Skill03_13</f>
+			<f>KashinKoji_Skill03_14</f>
+			<e type="setSound">Audio/KashinKoji/SFX2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill03_15</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill03_16</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill03_17</f>
+			<f>KashinKoji_Skill03_18</f>
+			<f>KashinKoji_Skill03_19</f>
+			<f>KashinKoji_Skill03_20</f>
+			<f>KashinKoji_Skill03_21</f>
+			<f>KashinKoji_Skill03_22</f>
+			<f>KashinKoji_Skill03_23</f>
+			<f>KashinKoji_Skill03_24</f>
+			<f>KashinKoji_Skill03_25</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>KashinKoji_Skill04_01</f>
+			<e type="setSound">Audio/KashinKoji/Summoning.ogg</e>
+			<f>KashinKoji_Skill04_02</f>
+			<f>KashinKoji_Skill04_03</f>
+			<f>KashinKoji_Skill04_04</f>
+			<f>KashinKoji_Skill04_05</f>
+			<f>KashinKoji_Skill04_06</f>
+			<f>KashinKoji_Skill04_07</f>
+			<f>KashinKoji_Skill04_08</f>
+			<f>KashinKoji_Skill04_09</f>
+			<f>KashinKoji_Skill04_10</f>
+			<e type="setSound">Audio/KashinKoji/Rock.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill04_11</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill04_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill04_13</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill04_14</f>
+			<e type="setSound">Audio/KashinKoji/Smoke.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill04_15</f>
+			<f>KashinKoji_Skill04_16</f>
+			<f>KashinKoji_Skill04_17</f>
+			<f>KashinKoji_Skill04_18</f>
+			<f>KashinKoji_Skill04_19</f>
+			<f>KashinKoji_Skill04_20</f>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">587</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>KashinKoji_Skill05_01</f>
+			<f>KashinKoji_Skill05_02</f>
+			<f>KashinKoji_Skill05_03</f>
+			<f>KashinKoji_Skill05_04</f>
+			<e type="setSound">Audio/KashinKoji/weishoupao.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill05_05</f>
+			<f>KashinKoji_Skill05_06</f>
+			<f>KashinKoji_Skill05_07</f>
+			<f>KashinKoji_Skill05_08</f>
+			<f>KashinKoji_Skill05_09</f>
+			<f>KashinKoji_Skill05_10</f>
+			<f>KashinKoji_Skill05_11</f>
+			<f>KashinKoji_Skill05_12</f>
+			<f>KashinKoji_Skill05_13</f>
+			<f>KashinKoji_Skill05_14</f>
+			<f>KashinKoji_Skill05_15</f>
+			<f>KashinKoji_Skill05_16</f>
+			<f>KashinKoji_Skill05_17</f>
+			<f>KashinKoji_Skill05_18</f>
+			<f>KashinKoji_Skill05_19</f>
+			<f>KashinKoji_Skill05_20</f>
+			<e type="setSound">Audio/KashinKoji/FlameBombs1.ogg</e>
+			<f>KashinKoji_Skill05_21</f>
+			<f>KashinKoji_Skill05_22</f>
+			<e type="setSound">Audio/KashinKoji/Fire.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill05_23</f>
+			<f>KashinKoji_Skill05_24</f>
+			<f>KashinKoji_Skill05_25</f>
+			<f>KashinKoji_Skill05_26</f>
+			<f>KashinKoji_Skill05_27</f>
+			<f>KashinKoji_Skill05_28</f>
+			<f>KashinKoji_Skill05_29</f>
+			<e type="setSound">Audio/KashinKoji/PreRasenggan_Effect.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill05_30</f>
+			<f>KashinKoji_Skill05_31</f>
+			<f>KashinKoji_Skill05_32</f>
+			<f>KashinKoji_Skill05_33</f>
+			<f>KashinKoji_Blank</f>
+			<e type="setMove">250</e>
+			<f>KashinKoji_Skill05_34</f>
+			<f>KashinKoji_Skill05_35</f>
+			<e type="setSound">Audio/KashinKoji/MassiveRasengan.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill05_36</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill05_37</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill05_38</f>
+			<f>KashinKoji_Skill05_39</f>
+			<f>KashinKoji_Skill05_40</f>
+			<f>KashinKoji_Skill05_41</f>
+			<f>KashinKoji_Skill05_42</f>
+			<e type="setSound">Audio/KashinKoji/ExArrow052.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KashinKoji_Skill05_43</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill05_44</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill05_45</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill05_46</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill05_47</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KashinKoji_Skill05_48</f>
+			<f>KashinKoji_Skill05_48</f>
+			<f>KashinKoji_Skill05_49</f>
+			<f>KashinKoji_Skill05_50</f>
+			<f>KashinKoji_Skill05_51</f>
+			<f>KashinKoji_Skill05_52</f>
+			<f>KashinKoji_Skill05_53</f>
+			<f>KashinKoji_Skill05_54</f>
+			<f>KashinKoji_Skill05_55</f>
+			<e type="setOugis">10</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<frame />
+	</action>
+</unit>
