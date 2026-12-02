@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">UzumakiAshina</p>
+			<p type="attackValue">5500</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">75</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>UzumakiAshina_Idle_01</f>
+			<f>UzumakiAshina_Idle_02</f>
+			<f>UzumakiAshina_Idle_03</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>UzumakiAshina_Walk_01</f>
+			<f>UzumakiAshina_Walk_02</f>
+			<f>UzumakiAshina_Walk_03</f>
+			<f>UzumakiAshina_Walk_04</f>
+			<f>UzumakiAshina_Walk_05</f>
+			<f>UzumakiAshina_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>UzumakiAshina_Hurt_01</f>
+			<f>UzumakiAshina_Hurt_02</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>UzumakiAshina_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>UzumakiAshina_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiAshina_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>UzumakiAshina_KnockDown_03</f>
+			<f>UzumakiAshina_KnockDown_04</f>
+			<f>UzumakiAshina_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>UzumakiAshina_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiAshina_Float_02</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>UzumakiAshina_KnockDown_01</f>
+			<f>UzumakiAshina_KnockDown_02</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">95</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>UzumakiAshina_NAttack_01</f>
+			<f>UzumakiAshina_NAttack_02</f>
+			<f>UzumakiAshina_NAttack_03</f>
+			<f>UzumakiAshina_NAttack_04</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<f>UzumakiAshina_NAttack_05</f>
+			<e type="setMove">16</e>
+			<f>UzumakiAshina_NAttack_06</f>
+			<f>UzumakiAshina_NAttack_07</f>
+			<f>UzumakiAshina_NAttack_08</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">406</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+			<p type="combatPoint">1240</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/poof.ogg</e>
+			<f>UzumakiAshina_Skill01_01</f>
+			<f>UzumakiAshina_Skill01_02</f>
+			<f>UzumakiAshina_Skill01_03</f>
+			<f>UzumakiAshina_Skill01_04</f>
+			<f>UzumakiAshina_Skill01_05</f>
+			<f>UzumakiAshina_Skill01_06</f>
+			<f>UzumakiAshina_Skill01_07</f>
+			<e type="setDelay">15</e>
+			<f>UzumakiAshina_Skill01_08</f>
+			<e type="setChargeB">50</e>
+			<f>UzumakiAshina_Skill01_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/UzumakiAshina/Slash1.ogg</e>
+			<f>UzumakiAshina_Skill01_10</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill01_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill01_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill01_13</f>
+			<f>UzumakiAshina_Skill01_08</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">238</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+			<p type="combatPoint">3145</p>
+		</data>
+		<frame>
+			<f>UzumakiAshina_Skill02_01</f>
+			<e type="setSound">Audio/UzumakiAshina/Ashina_skill2.ogg</e>
+			<f>UzumakiAshina_Skill02_02</f>
+			<f>UzumakiAshina_Skill02_03</f>
+			<f>UzumakiAshina_Skill02_04</f>
+			<f>UzumakiAshina_Skill02_05</f>
+			<f>UzumakiAshina_Skill02_06</f>
+			<f>UzumakiAshina_Skill02_07</f>
+			<f>UzumakiAshina_Skill02_08</f>
+			<f>UzumakiAshina_Ashina_blankframe</f>
+			<e type="setDelay">10</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>UzumakiAshina_Ashina_blankframe</f>
+			<f>UzumakiAshina_Skill02_09</f>
+			<f>UzumakiAshina_Skill02_10</f>
+			<f>UzumakiAshina_Skill02_11</f>
+			<e type="setSound">Audio/UzumakiAshina/Ashina_skill2_2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill02_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill02_13</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>UzumakiAshina_Skill02_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill02_15</f>
+			<e type="setMon">UzumakiAshinaShinshoFuin</e>
+			<f>UzumakiAshina_Skill02_16</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">218</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">20</p>
+			<p type="combatPoint">3990</p>
+		</data>
+		<frame>
+			<f>UzumakiAshina_Skill03_01</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiAshina_Skill03_02</f>
+			<e type="setDelay">1</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill03_03</f>
+			<e type="setDelay">1</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill03_04</f>
+			<e type="setDelay">1</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill03_05</f>
+			<e type="setDelay">1</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill03_06</f>
+			<e type="setDelay">1</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill03_07</f>
+			<e type="setDelay">1</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill03_08</f>
+			<e type="setDelay">1</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill03_09</f>
+			<e type="setDelay">1</e>
+			<e type="setSound">Audio/UzumakiAshina/Slash1.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill03_10</f>
+			<f>UzumakiAshina_Skill03_11</f>
+			<f>UzumakiAshina_Skill03_12</f>
+			<e type="setMove">-20</e>
+			<f>UzumakiAshina_Skill03_12</f>
+			<e type="setMove">-20</e>
+			<f>UzumakiAshina_Skill03_13</f>
+			<e type="setDelay">25</e>
+			<f>UzumakiAshina_Skill03_14</f>
+			<e type="setMove">200</e>
+			<e type="setSound">Audio/UzumakiAshina/Ashina_skill3.ogg</e>
+			<f>UzumakiAshina_Skill03_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill03_16</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill03_17</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill03_18</f>
+			<f>UzumakiAshina_Skill03_19</f>
+			<f>UzumakiAshina_Skill03_20</f>
+			<e type="setDelay">25</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">330</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">5460</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<f>UzumakiAshina_Skill04_01</f>
+			<f>UzumakiAshina_Skill04_02</f>
+			<e type="setSound">Audio/UzumakiAshina/Slash1.ogg</e>
+			<f>UzumakiAshina_Skill04_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill04_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill04_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill04_06</f>
+			<f>UzumakiAshina_Skill04_07</f>
+			<f>UzumakiAshina_Skill04_08</f>
+			<f>UzumakiAshina_Skill03_20</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiAshina_Skill04_09</f>
+			<e type="setSound">Audio/UzumakiAshina/weishoupao.ogg</e>
+			<e type="setMove">45</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill04_10</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill04_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill04_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill04_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill04_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill04_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill04_16</f>
+			<f>UzumakiAshina_Skill01_08</f>
+			<e type="setDelay">20</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">782</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">7540</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/UzumakiAshina/Suzou_effect.ogg</e>
+			<f>UzumakiAshina_Skill05_01</f>
+			<e type="setCommand">setInvincible</e>
+			<f>UzumakiAshina_Skill05_02</f>
+			<f>UzumakiAshina_Skill05_03</f>
+			<e type="setDelay">10</e>
+			<e type="setOugis">10</e>
+			<f>UzumakiAshina_Skill05_04</f>
+			<f>UzumakiAshina_Skill05_05</f>
+			<e type="setDelay">1</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>UzumakiAshina_Skill05_06</f>
+			<e type="setDelay">1</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>UzumakiAshina_Skill05_07</f>
+			<e type="setDelay">1</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>UzumakiAshina_Skill05_06</f>
+			<e type="setDelay">1</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>UzumakiAshina_Skill05_05</f>
+			<e type="setDelay">1</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>UzumakiAshina_Skill05_04</f>
+			<e type="setDelay">1</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>UzumakiAshina_Skill05_03</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiAshina_Skill05_08</f>
+			<e type="setSound">Audio/UzumakiAshina/Slash2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill05_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiAshina_Skill05_10</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>UzumakiAshina_Skill05_12</f>
+			<f>UzumakiAshina_Skill05_13</f>
+			<e type="setDelay">20</e>
+			<f>UzumakiAshina_Skill05_14</f>
+			<f>UzumakiAshina_Skill05_15</f>
+			<e type="setDelay">10</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+            
+        </frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">360</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+            
+        </frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+        </frame>
+	</action>
+</unit>

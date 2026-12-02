@@ -41,14 +41,14 @@ ns.CharactersLayout = {
     'Iruka',        'Mizuki',       'Hayate',       'Genma',        'Raido',        'Aoba',         'Ibiki',        'Dankato',
     -- Row 2: Cloud & Mist Rare
     'Darui',        'Cee',          'Omoi',         'Motoi',        'Ao',           'Chojuro',      'Kushimaru',    'Mangetsu',
-    -- Row 3: ANBU / Konoha + Edo Tensei legends (Gengetsu, Kinkaku & Ginkaku, Fugaku)
-    'Yamato',       'Gengetsu',     'KinkakuGinkaku', 'Fugaku',     _None,          _None,          _None,          _None,
+    -- Row 3: ANBU / Konoha + Edo Tensei legends (Gengetsu, Kinkaku & Ginkaku, Fugaku) + Uzumaki Ancestors
+    'Yamato',       'Gengetsu',     'KinkakuGinkaku', 'Fugaku',     'UzumakiAshina', 'UzumakiMito', _None,          _None,
 
-    -- Page 5: EXTRA — Movie, Shinden & Mythical / Otsutsuki (10 + 14 '?')
+    -- Page 5: EXTRA — Movie, Shinden & Mythical / Otsutsuki
     -- Row 1: Movie & Shinden (left) | Otsutsuki / Mythical (right)
     'Toneri',       'Menma',        'ShindenSasuke', 'NarutoHokage', 'Kaguya',      'Hagoromo',     'Ashura',       'Isshiki',
     -- Row 2: New Era & Otsutsuki II
-    'Boruto',       'KonohamaruAdult', 'Kawaki',   'Mitsuki',      'Hamura',       'Momoshiki',    _None,          _None,
+    'Boruto',       'KonohamaruAdult', 'Kawaki',   'Mitsuki',      'Hamura',       'Momoshiki',    'RikudoSennin', _None,
     -- Row 3: New Era II (Kashin Koji = Kara)
     'OugaYatsume',  'Matsuri',       'KashinKoji',   _None,          _None,          _None,          _None,          _None,
 }
@@ -96,6 +96,7 @@ ns.RosterPages = {
             { row = 1, col = 0, cols = 8, label = 'CLOUD & MIST RARE' },
             { row = 2, col = 0, cols = 1, label = 'ANBU / KONOHA' },
             { row = 2, col = 1, cols = 3, label = 'EDO TENSEI' },
+            { row = 2, col = 4, cols = 2, label = 'UZUMAKI' },
         },
     },
     {
@@ -106,7 +107,7 @@ ns.RosterPages = {
             { row = 0, col = 0, cols = 4, label = 'MOVIE & SHINDEN' },
             { row = 0, col = 4, cols = 4, label = 'OTSUTSUKI' },
             { row = 1, col = 0, cols = 4, label = 'NEW ERA' },
-            { row = 1, col = 4, cols = 2, label = 'OTSUTSUKI II' },
+            { row = 1, col = 4, cols = 3, label = 'OTSUTSUKI II' },
             { row = 2, col = 0, cols = 3, label = 'NEW ERA II' },
         },
     },

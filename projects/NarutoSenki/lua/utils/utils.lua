@@ -63,7 +63,8 @@ function tools.registerCustomHeroUISprites()
                     'ImmortalSasuke', 'ShindenSasuke',
                     'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'HanJinchuriki', 'RoshiEdo',
                     'Nagato', 'PainChikusudo', 'PainNingendo', 'PainRoninSamurai', 'PainShurado',
-                    'Fugaku', 'Gengetsu', 'KinkakuGinkaku', 'KashinKoji'}
+                    'Fugaku', 'Gengetsu', 'KinkakuGinkaku', 'KashinKoji',
+                    'RikudoSennin', 'UzumakiAshina', 'UzumakiMito'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,
@@ -117,7 +118,7 @@ function tools.registerCustomHeroUISprites()
     -- stock heroes whose kit was replaced by a pack (mirror of Cocos2dxHelper.hpp
     -- registerCustomHeroUISprites): loose UI art overrides their atlas frames, e.g. the V7
     -- Select/Pain_font.png plate over the one in Select.plist
-    for _, h in ipairs({'Kiba', 'Hinata', 'Nagato', 'Pain'}) do
+    for _, h in ipairs({'Kiba', 'Hinata', 'Nagato', 'Pain', 'Neji', 'Karin'}) do
         for _, fs in ipairs({{'Select/', '_select.png'}, {'Select/', '_half.png'}, {'Select/', '_font.png'},
                              {'UI/', '_avatar.png'}, {'Ougis/', '_CutIn.png'}, {'Record/', '_full.png'},
                              {'Result/', '_small.png'}, {'Report/', '_rp.png'}, {'Report/', '_rpf.png'}}) do

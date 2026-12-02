@@ -54,6 +54,10 @@ namespace HeroEnum
 	mk_const(Gengetsu);
 	mk_const(KinkakuGinkaku);
 	mk_const(KashinKoji);
+	// V9 sprite pack batch
+	mk_const(RikudoSennin);
+	mk_const(UzumakiAshina);
+	mk_const(UzumakiMito);
 
 	// Pain Chikusudo summons (V7 "Chikusudo")
 	mk_const(PainBanteng);

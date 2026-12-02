@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">UzumakiMitoHasan</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Hasan</p>
+		</data>
+		<frame>
+			<f>UzumakiMito_Effek_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>UzumakiMito_Effek_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>UzumakiMito_Effek_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1200</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>UzumakiMito_Effek_01</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>UzumakiMito_Effek_02</f>
+			<f>UzumakiMito_Effek_03</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill5_2.ogg</e>
+			<f>UzumakiMito_Effek_04</f>
+			<f>UzumakiMito_Effek_05</f>
+			<f>UzumakiMito_Effek_06</f>
+			<f>UzumakiMito_Effek_07</f>
+			<f>UzumakiMito_Effek_08</f>
+			<f>UzumakiMito_Effek_09</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

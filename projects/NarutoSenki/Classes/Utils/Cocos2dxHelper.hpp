@@ -250,7 +250,7 @@ static inline void registerCustomHeroUISprites()
 	// stock heroes whose kit was replaced by a pack with another costume (V5: Kiba/Hinata War,
 	// Nagato Edo Tensei; V7: Pain Tendo): loose UI art made from their NSWOS portraits overrides the
 	// atlas frames (Select.plist ships its own Pain_font.png plate: the loose V7 one wins)
-	for (const string h : {"Kiba", "Hinata", "Nagato", "Pain"})
+	for (const string h : {"Kiba", "Hinata", "Nagato", "Pain", "Neji", "Karin"})
 	{
 		// {folder, suffix}: <folder>/<hero><suffix> overrides frame <hero><suffix>
 		for (const auto &pair : {std::pair<const char *, const char *>{"Select/", "_select.png"},

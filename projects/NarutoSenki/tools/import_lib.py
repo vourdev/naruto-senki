@@ -72,7 +72,9 @@ def legacy_to_engine_xml(text: str) -> str:
     for a, b in ((r"<animation>", "<unit>"), (r"</animation>", "</unit>"),
                  (r'(<action\s+)neme="', r'\1name="'),  # mod packs misspell the attribute
                  (r'<action\s+value="', '<action name="'), (r"<date>", "<data>"), (r"</date>", "</data>"),
-                 (r'<coldName\s+type="coldDown">', '<p type="cd">'), (r"</coldName>", "</p>"),
+                 (r'<coldName\s+type="cold(?:Down|Name)">', '<p type="cd">'),
+                 (r'<coldName\s+type="([^"]+)">', r'<p type="\1">'),
+                 (r"</coldName>", "</p>"),
                  (r"<dateName\s+", "<p "), (r"</dateName>", "</p>"),
                  (r"<frameName>", "<f>"), (r"</frameName>", "</f>"),
                  (r"<eventName\s+", "<e "), (r"</eventName>", "</e>")):

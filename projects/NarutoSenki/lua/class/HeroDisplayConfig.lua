@@ -169,6 +169,9 @@ HeroDisplayConfig.Entries = {
     OugaYatsume    = { kanji = 'オウガ ヤツメ', name = 'OUGA YATSUME' },
     Matsuri        = { kanji = 'マツリ',     name = 'MATSURI' },
     ShindenSasuke  = { kanji = '宇智波佐助', name = 'SHINDEN SASUKE' },
+    RikudoSennin   = { kanji = '六道仙人',   name = 'RIKUDO SENNIN' },
+    UzumakiAshina  = { kanji = '漩涡芦名',   name = 'UZUMAKI ASHINA' },
+    UzumakiMito    = { kanji = '漩涡水户',   name = 'UZUMAKI MITO' },
     Dummy          = { kanji = '木桩傀儡',   name = 'DUMMY' },
 }
 
