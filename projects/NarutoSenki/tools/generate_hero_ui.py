@@ -64,6 +64,14 @@ HEROES = {
     "Ay": (["Ay"], "四代目雷影", "RAIKAGE A"),
     "Mei": (["Mei"], "照美メイ", "TERUMI MEI"),
     "Onoki": (["Onoki"], "オオノキ", "ONOKI"),
+    # V8 sprite pack batch
+    "Fugaku": (["Fugaku"], "宇智波富岳", "UCHIHA FUGAKU"),
+    "Gengetsu": (["Gengetsu"], "鬼灯幻月", "HOZUKI GENGETSU"),
+    "KinkakuGinkaku": (["KinkakuGinkaku"], "金角银角", "KINKAKU & GINKAKU"),
+    "KashinKoji": (["KashinKoji"], "果心居士", "KASHIN KOJI"),
+    "PainShurado": (["PainShurado"], "佩恩 修罗道", "PAIN SHURADO"),
+    # Konan's kit was replaced by the "Konan Akatsuki" pack: icons show the new jutsu
+    "Konan": (["Konan"], "小南", "KONAN"),
 }
 
 FONT_JP = ["/System/Library/Fonts/ヒラギノ角ゴシック W8.ttc", "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",

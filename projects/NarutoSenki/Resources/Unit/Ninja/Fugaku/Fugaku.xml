@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Fugaku</p>
+			<p type="attackValue">5500</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">85</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Fugaku_Idle_01</f>
+			<f>Fugaku_Idle_02</f>
+			<f>Fugaku_Idle_03</f>
+			<f>Fugaku_Idle_04</f>
+			<f>Fugaku_Idle_05</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Fugaku_Walk_01</f>
+			<f>Fugaku_Walk_02</f>
+			<e type="setSound">Audio/Fugaku/f_n_4.ogg</e>
+			<f>Fugaku_Walk_03</f>
+			<f>Fugaku_Walk_04</f>
+			<f>Fugaku_Walk_05</f>
+			<e type="setSound">Audio/Fugaku/f_n_4.ogg</e>
+			<f>Fugaku_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Fugaku_Hurt_01</f>
+			<f>Fugaku_Hurt_02</f>
+			<e type="setSound">Audio/Fugaku/Fuga_Hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Fugaku_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Fugaku_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>Fugaku_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>Fugaku_KnockDown_03</f>
+			<f>Fugaku_KnockDown_04</f>
+			<f>Fugaku_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Fugaku_Float_01</f>
+			<f>Fugaku_Float_02</f>
+			<f>Fugaku_Float_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Fugaku_KnockDown_01</f>
+			<f>Fugaku_KnockDown_02</f>
+			<e type="setSound">Audio/Fugaku/Fuga_Death.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">60</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Fugaku_Fuga_nAttack_001</f>
+			<f>Fugaku_Fuga_nAttack_002</f>
+			<f>Fugaku_Fuga_nAttack_003</f>
+			<e type="setMove">4</e>
+			<f>Fugaku_Fuga_nAttack_004</f>
+			<e type="setSound">Audio/Fugaku/f_n_1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Fugaku_Fuga_nAttack_005</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Fugaku_Fuga_nAttack_006</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Fugaku_Fuga_nAttack_007</f>
+			<f>Fugaku_Fuga_nAttack_008</f>
+			<f>Fugaku_Fuga_nAttack_009</f>
+			<f>Fugaku_Fuga_nAttack_010</f>
+			<f>Fugaku_Fuga_nAttack_011</f>
+			<e type="setSound">Audio/Fugaku/f_n_2.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Fugaku_Fuga_nAttack_012</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Fugaku_Fuga_nAttack_013</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Fugaku_Fuga_nAttack_014</f>
+			<f>Fugaku_Fuga_nAttack_015</f>
+			<f>Fugaku_Fuga_nAttack_016</f>
+			<f>Fugaku_Fuga_nAttack_017</f>
+			<f>Fugaku_Fuga_nAttack_018</f>
+			<f>Fugaku_Fuga_nAttack_019</f>
+			<e type="setSound">Audio/Fugaku/f_n_3.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_nAttack_020</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Fugaku_Fuga_nAttack_021</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Fugaku_Fuga_nAttack_022</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_nAttack_023</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_nAttack_024</f>
+			<f>Fugaku_Fuga_nAttack_025</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">86</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
+			<p type="combatPoint">1560</p>
+		</data>
+		<frame>
+			<f>Fugaku_Fuga_Skill01_001</f>
+			<f>Fugaku_Fuga_Skill01_002</f>
+			<e type="setSound">Audio/Fugaku/Fuga_1_1.ogg</e>
+			<f>Fugaku_Fuga_Skill01_003</f>
+			<e type="setMove">4</e>
+			<f>Fugaku_Fuga_Skill01_004</f>
+			<e type="setSound">Audio/Fugaku/f_1_1.ogg</e>
+			<e type="setAttackBox">sl_hit</e>
+			<f>Fugaku_Fuga_Skill01_005</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill01_006</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill01_007</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill01_008</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill01_009</f>
+			<f>Fugaku_Fuga_Skill01_010</f>
+			<f>Fugaku_Fuga_Skill01_011</f>
+			<e type="setCommand">setInvincible</e>
+			<e type="setCommand">findTarget</e>
+			<f>Fugaku_Fuga_Inf_00</f>
+			<e type="setCommand">setTransport</e>
+			<f>Fugaku_Fuga_Skill01_012</f>
+			<e type="setSound">Audio/Fugaku/Fuga_1_2.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Fugaku_Fuga_Skill01_013</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Fugaku_Fuga_Skill01_014</f>
+			<f>Fugaku_Fuga_Skill01_015</f>
+			<e type="setSound">Audio/Fugaku/f_1_2.ogg</e>
+			<e type="setAttackBox">sl_hit</e>
+			<e type="setCommand">reInvincible</e>
+			<f>Fugaku_Fuga_Skill01_016</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill01_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill01_018</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill01_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill01_020</f>
+			<f>Fugaku_Fuga_Skill01_021</f>
+			<f>Fugaku_Fuga_Skill01_022</f>
+			<e type="setCommand">setInvincible</e>
+			<e type="setCommand">findTarget</e>
+			<f>Fugaku_Fuga_Inf_00</f>
+			<e type="setCommand">setTransport</e>
+			<f>Fugaku_Fuga_Skill01_023</f>
+			<f>Fugaku_Fuga_Skill01_024</f>
+			<e type="setSound">Audio/Fugaku/f_1_3.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Fugaku_Fuga_Skill01_025</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill01_026</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill01_027</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill01_028</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill01_029</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill01_030</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill01_031</f>
+			<f>Fugaku_Fuga_Skill01_032</f>
+			<f>Fugaku_Fuga_Skill01_033</f>
+			<e type="setCommand">reInvincible</e>
+			<f>Fugaku_Fuga_Inf_00</f>
+			<e type="setCommand">setTransport</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">102</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+			<p type="combatPoint">1980</p>
+		</data>
+		<frame>
+			<f>Fugaku_Fuga_Skill05_043</f>
+			<e type="setSound">Audio/Fugaku/Fuga_2_1.ogg</e>
+			<f>Fugaku_Fuga_Skill02_001</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Fugaku_Fuga_Skill02_002</f>
+			<e type="setSound">Audio/Fugaku/f_2_1.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>Fugaku_Fuga_Skill02_003</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Fugaku_Fuga_Skill02_004</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill02_005</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill02_006</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill02_007</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill02_008</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill02_009</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill02_010</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill02_011</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill02_012</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill02_013</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill02_014</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill02_015</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill02_016</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill02_017</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill02_018</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill02_019</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill02_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill02_021</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill02_022</f>
+			<e type="setAttackBox">c_hit</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">65</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>Fugaku_Fuga_Skill05_043</f>
+			<f>Fugaku_Fuga_Skill03_001</f>
+			<e type="setSound">Audio/Fugaku/f_3_1.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Fugaku_Fuga_Skill03_002</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Fugaku_Fuga_Skill03_003</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Fugaku_Fuga_Skill03_004</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Fugaku_Fuga_Skill03_005</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill03_006</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Fugaku_Fuga_Skill03_007</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill03_008</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill03_009</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill03_010</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill03_011</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_012</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_013</f>
+			<e type="setSound">Audio/Effect/suzou_effect.ogg</e>
+			<e type="setChargeB">64</e>
+			<f>Fugaku_Fuga_Skill03_014</f>
+			<e type="setMove">128</e>
+			<f>Fugaku_Fuga_Skill03_015</f>
+			<e type="setChargeB">40</e>
+			<f>Fugaku_Fuga_Skill03_016</f>
+			<e type="setChargeB">25</e>
+			<f>Fugaku_Fuga_Skill03_017</f>
+			<e type="setChargeB">10</e>
+			<f>Fugaku_Fuga_Skill03_018</f>
+			<e type="setSound">Audio/Fugaku/Fuga_3_1.ogg</e>
+			<f>Fugaku_Fuga_Skill03_019</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Fugaku/f_3_2.ogg</e>
+			<f>Fugaku_Fuga_Skill03_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill03_021</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_022</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill03_023</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill03_024</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill03_025</f>
+			<f>Fugaku_Fuga_Skill03_026</f>
+			<f>Fugaku_Fuga_Skill03_027</f>
+			<e type="setSound">Audio/Fugaku/f_3_3.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_028</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_029</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_030</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_031</f>
+			<e type="setAttackBox">sl_hit</e>
+			<f>Fugaku_Fuga_Skill03_032</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill03_033</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill03_034</f>
+			<e type="setCommand">setInvincible</e>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Fugaku_Fuga_Skill03_035</f>
+			<e type="setAttackBox">sl_hit</e>
+			<f>Fugaku_Fuga_Skill03_036</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_037</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill03_038</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_039</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill03_040</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_041</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill03_042</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_043</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill03_044</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_045</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill03_046</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_047</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill03_048</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_049</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill03_050</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_051</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill03_052</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill03_053</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill03_054</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">12</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">3360</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Fugaku_Fuga_Skill04_001</f>
+			<e type="setSound">Audio/Fugaku/Fuga_4_1.ogg</e>
+			<f>Fugaku_Fuga_Skill04_002</f>
+			<f>Fugaku_Fuga_Skill04_003</f>
+			<f>Fugaku_Fuga_Skill04_004</f>
+			<f>Fugaku_Fuga_Skill04_005</f>
+			<f>Fugaku_Fuga_Skill04_006</f>
+			<e type="setSound">Audio/Fugaku/f_2_1.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>Fugaku_Fuga_Skill04_007</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Fugaku_Fuga_Skill04_008</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Fugaku_Fuga_Skill04_009</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Fugaku_Fuga_Skill04_010</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Fugaku_Fuga_Skill04_011</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_012</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill04_013</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_014</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill04_015</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_016</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill04_017</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_018</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill04_019</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill04_021</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_022</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill04_023</f>
+			<e type="setSound">Audio/Fugaku/f_4_1.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill04_024</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill04_025</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill04_026</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill04_027</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_028</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill04_029</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_030</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill04_031</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill04_032</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill04_033</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill04_034</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill04_035</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill04_036</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_037</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_038</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_039</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_040</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_041</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_042</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_043</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_044</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_045</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill04_046</f>
+			<e type="setAttackBox">a_hit</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">133</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<f>Fugaku_Fuga_Skill05_001</f>
+			<e type="setSound">Audio/Fugaku/Fuga_5_1.ogg</e>
+			<f>Fugaku_Fuga_Skill05_002</f>
+			<f>Fugaku_Fuga_Skill05_003</f>
+			<e type="setSound">Audio/Fugaku/f_5_1.ogg</e>
+			<f>Fugaku_Fuga_Skill05_004</f>
+			<f>Fugaku_Fuga_Skill05_005</f>
+			<e type="setSound">Audio/Fugaku/f_5_2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill05_006</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Fugaku_Fuga_Skill05_007</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_008</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_009</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_010</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_011</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_012</f>
+			<f>Fugaku_Fuga_Skill05_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill05_014</f>
+			<e type="setSound">Audio/Fugaku/f_5_3.ogg</e>
+			<e type="setAttackBox">sl_hit</e>
+			<f>Fugaku_Fuga_Skill05_015</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_016</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_017</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_018</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_019</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_020</f>
+			<e type="setSound">Audio/Fugaku/f_5_4.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Fugaku_Fuga_Skill05_021</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Fugaku_Fuga_Skill05_022</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_023</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_024</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_025</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_026</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_027</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_028</f>
+			<f>Fugaku_Fuga_Skill05_029</f>
+			<f>Fugaku_Fuga_Skill05_030</f>
+			<f>Fugaku_Fuga_Skill05_031</f>
+			<e type="setSound">Audio/Fugaku/f_5_3.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_032</f>
+			<e type="setAttackBox">sl_hit</e>
+			<f>Fugaku_Fuga_Skill05_033</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_034</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_035</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Fugaku_Fuga_Skill05_036</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_037</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_038</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_039</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_040</f>
+			<e type="setBullet">FugakuFactorX</e>
+			<f>Fugaku_Fuga_Skill05_041</f>
+			<e type="setBullet">FugakuFactorY</e>
+			<f>Fugaku_Fuga_Skill05_042</f>
+			<f>Fugaku_Fuga_Skill05_043</f>
+			<e type="setOugis">10</e>
+			<e type="setDelay">20</e>
+			<e type="setSound">Audio/Fugaku/Fuga_5_2.ogg</e>
+			<f>Fugaku_Fuga_Skill05_044</f>
+			<e type="setSound">Audio/Fugaku/f_5_5.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_045</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_046</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Fugaku_Fuga_Skill05_047</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill05_048</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_049</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill05_050</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_051</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill05_052</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_053</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill05_054</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_055</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill05_056</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_057</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill05_058</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_059</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill05_060</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_061</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill05_062</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_063</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>Fugaku_Fuga_Skill05_064</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Fugaku_Fuga_Skill05_065</f>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

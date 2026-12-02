@@ -47,7 +47,13 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::PainChikusudo,
 	HeroEnum::PainNingendo,
 	HeroEnum::PainRoninSamurai,
+	HeroEnum::PainShurado,
 	HeroEnum::Nagato,
+	// V8 sprite pack batch
+	HeroEnum::Fugaku,
+	HeroEnum::Gengetsu,
+	HeroEnum::KinkakuGinkaku,
+	HeroEnum::KashinKoji,
 	HeroEnum::ObitoRikudou,
 
 	// Page 3: New Shinobi

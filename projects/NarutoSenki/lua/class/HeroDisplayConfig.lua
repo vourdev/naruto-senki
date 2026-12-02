@@ -95,6 +95,12 @@ HeroDisplayConfig.Entries = {
     PainChikusudo  = { kanji = '佩恩 畜生道', name = 'PAIN CHIKUSUDO' },
     PainNingendo   = { kanji = '佩恩 人间道', name = 'PAIN NINGENDO' },
     PainRoninSamurai = { kanji = '佩恩 浪人', name = 'PAIN RONIN SAMURAI' },
+    PainShurado    = { kanji = '佩恩 修罗道', name = 'PAIN SHURADO' },
+    -- V8 sprite pack batch
+    Fugaku         = { kanji = '宇智波富岳', name = 'UCHIHA FUGAKU' },
+    Gengetsu       = { kanji = '鬼灯幻月',   name = 'HOZUKI GENGETSU' },
+    KinkakuGinkaku = { kanji = '金角银角',   name = 'KINKAKU & GINKAKU' },
+    KashinKoji     = { kanji = '果心居士',   name = 'KASHIN KOJI' },
     ObitoRikudou   = { kanji = '宇智波带土', name = 'UCHIHA OBITO' },
     ObitoZetsu     = { kanji = '宇智波带土', name = 'UCHIHA OBITO' },
     Tobi           = { kanji = '阿飞',       name = 'TOBI' },

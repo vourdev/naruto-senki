@@ -24,7 +24,7 @@ ns.CharactersLayout = {
     -- Row 1: Akatsuki Duos
     'Itachi',       'Kisame',       'Deidara',      'Sasori',       'Kakuzu',       'Hidan',        'Konan',        'Pain',
     -- Row 2: Akatsuki Founders & Partners
-    'ObitoRikudou', 'Zetsu',        'Juzo',         'PainChikusudo', 'PainNingendo', 'PainRoninSamurai', 'Nagato',    _None,
+    'ObitoRikudou', 'Zetsu',        'Juzo',         'PainChikusudo', 'PainNingendo', 'PainRoninSamurai', 'Nagato',    'PainShurado',
     -- Row 3: Sunagakure (4-col) & Team Taka (4-col)
     'Gaara',        'Kankuro',      'Temari',       'Chiyo',        'ImmortalSasuke', 'Suigetsu',   'Karin',        'Jugo',
 
@@ -36,21 +36,21 @@ ns.CharactersLayout = {
     -- Row 3: Sound Five & Jinchuriki Han/Roshi/KillerBee
     'Kimimaro',     'Jirobo',       'Kidomaru',     'Sakon&Ukon',   'Tayuya',       'HanJinchuriki', 'RoshiEdo',    'KillerBee',
 
-    -- Page 4: Underrated / Rare Shinobi (15 + 9 '?')
+    -- Page 4: Underrated / Rare Shinobi (19 + 5 '?')
     -- Row 1: Konoha Rare
     'Iruka',        'Mizuki',       'Hayate',       'Genma',        'Raido',        'Aoba',         'Ibiki',        'Dankato',
     -- Row 2: Cloud & Mist Rare
     'Darui',        'Cee',          'Omoi',         'Motoi',        'Ao',           'Chojuro',      'Kushimaru',    'Mangetsu',
-    -- Row 3: Empty '?' slots
-    'Yamato',       _None,          _None,          _None,          _None,          _None,          _None,          _None,
+    -- Row 3: ANBU / Konoha + Edo Tensei legends (Gengetsu, Kinkaku & Ginkaku, Fugaku)
+    'Yamato',       'Gengetsu',     'KinkakuGinkaku', 'Fugaku',     _None,          _None,          _None,          _None,
 
-    -- Page 5: EXTRA — Movie, Shinden & Mythical / Otsutsuki (7 + 17 '?')
+    -- Page 5: EXTRA — Movie, Shinden & Mythical / Otsutsuki (10 + 14 '?')
     -- Row 1: Movie & Shinden (left) | Otsutsuki / Mythical (right)
     'Toneri',       'Menma',        'ShindenSasuke', 'NarutoHokage', 'Kaguya',      'Hagoromo',     'Ashura',       'Isshiki',
     -- Row 2: New Era & Otsutsuki II
     'Boruto',       'KonohamaruAdult', 'Kawaki',   'Mitsuki',      'Hamura',       'Momoshiki',    _None,          _None,
-    -- Row 3: New Era II
-    'OugaYatsume',  'Matsuri',       _None,          _None,          _None,          _None,          _None,          _None,
+    -- Row 3: New Era II (Kashin Koji = Kara)
+    'OugaYatsume',  'Matsuri',       'KashinKoji',   _None,          _None,          _None,          _None,          _None,
 }
 
 -- Centralized section & label metadata per page for SelectLayer UI
@@ -95,6 +95,7 @@ ns.RosterPages = {
             { row = 0, col = 0, cols = 8, label = 'KONOHA RARE' },
             { row = 1, col = 0, cols = 8, label = 'CLOUD & MIST RARE' },
             { row = 2, col = 0, cols = 1, label = 'ANBU / KONOHA' },
+            { row = 2, col = 1, cols = 3, label = 'EDO TENSEI' },
         },
     },
     {
@@ -106,7 +107,7 @@ ns.RosterPages = {
             { row = 0, col = 4, cols = 4, label = 'OTSUTSUKI' },
             { row = 1, col = 0, cols = 4, label = 'NEW ERA' },
             { row = 1, col = 4, cols = 2, label = 'OTSUTSUKI II' },
-            { row = 2, col = 0, cols = 2, label = 'NEW ERA II' },
+            { row = 2, col = 0, cols = 3, label = 'NEW ERA II' },
         },
     },
 }

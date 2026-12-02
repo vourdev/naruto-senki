@@ -231,6 +231,12 @@ public:
 			{"PainChikusudo", true},
 			{"PainNingendo", true},
 			{"PainRoninSamurai", true},
+			{"PainShurado", true},
+			// V8 sprite pack batch (Fugaku, Gengetsu ET, Kinkaku & Ginkaku ET, Kashin Koji)
+			{"Fugaku", true},
+			{"Gengetsu", true},
+			{"KinkakuGinkaku", true},
+			{"KashinKoji", true},
 			// Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
 			{"NarutoKuramaLink", true},
 			{"FinalNaruto", false},

@@ -57,6 +57,10 @@ HEROES = {
     # three Paths are stand-alone one-form heroes (there is no Pain -> Nagato transform any more).
     "Pain": "one_form", "Nagato": "one_form",
     "PainChikusudo": "one_form", "PainNingendo": "one_form", "PainRoninSamurai": "one_form",
+    "PainShurado": "one_form",
+    # V8 sprite pack batch (Konan's kit was replaced by the "Konan Akatsuki" pack in the same batch)
+    "Fugaku": "one_form", "Gengetsu": "one_form", "KinkakuGinkaku": "one_form",
+    "KashinKoji": "one_form", "Konan": "one_form",
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "Jiraiya": "two_form_base", "SageJiraiya": "two_form_final",
@@ -93,7 +97,7 @@ NOT_ON_CURVE = frozenset([
     "DanzoAwakened", "Darui", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
     "Hidan", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Izuna",
     "Jirobo", "Jugo", "Juzo", "Kaguya", "Kankuro", "Karin",
-    "Kidomaru", "Kimimaro", "Kisame", "Konan", "Kushimaru", "Lee", "Menma", "Mifune",
+    "Kidomaru", "Kimimaro", "Kisame", "Kushimaru", "Lee", "Menma", "Mifune",
     "MinatoHokage", "Mizuki", "Motoi", "Naruto", "Neji", "Omoi", "Orochimaru",
     "Raido", "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
     "Sakura", "Sasori", "Shikamaru", "Shino", "Suigetsu", "Tayuya", "Temari", "Tenten",

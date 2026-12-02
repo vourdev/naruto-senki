@@ -19,5 +19,3 @@ hero = "Sasori"
 code = "texture-size"
 match = "ThirdKazekage.png"
 reason = "Kugutsu sheets have no shard loader (mk_kugutsu_plist loads one file). 2130x1717 loads on GPUs with >=4096 max texture; repack into a single <=2048 sheet when touched."
-
-

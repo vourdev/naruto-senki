@@ -448,5 +448,35 @@
     110.5,
     1.6,
     "heroes"
+  ],
+  "Fugaku": [
+    196.0,
+    108.0,
+    2.4,
+    "heroes"
+  ],
+  "Gengetsu": [
+    258.0,
+    115.0,
+    2.55,
+    "heroes"
+  ],
+  "KashinKoji": [
+    197.0,
+    88.0,
+    2.35,
+    "heroes"
+  ],
+  "KinkakuGinkaku": [
+    325.0,
+    108.0,
+    1.75,
+    "heroes"
+  ],
+  "PainShurado": [
+    273.0,
+    75.0,
+    1.78,
+    "heroes"
   ]
 }

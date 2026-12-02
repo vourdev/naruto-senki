@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PainShurado</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">72</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>PainShurado_Idle_01</f>
+			<f>PainShurado_Idle_02</f>
+			<f>PainShurado_Idle_03</f>
+			<f>PainShurado_Idle_04</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>PainShurado_Walk_01</f>
+			<f>PainShurado_Walk_02</f>
+			<e type="setSound">Audio/PainShurado/Walk.ogg</e>
+			<f>PainShurado_Walk_03</f>
+			<f>PainShurado_Walk_04</f>
+			<f>PainShurado_Walk_05</f>
+			<e type="setSound">Audio/PainShurado/Walk.ogg</e>
+			<f>PainShurado_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>PainShurado_Hurt_01</f>
+			<f>PainShurado_Hurt_02</f>
+			<f>PainShurado_Hurt_03</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>PainShurado_AirHurt_01</f>
+			<f>PainShurado_AirHurt_02</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>PainShurado_AirHurt_01</f>
+			<e type="setDelay">10</e>
+			<f>PainShurado_KnockDown_01</f>
+			<f>PainShurado_KnockDown_02</f>
+			<e type="setDelay">10</e>
+			<f>PainShurado_KnockDown_03</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>PainShurado_Hurt_02</f>
+			<f>PainShurado_Hurt_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>PainShurado_KnockDown_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>PainShurado_NAttack_01</f>
+			<f>PainShurado_NAttack_02</f>
+			<f>PainShurado_NAttack_03</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>PainShurado_NAttack_04</f>
+			<f>PainShurado_NAttack_02</f>
+			<f>PainShurado_NAttack_05</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setAttackBox">fb_hit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>PainShurado_NAttack_06</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">232</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>PainShurado_Skill01_01</f>
+			<e type="setCharge">35</e>
+			<f>PainShurado_Skill01_02</f>
+			<f>PainShurado_Skill01_03</f>
+			<f>PainShurado_Skill01_04</f>
+			<e type="setSound">Audio/PainShurado/Shurado_Skill_1.ogg</e>
+			<f>PainShurado_Rocket_Terbang_01</f>
+			<f>PainShurado_Rocket_Terbang_02</f>
+			<f>PainShurado_Rocket_Terbang_03</f>
+			<f>PainShurado_Rocket_Duar_01</f>
+			<e type="setSound">Audio/PainShurado/Shurado_ES1.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>PainShurado_Rocket_Duar_02</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>PainShurado_Rocket_Duar_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>PainShurado_Rocket_Duar_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>PainShurado_Rocket_Duar_05</f>
+			<f>PainShurado_Rocket_Duar_06</f>
+			<f>PainShurado_Rocket_Duar_07</f>
+			<f>PainShurado_Rocket_Duar_08</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">188</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>PainShurado_Skill02_001</f>
+			<f>PainShurado_Skill02_002</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/PainShurado/Shurado_ES2.ogg</e>
+			<f>PainShurado_Skill02_003</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/PainShurado/Shurado_ES2_1.ogg</e>
+			<f>PainShurado_Skill02_004</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>PainShurado_Skill02_005</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>PainShurado_Skill02_006</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>PainShurado_Skill02_007</f>
+			<f>PainShurado_Skill02_008</f>
+			<f>PainShurado_Skill02_009</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">429</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>PainShurado_NAttack_01</f>
+			<f>PainShurado_NAttack_02</f>
+			<f>PainShurado_NAttack_05</f>
+			<f>PainShurado_Skill03_01</f>
+			<e type="setSound">Audio/PainShurado/Shurado_ES3.ogg</e>
+			<e type="setAttackBox">fb_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainShurado_Skill03_02</f>
+			<e type="setAttackBox">fb_hit</e>
+			<f>PainShurado_Skill03_03</f>
+			<e type="setSound">Audio/PainShurado/Shurado_ES3_1.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>PainShurado_Skill03_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>PainShurado_Skill03_05</f>
+			<f>PainShurado_Skill03_06</f>
+			<f>PainShurado_Skill03_07</f>
+			<f>PainShurado_NAttack_06</f>
+			<f>PainShurado_NAttack_02</f>
+			<f>PainShurado_NAttack_01</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">575</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>PainShurado_NAttack_01</f>
+			<f>PainShurado_NAttack_02</f>
+			<f>PainShurado_Skill04_01</f>
+			<e type="setSound">Audio/PainShurado/Shurado_ES4.ogg</e>
+			<e type="setAttackBox">fb_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainShurado_Skill04_02</f>
+			<e type="setAttackBox">fb_hit</e>
+			<f>PainShurado_Skill04_03</f>
+			<e type="setSound">Audio/PainShurado/Shurado_ES4_1.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>PainShurado_Skill04_04</f>
+			<f>PainShurado_Skill04_05</f>
+			<f>PainShurado_NAttack_02</f>
+			<f>PainShurado_NAttack_01</f>
+			<e type="setMon">PainShuradoRocket</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">1408</p>
+			<p type="attackRangeX">96</p>
+			<p type="attackRangeY">12</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>PainShurado_Skill05_01</f>
+			<f>PainShurado_Skill05_02</f>
+			<f>PainShurado_Skill05_03</f>
+			<e type="setOugis">10</e>
+			<f>PainShurado_Skill05_04</f>
+			<e type="setCommand">setInvincible</e>
+			<e type="setCommand">reInvincible</e>
+			<e type="setSound">Audio/PainShurado/Lee.ogg</e>
+			<f>PainShurado_Skill05_05</f>
+			<f>PainShurado_Shurado_Fire_01</f>
+			<e type="setDelay">10</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Effect/goukakyu.ogg</e>
+			<f>PainShurado_Shurado_Fire_02</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>PainShurado_Shurado_Fire_03</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>PainShurado_Shurado_Fire_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>PainShurado_Shurado_Fire_05</f>
+			<e type="setDelay">5</e>
+			<f>PainShurado_Shurado_Fire_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>PainShurado_Shurado_Fire_07</f>
+			<f>PainShurado_Shurado_Fire_08</f>
+			<f>PainShurado_Shurado_Fire_09</f>
+			<f>PainShurado_Skill05_05</f>
+			<f>PainShurado_Skill05_04</f>
+		</frame>
+	</action>
+</unit>

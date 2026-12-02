@@ -102,6 +102,12 @@ public:
 			{"PainChikusudo", "PAIN CHIKUSUDO"},
 			{"PainNingendo", "PAIN NINGENDO"},
 			{"PainRoninSamurai", "PAIN RONIN SAMURAI"},
+			{"PainShurado", "PAIN SHURADO"},
+			// V8 sprite pack batch
+			{"Fugaku", "UCHIHA FUGAKU"},
+			{"Gengetsu", "HOZUKI GENGETSU"},
+			{"KinkakuGinkaku", "KINKAKU & GINKAKU"},
+			{"KashinKoji", "KASHIN KOJI"},
 			{"ObitoRikudou", "UCHIHA OBITO"},
 			{"ObitoZetsu", "UCHIHA OBITO"},
 			{"Tobi", "TOBI"},
