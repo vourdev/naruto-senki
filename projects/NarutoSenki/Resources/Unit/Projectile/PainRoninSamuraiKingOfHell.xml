@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -42,38 +41,25 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">41</p>
-			<p type="attackRangeX">32</p>
-			<p type="attackRangeY">0</p>
+			<p type="attackRangeX">88</p>
+			<p type="attackRangeY">56</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
 			<f>PainRoninSamurai_Bullet_KingOfHell_01</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_03</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_04</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_05</f>
 			<e type="setSound">Audio/PainRoninSamurai/KingHell_Mon_2.ogg</e>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_06</f>
-			<e type="setMove">-10</e>
-			<f>PainRoninSamurai_Bullet_KingOfHell_07</f>
-			<e type="setMove">-10</e>
+			<e type="setAttackBox">f_hit</e><f>PainRoninSamurai_Bullet_KingOfHell_07</f>
 			<f>PainRoninSamurai_Bullet_KingOfHell_08</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_09</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_10</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_11</f>
-			<e type="setMove">-10</e>
-			<f>PainRoninSamurai_Bullet_KingOfHell_12</f>
-			<e type="setMove">-10</e>
+			<e type="setAttackBox">f_hit</e><f>PainRoninSamurai_Bullet_KingOfHell_12</f>
 			<f>PainRoninSamurai_Bullet_KingOfHell_13</f>
-			<e type="setMove">-10</e>
 			<e type="setBullet">PainRoninSamuraiKingOfHellPoof</e>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>

@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -58,8 +57,8 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">200</p>
-			<p type="attackRangeX">40</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackRangeX">88</p>
+			<p type="attackRangeY">64</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
@@ -72,47 +71,45 @@
 			<f>PainRoninSamurai_NAttack_057</f>
 			<e type="setDelay">2</e>
 			<f>PainRoninSamurai_NAttack_058</f>
-			<e type="setDelay">2</e>
+			<e type="setAttackBox">c_hit</e><e type="setDelay">2</e>
 			<f>PainRoninSamurai_NAttack_059</f>
 			<e type="setDelay">2</e>
 			<f>PainRoninSamurai_NAttack_060</f>
 			<e type="setDelay">2</e>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_01</f>
 			<e type="setSound">Audio/PainRoninSamurai/RninMn_Boom_1.ogg</e>
-			<e type="setAttackBox">f_hit</e>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_02</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_03</f>
+			<e type="setAttackBox">c_hit</e><f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_03</f>
 			<e type="setSound">Audio/PainRoninSamurai/RninMn_Boom_2.ogg</e>
 			<e type="setSound">Audio/PainRoninSamurai/8_Wind.ogg</e>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_04</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_05</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_06</f>
+			<e type="setAttackBox">c_hit</e><f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
-			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
-			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_03</f>
+			<e type="setAttackBox">c_hit</e><f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_03</f>
 			<e type="setSound">Audio/PainRoninSamurai/RninMn_Boom_2.ogg</e>
 			<e type="setSound">Audio/PainRoninSamurai/8_Wind.ogg</e>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_04</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_05</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_06</f>
+			<e type="setAttackBox">c_hit</e><f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
-			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
-			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_03</f>
+			<e type="setAttackBox">c_hit</e><f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_03</f>
 			<e type="setSound">Audio/PainRoninSamurai/RninMn_Boom_2.ogg</e>
 			<e type="setSound">Audio/PainRoninSamurai/8_Wind.ogg</e>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_04</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_05</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_06</f>
+			<e type="setAttackBox">c_hit</e><f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
-			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_07</f>
-			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_08</f>
+			<e type="setAttackBox">f_hit</e><f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_08</f>
 			<e type="setSound">Audio/PainRoninSamurai/fx_5.ogg</e>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_09</f>
 			<f>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_10</f>

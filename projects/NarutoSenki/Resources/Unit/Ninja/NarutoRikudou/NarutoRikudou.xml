@@ -377,7 +377,7 @@
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">660</p>
+			<p type="attackValue">1200</p>
 			<p type="attackRangeX">60</p>
 			<p type="attackRangeY">56</p>
 			<p type="cd">1</p>
@@ -411,71 +411,73 @@
 			<f>NarutoRikudou_Skill05_16</f>
 			<f>NarutoRikudou_Skill05_17</f>
 			<f>NarutoRikudou_Skill05_18</f>
-			<e type="setSound">Audio/NarutoRikudou/05_02.ogg</e>
-			<f>NarutoRikudou_Skill05_19</f>
-			<f>NarutoRikudou_Skill05_20</f>
-			<f>NarutoRikudou_Skill05_21</f>
-			<f>NarutoRikudou_Skill05_22</f>
-			<f>NarutoRikudou_Skill05_23</f>
-			<f>NarutoRikudou_Skill05_24</f>
-			<f>NarutoRikudou_Skill05_25</f>
-			<f>NarutoRikudou_Skill05_26</f>
-			<e type="setSound">Audio/NarutoRikudou/05_03.ogg</e>
-			<f>NarutoRikudou_Skill05_27</f>
-			<f>NarutoRikudou_Skill05_28</f>
-			<f>NarutoRikudou_Skill05_29</f>
-			<f>NarutoRikudou_Skill05_30</f>
-			<f>NarutoRikudou_Skill05_31</f>
-			<f>NarutoRikudou_Skill05_32</f>
-			<f>NarutoRikudou_Skill05_33</f>
-			<f>NarutoRikudou_Skill05_34</f>
-			<f>NarutoRikudou_Skill05_35</f>
-			<f>NarutoRikudou_Skill05_36</f>
-			<f>NarutoRikudou_Skill05_37</f>
-			<e type="setSound">Audio/NarutoRikudou/05_04.ogg</e>
-			<f>NarutoRikudou_Skill05_38</f>
-			<e type="setAttackBox">f_hit</e>
-			<f>NarutoRikudou_Skill05_39</f>
-			<f>NarutoRikudou_Skill05_40</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoRikudou_Skill05_41</f>
-			<f>NarutoRikudou_Skill05_42</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoRikudou_Skill05_43</f>
-			<f>NarutoRikudou_Skill05_44</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoRikudou_Skill05_45</f>
-			<f>NarutoRikudou_Skill05_46</f>
-			<f>NarutoRikudou_Skill05_47</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoRikudou_Skill05_48</f>
-			<f>NarutoRikudou_Skill05_49</f>
-			<f>NarutoRikudou_Skill05_50</f>
-			<e type="setSound">Audio/NarutoRikudou/05_05.ogg</e>
-			<e type="setAttackBox">ab_hit</e>
-			<f>NarutoRikudou_Skill05_51</f>
-			<f>NarutoRikudou_Skill05_52</f>
-			<f>NarutoRikudou_Skill05_53</f>
-			<e type="setAttackBox">ab_hit</e>
-			<f>NarutoRikudou_Skill05_54</f>
-			<f>NarutoRikudou_Skill05_55</f>
-			<f>NarutoRikudou_Skill05_56</f>
-			<e type="setAttackBox">ab_hit</e>
-			<f>NarutoRikudou_Skill05_57</f>
-			<f>NarutoRikudou_Skill05_58</f>
-			<f>NarutoRikudou_Skill05_59</f>
-			<f>NarutoRikudou_Skill05_60</f>
-			<e type="setAttackBox">ab_hit</e>
-			<f>NarutoRikudou_Skill05_61</f>
-			<e type="setBullet">NarutoRikudounrsk5</e>
-			<e type="setSound">Audio/NarutoRikudou/05_06.ogg</e>
-			<f>NarutoRikudou_Naruto_Blank_03</f>
-			<e type="setAttackBox">f_hit</e>
-			<e type="setMove">-125</e>
-			<f>NarutoRikudou_Naruto_Blank_03</f>
-			<f>NarutoRikudou_Naruto_Blank_03</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoRikudou_Naruto_Blank_03</f>
+			<e type="setSound">Audio/NarutoRikudou/fin_seal.ogg</e>
+			<f>NarutoRikudou_FinS5_01</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_02</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_03</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_04</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_05</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_06</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_07</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_08</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_09</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_10</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_11</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_12</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_13</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_14</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_15</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_16</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_17</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_18</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_19</f>
+			<e type="setDelay">-2</e>
+			<e type="setSkillEffect">wscreen2</e>
+			<f>NarutoRikudou_FinS5_20</f>
+			<e type="setDelay">-2</e>
+			<e type="setMon">NarutoRikudouFinalTuji</e>
+			<f>NarutoRikudou_FinS5_21</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_22</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_23</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_24</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_25</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_26</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_27</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_28</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_29</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_30</f>
+			<e type="setDelay">-2</e>
+			<f>NarutoRikudou_FinS5_31</f>
+			<f>NarutoRikudou_FinS5_32</f>
+			<e type="setDelay">-2</e>
+			<e type="setMon">NarutoRikudouFakeNaruto</e>
 			<f>NarutoRikudou_Skill04_43</f>
 			<e type="setAttackBox">c_hit</e>
 			<f>NarutoRikudou_Skill04_44</f>

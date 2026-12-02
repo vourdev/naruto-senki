@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -42,29 +41,24 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">250</p>
-			<p type="attackRangeX">32</p>
-			<p type="attackRangeY">0</p>
+			<p type="attackRangeX">92</p>
+			<p type="attackRangeY">60</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
 			<e type="setSound">Audio/PainRoninSamurai/KingHell_Poof.ogg</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_BigPoof_01</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_BigPoof_02</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_BigPoof_03</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_BigPoof_04</f>
-			<e type="setMove">-10</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_BigPoof_05</f>
-			<e type="setMove">-10</e>
+			<f>PainRoninSamurai_blank</f>
+			<e type="setAttackBox">f_hit</e><f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
+			<e type="setAttackBox">f_hit</e><f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
