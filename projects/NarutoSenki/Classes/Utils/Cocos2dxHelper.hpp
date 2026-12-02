@@ -164,29 +164,36 @@ static inline void addSingleSprite(const string &filePath, const string &frameNa
 	}
 }
 
+static inline void addSingleSpriteIfExists(const string &filePath, const string &frameName)
+{
+	if (FileUtils::sharedFileUtils()->isFileExist(filePath))
+		addSingleSprite(filePath, frameName);
+}
+
 static inline void registerCustomHeroUISprites()
 {
 	for (const auto &hero : CharacterRegistry::getCustomHeroes())
 	{
 		const char *h = hero.name;
-		addSingleSprite(format("Select/{}_select.png", h), format("{}_select.png", h));
-		if (hero.hasSelectMenu)
-		{
-			addSingleSprite(format("Select/{}_font.png", h), format("{}_font.png", h));
-		}
-		addSingleSprite(format("Select/{}_half.png", h), format("{}_half.png", h));
-		addSingleSprite(format("UI/{}_avatar.png", h), format("{}_avatar.png", h));
 		for (int s = 1; s <= 5; ++s)
 		{
 			addSingleSprite(format("UI/{}_skill{}.png", h, s), format("{}_skill{}.png", h, s));
 		}
-		addSingleSprite(format("Ougis/{}_CutIn.png", h), format("{}_CutIn.png", h));
-		addSingleSprite(format("Result/{}_small.png", h), format("{}_small.png", h));
-		addSingleSprite(format("Report/{}_rp.png", h), format("{}_rp.png", h));
-		addSingleSprite(format("Record/{}_full.png", h), format("{}_full.png", h));
+		// Legacy UI files are optional under pure NSWOS UI; register only when present on disk.
+		addSingleSpriteIfExists(format("Select/{}_select.png", h), format("{}_select.png", h));
+		if (hero.hasSelectMenu)
+		{
+			addSingleSpriteIfExists(format("Select/{}_font.png", h), format("{}_font.png", h));
+		}
+		addSingleSpriteIfExists(format("Select/{}_half.png", h), format("{}_half.png", h));
+		addSingleSpriteIfExists(format("UI/{}_avatar.png", h), format("{}_avatar.png", h));
+		addSingleSpriteIfExists(format("Ougis/{}_CutIn.png", h), format("{}_CutIn.png", h));
+		addSingleSpriteIfExists(format("Result/{}_small.png", h), format("{}_small.png", h));
+		addSingleSpriteIfExists(format("Report/{}_rp.png", h), format("{}_rp.png", h));
+		addSingleSpriteIfExists(format("Record/{}_full.png", h), format("{}_full.png", h));
 		for (int s = 1; s <= 5; ++s)
 		{
-			addSingleSprite(format("Record/{}_label{}.png", h, s), format("{}_label{}.png", h, s));
+			addSingleSpriteIfExists(format("Record/{}_label{}.png", h, s), format("{}_label{}.png", h, s));
 		}
 	}
 	for (int s = 1; s <= 5; ++s)

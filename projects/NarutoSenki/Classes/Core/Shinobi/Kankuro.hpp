@@ -61,6 +61,12 @@ class Kankuro : public Hero
 					attack(SKILL3);
 					return;
 				}
+				else if (_isCanSkill2 && isFound1 && getName() == HeroEnum::Kankuro && !_isControlled)
+				{
+					changeSide(sp);
+					attack(SKILL2);
+					return;
+				}
 				else if (_isCanSkill1 && !isFound1 && !_isControlled)
 				{
 					attack(SKILL1);

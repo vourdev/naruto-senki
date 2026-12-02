@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KankuroMonKuroari</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">0</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Kankuro_MonKuroari_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Kankuro_MonKuroari_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Kankuro_MonKuroari_01</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill3_sfx.ogg</e>
+			<f>Kankuro_MonKuroari_02</f>
+			<e type="setDelay">-1</e>
+			<f>Kankuro_MonKuroari_03</f>
+			<e type="setDelay">-1</e>
+			<f>Kankuro_MonKuroari_04</f>
+			<e type="setDelay">-1</e>
+			<f>Kankuro_MonKuroari_05</f>
+			<e type="setDelay">-1</e>
+			<f>Kankuro_MonKuroari_06</f>
+			<e type="setDelay">-1</e>
+			<f>Kankuro_MonKuroari_07</f>
+			<e type="setDelay">-1</e>
+			<f>Kankuro_MonKuroari_08</f>
+			<e type="setDelay">-8</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

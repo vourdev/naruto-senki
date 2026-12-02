@@ -70,22 +70,27 @@ function tools.registerCustomHeroUISprites()
                           ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,
                           FinalNaruto = true, NarutoRikudou = true, Borushiki = true, BorutoAdult = true,
                           KawakiAdult = true}
-    for _, h in ipairs(heroes) do
-        tools.addSingleSprite(string.format('Select/%s_select.png', h), string.format('%s_select.png', h))
-        if not noSelectMenu[h] then
-            tools.addSingleSprite(string.format('Select/%s_font.png', h), string.format('%s_font.png', h))
+    local function addIfExists(filePath, frameName)
+        if tools.fileExists(filePath) then
+            tools.addSingleSprite(filePath, frameName)
         end
-        tools.addSingleSprite(string.format('Select/%s_half.png', h), string.format('%s_half.png', h))
-        tools.addSingleSprite(string.format('UI/%s_avatar.png', h), string.format('%s_avatar.png', h))
+    end
+    for _, h in ipairs(heroes) do
         for s = 1, 5 do
             tools.addSingleSprite(string.format('UI/%s_skill%d.png', h, s), string.format('%s_skill%d.png', h, s))
         end
-        tools.addSingleSprite(string.format('Ougis/%s_CutIn.png', h), string.format('%s_CutIn.png', h))
-        tools.addSingleSprite(string.format('Result/%s_small.png', h), string.format('%s_small.png', h))
-        tools.addSingleSprite(string.format('Report/%s_rp.png', h), string.format('%s_rp.png', h))
-        tools.addSingleSprite(string.format('Record/%s_full.png', h), string.format('%s_full.png', h))
+        addIfExists(string.format('Select/%s_select.png', h), string.format('%s_select.png', h))
+        if not noSelectMenu[h] then
+            addIfExists(string.format('Select/%s_font.png', h), string.format('%s_font.png', h))
+        end
+        addIfExists(string.format('Select/%s_half.png', h), string.format('%s_half.png', h))
+        addIfExists(string.format('UI/%s_avatar.png', h), string.format('%s_avatar.png', h))
+        addIfExists(string.format('Ougis/%s_CutIn.png', h), string.format('%s_CutIn.png', h))
+        addIfExists(string.format('Result/%s_small.png', h), string.format('%s_small.png', h))
+        addIfExists(string.format('Report/%s_rp.png', h), string.format('%s_rp.png', h))
+        addIfExists(string.format('Record/%s_full.png', h), string.format('%s_full.png', h))
         for s = 1, 5 do
-            tools.addSingleSprite(string.format('Record/%s_label%d.png', h, s), string.format('%s_label%d.png', h, s))
+            addIfExists(string.format('Record/%s_label%d.png', h, s), string.format('%s_label%d.png', h, s))
         end
     end
     for s = 1, 5 do

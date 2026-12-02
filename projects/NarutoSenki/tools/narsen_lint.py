@@ -130,7 +130,36 @@ PRELOAD_EXTRAS["HokageMinato"] = PRELOAD_EXTRAS["MinatoHokage"]
 UI_ATLASES = ["UI.plist", "Select.plist", "Record.plist", "Report.plist",
               "Result.plist", "Ougis.plist", "Ougis2.plist"]
 
-# (label, loose path template, frame name template, accepted sizes or None)
+NSWOS_CUTIN_ALIASES = {
+    "YugitoEdo": "Yugito",
+    "HanJinchuriki": "Han",
+    "NarutoSage": "SageNaruto",
+    "NarutoRikudo": "NarutoRikudou",
+    "SasukeImmortal": "ImmortalSasuke",
+    "JiraiyaSage": "SageJiraiya",
+    "Sasuke": "ImmortalSasuke",
+    "HinataWar": "Hinata",
+    "Choji2": "Choji",
+    "Jugo2": "Jugo",
+    "Kimimaro2": "Kimimaro",
+    "Anko3": "Anko",
+    "ETMadara": "MadaraUchiha",
+    "NarutoHarem": "Naruto",
+    "AnimalPath": "Nagato",
+    "AsuraPath": "Nagato",
+    "DevaPath": "Nagato",
+    "NarakaPath": "Nagato",
+}
+NSWOS_HERO_ASSETS = [
+    ("nswos-sel", "UI/NSWOS/hero/sel/{h}.png"),
+    ("nswos-half", "UI/NSWOS/hero/half/{h}.png"),
+    ("nswos-head", "UI/NSWOS/hero/head/{h}.png"),
+    ("nswos-slain", "UI/NSWOS/hero/slain/{h}.png"),
+    ("nswos-small", "UI/NSWOS/result/small/{h}.png"),
+]
+NSWOS_FORM_ASSETS = {"nswos-head", "nswos-slain"}
+
+# Legacy loose UI dimensions (checked only when legacy files exist on disk; never required).
 UI_ASSETS = [
     ("avatar", "UI/{h}_avatar.png", "{h}_avatar.png", [(100, 88)]),
     ("CutIn", "Ougis/{h}_CutIn.png", "{h}_CutIn.png", [(200, 200), (226, 236)]),
@@ -1251,11 +1280,26 @@ class Linter:
         if kind == "internal":
             return
         ui = self.ui_frames()
+
+        # Pure NSWOS UI validation (required for all new/existing select & form heroes).
+        for label, tmpl in NSWOS_HERO_ASSETS:
+            if kind == "form" and label not in NSWOS_FORM_ASSETS:
+                continue
+            rel = tmpl.format(h=hero)
+            if not self.loader.case.exists(rel) or png_size(self.res / rel) is None:
+                sev = "error" if kind == "select" else "warning"
+                report.add(hero, "ui-missing", sev, f"no {label} art ({rel})")
+        cutin_id = NSWOS_CUTIN_ALIASES.get(hero, hero)
+        cutin_rel = f"OugisNSWOS/{cutin_id}_CutIn.png"
+        if not self.loader.case.exists(cutin_rel) or png_size(self.res / cutin_rel) is None:
+            sev = "error" if kind == "select" else "warning"
+            report.add(hero, "ui-missing", sev, f"no nswos-CutIn art ({cutin_rel})")
+
+        # Legacy UI files are optional/deprecated: validate format & bounds only if present on disk.
         for label, loose, frame, sizes in UI_ASSETS:
             if kind == "form" and label not in FORM_UI_ASSETS:
                 continue
             rel = loose.format(h=hero)
-            fname = frame.format(h=hero)
             if self.loader.case.exists(rel):
                 size = png_size(self.res / rel)
                 if size is None:
@@ -1268,15 +1312,6 @@ class Linter:
                     report.add(hero, "ui-size", "error", f"{rel} is {w}x{h}, expected height 180-270 and width >= 120")
                 if label == "font" and (h not in (58, 63) or w < 140):
                     report.add(hero, "ui-size", "error", f"{rel} is {w}x{h}, expected height 58 (legacy 63) and width >= 140")
-            elif norm_frame(fname) not in ui:
-                # Transform forms render NSWOS HUD head (HudLayer::setGearAvatar) and NSWOS CutIn
-                # (OugisCutInTemplate::resolveNswosCutInFrame) directly at runtime.
-                if kind == "form" and label == "avatar" and self.loader.case.exists(f"UI/NSWOS/hero/head/{hero}.png"):
-                    continue
-                if kind == "form" and label == "CutIn" and self.loader.case.exists(f"OugisNSWOS/{hero}_CutIn.png"):
-                    continue
-                sev = "error" if kind == "select" else "warning"
-                report.add(hero, "ui-missing", sev, f"no {label} art ({rel} or frame {fname} in UI atlases)")
         # skill icons: present and not the same placeholder copied five times
         import hashlib
         seen = {}

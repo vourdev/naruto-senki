@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ImmortalSasukeQilin</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Qilin</p>
+		</data>
+		<frame>
+			<f>ImmortalSasuke_Skill04_05</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>ImmortalSasuke_Skill04_05</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>ImmortalSasuke_Skill04_05</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">328</p>
+			<p type="attackRangeX">-32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ImmortalSasuke_Skill04_05</f>
+			<f>ImmortalSasuke_Skill04_06</f>
+			<f>ImmortalSasuke_Skill04_07</f>
+			<f>ImmortalSasuke_Skill04_08</f>
+			<f>ImmortalSasuke_Skill04_09</f>
+			<f>ImmortalSasuke_Skill04_010</f>
+			<f>ImmortalSasuke_Skill04_011</f>
+			<f>ImmortalSasuke_Skill04_012</f>
+			<e type="setSound">Audio/ImmortalSasuke/petir.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSkillEffect">wscreen2</e>
+			<f>ImmortalSasuke_Skill04_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Skill04_014</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Skill04_015</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Skill04_016</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Skill04_017</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_Skill04_018</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_Skill04_019</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_Skill04_020</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

@@ -1426,7 +1426,8 @@ def generate_hero_ui(
     skill_paths: Sequence[Path],
     out_dir: Path,
     face_override: Optional[Tuple[float, float, float, float]],
-    emit_font: bool,
+    emit_font: bool = False,
+    emit_legacy: bool = False,
     record_face_override: Optional[Tuple[float, float, float, float]] = None,
     preview_path: Optional[Path],
     select_mask_ref: Optional[Path],
@@ -1453,18 +1454,20 @@ def generate_hero_ui(
 
     skills = slice_skill_icons(skill_paths) if skill_paths else []
 
-    targets = {
-        out_dir / "Select" / f"{hero}_select.png": assets["select"],
-        out_dir / "Select" / f"{hero}_half.png": assets["half"],
-        out_dir / "UI" / f"{hero}_avatar.png": assets["avatar"],
-        out_dir / "Ougis" / f"{hero}_CutIn.png": assets["cutin"],
-        out_dir / "Record" / f"{hero}_full.png": assets["record"],
-        out_dir / "Report" / f"{hero}_rp.png": assets["rp"],
-        out_dir / "Report" / f"{hero}_rpf.png": assets["rpf"],
-        out_dir / "Result" / f"{hero}_small.png": assets["small"],
-    }
-    if emit_font:
-        targets[out_dir / "Select" / f"{hero}_font.png"] = build_select_font(hero)
+    targets: dict[Path, Image.Image] = {}
+    if emit_legacy:
+        targets = {
+            out_dir / "Select" / f"{hero}_select.png": assets["select"],
+            out_dir / "Select" / f"{hero}_half.png": assets["half"],
+            out_dir / "UI" / f"{hero}_avatar.png": assets["avatar"],
+            out_dir / "Ougis" / f"{hero}_CutIn.png": assets["cutin"],
+            out_dir / "Record" / f"{hero}_full.png": assets["record"],
+            out_dir / "Report" / f"{hero}_rp.png": assets["rp"],
+            out_dir / "Report" / f"{hero}_rpf.png": assets["rpf"],
+            out_dir / "Result" / f"{hero}_small.png": assets["small"],
+        }
+        if emit_font:
+            targets[out_dir / "Select" / f"{hero}_font.png"] = build_select_font(hero)
 
     for idx, skill_im in enumerate(skills, start=1):
         targets[out_dir / "UI" / f"{hero}_skill{idx}.png"] = skill_im
@@ -1519,6 +1522,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Face box override x,y,w,h for the --record image (same format as --face)",
     )
     p.add_argument("--no-font", action="store_true", help="Skip generating Select/<Hero>_font.png")
+    p.add_argument("--legacy", action="store_true", help="Also write deprecated legacy UI files (Select/, Record/, Report/, Result/, Ougis/, *_avatar.png)")
     p.add_argument("--face-width-from-box", action="store_true",
                    help="Size the face from --face/detected box, not the skin width (half-skin faces)")
     p.add_argument(
@@ -1549,7 +1553,8 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
         out_dir=args.out,
         face_override=parse_face_override(args.face),
         record_face_override=parse_face_override(args.record_face),
-        emit_font=not args.no_font,
+        emit_font=args.legacy and not args.no_font,
+        emit_legacy=args.legacy,
         preview_path=args.preview,
         select_mask_ref=mask_ref,
     )

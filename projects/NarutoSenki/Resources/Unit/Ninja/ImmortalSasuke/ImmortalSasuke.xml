@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <unit>
-
 	<action name="Idle">
 		<data>
 			<p type="attackType">ImmortalSasuke</p>
-			<p type="attackValue">5500</p>
-			<p type="attackRangeX">47</p>
-			<p type="attackRangeY">74</p>
+			<p type="attackValue">5000</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">76</p>
 			<p type="cd">224</p>
 		</data>
 		<frame>
@@ -14,48 +13,47 @@
 			<f>ImmortalSasuke_Idle_02</f>
 			<f>ImmortalSasuke_Idle_03</f>
 			<f>ImmortalSasuke_Idle_04</f>
+			<f>ImmortalSasuke_Idle_05</f>
+			<f>ImmortalSasuke_Idle_06</f>
+			<f>ImmortalSasuke_Idle_07</f>
+			<f>ImmortalSasuke_Idle_08</f>
+			<f>ImmortalSasuke_Idle_09</f>
+			<f>ImmortalSasuke_Idle_010</f>
+			<f>ImmortalSasuke_Idle_011</f>
+			<f>ImmortalSasuke_Idle_012</f>
 		</frame>
 	</action>
-
 	<action name="Walk">
 		<frame>
 			<f>ImmortalSasuke_Walk_01</f>
 			<f>ImmortalSasuke_Walk_02</f>
 			<f>ImmortalSasuke_Walk_03</f>
-			<f>ImmortalSasuke_Walk_04</f>
-			<f>ImmortalSasuke_Walk_05</f>
-			<f>ImmortalSasuke_Walk_06</f>
 		</frame>
 	</action>
-
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
 			<f>ImmortalSasuke_Hurt_01</f>
 			<f>ImmortalSasuke_Hurt_02</f>
-			<e type="setSound">Audio/Sasuke/sasuke_hurt.ogg</e>
 		</frame>
 	</action>
-
 	<action name="AirHurt">
 		<frame>
 			<f>ImmortalSasuke_AirHurt_01</f>
+			<e type="setSound">Audio/ImmortalSasuke/sasuke_hurt.ogg</e>
 		</frame>
 	</action>
-
 	<action name="KnockDown">
 		<frame>
 			<f>ImmortalSasuke_KnockDown_01</f>
-			<e type="setDelay">10</e>
 			<f>ImmortalSasuke_KnockDown_02</f>
-			<e type="setDelay">60</e>
+			<e type="setDelay">10</e>
 			<f>ImmortalSasuke_KnockDown_03</f>
 			<f>ImmortalSasuke_KnockDown_04</f>
 			<f>ImmortalSasuke_KnockDown_05</f>
 			<f>ImmortalSasuke_KnockDown_06</f>
 		</frame>
 	</action>
-
 	<action name="Float">
 		<frame>
 			<f>ImmortalSasuke_Float_01</f>
@@ -65,311 +63,319 @@
 			<f>ImmortalSasuke_Float_03</f>
 		</frame>
 	</action>
-
 	<action name="Dead">
 		<frame>
 			<f>ImmortalSasuke_KnockDown_01</f>
 			<f>ImmortalSasuke_KnockDown_02</f>
-			<f>ImmortalSasuke_KnockDown_03</f>
-			<e type="setSound">Audio/Sasuke/sasuke_dead.ogg</e>
+			<e type="setSound">Audio/ImmortalSasuke/sasuke_dead.ogg</e>
 		</frame>
 	</action>
-
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
 			<p type="attackValue">80</p>
-			<p type="attackRangeX">16</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackRangeX">8</p>
+			<p type="attackRangeY">32</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
 			<f>ImmortalSasuke_NAttack_01</f>
 			<f>ImmortalSasuke_NAttack_02</f>
-			<e type="setDelay">10</e>
+			<e type="setSound">Audio/ImmortalSasuke/L1.ogg</e>
+			<e type="setSound">Audio/ImmortalSasuke/swf.ogg</e>
+			<e type="setSound">Audio/ImmortalSasuke/swf2.ogg</e>
 			<f>ImmortalSasuke_NAttack_03</f>
-			<e type="setSound">Audio/Effect/kong.ogg</e>
-			<e type="setDelay">10</e>
-			<f>ImmortalSasuke_NAttack_04</f>
 			<e type="setAttackBox">n_hit</e>
+			<f>ImmortalSasuke_NAttack_04</f>
 			<f>ImmortalSasuke_NAttack_05</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setChargeB">96</e>
+			<e type="setSound">Audio/ImmortalSasuke/n3.ogg</e>
+			<e type="setSound">Audio/ImmortalSasuke/slash3.ogg</e>
 			<f>ImmortalSasuke_NAttack_06</f>
-			<e type="setMove">8</e>
 			<f>ImmortalSasuke_NAttack_07</f>
 			<f>ImmortalSasuke_NAttack_08</f>
+			<e type="setSound">Audio/ImmortalSasuke/n2.ogg</e>
 			<e type="setAttackBox">n_hit</e>
-			<e type="setSound">Audio/Effect/kong.ogg</e>
 			<f>ImmortalSasuke_NAttack_09</f>
-			<f>ImmortalSasuke_NAttack_10</f>
-			<f>ImmortalSasuke_NAttack_11</f>
-			<f>ImmortalSasuke_NAttack_12</f>
-			<e type="setSound">Audio/Sasuke/sasuke_combo.ogg</e>
-			<e type="setMove">16</e>
-			<f>ImmortalSasuke_NAttack_13</f>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setSound">Audio/Effect/kong.ogg</e>
-			<f>ImmortalSasuke_NAttack_14</f>
-			<f>ImmortalSasuke_NAttack_15</f>
-			<f>ImmortalSasuke_NAttack_16</f>
+			<f>ImmortalSasuke_NAttack_010</f>
+			<f>ImmortalSasuke_NAttack_011</f>
+			<f>ImmortalSasuke_NAttack_012</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setChargeB">200</e>
+			<e type="setSound">Audio/ImmortalSasuke/slashpetir.ogg</e>
+			<f>ImmortalSasuke_NAttack_013</f>
+			<f>ImmortalSasuke_NAttack_014</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>ImmortalSasuke_NAttack_015</f>
+			<f>ImmortalSasuke_NAttack_016</f>
+			<e type="setFlipped">10</e>
+			<f>ImmortalSasuke_NAttack_017</f>
+			<f>ImmortalSasuke_NAttack_018</f>
+			<e type="setSound">Audio/ImmortalSasuke/ChidKatna.ogg</e>
+			<e type="setSound">Audio/ImmortalSasuke/LightswordS1.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>ImmortalSasuke_NAttack_019</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_NAttack_020</f>
+			<f>ImmortalSasuke_NAttack_021</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_NAttack_022</f>
 		</frame>
 	</action>
-
 	<action name="skill01">
 		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">860</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
-			<p type="cd">10</p>
-			<p type="combatPoint">1520</p>
+			<p type="attackType">sAttack</p>
+			<p type="attackValue">299</p>
+			<p type="attackRangeX">-10</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">14</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/ImmortalSasuke/ImmortalSasuke_skill1_1.ogg</e>
 			<f>ImmortalSasuke_Skill01_01</f>
-			<e type="setSound">Audio/ImmortalSasuke/ImmortalSasuke_skill1_2.ogg</e>
+			<e type="setSound">Audio/ImmortalSasuke/petireffect.ogg</e>
 			<f>ImmortalSasuke_Skill01_02</f>
-			<e type="setChargeB">196</e>
 			<f>ImmortalSasuke_Skill01_03</f>
 			<f>ImmortalSasuke_Skill01_04</f>
-			<e type="setAttackBox">bc_hit</e>
 			<f>ImmortalSasuke_Skill01_05</f>
+			<e type="setChargeB">50</e>
 			<f>ImmortalSasuke_Skill01_06</f>
+			<e type="setChargeB">50</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>ImmortalSasuke_Skill01_07</f>
+			<e type="setSound">Audio/ImmortalSasuke/chidori.ogg</e>
+			<e type="setSound">Audio/ImmortalSasuke/chidoriledak.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>ImmortalSasuke_Skill01_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>ImmortalSasuke_Skill01_09</f>
 			<e type="setAttackBox">bc_hit</e>
+			<f>ImmortalSasuke_Skill01_010</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Skill01_011</f>
+			<f>ImmortalSasuke_Skill01_012</f>
+			<f>ImmortalSasuke_Skill01_013</f>
+			<f>ImmortalSasuke_NAttack_018</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_NAttack_019</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_NAttack_020</f>
+			<f>ImmortalSasuke_NAttack_021</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_NAttack_022</f>
 		</frame>
 	</action>
-
 	<action name="skill02">
 		<data>
-			<p type="attackType">cAttack</p>
-			<p type="attackValue">1260</p>
+			<p type="attackType">sAttack</p>
+			<p type="attackValue">250</p>
 			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
-			<p type="cd">15</p>
-			<p type="combatPoint">2520</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">17.5</p>
 		</data>
 		<frame>
 			<f>ImmortalSasuke_Skill02_01</f>
-			<e type="setSound">Audio/ImmortalSasuke/ImmortalSasuke_skill2.ogg</e>
 			<f>ImmortalSasuke_Skill02_02</f>
+			<e type="setSound">Audio/ImmortalSasuke/slash2.ogg</e>
+			<e type="setAttackBox">o_hit</e>
 			<f>ImmortalSasuke_Skill02_03</f>
-			<e type="setSound">Audio/Effect/thunder_effect.ogg</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>ImmortalSasuke_Skill02_04</f>
-			<e type="setAttackBox">bc_hit</e>
-			<e type="setDelay">10</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>ImmortalSasuke_Skill02_05</f>
+			<e type="setSound">Audio/ImmortalSasuke/slash3.ogg</e>
+			<e type="setChargeB">50</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>ImmortalSasuke_Skill02_06</f>
-			<e type="setAttackBox">bc_hit</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>ImmortalSasuke_Skill02_07</f>
+			<e type="setSound">Audio/ImmortalSasuke/slash1.ogg</e>
+			<e type="setSound">Audio/ImmortalSasuke/Skill01Enton.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_Skill02_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_Skill02_09</f>
+			<f>ImmortalSasuke_Skill02_010</f>
+			<f>ImmortalSasuke_Skill02_011</f>
+			<e type="setSound">Audio/ImmortalSasuke/Skill02Kagatsush_.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_Skill02_012</f>
+			<f>ImmortalSasuke_Skill02_013</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_Skill02_014</f>
+			<f>ImmortalSasuke_Skill02_015</f>
+			<e type="setAttackBox">sl_hit</e>
+			<f>ImmortalSasuke_Skill02_016</f>
+			<f>ImmortalSasuke_Skill02_017</f>
 		</frame>
 	</action>
-
 	<action name="skill03">
-		<data>
-			<p type="attackType">tBuff</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">15</p>
-			<p type="cd">25</p>
-			<p type="combatPoint">0</p>
-		</data>
-		<frame>
-			<e type="setSound">Audio/ImmortalSasuke/ImmortalSasuke_skill3.ogg</e>
-			<f>ImmortalSasuke_Skill03_01</f>
-			<f>ImmortalSasuke_Skill03_02</f>
-			<e type="setSkillEffect">sharingan4</e>
-			<e type="setSound">Audio/Effect/srg2.ogg</e>
-			<f>ImmortalSasuke_Skill03_03</f>
-			<e type="setDelay">10</e>
-			<f>ImmortalSasuke_Skill03_04</f>
-			<e type="setDelay">15</e>
-			<e type="setBuff">17</e>
-		</frame>
-	</action>
-
-	<action name="skill04">
-		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">960</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
-			<p type="cd">1</p>
-			<p type="combatPoint">4560</p>
-		</data>
-		<frame>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>ImmortalSasuke_Skill04_01</f>
-			<f>ImmortalSasuke_Skill04_02</f>
-			<f>ImmortalSasuke_Skill04_03</f>
-			<e type="setSound">Audio/ImmortalSasuke/ImmortalSasuke_skill4.ogg</e>
-			<e type="setDelay">15</e>
-			<f>ImmortalSasuke_Skill04_04</f>
-			<e type="setCommand">findTarget</e>
-			<e type="setTrap">Amaterasu</e>
-			<e type="setSound">Audio/Effect/srg.ogg</e>
-			<f>ImmortalSasuke_Skill04_05</f>
-			<e type="setCommand">setTransport</e>
-			<f>ImmortalSasuke_Skill04_06</f>
-			<f>ImmortalSasuke_Skill04_07</f>
-			<f>ImmortalSasuke_Skill04_08</f>
-			<f>ImmortalSasuke_Skill04_09</f>
-			<e type="setAttackBox">b_hit</e>
-			<e type="setDSound">Audio/Effect/blade_damage.ogg</e>
-			<f>ImmortalSasuke_Skill04_10</f>
-		</frame>
-	</action>
-
-	<action name="skill05">
 		<data>
 			<p type="attackType">cBuff</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">13</p>
-			<p type="cd">1</p>
-			<p type="combatPoint">10000</p>
+			<p type="attackRangeY">25</p>
+			<p type="cd">30</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setSound">Audio/ImmortalSasuke/mseffect.ogg</e>
+			<e type="setSound">Audio/ImmortalSasuke/susano.ogg</e>
+			<f>ImmortalSasuke_Skill03_01</f>
+			<f>ImmortalSasuke_Skill03_02</f>
+			<e type="setShadow">10</e>
+			<f>ImmortalSasuke_Skill03_03</f>
+			<f>ImmortalSasuke_Skill03_04</f>
+			<f>ImmortalSasuke_Skill03_05</f>
+			<f>ImmortalSasuke_Skill03_06</f>
+			<e type="setBuff">17</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/ImmortalSasuke/aungankirin.ogg</e>
+			<e type="setSound">Audio/ImmortalSasuke/kirin.ogg</e>
+			<f>ImmortalSasuke_Skill04_01</f>
+			<f>ImmortalSasuke_Skill04_02</f>
+			<f>ImmortalSasuke_Skill04_01</f>
+			<f>ImmortalSasuke_Skill04_02</f>
+			<f>ImmortalSasuke_Skill04_01</f>
+			<f>ImmortalSasuke_Skill04_02</f>
+			<e type="setMon">ImmortalSasukeQilin</e>
+			<f>ImmortalSasuke_Skill04_01</f>
+			<f>ImmortalSasuke_Skill04_02</f>
+			<f>ImmortalSasuke_Skill04_01</f>
+			<f>ImmortalSasuke_Skill04_02</f>
+			<f>ImmortalSasuke_Skill04_01</f>
+			<f>ImmortalSasuke_Skill04_03</f>
+			<f>ImmortalSasuke_Skill04_04</f>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
 			<f>ImmortalSasuke_Skill05_01</f>
-			<e type="setDelay">10</e>
 			<f>ImmortalSasuke_Skill05_02</f>
-			<e type="setCommand">setInvincible</e>
 			<f>ImmortalSasuke_Skill05_03</f>
-			<e type="setOugis">10</e>
 			<f>ImmortalSasuke_Skill05_04</f>
 			<f>ImmortalSasuke_Skill05_05</f>
 			<f>ImmortalSasuke_Skill05_06</f>
 			<f>ImmortalSasuke_Skill05_07</f>
-			<e type="setBuff">18</e>
-			<e type="setSound">Audio/SasukeImmortal/SasukeImmortal_skill5_1.ogg</e>
-			<e type="setMon">SasukeSusano</e>
-			<e type="setCommand">reInvincible</e>
+			<e type="setSound">Audio/ImmortalSasuke/ikuzo.ogg</e>
+			<e type="setOugis">10</e>
+			<f>ImmortalSasuke_Skill05_08</f>
+			<f>ImmortalSasuke_Skill05_09</f>
+			<e type="setSound">Audio/ImmortalSasuke/itachi.ogg</e>
+			<f>ImmortalSasuke_Skill05_010</f>
+			<f>ImmortalSasuke_Skill05_011</f>
+			<f>ImmortalSasuke_Skill05_012</f>
+			<f>ImmortalSasuke_Skill05_013</f>
+			<e type="setMon">ImmortalSasukeEmsAmaterasu</e>
+			<f>ImmortalSasuke_Skill05_014</f>
+			<f>ImmortalSasuke_Skill05_015</f>
+			<f>ImmortalSasuke_Skill05_016</f>
+			<f>ImmortalSasuke_Skill05_017</f>
+			<f>ImmortalSasuke_Skill05_018</f>
+			<f>ImmortalSasuke_Skill05_019</f>
+			<f>ImmortalSasuke_Skill05_020</f>
+			<e type="setTransform">40</e>
 		</frame>
 	</action>
 	<action name="skill06">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill07">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill08">
-		<data>
-			<p type="attackType">KnockDown</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
-			<p type="cd">0</p>
-		</data>
-		<frame>
-			<e type="setCommand">setInvincible</e>
-			<f>ImmortalSasuke_Skill05_01</f>
-			<f>ImmortalSasuke_Skill05_02</f>
-			<f>ImmortalSasuke_Skill05_03</f>
-			<f>ImmortalSasuke_Skill05_04</f>
-			<f>ImmortalSasuke_Skill05_05</f>
-			<f>ImmortalSasuke_Skill05_06</f>
-			<f>ImmortalSasuke_Skill05_07</f>
-			<e type="setTransform">40</e>
-			<e type="setCommand">reInvincible</e>
-		</frame>
+		<frame />
 	</action>
 	<action name="skill09">
-		<data>
-			<p type="attackType">Idle</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
-			<p type="cd">0</p>
-		</data>
-		<frame>
-			<f>ImmortalSasuke_Skill11_01</f>
-			<f>ImmortalSasuke_Skill11_02</f>
-			<e type="setDelay">10</e>
-			<f>ImmortalSasuke_Skill11_03</f>
-			<e type="setDelay">10</e>
-			<f>ImmortalSasuke_Skill11_02</f>
-			<e type="setDelay">10</e>
-			<f>ImmortalSasuke_Skill11_01</f>
-			<e type="setDelay">10</e>
-			<f>ImmortalSasuke_Skill11_02</f>
-			<e type="setDelay">10</e>
-			<f>ImmortalSasuke_Skill11_03</f>
-			<e type="setDelay">10</e>
-		</frame>
+		<frame />
 	</action>
 	<action name="skill10">
 		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">460</p>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ImmortalSasuke_Skill10_01</f>
+			<f>ImmortalSasuke_Skill10_02</f>
+			<f>ImmortalSasuke_Skill10_03</f>
+			<f>ImmortalSasuke_Skill10_04</f>
+			<f>ImmortalSasuke_Skill10_05</f>
+			<f>ImmortalSasuke_Skill10_06</f>
+			<f>ImmortalSasuke_Skill10_07</f>
+			<f>ImmortalSasuke_Skill10_08</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ImmortalSasuke_Skill11_01</f>
+			<e type="setShadow">10</e>
+			<f>ImmortalSasuke_Skill11_02</f>
+			<f>ImmortalSasuke_Skill11_03</f>
+			<e type="setShadow">10</e>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">2000</p>
+			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
-
-			<f>ImmortalSasuke_Skill10_01</f>
-			<e type="setAttackBox">bc_hit</e>
-			<f>ImmortalSasuke_Skill10_02</f>
-			<e type="setSound">Audio/ImmortalSasuke/ImmortalSasuke_skill10.ogg</e>
-			<f>ImmortalSasuke_Skill10_03</f>
-			<e type="setAttackBox">bc_hit</e>
-			<f>ImmortalSasuke_Skill10_04</f>
-		</frame>
-	</action>
-
-
-	<action name="skill11">
-
-		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">560</p>
-			<p type="attackRangeX">156</p>
-			<p type="attackRangeY">64</p>
-			<p type="cd">1</p>
-		</data>
-
-		<frame>
-			<e type="setMonAttack">1</e>
-			<f>ImmortalSasuke_Skill11_01</f>
-			<f>ImmortalSasuke_Skill11_02</f>
-			<f>ImmortalSasuke_Skill11_03</f>
-			<f>ImmortalSasuke_Skill11_02</f>
-			<f>ImmortalSasuke_Skill11_01</f>
-			<f>ImmortalSasuke_Skill11_02</f>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setDSound">Audio/Effect/damage_l.ogg</e>
-			<e type="setDelay">10</e>
-			<f>ImmortalSasuke_Skill11_03</f>
-			<e type="setDelay">10</e>
-		</frame>
-
-	</action>
-
-
-	<action name="skill12">
-
-		<data>
-			<p type="attackType">Walk</p>
-			<p type="attackValue">860</p>
-			<p type="attackRangeX">128</p>
-			<p type="attackRangeY">48</p>
-			<p type="cd">860</p>
-		</data>
-
-		<frame>
 			<f>ImmortalSasuke_Skill12_01</f>
-			<e type="setDelay">10</e>
+			<e type="setSound">Audio/ImmortalSasuke/Susanoo_T.ogg</e>
 			<f>ImmortalSasuke_Skill12_02</f>
-			<e type="setDelay">10</e>
 			<f>ImmortalSasuke_Skill12_03</f>
-			<e type="setDelay">10</e>
 			<f>ImmortalSasuke_Skill12_04</f>
-			<e type="setDelay">10</e>
+			<e type="setSound">Audio/ImmortalSasuke/sondaske_0_85.ogg</e>
 			<f>ImmortalSasuke_Skill12_05</f>
-			<e type="setDelay">10</e>
+			<e type="setShadow">10</e>
 			<f>ImmortalSasuke_Skill12_06</f>
-			<e type="setDelay">10</e>
+			<f>ImmortalSasuke_Skill12_07</f>
+			<f>ImmortalSasuke_Skill12_08</f>
+			<f>ImmortalSasuke_Skill12_09</f>
+			<f>ImmortalSasuke_Skill12_010</f>
+			<e type="setSound">Audio/ImmortalSasuke/ledakanamateras.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>ImmortalSasuke_Skill12_011</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_Skill12_012</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_Skill12_013</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_Skill12_014</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_Skill12_015</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ImmortalSasuke_Skill12_016</f>
 		</frame>
-
 	</action>
-
 </unit>

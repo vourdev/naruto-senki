@@ -709,17 +709,21 @@ void CharacterBase::acceptAttack(Ref *object)
 						}
 						else if (hitType == "ts_hit")
 						{
+							auto *attMon = dynamic_cast<const Monster *>(attacker);
+							auto isMonKind = [attacker, attMon](const char *kind) -> bool {
+								return attacker->getName() == kind || (attMon && attMon->getBehaviour() == kind);
+							};
 							if (!_isArmored)
 							{
 								setKnockLength(1);
 							}
 							if (hurt() &&
-								(!attacker->_isCatchOne || attacker->getName() == SkillEnum::FakeMinato))
+								(!attacker->_isCatchOne || isMonKind(SkillEnum::FakeMinato)))
 							{
 								attacker->_isCatchOne = true;
 								if (attacker->_master)
 								{
-									if (attacker->getName() == SkillEnum::FakeMinato)
+									if (isMonKind(SkillEnum::FakeMinato))
 									{
 										setPosition(Vec2(attacker->_master->_isFlipped ? attacker->_master->getPositionX() - 64 : attacker->_master->getPositionX() + 64,
 														 attacker->_master->getPositionY() + 2));
@@ -815,15 +819,19 @@ void CharacterBase::acceptAttack(Ref *object)
 								 (attacker->_state == State::O2ATTACK ||
 								  attacker->_state == State::OATTACK)))
 							{
+								auto *attMon = dynamic_cast<const Monster *>(attacker);
+								auto isMonKind = [attacker, attMon](const char *kind) -> bool {
+									return attacker->getName() == kind || (attMon && attMon->getBehaviour() == kind);
+								};
 								if (attacker->_isCatchOne == false ||
-									attacker->getName() == SkillEnum::Shenwei)
+									isMonKind(SkillEnum::Shenwei))
 								{
 									if (attacker->_master)
 									{
-										if (attacker->getName() == SkillEnum::Kuroari ||
-											attacker->getName() == SkillEnum::Shenwei ||
-											attacker->getName() == SkillEnum::Sabaku ||
-											attacker->getName() == SkillEnum::Shenwei2)
+										if (isMonKind(SkillEnum::Kuroari) ||
+											isMonKind(SkillEnum::Shenwei) ||
+											isMonKind(SkillEnum::Sabaku) ||
+											isMonKind(SkillEnum::Shenwei2))
 										{
 											if (hardHurt(3000, false, true, false, false))
 											{
@@ -831,7 +839,7 @@ void CharacterBase::acceptAttack(Ref *object)
 												scheduleOnce(schedule_selector(CharacterBase::reCatched), 2.9f);
 											}
 										}
-										else if (attacker->getName() == SkillEnum::SandBall)
+										else if (isMonKind(SkillEnum::SandBall))
 										{
 											if (hardHurt(1000, false, true, false, false))
 											{
@@ -842,7 +850,7 @@ void CharacterBase::acceptAttack(Ref *object)
 										else if (attacker->_master->getName() == HeroEnum::Shikamaru)
 										{
 											bool underAttack = false;
-											if (attacker->getName() == SkillEnum::KageHand)
+											if (isMonKind(SkillEnum::KageHand))
 											{
 												underAttack = hardHurt(6000, false, false, true, false);
 												if (underAttack)
@@ -855,8 +863,8 @@ void CharacterBase::acceptAttack(Ref *object)
 													scheduleOnce(schedule_selector(CharacterBase::removeLostBlood), 6.0f);
 												}
 											}
-											else if (attacker->getName() == SkillEnum::QuanRen ||
-													 attacker->getName() == SkillEnum::KageBom)
+											else if (isMonKind(SkillEnum::QuanRen) ||
+													 isMonKind(SkillEnum::KageBom))
 											{
 												underAttack = hardHurt(3000, false, false, true, false);
 											}
@@ -2349,7 +2357,6 @@ void CharacterBase::setAttackBox(const string &effectType)
 	if (_state == State::HURT)
 	{
 		if (getName() == HeroEnum::Sasuke ||
-			getName() == HeroEnum::ImmortalSasuke ||
 			getName() == HeroEnum::NarakaPath)
 		{
 			if (!isOnlineClientPuppet())
