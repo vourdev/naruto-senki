@@ -7,7 +7,7 @@
 		<key>PainRoninSamurai_BigPoof_Kuchiyose_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{230,387},{211,215}}</string>
+			<string>{{1,360},{211,215}}</string>
 			<key>offset</key>
 			<string>{-2.5,-31}</string>
 			<key>rotated</key>
@@ -17,49 +17,10 @@
 			<key>sourceSize</key>
 			<string>{266,275}</string>
 		</dict>
-		<key>PainRoninSamurai_Buff_Dash_4</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1526,1261},{80,69}}</string>
-			<key>offset</key>
-			<string>{-6,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,1},{80,69}}</string>
-			<key>sourceSize</key>
-			<string>{90,70}</string>
-		</dict>
-		<key>PainRoninSamurai_Buff_Dash_5</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1535},{80,70}}</string>
-			<key>offset</key>
-			<string>{-4,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{1,0},{80,70}}</string>
-			<key>sourceSize</key>
-			<string>{90,70}</string>
-		</dict>
-		<key>PainRoninSamurai_Buff_Nattack2_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1196},{175,106}}</string>
-			<key>offset</key>
-			<string>{-40,-27}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-28,49},{175,106}}</string>
-			<key>sourceSize</key>
-			<string>{200,150}</string>
-		</dict>
 		<key>PainRoninSamurai_Buff_Nattack3_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{154,1520},{74,77}}</string>
+			<string>{{1919,900},{74,77}}</string>
 			<key>offset</key>
 			<string>{-59.5,-37.5}</string>
 			<key>rotated</key>
@@ -72,7 +33,7 @@
 		<key>PainRoninSamurai_Buff_Nattack4_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1584,1178},{202,81}}</string>
+			<string>{{1742,812},{202,81}}</string>
 			<key>offset</key>
 			<string>{2.5,-93.5}</string>
 			<key>rotated</key>
@@ -85,7 +46,7 @@
 		<key>PainRoninSamurai_Buff_Nattack4_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{443,415},{217,162}}</string>
+			<string>{{1632,375},{217,162}}</string>
 			<key>offset</key>
 			<string>{2,-65}</string>
 			<key>rotated</key>
@@ -98,7 +59,7 @@
 		<key>PainRoninSamurai_Buff_Nattack4_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{700,195},{201,203}}</string>
+			<string>{{1642,170},{201,203}}</string>
 			<key>offset</key>
 			<string>{-4,-58.5}</string>
 			<key>rotated</key>
@@ -111,7 +72,7 @@
 		<key>PainRoninSamurai_Buff_Nattack4_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{903,324},{206,191}}</string>
+			<string>{{740,235},{206,191}}</string>
 			<key>offset</key>
 			<string>{-6.5,-65.5}</string>
 			<key>rotated</key>
@@ -124,7 +85,7 @@
 		<key>PainRoninSamurai_Buff_Nattack4_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{501,181},{197,232}}</string>
+			<string>{{775,1},{197,232}}</string>
 			<key>offset</key>
 			<string>{-6,-41}</string>
 			<key>rotated</key>
@@ -134,10 +95,23 @@
 			<key>sourceSize</key>
 			<string>{380,250}</string>
 		</dict>
+		<key>PainRoninSamurai_Buff_Nattack4_13</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1},{273,173}}</string>
+			<key>offset</key>
+			<string>{-51,-74.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{2,113},{273,173}}</string>
+			<key>sourceSize</key>
+			<string>{380,250}</string>
+		</dict>
 		<key>PainRoninSamurai_Buff_Nattack4_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1322,1301},{71,72}}</string>
+			<string>{{1905,1052},{71,72}}</string>
 			<key>offset</key>
 			<string>{-184,-90}</string>
 			<key>rotated</key>
@@ -147,88 +121,36 @@
 			<key>sourceSize</key>
 			<string>{380,250}</string>
 		</dict>
-		<key>PainRoninSamurai_Buff_Nattack_05</key>
+		<key>PainRoninSamurai_Bullet_KingOfHell_BigPoof_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1840,1266},{65,82}}</string>
+			<string>{{974,1},{211,215}}</string>
 			<key>offset</key>
-			<string>{0.5,-22.5}</string>
+			<string>{47.5,-271}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{38,44},{65,82}}</string>
+			<string>{{75,301},{211,215}}</string>
 			<key>sourceSize</key>
-			<string>{140,125}</string>
+			<string>{266,275}</string>
 		</dict>
-		<key>PainRoninSamurai_Buff_Walk_01</key>
+		<key>PainRoninSamurai_Chikushodo_Monster_Atk_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1608,1261},{80,69}}</string>
+			<string>{{616,697},{73,92}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-2,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{80,69}}</string>
+			<string>{{-1,-1},{73,92}}</string>
 			<key>sourceSize</key>
-			<string>{78,67}</string>
-		</dict>
-		<key>PainRoninSamurai_Buff_Walk_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{872,1417},{65,65}}</string>
-			<key>offset</key>
-			<string>{7.5,2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{14,-1},{65,65}}</string>
-			<key>sourceSize</key>
-			<string>{78,67}</string>
-		</dict>
-		<key>PainRoninSamurai_Buff_Walk_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1148,1406},{64,65}}</string>
-			<key>offset</key>
-			<string>{8,2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{15,-1},{64,65}}</string>
-			<key>sourceSize</key>
-			<string>{78,67}</string>
-		</dict>
-		<key>PainRoninSamurai_Buff_Walk_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1305,1375},{73,66}}</string>
-			<key>offset</key>
-			<string>{3.5,1.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{6,-1},{73,66}}</string>
-			<key>sourceSize</key>
-			<string>{78,67}</string>
-		</dict>
-		<key>PainRoninSamurai_Buff_Walk_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1011,1353},{69,65}}</string>
-			<key>offset</key>
-			<string>{5.5,2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{10,-1},{69,65}}</string>
-			<key>sourceSize</key>
-			<string>{78,67}</string>
+			<string>{75,90}</string>
 		</dict>
 		<key>PainRoninSamurai_Chikushodo_Monster_Atk_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{230,1440},{72,80}}</string>
+			<string>{{1759,970},{72,80}}</string>
 			<key>offset</key>
 			<string>{0.5,-6}</string>
 			<key>rotated</key>
@@ -238,101 +160,10 @@
 			<key>sourceSize</key>
 			<string>{75,90}</string>
 		</dict>
-		<key>PainRoninSamurai_Dash2_Move_005</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1913,265},{64,91}}</string>
-			<key>offset</key>
-			<string>{-110,-82.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-71,104},{64,91}}</string>
-			<key>sourceSize</key>
-			<string>{142,134}</string>
-		</dict>
-		<key>PainRoninSamurai_Float_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1162,1335},{71,69}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{71,69}}</string>
-			<key>sourceSize</key>
-			<string>{69,67}</string>
-		</dict>
-		<key>PainRoninSamurai_Hurt_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1981,1270},{60,85}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{60,85}}</string>
-			<key>sourceSize</key>
-			<string>{58,83}</string>
-		</dict>
-		<key>PainRoninSamurai_Hurt_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1979,265},{63,87}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{63,87}}</string>
-			<key>sourceSize</key>
-			<string>{61,85}</string>
-		</dict>
-		<key>PainRoninSamurai_Hurt_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1980,1357},{67,75}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{67,75}}</string>
-			<key>sourceSize</key>
-			<string>{65,73}</string>
-		</dict>
-		<key>PainRoninSamurai_Idle_21</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1101,1250},{59,99}}</string>
-			<key>offset</key>
-			<string>{1,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{18,-1},{59,99}}</string>
-			<key>sourceSize</key>
-			<string>{93,97}</string>
-		</dict>
-		<key>PainRoninSamurai_Idle_24</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1964,1},{79,99}}</string>
-			<key>offset</key>
-			<string>{2,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{9,-1},{79,99}}</string>
-			<key>sourceSize</key>
-			<string>{93,97}</string>
-		</dict>
 		<key>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1952,1182},{85,86}}</string>
+			<string>{{1946,812},{85,86}}</string>
 			<key>offset</key>
 			<string>{-37.5,-98}</string>
 			<key>rotated</key>
@@ -345,7 +176,7 @@
 		<key>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1083},{179,111}}</string>
+			<string>{{692,696},{179,111}}</string>
 			<key>offset</key>
 			<string>{2.5,-94.5}</string>
 			<key>rotated</key>
@@ -358,7 +189,7 @@
 		<key>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{242,1},{257,182}}</string>
+			<string>{{1,176},{257,182}}</string>
 			<key>offset</key>
 			<string>{29.5,-99}</string>
 			<key>rotated</key>
@@ -371,7 +202,7 @@
 		<key>PainRoninSamurai_Jigokudo_Monster_Ronin_Def_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1261,168},{242,166}}</string>
+			<string>{{1398,202},{242,166}}</string>
 			<key>offset</key>
 			<string>{16,-89}</string>
 			<key>rotated</key>
@@ -381,75 +212,10 @@
 			<key>sourceSize</key>
 			<string>{350,280}</string>
 		</dict>
-		<key>PainRoninSamurai_KnockDown_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1214,1408},{61,66}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{61,66}}</string>
-			<key>sourceSize</key>
-			<string>{59,64}</string>
-		</dict>
-		<key>PainRoninSamurai_KnockDown_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1907,1270},{72,72}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{72,72}}</string>
-			<key>sourceSize</key>
-			<string>{70,70}</string>
-		</dict>
-		<key>PainRoninSamurai_KnockDown_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1964,177},{68,86}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{68,86}}</string>
-			<key>sourceSize</key>
-			<string>{66,84}</string>
-		</dict>
-		<key>PainRoninSamurai_KnockDown_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{83,1535},{60,90}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{60,90}}</string>
-			<key>sourceSize</key>
-			<string>{58,88}</string>
-		</dict>
-		<key>PainRoninSamurai_Kuchiyose_Bullet_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{700,400},{196,115}}</string>
-			<key>offset</key>
-			<string>{-26,-22.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{1,65},{196,115}}</string>
-			<key>sourceSize</key>
-			<string>{250,200}</string>
-		</dict>
 		<key>PainRoninSamurai_Kuchiyose_Bullet_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{261,744},{198,133}}</string>
+			<string>{{1152,563},{198,133}}</string>
 			<key>offset</key>
 			<string>{-25,31.5}</string>
 			<key>rotated</key>
@@ -459,75 +225,10 @@
 			<key>sourceSize</key>
 			<string>{250,200}</string>
 		</dict>
-		<key>PainRoninSamurai_Kuchiyose_Bullet_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1348,850},{189,111}}</string>
-			<key>offset</key>
-			<string>{-18.5,4.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{12,40},{189,111}}</string>
-			<key>sourceSize</key>
-			<string>{250,200}</string>
-		</dict>
-		<key>PainRoninSamurai_Kuchiyose_Bullet_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{662,517},{246,138}}</string>
-			<key>offset</key>
-			<string>{-3,-32}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,63},{246,138}}</string>
-			<key>sourceSize</key>
-			<string>{250,200}</string>
-		</dict>
-		<key>PainRoninSamurai_Kuchiyose_Bullet_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1561,575},{245,134}}</string>
-			<key>offset</key>
-			<string>{3.5,-34}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{6,67},{245,134}}</string>
-			<key>sourceSize</key>
-			<string>{250,200}</string>
-		</dict>
-		<key>PainRoninSamurai_Kuchiyose_Bullet_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1561,711},{244,134}}</string>
-			<key>offset</key>
-			<string>{3,-34}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{6,67},{244,134}}</string>
-			<key>sourceSize</key>
-			<string>{250,200}</string>
-		</dict>
-		<key>PainRoninSamurai_Kuchiyose_Bullet_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{461,794},{205,126}}</string>
-			<key>offset</key>
-			<string>{17.5,-37}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{40,74},{205,126}}</string>
-			<key>sourceSize</key>
-			<string>{250,200}</string>
-		</dict>
 		<key>PainRoninSamurai_Kuchiyose_Bullet_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{224,879},{199,125}}</string>
+			<string>{{911,575},{199,125}}</string>
 			<key>offset</key>
 			<string>{14.5,-36.5}</string>
 			<key>rotated</key>
@@ -537,23 +238,10 @@
 			<key>sourceSize</key>
 			<string>{250,200}</string>
 		</dict>
-		<key>PainRoninSamurai_Kuchiyose_Bullet_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{244,604},{185,113}}</string>
-			<key>offset</key>
-			<string>{7.5,-25.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{40,69},{185,113}}</string>
-			<key>sourceSize</key>
-			<string>{250,200}</string>
-		</dict>
 		<key>PainRoninSamurai_Kuchiyose_Bullet_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{425,922},{187,108}}</string>
+			<string>{{1851,374},{187,108}}</string>
 			<key>offset</key>
 			<string>{8.5,-28}</string>
 			<key>rotated</key>
@@ -566,7 +254,7 @@
 		<key>PainRoninSamurai_Kuchiyose_Bullet_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1101,940},{180,108}}</string>
+			<string>{{434,697},{180,108}}</string>
 			<key>offset</key>
 			<string>{5,-28}</string>
 			<key>rotated</key>
@@ -576,75 +264,10 @@
 			<key>sourceSize</key>
 			<string>{250,200}</string>
 		</dict>
-		<key>PainRoninSamurai_Kuchiyose_Walk_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{182,1114},{180,104}}</string>
-			<key>offset</key>
-			<string>{2,6}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{12,17},{180,104}}</string>
-			<key>sourceSize</key>
-			<string>{200,150}</string>
-		</dict>
-		<key>PainRoninSamurai_Kuchiyose_Walk_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{205,1006},{190,106}}</string>
-			<key>offset</key>
-			<string>{2,-12}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{7,34},{190,106}}</string>
-			<key>sourceSize</key>
-			<string>{200,150}</string>
-		</dict>
-		<key>PainRoninSamurai_Kuchiyose_Walk_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1239,1053},{190,95}}</string>
-			<key>offset</key>
-			<string>{2,-21.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{7,49},{190,95}}</string>
-			<key>sourceSize</key>
-			<string>{200,150}</string>
-		</dict>
-		<key>PainRoninSamurai_Kuchiyose_Walk_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{904,806},{198,111}}</string>
-			<key>offset</key>
-			<string>{2,-18.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{3,38},{198,111}}</string>
-			<key>sourceSize</key>
-			<string>{200,150}</string>
-		</dict>
-		<key>PainRoninSamurai_NAttack_002</key>
-		<dict>
-			<key>frame</key>
-			<string>{{520,1409},{161,87}}</string>
-			<key>offset</key>
-			<string>{21,-8.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{40,15},{161,87}}</string>
-			<key>sourceSize</key>
-			<string>{200,100}</string>
-		</dict>
 		<key>PainRoninSamurai_NAttack_003</key>
 		<dict>
 			<key>frame</key>
-			<string>{{307,1416},{162,82}}</string>
+			<string>{{1269,861},{162,82}}</string>
 			<key>offset</key>
 			<string>{27.5,-11}</string>
 			<key>rotated</key>
@@ -657,7 +280,7 @@
 		<key>PainRoninSamurai_NAttack_004</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1788,1182},{162,82}}</string>
+			<string>{{1072,890},{162,82}}</string>
 			<key>offset</key>
 			<string>{30.5,-11}</string>
 			<key>rotated</key>
@@ -670,7 +293,7 @@
 		<key>PainRoninSamurai_NAttack_007</key>
 		<dict>
 			<key>frame</key>
-			<string>{{154,1440},{74,78}}</string>
+			<string>{{1843,895},{74,78}}</string>
 			<key>offset</key>
 			<string>{6.5,-13}</string>
 			<key>rotated</key>
@@ -683,7 +306,7 @@
 		<key>PainRoninSamurai_NAttack_009</key>
 		<dict>
 			<key>frame</key>
-			<string>{{569,1200},{195,93}}</string>
+			<string>{{1072,795},{195,93}}</string>
 			<key>offset</key>
 			<string>{14.5,-14}</string>
 			<key>rotated</key>
@@ -693,49 +316,10 @@
 			<key>sourceSize</key>
 			<string>{198,117}</string>
 		</dict>
-		<key>PainRoninSamurai_NAttack_010</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1162,1232},{158,101}}</string>
-			<key>offset</key>
-			<string>{29,-10}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{49,18},{158,101}}</string>
-			<key>sourceSize</key>
-			<string>{198,117}</string>
-		</dict>
-		<key>PainRoninSamurai_NAttack_011</key>
-		<dict>
-			<key>frame</key>
-			<string>{{178,1220},{171,104}}</string>
-			<key>offset</key>
-			<string>{22.5,-8.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{36,15},{171,104}}</string>
-			<key>sourceSize</key>
-			<string>{198,117}</string>
-		</dict>
-		<key>PainRoninSamurai_NAttack_012</key>
-		<dict>
-			<key>frame</key>
-			<string>{{351,1311},{167,103}}</string>
-			<key>offset</key>
-			<string>{9.5,-9}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{25,16},{167,103}}</string>
-			<key>sourceSize</key>
-			<string>{198,117}</string>
-		</dict>
 		<key>PainRoninSamurai_NAttack_013</key>
 		<dict>
 			<key>frame</key>
-			<string>{{941,1250},{158,101}}</string>
+			<string>{{154,916},{158,101}}</string>
 			<key>offset</key>
 			<string>{12,-10}</string>
 			<key>rotated</key>
@@ -745,49 +329,10 @@
 			<key>sourceSize</key>
 			<string>{198,117}</string>
 		</dict>
-		<key>PainRoninSamurai_NAttack_019</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,861},{221,117}}</string>
-			<key>offset</key>
-			<string>{42.5,-43.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{107,85},{221,117}}</string>
-			<key>sourceSize</key>
-			<string>{350,200}</string>
-		</dict>
-		<key>PainRoninSamurai_NAttack_020</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1},{239,200}}</string>
-			<key>offset</key>
-			<string>{99.5,-24}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{155,24},{239,200}}</string>
-			<key>sourceSize</key>
-			<string>{350,200}</string>
-		</dict>
-		<key>PainRoninSamurai_NAttack_021</key>
-		<dict>
-			<key>frame</key>
-			<string>{{765,1},{241,192}}</string>
-			<key>offset</key>
-			<string>{100.5,-26}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{155,30},{241,192}}</string>
-			<key>sourceSize</key>
-			<string>{350,200}</string>
-		</dict>
 		<key>PainRoninSamurai_NAttack_030</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1807,739},{218,143}}</string>
+			<string>{{214,573},{218,143}}</string>
 			<key>offset</key>
 			<string>{-62,-88.5}</string>
 			<key>rotated</key>
@@ -800,7 +345,7 @@
 		<key>PainRoninSamurai_NAttack_048</key>
 		<dict>
 			<key>frame</key>
-			<string>{{719,1317},{151,105}}</string>
+			<string>{{1515,847},{151,105}}</string>
 			<key>offset</key>
 			<string>{-59,-34.5}</string>
 			<key>rotated</key>
@@ -810,36 +355,10 @@
 			<key>sourceSize</key>
 			<string>{350,170}</string>
 		</dict>
-		<key>PainRoninSamurai_NAttack_049</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1315,718},{224,130}}</string>
-			<key>offset</key>
-			<string>{37.5,-41}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{100,61},{224,130}}</string>
-			<key>sourceSize</key>
-			<string>{350,170}</string>
-		</dict>
-		<key>PainRoninSamurai_NAttack_050</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1329,559},{230,157}}</string>
-			<key>offset</key>
-			<string>{38.5,-27.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{98,34},{230,157}}</string>
-			<key>sourceSize</key>
-			<string>{350,170}</string>
-		</dict>
 		<key>PainRoninSamurai_NAttack_051</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1607,409},{233,164}}</string>
+			<string>{{214,407},{233,164}}</string>
 			<key>offset</key>
 			<string>{37,-26}</string>
 			<key>rotated</key>
@@ -852,7 +371,7 @@
 		<key>PainRoninSamurai_NAttack_052</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1373,389},{232,168}}</string>
+			<string>{{1398,370},{232,168}}</string>
 			<key>offset</key>
 			<string>{37.5,-27}</string>
 			<key>rotated</key>
@@ -862,88 +381,23 @@
 			<key>sourceSize</key>
 			<string>{350,170}</string>
 		</dict>
-		<key>PainRoninSamurai_NAttack_053</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1907,1344},{71,73}}</string>
-			<key>offset</key>
-			<string>{-43,-50.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{96,99},{71,73}}</string>
-			<key>sourceSize</key>
-			<string>{350,170}</string>
-		</dict>
-		<key>PainRoninSamurai_NAttack_056</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1422},{151,111}}</string>
-			<key>offset</key>
-			<string>{-1,-22.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-2,27},{151,111}}</string>
-			<key>sourceSize</key>
-			<string>{150,120}</string>
-		</dict>
-		<key>PainRoninSamurai_NAttack_057</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1304},{151,116}}</string>
-			<key>offset</key>
-			<string>{-1,-20}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-2,22},{151,116}}</string>
-			<key>sourceSize</key>
-			<string>{150,120}</string>
-		</dict>
-		<key>PainRoninSamurai_NAttack_058</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1009,1133},{151,115}}</string>
-			<key>offset</key>
-			<string>{-1,-20.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-2,23},{151,115}}</string>
-			<key>sourceSize</key>
-			<string>{150,120}</string>
-		</dict>
 		<key>PainRoninSamurai_NAttack_059</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1431,1079},{151,111}}</string>
+			<string>{{1895,1},{151,111}}</string>
 			<key>offset</key>
 			<string>{-1,-22.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
 			<string>{{-2,27},{151,111}}</string>
-			<key>sourceSize</key>
-			<string>{150,120}</string>
-		</dict>
-		<key>PainRoninSamurai_NAttack_060</key>
-		<dict>
-			<key>frame</key>
-			<string>{{154,1326},{151,112}}</string>
-			<key>offset</key>
-			<string>{-1,-22}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-2,26},{151,112}}</string>
 			<key>sourceSize</key>
 			<string>{150,120}</string>
 		</dict>
 		<key>PainRoninSamurai_NAttack_064</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1690,1261},{76,71}}</string>
+			<string>{{1910,979},{76,71}}</string>
 			<key>offset</key>
 			<string>{-50,-67.5}</string>
 			<key>rotated</key>
@@ -953,36 +407,10 @@
 			<key>sourceSize</key>
 			<string>{200,200}</string>
 		</dict>
-		<key>PainRoninSamurai_NAttack_066</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1955,975},{89,86}}</string>
-			<key>offset</key>
-			<string>{-42.5,-63}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{13,120},{89,86}}</string>
-			<key>sourceSize</key>
-			<string>{200,200}</string>
-		</dict>
-		<key>PainRoninSamurai_NAttack_068</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1716,205},{195,202}}</string>
-			<key>offset</key>
-			<string>{4.5,-16}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{7,15},{195,202}}</string>
-			<key>sourceSize</key>
-			<string>{200,200}</string>
-		</dict>
 		<key>PainRoninSamurai_NAttack_069</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1762,1},{200,202}}</string>
+			<string>{{1845,170},{200,202}}</string>
 			<key>offset</key>
 			<string>{8,-16}</string>
 			<key>rotated</key>
@@ -992,23 +420,10 @@
 			<key>sourceSize</key>
 			<string>{200,200}</string>
 		</dict>
-		<key>PainRoninSamurai_NAttack_070</key>
-		<dict>
-			<key>frame</key>
-			<string>{{851,670},{198,134}}</string>
-			<key>offset</key>
-			<string>{9,-50}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{10,83},{198,134}}</string>
-			<key>sourceSize</key>
-			<string>{200,200}</string>
-		</dict>
 		<key>PainRoninSamurai_NAttack_071</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1541,847},{198,134}}</string>
+			<string>{{1836,676},{198,134}}</string>
 			<key>offset</key>
 			<string>{9,-50}</string>
 			<key>rotated</key>
@@ -1021,7 +436,7 @@
 		<key>PainRoninSamurai_NAttack_072</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1741,884},{198,134}}</string>
+			<string>{{1389,540},{198,134}}</string>
 			<key>offset</key>
 			<string>{9,-50}</string>
 			<key>rotated</key>
@@ -1031,10 +446,23 @@
 			<key>sourceSize</key>
 			<string>{200,200}</string>
 		</dict>
+		<key>PainRoninSamurai_NAttack_073</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1433,861},{76,91}}</string>
+			<key>offset</key>
+			<string>{-38,-62.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{24,117},{76,91}}</string>
+			<key>sourceSize</key>
+			<string>{200,200}</string>
+		</dict>
 		<key>PainRoninSamurai_NAttack_075</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1584,1096},{206,80}}</string>
+			<string>{{375,883},{206,80}}</string>
 			<key>offset</key>
 			<string>{140,-11}</string>
 			<key>rotated</key>
@@ -1044,23 +472,10 @@
 			<key>sourceSize</key>
 			<string>{400,80}</string>
 		</dict>
-		<key>PainRoninSamurai_RoninMonster2_Frame_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{683,1424},{63,62}}</string>
-			<key>offset</key>
-			<string>{-8.5,-4}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{70,23},{63,62}}</string>
-			<key>sourceSize</key>
-			<string>{220,100}</string>
-		</dict>
 		<key>PainRoninSamurai_RoninMonster2_Frame_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1792,1096},{195,84}}</string>
+			<string>{{1,829},{195,84}}</string>
 			<key>offset</key>
 			<string>{6.5,0}</string>
 			<key>rotated</key>
@@ -1073,7 +488,7 @@
 		<key>PainRoninSamurai_RoninMonster2_Frame_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{805,1123},{202,90}}</string>
+			<string>{{1311,769},{202,90}}</string>
 			<key>offset</key>
 			<string>{3,3}</string>
 			<key>rotated</key>
@@ -1086,7 +501,7 @@
 		<key>PainRoninSamurai_RoninMonster2_Frame_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{397,1032},{207,91}}</string>
+			<string>{{1352,676},{207,91}}</string>
 			<key>offset</key>
 			<string>{5.5,2.5}</string>
 			<key>rotated</key>
@@ -1096,23 +511,10 @@
 			<key>sourceSize</key>
 			<string>{220,100}</string>
 		</dict>
-		<key>PainRoninSamurai_RoninMonster2_Frame_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{364,1125},{203,90}}</string>
-			<key>offset</key>
-			<string>{9.5,1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{18,4},{203,90}}</string>
-			<key>sourceSize</key>
-			<string>{220,100}</string>
-		</dict>
 		<key>PainRoninSamurai_RoninMonster2_Frame_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1504,983},{204,94}}</string>
+			<string>{{202,718},{204,94}}</string>
 			<key>offset</key>
 			<string>{6,4}</string>
 			<key>rotated</key>
@@ -1122,23 +524,10 @@
 			<key>sourceSize</key>
 			<string>{220,100}</string>
 		</dict>
-		<key>PainRoninSamurai_RoninMonster2_Frame_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1283,963},{219,88}}</string>
-			<key>offset</key>
-			<string>{-1.5,3}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,3},{219,88}}</string>
-			<key>sourceSize</key>
-			<string>{220,100}</string>
-		</dict>
 		<key>PainRoninSamurai_RoninMonster2_Frame_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1235,1335},{68,71}}</string>
+			<string>{{1978,1052},{68,71}}</string>
 			<key>offset</key>
 			<string>{16,-4.5}</string>
 			<key>rotated</key>
@@ -1148,23 +537,10 @@
 			<key>sourceSize</key>
 			<string>{220,100}</string>
 		</dict>
-		<key>PainRoninSamurai_RoninMonster2_Frame_11</key>
-		<dict>
-			<key>frame</key>
-			<string>{{748,1424},{61,61}}</string>
-			<key>offset</key>
-			<string>{36.5,-7.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{116,27},{61,61}}</string>
-			<key>sourceSize</key>
-			<string>{220,100}</string>
-		</dict>
 		<key>PainRoninSamurai_SSSlash_Move_001</key>
 		<dict>
 			<key>frame</key>
-			<string>{{766,1215},{173,100}}</string>
+			<string>{{200,814},{173,100}}</string>
 			<key>offset</key>
 			<string>{61.5,-119}</string>
 			<key>rotated</key>
@@ -1177,7 +553,7 @@
 		<key>PainRoninSamurai_SSSlash_Move_002</key>
 		<dict>
 			<key>frame</key>
-			<string>{{910,517},{199,151}}</string>
+			<string>{{1,577},{199,151}}</string>
 			<key>offset</key>
 			<string>{74.5,-120.5}</string>
 			<key>rotated</key>
@@ -1187,23 +563,23 @@
 			<key>sourceSize</key>
 			<string>{300,300}</string>
 		</dict>
-		<key>PainRoninSamurai_Skill01_01</key>
+		<key>PainRoninSamurai_SSSlash_Move_003</key>
 		<dict>
 			<key>frame</key>
-			<string>{{668,806},{234,106}}</string>
+			<string>{{1416,1},{224,199}}</string>
 			<key>offset</key>
-			<string>{96,-65}</string>
+			<string>{87,-123.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{179,127},{234,106}}</string>
+			<string>{{125,174},{224,199}}</string>
 			<key>sourceSize</key>
-			<string>{400,230}</string>
+			<string>{300,300}</string>
 		</dict>
 		<key>PainRoninSamurai_Skill01_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,606},{241,133}}</string>
+			<string>{{449,562},{241,133}}</string>
 			<key>offset</key>
 			<string>{99.5,-61.5}</string>
 			<key>rotated</key>
@@ -1213,23 +589,10 @@
 			<key>sourceSize</key>
 			<string>{400,230}</string>
 		</dict>
-		<key>PainRoninSamurai_Skill01_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1293,1},{256,165}}</string>
-			<key>offset</key>
-			<string>{106,-64.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{178,97},{256,165}}</string>
-			<key>sourceSize</key>
-			<string>{400,230}</string>
-		</dict>
 		<key>PainRoninSamurai_Skill01_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1842,409},{202,163}}</string>
+			<string>{{1185,398},{202,163}}</string>
 			<key>offset</key>
 			<string>{-82,-18.5}</string>
 			<key>rotated</key>
@@ -1242,7 +605,7 @@
 		<key>PainRoninSamurai_Skill01_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{242,185},{227,200}}</string>
+			<string>{{511,181},{227,200}}</string>
 			<key>offset</key>
 			<string>{-73.5,-31}</string>
 			<key>rotated</key>
@@ -1255,7 +618,7 @@
 		<key>PainRoninSamurai_Skill01_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1842,574},{202,163}}</string>
+			<string>{{948,410},{202,163}}</string>
 			<key>offset</key>
 			<string>{-69,21.5}</string>
 			<key>rotated</key>
@@ -1268,7 +631,7 @@
 		<key>PainRoninSamurai_Skill01_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,405},{227,199}}</string>
+			<string>{{1187,1},{227,199}}</string>
 			<key>offset</key>
 			<string>{-61.5,14.5}</string>
 			<key>rotated</key>
@@ -1281,7 +644,7 @@
 		<key>PainRoninSamurai_Skill01_21</key>
 		<dict>
 			<key>frame</key>
-			<string>{{443,579},{202,163}}</string>
+			<string>{{707,428},{202,163}}</string>
 			<key>offset</key>
 			<string>{-52,-25.5}</string>
 			<key>rotated</key>
@@ -1294,7 +657,7 @@
 		<key>PainRoninSamurai_Skill01_22</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,203},{227,200}}</string>
+			<string>{{260,205},{227,200}}</string>
 			<key>offset</key>
 			<string>{-43.5,-36}</string>
 			<key>rotated</key>
@@ -1307,7 +670,7 @@
 		<key>PainRoninSamurai_Skill01_26</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1768,1266},{70,77}}</string>
+			<string>{{1833,1049},{70,77}}</string>
 			<key>offset</key>
 			<string>{-85,42.5}</string>
 			<key>rotated</key>
@@ -1320,7 +683,7 @@
 		<key>PainRoninSamurai_Skill01_32</key>
 		<dict>
 			<key>frame</key>
-			<string>{{364,1217},{197,92}}</string>
+			<string>{{873,797},{197,92}}</string>
 			<key>offset</key>
 			<string>{-27.5,-75}</string>
 			<key>rotated</key>
@@ -1333,7 +696,7 @@
 		<key>PainRoninSamurai_Skill01_33</key>
 		<dict>
 			<key>frame</key>
-			<string>{{606,1105},{197,93}}</string>
+			<string>{{873,702},{197,93}}</string>
 			<key>offset</key>
 			<string>{-27.5,-74.5}</string>
 			<key>rotated</key>
@@ -1346,7 +709,7 @@
 		<key>PainRoninSamurai_Skill01_34</key>
 		<dict>
 			<key>frame</key>
-			<string>{{614,1006},{197,97}}</string>
+			<string>{{1,730},{197,97}}</string>
 			<key>offset</key>
 			<string>{-27.5,-72.5}</string>
 			<key>rotated</key>
@@ -1359,7 +722,7 @@
 		<key>PainRoninSamurai_Skill01_35</key>
 		<dict>
 			<key>frame</key>
-			<string>{{813,1026},{197,95}}</string>
+			<string>{{1112,698},{197,95}}</string>
 			<key>offset</key>
 			<string>{-27.5,-73.5}</string>
 			<key>rotated</key>
@@ -1369,36 +732,10 @@
 			<key>sourceSize</key>
 			<string>{500,200}</string>
 		</dict>
-		<key>PainRoninSamurai_Skill01_43</key>
-		<dict>
-			<key>frame</key>
-			<string>{{903,919},{196,105}}</string>
-			<key>offset</key>
-			<string>{-30,-89.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{62,162},{196,105}}</string>
-			<key>sourceSize</key>
-			<string>{380,250}</string>
-		</dict>
-		<key>PainRoninSamurai_Skill01_44</key>
-		<dict>
-			<key>frame</key>
-			<string>{{872,1317},{65,98}}</string>
-			<key>offset</key>
-			<string>{-12.5,-79}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{145,155},{65,98}}</string>
-			<key>sourceSize</key>
-			<string>{380,250}</string>
-		</dict>
 		<key>PainRoninSamurai_Skill01_Move_001</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1162,1150},{209,80}}</string>
+			<string>{{653,809},{209,80}}</string>
 			<key>offset</key>
 			<string>{-58,-99}</string>
 			<key>rotated</key>
@@ -1411,7 +748,7 @@
 		<key>PainRoninSamurai_Skill01_Move_005</key>
 		<dict>
 			<key>frame</key>
-			<string>{{647,657},{202,135}}</string>
+			<string>{{1836,539},{202,135}}</string>
 			<key>offset</key>
 			<string>{-8.5,-88.5}</string>
 			<key>rotated</key>
@@ -1424,7 +761,7 @@
 		<key>PainRoninSamurai_Skill01_Move_006</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1111,489},{216,177}}</string>
+			<string>{{489,383},{216,177}}</string>
 			<key>offset</key>
 			<string>{-1.5,-67.5}</string>
 			<key>rotated</key>
@@ -1437,7 +774,7 @@
 		<key>PainRoninSamurai_Skill01_Move_007</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1111,668},{202,148}}</string>
+			<string>{{1632,539},{202,148}}</string>
 			<key>offset</key>
 			<string>{-8.5,-82}</string>
 			<key>rotated</key>
@@ -1450,7 +787,7 @@
 		<key>PainRoninSamurai_Skill01_Move_008</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,980},{202,101}}</string>
+			<string>{{692,593},{202,101}}</string>
 			<key>offset</key>
 			<string>{-8.5,-105.5}</string>
 			<key>rotated</key>
@@ -1460,62 +797,10 @@
 			<key>sourceSize</key>
 			<string>{320,270}</string>
 		</dict>
-		<key>PainRoninSamurai_Skill02_JumpDown_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{939,1420},{62,58}}</string>
-			<key>offset</key>
-			<string>{4.5,56}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{16,22},{62,58}}</string>
-			<key>sourceSize</key>
-			<string>{85,214}</string>
-		</dict>
-		<key>PainRoninSamurai_Skill02_JumpDown_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1003,1420},{62,58}}</string>
-			<key>offset</key>
-			<string>{3.5,9}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{15,69},{62,58}}</string>
-			<key>sourceSize</key>
-			<string>{85,214}</string>
-		</dict>
-		<key>PainRoninSamurai_Skill02_JumpDown_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1067,1420},{62,58}}</string>
-			<key>offset</key>
-			<string>{3.5,-37}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{15,115},{62,58}}</string>
-			<key>sourceSize</key>
-			<string>{85,214}</string>
-		</dict>
-		<key>PainRoninSamurai_Skill02_JumpDown_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1131,1473},{62,58}}</string>
-			<key>offset</key>
-			<string>{3.5,-79}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{15,157},{62,58}}</string>
-			<key>sourceSize</key>
-			<string>{85,214}</string>
-		</dict>
 		<key>PainRoninSamurai_Skill05_Part01_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1505,197},{209,190}}</string>
+			<string>{{974,218},{209,190}}</string>
 			<key>offset</key>
 			<string>{-1,-10}</string>
 			<key>rotated</key>
@@ -1528,7 +813,7 @@
 		<key>PainRoninSamurai_Skill05_Part01_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1551,1},{209,194}}</string>
+			<string>{{1187,202},{209,194}}</string>
 			<key>offset</key>
 			<string>{-1,-56}</string>
 			<key>rotated</key>
@@ -1541,7 +826,7 @@
 		<key>PainRoninSamurai_Skill05_Ultimate_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{501,1},{262,178}}</string>
+			<string>{{511,1},{262,178}}</string>
 			<key>offset</key>
 			<string>{-60,0}</string>
 			<key>rotated</key>
@@ -1551,10 +836,23 @@
 			<key>sourceSize</key>
 			<string>{380,320}</string>
 		</dict>
+		<key>PainRoninSamurai_Skill05_Ultimate_09</key>
+		<dict>
+			<key>frame</key>
+			<string>{{276,1},{233,202}}</string>
+			<key>offset</key>
+			<string>{-31.5,8}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{42,51},{233,202}}</string>
+			<key>sourceSize</key>
+			<string>{380,320}</string>
+		</dict>
 		<key>PainRoninSamurai_Skill05_Ultimate_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1008,155},{251,167}}</string>
+			<string>{{1642,1},{251,167}}</string>
 			<key>offset</key>
 			<string>{-65.5,-40.5}</string>
 			<key>rotated</key>
@@ -1564,23 +862,10 @@
 			<key>sourceSize</key>
 			<string>{380,320}</string>
 		</dict>
-		<key>PainRoninSamurai_Skill05_Ultimate_19</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,741},{258,118}}</string>
-			<key>offset</key>
-			<string>{32,-88}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{63,189},{258,118}}</string>
-			<key>sourceSize</key>
-			<string>{320,320}</string>
-		</dict>
 		<key>PainRoninSamurai_Skill1_Buff1_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1373,1192},{151,107}}</string>
+			<string>{{1,915},{151,107}}</string>
 			<key>offset</key>
 			<string>{-18,-1.5}</string>
 			<key>rotated</key>
@@ -1590,23 +875,10 @@
 			<key>sourceSize</key>
 			<string>{155,110}</string>
 		</dict>
-		<key>PainRoninSamurai_Skill1_Buff1_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{563,1295},{154,112}}</string>
-			<key>offset</key>
-			<string>{-14.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-14,-1},{154,112}}</string>
-			<key>sourceSize</key>
-			<string>{155,110}</string>
-		</dict>
 		<key>PainRoninSamurai_Skill1_Buff1_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1607},{75,72}}</string>
+			<string>{{1833,975},{75,72}}</string>
 			<key>offset</key>
 			<string>{-52,-19}</string>
 			<key>rotated</key>
@@ -1619,7 +891,7 @@
 		<key>PainRoninSamurai_Skill1_Buff2_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1395,1301},{68,73}}</string>
+			<string>{{583,883},{68,73}}</string>
 			<key>offset</key>
 			<string>{64,-7.5}</string>
 			<key>rotated</key>
@@ -1632,7 +904,7 @@
 		<key>PainRoninSamurai_Skill1_Buff2_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1012,1050},{225,81}}</string>
+			<string>{{1561,689},{225,81}}</string>
 			<key>offset</key>
 			<string>{77.5,-3.5}</string>
 			<key>rotated</key>
@@ -1642,49 +914,23 @@
 			<key>sourceSize</key>
 			<string>{240,90}</string>
 		</dict>
-		<key>PainRoninSamurai_Skill1_Buff2_04</key>
+		<key>PainRoninSamurai_Skill1_Buff2_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1104,850},{242,88}}</string>
+			<string>{{1515,772},{225,73}}</string>
 			<key>offset</key>
-			<string>{80,0}</string>
+			<string>{81.5,-7.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{79,1},{242,88}}</string>
+			<string>{{89,16},{225,73}}</string>
 			<key>sourceSize</key>
 			<string>{240,90}</string>
-		</dict>
-		<key>PainRoninSamurai_Skill1_Buff2_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{668,914},{233,90}}</string>
-			<key>offset</key>
-			<string>{84.5,1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{88,-1},{233,90}}</string>
-			<key>sourceSize</key>
-			<string>{240,90}</string>
-		</dict>
-		<key>PainRoninSamurai_Slash_Move_006</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1008,1},{283,152}}</string>
-			<key>offset</key>
-			<string>{20.5,-10}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{54,109},{283,152}}</string>
-			<key>sourceSize</key>
-			<string>{350,350}</string>
 		</dict>
 		<key>PainRoninSamurai_Transform_Bullet_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1710,1020},{243,74}}</string>
+			<string>{{408,807},{243,74}}</string>
 			<key>offset</key>
 			<string>{15.5,153}</string>
 			<key>rotated</key>
@@ -1694,36 +940,10 @@
 			<key>sourceSize</key>
 			<string>{640,320}</string>
 		</dict>
-		<key>PainRoninSamurai_Ultimate_Banner_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1111,336},{260,151}}</string>
-			<key>offset</key>
-			<string>{71,-205.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{161,350},{260,151}}</string>
-			<key>sourceSize</key>
-			<string>{440,440}</string>
-		</dict>
-		<key>PainRoninSamurai_Ultimate_Slash_Bullet_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1955,884},{86,89}}</string>
-			<key>offset</key>
-			<string>{-90.5,-186.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-76,197},{86,89}}</string>
-			<key>sourceSize</key>
-			<string>{115,110}</string>
-		</dict>
 		<key>PainRoninSamurai_Ultimate_Slash_Bullet_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1964,102},{82,73}}</string>
+			<string>{{1759,895},{82,73}}</string>
 			<key>offset</key>
 			<string>{-92.5,-193.5}</string>
 			<key>rotated</key>
@@ -1736,7 +956,7 @@
 		<key>PainRoninSamurai_Ultimate_Slash_Bullet_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{903,195},{89,82}}</string>
+			<string>{{1668,895},{89,82}}</string>
 			<key>offset</key>
 			<string>{-105,-190}</string>
 			<key>rotated</key>
@@ -1746,32 +966,6 @@
 			<key>sourceSize</key>
 			<string>{115,110}</string>
 		</dict>
-		<key>PainRoninSamurai_Walk_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{939,1353},{70,65}}</string>
-			<key>offset</key>
-			<string>{8.5,1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{16,2},{70,65}}</string>
-			<key>sourceSize</key>
-			<string>{85,71}</string>
-		</dict>
-		<key>PainRoninSamurai_Walk_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1082,1353},{64,65}}</string>
-			<key>offset</key>
-			<string>{11.5,1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{22,2},{64,65}}</string>
-			<key>sourceSize</key>
-			<string>{85,71}</string>
-		</dict>
 	</dict>
 	<key>metadata</key>
 	<dict>
@@ -1780,7 +974,7 @@
 		<key>realTextureFileName</key>
 		<string>PainRoninSamurai_8.png</string>
 		<key>size</key>
-		<string>{2048,1681}</string>
+		<string>{2048,1128}</string>
 		<key>textureFileName</key>
 		<string>PainRoninSamurai_8.png</string>
 	</dict>

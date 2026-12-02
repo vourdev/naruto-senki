@@ -1102,9 +1102,14 @@ def build_avatar(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Ima
     hero_layer.paste(scaled, (paste_x, paste_y), scaled)
     hero_arr = np.asarray(hero_layer).copy()
 
-    # Clip lower torso outside medallion below y=52 (hair above y=52 overlaps freely)
-    outside_lower = (yy >= 52) & (dist > r_in)
+    # Clip lower torso cleanly inside medallion below y=54 (official arc spec) and softly taper
+    # wide side-hair/capes between y=34..54 outside the gold ring so no flat horizontal shelf appears
+    outside_lower = (yy >= 54) & (dist > r_in)
     hero_arr[outside_lower] = [0, 0, 0, 0]
+    side_zone = (yy >= 34) & (yy < 54) & (dist > r_out)
+    if side_zone.any():
+        taper = np.clip((52.0 - yy[side_zone]) / 18.0, 0.0, 1.0)
+        hero_arr[side_zone, 3] = (hero_arr[side_zone, 3].astype(np.float32) * taper).astype(np.uint8)
 
     # Outside the medallion keep only what grows out of the inside (hair), not loose bits (flames)
     visible = hero_arr[:, :, 3] > 20
@@ -1116,7 +1121,7 @@ def build_avatar(tight: Image.Image, face_box: Tuple[int, int, int, int]) -> Ima
         Image.fromarray(badge, mode="RGBA"), Image.fromarray(hero_arr, mode="RGBA")
     )
     out_arr = np.asarray(out).copy()
-    lower_ring = ring & (yy >= 50)
+    lower_ring = ring & (yy >= 52)
     out_arr[lower_ring] = badge[lower_ring]
     return Image.fromarray(out_arr, mode="RGBA")
 

@@ -53,7 +53,7 @@ def render_portrait(art: Image.Image, ex: float, ey: float, s: float, scale_mult
     resized = art.resize((rw, rh), Image.Resampling.LANCZOS)
     px = round(EYES[0] - ex * k)
     if px + rw > SIZE[0]:
-        px -= min(px + rw - SIZE[0], max(0, round(px + ex * k - 235)))
+        px -= min(px + rw - SIZE[0], max(0, round(px + ex * k - 435)))
     layer = Image.new("RGBA", SIZE, (0, 0, 0, 0))
     layer.paste(resized, (px, round(top_y)), resized)
     alpha = Image.composite(layer.getchannel("A"), Image.new("L", SIZE, 0), silhouette())

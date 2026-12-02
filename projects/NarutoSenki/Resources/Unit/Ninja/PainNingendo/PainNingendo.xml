@@ -317,6 +317,7 @@
 			<f>PainNingendo_Skill05_03</f>
 			<e type="setCharge">280</e>
 			<f>PainNingendo_Skill05_04</f>
+			<e type="setMon">PainNingendoOugiBg</e>
 			<f>PainNingendo_Skill05_05</f>
 			<e type="setSound">Audio/PainNingendo/NingenSkill5.ogg</e>
 			<e type="setAttackBox">a_hit</e>

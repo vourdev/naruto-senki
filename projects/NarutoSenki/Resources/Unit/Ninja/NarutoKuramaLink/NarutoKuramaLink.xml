@@ -210,46 +210,46 @@
 			<f>NarutoKuramaLink_Skill02_017</f>
 			<e type="setSound">Audio/NarutoKuramaLink/DASH.ogg</e>
 			<f>NarutoKuramaLink_Skill02_018</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<e type="setAttackBox">c_hit</e>
 			<f>NarutoKuramaLink_Skill02_019</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>NarutoKuramaLink_Skill02_020</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>NarutoKuramaLink_Skill02_021</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>NarutoKuramaLink_Skill02_022</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>NarutoKuramaLink_Skill02_023</f>
 			<e type="setSound">Audio/NarutoKuramaLink/DASH.ogg</e>
 			<f>NarutoKuramaLink_Skill02_024</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<e type="setAttackBox">c_hit</e>
 			<f>NarutoKuramaLink_Skill02_025</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>NarutoKuramaLink_Skill02_026</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>NarutoKuramaLink_Skill02_027</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>NarutoKuramaLink_Skill02_028</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>NarutoKuramaLink_Skill02_029</f>
 			<e type="setSound">Audio/NarutoKuramaLink/DASH.ogg</e>
 			<f>NarutoKuramaLink_Skill02_030</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<e type="setAttackBox">c_hit</e>
 			<f>NarutoKuramaLink_Skill02_031</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>NarutoKuramaLink_Skill02_032</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>NarutoKuramaLink_Skill02_033</f>
 			<e type="setSound">Audio/NarutoKuramaLink/FUTN.ogg</e>
 			<f>NarutoKuramaLink_Skill02_034</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>NarutoKuramaLink_Skill02_035</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>NarutoKuramaLink_Skill02_036</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>NarutoKuramaLink_Skill02_037</f>
 			<e type="setSound">Audio/NarutoKuramaLink/SHURIK.ogg</e>
 			<e type="setAttackBox">c_hit</e>

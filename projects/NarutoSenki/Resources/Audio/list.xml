@@ -1554,6 +1554,8 @@
 	<path src="NarutoRikudou">Audio\NarutoRikudou\05_04.ogg</path>
 	<path src="NarutoRikudou">Audio\NarutoRikudou\05_05.ogg</path>
 	<path src="NarutoRikudou">Audio\NarutoRikudou\05_06.ogg</path>
+	<path src="NarutoRikudou">Audio\NarutoRikudou\fin_seal.ogg</path>
+	<path src="NarutoRikudou">Audio\NarutoRikudou\fin_weishoupao.ogg</path>
 	<path src="FinalNaruto">Audio\FinalNaruto\Bunshinrasengan.ogg</path>
 	<path src="FinalNaruto">Audio\FinalNaruto\bom.ogg</path>
 	<path src="FinalNaruto">Audio\FinalNaruto\weishoupao.ogg</path>
