@@ -237,6 +237,10 @@ public:
 			{"Gengetsu", true},
 			{"KinkakuGinkaku", true},
 			{"KashinKoji", true},
+			// V9 sprite pack batch (Rikudo Sennin, Uzumaki Ashina, Uzumaki Mito)
+			{"RikudoSennin", true},
+			{"UzumakiAshina", true},
+			{"UzumakiMito", true},
 			// Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
 			{"NarutoKuramaLink", true},
 			{"FinalNaruto", false},

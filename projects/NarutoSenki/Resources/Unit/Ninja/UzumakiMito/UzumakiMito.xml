@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">UzumakiMito</p>
+			<p type="attackValue">5500</p>
+			<p type="attackRangeX">55</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>UzumakiMito_Idle_01</f>
+			<f>UzumakiMito_Idle_02</f>
+			<f>UzumakiMito_Idle_03</f>
+			<f>UzumakiMito_Idle_04</f>
+			<f>UzumakiMito_Idle_05</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>UzumakiMito_Walk_01</f>
+			<f>UzumakiMito_Walk_02</f>
+			<e type="setSound">Audio/UzumakiMito/WalkSFX1.ogg</e>
+			<f>UzumakiMito_Walk_03</f>
+			<f>UzumakiMito_Walk_04</f>
+			<f>UzumakiMito_Walk_05</f>
+			<e type="setSound">Audio/UzumakiMito/WalkSFX2.ogg</e>
+			<f>UzumakiMito_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>UzumakiMito_Hurt_01</f>
+			<f>UzumakiMito_Hurt_02</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>UzumakiMito_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<e type="setSound">Audio/UzumakiMito/Knockdown.ogg</e>
+			<f>UzumakiMito_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiMito_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>UzumakiMito_KnockDown_03</f>
+			<f>UzumakiMito_KnockDown_04</f>
+			<f>UzumakiMito_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>UzumakiMito_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiMito_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiMito_Float_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<e type="setSound">Audio/UzumakiMito/Knockdown.ogg</e>
+			<f>UzumakiMito_KnockDown_01</f>
+			<f>UzumakiMito_KnockDown_02</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>UzumakiMito_NAttack_01</f>
+			<f>UzumakiMito_NAttack_02</f>
+			<e type="setSound">Audio/UzumakiMito/EffectCombo1.ogg</e>
+			<f>UzumakiMito_NAttack_03</f>
+			<e type="setDelay">10</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>UzumakiMito_NAttack_04</f>
+			<f>UzumakiMito_NAttack_05</f>
+			<e type="setMove">8</e>
+			<f>UzumakiMito_NAttack_06</f>
+			<e type="setSound">Audio/UzumakiMito/EffectCombo2.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>UzumakiMito_NAttack_07</f>
+			<f>UzumakiMito_NAttack_08</f>
+			<f>UzumakiMito_NAttack_09</f>
+			<f>UzumakiMito_NAttack_10</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">181</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/UzumakiMito/EffectOugis1.ogg</e>
+			<f>UzumakiMito_Skill01_01</f>
+			<f>UzumakiMito_Skill01_02</f>
+			<f>UzumakiMito_Skill01_03</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill1.ogg</e>
+			<f>UzumakiMito_Skill01_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill1.ogg</e>
+			<f>UzumakiMito_Skill01_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill1.ogg</e>
+			<f>UzumakiMito_Skill01_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill1.ogg</e>
+			<f>UzumakiMito_Skill01_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>UzumakiMito_Skill01_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill01_09</f>
+			<e type="setDelay">30</e>
+			<f>UzumakiMito_Skill01_010</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill1.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>UzumakiMito_Skill01_011</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill1.ogg</e>
+			<f>UzumakiMito_Skill01_012</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill1.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill01_013</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill1.ogg</e>
+			<f>UzumakiMito_Skill01_014</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>UzumakiMito_Skill01_015</f>
+			<f>UzumakiMito_Skill01_016</f>
+			<f>UzumakiMito_Skill01_017</f>
+			<f>UzumakiMito_Skill01_018</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">375</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/UzumakiMito/EffectOugis2.ogg</e>
+			<f>UzumakiMito_Skill01_01</f>
+			<f>UzumakiMito_Skill02_001</f>
+			<e type="setDelay">-3</e>
+			<f>UzumakiMito_Skill02_002</f>
+			<e type="setDelay">-3</e>
+			<f>UzumakiMito_Skill02_003</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill2.ogg</e>
+			<f>UzumakiMito_Skill02_004</f>
+			<e type="setDelay">-3</e>
+			<f>UzumakiMito_Skill02_005</f>
+			<e type="setDelay">-2</e>
+			<f>UzumakiMito_Skill02_006</f>
+			<e type="setDelay">-2</e>
+			<f>UzumakiMito_Skill02_007</f>
+			<e type="setDelay">-2</e>
+			<f>UzumakiMito_Skill02_008</f>
+			<e type="setDelay">-2</e>
+			<f>UzumakiMito_Skill02_009</f>
+			<e type="setDelay">-2</e>
+			<f>UzumakiMito_Skill02_010</f>
+			<e type="setDelay">-2</e>
+			<f>UzumakiMito_Skill02_011</f>
+			<e type="setDelay">-2</e>
+			<f>UzumakiMito_Skill02_012</f>
+			<e type="setCommand">reInvincible</e>
+			<f>UzumakiMito_Skill02_01</f>
+			<f>UzumakiMito_Skill02_02</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill2_1.ogg</e>
+			<f>UzumakiMito_Skill02_03</f>
+			<f>UzumakiMito_Skill02_04</f>
+			<f>UzumakiMito_Skill02_05</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill2_2.ogg</e>
+			<f>UzumakiMito_Skill02_06</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>UzumakiMito_Skill02_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill02_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>UzumakiMito_Skill02_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill02_10</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>UzumakiMito_Skill02_11</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>UzumakiMito_Skill02_12</f>
+			<f>UzumakiMito_Skill02_13</f>
+			<f>UzumakiMito_Skill02_14</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">333</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<f>UzumakiMito_Skill03_01</f>
+			<f>UzumakiMito_Skill03_02</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill3.ogg</e>
+			<f>UzumakiMito_Skill03_03</f>
+			<f>UzumakiMito_Skill03_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill03_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>UzumakiMito_Skill03_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill03_07</f>
+			<f>UzumakiMito_Skill03_08</f>
+			<f>UzumakiMito_Skill03_09</f>
+			<f>UzumakiMito_Skill03_10</f>
+			<f>UzumakiMito_Skill03_11</f>
+			<f>UzumakiMito_Idle</f>
+			<e type="setCommand">reInvincible</e>
+			<f>UzumakiMito_Skill003_01</f>
+			<e type="setMove">60</e>
+			<f>UzumakiMito_Skill003_02</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill3_1.ogg</e>
+			<f>UzumakiMito_Skill003_03</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>UzumakiMito_Skill003_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill003_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>UzumakiMito_Skill003_06</f>
+			<f>UzumakiMito_Skill003_07</f>
+			<f>UzumakiMito_Skill003_08</f>
+			<f>UzumakiMito_Skill003_09</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill3_2.ogg</e>
+			<f>UzumakiMito_Skill003_010</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill3_3.ogg</e>
+			<f>UzumakiMito_Skill003_011</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>UzumakiMito_Skill003_012</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill003_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>UzumakiMito_Skill003_014</f>
+			<f>UzumakiMito_Skill003_015</f>
+			<f>UzumakiMito_Skill003_016</f>
+			<f>UzumakiMito_Skill003_017</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill3_4.ogg</e>
+			<f>UzumakiMito_Skill003_018</f>
+			<f>UzumakiMito_Skill003_019</f>
+			<e type="setDelay">15</e>
+			<f>UzumakiMito_Skill003_020</f>
+			<e type="setDelay">15</e>
+			<f>UzumakiMito_Skill003_021</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiMito_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">183</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>UzumakiMito_Skill03_01</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4.ogg</e>
+			<f>UzumakiMito_Skill04_01</f>
+			<f>UzumakiMito_Skill04_02</f>
+			<f>UzumakiMito_Skill04_03</f>
+			<f>UzumakiMito_Skill04_04</f>
+			<e type="setDelay">20</e>
+			<e type="setSound">Audio/UzumakiMito/Hashirama.ogg</e>
+			<f>UzumakiMito_Skill04_05</f>
+			<e type="setSound">Audio/UzumakiMito/EffectOugis2.ogg</e>
+			<f>UzumakiMito_Skill04_06</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_1.ogg</e>
+			<f>UzumakiMito_Skill04_07</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiMito_Skill04_08</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill04_09</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>UzumakiMito_Skill04_010</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill04_011</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>UzumakiMito_Skill04_012</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill04_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill04_014</f>
+			<f>UzumakiMito_Skill04_015</f>
+			<f>UzumakiMito_Skill04_016</f>
+			<f>UzumakiMito_Skill04_017</f>
+			<f>UzumakiMito_Skill04_08</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill04_09</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>UzumakiMito_Skill04_010</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill04_011</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>UzumakiMito_Skill04_012</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill04_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill04_014</f>
+			<f>UzumakiMito_Skill04_015</f>
+			<f>UzumakiMito_Skill04_016</f>
+			<f>UzumakiMito_Skill04_017</f>
+			<f>UzumakiMito_Skill04_08</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill04_09</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>UzumakiMito_Skill04_010</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill04_011</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>UzumakiMito_Skill04_012</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4_2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill04_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill04_014</f>
+			<f>UzumakiMito_Skill04_015</f>
+			<f>UzumakiMito_Skill04_016</f>
+			<f>UzumakiMito_Skill04_017</f>
+			<f>UzumakiMito_Skill04_07</f>
+			<f>UzumakiMito_Skill04_05</f>
+			<f>UzumakiMito_Skill04_04</f>
+			<e type="setDelay">10</e>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill4.ogg</e>
+			<f>UzumakiMito_Skill04_03</f>
+			<f>UzumakiMito_Skill04_02</f>
+			<f>UzumakiMito_Skill04_01</f>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">290</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<f>UzumakiMito_Skill01_01</f>
+			<f>UzumakiMito_Skill05_001</f>
+			<f>UzumakiMito_Skill05_002</f>
+			<f>UzumakiMito_Skill05_003</f>
+			<f>UzumakiMito_Skill05_004</f>
+			<f>UzumakiMito_Skill05_005</f>
+			<f>UzumakiMito_Skill05_006</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill5.ogg</e>
+			<f>UzumakiMito_Skill05_007</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill5_1.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<f>UzumakiMito_Skill05_008</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>UzumakiMito_Skill05_009</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill05_0010</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>UzumakiMito_Skill05_0011</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>UzumakiMito_Skill05_0012</f>
+			<f>UzumakiMito_Skill05_0013</f>
+			<f>UzumakiMito_Skill05_0014</f>
+			<f>UzumakiMito_Idle_01</f>
+			<f>UzumakiMito_Skill03_01</f>
+			<f>UzumakiMito_Skill03_02</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill3.ogg</e>
+			<f>UzumakiMito_Skill03_03</f>
+			<f>UzumakiMito_Skill03_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill03_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>UzumakiMito_Skill03_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill03_07</f>
+			<f>UzumakiMito_Skill03_08</f>
+			<f>UzumakiMito_Skill03_09</f>
+			<f>UzumakiMito_Skill03_10</f>
+			<f>UzumakiMito_Skill03_11</f>
+			<e type="setOugis">10</e>
+			<f>UzumakiMito_Idle</f>
+			<f>UzumakiMito_Idle</f>
+			<e type="setMon">UzumakiMitoHasan</e>
+			<e type="setDelay">10</e>
+			<f>UzumakiMito_Skill05_022</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiMito_Skill05_021</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiMito_Skill05_020</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiMito_Skill05_01</f>
+			<e type="setSound">Audio/UzumakiMito/Kurama.ogg</e>
+			<f>UzumakiMito_Skill05_02</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill5_3.ogg</e>
+			<f>UzumakiMito_Skill05_03</f>
+			<f>UzumakiMito_Skill05_04</f>
+			<f>UzumakiMito_Skill05_05</f>
+			<f>UzumakiMito_Skill05_06</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiMito_Skill05_07</f>
+			<f>UzumakiMito_Skill05_08</f>
+			<f>UzumakiMito_Skill05_09</f>
+			<e type="setSound">Audio/UzumakiMito/EffectSkill5_4.ogg</e>
+			<f>UzumakiMito_Skill05_010</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>UzumakiMito_Skill05_011</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>UzumakiMito_Skill05_012</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>UzumakiMito_Skill05_013</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>UzumakiMito_Skill05_014</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>UzumakiMito_Skill05_015</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>UzumakiMito_Skill05_016</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>UzumakiMito_Skill05_017</f>
+			<f>UzumakiMito_Skill05_018</f>
+			<f>UzumakiMito_Skill05_019</f>
+			<f>UzumakiMito_Skill05_020</f>
+			<e type="setDelay">10</e>
+			<e type="setMon">UzumakiMitoHasan</e>
+			<f>UzumakiMito_Skill05_021</f>
+			<e type="setDelay">20</e>
+			<f>UzumakiMito_Skill05_022</f>
+			<e type="setDelay">10</e>
+			<f>UzumakiMito_Idle_01</f>
+			<e type="setDelay">50</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

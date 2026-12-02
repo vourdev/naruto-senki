@@ -61,6 +61,9 @@ HEROES = {
     # V8 sprite pack batch (Konan's kit was replaced by the "Konan Akatsuki" pack in the same batch)
     "Fugaku": "one_form", "Gengetsu": "one_form", "KinkakuGinkaku": "one_form",
     "KashinKoji": "one_form", "Konan": "one_form",
+    # V9 sprite pack batch + NSWOS Neji & Karin kit replacements
+    "RikudoSennin": "one_form", "UzumakiAshina": "one_form", "UzumakiMito": "one_form",
+    "Neji": "one_form", "Karin": "one_form",
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "Jiraiya": "two_form_base", "SageJiraiya": "two_form_final",
@@ -96,9 +99,9 @@ NOT_ON_CURVE = frozenset([
     "Ao", "Aoba", "Ashura", "Asuma", "Cee", "Chiyo", "Choji", "Chojuro", "Dankato", "Danzo",
     "DanzoAwakened", "Darui", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
     "Hidan", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Izuna",
-    "Jirobo", "Jugo", "Juzo", "Kaguya", "Kankuro", "Karin",
+    "Jirobo", "Jugo", "Juzo", "Kaguya", "Kankuro",
     "Kidomaru", "Kimimaro", "Kisame", "Kushimaru", "Lee", "Menma", "Mifune",
-    "MinatoHokage", "Mizuki", "Motoi", "Naruto", "Neji", "Omoi", "Orochimaru",
+    "MinatoHokage", "Mizuki", "Motoi", "Naruto", "Omoi", "Orochimaru",
     "Raido", "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
     "Sakura", "Sasori", "Shikamaru", "Shino", "Suigetsu", "Tayuya", "Temari", "Tenten",
     "Torune", "Tsunade", "Utakata", "Zabuza", "Zetsu"

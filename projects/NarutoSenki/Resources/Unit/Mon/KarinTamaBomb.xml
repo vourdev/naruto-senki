@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KarinTamaBomb</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">29</p>
+			<p type="attackRangeY">15</p>
+			<p type="cd">224</p>
+			<p type="behaviour">TamaBomb</p>
+		</data>
+		<frame>
+			<f>Karin_TamaBomb_Move_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Karin_TamaBomb_Move_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">265</p>
+			<p type="attackRangeX">-40</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Karin_TamaBomb_Move_01</f>
+			<e type="setJump">true</e>
+			<e type="setMon">KarinTamaDust</e>
+			<f>Karin_TamaBomb_Move_02</f>
+			<f>Karin_TamaBomb_Move_03</f>
+			<f>Karin_TamaBomb_Move_04</f>
+			<f>Karin_TamaBomb_Move_01</f>
+			<f>Karin_TamaBomb_Move_02</f>
+			<f>Karin_TamaBomb_Move_03</f>
+			<f>Karin_TamaBomb_Move_04</f>
+			<f>Karin_TamaBomb_Move_01</f>
+			<e type="setMon">KarinTamaDust</e>
+			<f>Karin_TamaBomb_Move_02</f>
+			<f>Karin_TamaBomb_Attack_01</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_TamaBomb_Attack_02</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_TamaBomb_Attack_03</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Karin/Bom_SFX.ogg</e>
+			<f>Karin_TamaBomb_Attack_04</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Karin_TamaBomb_Attack_05</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Karin_TamaBomb_Attack_06</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_TamaBomb_Attack_07</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_TamaBomb_Attack_08</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_TamaBomb_Attack_09</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_TamaBomb_Attack_10</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_TamaBomb_Attack_11</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_TamaBomb_Attack_12</f>
+			<e type="setDelay">-2</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

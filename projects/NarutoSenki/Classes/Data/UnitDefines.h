@@ -127,6 +127,10 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::OugaYatsume,
 	HeroEnum::Matsuri,
 	HeroEnum::KillerBee,
+	// V9 sprite pack batch
+	HeroEnum::RikudoSennin,
+	HeroEnum::UzumakiAshina,
+	HeroEnum::UzumakiMito,
 };
 
 constexpr size_t kHeroNum =  std::size(kHeroList);

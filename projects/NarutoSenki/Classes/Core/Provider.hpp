@@ -38,6 +38,9 @@
 #include "Shinobi/Gengetsu.hpp"
 #include "Shinobi/KinkakuGinkaku.hpp"
 #include "Shinobi/KashinKoji.hpp"
+#include "Shinobi/RikudoSennin.hpp"
+#include "Shinobi/UzumakiAshina.hpp"
+#include "Shinobi/UzumakiMito.hpp"
 #include "Kuchiyose/PainBanteng.hpp"
 #include "Kuchiyose/PainBadak.hpp"
 #include "Kuchiyose/PainKepiting.hpp"
@@ -208,6 +211,10 @@ public:
 		is("Gengetsu") ptr = new Gengetsu();
 		is("KinkakuGinkaku") ptr = new KinkakuGinkaku();
 		is("KashinKoji") ptr = new KashinKoji();
+		// V9 sprite pack batch
+		is("RikudoSennin") ptr = new RikudoSennin();
+		is("UzumakiAshina") ptr = new UzumakiAshina();
+		is("UzumakiMito") ptr = new UzumakiMito();
 		is("PainBanteng") ptr = new PainBanteng();
 		is("PainBadak") ptr = new PainBadak();
 		is("PainKepiting") ptr = new PainKepiting();

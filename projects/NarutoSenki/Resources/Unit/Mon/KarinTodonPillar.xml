@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KarinTodonPillar</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">TodonPillar</p>
+		</data>
+		<frame>
+			<f>Karin_Spray_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Karin_Spray_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">50</p>
+			<p type="attackRangeX">-10</p>
+			<p type="attackRangeY">36</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Karin/S2_SFX2.ogg</e>
+			<f>Karin_Spray_01</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Karin_Spray_02</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Karin_Spray_03</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Karin_Spray_04</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Karin_Spray_05</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Karin_Spray_06</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Karin_Spray_07</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_Spray_08</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_Spray_09</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_Spray_10</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_Spray_11</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_Spray_12</f>
+			<e type="setDelay">-2</e>
+			<f>Karin_Spray_13</f>
+			<e type="setDelay">-2</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

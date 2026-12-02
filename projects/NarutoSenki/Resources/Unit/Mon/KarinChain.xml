@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KarinChain</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Karin_Chain_Move_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Karin_Chain_Move_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame />
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Karin_Chain_Move_01</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_02</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_03</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_04</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_05</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_06</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_07</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_08</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_09</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_10</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_11</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_12</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_13</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_14</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_15</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_16</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_17</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_18</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_19</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_20</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_21</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_22</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_23</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_24</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_25</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_26</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Move_27</f>
+			<e type="setDelay">-4</e>
+			<e type="setSound">Audio/Karin/S5_SFX2.ogg</e>
+			<f>Karin_Chain_Attack_01</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Attack_02</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Attack_03</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Attack_04</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Attack_05</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Attack_06</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Attack_07</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Attack_08</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Attack_09</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Attack_10</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Attack_11</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Attack_12</f>
+			<e type="setDelay">-4</e>
+			<f>Karin_Chain_Attack_13</f>
+			<e type="setDelay">-4</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

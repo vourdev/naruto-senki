@@ -172,6 +172,9 @@ public:
 			{"Mitsuki", "MITSUKI"},
 			{"OugaYatsume", "OUGA YATSUME"},
 			{"Matsuri", "MATSURI"},
+			{"RikudoSennin", "RIKUDO SENNIN"},
+			{"UzumakiAshina", "UZUMAKI ASHINA"},
+			{"UzumakiMito", "UZUMAKI MITO"},
 			// Special entities & NPCs
 			{"Dummy", "DUMMY"},
 			{"Tower", "TOWER"},
