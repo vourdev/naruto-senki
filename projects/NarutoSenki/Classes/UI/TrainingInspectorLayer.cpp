@@ -159,8 +159,18 @@ void TrainingInspectorLayer::setupUI()
 	auto target = getTarget();
 	string targetName = target ? target->getName() : "Naruto";
 
-	// Avatar sprite resolution
-	_targetAvatar = Sprite::createWithSpriteFrameName(format("{}_avatar.png", targetName).c_str());
+	// Avatar sprite resolution (NSWOS UI first, legacy fallbacks if present)
+	const string nswosSlain = format("UI/NSWOS/hero/slain/{}.png", targetName);
+	if (FileUtils::sharedFileUtils()->isFileExist(nswosSlain))
+		_targetAvatar = Sprite::create(nswosSlain.c_str());
+	if (!_targetAvatar)
+	{
+		const string nswosSmall = format("UI/NSWOS/result/small/{}.png", targetName);
+		if (FileUtils::sharedFileUtils()->isFileExist(nswosSmall))
+			_targetAvatar = Sprite::create(nswosSmall.c_str());
+	}
+	if (!_targetAvatar)
+		_targetAvatar = Sprite::createWithSpriteFrameName(format("{}_avatar.png", targetName).c_str());
 	if (!_targetAvatar)
 		_targetAvatar = Sprite::createWithSpriteFrameName(format("{}_avator.png", targetName).c_str());
 	if (!_targetAvatar)

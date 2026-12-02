@@ -1173,6 +1173,18 @@ void HudLayer::refreshBuffIndicators()
 		if (!iconFrame)
 			iconFrame = getSpriteFrame(player->getName() + "_skill1.png");
 		if (!iconFrame)
+		{
+			const string slainPath = nswos::path("hero/slain/" + player->getName());
+			if (FileUtils::sharedFileUtils()->isFileExist(slainPath))
+			{
+				if (auto tex = TextureCache::sharedTextureCache()->addImage(slainPath.c_str()))
+				{
+					const CCSize sz = tex->getContentSize();
+					iconFrame = SpriteFrame::createWithTexture(tex, CCRect(0, 0, sz.width, sz.height));
+				}
+			}
+		}
+		if (!iconFrame)
 			iconFrame = getSpriteFrame(player->getName() + "_avatar.png");
 
 		auto stencil = Sprite::createWithSpriteFrameName("skill_freeze.png");

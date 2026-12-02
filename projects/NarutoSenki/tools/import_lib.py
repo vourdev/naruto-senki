@@ -945,7 +945,7 @@ class Importer:
         log("  - selectable: lua/class/basic.lua slot + Data/UnitDefines.h kHeroList")
         log("  - forms: CharacterRegistry getTransformTarget/getBaseCharacter + LoadLayer preload/unload branch "
             "+ narsen_lint.PRELOAD_EXTRAS + lua/ui/SkillLayer.lua mapping")
-        log("  - UI art: ./narsen make-hero-ui (AGENTS.md §2-§4)")
+        log("  - NSWOS UI art: tools/build_nswos_ui.py + tools/nswos_user_cutin.py + tools/make_skill_icons.py (AGENTS.md §2-§3)")
 
 
 # ---------------------------------------------------------------- CLI glue

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ImmortalSasukeEmsAmaterasu</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>ImmortalSasuke_Amaterasu_05</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>ImmortalSasuke_Amaterasu_05</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>ImmortalSasuke_Amaterasu_05</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">391</p>
+			<p type="attackRangeX">-32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ImmortalSasuke_Amaterasu_01</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Amaterasu_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Amaterasu_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Amaterasu_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Amaterasu_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Amaterasu_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Amaterasu_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Amaterasu_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Amaterasu_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Amaterasu_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Amaterasu_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Amaterasu_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ImmortalSasuke_Amaterasu_08</f>
+			<e type="setAttackBox">bc_hit</e>
+			<f>ImmortalSasuke_Amaterasu_09</f>
+			<e type="setAttackBox">bc_hit</e>
+			<f>ImmortalSasuke_Amaterasu_010</f>
+			<e type="setAttackBox">bc_hit</e>
+			<f>ImmortalSasuke_Amaterasu_011</f>
+			<e type="setAttackBox">bc_hit</e>
+			<f>ImmortalSasuke_Amaterasu_012</f>
+			<e type="setAttackBox">bc_hit</e>
+			<f>ImmortalSasuke_Amaterasu_013</f>
+			<e type="setAttackBox">bc_hit</e>
+			<f>ImmortalSasuke_Amaterasu_014</f>
+			<f>ImmortalSasuke_Amaterasu_015</f>
+			<f>ImmortalSasuke_Amaterasu_016</f>
+			<f>ImmortalSasuke_Amaterasu_017</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

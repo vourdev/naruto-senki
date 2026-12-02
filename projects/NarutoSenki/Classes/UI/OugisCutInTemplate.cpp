@@ -85,6 +85,21 @@ SpriteFrame *OugisCutInTemplate::resolveFallbackFrame(const std::string &heroNam
 	const std::string base = CharacterDisplayMeta::resolveCanonicalBase(heroName);
 	const std::string candidates[] = {heroName, base};
 
+	auto tryNswosHalf = [](const std::string &id) -> SpriteFrame * {
+		if (id.empty())
+			return nullptr;
+		const std::string key = format("nswos_half_{}.png", id);
+		if (auto frame = getSpriteFrame(key))
+			return frame;
+		const std::string path = format("UI/NSWOS/hero/half/{}.png", id);
+		if (FileUtils::sharedFileUtils()->isFileExist(path))
+		{
+			addSingleSprite(path, key);
+			return getSpriteFrame(key);
+		}
+		return nullptr;
+	};
+
 	auto tryHalf = [](const std::string &id) -> SpriteFrame * {
 		if (id.empty())
 			return nullptr;
@@ -115,6 +130,14 @@ SpriteFrame *OugisCutInTemplate::resolveFallbackFrame(const std::string &heroNam
 		return nullptr;
 	};
 
+	for (const auto &cand : candidates)
+	{
+		if (auto frame = tryNswosHalf(cand))
+		{
+			isHalfPortrait = true;
+			return frame;
+		}
+	}
 	for (const auto &cand : candidates)
 	{
 		if (auto frame = tryCutIn(cand))

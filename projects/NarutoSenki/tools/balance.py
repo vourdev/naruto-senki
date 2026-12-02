@@ -69,8 +69,10 @@ HEROES = {
     "Jiraiya": "two_form_base", "SageJiraiya": "two_form_final",
     # three forms: MadaraEMS -> MadaraUchiha (Rebirth) -> MadaraSixPaths
     "MadaraEMS": "three_form_base", "MadaraUchiha": "three_form_mid", "MadaraSixPaths": "three_form_final",
-    # ImmortalSasuke (stock) -> SasukeRinnegan (2-form chain)
+    # ImmortalSasuke -> SasukeRinnegan (2-form chain)
+    "ImmortalSasuke": "two_form_base",
     "SasukeRinnegan": "two_form_final",
+    "Kankuro": "one_form",
     # one form V2 replacements & RoshiEdo
     "Hiruzen": "one_form",
     "Tobirama": "one_form",
@@ -98,8 +100,8 @@ HEROES = {
 NOT_ON_CURVE = frozenset([
     "Ao", "Aoba", "Ashura", "Asuma", "Cee", "Chiyo", "Choji", "Chojuro", "Dankato", "Danzo",
     "DanzoAwakened", "Darui", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
-    "Hidan", "Ibiki", "ImmortalSasuke", "Ino", "Iruka", "Izuna",
-    "Jirobo", "Jugo", "Juzo", "Kaguya", "Kankuro",
+    "Hidan", "Ibiki", "Ino", "Iruka", "Izuna",
+    "Jirobo", "Jugo", "Juzo", "Kaguya",
     "Kidomaru", "Kimimaro", "Kisame", "Kushimaru", "Lee", "Menma", "Mifune",
     "MinatoHokage", "Mizuki", "Motoi", "Naruto", "Omoi", "Orochimaru",
     "Raido", "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",

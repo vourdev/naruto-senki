@@ -455,52 +455,51 @@ protected:
 		checkHealingState();
 	}
 
+	void dealloc() override
+	{
+		if (getName() == HeroEnum::ImmortalSasuke && _skillChangeBuffValue == 17)
+		{
+			unschedule(schedule_selector(CharacterBase::resumeAction));
+			cleanupImmortalSusanoo();
+		}
+		Hero::dealloc();
+	}
+
+	inline void cleanupImmortalSusanoo()
+	{
+		setIdleAction(createAnimation(idleArray, 5, true, false));
+		setWalkAction(createAnimation(walkArray, 10, true, false));
+		setNAttackAction(createAnimation(nattackArray, 10, false, true));
+
+		_isOnlySkillLocked = false;
+		unlockOugisButtons();
+
+		setWalkSpeed(224);
+		_originSpeed = 224;
+		if (hasTempAttackValue1())
+		{
+			int gained = MAX(0, (int)getNAttackValue() - 1160);
+			setNAttackValue(getTempAttackValue1() + gained);
+			setTempAttackValue1(0);
+		}
+		resetDefenseValue(5000);
+		_isArmored = false;
+
+		_nAttackRangeX = 16;
+		_nAttackRangeY = 48;
+		_skillChangeBuffValue = 0;
+		removeActiveBuff("cBuff");
+	}
+
 	inline void changeAction_SasukeImmortal()
 	{
 		if (_skillChangeBuffValue == 17)
 		{
-			_isTaunt = true;
-			setHurtAction(createAnimation(skillSPC1Array, 10, false, true));
-
-			for (auto hero : getGameLayer()->_CharacterArray)
-			{
-				if (getGroup() != hero->getGroup() &&
-					hero->isPlayerOrCom() &&
-					hero->getState() != State::HURT &&
-					hero->getState() != State::DEAD)
-				{
-					float distanceX = (hero->getPosition() - getPosition()).x;
-					if (distanceX < kAttackRange)
-					{
-						if (!hero->_isVisable)
-						{
-							if (hero->getName() == HeroEnum::Konan ||
-								hero->getName() == HeroEnum::Deidara)
-							{
-								hero->unschedule(schedule_selector(CharacterBase::disableBuff));
-							}
-
-							hero->setOpacity(255);
-							hero->setVisible(true);
-
-							if (hero->_hpBar)
-								hero->_hpBar->setVisible(true);
-							if (hero->_shadow)
-								hero->_shadow->setVisible(true);
-
-							hero->_isVisable = true;
-						}
-					}
-				}
-			}
-		}
-		else if (_skillChangeBuffValue == 18)
-		{
-			setIdleAction(createAnimation(skillSPC4Array, 5, true, false));
-			setWalkAction(createAnimation(skillSPC3Array, 10, true, false));
-			setNAttackAction(createAnimation(skillSPC2Array, 10, false, true));
-			setWalkSpeed(112);
-			_originSpeed = 112;
+			setIdleAction(createAnimation(skillSPC2Array, 5, true, false));
+			setWalkAction(createAnimation(skillSPC1Array, 10, true, false));
+			setNAttackAction(createAnimation(skillSPC3Array, 10, false, true));
+			setWalkSpeed(160);
+			_originSpeed = 160;
 
 			setTempAttackValue1(getNAttackValue());
 			setNAttackValue(1160);
@@ -518,93 +517,19 @@ protected:
 
 	inline void resumeAction_SasukeImmortal(float dt)
 	{
-		if (_isTaunt)
+		if (_skillChangeBuffValue == 17)
 		{
-			_isTaunt = false;
-			setHurtAction(createAnimation(hurtArray, 10, false, true));
-		}
-		else if (_skillChangeBuffValue == 18)
-		{
-			setIdleAction(createAnimation(idleArray, 5, true, false));
-			setWalkAction(createAnimation(walkArray, 10, true, false));
-			setNAttackAction(createAnimation(nattackArray, 10, false, true));
-
-			_isOnlySkillLocked = false;
-
-			unlockOugisButtons();
-
-			setWalkSpeed(224);
-			_originSpeed = 224;
-			if (hasTempAttackValue1())
-			{
-				setNAttackValue(getTempAttackValue1());
-				setTempAttackValue1(0);
-			}
-			resetDefenseValue(5000);
-			_isArmored = false;
-
-			_nAttackRangeX = 16;
-			_nAttackRangeY = 48;
-
-			if (hasMonsterArrayAny())
-			{
-				for (auto mo : _monsterArray)
-				{
-					CCNotificationCenter::sharedNotificationCenter()->removeAllObservers(mo);
-					mo->removeFromParent();
-				}
-				_monsterArray.clear();
-			}
-
-			if (_state != State::DEAD)
-			{
-				CharacterBase::resumeAction(dt);
-				setTransform();
-				if (_state != State::DEAD)
-				{
-					_state = State::WALK;
-					idle();
-				}
-				return;
-			}
+			cleanupImmortalSusanoo();
 		}
 		CharacterBase::resumeAction(dt);
 	}
 
 	inline void setActionResume_SasukeImmortal()
 	{
-		if (_isTaunt)
+		if (_skillChangeBuffValue == 17)
 		{
-			unschedule(schedule_selector(Sasuke::resumeAction_SasukeImmortal));
-			_isTaunt = false;
-			setHurtAction(createAnimation(hurtArray, 10, false, true));
-			_skillChangeBuffValue = 0;
-		}
-		else if (_skillChangeBuffValue && _skillChangeBuffValue == 18)
-		{
-			unschedule(schedule_selector(Sasuke::resumeAction_SasukeImmortal));
-
-			setIdleAction(createAnimation(idleArray, 5, true, false));
-			setWalkAction(createAnimation(walkArray, 10, true, false));
-			setNAttackAction(createAnimation(nattackArray, 10, false, true));
-
-			_isOnlySkillLocked = false;
-			unlockOugisButtons();
-
-			setWalkSpeed(224);
-			_originSpeed = 224;
-			if (hasTempAttackValue1())
-			{
-				setNAttackValue(getTempAttackValue1());
-				setTempAttackValue1(0);
-			}
-			resetDefenseValue(5000);
-			_isArmored = false;
-
-			_nAttackRangeX = 16;
-			_nAttackRangeY = 48;
-
-			_skillChangeBuffValue = 0;
+			unschedule(schedule_selector(CharacterBase::resumeAction));
+			cleanupImmortalSusanoo();
 		}
 	}
 

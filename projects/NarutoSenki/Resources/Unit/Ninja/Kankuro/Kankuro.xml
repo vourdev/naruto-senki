@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <unit>
-
 	<action name="Idle">
 		<data>
 			<p type="attackType">Kankuro</p>
-			<p type="attackValue">5500</p>
+			<p type="attackValue">5000</p>
 			<p type="attackRangeX">45</p>
 			<p type="attackRangeY">75</p>
 			<p type="cd">224</p>
@@ -16,7 +15,6 @@
 			<f>Kankuro_Idle_04</f>
 		</frame>
 	</action>
-
 	<action name="Walk">
 		<frame>
 			<f>Kankuro_Walk_01</f>
@@ -25,24 +23,23 @@
 			<f>Kankuro_Walk_04</f>
 			<f>Kankuro_Walk_05</f>
 			<f>Kankuro_Walk_06</f>
+			<f>Kankuro_Walk_07</f>
+			<f>Kankuro_Walk_08</f>
 		</frame>
 	</action>
-
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
 			<f>Kankuro_Hurt_01</f>
 			<f>Kankuro_Hurt_02</f>
-			<e type="setSound">Audio/Kankuro/kankuro_hurt.ogg</e>
+			<f>Kankuro_Hurt_03</f>
 		</frame>
 	</action>
-
 	<action name="AirHurt">
 		<frame>
 			<f>Kankuro_AirHurt_01</f>
 		</frame>
 	</action>
-
 	<action name="KnockDown">
 		<frame>
 			<f>Kankuro_KnockDown_01</f>
@@ -54,17 +51,11 @@
 			<f>Kankuro_KnockDown_05</f>
 		</frame>
 	</action>
-
 	<action name="Float">
 		<frame>
 			<f>Kankuro_Float_01</f>
-			<e type="setDelay">10</e>
-			<f>Kankuro_Float_02</f>
-			<e type="setDelay">10</e>
-			<f>Kankuro_Float_03</f>
 		</frame>
 	</action>
-
 	<action name="Dead">
 		<frame>
 			<f>Kankuro_KnockDown_01</f>
@@ -72,11 +63,10 @@
 			<e type="setSound">Audio/Kankuro/kankuro_dead.ogg</e>
 		</frame>
 	</action>
-
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">60</p>
+			<p type="attackValue">80</p>
 			<p type="attackRangeX">16</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">0</p>
@@ -85,150 +75,411 @@
 			<f>Kankuro_NAttack_01</f>
 			<f>Kankuro_NAttack_02</f>
 			<f>Kankuro_NAttack_03</f>
-			<f>Kankuro_NAttack_04</f>
-			<e type="setSound">Audio/Effect/combo1.ogg</e>
 			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Kankuro/combo1.ogg</e>
+			<f>Kankuro_NAttack_04</f>
 			<f>Kankuro_NAttack_05</f>
 			<e type="setMove">8</e>
 			<f>Kankuro_NAttack_06</f>
-			<e type="setSound">Audio/Effect/combo2.ogg</e>
-			<e type="setAttackBox">n_hit</e>
 			<f>Kankuro_NAttack_07</f>
+			<e type="setSound">Audio/Kankuro/combo2.ogg</e>
 			<f>Kankuro_NAttack_08</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>Kankuro_NAttack_09</f>
-			<e type="setMove">16</e>
 			<f>Kankuro_NAttack_10</f>
+			<e type="setMove">16</e>
+			<f>Kankuro_NAttack_11</f>
+			<f>Kankuro_NAttack_12</f>
 			<e type="setSound">Audio/Kankuro/Kankuro_nAttack.ogg</e>
-			<e type="setSound">Audio/Kankuro/kankuro_combo.ogg</e>
-			<e type="setSound">Audio/Effect/combo3.ogg</e>
-			<e type="setAttackBox">l_hit</e>
+			<f>Kankuro_NAttack_13</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Kankuro/atk3.ogg</e>
+			<f>Kankuro_NAttack_14</f>
 		</frame>
 	</action>
-
 	<action name="skill01">
 		<data>
 			<p type="attackType">cBuff</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">0</p>
-			<p type="cd">10</p>
+			<p type="cd">13.5</p>
 			<p type="combatPoint">0</p>
 		</data>
 		<frame>
 			<f>Kankuro_Skill01_01</f>
-			<e type="setSound">Audio/Kankuro/kankuro_skill1.ogg</e>
-			<e type="setSound">Audio/Kankuro/Kankuro_skill1_sfx.ogg</e>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill1.ogg</e>
+			<f>Kankuro_Skill01_02</f>
 			<f>Kankuro_Skill01_03</f>
 			<f>Kankuro_Skill01_04</f>
 			<f>Kankuro_Skill01_05</f>
 			<e type="setClone">0</e>
 			<e type="setBuff">17</e>
+			<e type="setMon">Kankuropof</e>
+			<f>Kankuro_Skill01_06</f>
+			<f>Kankuro_Skill01_07</f>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill1_sfx.ogg</e>
+			<f>Kankuro_Skill01_08</f>
+			<f>Kankuro_Skill01_09</f>
+			<f>Kankuro_Skill01_10</f>
+			<f>Kankuro_Skill01_11</f>
 		</frame>
 	</action>
-
 	<action name="skill02">
 		<data>
-			<p type="attackType">cBuff</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">15</p>
-			<p type="cd">15</p>
+			<p type="attackType">sAttack</p>
+			<p type="attackValue">1250</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">17</p>
 			<p type="combatPoint">1680</p>
 		</data>
 		<frame>
 			<e type="setMonAttack">2</e>
-			<e type="setSound">Audio/Kankuro/kankuro_skill2.ogg</e>
+			<f>Kankuro_Skill_01</f>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill2.ogg</e>
+			<f>Kankuro_Skill_02</f>
+			<f>Kankuro_Skill_03</f>
+			<f>Kankuro_Skill_04</f>
+			<f>Kankuro_Skill_05</f>
+			<f>Kankuro_Skill_06</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Skill_07</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kankuro/bunshin.ogg</e>
+			<f>Kankuro_Skill_08</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill1_sfx.ogg</e>
+			<f>Kankuro_Skill_09</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Skill_10</f>
+			<f>Kankuro_Sasori_Skill02_01</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Sasori_Skill02_02</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Sasori_Skill02_03</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Sasori_Skill02_04</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Sasori_Skill02_05</f>
+			<e type="setDelay">-2</e>
 			<e type="setSound">Audio/Kankuro/Kankuro_skill2_sfx.ogg</e>
-			<f>Kankuro_Skill02_01</f>
-			<f>Kankuro_Skill02_02</f>
-			<f>Kankuro_Skill02_03</f>
-			<f>Kankuro_Skill02_04</f>
+			<f>Kankuro_Sasori_Skill02_06</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Sasori_Skill02_07</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kankuro_Sasori_Skill02_08</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kankuro_Sasori_Skill02_09</f>
+			<f>Kankuro_Sasori_Skill02_10</f>
+			<f>Kankuro_Sasori_Skill02_11</f>
+			<f>Kankuro_Sasori_Skill02_12</f>
+			<f>Kankuro_Sasori_Skill02_13</f>
+			<f>Kankuro_Sasori_Skill02_14</f>
+			<e type="setDelay">4</e>
+			<f>Kankuro_Skill02_11</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kankuro/bunshin.ogg</e>
+			<f>Kankuro_Skill02_12</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Skill02_13</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Skill02_14</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Skill02_15</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Skill02_16</f>
 		</frame>
 	</action>
-
 	<action name="skill03">
 		<data>
 			<p type="attackType">Summon</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">0</p>
-			<p type="cd">25</p>
+			<p type="cd">27.5</p>
 			<p type="combatPoint">2060</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Kankuro/kankuro_skill3.ogg</e>
-			<e type="setSound">Audio/Kankuro/Kankuro_skill3_sfx.ogg</e>
 			<f>Kankuro_Skill03_01</f>
-			<e type="setMon">Kuroari</e>
 			<f>Kankuro_Skill03_02</f>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill3.ogg</e>
 			<f>Kankuro_Skill03_03</f>
+			<e type="setMon">KankuroMonKuroari</e>
 			<f>Kankuro_Skill03_04</f>
+			<f>Kankuro_Skill03_05</f>
+			<f>Kankuro_Skill03_06</f>
+			<f>Kankuro_Skill03_07</f>
+			<f>Kankuro_Skill03_08</f>
+			<e type="setMon">KankuroKuroari</e>
 		</frame>
 	</action>
-
 	<action name="skill04">
 		<data>
-			<p type="attackType">cBuff</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">360</p>
+			<p type="attackRangeX">6</p>
+			<p type="attackRangeY">32</p>
 			<p type="cd">1</p>
-			<p type="combatPoint">0</p>
+			<p type="combatPoint">1860</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>Kankuro_Skill04_01</f>
-			<e type="setSound">Audio/Kankuro/kankuro_skill4.ogg</e>
+			<e type="setMonAttack">2</e>
+			<f>Kankuro_Skill_01</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill4.ogg</e>
+			<f>Kankuro_Skill_02</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill_03</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill_04</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill_05</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill_06</f>
+			<e type="setDelay">-2</e>
+			<e type="setCommand">setInvincible</e>
+			<f>Kankuro_Skill_07</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kankuro/bunshin.ogg</e>
+			<f>Kankuro_Skill_08</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill1_sfx.ogg</e>
+			<f>Kankuro_Skill_09</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Skill_10</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_01</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_02</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_03</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_04</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_05</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_06</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_07</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_08</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_09</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">o_hit</e>
 			<e type="setSound">Audio/Kankuro/Kankuro_skill4_sfx.ogg</e>
-			<e type="setDelay">20</e>
-			<f>Kankuro_Skill04_02</f>
-			<f>Kankuro_Skill04_03</f>
-			<f>Kankuro_Skill04_04</f>
-			<e type="setDelay">20</e>
-			<e type="setClone">1</e>
+			<f>Kankuro_Sasori_Skill04_10</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Kankuro_Sasori_Skill04_11</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kankuro_Sasori_Skill04_12</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kankuro_Sasori_Skill04_13</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Kankuro_Sasori_Skill04_14</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Kankuro_Sasori_Skill04_15</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_16</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_17</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setSound">Audio/Kankuro/seal.ogg</e>
+			<f>Kankuro_Sasori_Skill04_18</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill4_1.ogg</e>
+			<f>Kankuro_Sasori_Skill04_19</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill4_sfx_2.ogg</e>
+			<f>Kankuro_Sasori_Skill04_20</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setCommand">reInvincible</e>
+			<f>Kankuro_Sasori_Skill04_21</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_22</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_23</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_24</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill4_sfx_3.ogg</e>
+			<f>Kankuro_Sasori_Skill04_25</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kankuro_Sasori_Skill04_26</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kankuro_Sasori_Skill04_27</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kankuro_Sasori_Skill04_28</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kankuro_Sasori_Skill04_29</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_30</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_31</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_32</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_33</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Sasori_Skill04_34</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Sasori_Skill04_35</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Skill02_11</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kankuro/bunshin.ogg</e>
+			<f>Kankuro_Skill02_12</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Skill02_13</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Skill02_14</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Skill02_15</f>
+			<e type="setDelay">-2</e>
+			<f>Kankuro_Skill02_16</f>
 		</frame>
 	</action>
-
 	<action name="skill05">
 		<data>
-			<p type="attackType">Summon</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">542</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
 			<p type="cd">1</p>
-			<p type="combatPoint">0</p>
+			<p type="combatPoint">1900</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<e type="setSound">Audio/Kankuro/Kankuro_skill5.ogg</e>
-			<e type="setSound">Audio/Kankuro/Kankuro_skill5_sfx.ogg</e>
-			<f>Kankuro_Skill05_01</f>
-			<e type="setCommand">setInvincible</e>
-			<e type="setDelay">10</e>
-			<f>Kankuro_Skill05_02</f>
-			<e type="setDelay">10</e>
+			<f>Kankuro_Skill01_01</f>
 			<e type="setOugis">10</e>
+			<f>Kankuro_Skill01_01</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill_01</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill_02</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill_03</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill_04</f>
+			<e type="setMonAttack">2</e>
+			<f>Kankuro_Skill_05</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_01</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_02</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setSound">Audio/Kankuro/bunshin.ogg</e>
 			<f>Kankuro_Skill05_03</f>
-			<e type="setDelay">10</e>
-			<e type="setClone">2</e>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_04</f>
+			<e type="setCommand">setInvincible</e>
+			<f>Kankuro_Skill05_05</f>
+			<e type="setMon">KankuroKarasuSlash</e>
+			<f>Kankuro_Skill05_06</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_07</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill5_sfx_1.ogg</e>
+			<f>Kankuro_Skill05_08</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_09</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_10</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Kankuro_Skill05_11</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_12</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_13</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Kankuro/bunshin.ogg</e>
+			<f>Kankuro_Skill05_14</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_15</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_16</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill5_sfx.ogg</e>
+			<f>Kankuro_Skill05_17</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_18</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill5.ogg</e>
+			<f>Kankuro_Skill05_19</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Kankuro_Skill05_20</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill5_sfx_2.ogg</e>
+			<f>Kankuro_Skill05_21</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Kankuro_Skill05_22</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kankuro_Skill05_23</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kankuro_Skill05_24</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kankuro_Skill05_25</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kankuro_Skill05_26</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kankuro_Skill05_27</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Kankuro_Skill05_28</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Kankuro/bunshin.ogg</e>
+			<f>Kankuro_Skill05_29</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_30</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_31</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_32</f>
+			<e type="setDelay">-1.5</e>
+			<e type="setSound">Audio/Kankuro/bunshin.ogg</e>
+			<f>Kankuro_Skill05_33</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_34</f>
+			<e type="setDelay">-1.5</e>
+			<f>Kankuro_Skill05_35</f>
 			<e type="setCommand">reInvincible</e>
 		</frame>
-
 	</action>
 	<action name="skill06">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill07">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill08">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill09">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill10">
-		<frame></frame>
+		<frame />
 	</action>
-
 </unit>
