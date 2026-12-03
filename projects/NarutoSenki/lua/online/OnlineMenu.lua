@@ -25,15 +25,15 @@ function OnlineMenu:ctor(message)
     end)
     nameField.setText(online.playerName())
 
-    -- Side-by-side tall NSWOS illustrated cards (matching GameModeLayer card style)
-    local createCard = OnlineUi.makeCard('online/card_create', 'CREATE ROOM', 0.31, function()
+    -- Side-by-side tall NSWOS illustrated cards (label already baked into card art)
+    local createCard = OnlineUi.makeCard('online/card_create', nil, 0.31, function()
         if online.host(online.playerName()) then
             director.replaceSceneWithFade(OnlineUi.newScene(RoomLayer.new()), 0.4)
         else
             self:showMessage('Could not open a room. Check Wi-Fi or hotspot.')
         end
     end)
-    local joinCard = OnlineUi.makeCard('online/card_join', 'JOIN ROOM', 0.31, function()
+    local joinCard = OnlineUi.makeCard('online/card_join', nil, 0.31, function()
         director.replaceSceneWithFade(OnlineUi.newScene(JoinLayer.new()), 0.4)
     end)
     local cardsMenu = ui.newMenu({createCard, joinCard})

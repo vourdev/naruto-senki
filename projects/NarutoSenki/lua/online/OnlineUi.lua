@@ -109,16 +109,18 @@ function OnlineUi.makeCard(key, caption, nswosScale, listener)
     local function buildFace(selected)
         local sp = nswos.sprite(key, sc)
         if selected then sp:setColor(ccc3(205, 190, 175)) end
-        local sz = sp:getContentSize()
-        local lbl = CCLabelBMFont:create(caption, nswos.FONT)
-        local lw = math.max(1, lbl:getContentSize().width)
-        local targetScale = math.min(nswos.textScale(nswos.FONT, 13.5), (sz.width * 0.70) / lw)
-        -- Undo sprite scale on child so caption renders at clean crisp design scale
-        local inv = 1 / sp:getScale()
-        lbl:setScale(targetScale * inv)
-        lbl:setColor(selected and nswos.COLORS.gold or ccc3(250, 245, 232))
-        lbl:setPosition(sz.width * 0.5, sz.height * 0.10)
-        sp:addChild(lbl, 2)
+        if caption and caption ~= '' then
+            local sz = sp:getContentSize()
+            local lbl = CCLabelBMFont:create(caption, nswos.FONT)
+            local lw = math.max(1, lbl:getContentSize().width)
+            local targetScale = math.min(nswos.textScale(nswos.FONT, 13.5), (sz.width * 0.70) / lw)
+            -- Undo sprite scale on child so caption renders at clean crisp design scale
+            local inv = 1 / sp:getScale()
+            lbl:setScale(targetScale * inv)
+            lbl:setColor(selected and nswos.COLORS.gold or ccc3(250, 245, 232))
+            lbl:setPosition(sz.width * 0.5, sz.height * 0.10)
+            sp:addChild(lbl, 2)
+        end
         return sp
     end
     local normal, pressed = buildFace(false), buildFace(true)

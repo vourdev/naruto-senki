@@ -253,7 +253,7 @@ def card_alpha(im: Image.Image) -> Image.Image:
 
 
 def build_user_cards() -> dict[str, float]:
-    """Fit mode cards to NSWOS card size (328x496) and online cards to 2x HD (656x992)."""
+    """Fit mode and online card artwork to NSWOS card size (328x496, ratio 1.0)."""
     ratios = {}
     for key, src in USER_CARDS.items():
         if not src.exists():
@@ -262,8 +262,8 @@ def build_user_cards() -> dict[str, float]:
         raw = Image.open(src)
         has_alpha = raw.mode in ("RGBA", "LA") and raw.getchannel("A").getextrema()[0] < 255
         im = raw.convert("RGBA") if has_alpha else card_alpha(raw)
-        target = NSWOS_CARD if key.startswith("mode/") else USER_CARD_HD
-        if not (key.startswith("mode/") and has_alpha and im.size in (NSWOS_CARD, USER_CARD_HD)):
+        target = NSWOS_CARD
+        if not (has_alpha and im.size in (NSWOS_CARD, USER_CARD_HD)):
             bbox = im.getbbox()
             if bbox:
                 im = im.crop(bbox)
