@@ -174,13 +174,9 @@ namespace HeroEnum
 	mk_const(Ao);
 	mk_const(ObitoRikudou);
 	mk_const(ObitoZetsu);
-	mk_const(Mizuki);
-	mk_const(Aoba);
 	mk_const(Chojuro);
 	mk_const(Kushimaru);
 	mk_const(Omoi);
-	mk_const(Raido);
-	mk_const(Motoi);
 	mk_const(Ibiki);
 	mk_const(Yamato);
 	mk_const(Mangetsu);
@@ -198,6 +194,7 @@ namespace HeroEnum
 	mk_const(OugaYatsume);
 	mk_const(Matsuri);
 	mk_const(KillerBee);
+	mk_const(Code);
 
 	// v1.27 official batch characters
 	mk_const(Danzo);

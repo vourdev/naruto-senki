@@ -56,8 +56,8 @@ function tools.registerCustomHeroUISprites()
                     'Anko', 'Kabuto', 'Kurenai', 'Hashirama', 'SageHashirama', 'Ay', 'Mei', 'Onoki',
                     'Utakata', 'Ashura', 'Mifune', 'Izuna', 'Kaguya', 'Hagoromo', 'Juzo',
                     'Shisui', 'Zabuza', 'Menma', 'Dankato', 'Genma',
-                    'Cee', 'Hayate', 'Iruka', 'Darui', 'Ao', 'ObitoRikudou', 'ObitoZetsu', 'Isshiki', 'Mizuki', 'Aoba', 'Chojuro',
-                    'Kushimaru', 'Omoi', 'Raido', 'Motoi', 'Ibiki', 'Yamato', 'Mangetsu',
+                    'Cee', 'Hayate', 'Iruka', 'Darui', 'Ao', 'ObitoRikudou', 'ObitoZetsu', 'Isshiki', 'Chojuro',
+                    'Kushimaru', 'Omoi', 'Ibiki', 'Yamato', 'Mangetsu',
                     'Hamura', 'Momoshiki', 'MomoshikiImmortal', 'NarutoHokage', 'NarutoBaryon', 'Boruto', 'Borushiki', 'KonohamaruAdult', 'Kawaki', 'KawakiAdult', 'Mitsuki', 'OugaYatsume', 'Matsuri', 'KillerBee',
                     'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
                     'ImmortalSasuke', 'ShindenSasuke',
@@ -66,7 +66,7 @@ function tools.registerCustomHeroUISprites()
                     'Fugaku', 'Gengetsu', 'KinkakuGinkaku', 'KashinKoji',
                     'RikudoSennin', 'UzumakiAshina', 'UzumakiMito',
                     'Sarada', 'Kushina', 'Pakura', 'Hanzo', 'Haku', 'KabutoSageMode',
-                    'Deepa', 'Inojin', 'Jura', 'Shibai', 'Tsubaki', 'Urashiki', 'BorutoTBV'}
+                    'Deepa', 'Inojin', 'Jura', 'Shibai', 'Tsubaki', 'Urashiki', 'BorutoTBV', 'Code'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,

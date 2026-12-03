@@ -147,13 +147,9 @@ HeroDisplayConfig.Entries = {
     Iruka          = { kanji = '海野伊鲁卡', name = 'UMINO IRUKA' },
     Darui          = { kanji = '达鲁伊',     name = 'DARUI' },
     Ao             = { kanji = '青',         name = 'AO' },
-    Mizuki         = { kanji = '水木',       name = 'MIZUKI' },
-    Aoba           = { kanji = '山城青叶',   name = 'YAMASHIRO AOBA' },
     Chojuro        = { kanji = '长十郎',     name = 'CHOJURO' },
     Kushimaru      = { kanji = '栗霰串丸',   name = 'KURIARARE KUSHIMARU' },
     Omoi           = { kanji = '奥摩伊',     name = 'OMOI' },
-    Raido          = { kanji = '并足雷同',   name = 'NAMIASHI RAIDO' },
-    Motoi          = { kanji = '基',         name = 'MOTOI' },
     Ibiki          = { kanji = '森乃伊比喜', name = 'MORINO IBIKI' },
     Yamato         = { kanji = '大和',       name = 'YAMATO' },
     Mangetsu       = { kanji = '鬼灯满月',   name = 'HOZUKI MANGETSU' },
@@ -186,6 +182,7 @@ HeroDisplayConfig.Entries = {
     Tsubaki        = { kanji = '铁椿',       name = 'KUROGANE TSUBAKI' },
     Urashiki       = { kanji = '大筒木浦式', name = 'OTSUTSUKI URASHIKI' },
     BorutoTBV      = { kanji = '漩涡博人',   name = 'UZUMAKI BORUTO' },
+    Code           = { kanji = '考德',       name = 'CODE' },
     Dummy          = { kanji = '木桩傀儡',   name = 'DUMMY' },
 }
 

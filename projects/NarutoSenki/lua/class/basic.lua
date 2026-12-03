@@ -36,26 +36,21 @@ ns.CharactersLayout = {
     -- Row 3: Sound Five & Jinchuriki Han/Roshi/KillerBee
     'Kimimaro',     'Jirobo',       'Kidomaru',     'Sakon&Ukon',   'Tayuya',       'HanJinchuriki', 'RoshiEdo',    'KillerBee',
 
-    -- Page 4: Underrated / Rare Shinobi (19 + 5 '?')
-    -- Row 1: Konoha Rare
-    'Iruka',        'Mizuki',       'Hayate',       'Genma',        'Raido',        'Aoba',         'Ibiki',        'Dankato',
-    -- Row 2: Cloud & Mist Rare
-    'Darui',        'Cee',          'Omoi',         'Motoi',        'Ao',           'Chojuro',      'Kushimaru',    'Mangetsu',
-    -- Row 3: ANBU / Konoha + Edo Tensei legends (Gengetsu, Kinkaku & Ginkaku, Fugaku) + Uzumaki Ancestors
-    'Yamato',       'Gengetsu',     'KinkakuGinkaku', 'Fugaku',     'UzumakiAshina', 'UzumakiMito', 'Kushina',      _None,
+    -- Page 4: Underrated / Rare Shinobi (24)
+    -- Row 1: Konoha Rare & New Era (8)
+    'Iruka',        'Hayate',       'Genma',        'Ibiki',        'Dankato',      'Yamato',       'Inojin',       'Tsubaki',
+    -- Row 2: Cloud, Mist & Sand Rare (8)
+    'Darui',        'Cee',          'Omoi',         'Ao',           'Chojuro',      'Kushimaru',    'Mangetsu',     'Pakura',
+    -- Row 3: Edo Tensei, Uzumaki & Legends (8)
+    'Gengetsu',     'KinkakuGinkaku', 'Fugaku',     'UzumakiAshina', 'UzumakiMito', 'Kushina',      'Hanzo',        'Haku',
 
-    -- Page 5: EXTRA — Movie, Shinden & Mythical / Otsutsuki
+    -- Page 5: EXTRA — Movie, Shinden, New Era, Otsutsuki & Kara (24)
     -- Row 1: Movie & Shinden (left) | Otsutsuki / Mythical (right)
     'Toneri',       'Menma',        'ShindenSasuke', 'NarutoHokage', 'Kaguya',      'Hagoromo',     'Ashura',       'Isshiki',
     -- Row 2: New Era & Otsutsuki II
-    'Boruto',       'KonohamaruAdult', 'Kawaki',   'Mitsuki',      'Hamura',       'Momoshiki',    'RikudoSennin', _None,
-    -- Row 3: New Era II (Kashin Koji, Sarada) + Legends (Pakura, Hanzo, Haku)
-    'OugaYatsume',  'Matsuri',       'KashinKoji',  'Sarada',       'Pakura',       'Hanzo',        'Haku',         _None,
-
-    -- Page 6 (V10 sprite pack): KARA & NEW ERA
-    'Deepa',        'Jura',          'Shibai',       'Urashiki',     'Inojin',       'Tsubaki',      _None,          _None,
-    _None,          _None,           _None,          _None,          _None,          _None,          _None,          _None,
-    _None,          _None,           _None,          _None,          _None,          _None,          _None,          _None,
+    'Boruto',       'KonohamaruAdult', 'Kawaki',   'Mitsuki',      'Hamura',       'Momoshiki',    'RikudoSennin', 'Urashiki',
+    -- Row 3: New Era II & Kara / Shinju
+    'OugaYatsume',  'Matsuri',       'KashinKoji',  'Sarada',       'Deepa',        'Code',         'Jura',         'Shibai',
 }
 
 -- Centralized section & label metadata per page for SelectLayer UI
@@ -98,10 +93,10 @@ ns.RosterPages = {
         title = 'UNDERRATED / RARE',
         sections = {
             { row = 0, col = 0, cols = 8, label = 'KONOHA RARE' },
-            { row = 1, col = 0, cols = 8, label = 'CLOUD & MIST RARE' },
-            { row = 2, col = 0, cols = 1, label = 'ANBU / KONOHA' },
-            { row = 2, col = 1, cols = 3, label = 'EDO TENSEI' },
-            { row = 2, col = 4, cols = 3, label = 'UZUMAKI' },
+            { row = 1, col = 0, cols = 8, label = 'CLOUD, MIST & SAND' },
+            { row = 2, col = 0, cols = 3, label = 'EDO TENSEI' },
+            { row = 2, col = 3, cols = 3, label = 'UZUMAKI' },
+            { row = 2, col = 6, cols = 2, label = 'LEGENDS' },
         },
     },
     {
@@ -112,17 +107,9 @@ ns.RosterPages = {
             { row = 0, col = 0, cols = 4, label = 'MOVIE & SHINDEN' },
             { row = 0, col = 4, cols = 4, label = 'OTSUTSUKI' },
             { row = 1, col = 0, cols = 4, label = 'NEW ERA' },
-            { row = 1, col = 4, cols = 3, label = 'OTSUTSUKI II' },
+            { row = 1, col = 4, cols = 4, label = 'OTSUTSUKI II' },
             { row = 2, col = 0, cols = 4, label = 'NEW ERA II' },
-            { row = 2, col = 4, cols = 3, label = 'LEGENDS' },
-        },
-    },
-    {
-        tab = '6',
-        title = 'KARA & NEW ERA',
-        sections = {
-            { row = 0, col = 0, cols = 3, label = 'KARA' },
-            { row = 0, col = 3, cols = 3, label = 'NEW ERA' },
+            { row = 2, col = 4, cols = 4, label = 'KARA & SHINJU' },
         },
     },
 }
