@@ -225,19 +225,6 @@
 			<key>sourceSize</key>
 			<string>{522,572}</string>
 		</dict>
-		<key>ShindenSasuke_Skill01_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1822,1858},{202,186}}</string>
-			<key>offset</key>
-			<string>{-21,-9}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-22,16},{202,186}}</string>
-			<key>sourceSize</key>
-			<string>{200,200}</string>
-		</dict>
 		<key>ShindenSasuke_Skill02_013</key>
 		<dict>
 			<key>frame</key>
@@ -358,7 +345,7 @@
 		<key>ShindenSasuke_Skill02_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{334,1918},{185,113}}</string>
+			<string>{{1822,1926},{185,113}}</string>
 			<key>offset</key>
 			<string>{52.5,-146.5}</string>
 			<key>rotated</key>
@@ -589,18 +576,18 @@
 			<key>sourceSize</key>
 			<string>{126,124}</string>
 		</dict>
-		<key>ShindenSusanoo_Idle_02</key>
+		<key>ShindenSusanoo_Walk_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1822,1566},{224,290}}</string>
+			<string>{{1822,1566},{224,358}}</string>
 			<key>offset</key>
-			<string>{1,-4}</string>
+			<string>{-19,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{11,11},{224,290}}</string>
+			<string>{{31,3},{224,358}}</string>
 			<key>sourceSize</key>
-			<string>{244,304}</string>
+			<string>{324,364}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -610,7 +597,7 @@
 		<key>realTextureFileName</key>
 		<string>ShindenSasuke_3.png</string>
 		<key>size</key>
-		<string>{2048,2046}</string>
+		<string>{2048,2042}</string>
 		<key>textureFileName</key>
 		<string>ShindenSasuke_3.png</string>
 	</dict>
