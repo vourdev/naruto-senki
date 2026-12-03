@@ -90,13 +90,9 @@
 #include "Shinobi/Darui.hpp"
 #include "Shinobi/Ao.hpp"
 #include "Shinobi/ObitoRikudou.hpp"
-#include "Shinobi/Mizuki.hpp"
-#include "Shinobi/Aoba.hpp"
 #include "Shinobi/Chojuro.hpp"
 #include "Shinobi/Kushimaru.hpp"
 #include "Shinobi/Omoi.hpp"
-#include "Shinobi/Raido.hpp"
-#include "Shinobi/Motoi.hpp"
 #include "Shinobi/Ibiki.hpp"
 #include "Shinobi/Yagura.hpp"
 #include "Shinobi/Toneri.hpp"
@@ -133,6 +129,7 @@
 #include "Shinobi/Kawaki.hpp"
 #include "Shinobi/Mitsuki.hpp"
 #include "Shinobi/OugaYatsume.hpp"
+#include "Shinobi/Code.hpp"
 #include "Shinobi/Matsuri.hpp"
 #include "Shinobi/KillerBee.hpp"
 
@@ -238,6 +235,7 @@ public:
 		is("Shibai") ptr = new Shibai();
 		is("Tsubaki") ptr = new Tsubaki();
 		is("Urashiki") ptr = new Urashiki();
+		is("Code") ptr = new Code();
 		is("PainBanteng") ptr = new PainBanteng();
 		is("PainBadak") ptr = new PainBadak();
 		is("PainKepiting") ptr = new PainKepiting();
@@ -311,13 +309,9 @@ public:
 		is("Ao")							ptr = new Ao();
 		is("ObitoRikudou")					ptr = new ObitoRikudou();
 		is("ObitoZetsu")					ptr = new ObitoRikudou(); // transform form of ObitoRikudou: same class
-		is("Mizuki")							ptr = new Mizuki();
-		is("Aoba")							ptr = new Aoba();
 		is("Chojuro")						ptr = new Chojuro();
 		is("Kushimaru")						ptr = new Kushimaru();
 		is("Omoi")							ptr = new Omoi();
-		is("Raido")							ptr = new Raido();
-		is("Motoi")							ptr = new Motoi();
 		is("Ibiki")							ptr = new Ibiki();
 		is("Yamato")						ptr = new Yamato();
 		is("Mangetsu")						ptr = new Mangetsu();

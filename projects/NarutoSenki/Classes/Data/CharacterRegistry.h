@@ -190,13 +190,9 @@ public:
 			{"Isshiki", true},
 			{"ObitoRikudou", true},
 			{"ObitoZetsu", false}, // transform form of ObitoRikudou (package "Obito Under Zetsu Control")
-			{"Mizuki", true},
-			{"Aoba", true},
 			{"Chojuro", true},
 			{"Kushimaru", true},
 			{"Omoi", true},
-			{"Raido", true},
-			{"Motoi", true},
 			{"Ibiki", true},
 			{"Yamato", true},
 			{"Mangetsu", true},
@@ -258,6 +254,7 @@ public:
 			{"Shibai", true},
 			{"Tsubaki", true},
 			{"Urashiki", true},
+			{"Code", true},
 			{"KabutoSageMode", false},
 			// Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
 			{"NarutoKuramaLink", true},

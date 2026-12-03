@@ -573,6 +573,7 @@ def build_heroes() -> dict[str, float]:
         "Jura": 0.62,
         "Tsubaki": 0.71,
         "Urashiki": 0.65,
+        "Code": 0.58,
     }
     ratios = {}
     with tempfile.TemporaryDirectory() as tmp:

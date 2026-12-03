@@ -67,7 +67,7 @@ HEROES = {
     "Neji": "one_form", "Karin": "one_form",
     "Sarada": "one_form", "Kushina": "one_form", "Pakura": "one_form", "Hanzo": "one_form",
     "Deepa": "one_form", "Inojin": "one_form", "Jura": "one_form", "Shibai": "one_form",
-    "Tsubaki": "one_form", "Urashiki": "one_form",
+    "Tsubaki": "one_form", "Urashiki": "one_form", "Code": "one_form",
     "Haku": "one_form",
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
@@ -103,13 +103,13 @@ HEROES = {
 # Frozen list (2026-11-25): original-game baseline heroes and older imports that were never put on
 # a curve. DO NOT ADD to it: every NEW hero or form must go into HEROES (tests enforce it).
 NOT_ON_CURVE = frozenset([
-    "Ao", "Aoba", "Ashura", "Asuma", "Cee", "Chiyo", "Choji", "Chojuro", "Dankato", "Danzo",
+    "Ao", "Ashura", "Asuma", "Cee", "Chiyo", "Choji", "Chojuro", "Dankato", "Danzo",
     "DanzoAwakened", "Darui", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
     "Hidan", "Ibiki", "Ino", "Iruka", "Izuna",
     "Jirobo", "Jugo", "Juzo", "Kaguya",
     "Kidomaru", "Kimimaro", "Kisame", "Kushimaru", "Lee", "Menma", "Mifune",
-    "MinatoHokage", "Mizuki", "Motoi", "Naruto", "Omoi", "Orochimaru",
-    "Raido", "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
+    "MinatoHokage", "Naruto", "Omoi", "Orochimaru",
+    "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
     "Sakura", "Sasori", "Shikamaru", "Shino", "Suigetsu", "Tayuya", "Temari", "Tenten",
     "Torune", "Tsunade", "Utakata", "Zabuza", "Zetsu"
 ])

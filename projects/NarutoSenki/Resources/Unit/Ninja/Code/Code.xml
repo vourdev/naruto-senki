@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Code</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">55</p>
+			<p type="attackRangeY">70</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Code_Idle_01</f>
+			<f>Code_Idle_02</f>
+			<f>Code_Idle_03</f>
+			<f>Code_Idle_04</f>
+			<f>Code_Idle_01</f>
+			<f>Code_Idle_02</f>
+			<f>Code_Idle_03</f>
+			<f>Code_Idle_04</f>
+			<f>Code_Idle_01</f>
+			<f>Code_Idle_02</f>
+			<f>Code_Idle_03</f>
+			<f>Code_Idle_04</f>
+			<f>Code_Idle_01</f>
+			<f>Code_Idle_02</f>
+			<f>Code_Idle_03</f>
+			<f>Code_Idle_04</f>
+			<f>Code_Idle_05</f>
+			<e type="setSound">Audio/Code/Code.ogg</e>
+			<f>Code_Idle_05</f>
+			<f>Code_Idle_05</f>
+			<f>Code_Idle_05</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Code_Walk_01</f>
+			<f>Code_Walk_02</f>
+			<f>Code_Walk_03</f>
+			<f>Code_Walk_04</f>
+			<f>Code_Walk_05</f>
+			<f>Code_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Code_Hurt_01</f>
+			<f>Code_Hurt_02</f>
+			<e type="setSound">Audio/Code/codehurt0.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Code_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Code_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>Code_KnockDown_02</f>
+			<f>Code_KnockDown_03</f>
+			<e type="setDelay">60</e>
+			<f>Code_KnockDown_03</f>
+			<f>Code_KnockDown_04</f>
+			<f>Code_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Code_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Code_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>Code_Float_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Code_KnockDown_03</f>
+			<f>Code_KnockDown_02</f>
+			<f>Code_KnockDown_05</f>
+			<e type="setSound">Audio/Code/codeDie.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Code_NAttack_01</f>
+			<f>Code_NAttack_02</f>
+			<f>Code_NAttack_03</f>
+			<e type="setSound">Audio/Code/Attack.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Code_NAttack_04</f>
+			<f>Code_NAttack_05</f>
+			<e type="setSound">Audio/Code/codeLaugh.ogg</e>
+			<f>Code_NAttack_06</f>
+			<e type="setSound">Audio/Code/Attack1.ogg</e>
+			<e type="setCharge">80</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Code_NAttack_07</f>
+			<f>Code_NAttack_08</f>
+			<f>Code_NAttack_09</f>
+			<f>Code_NAttack_10</f>
+			<f>Code_NAttack_11</f>
+			<f>Code_NAttack_12</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">812</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Code/Rush3.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setCharge">280</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Code_Skill01_01</f>
+			<f>Code_Skill01_02</f>
+			<f>Code_Skill01_03</f>
+			<f>Code_Skill01_04</f>
+			<f>Code_Skill01_05</f>
+			<f>Code_Skill01_06</f>
+			<e type="setSound">Audio/Code/Vo0.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill01_07</f>
+			<f>Code_Skill01_08</f>
+			<e type="setCommand">reInvincible</e>
+			<f>Code_Skill01_09</f>
+			<e type="setSound">Audio/Code/Tendang.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Code_Skill01_10</f>
+			<f>Code_Skill01_11</f>
+			<f>Code_Skill01_12</f>
+			<f>Code_Skill01_13</f>
+			<f>Code_Skill01_14</f>
+			<f>Code_Skill01_15</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">118</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Code/Vo03.ogg</e>
+			<e type="setSound">Audio/Code/SlashSingsing.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Code_Skill02_01</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_04</f>
+			<e type="setSound">Audio/Code/SlashSingsing.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_07</f>
+			<e type="setSound">Audio/Code/SlashSingsing.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_10</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill02_15</f>
+			<e type="setSound">Audio/Code/Slash.ogg</e>
+			<e type="setCharge">-580</e>
+			<f>Code_Skill02_16</f>
+			<f>Code_Skill02_17</f>
+			<f>Code_Skill02_18</f>
+			<e type="setSound">Audio/Code/code07.ogg</e>
+			<f>Code_Skill02_19</f>
+			<e type="setCommand">reInvincible</e>
+			<f>Code_Skill02_20</f>
+			<e type="setSound">Audio/Code/Ceking.ogg</e>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_Skill02_21</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_Skill02_22</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_Skill02_23</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_Skill02_24</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_Skill02_25</f>
+			<f>Code_Skill02_26</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">176</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Code/Vo09.ogg</e>
+			<e type="setSound">Audio/Code/wuish.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill03_01</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill03_02</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill03_03</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill03_04</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill03_05</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill03_06</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill03_07</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill03_08</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill03_09</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill03_10</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill03_11</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill03_12</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill03_15</f>
+			<e type="setSound">Audio/Code/dumm.ogg</e>
+			<e type="setSound">Audio/Code/singking.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Code_Skill03_16</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Code_Skill03_17</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Code_Skill03_18</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Code_Skill03_19</f>
+			<f>Code_Skill03_20</f>
+			<f>Code_Skill03_21</f>
+			<f>Code_Skill03_22</f>
+			<f>Code_Skill03_23</f>
+			<f>Code_Skill03_24</f>
+			<f>Code_Skill03_25</f>
+			<f>Code_Skill03_26</f>
+			<f>Code_Skill03_27</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">143</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Code/Vo01.ogg</e>
+			<e type="setSound">Audio/Code/singhh.ogg</e>
+			<e type="setSound">Audio/Code/Ceking.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_01</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_02</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_03</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_04</f>
+			<e type="setSound">Audio/Code/dash_effect.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_05</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_06</f>
+			<e type="setSound">Audio/Code/dash_effect.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_07</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_08</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_09</f>
+			<e type="setSound">Audio/Code/Ceking.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_10</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_11</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_12</f>
+			<e type="setSound">Audio/Code/dash_effect.ogg</e>
+			<f>Code_Skill04_13</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Code_Skill04_14</f>
+			<e type="setSound">Audio/Code/Slash.ogg</e>
+			<f>Code_Skill04_15</f>
+			<f>Code_Skill04_16</f>
+			<f>Code_Skill04_17</f>
+			<e type="setSound">Audio/Code/Vo12.ogg</e>
+			<e type="setSound">Audio/Code/Twitt.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_18</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_19</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_20</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_21</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_22</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_Skill04_23</f>
+			<e type="setSound">Audio/Code/Duarrr.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Code_Skill04_24</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Code_Skill04_25</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Code_Skill04_26</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Code_Skill04_27</f>
+			<f>Code_Skill04_28</f>
+			<f>Code_Skill04_29</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">172</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setOugis">10</e>
+			<e type="setSound">Audio/Code/tulungadaapiiii.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_CodeUltimate_01</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_CodeUltimate_02</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_CodeUltimate_03</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_CodeUltimate_04</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_CodeUltimate_05</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_CodeUltimate_06</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_CodeUltimate_07</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_CodeUltimate_08</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_CodeUltimate_09</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_CodeUltimate_10</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_CodeUltimate_11</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Code_CodeUltimate_12</f>
+			<e type="setSound">Audio/Code/ougis.ogg</e>
+			<e type="setSound">Audio/Code/Tegieerrrrr.ogg</e>
+			<e type="setSound">Audio/Code/singking.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Code_CodeUltimate_13</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Code_CodeUltimate_14</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Code_CodeUltimate_15</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Code_CodeUltimate_16</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Code_CodeUltimate_17</f>
+			<e type="setSound">Audio/Code/Vo0.ogg</e>
+			<e type="setSound">Audio/Code/singhh.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>Code_CodeUltimate_18</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Code_CodeUltimate_19</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Code_CodeUltimate_20</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Code_CodeUltimate_21</f>
+			<e type="setSound">Audio/Code/dash_effect.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>Code_CodeUltimate_22</f>
+			<e type="setSound">Audio/Code/dash_effect.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>Code_CodeUltimate_23</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Code_CodeUltimate_24</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Code_CodeUltimate_25</f>
+			<e type="setAttackBox">s_hit</e>
+			<e type="setSound">Audio/Code/Vo0001.ogg</e>
+			<f>Code_CodeUltimate_26</f>
+			<e type="setSound">Audio/Code/Duarrr.ogg</e>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_27</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_28</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_29</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_30</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_31</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_32</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_33</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_34</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_35</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_36</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_37</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_38</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_39</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_40</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Code_CodeUltimate_41</f>
+			<e type="setSound">Audio/Code/Rush3.ogg</e>
+			<e type="setSound">Audio/Code/Vo12.ogg</e>
+			<f>Code_CodeUltimate_42</f>
+			<f>Code_CodeUltimate_43</f>
+			<f>Code_CodeUltimate_44</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>
