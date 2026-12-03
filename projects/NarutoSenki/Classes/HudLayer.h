@@ -157,8 +157,12 @@ public:
 	void updateAutoButtonState(bool enabled, bool showBanner);
 	void notifySkillUsed(ABType type);
 	void notifyGearUsed(GearType type);
+	void reduceClosestSkillCD(int ms);
 	void refreshBuffIndicators();
 	void updateBuffTimers(float dt);
+	void onBuffMenuItemTapped(Ref *sender);
+	void onBuffSlotTapped(const std::string &key);
+	void hideBuffTooltip();
 
 	void addMapIcon(Hero *guardian = nullptr);
 
@@ -206,6 +210,11 @@ private:
 	MenuItemSprite *_autoMenuItem = nullptr;
 	Node *_buffContainer = nullptr;
 	std::vector<BuffSlotUI> _buffSlots;
+	Node *_buffTooltipNode = nullptr;
+	CCLabelBMFont *_buffTooltipHeader = nullptr;
+	CCLabelBMFont *_buffTooltipBody = nullptr;
+	std::string _buffTooltipKey;
+	float _buffTooltipTTL = 0.0f;
 
 	bool _isInitPlayerHud = false;
 	vector<ReportData> _reportListArray;

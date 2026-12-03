@@ -95,7 +95,10 @@ CharacterBase::CharacterBase()
 	_isCanGear00 = false;
 	_isCanGear03 = false;
 	_isCanGear06 = false;
+	_isCanGear12 = false;
 	_isGear00SpeedUp = false;
+	_hasVenomGourd = false;
+	_hasYouthBodysuit = false;
 
 	enemyCombatPoint = 0;
 	// totalCombatPoint = 0;
@@ -1471,6 +1474,8 @@ void CharacterBase::setDamage(CharacterBase *attacker, const string &effectType,
 			else
 				boundValue = 0;
 		}
+		if (currentAttacker->_hasVenomGourd && currentAttacker->getGroup() != getGroup() && boundValue > 0)
+			boundValue = boundValue * 67 / 100;
 
 		_master->increaseAllCkrs(boundValue);
 	}
@@ -1498,6 +1503,8 @@ void CharacterBase::setDamage(CharacterBase *attacker, const string &effectType,
 			else
 				boundValue = 0;
 		}
+		if (currentAttacker->_hasVenomGourd && currentAttacker->getGroup() != getGroup() && boundValue > 0)
+			boundValue = boundValue * 67 / 100;
 
 		bool isGainable = true;
 		if (getName() == HeroEnum::Tsunade && _skillChangeBuffValue)
@@ -1524,6 +1531,9 @@ void CharacterBase::setDamage(CharacterBase *attacker, const string &effectType,
 		{
 			gainValue = realValue * 15 / 100;
 		}
+
+		if (_hasVenomGourd && currentAttacker->getGroup() != getGroup() && gainValue > 0)
+			gainValue = gainValue * 67 / 100;
 
 		if (gainValue != 0)
 			currentAttacker->increaseAllCkrs(gainValue);
@@ -1873,6 +1883,18 @@ bool CharacterBase::setGear(GearType type)
 			setSAttackValue2(getSAttackValue2() + 200);
 			setSAttackValue3(getSAttackValue3() + 200);
 			break;
+		case GearType::Gear12:
+			_isCanGear12 = true;
+			break;
+		case GearType::Gear13:
+			_hasVenomGourd = true;
+			break;
+		case GearType::Gear14:
+			_hasYouthBodysuit = true;
+			setWalkSpeed(getWalkSpeed() + 40);
+			break;
+		default:
+			break;
 		}
 
 		if (isPlayer() && _isAI && getGameLayer() && getGameLayer()->getHudLayer())
@@ -1978,6 +2000,18 @@ bool CharacterBase::removeGear(GearType type, bool refundGold)
 		setSAttackValue2(getSAttackValue2() - 200);
 		setSAttackValue3(getSAttackValue3() - 200);
 		break;
+	case GearType::Gear12:
+		_isCanGear12 = false;
+		unschedule(schedule_selector(CharacterBase::enableGear12));
+		break;
+	case GearType::Gear13:
+		_hasVenomGourd = false;
+		break;
+	case GearType::Gear14:
+		_hasYouthBodysuit = false;
+		if (getWalkSpeed() > 40)
+			setWalkSpeed(getWalkSpeed() - 40);
+		break;
 	default:
 		break;
 	}
@@ -2031,7 +2065,8 @@ void CharacterBase::useGear(GearType type)
 
 				setSound("Audio/Effect/suzou_effect.ogg");
 				schedule(schedule_selector(CharacterBase::disableGear1), 3.0f);
-				upsertActiveBuff("gear00", "gear_00.png", 6.0f, true);
+				upsertActiveBuff("gear00", "gear_00.png", 6.0f, true,
+								 "SPD+", "Ninja Boots: Stealth 3s & +96 Move Speed for 6s.", BuffCategory::SpeedUp);
 				if (isPlayer() && _isAI && getGameLayer() && getGameLayer()->getHudLayer())
 					getGameLayer()->getHudLayer()->notifyGearUsed(GearType::Gear00);
 			}
@@ -2095,6 +2130,36 @@ void CharacterBase::useGear(GearType type)
 			}
 		}
 	}
+	else if (type == GearType::Gear12)
+	{
+		_isCanGear12 = noCooldown;
+		if (!noCooldown)
+			scheduleOnce(schedule_selector(CharacterBase::enableGear12), 15.0f);
+		if (isPlayer() && _isAI && getGameLayer() && getGameLayer()->getHudLayer())
+			getGameLayer()->getHudLayer()->notifyGearUsed(GearType::Gear12);
+
+		if (_state == State::IDLE || _state == State::WALK || _state == State::NATTACK ||
+			_state == State::HURT || _state == State::KNOCKDOWN)
+		{
+			if (_state != State::IDLE && _state != State::WALK)
+				idle();
+
+			const float dist = 160.0f;
+			const float maxX = getGameLayer()->currentMap->getMapSize().width * getGameLayer()->currentMap->getTileSize().width - 16.0f;
+			float nx = clampf(getPositionX() + (_isFlipped ? -dist : dist), 16.0f, maxX);
+			setSkillEffect("tishen");
+			setPositionX(nx);
+			setSound("Audio/Effect/poof2.ogg");
+			_isInvincible = true;
+			unschedule(schedule_selector(CharacterBase::endGear12Invincible));
+			scheduleOnce(schedule_selector(CharacterBase::endGear12Invincible), 0.35f);
+			upsertActiveBuff("gear12", "gear_12.png", 0.35f, true,
+							 "INV", "Flying Raijin Seal: flicker forward invincible & -5s fastest skill CD.", BuffCategory::DefenseUp);
+
+			if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
+				getGameLayer()->getHudLayer()->reduceClosestSkillCD(5000);
+		}
+	}
 }
 
 void CharacterBase::disableGear1(float dt)
@@ -2151,6 +2216,17 @@ void CharacterBase::enableGear03(float dt)
 void CharacterBase::enableGear06(float dt)
 {
 	_isCanGear06 = true;
+}
+
+void CharacterBase::enableGear12(float dt)
+{
+	_isCanGear12 = true;
+}
+
+void CharacterBase::endGear12Invincible(float dt)
+{
+	_isInvincible = false;
+	removeActiveBuff("gear12");
 }
 
 void CharacterBase::addCoin(uint32_t num)
@@ -2535,10 +2611,85 @@ void CharacterBase::setCommand(const string &cmd)
 	CommandSystem::invoke(cmd, this);
 }
 
-void CharacterBase::upsertActiveBuff(const std::string &key, const std::string &iconFrame, float duration, bool timed)
+static void describeActiveBuff(const std::string &key,
+							   const std::string &heroName,
+							   int skillUpValue,
+							   std::string &outTag,
+							   std::string &outDetail,
+							   BuffCategory &outCategory)
+{
+	if (!outTag.empty() && !outDetail.empty())
+		return;
+
+	auto assign = [&](const char *tag, const std::string &desc, BuffCategory cat) {
+		if (outTag.empty()) outTag = tag;
+		if (outDetail.empty()) outDetail = desc;
+		outCategory = cat;
+	};
+
+	if (key == "hBuff" || key == "GroupHeal")
+	{
+		assign("HEAL", "Regenerates HP every second.", BuffCategory::Heal);
+	}
+	else if (key == "hsBuff" && heroName == HeroEnum::Neji)
+	{
+		assign("DEF+", skillUpValue > 0
+			? format("Skill DMG +{} & Super Armor active.", skillUpValue)
+			: "Skill DMG Boost & Super Armor active.", BuffCategory::DefenseUp);
+	}
+	else if (key == "sBuff" || key == "rsBuff" || key == "hsBuff" || key == "dcBuff")
+	{
+		assign("SKL+", skillUpValue > 0
+			? format("Skill 1-3 Damage increased by +{}.", skillUpValue)
+			: "Skill Damage boosted for duration.", BuffCategory::AttackUp);
+	}
+	else if (key == "cBuff")
+	{
+		if (heroName == HeroEnum::Lee || heroName == HeroEnum::RockLee)
+			assign("GATE+", "Eight Gates: Basic Attack & Move Speed boosted.", BuffCategory::SpeedUp);
+		else if (heroName == HeroEnum::Kankuro || heroName == HeroEnum::Chiyo)
+			assign("STANCE", "Puppet Stance: Ranged basic attacks active.", BuffCategory::Special);
+		else if (heroName == HeroEnum::Tsunade)
+			assign("PWR+", "Chakra Strength: Basic Attacks heavily boosted.", BuffCategory::AttackUp);
+		else if (heroName == HeroEnum::NarutoKuramaLink)
+			assign("KURAMA", "Kurama Mode: Super Armor, ATK+ & Beast Claws.", BuffCategory::AttackUp);
+		else
+			assign("ATK+", "Basic Attack combo & power enhanced.", BuffCategory::AttackUp);
+	}
+	else if (key == "nAttackEX" || key == "gBuff")
+	{
+		assign("ATK+", "Empowers Basic Attack range & damage.", BuffCategory::AttackUp);
+	}
+	else if (key == "tBuff")
+	{
+		assign("FORM+", "Battle Form active: boosted stats & attacks.", BuffCategory::AttackUp);
+	}
+	else if (key == "stBuff")
+	{
+		assign("HIDE", "Stealth: Invisible to enemies until attacking.", BuffCategory::Stealth);
+	}
+	else if (key == "GroupBuff" || key.rfind("ally_", 0) == 0)
+	{
+		std::string sourceHero = (key.rfind("ally_", 0) == 0) ? key.substr(5) : heroName;
+		assign("TEAM+", format("Allied aura buff from {}.", sourceHero), BuffCategory::AttackUp);
+	}
+	else
+	{
+		assign("BUFF+", "Active combat enhancement.", BuffCategory::Special);
+	}
+}
+
+void CharacterBase::upsertActiveBuff(const std::string &key, const std::string &iconFrame, float duration, bool timed,
+									 const std::string &shortTag, const std::string &detail, BuffCategory category)
 {
 	if (key.empty())
 		return;
+
+	std::string resolvedTag = shortTag;
+	std::string resolvedDetail = detail;
+	BuffCategory resolvedCat = category;
+	if (resolvedTag.empty() || resolvedDetail.empty())
+		describeActiveBuff(key, getName(), _skillUPBuffValue, resolvedTag, resolvedDetail, resolvedCat);
 
 	for (auto &b : _activeBuffs)
 	{
@@ -2549,6 +2700,9 @@ void CharacterBase::upsertActiveBuff(const std::string &key, const std::string &
 			b.duration = duration;
 			b.remaining = duration;
 			b.timed = timed;
+			b.shortTag = resolvedTag;
+			b.detail = resolvedDetail;
+			b.category = resolvedCat;
 			_buffsDirty = true;
 			if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
 				getGameLayer()->getHudLayer()->refreshBuffIndicators();
@@ -2562,6 +2716,9 @@ void CharacterBase::upsertActiveBuff(const std::string &key, const std::string &
 	entry.duration = duration;
 	entry.remaining = duration;
 	entry.timed = timed;
+	entry.shortTag = std::move(resolvedTag);
+	entry.detail = std::move(resolvedDetail);
+	entry.category = resolvedCat;
 	_activeBuffs.push_back(std::move(entry));
 	_buffsDirty = true;
 
@@ -3547,6 +3704,7 @@ void CharacterBase::setMon(const string &monFile)
 		monName == "DeidaraBom" ||
 		monName == "ChuiDi" ||
 		monName == "SakuraBom" ||
+		monName == "SasukeRinneganSakuraBom" ||
 		monName == "Shoryu" ||
 		monName == "Stream" ||
 		monName == "FakeMinato" ||
@@ -4427,7 +4585,13 @@ void CharacterBase::nAttack()
 			_state = State::NATTACK;
 			if (_nAttackAction)
 			{
-				runAction(_nAttackAction);
+				Action *actionToRun = _nAttackAction;
+				if (_hasYouthBodysuit)
+				{
+					if (auto *interval = dynamic_cast<ActionInterval *>(_nAttackAction.get()))
+						actionToRun = CCSpeed::create(interval, 1.3f);
+				}
+				runAction(actionToRun);
 				emitOnlineActionCast(this, NAttack);
 			}
 			else

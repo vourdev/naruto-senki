@@ -79,7 +79,7 @@ protected:
 	bool aiIsRangedSkill(int skill) const { return !aiIsSupportSkill(skill) && aiSkillReach(skill) >= kRangedReach; }
 
 	/** Whether skill N (1-5) can be cast right now (cooldown/chakra flags, ougi rules). */
-	bool aiCanCast(int skill)
+	virtual bool aiCanCast(int skill)
 	{
 		switch (skill)
 		{

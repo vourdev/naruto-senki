@@ -55,12 +55,15 @@ public:
 			return HeroEnum::NarutoBaryon;
 		if (currentName == HeroEnum::Momoshiki)
 			return HeroEnum::MomoshikiImmortal;
-		if (currentName == HeroEnum::Boruto)
+		// Boruto (Two Blue Vortex) is the selectable base of the chain since the V10 import
+		if (currentName == HeroEnum::BorutoTBV || currentName == HeroEnum::Boruto)
 			return HeroEnum::Borushiki;
 		if (currentName == HeroEnum::Borushiki)
 			return HeroEnum::BorutoAdult;
 		if (currentName == HeroEnum::Kawaki)
 			return HeroEnum::KawakiAdult;
+		if (currentName == HeroEnum::Kabuto)
+			return HeroEnum::KabutoSageMode;
 		return nullptr;
 	}
 
@@ -93,9 +96,11 @@ public:
 		if (name == HeroEnum::MomoshikiImmortal)
 			return HeroEnum::Momoshiki;
 		if (name == HeroEnum::Borushiki || name == HeroEnum::BorutoAdult)
-			return HeroEnum::Boruto;
+			return HeroEnum::BorutoTBV;
 		if (name == HeroEnum::KawakiAdult)
 			return HeroEnum::Kawaki;
+		if (name == HeroEnum::KabutoSageMode)
+			return HeroEnum::Kabuto;
 		return name.c_str();
 	}
 
@@ -201,8 +206,9 @@ public:
 			{"Hamura", true},
 			{"Momoshiki", true},
 			{"MomoshikiImmortal", false},
-			// Boruto -> Borushiki -> BorutoAdult (V5 packages; Borushiki = the former Boruto unit)
-			{"Boruto", true},
+			// BorutoTBV -> Borushiki -> BorutoAdult (V10 import; the old Jougan Boruto left the roster)
+			{"BorutoTBV", true},
+			{"Boruto", false},
 			{"Borushiki", false},
 			{"BorutoAdult", false},
 			{"KonohamaruAdult", true},
@@ -241,6 +247,20 @@ public:
 			{"RikudoSennin", true},
 			{"UzumakiAshina", true},
 			{"UzumakiMito", true},
+			// Ninja Pixel 4 batch
+			{"Sarada", true},
+			{"Kushina", true},
+			{"Pakura", true},
+			{"Hanzo", true},
+			{"Haku", true},
+			// V10 sprite pack batch
+			{"Deepa", true},
+			{"Inojin", true},
+			{"Jura", true},
+			{"Shibai", true},
+			{"Tsubaki", true},
+			{"Urashiki", true},
+			{"KabutoSageMode", false},
 			// Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
 			{"NarutoKuramaLink", true},
 			{"FinalNaruto", false},

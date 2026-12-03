@@ -859,14 +859,43 @@ void HudLayer::updateGears()
 		gearButtons[i]->setGearType(gears[i]);
 
 	ActionButton *specialItems[] = { getItem2Button(), getItem3Button(), getItem4Button() };
-	GearType specialGears[] = { GearType::Gear06, GearType::Gear00, GearType::Gear03 };
-	for (int i = 0; i < 3; ++i)
+	for (auto *button : specialItems)
 	{
-		auto button = specialItems[i];
-		bool owned = std::find(gears.begin(), gears.end(), specialGears[i]) != gears.end();
-		button->_gearType = owned ? specialGears[i] : GearType::None;
-		button->_isLock = !owned;
-		button->setVisible(owned);
+		button->_gearType = GearType::None;
+		button->_isLock = true;
+		button->setVisible(false);
+		button->syncActiveGearBadge(GearType::None);
+	}
+
+	auto bindActive = [&](ActionButton *btn, GearType gt) {
+		if (!btn)
+			return;
+		btn->_gearType = gt;
+		btn->_isLock = false;
+		btn->setVisible(true);
+		btn->syncActiveGearBadge(gt);
+	};
+
+	const std::pair<GearType, ActionButton *> preferredPairs[] = {
+		{ GearType::Gear06, getItem2Button() },
+		{ GearType::Gear00, getItem3Button() },
+		{ GearType::Gear03, getItem4Button() },
+	};
+	for (const auto &pair : preferredPairs)
+	{
+		if (std::find(gears.begin(), gears.end(), pair.first) != gears.end())
+			bindActive(pair.second, pair.first);
+	}
+	if (std::find(gears.begin(), gears.end(), GearType::Gear12) != gears.end())
+	{
+		for (auto *btn : specialItems)
+		{
+			if (btn && btn->_gearType == GearType::None)
+			{
+				bindActive(btn, GearType::Gear12);
+				break;
+			}
+		}
 	}
 }
 
@@ -1137,6 +1166,7 @@ void HudLayer::refreshBuffIndicators()
 	{
 		if (_buffContainer)
 			_buffContainer->removeAllChildren();
+		hideBuffTooltip();
 		return;
 	}
 
@@ -1151,16 +1181,24 @@ void HudLayer::refreshBuffIndicators()
 	_buffContainer->removeAllChildren();
 	const auto &buffs = player->getActiveBuffs();
 	if (buffs.empty())
+	{
+		hideBuffTooltip();
 		return;
+	}
 
 	constexpr float kSlotSize = 32.0f;
-	constexpr float kSpacingX = 36.0f;
-	constexpr float kSpacingY = 36.0f;
+	constexpr float kSpacingX = 40.0f;
+	constexpr float kSpacingY = 38.0f;
 	constexpr int kColsPerRow = 6;
+	CCArray *touchItems = CCArray::create();
+	bool tooltipStillActive = false;
 
 	for (size_t i = 0; i < buffs.size(); ++i)
 	{
 		const auto &buff = buffs[i];
+		if (buff.key == _buffTooltipKey)
+			tooltipStillActive = true;
+
 		const int col = static_cast<int>(i % kColsPerRow);
 		const int row = static_cast<int>(i / kColsPerRow);
 
@@ -1241,13 +1279,152 @@ void HudLayer::refreshBuffIndicators()
 			slotUI.label = label;
 			slotUI.lastSec = sec;
 		}
+
+		// Invisible tap target covering the circular buff icon to open/toggle full buff tooltip
+		auto hitBox = Sprite::create();
+		hitBox->setTextureRect(CCRect(0, 0, kSlotSize + 4.0f, kSlotSize + 4.0f));
+		hitBox->setOpacity(0);
+		auto hitItem = MenuItemSprite::create(hitBox, nullptr, nullptr, this, menu_selector(HudLayer::onBuffMenuItemTapped));
+		hitItem->setTag(static_cast<int>(i));
+		hitItem->setAnchorPoint(Vec2(0.0f, 1.0f));
+		hitItem->setPosition(Vec2(col * kSpacingX - 2.0f, -row * kSpacingY + 2.0f));
+		touchItems->addObject(hitItem);
+
 		_buffSlots.push_back(slotUI);
 		_buffContainer->addChild(slotNode);
 	}
+
+	if (touchItems->count() > 0)
+	{
+		auto buffMenu = Menu::createWithArray(touchItems);
+		buffMenu->setPosition(Vec2(0.0f, 0.0f));
+		_buffContainer->addChild(buffMenu, 10);
+	}
+
+	if (!tooltipStillActive && !_buffTooltipKey.empty())
+		hideBuffTooltip();
+}
+
+void HudLayer::onBuffMenuItemTapped(Ref *sender)
+{
+	auto *item = dynamic_cast<Node *>(sender);
+	auto *gameLayer = getGameLayer();
+	auto *player = gameLayer ? gameLayer->currentPlayer : nullptr;
+	if (!item || !player)
+		return;
+
+	const int idx = item->getTag();
+	const auto &buffs = player->getActiveBuffs();
+	if (idx >= 0 && idx < static_cast<int>(buffs.size()))
+		onBuffSlotTapped(buffs[idx].key);
+}
+
+void HudLayer::onBuffSlotTapped(const std::string &key)
+{
+	auto gameLayer = getGameLayer();
+	auto player = gameLayer ? gameLayer->currentPlayer : nullptr;
+	if (!player)
+	{
+		hideBuffTooltip();
+		return;
+	}
+
+	if (_buffTooltipKey == key && _buffTooltipNode)
+	{
+		hideBuffTooltip();
+		return;
+	}
+
+	const auto &buffs = player->getActiveBuffs();
+	const ActiveBuff *found = nullptr;
+	for (size_t i = 0; i < buffs.size(); ++i)
+	{
+		if (buffs[i].key == key)
+		{
+			found = &buffs[i];
+			break;
+		}
+	}
+	if (!found)
+	{
+		hideBuffTooltip();
+		return;
+	}
+
+	hideBuffTooltip();
+	_buffTooltipKey = key;
+	_buffTooltipTTL = 4.0f;
+
+	constexpr int kColsPerRow = 6;
+	const int rows = static_cast<int>((buffs.size() - 1) / kColsPerRow) + 1;
+	const float cardW = 204.0f;
+	const float cardH = 44.0f;
+	const float cardX = 6.0f;
+	const float cardY = winSize.height - (118.0f + rows * 38.0f + 4.0f) - cardH;
+
+	_buffTooltipNode = Node::create();
+	_buffTooltipNode->setPosition(Vec2(cardX, cardY));
+
+	auto bg = CCDrawNode::create();
+	CCPoint boxPts[4] = {
+		Vec2(0.0f, 0.0f),
+		Vec2(cardW, 0.0f),
+		Vec2(cardW, cardH),
+		Vec2(0.0f, cardH)
+	};
+	bg->drawPolygon(boxPts, 4, ccc4f(0.06f, 0.07f, 0.11f, 0.94f), 1.0f, ccc4f(0.92f, 0.72f, 0.28f, 0.90f));
+	CCPoint arrowPts[3] = {
+		Vec2(9.0f, cardH - 16.0f),
+		Vec2(17.0f, cardH - 16.0f),
+		Vec2(13.0f, cardH - 8.5f)
+	};
+	bg->drawPolygon(arrowPts, 3, ccc4f(1.0f, 0.78f, 0.28f, 1.0f), 0.0f, ccc4f(1.0f, 0.78f, 0.28f, 1.0f));
+	_buffTooltipNode->addChild(bg, 0);
+
+	std::string timePart = (found->timed && found->duration > 0.0f)
+		? format("{}s", static_cast<int>(ceilf(MAX(0.1f, found->remaining))))
+		: "ACTIVE";
+	const std::string tagStr = found->shortTag.empty() ? "BUFF+" : found->shortTag;
+	_buffTooltipHeader = CCLabelBMFont::create(format("{} ({})", tagStr, timePart).c_str(), Fonts::Default);
+	_buffTooltipHeader->setAnchorPoint(Vec2(0.0f, 0.5f));
+	_buffTooltipHeader->setColor(ccc3(255, 214, 102));
+	_buffTooltipHeader->setScale(0.28f);
+	_buffTooltipHeader->setPosition(Vec2(23.0f, cardH - 12.5f));
+	_buffTooltipNode->addChild(_buffTooltipHeader, 1);
+
+	const std::string descStr = found->detail.empty() ? "Active buff effect." : found->detail;
+	_buffTooltipBody = CCLabelBMFont::create(descStr.c_str(), Fonts::Default, (cardW - 20.0f) / 0.23f, kCCTextAlignmentLeft);
+	_buffTooltipBody->setAnchorPoint(Vec2(0.0f, 1.0f));
+	_buffTooltipBody->setColor(ccc3(236, 240, 246));
+	_buffTooltipBody->setScale(0.23f);
+	_buffTooltipBody->setPosition(Vec2(10.0f, cardH - 21.0f));
+	_buffTooltipNode->addChild(_buffTooltipBody, 1);
+
+	addChild(_buffTooltipNode, 455);
+}
+
+void HudLayer::hideBuffTooltip()
+{
+	if (_buffTooltipNode)
+	{
+		_buffTooltipNode->removeFromParent();
+		_buffTooltipNode = nullptr;
+	}
+	_buffTooltipHeader = nullptr;
+	_buffTooltipBody = nullptr;
+	_buffTooltipKey.clear();
+	_buffTooltipTTL = 0.0f;
 }
 
 void HudLayer::updateBuffTimers(float dt)
 {
+	if (_buffTooltipNode)
+	{
+		_buffTooltipTTL -= dt;
+		if (_buffTooltipTTL <= 0.0f)
+			hideBuffTooltip();
+	}
+
 	if (_buffSlots.empty())
 		return;
 
@@ -1280,6 +1457,11 @@ void HudLayer::updateBuffTimers(float dt)
 			{
 				slot.lastSec = sec;
 				slot.label->setString(to_cstr(sec));
+				if (_buffTooltipHeader && buff.key == _buffTooltipKey)
+				{
+					const std::string tagStr = buff.shortTag.empty() ? "BUFF+" : buff.shortTag;
+					_buffTooltipHeader->setString(format("{} ({}s)", tagStr, sec).c_str());
+				}
 			}
 		}
 	}
@@ -1895,6 +2077,23 @@ void HudLayer::notifyGearUsed(GearType type)
 			break;
 		}
 	}
+}
+
+void HudLayer::reduceClosestSkillCD(int ms)
+{
+	ActionButton *skills[] = { skill1Button, skill2Button, skill3Button };
+	ActionButton *best = nullptr;
+	uint32_t minRem = UINT32_MAX;
+	for (auto *btn : skills)
+	{
+		if (btn && btn->getTimeCount() > 0 && btn->getTimeCount() < minRem)
+		{
+			minRem = btn->getTimeCount();
+			best = btn;
+		}
+	}
+	if (best)
+		best->reduceCooldown(ms);
 }
 
 void HudLayer::initPracticeOptionButton()

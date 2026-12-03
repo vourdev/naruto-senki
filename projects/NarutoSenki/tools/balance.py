@@ -39,7 +39,8 @@ HEROES = {
     # Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
     "NarutoKuramaLink": "three_form_base", "FinalNaruto": "three_form_mid", "NarutoRikudou": "three_form_final",
     # one form: strong early, weak late
-    "Kurenai": "one_form", "Kabuto": "one_form", "Anko": "one_form", "Ay": "one_form",
+    "Kurenai": "one_form", "Anko": "one_form", "Ay": "one_form",
+    "Kabuto": "two_form_base", "KabutoSageMode": "two_form_final",       # Kabuto -> KabutoSageMode
     "Mei": "one_form", "Onoki": "one_form", "YugitoEdo": "one_form", "Yagura": "one_form",
     "Toneri": "one_form", "HanJinchuriki": "one_form",
     "ObitoRikudou": "two_form_base", "ObitoZetsu": "two_form_final",       # ObitoRikudou -> ObitoZetsu
@@ -64,6 +65,10 @@ HEROES = {
     # V9 sprite pack batch + NSWOS Neji & Karin kit replacements
     "RikudoSennin": "one_form", "UzumakiAshina": "one_form", "UzumakiMito": "one_form",
     "Neji": "one_form", "Karin": "one_form",
+    "Sarada": "one_form", "Kushina": "one_form", "Pakura": "one_form", "Hanzo": "one_form",
+    "Deepa": "one_form", "Inojin": "one_form", "Jura": "one_form", "Shibai": "one_form",
+    "Tsubaki": "one_form", "Urashiki": "one_form", "BorutoTBV": "one_form",
+    "Haku": "one_form",
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "Jiraiya": "two_form_base", "SageJiraiya": "two_form_final",
@@ -136,7 +141,8 @@ SPAWN_FOLDERS = ("Kuchiyose", "Ninja", "Kugutsu", "Guardian")
 BEAST_MODE = {"OugaYatsume": {"skill": "skill03", "nattack": "skill09",
                               "summon_nattack": "skill12", "summon_bonus": "skill02"}}
 # Buff-transform forms (e.g. ShindenSasuke skill05 cBuff 18): damage = skill11 hits x swings during attackRangeY s.
-BUFF_TRANSFORM_ATTACK = {"ShindenSasuke": "skill11", "Hamura": "skill12", "Kakashi": "skill11"}
+BUFF_TRANSFORM_ATTACK = {"ShindenSasuke": "skill11", "Hamura": "skill12", "Kakashi": "skill11",
+                         "NarutoKuramaLink": "skill12"}
 SWING_INTERVAL = 1.5
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
 TOLERANCE = 0.25          # within +-25% of the curve target

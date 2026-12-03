@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Urashiki</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">100</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Urashiki_Idle_01</f>
+			<f>Urashiki_Idle_02</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<e type="setMove">3</e>
+			<f>Urashiki_Walk_01</f>
+			<e type="setMove">3</e>
+			<f>Urashiki_Walk_02</f>
+			<e type="setMove">3</e>
+			<f>Urashiki_Walk_03</f>
+			<e type="setMove">3</e>
+			<f>Urashiki_Walk_04</f>
+			<e type="setMove">3</e>
+			<f>Urashiki_Walk_05</f>
+			<e type="setMove">3</e>
+			<f>Urashiki_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Urashiki_Hurt_01</f>
+			<f>Urashiki_Hurt_02</f>
+			<e type="setSound">Audio/Urashiki/hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Urashiki_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Urashiki_KnockDown_01</f>
+			<f>Urashiki_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>Urashiki_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>Urashiki_KnockDown_03</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Urashiki_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Urashiki_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>Urashiki_Float_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Urashiki_Float_02</f>
+			<f>Urashiki_KnockDown_02</f>
+			<e type="setSound">Audio/Urashiki/dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">46</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Urashiki_Nattack_01</f>
+			<f>Urashiki_Nattack_02</f>
+			<e type="setDelay">-4</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setMove">8</e>
+			<f>Urashiki_Nattack_03</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Urashiki_Nattack_04</f>
+			<e type="setDelay">15</e>
+			<f>Urashiki_Nattack_05</f>
+			<f>Urashiki_Nattack_06</f>
+			<e type="setDelay">-4</e>
+			<f>Urashiki_Nattack_07</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<f>Urashiki_Nattack_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">15</e>
+			<f>Urashiki_Nattack_09</f>
+			<f>Urashiki_Nattack_10</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<f>Urashiki_Nattack_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Nattack_12</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">12</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">5</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Urashiki/Waridato.ogg</e>
+			<f>Urashiki_Skill01_01</f>
+			<e type="setSound">Audio/Urashiki/dash.ogg</e>
+			<f>Urashiki_Skill01_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setBullet">UrashikiBulu</e>
+			<f>Urashiki_Skill01_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setBullet">UrashikiBulu</e>
+			<f>Urashiki_Skill01_04</f>
+			<e type="setDelay">15</e>
+			<f>Urashiki_Skill01_05</f>
+			<e type="setSound">Audio/Urashiki/FX_Skill02_02.ogg</e>
+			<e type="setMon">UrashikiAnginUra</e>
+			<f>Urashiki_Skill01_06</f>
+			<f>Urashiki_Skill01_07</f>
+			<e type="setMon">UrashikiAnginUra</e>
+			<f>Urashiki_Skill01_08</f>
+			<f>Urashiki_Skill01_09</f>
+			<e type="setMon">UrashikiAnginUra</e>
+			<f>Urashiki_Skill01_10</f>
+			<f>Urashiki_Skill01_11</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">162</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">5</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Urashiki/Sayunara.ogg</e>
+			<f>Urashiki_Skill02_01</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Urashiki_Skill02_01</f>
+			<e type="setSound">Audio/Urashiki/EF04_01.ogg</e>
+			<f>Urashiki_Skill02_02</f>
+			<f>Urashiki_Skill02_03</f>
+			<f>Urashiki_Skill02_04</f>
+			<f>Urashiki_Skill02_05</f>
+			<e type="setCharge">280</e>
+			<f>Urashiki_Skill02_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill02_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill02_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill02_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill02_10</f>
+			<f>Urashiki_Skill02_11</f>
+			<e type="setAttackBox">fb_hit</e>
+			<e type="setDelay">10</e>
+			<f>Urashiki_Skill02_12</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setDelay">10</e>
+			<e type="setSound">Audio/Urashiki/Ngakak.ogg</e>
+			<f>Urashiki_Skill02_13</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setDelay">5</e>
+			<e type="setSound">Audio/Effect/break_sound2.ogg</e>
+			<f>Urashiki_Skill02_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">5</e>
+			<f>Urashiki_Skill02_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">5</e>
+			<f>Urashiki_Skill02_16</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">5</e>
+			<f>Urashiki_Skill02_17</f>
+			<e type="setDelay">5</e>
+			<f>Urashiki_Skill02_18</f>
+			<e type="setDelay">5</e>
+			<f>Urashiki_Skill12_11</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">335</p>
+			<p type="attackRangeX">28</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">5</p>
+		</data>
+		<frame>
+			<f>Urashiki_Skill03_01</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Urashiki_Skill03_02</f>
+			<e type="setDelay">-4</e>
+			<f>Urashiki_Nattack_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Nattack_10</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">15</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Effect/damage_o.ogg</e>
+			<f>Urashiki_Nattack_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">-5</e>
+			<f>Urashiki_Nattack_12</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setDelay">20</e>
+			<f>Urashiki_Skill03_03</f>
+			<e type="setDelay">-5</e>
+			<f>Urashiki_Skill03_04</f>
+			<e type="setDelay">-5</e>
+			<f>Urashiki_Skill03_05</f>
+			<e type="setDelay">-5</e>
+			<f>Urashiki_Skill03_06</f>
+			<e type="setDelay">4</e>
+			<f>Urashiki_Skill03_07</f>
+			<e type="setDelay">4</e>
+			<f>Urashiki_Skill03_08</f>
+			<e type="setDelay">4</e>
+			<f>Urashiki_Skill03_09</f>
+			<e type="setDelay">15</e>
+			<f>Urashiki_Skill03_10</f>
+			<e type="setDelay">-6</e>
+			<f>Urashiki_Skill03_11</f>
+			<e type="setDelay">-6</e>
+			<e type="setMon">UrashikiChuiDih</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>  
+            --1000
+            <f>Urashiki_Skill03_12</f>
+			<e type="setMon">UrashikiBatangHitam</e>
+			<e type="setDelay">20</e>
+			<f>Urashiki_Skill03_13</f>
+			<f>Urashiki_Skill03_14</f>
+			<f>Urashiki_Skill03_15</f>
+			<f>Urashiki_Skill03_16</f>
+			<f>Urashiki_Skill03_17</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">30</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>Urashiki_Skill01_01</f>
+			<e type="setSound">Audio/Urashiki/dash.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<f>Urashiki_Skill04_01</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>Urashiki_Skill04_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill04_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<f>Urashiki_Skill04_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill04_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<f>Urashiki_Skill04_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill04_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>Urashiki_Skill04_08</f>
+			<e type="setSound">Audio/Urashiki/Ngakak.ogg</e>
+			<e type="setMon">UrashikiApiUra</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<f>Urashiki_Skill04_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill04_10</f>
+			<e type="setSound">Audio/Urashiki/Ngakak.ogg</e>
+			<e type="setMon">UrashikiApiUra</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<f>Urashiki_Skill04_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill04_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setMon">UrashikiApiUra</e>
+			<e type="setCommand">reInvincible</e>
+			<f>Urashiki_Skill04_13</f>
+			<e type="setDelay">40</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">710</p>
+			<p type="attackRangeX">30</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Urashiki_Skill05_01</f>
+			<e type="setCharge">280</e>
+			<e type="setAttackBox">ct_hit</e>
+			<e type="setSound">Audio/Effect/damage_o.ogg</e>
+			<f>Urashiki_Skill05_02</f>
+			<e type="setAttackBox">fb_hit</e>
+			<e type="setCommand">setInvincible</e>
+			<f>Urashiki_Skill05_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill05_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill05_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">10</e>
+			<e type="setOugis">10</e>
+			<f>Urashiki_Ultimate_01</f>
+			<f>Urashiki_putih_00</f>
+			<e type="setDelay">-4</e>
+			<f>Urashiki_Ultimate_02</f>
+			<f>Urashiki_putih_00</f>
+			<e type="setDelay">-4</e>
+			<f>Urashiki_Ultimate_03</f>
+			<f>Urashiki_Ultimate_04</f>
+			<f>Urashiki_Skill05_06</f>
+			<e type="setDelay">3</e>
+			<f>Urashiki_Skill05_07</f>
+			<e type="setSound">Audio/Urashiki/Naga.ogg</e>
+			<e type="setDelay">3</e>
+			<f>Urashiki_Skill05_08</f>
+			<e type="setDelay">3</e>
+			<f>Urashiki_Skill05_09</f>
+			<e type="setDelay">20</e>
+			<f>Urashiki_Skill05_10</f>
+			<e type="setDelay">2</e>
+			<f>Urashiki_Skill05_11</f>
+			<e type="setDelay">2</e>
+			<f>Urashiki_Skill05_12</f>
+			<e type="setDelay">2</e>
+			<f>Urashiki_Skill05_13</f>
+			<e type="setAttackBox">f2_hit</e>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<f>Urashiki_putih_00</f>
+			<e type="setMon">UrashikiFakeDeidara</e>
+			<e type="setDelay">2</e>
+			<f>Urashiki_Skill05_14</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setDelay">5</e>
+			<f>Urashiki_Skill05_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">5</e>
+			<f>Urashiki_Skill05_16</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill05_17</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill05_18</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">60</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>Urashiki_Idle_01</f>
+			<f>Urashiki_Idle_02</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>Urashiki_Walk_01</f>
+			<f>Urashiki_Walk_02</f>
+			<f>Urashiki_Walk_03</f>
+			<f>Urashiki_Walk_04</f>
+			<f>Urashiki_Walk_05</f>
+			<f>Urashiki_Walk_06</f>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1090</p>
+			<p type="attackRangeX">110</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Urashiki/Waridato.ogg</e>
+			<f>Urashiki_Skill12_01</f>
+			<e type="setDelay">2</e>
+			<e type="setSound">Audio/Urashiki/dash.ogg</e>
+			<f>Urashiki_Skill12_02</f>
+			<e type="setDelay">5</e>
+			<f>Urashiki_Skill12_03</f>
+			<e type="setDelay">5</e>
+			<f>Urashiki_Skill12_04</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">fb_hit</e>
+			<f>Urashiki_Skill12_05</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill12_06</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill12_07</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Skill12_08</f>
+			<f>Urashiki_Skill12_09</f>
+			<f>Urashiki_Skill12_10</f>
+			<e type="setDelay">20</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

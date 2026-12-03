@@ -675,6 +675,7 @@
 			<f>Kabuto_Changing_Mode_01</f>
 			<e type="setSound">Audio/Kabuto/Kabuto_Snake_Cloak_39.ogg</e>
 			<e type="setCommand">reInvincible</e>
+			<e type="setTransform">40</e>
 		</frame>
 	</action>
 </unit>

@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KabutoSageMode</p>
+			<p type="attackValue">6500</p>
+			<p type="attackRangeX">55</p>
+			<p type="attackRangeY">70</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>KabutoSageMode_Idle_01</f>
+			<f>KabutoSageMode_Idle_02</f>
+			<f>KabutoSageMode_Idle_03</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>KabutoSageMode_Walk_01</f>
+			<f>KabutoSageMode_Walk_02</f>
+			<f>KabutoSageMode_Walk_03</f>
+			<e type="setSound">Audio/KabutoSageMode/Sokata.ogg</e>
+			<f>KabutoSageMode_Walk_04</f>
+			<f>KabutoSageMode_Walk_05</f>
+			<f>KabutoSageMode_Walk_06</f>
+			<e type="setSound">Audio/KabutoSageMode/Sokata.ogg</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<f>KabutoSageMode_Hurt_01</f>
+			<f>KabutoSageMode_Hurt_02</f>
+			<e type="setSound">Audio/KabutoSageMode/Hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>KabutoSageMode_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>KabutoSageMode_KnockDown_01</f>
+			<f>KabutoSageMode_KnockDown_02</f>
+			<f>KabutoSageMode_KnockDown_03</f>
+			<f>KabutoSageMode_KnockDown_03</f>
+			<f>KabutoSageMode_KnockDown_04</f>
+			<f>KabutoSageMode_KnockDown_05</f>
+			<f>KabutoSageMode_KnockDown_06</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>KabutoSageMode_Float_01</f>
+			<f>KabutoSageMode_Float_02</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>KabutoSageMode_KnockDown_01</f>
+			<f>KabutoSageMode_KnockDown_02</f>
+			<e type="setSound">Audio/KabutoSageMode/Dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">130</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>KabutoSageMode_NAttack_01</f>
+			<f>KabutoSageMode_NAttack_02</f>
+			<e type="setSound">Audio/KabutoSageMode/Attack_01.ogg</e>
+			<f>KabutoSageMode_NAttack_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/KabutoSageMode/Combo_01.ogg</e>
+			<f>KabutoSageMode_NAttack_04</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>KabutoSageMode_NAttack_05</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>KabutoSageMode_NAttack_06</f>
+			<f>KabutoSageMode_NAttack_07</f>
+			<e type="setSound">Audio/KabutoSageMode/Attack_02.ogg</e>
+			<f>KabutoSageMode_NAttack_08</f>
+			<f>KabutoSageMode_NAttack_09</f>
+			<e type="setSound">Audio/KabutoSageMode/Combo_02.ogg</e>
+			<f>KabutoSageMode_NAttack_10</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>KabutoSageMode_NAttack_11</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>KabutoSageMode_NAttack_12</f>
+			<f>KabutoSageMode_NAttack_13</f>
+			<f>KabutoSageMode_NAttack_14</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">10</e>
+			<f>KabutoSageMode_NAttack_15</f>
+			<f>KabutoSageMode_NAttack_16</f>
+			<f>KabutoSageMode_NAttack_17</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">10</e>
+			<f>KabutoSageMode_NAttack_18</f>
+			<f>KabutoSageMode_NAttack_19</f>
+			<f>KabutoSageMode_NAttack_20</f>
+			<f>KabutoSageMode_NAttack_21</f>
+			<e type="setSound">Audio/KabutoSageMode/Attack_03.ogg</e>
+			<f>KabutoSageMode_NAttack_22</f>
+			<f>KabutoSageMode_NAttack_23</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/KabutoSageMode/Combo_03.ogg</e>
+			<f>KabutoSageMode_NAttack_24</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>KabutoSageMode_NAttack_25</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>KabutoSageMode_NAttack_26</f>
+			<f>KabutoSageMode_NAttack_27</f>
+			<f>KabutoSageMode_NAttack_28</f>
+			<f>KabutoSageMode_NAttack_29</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">200</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>KabutoSageMode_Skill01_01</f>
+			<e type="setSound">Audio/KabutoSageMode/Skill01_01.ogg</e>
+			<f>KabutoSageMode_Skill01_02</f>
+			<f>KabutoSageMode_Skill01_03</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/KabutoSageMode/Skill01_Combo.ogg</e>
+			<f>KabutoSageMode_Skill01_04</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill01_05</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill01_06</f>
+			<f>KabutoSageMode_Skill01_07</f>
+			<e type="setSound">Audio/KabutoSageMode/Kuchiyose_First.ogg</e>
+			<f>KabutoSageMode_Skill01_08</f>
+			<f>KabutoSageMode_Skill01_09</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/KabutoSageMode/Skill01_Rocks.ogg</e>
+			<f>KabutoSageMode_Skill01_10</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>KabutoSageMode_Skill01_11</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>KabutoSageMode_Skill01_12</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>KabutoSageMode_Skill01_13</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>KabutoSageMode_Skill01_14</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>KabutoSageMode_Skill01_15</f>
+			<f>KabutoSageMode_Skill01_16</f>
+			<f>KabutoSageMode_Skill01_17</f>
+			<e type="setDelay">10</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">79</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>KabutoSageMode_Skill02_01</f>
+			<f>KabutoSageMode_Skill02_02</f>
+			<f>KabutoSageMode_Skill02_03</f>
+			<f>KabutoSageMode_Skill02_04</f>
+			<f>KabutoSageMode_Skill02_05</f>
+			<f>KabutoSageMode_Skill02_06</f>
+			<e type="setSound">Audio/KabutoSageMode/Effect4_1.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_06</f>
+			<e type="setSound">Audio/KabutoSageMode/Skill02_Tayuya.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_06</f>
+			<e type="setSound">Audio/KabutoSageMode/Effect4_1.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_06</f>
+			<e type="setSound">Audio/KabutoSageMode/Skill02_Tayuya.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill02_11</f>
+			<f>KabutoSageMode_Skill02_12</f>
+			<f>KabutoSageMode_Skill02_13</f>
+			<f>KabutoSageMode_Skill02_14</f>
+			<e type="setSound">Audio/KabutoSageMode/Skill02_Water.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill02_15</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill02_16</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill02_17</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill02_14</f>
+			<e type="setSound">Audio/KabutoSageMode/Skill02_Water.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill02_15</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill02_16</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill02_17</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill02_14</f>
+			<e type="setSound">Audio/KabutoSageMode/Skill02_Water.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill02_15</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill02_16</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill02_17</f>
+			<e type="setAttackBox">l_hit</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">224</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">20</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/KabutoSageMode/Kuchiyose.ogg</e>
+			<f>KabutoSageMode_Skill03_01</f>
+			<f>KabutoSageMode_Skill03_02</f>
+			<f>KabutoSageMode_Skill03_03</f>
+			<f>KabutoSageMode_Skill03_04</f>
+			<f>KabutoSageMode_Skill03_05</f>
+			<f>KabutoSageMode_Skill03_06</f>
+			<f>KabutoSageMode_Skill03_07</f>
+			<f>KabutoSageMode_Skill03_08</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill03_09</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill03_10</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill03_11</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill03_12</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill03_13</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill03_14</f>
+			<f>KabutoSageMode_Skill03_15</f>
+			<f>KabutoSageMode_Skill03_16</f>
+			<f>KabutoSageMode_Skill03_17</f>
+			<f>KabutoSageMode_Skill03_18</f>
+			<e type="setSound">Audio/KabutoSageMode/Skill03_Add.ogg</e>
+			<f>KabutoSageMode_Skill03_19</f>
+			<f>KabutoSageMode_Skill03_20</f>
+			<e type="setSound">Audio/KabutoSageMode/Skill03_Rock.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>KabutoSageMode_Skill03_21</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>KabutoSageMode_Skill03_22</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>KabutoSageMode_Skill03_23</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>KabutoSageMode_Skill03_24</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>KabutoSageMode_Skill03_25</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>KabutoSageMode_Skill03_26</f>
+			<f>KabutoSageMode_Skill03_27</f>
+			<f>KabutoSageMode_Skill03_28</f>
+			<f>KabutoSageMode_Skill03_29</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">65</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<f>KabutoSageMode_Skill04_01</f>
+			<f>KabutoSageMode_Skill04_02</f>
+			<f>KabutoSageMode_Skill04_03</f>
+			<f>KabutoSageMode_Skill04_04</f>
+			<f>KabutoSageMode_Skill04_05</f>
+			<f>KabutoSageMode_Skill04_06</f>
+			<f>KabutoSageMode_Skill04_07</f>
+			<f>KabutoSageMode_Skill04_08</f>
+			<f>KabutoSageMode_Skill04_07</f>
+			<f>KabutoSageMode_Skill04_08</f>
+			<f>KabutoSageMode_Skill04_07</f>
+			<f>KabutoSageMode_Skill04_08</f>
+			<f>KabutoSageMode_Skill04_09</f>
+			<f>KabutoSageMode_Skill04_10</f>
+			<f>KabutoSageMode_Skill04_11</f>
+			<f>KabutoSageMode_Skill04_12</f>
+			<f>KabutoSageMode_Skill04_13</f>
+			<f>KabutoSageMode_Skill04_14</f>
+			<e type="setSound">Audio/KabutoSageMode/Sokata.ogg</e>
+			<f>KabutoSageMode_Skill04_15</f>
+			<f>KabutoSageMode_Skill04_16</f>
+			<f>KabutoSageMode_Skill04_17</f>
+			<f>KabutoSageMode_Skill04_18</f>
+			<e type="setCommand">reInvincible</e>
+			<e type="setSound">Audio/KabutoSageMode/Kidoumaru.ogg</e>
+			<f>KabutoSageMode_Skill04_19</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>KabutoSageMode_Skill04_20</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>KabutoSageMode_Skill04_21</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>KabutoSageMode_Skill04_22</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>KabutoSageMode_Skill04_23</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>KabutoSageMode_Skill04_24</f>
+			<f>KabutoSageMode_Skill04_25</f>
+			<f>KabutoSageMode_Skill04_26</f>
+			<f>KabutoSageMode_Skill04_27</f>
+			<e type="setSound">Audio/KabutoSageMode/Kuchiyose.ogg</e>
+			<f>KabutoSageMode_Skill04_28</f>
+			<f>KabutoSageMode_Skill04_29</f>
+			<f>KabutoSageMode_Skill04_30</f>
+			<e type="setBullet">KabutoSageModeBullet_Snake</e>
+			<e type="setDelay">10</e>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setDelay">1.5</e>
+			<f>KabutoSageMode_Skill04_011</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">20</e>
+			<f>KabutoSageMode_Skill04_012</f>
+			<f>KabutoSageMode_Skill04_013</f>
+			<f>KabutoSageMode_Skill04_014</f>
+			<e type="setDelay">2</e>
+			<f>KabutoSageMode_Skill04_015</f>
+			<e type="setDelay">2</e>
+			<f>KabutoSageMode_Skill04_016</f>
+			<e type="setDelay">2</e>
+			<e type="setSound">Audio/KabutoSageMode/Kabuto_Skill4_1.ogg</e>
+			<f>KabutoSageMode_Skill04_017</f>
+			<e type="setDelay">2</e>
+			<f>KabutoSageMode_Skill04_018</f>
+			<f>KabutoSageMode_Skill04_019</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_020</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_022</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_024</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/KabutoSageMode/Effect4_1.ogg</e>
+			<f>KabutoSageMode_Skill04_019</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_020</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_022</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_024</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_019</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_020</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_022</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_024</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_025</f>
+			<f>KabutoSageMode_Skill04_019</f>
+			<e type="setCommand">reInvincible</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_020</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_022</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_024</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_019</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_020</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_022</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_024</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>KabutoSageMode_Skill04_018</f>
+			<e type="setDelay">2</e>
+			<f>KabutoSageMode_Skill04_017</f>
+			<e type="setDelay">2</e>
+			<f>KabutoSageMode_Skill04_016</f>
+			<e type="setDelay">2</e>
+			<f>KabutoSageMode_Skill04_015</f>
+			<e type="setDelay">20</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">445</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>KabutoSageMode_Skill05_01</f>
+			<f>KabutoSageMode_Skill05_02</f>
+			<f>KabutoSageMode_Skill05_03</f>
+			<f>KabutoSageMode_Skill05_04</f>
+			<f>KabutoSageMode_Skill05_05</f>
+			<f>KabutoSageMode_Skill05_06</f>
+			<e type="setSound">Audio/KabutoSageMode/Skill05_Kimimaro.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill05_07</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill05_08</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>KabutoSageMode_Skill05_09</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>KabutoSageMode_Skill05_09</f>
+			<f>KabutoSageMode_Skill05_09</f>
+			<f>KabutoSageMode_Skill05_10</f>
+			<f>KabutoSageMode_Skill05_11</f>
+			<f>KabutoSageMode_Skill05_12</f>
+			<f>KabutoSageMode_Skill05_13</f>
+			<f>KabutoSageMode_Skill05_14</f>
+			<e type="setSound">Audio/KabutoSageMode/Kuchiyose.ogg</e>
+			<f>KabutoSageMode_Skill05_15</f>
+			<f>KabutoSageMode_Skill05_16</f>
+			<e type="setSound">Audio/KabutoSageMode/Poof.ogg</e>
+			<f>KabutoSageMode_Skill05_17</f>
+			<f>KabutoSageMode_Skill05_18</f>
+			<f>KabutoSageMode_Skill05_19</f>
+			<f>KabutoSageMode_Skill05_20</f>
+			<f>KabutoSageMode_Skill05_21</f>
+			<f>KabutoSageMode_Skill05_22</f>
+			<f>KabutoSageMode_Skill05_23</f>
+			<f>KabutoSageMode_Skill05_24</f>
+			<f>KabutoSageMode_Skill05_25</f>
+			<f>KabutoSageMode_Skill05_26</f>
+			<f>KabutoSageMode_Skill05_27</f>
+			<e type="setAttackBox">Ct_hit</e>
+			<f>KabutoSageMode_Skill05_28</f>
+			<e type="setSound">Audio/KabutoSageMode/Skill05_Rocks.ogg</e>
+			<e type="setAttackBox">Ct_hit</e>
+			<f>KabutoSageMode_Skill05_29</f>
+			<e type="setAttackBox">Ct_hit</e>
+			<f>KabutoSageMode_Skill05_30</f>
+			<e type="setAttackBox">Ct_hit</e>
+			<f>KabutoSageMode_Skill05_31</f>
+			<e type="setAttackBox">Ct_hit</e>
+			<f>KabutoSageMode_Skill05_32</f>
+			<e type="setAttackBox">Ct_hit</e>
+			<f>KabutoSageMode_Skill05_33</f>
+			<f>KabutoSageMode_Skill05_34</f>
+			<f>KabutoSageMode_Skill05_35</f>
+			<f>KabutoSageMode_Skill05_36</f>
+			<f>KabutoSageMode_Skill05_37</f>
+			<e type="setDelay">10</e>
+			<e type="setOugis">10</e>
+			<f>KabutoSageMode_Skill01_03</f>
+			<e type="setSound">Audio/KabutoSageMode/Kabuto_Skill5.ogg</e>
+			<f>KabutoSageMode_Skill05_001</f>
+			<e type="setDelay">3.5</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>KabutoSageMode_Skill05_002</f>
+			<e type="setDelay">3.5</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>KabutoSageMode_Skill05_003</f>
+			<e type="setDelay">3.5</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>KabutoSageMode_Skill05_004</f>
+			<e type="setDelay">3.5</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>KabutoSageMode_Skill05_005</f>
+			<e type="setDelay">3.5</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>KabutoSageMode_Skill05_006</f>
+			<f>KabutoSageMode_Skill05_007</f>
+			<f>KabutoSageMode_Skill05_008</f>
+			<f>KabutoSageMode_Skill05_009</f>
+			<f>KabutoSageMode_Skill05_010</f>
+			<f>KabutoSageMode_Skill05_011</f>
+			<e type="setSound">Audio/KabutoSageMode/Effect4_1.ogg</e>
+			<f>KabutoSageMode_Skill05_012</f>
+			<e type="setDelay">-5</e>
+			<e type="setBullet">KabutoSageModeBone</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

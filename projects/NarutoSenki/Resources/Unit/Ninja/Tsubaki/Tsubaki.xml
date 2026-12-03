@@ -1,0 +1,710 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Tsubaki</p>
+			<p type="attackValue">5000</p>
+			<p type="attackRangeX">70</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Tsubaki_Idle_01</f>
+			<f>Tsubaki_Idle_02</f>
+			<f>Tsubaki_Idle_03</f>
+			<f>Tsubaki_Idle_02</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Tsubaki_Walk_01</f>
+			<f>Tsubaki_Walk_02</f>
+			<e type="setSound">Audio/Tsubaki/step3.ogg</e>
+			<f>Tsubaki_Walk_03</f>
+			<f>Tsubaki_Walk_04</f>
+			<f>Tsubaki_Walk_05</f>
+			<e type="setSound">Audio/Tsubaki/step3.ogg</e>
+			<f>Tsubaki_Walk_06</f>
+			<f>Tsubaki_Walk_01</f>
+			<f>Tsubaki_Walk_02</f>
+			<e type="setSound">Audio/Tsubaki/step3.ogg</e>
+			<f>Tsubaki_Walk_03</f>
+			<f>Tsubaki_Walk_04</f>
+			<f>Tsubaki_Walk_05</f>
+			<e type="setSound">Audio/Tsubaki/step3.ogg</e>
+			<f>Tsubaki_Walk_06</f>
+			<f>Tsubaki_Walk_01</f>
+			<f>Tsubaki_Walk_02</f>
+			<e type="setSound">Audio/Tsubaki/step3.ogg</e>
+			<f>Tsubaki_Walk_03</f>
+			<f>Tsubaki_Walk_04</f>
+			<f>Tsubaki_Walk_05</f>
+			<e type="setSound">Audio/Tsubaki/step3.ogg</e>
+			<f>Tsubaki_Walk_06</f>
+			<f>Tsubaki_Walk_01</f>
+			<f>Tsubaki_Walk_02</f>
+			<e type="setSound">Audio/Tsubaki/step3.ogg</e>
+			<f>Tsubaki_Walk_03</f>
+			<f>Tsubaki_Walk_04</f>
+			<f>Tsubaki_Walk_05</f>
+			<e type="setSound">Audio/Tsubaki/step3.ogg</e>
+			<f>Tsubaki_Walk_06</f>
+			<f>Tsubaki_Walk_01</f>
+			<f>Tsubaki_Walk_02</f>
+			<e type="setSound">Audio/Tsubaki/step3.ogg</e>
+			<f>Tsubaki_Walk_03</f>
+			<f>Tsubaki_Walk_04</f>
+			<f>Tsubaki_Walk_05</f>
+			<e type="setSound">Audio/Tsubaki/step3.ogg</e>
+			<f>Tsubaki_Walk_06</f>
+			<f>Tsubaki_Walk_01</f>
+			<f>Tsubaki_Walk_02</f>
+			<e type="setSound">Audio/Tsubaki/step3.ogg</e>
+			<f>Tsubaki_Walk_03</f>
+			<f>Tsubaki_Walk_04</f>
+			<f>Tsubaki_Walk_05</f>
+			<e type="setSound">Audio/Tsubaki/step3.ogg</e>
+			<f>Tsubaki_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Tsubaki_Hurt_01</f>
+			<f>Tsubaki_Hurt_02</f>
+			<e type="setSound">Audio/Tsubaki/knock.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Tsubaki_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Tsubaki_KnockDown_01</f>
+			<f>Tsubaki_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>Tsubaki_Wake_01</f>
+			<f>Tsubaki_Wake_01</f>
+			<f>Tsubaki_Wake_02</f>
+			<f>Tsubaki_Wake_02</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Tsubaki_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Tsubaki_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Tsubaki_Float_01</f>
+			<e type="setSound">Audio/Tsubaki/knock.ogg</e>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Tsubaki_KnockDown_01</f>
+			<f>Tsubaki_KnockDown_02</f>
+			<e type="setSound">Audio/Tsubaki/die.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Tsubaki_NAttack_01</f>
+			<f>Tsubaki_NAttack_02</f>
+			<f>Tsubaki_NAttack_03</f>
+			<e type="setSound">Audio/Tsubaki/Pedang2.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">5</e>
+			<f>Tsubaki_NAttack_04</f>
+			<f>Tsubaki_NAttack_05</f>
+			<f>Tsubaki_NAttack_06</f>
+			<e type="setSound">Audio/Tsubaki/swingBlade.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setDelay">5</e>
+			<f>Tsubaki_NAttack_07</f>
+			<e type="setSound">Audio/Effect/kong.ogg</e>
+			<f>Tsubaki_NAttack_08</f>
+			<e type="setSound">Audio/Effect/kong.ogg</e>
+			<f>Tsubaki_NAttack_07</f>
+			<e type="setSound">Audio/Effect/kong.ogg</e>
+			<f>Tsubaki_NAttack_08</f>
+			<e type="setSound">Audio/Effect/kong.ogg</e>
+			<e type="setMove">12</e>
+			<f>Tsubaki_NAttack_09</f>
+			<e type="setSound">Audio/Tsubaki/Gelembung4.ogg</e>
+			<e type="setSound">Audio/Tsubaki/natk.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_NAttack_10</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_NAttack_11</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_NAttack_12</f>
+			<e type="setSound">Audio/Tsubaki/open.ogg</e>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">10</p>
+			<p type="attackRangeX">60</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>Tsubaki_Action_01</f>
+			<e type="setDelay">10</e>
+			<f>Tsubaki_Action_02</f>
+			<e type="setSound">Audio/Tsubaki/closed.ogg</e>
+			<e type="setDelay">10</e>
+			<f>Tsubaki_Skill01_01</f>
+			<e type="setBullet">TsubakiWave</e>
+			<f>Tsubaki_Skill01_02</f>
+			<e type="setSound">Audio/Tsubaki/swing_blade.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Tsubaki/01.ogg</e>
+			<e type="setDelay">10</e>
+			<f>Tsubaki_NAttack_01</f>
+			<e type="setBullet">TsubakiWave</e>
+			<f>Tsubaki_NAttack_02</f>
+			<e type="setSound">Audio/Tsubaki/swingBlade.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Tsubaki_NAttack_03</f>
+			<f>Tsubaki_NAttack_07</f>
+			<e type="setSound">Audio/Effect/kong.ogg</e>
+			<e type="setBullet">TsubakiWave</e>
+			<f>Tsubaki_NAttack_08</f>
+			<f>Tsubaki_NAttack_07</f>
+			<e type="setSound">Audio/Effect/kong.ogg</e>
+			<f>Tsubaki_NAttack_08</f>
+			<e type="setMove">100</e>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Tsubaki_NAttack_09</f>
+			<e type="setSound">Audio/Tsubaki/Gelembung4.ogg</e>
+			<e type="setSound">Audio/Tsubaki/natk.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_NAttack_10</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_NAttack_11</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_NAttack_12</f>
+			<e type="setSound">Audio/Tsubaki/open.ogg</e>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">200</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>Tsubaki_Action_01</f>
+			<e type="setDelay">10</e>
+			<f>Tsubaki_Action_02</f>
+			<e type="setSound">Audio/Tsubaki/closed.ogg</e>
+			<e type="setDelay">10</e>
+      
+        <e type="setFlipped">10</e>     
+        <e type="setBullet">TsubakiWaverBlue</e>     
+        <e type="setFlipped">10</e>    
+      	<f>Tsubaki_Skill02_01</f>
+			<e type="setSound">Audio/Tsubaki/N2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Tsubaki/teriak.ogg</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill02_02</f>
+			<e type="setBullet">TsubakiWaverBlue</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill02_03</f>
+			<e type="setSound">Audio/Tsubaki/N2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+        <e type="setFlipped">10</e>     
+        <e type="setBullet">TsubakiWaverBlue</e>     
+        <e type="setFlipped">10</e>     
+        <f>Tsubaki_Skill02_04</f>
+			<e type="setSound">Audio/Tsubaki/N2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill02_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<e type="setBullet">TsubakiWaverBlue</e>
+			<f>Tsubaki_Skill02_06</f>
+			<e type="setSound">Audio/Tsubaki/N2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill02_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>     
+        <f>Tsubaki_Skill02_08</f>
+			<e type="setSound">Audio/Tsubaki/N2.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill01_02</f>
+			<e type="setDelay">3</e>
+			<e type="setBullet">TsubakiCrossSlash</e>
+			<e type="setChargeB">240</e>
+			<f>Tsubaki_Skill04_Cross_01</f>
+			<e type="setSound">Audio/Tsubaki/Blade_Damage.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setChargeB">240</e>
+			<f>Tsubaki_Skill04_Cross_02</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_03</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_04</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_05</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_06</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_07</f>
+			<e type="setDelay">-5</e>
+			<e type="setFlipped">0</e>
+			<e type="setBullet">TsubakiCrossSlash</e>
+			<e type="setChargeB">240</e>
+			<f>Tsubaki_Skill04_Cross_01</f>
+			<e type="setSound">Audio/Tsubaki/Blade_Damage.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setChargeB">240</e>
+			<f>Tsubaki_Skill04_Cross_02</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_03</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_04</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_05</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_06</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_07</f>
+			<e type="setDelay">-5</e>
+			<e type="setFlipped">0</e>
+			<e type="setBullet">TsubakiCrossSlash</e>
+			<e type="setChargeB">240</e>
+			<f>Tsubaki_Skill04_Cross_01</f>
+			<e type="setSound">Audio/Tsubaki/Blade_Damage.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setChargeB">240</e>
+			<f>Tsubaki_Skill04_Cross_02</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_03</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_04</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_05</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_06</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_07</f>
+			<e type="setDelay">-5</e>
+			<e type="setFlipped">0</e>
+			<e type="setBullet">TsubakiCrossSlash</e>
+			<e type="setChargeB">240</e>
+			<f>Tsubaki_Skill04_Cross_01</f>
+			<e type="setSound">Audio/Tsubaki/Blade_Damage.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setChargeB">240</e>
+			<f>Tsubaki_Skill04_Cross_02</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_03</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_04</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_05</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_06</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_07</f>
+			<e type="setDelay">-5</e>
+			<e type="setFlipped">0</e>
+			<e type="setJump">true</e>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Tsubaki_NAttack_01</f>
+			<f>Tsubaki_NAttack_02</f>
+			<f>Tsubaki_NAttack_03</f>
+			<e type="setSound">Audio/Tsubaki/Pedang2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setDelay">5</e>
+			<f>Tsubaki_Skill04_Cutter_01</f>
+			<e type="setSound">Audio/Tsubaki/bleed.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<e type="setMove">70</e>
+			<f>Tsubaki_Skill04_Cutter_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill04_Cutter_03</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill04_Cutter_04</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill04_Cutter_05</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill04_Cutter_06</f>
+			<e type="setDelay">3</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+        <e type="setCommand">setInvincible</e>
+			<f>Tsubaki_Action_02</f>
+			<e type="setBullet">TsubakiWaverBlue</e>
+			<e type="setSound">Audio/Tsubaki/closed.ogg</e>
+			<e type="setDelay">10</e>
+			<e type="setCharge">440</e>
+			<e type="setSound">Audio/Tsubaki/EfxJump2.ogg</e>
+			<f>Tsubaki_Skill03_01</f>
+			<e type="setSound">Audio/Effect/kuwu.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Tsubaki/blaze03.ogg</e>
+			<f>Tsubaki_Skill03_02</f>
+			<f>Tsubaki_Skill03_01</f>
+			<f>Tsubaki_Skill03_02</f>
+			<f>Tsubaki_Skill03_03</f>
+			<e type="setSound">Audio/Tsubaki/S4.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill03_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill03_05</f>
+			<e type="setSound">Audio/Effect/break_sound2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill03_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill03_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill03_08</f>
+			<e type="setDelay">3</e>
+          <e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">350</p>
+			<p type="attackRangeX">25</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+        <e type="setCommand">setInvincible</e>
+			<f>Tsubaki_Action_02</f>
+			<e type="setSound">Audio/Tsubaki/closed.ogg</e>
+			<e type="setDelay">10</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<e type="setBullet">TsubakiCrossSlash</e>
+			<e type="setMove">190</e>
+			<f>Tsubaki_Skill04_Cross_01</f>
+			<e type="setSound">Audio/Tsubaki/Blade_Damage.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setMove">50</e>
+			<f>Tsubaki_Skill04_Cross_02</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_03</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_04</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_05</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_06</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_07</f>
+			<e type="setDelay">-5</e>
+			<e type="setFlipped">0</e>
+			<e type="setBullet">TsubakiCrossSlash</e>
+			<e type="setMove">180</e>
+			<f>Tsubaki_Skill04_Cross_01</f>
+			<e type="setSound">Audio/Tsubaki/Blade_Damage.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setMove">50</e>
+			<f>Tsubaki_Skill04_Cross_02</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_03</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_04</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_05</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_06</f>
+			<e type="setDelay">-5</e>
+			<f>Tsubaki_Skill04_Cross_07</f>
+			<e type="setDelay">-5</e>
+			<e type="setFlipped">0</e>
+			<e type="setMove">180</e>
+			<f>Tsubaki_Skill04_Cutter_01</f>
+			<e type="setSound">Audio/Tsubaki/bleed.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<e type="setMove">70</e>
+			<f>Tsubaki_Skill04_Cutter_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill04_Cutter_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill04_Cutter_04</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill04_Cutter_05</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill04_Cutter_06</f>
+			<e type="setDelay">3</e>
+          <e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">384</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Tsubaki/tsbkChg.ogg</e>
+			<f>Tsubaki_ulti_chg_01</f>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setSound">Audio/Tsubaki/Hiten.ogg</e>
+			<e type="setDelay">3</e>
+			<e type="setCommand">setInvincible</e>
+			<f>Tsubaki_ulti_chg_02</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_chg_03</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_chg_04</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_chg_05</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_chg_06</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_chg_07</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_chg_08</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_chg_09</f>
+			<e type="setDelay">3</e>
+			<e type="setOugis">10</e>
+			<f>Tsubaki_ulti_chg_09</f>
+			<e type="setCharge">250</e>
+			<f>Tsubaki_ulti_sls_01</f>
+			<e type="setAttackBox">f2_hit</e>
+			<e type="setSound">Audio/Tsubaki/slsh.ogg</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_sls_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_sls_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_sls_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_sls_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_sls_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<e type="setMove">180</e>
+			<f>Tsubaki_Skill04_Cutter_01</f>
+			<e type="setSound">Audio/Tsubaki/bleed.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<e type="setMove">70</e>
+			<f>Tsubaki_Skill04_Cutter_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill04_Cutter_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill04_Cutter_04</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill04_Cutter_05</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill04_Cutter_06</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Action_02</f>
+			<e type="setBullet">TsubakiWaverBlue</e>
+			<e type="setSound">Audio/Tsubaki/closed.ogg</e>
+			<e type="setDelay">10</e>
+			<e type="setCharge">140</e>
+			<e type="setSound">Audio/Tsubaki/EfxJump2.ogg</e>
+			<f>Tsubaki_Skill03_01</f>
+			<e type="setSound">Audio/Effect/kuwu.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Tsubaki/blaze03.ogg</e>
+			<f>Tsubaki_Skill03_02</f>
+			<f>Tsubaki_Skill03_01</f>
+			<f>Tsubaki_Skill03_02</f>
+			<f>Tsubaki_Skill03_03</f>
+			<e type="setSound">Audio/Tsubaki/S4.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill03_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill03_05</f>
+			<e type="setSound">Audio/Effect/break_sound2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill03_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill03_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_Skill03_08</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_12</f>
+			<f>Tsubaki_ulti_tornado_11</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Tsubaki_ulti_tornado_01</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Tsubaki/winding.ogg</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Tsubaki/wind.ogg</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Tsubaki/winding.ogg</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Tsubaki/wind.ogg</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_10</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_11</f>
+			<e type="setDelay">3</e>
+			<f>Tsubaki_ulti_tornado_12</f>
+			<e type="setDelay">3</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+        </frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+ 
+        </frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+    
+        </frame>
+	</action>
+</unit>

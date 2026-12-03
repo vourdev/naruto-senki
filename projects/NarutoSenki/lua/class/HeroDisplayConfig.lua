@@ -172,6 +172,20 @@ HeroDisplayConfig.Entries = {
     RikudoSennin   = { kanji = '六道仙人',   name = 'RIKUDO SENNIN' },
     UzumakiAshina  = { kanji = '漩涡芦名',   name = 'UZUMAKI ASHINA' },
     UzumakiMito    = { kanji = '漩涡水户',   name = 'UZUMAKI MITO' },
+    Sarada         = { kanji = '宇智波佐良娜', name = 'UCHIHA SARADA' },
+    Kushina        = { kanji = '漩涡玖辛奈', name = 'UZUMAKI KUSHINA' },
+    Pakura         = { kanji = '叶仓',       name = 'PAKURA' },
+    Hanzo          = { kanji = '半藏',       name = 'HANZO' },
+    Haku           = { kanji = '白',         name = 'HAKU' },
+    KabutoSageMode = { kanji = '药师兜',     name = 'KABUTO SAGE MODE' },
+    -- V10 sprite pack batch
+    Deepa          = { kanji = '迪帕',       name = 'DEEPA' },
+    Inojin         = { kanji = '山中伊野仁', name = 'YAMANAKA INOJIN' },
+    Jura           = { kanji = '十罗',       name = 'JURA' },
+    Shibai         = { kanji = '大筒木芝居', name = 'OTSUTSUKI SHIBAI' },
+    Tsubaki        = { kanji = '铁椿',       name = 'KUROGANE TSUBAKI' },
+    Urashiki       = { kanji = '大筒木浦式', name = 'OTSUTSUKI URASHIKI' },
+    BorutoTBV      = { kanji = '漩涡博人',   name = 'UZUMAKI BORUTO' },
     Dummy          = { kanji = '木桩傀儡',   name = 'DUMMY' },
 }
 

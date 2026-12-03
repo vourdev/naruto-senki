@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Inojin</p>
+			<p type="attackValue">5000</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Inojin_Idle_001</f>
+			<f>Inojin_Idle_002</f>
+			<f>Inojin_Idle_003</f>
+			<f>Inojin_Idle_002</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Inojin_Walk_01</f>
+			<f>Inojin_Walk_02</f>
+			<e type="setSound">Audio/Inojin/Step.ogg</e>
+			<f>Inojin_Walk_03</f>
+			<f>Inojin_Walk_04</f>
+			<f>Inojin_Walk_05</f>
+			<e type="setSound">Audio/Inojin/Step.ogg</e>
+			<f>Inojin_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Inojin_Hurt_01</f>
+			<f>Inojin_Hurt_02</f>
+			<e type="setSound">Audio/Inojin/Hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Inojin_AirHurt_001</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Inojin_KnockDown_001</f>
+			<e type="setDelay">10</e>
+			<f>Inojin_KnockDown_002</f>
+			<e type="setDelay">50</e>
+			<f>Inojin_KnockDown_003</f>
+			<f>Inojin_KnockDown_003</f>
+			<f>Inojin_KnockDown_004</f>
+			<f>Inojin_KnockDown_004</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Inojin_Float_001</f>
+			<e type="setDelay">10</e>
+			<f>Inojin_Float_001</f>
+			<e type="setDelay">10</e>
+			<f>Inojin_Float_001</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Inojin_KnockDown_001</f>
+			<f>Inojin_KnockDown_002</f>
+			<e type="setSound">Audio/Inojin/Dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">60</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Inojin_NAttack_001</f>
+			<e type="setDelay">5</e>
+			<f>Inojin_NAttack_002</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Inojin/Pedang1.ogg</e>
+			<f>Inojin_NAttack_003</f>
+			<f>Inojin_NAttack_004</f>
+			<f>Inojin_NAttack_005</f>
+			<e type="setDelay">5</e>
+			<e type="setMove">8</e>
+			<f>Inojin_NAttack_006</f>
+			<e type="setSound">Audio/Inojin/N2.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<f>Inojin_NAttack_007</f>
+			<f>Inojin_NAttack_008</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">320</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>Inojin_NAttack_001</f>
+			<e type="setDelay">5</e>
+			<f>Inojin_NAttack_002</f>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setSound">Audio/Inojin/Pedang1.ogg</e>
+			<f>Inojin_NAttack_003</f>
+			<f>Inojin_NAttack_004</f>
+			<e type="setJump">true</e>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Inojin_NAttack_005</f>
+			<e type="setDelay">10</e>
+			<e type="setMove">8</e>
+			<f>Inojin_NAttack_006</f>
+			<e type="setSound">Audio/Inojin/N2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Inojin/rock_hit2.ogg</e>
+			<f>Inojin_NAttack_007</f>
+			<f>Inojin_NAttack_008</f>
+			<e type="setSound">Audio/Inojin/Nigasanayo.ogg</e>
+			<f>Inojin_Skill01_001</f>
+			<e type="setDelay">10</e>
+			<f>Inojin_Skill01_002</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setMon">InojinLittleBird02</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setMon">InojinLittleBird01</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setMon">InojinLittleBird03</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setMon">InojinLittleBird02</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setMon">InojinLittleBird01</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setMon">InojinLittleBird03</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setMon">InojinLittleBird02</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setMon">InojinLittleBird01</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setMon">InojinLittleBird03</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setMon">InojinLittleBird02</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setMon">InojinLittleBird01</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setMon">InojinLittleBird03</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setMon">InojinLittleBird02</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setMon">InojinLittleBird01</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setMon">InojinLittleBird03</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setMon">InojinLittleBird02</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setMon">InojinLittleBird01</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_003</f>
+			<e type="setMon">InojinLittleBird03</e>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_002</f>
+			<e type="setDelay">5</e>
+			<f>Inojin_Skill01_001</f>
+			<e type="setDelay">5</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Inojin/ninpo.ogg</e>
+			<f>Inojin_Skill02_001</f>
+			<f>Inojin_Skill02_002</f>
+			<f>Inojin_Skill02_003</f>
+			<f>Inojin_Skill02_004</f>
+			<e type="setSound">Audio/Inojin/cjugiga.ogg</e>
+			<f>Inojin_Skill02_005</f>
+			<e type="setSound">Audio/Inojin/TigerCjuGiga.ogg</e>
+			<e type="setMon">InojinWildnew</e>
+			<f>Inojin_Skill02_001</f>
+			<f>Inojin_Skill02_002</f>
+			<f>Inojin_Skill02_003</f>
+			<f>Inojin_Skill02_004</f>
+			<e type="setSound">Audio/Inojin/ninpo.ogg</e>
+			<f>Inojin_Skill02_005</f>
+			<e type="setSound">Audio/Inojin/TigerCjuGiga.ogg</e>
+			<e type="setMon">InojinWildnew</e>
+			<f>Inojin_Skill02_001</f>
+			<f>Inojin_Skill02_002</f>
+			<f>Inojin_Skill02_003</f>
+			<f>Inojin_Skill02_004</f>
+			<e type="setSound">Audio/Inojin/cjugiga.ogg</e>
+			<f>Inojin_Skill02_005</f>
+			<e type="setSound">Audio/Inojin/ninpo.ogg</e>
+			<e type="setMon">InojinWild</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">560</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<e type="setCharge">192</e>
+			<f>Inojin_Kicks_01</f>
+			<e type="setSound">Audio/Inojin/N1.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Inojin/rock_hit2.ogg</e>
+			<f>Inojin_Kicks_02</f>
+			<f>Inojin_Kicks_03</f>
+			<f>Inojin_Kicks_04</f>
+			<f>Inojin_Kicks_05</f>
+			<e type="setSound">Audio/Inojin/Nimata.ogg</e>
+			<f>Inojin_Skill03_001</f>
+			<e type="setChargeB">-60</e>
+			<f>Inojin_Skill03_002</f>
+			<e type="setSound">Audio/Inojin/EfxJump2.ogg</e>
+			<e type="setChargeB">-60</e>
+			<e type="setMon">InojinCPD</e>
+			<f>Inojin_Skill03_003</f>
+			<e type="setChargeB">-60</e>
+			<f>Inojin_Skill03_004</f>
+			<e type="setChargeB">-60</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">320</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Inojin_Skill04_001</f>
+			<e type="setSound">Audio/Inojin/InojinVo.ogg</e>
+			<f>Inojin_Skill04_002</f>
+			<f>Inojin_Skill04_003</f>
+			<f>Inojin_Skill04_004</f>
+			<f>Inojin_Shoebill_01</f>
+			<e type="setSound">Audio/Inojin/EfxJump2.ogg</e>
+			<f>Inojin_Shoebill_02</f>
+			<f>Inojin_ShoebillIdle_01</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Inojin_ShoebillIdle_02</f>
+			<f>Inojin_ShoebillIdle_03</f>
+			<e type="setSound">Audio/Inojin/Wus2.ogg</e>
+			<f>Inojin_ShoebillIdle_02</f>
+			<f>Inojin_ShoebillIdle_01</f>
+			<e type="setSound">Audio/Inojin/Wus.ogg</e>
+			<f>Inojin_ShoebilChg_01</f>
+			<f>Inojin_ShoebilChg_02</f>
+			<f>Inojin_ShoebilFly_01</f>
+			<f>Inojin_ShoebilFly_02</f>
+			<f>Inojin_ShoebilFly_03</f>
+			<f>Inojin_ShoebilFly_02</f>
+			<f>Inojin_ShoebilFly_01</f>
+			<e type="setSound">Audio/Inojin/Wus.ogg</e>
+			<f>Inojin_ShoebilChg_02</f>
+			<f>Inojin_ShoebilChg_01</f>
+			<e type="setCommand">setInvincible</e>
+			<e type="setChargeB">280</e>
+			<f>Inojin_ShoebillDashAtk_01</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">100</e>
+			<e type="setSound">Audio/Effect/damage_h.ogg</e>
+			<f>Inojin_ShoebillDashAtk_02</f>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setChargeB">100</e>
+			<e type="setSound">Audio/Effect/damage_h.ogg</e>
+			<f>Inojin_ShoebillDashAtk_03</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">100</e>
+			<e type="setSound">Audio/Effect/damage_h.ogg</e>
+			<f>Inojin_ShoebillDashAtk_04</f>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setChargeB">100</e>
+			<e type="setSound">Audio/Effect/damage_h.ogg</e>
+			<f>Inojin_ShoebillDashAtk_05</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">100</e>
+			<e type="setSound">Audio/Effect/damage_h.ogg</e>
+			<f>Inojin_ShoebillDashAtk_06</f>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setChargeB">100</e>
+			<e type="setSound">Audio/Effect/damage_h.ogg</e>
+			<f>Inojin_ShoebillDashAtk_07</f>
+			<e type="setAttackBox">f2_hit</e>
+			<e type="setSound">Audio/Effect/damage_h.ogg</e>
+			<f>Inojin_ShoebillDashAtk_02</f>
+			<e type="setSound">Audio/Effect/damage_h.ogg</e>
+			<f>Inojin_ShoebillDashAtk_01</f>
+			<e type="setJump">false</e>
+			<e type="setCommand">reInvincible</e>
+			<f>Inojin_Skill03_004</f>
+			<e type="setDelay">10</e>
+			<f>Inojin_Skill03_003</f>
+			<e type="setDelay">10</e>
+			<f>Inojin_Skill03_002</f>
+			<e type="setDelay">10</e>
+			<f>Inojin_Skill03_001</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">1600</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Inojin/ninpo.ogg</e>
+			<f>Inojin_Skill05_001</f>
+			<f>Inojin_Skill05_001</f>
+			<f>Inojin_Skill05_001</f>
+			<f>Inojin_Skill05_001</f>
+			<f>Inojin_Skill05_002</f>
+			<e type="setOugis">10</e>
+			<e type="setBullet">InojinShintenshin</e>
+			<f>Inojin_Skill05_003</f>
+			<e type="setDelay">200</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">idle</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Inojin/sntnsnSnd.ogg</e>
+			<f>Inojin_Skill05_004</f>
+			<e type="setDelay">10</e>
+			<f>Inojin_Skill05_004</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+           
+        </frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+           
+        </frame>
+	</action>
+</unit>

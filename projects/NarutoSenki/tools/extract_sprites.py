@@ -51,12 +51,13 @@ def parse_point_str(s: str):
 
 
 def load_plist_robust(plist_path: Path):
-    """plistlib gagal jika ada whitespace/BOM sebelum <?xml / <plist (kasus Pain, Nagato, dll.)."""
+    """plistlib gagal jika ada whitespace/BOM atau control bytes ilegal XML 1.0 (kasus Pain, Nagato, Jiraiya, dll.)."""
     raw = plist_path.read_bytes()
     try:
         return plistlib.loads(raw)
     except Exception:
-        return plistlib.loads(raw.lstrip(b"\xef\xbb\xbf \t\r\n"))
+        cleaned = re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b"", raw.lstrip(b"\xef\xbb\xbf \t\r\n"))
+        return plistlib.loads(cleaned)
 
 
 def _floats(s):

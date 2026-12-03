@@ -10,6 +10,9 @@ class Sasuke : public Hero
 		match_char_exp3(HeroEnum::Sasuke, setAIHandler(Sasuke::perform),
 						HeroEnum::ImmortalSasuke, setAIHandler(Sasuke::perform_SasukeImmortal),
 						HeroEnum::SasukeRinnegan, setAIHandler(Sasuke::perform_SasukeRinnegan));
+
+		if (name == HeroEnum::ImmortalSasuke && skill2Array && skill2Array->count() > 0)
+			setSkill2Action(createAnimation(skill2Array, 15, false, true));
 	}
 
 	void changeAction() override
@@ -485,8 +488,8 @@ protected:
 		resetDefenseValue(5000);
 		_isArmored = false;
 
-		_nAttackRangeX = 16;
-		_nAttackRangeY = 48;
+		_nAttackRangeX = 8;
+		_nAttackRangeY = 32;
 		_skillChangeBuffValue = 0;
 		removeActiveBuff("cBuff");
 	}
@@ -495,9 +498,9 @@ protected:
 	{
 		if (_skillChangeBuffValue == 17)
 		{
-			setIdleAction(createAnimation(skillSPC2Array, 5, true, false));
-			setWalkAction(createAnimation(skillSPC1Array, 10, true, false));
-			setNAttackAction(createAnimation(skillSPC3Array, 10, false, true));
+			setIdleAction(createAnimation(skillSPC1Array, 10, true, false));
+			setWalkAction(createAnimation(skillSPC2Array, 10, true, false));
+			setNAttackAction(createAnimation(skillSPC3Array, 12, false, true));
 			setWalkSpeed(160);
 			_originSpeed = 160;
 
@@ -520,6 +523,11 @@ protected:
 		if (_skillChangeBuffValue == 17)
 		{
 			cleanupImmortalSusanoo();
+			if (_state == State::IDLE)
+			{
+				_state = State::WALK;
+				idle();
+			}
 		}
 		CharacterBase::resumeAction(dt);
 	}

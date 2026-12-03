@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">JuraMark</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">700</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Jura_juraNol</f>
+			<e type="setDelay">30</e>
+			<e type="setCommand">setDead</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">2</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setSound">Audio/Jura/Hit.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">120</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">2</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setSound">Audio/Jura/Hit.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Jura_JuraMark_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">120</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

@@ -356,6 +356,11 @@ void LoadLayer::perloadCharIMG(const string &name)
 		// Kawaki -> KawakiAdult (setTransform at the end of skill05); form loads on demand
 		loadFormOnSelectOrDefer(HeroEnum::KawakiAdult);
 	}
+	else if (name == HeroEnum::Kabuto)
+	{
+		// Kabuto -> KabutoSageMode (setTransform at the end of skill05); form loads on demand
+		loadFormOnSelectOrDefer(HeroEnum::KabutoSageMode);
+	}
 	else if (name == HeroEnum::Momoshiki)
 	{
 		toggleCharSheets(HeroEnum::MomoshikiImmortal, false);
@@ -527,6 +532,13 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		toggleCharSheets(HeroEnum::KawakiAdult, true);
 		KTools::prepareFileOGG(HeroEnum::Kawaki, true);
 		KTools::prepareFileOGG(HeroEnum::KawakiAdult, true);
+	}
+	else if (name == HeroEnum::Kabuto || name == HeroEnum::KabutoSageMode)
+	{
+		toggleCharSheets(HeroEnum::Kabuto, true);
+		toggleCharSheets(HeroEnum::KabutoSageMode, true);
+		KTools::prepareFileOGG(HeroEnum::Kabuto, true);
+		KTools::prepareFileOGG(HeroEnum::KabutoSageMode, true);
 	}
 	else if (name == HeroEnum::Momoshiki || name == HeroEnum::MomoshikiImmortal)
 	{

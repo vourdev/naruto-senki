@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">BorutoTBVTodonPillar</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">TodonPillar</p>
+		</data>
+		<frame>
+			<f>BorutoTBV_Idle_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>BorutoTBV_Idle_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">600</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>BorutoTBV_Idle_01</f>
+			<e type="setDelay">5</e>
+			<f>BorutoTBV_Idle_02</f>
+			<e type="setDelay">5</e>
+			<f>BorutoTBV_Idle_03</f>
+			<e type="setDelay">5</e>
+			<e type="setSkillEffect">Hiraishin2</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

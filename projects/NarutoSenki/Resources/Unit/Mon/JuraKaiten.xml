@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">JuraKaiten</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Kaiten</p>
+		</data>
+		<frame>
+			<f>Jura_juuraCbk_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Jura_juuraCbk_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Jura_SuperBomMon_15</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">240</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">350</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Jura_juuraCbk_01</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_02</f>
+			<e type="setSound">Audio/Jura/firebreath0.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_10</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_12</f>
+			<e type="setSound">Audio/Jura/firebreath0.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_16</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_17</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_18</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_19</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_juuraCbk_20</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setCommand">reTransport</e>
+			<f>Jura_SuperBomMon_01</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_02</f>
+			<e type="setSound">Audio/Jura/BOOM.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_10</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_12</f>
+			<e type="setSound">Audio/Jura/explosion1.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jura_SuperBomMon_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

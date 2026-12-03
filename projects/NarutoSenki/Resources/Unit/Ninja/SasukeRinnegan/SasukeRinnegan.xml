@@ -9,62 +9,62 @@
 			<p type="cd">228</p>
 		</data>
 		<frame>
-			<f>SasukeRinnegan_GIdle_Idle_01</f>
-			<f>SasukeRinnegan_GIdle_Idle_02</f>
-			<f>SasukeRinnegan_GIdle_Idle_03</f>
-			<f>SasukeRinnegan_GIdle_Idle_04</f>
-			<f>SasukeRinnegan_GIdle_Idle_05</f>
-			<f>SasukeRinnegan_GIdle_Idle_06</f>
+			<f>SasukeRinnegan_GIdle_GIdle_Idle_01</f>
+			<f>SasukeRinnegan_GIdle_GIdle_Idle_02</f>
+			<f>SasukeRinnegan_GIdle_GIdle_Idle_03</f>
+			<f>SasukeRinnegan_GIdle_GIdle_Idle_04</f>
+			<f>SasukeRinnegan_GIdle_GIdle_Idle_05</f>
+			<f>SasukeRinnegan_GIdle_GIdle_Idle_06</f>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
-			<f>SasukeRinnegan_GWalk_Walk_01</f>
-			<f>SasukeRinnegan_GWalk_Walk_02</f>
-			<f>SasukeRinnegan_GWalk_Walk_03</f>
-			<f>SasukeRinnegan_GWalk_Walk_04</f>
-			<f>SasukeRinnegan_GWalk_Walk_05</f>
-			<f>SasukeRinnegan_GWalk_Walk_06</f>
+			<f>SasukeRinnegan_GWalk_GWalk_Walk_01</f>
+			<f>SasukeRinnegan_GWalk_GWalk_Walk_02</f>
+			<f>SasukeRinnegan_GWalk_GWalk_Walk_03</f>
+			<f>SasukeRinnegan_GWalk_GWalk_Walk_04</f>
+			<f>SasukeRinnegan_GWalk_GWalk_Walk_05</f>
+			<f>SasukeRinnegan_GWalk_GWalk_Walk_06</f>
 		</frame>
 	</action>
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
-			<f>SasukeRinnegan_GHurt_Hurt_01</f>
-			<f>SasukeRinnegan_GHurt_Hurt_02</f>
+			<f>SasukeRinnegan_GHurt_GHurt_Hurt_01</f>
+			<f>SasukeRinnegan_GHurt_GHurt_Hurt_02</f>
 			<e type="setSound">Audio/SasukeRinnegan/Hurt.ogg</e>
 		</frame>
 	</action>
 	<action name="AirHurt">
 		<frame>
-			<f>SasukeRinnegan_GAirHurt_AirHurt_01</f>
+			<f>SasukeRinnegan_GAirHurt_GAirHurt_AirHurt_01</f>
 		</frame>
 	</action>
 	<action name="KnockDown">
 		<frame>
-			<f>SasukeRinnegan_GKnockDown_KnockDown_01</f>
-			<f>SasukeRinnegan_GKnockDown_KnockDown_02</f>
+			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_01</f>
+			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_02</f>
 			<e type="setDelay">10</e>
-			<f>SasukeRinnegan_GKnockDown_KnockDown_03</f>
+			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_03</f>
 			<e type="setDelay">60</e>
-			<f>SasukeRinnegan_GKnockDown_KnockDown_04</f>
-			<f>SasukeRinnegan_GKnockDown_KnockDown_05</f>
+			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_04</f>
+			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_05</f>
 		</frame>
 	</action>
 	<action name="Float">
 		<frame>
-			<f>SasukeRinnegan_GFloat_Float_01</f>
+			<f>SasukeRinnegan_GFloat_GFloat_Float_01</f>
 			<e type="setDelay">10</e>
-			<f>SasukeRinnegan_GFloat_Float_02</f>
+			<f>SasukeRinnegan_GFloat_GFloat_Float_02</f>
 			<e type="setDelay">10</e>
-			<f>SasukeRinnegan_GFloat_Float_03</f>
+			<f>SasukeRinnegan_GFloat_GFloat_Float_03</f>
 		</frame>
 	</action>
 	<action name="Dead">
 		<frame>
-			<f>SasukeRinnegan_GKnockDown_KnockDown_01</f>
-			<f>SasukeRinnegan_GKnockDown_KnockDown_02</f>
-			<f>SasukeRinnegan_GKnockDown_KnockDown_03</f>
+			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_01</f>
+			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_02</f>
+			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_03</f>
 			<e type="setSound">Audio/SasukeRinnegan/Dead.ogg</e>
 		</frame>
 	</action>
@@ -77,50 +77,50 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>SasukeRinnegan_GnAttack_NAttack_01</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_01</f>
 			<e type="setSound">Audio/SasukeRinnegan/2Basic.ogg</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_02</f>
-			<f>SasukeRinnegan_GnAttack_NAttack_03</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_02</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_03</f>
 			<e type="setMove">8</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_04</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_04</f>
 			<e type="setSound">Audio/SasukeRinnegan/S1SLash.ogg</e>
 			<e type="setAttackBox">n_hit</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_05</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_05</f>
 			<e type="setAttackBox">n_hit</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_06</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_06</f>
 			<e type="setSound">Audio/SasukeRinnegan/3Basic.ogg</e>
 			<e type="setAttackBox">n_hit</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_07</f>
-			<f>SasukeRinnegan_GnAttack_NAttack_08</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_07</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_08</f>
 			<e type="setSound">Audio/SasukeRinnegan/Slash.ogg</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_09</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_09</f>
 			<e type="setSound">Audio/SasukeRinnegan/spear.ogg</e>
 			<e type="setMove">12</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_10</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_10</f>
 			<e type="setAttackBox">f_hit</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_11</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_11</f>
 			<e type="setAttackBox">n_hit</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_12</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_12</f>
 			<e type="setSound">Audio/SasukeRinnegan/ChidoriKatana.ogg</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_13</f>
-			<f>SasukeRinnegan_GnAttack_NAttack_14</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_13</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_14</f>
 			<e type="setSound">Audio/SasukeRinnegan/Dash.ogg</e>
 			<e type="setMove">20</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_15</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_15</f>
 			<e type="setMove">16</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_16</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_16</f>
 			<e type="setSound">Audio/SasukeRinnegan/chidori.ogg</e>
 			<e type="setMove">12</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_17</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_17</f>
 			<e type="setAttackBox">n_hit</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_18</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_18</f>
 			<e type="setSound">Audio/SasukeRinnegan/sring.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_19</f>
-			<f>SasukeRinnegan_GnAttack_NAttack_20</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_19</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_20</f>
 			<e type="setSound">Audio/SasukeRinnegan/L1.ogg</e>
-			<f>SasukeRinnegan_GnAttack_NAttack_21</f>
-			<f>SasukeRinnegan_GnAttack_NAttack_22</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_21</f>
+			<f>SasukeRinnegan_GnAttack_GnAttack_NAttack_22</f>
 			<e type="setSound">Audio/SasukeRinnegan/L6.ogg</e>
 		</frame>
 	</action>
@@ -135,15 +135,15 @@
 		<frame>
 			<e type="setCommand">setInvincible</e>
 			<e type="setSound">Audio/SasukeRinnegan/srg.mp3</e>
-			<f>SasukeRinnegan_G01_G01_Skill03_001</f>
+			<f>SasukeRinnegan_G01_G01_G01_Skill03_001</f>
 			<e type="setSkillEffect">rinnegan</e>
-			<f>SasukeRinnegan_G01_G01_Skill03_002</f>
+			<f>SasukeRinnegan_G01_G01_G01_Skill03_002</f>
 			<e type="setSound">Audio/SasukeRinnegan/EffectPiuw.mp3</e>
-			<f>SasukeRinnegan_G01_G01_Skill03_003</f>
+			<f>SasukeRinnegan_G01_G01_G01_Skill03_003</f>
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setSwap</e>
 			<e type="setBuff">17</e>
-			<f>SasukeRinnegan_G01_G01_Skill03_004</f>
+			<f>SasukeRinnegan_G01_G01_G01_Skill03_004</f>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
@@ -156,39 +156,39 @@
 			<p type="cd">15</p>
 		</data>
 		<frame>
-			<f>SasukeRinnegan_Skill01_01</f>
-			<f>SasukeRinnegan_Skill01_02</f>
+			<f>SasukeRinnegan_G02_Skill01_01</f>
+			<f>SasukeRinnegan_G02_Skill01_02</f>
 			<e type="setSound">Audio/SasukeRinnegan/Skill01_01_ChidoriCharge.ogg</e>
-			<f>SasukeRinnegan_Skill01_03</f>
-			<f>SasukeRinnegan_Skill01_04</f>
-			<f>SasukeRinnegan_Skill01_05</f>
-			<f>SasukeRinnegan_Skill01_06</f>
-			<f>SasukeRinnegan_Skill01_07</f>
-			<f>SasukeRinnegan_Skill01_08</f>
-			<f>SasukeRinnegan_Skill01_09</f>
+			<f>SasukeRinnegan_G02_Skill01_03</f>
+			<f>SasukeRinnegan_G02_Skill01_04</f>
+			<f>SasukeRinnegan_G02_Skill01_05</f>
+			<f>SasukeRinnegan_G02_Skill01_06</f>
+			<f>SasukeRinnegan_G02_Skill01_07</f>
+			<f>SasukeRinnegan_G02_Skill01_08</f>
+			<f>SasukeRinnegan_G02_Skill01_09</f>
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setTransport</e>
 			<e type="setSound">Audio/SasukeRinnegan/Skill01_03_SHARINGANaura.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_Skill01_10</f>
+			<f>SasukeRinnegan_G02_Skill01_10</f>
 			<e type="setSound">Audio/SasukeRinnegan/Skill01_02_Chidorii.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_Skill01_11</f>
+			<f>SasukeRinnegan_G02_Skill01_11</f>
 			<e type="setSound">Audio/SasukeRinnegan/Skill01_04_Shh.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_Skill01_12</f>
+			<f>SasukeRinnegan_G02_Skill01_12</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_Skill01_13</f>
+			<f>SasukeRinnegan_G02_Skill01_13</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_Skill01_14</f>
+			<f>SasukeRinnegan_G02_Skill01_14</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>SasukeRinnegan_Skill01_15</f>
+			<f>SasukeRinnegan_G02_Skill01_15</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>SasukeRinnegan_Skill01_16</f>
-			<f>SasukeRinnegan_Skill01_17</f>
-			<f>SasukeRinnegan_Skill01_18</f>
-			<f>SasukeRinnegan_Skill01_19</f>
-			<f>SasukeRinnegan_Skill01_20</f>
+			<f>SasukeRinnegan_G02_Skill01_16</f>
+			<f>SasukeRinnegan_G02_Skill01_17</f>
+			<f>SasukeRinnegan_G02_Skill01_18</f>
+			<f>SasukeRinnegan_G02_Skill01_19</f>
+			<f>SasukeRinnegan_G02_Skill01_20</f>
 		</frame>
 	</action>
 	<action name="skill03">
@@ -202,32 +202,32 @@
 		<frame>
 			<e type="setCommand">setInvincible</e>
 			<e type="setSound">Audio/SasukeRinnegan/Sasuke_Susano.ogg</e>
-			<f>SasukeRinnegan_G03_Skill03_01</f>
-			<f>SasukeRinnegan_G03_Skill03_02</f>
-			<f>SasukeRinnegan_G03_Skill03_03</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_01</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_02</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_03</f>
 			<e type="setSound">Audio/SasukeRinnegan/Susano_o.ogg</e>
-			<f>SasukeRinnegan_G03_Skill03_04</f>
-			<f>SasukeRinnegan_G03_Skill03_05</f>
-			<f>SasukeRinnegan_G03_Skill03_06</f>
-			<f>SasukeRinnegan_G03_Skill03_07</f>
-			<f>SasukeRinnegan_G03_Skill03_08</f>
-			<f>SasukeRinnegan_G03_Skill03_09</f>
-			<f>SasukeRinnegan_G03_Skill03_10</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_04</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_05</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_06</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_07</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_08</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_09</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_10</f>
 			<e type="setSound">Audio/SasukeRinnegan/damage_o.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setAttackBox">ab_hit</e>
-			<f>SasukeRinnegan_G03_Skill03_11</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_11</f>
 			<e type="setSound">Audio/SasukeRinnegan/damage_o2.ogg</e>
 			<e type="setAttackBox">o_hit</e>
-			<f>SasukeRinnegan_G03_Skill03_12</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_12</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_G03_Skill03_13</f>
-			<f>SasukeRinnegan_G03_Skill03_14</f>
-			<f>SasukeRinnegan_G03_Skill03_15</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_13</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_14</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_15</f>
 			<e type="setSound">Audio/SasukeRinnegan/Susano_o_Transform.ogg</e>
-			<f>SasukeRinnegan_G03_Skill03_16</f>
-			<f>SasukeRinnegan_G03_Skill03_17</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_16</f>
+			<f>SasukeRinnegan_G03_G03_Skill03_17</f>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
@@ -242,130 +242,117 @@
 		<frame>
 			<e type="setCommand">setInvincible</e>
 			<e type="setSound">Audio/SasukeRinnegan/cibaku.ogg</e>
-			<f>SasukeRinnegan_G04_Skill04_01</f>
-			<f>SasukeRinnegan_G04_Skill04_02</f>
-			<f>SasukeRinnegan_G04_Skill04_03</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_01</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_02</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_03</f>
 			<e type="setSound">Audio/SasukeRinnegan/Chibaku.ogg</e>
-			<f>SasukeRinnegan_G04_Skill04_04</f>
-			<f>SasukeRinnegan_G04_Skill04_05</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_04</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_05</f>
 			<e type="setSound">Audio/SasukeRinnegan/Batu_murag.ogg</e>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setAttackBox">ac_hit</e>
-			<f>SasukeRinnegan_G04_Skill04_06</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_06</f>
 			<e type="setAttackBox">f_hit</e>
-			<f>SasukeRinnegan_G04_Skill04_07</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_07</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setAttackBox">ac_hit</e>
-			<f>SasukeRinnegan_G04_Skill04_08</f>
-			<f>SasukeRinnegan_G04_Skill04_09</f>
-			<f>SasukeRinnegan_G04_Skill04_10</f>
-			<f>SasukeRinnegan_G04_Skill04_11</f>
-			<f>SasukeRinnegan_G04_Skill04_12</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_08</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_09</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_10</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_11</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_12</f>
 			<e type="setSound">Audio/SasukeRinnegan/BugPillar2.ogg</e>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setAttackBox">ab_hit</e>
-			<f>SasukeRinnegan_G04_Skill04_13</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_13</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>SasukeRinnegan_G04_Skill04_14</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_14</f>
 			<e type="setAttackBox">ab_hit</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_G04_Skill04_15</f>
-			<f>SasukeRinnegan_G04_Skill04_16</f>
-			<f>SasukeRinnegan_G04_Skill04_17</f>
-			<f>SasukeRinnegan_G04_Skill04_18</f>
-			<f>SasukeRinnegan_G04_Skill04_19</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_15</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_16</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_17</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_18</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_19</f>
 			<e type="setSound">Audio/SasukeRinnegan/Skill4.ogg</e>
 			<e type="setAttackBox">f_hit</e>
-			<f>SasukeRinnegan_G04_Skill04_20</f>
-			<f>SasukeRinnegan_G04_Skill04_21</f>
-			<f>SasukeRinnegan_G04_Skill04_22</f>
-			<f>SasukeRinnegan_G04_Skill04_23</f>
-			<f>SasukeRinnegan_G04_Skill04_24</f>
-			<f>SasukeRinnegan_G04_Skill04_25</f>
-			<f>SasukeRinnegan_G04_Skill04_26</f>
-			<f>SasukeRinnegan_G04_Skill04_27</f>
-			<f>SasukeRinnegan_G04_Skill04_28</f>
-			<f>SasukeRinnegan_G04_Skill04_29</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_20</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_21</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_22</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_23</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_24</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_25</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_26</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_27</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_28</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_29</f>
 			<e type="setSound">Audio/SasukeRinnegan/batu.ogg</e>
 			<e type="setAttackBox">a_hit</e>
-			<f>SasukeRinnegan_G04_Skill04_30</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_30</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>SasukeRinnegan_G04_Skill04_31</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_31</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setSound">Audio/SasukeRinnegan/batu.ogg</e>
-			<f>SasukeRinnegan_G04_Skill04_32</f>
-			<f>SasukeRinnegan_G04_Skill04_33</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_32</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_33</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_G04_Skill04_34</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_34</f>
 			<e type="setAttackBox">ab_hit</e>
-			<f>SasukeRinnegan_G04_Skill04_35</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_35</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>SasukeRinnegan_G04_Skill04_36</f>
-			<f>SasukeRinnegan_G04_Skill04_37</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_36</f>
+			<f>SasukeRinnegan_G04_G04_Skill04_37</f>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 	<action name="skill05">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">660</p>
-			<p type="attackRangeX">46</p>
-			<p type="attackRangeY">38</p>
+			<p type="attackValue">910</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">40</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/SasukeRinnegan/Sasuke_Susano.ogg</e>
-			<f>SasukeRinnegan_G05_Skill05_01</f>
 			<e type="setCommand">setInvincible</e>
-			<f>SasukeRinnegan_G05_Skill05_02</f>
+			<e type="setSound">Audio/SasukeRinnegan/sasuje_0_95.ogg</e>
+			<e type="setSound">Audio/SasukeRinnegan/nnj_5_32.ogg</e>
+			<f>SasukeRinnegan_Skill05_01</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>SasukeRinnegan_Skill05_02</f>
+			<f>SasukeRinnegan_Skill05_03</f>
+			<f>SasukeRinnegan_Skill05_04</f>
+			<f>SasukeRinnegan_Skill05_05</f>
+			<f>SasukeRinnegan_Skill05_06</f>
+			<f>SasukeRinnegan_Skill05_07</f>
+			<f>SasukeRinnegan_Skill05_08</f>
+			<f>SasukeRinnegan_Skill05_09</f>
+			<f>SasukeRinnegan_Skill05_010</f>
 			<e type="setOugis">10</e>
-			<e type="setSound">Audio/SasukeRinnegan/UuOooAAAA.ogg</e>
-			<f>SasukeRinnegan_G05_Skill05_03</f>
-			<f>SasukeRinnegan_G05_Skill05_04</f>
-			<e type="setSound">Audio/SasukeRinnegan/RaitonEfx.ogg</e>
-			<f>SasukeRinnegan_G05_Skill05_05</f>
-			<f>SasukeRinnegan_G05_Skill05_06</f>
-			<f>SasukeRinnegan_G05_Skill05_07</f>
-			<f>SasukeRinnegan_G05_Skill05_08</f>
-			<e type="setSound">Audio/SasukeRinnegan/raitonsfx.ogg</e>
-			<f>SasukeRinnegan_G05_Skill05_09</f>
-			<f>SasukeRinnegan_G05_Skill05_10</f>
-			<f>SasukeRinnegan_G05_Skill05_11</f>
-			<f>SasukeRinnegan_G05_Skill05_12</f>
-			<e type="setSound">Audio/SasukeRinnegan/raitonsfx1.ogg</e>
-			<f>SasukeRinnegan_G05_Skill05_13</f>
-			<f>SasukeRinnegan_G05_Skill05_14</f>
-			<f>SasukeRinnegan_G05_Skill05_15</f>
-			<f>SasukeRinnegan_G05_Skill05_16</f>
-			<f>SasukeRinnegan_G05_Skill05_17</f>
-			<e type="setSound">Audio/SasukeRinnegan/bcs_skill5.ogg</e>
-			<f>SasukeRinnegan_G05_Skill05_18</f>
-			<f>SasukeRinnegan_G05_Skill05_19</f>
-			<e type="setAttackBox">o_hit</e>
-			<e type="setAttackBox">ac_hit</e>
-			<f>SasukeRinnegan_G05_Skill05_20</f>
-			<e type="setAttackBox">o2_hit</e>
+			<f>SasukeRinnegan_Skill05_011</f>
+			<f>SasukeRinnegan_Skill05_012</f>
+			<e type="setSound">Audio/SasukeRinnegan/nnj_1_20.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>SasukeRinnegan_Skill05_013</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_G05_Skill05_21</f>
-			<e type="setSound">Audio/SasukeRinnegan/Susannoex1.ogg</e>
-			<e type="setAttackBox">o_hit</e>
+			<f>SasukeRinnegan_Skill05_014</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_G05_Skill05_22</f>
-			<e type="setAttackBox">o2_hit</e>
+			<f>SasukeRinnegan_Skill05_015</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_G05_Skill05_23</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>SasukeRinnegan_G05_Skill05_24</f>
-			<e type="setSound">Audio/SasukeRinnegan/Susano_o_Transform.ogg</e>
-			<e type="setAttackBox">a_hit</e>
+			<f>SasukeRinnegan_Skill05_016</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_G05_Skill05_25</f>
-			<e type="setAttackBox">n_hit</e>
-			<e type="setAttackBox">ac_hit</e>
-			<f>SasukeRinnegan_G05_Skill05_26</f>
-			<e type="setSound">Audio/SasukeRinnegan/bcs_skill05.ogg</e>
-			<f>SasukeRinnegan_G05_Skill05_27</f>
+			<f>SasukeRinnegan_Skill05_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>SasukeRinnegan_Skill05_018</f>
+			<f>SasukeRinnegan_Skill05_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>SasukeRinnegan_Skill05_020</f>
+			<f>SasukeRinnegan_Skill05_021</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>SasukeRinnegan_Skill05_022</f>
+			<f>SasukeRinnegan_Skill05_023</f>
+			<e type="setMon">SasukeRinneganSakuraBom</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
@@ -384,7 +371,7 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>SasukeRinnegan_GIdle_Idle_01</f>
+			<f>SasukeRinnegan_GIdle_GIdle_Idle_01</f>
 		</frame>
 	</action>
 	<action name="skill09">
@@ -396,7 +383,7 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>SasukeRinnegan_GIdle_Idle_01</f>
+			<f>SasukeRinnegan_GIdle_GIdle_Idle_01</f>
 		</frame>
 	</action>
 	<action name="skill10">
@@ -408,7 +395,7 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>SasukeRinnegan_GIdle_Idle_01</f>
+			<f>SasukeRinnegan_GIdle_GIdle_Idle_01</f>
 		</frame>
 	</action>
 	<action name="skill11">
@@ -420,7 +407,7 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>SasukeRinnegan_GIdle_Idle_01</f>
+			<f>SasukeRinnegan_GIdle_GIdle_Idle_01</f>
 		</frame>
 	</action>
 	<action name="skill12">
@@ -432,45 +419,45 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>SasukeRinnegan_G12_Enton_01</f>
+			<f>SasukeRinnegan_G12_G12_Enton_01</f>
 			<e type="setSound">Audio/SasukeRinnegan/2Basic.ogg</e>
-			<f>SasukeRinnegan_G12_Enton_02</f>
-			<f>SasukeRinnegan_G12_Enton_03</f>
-			<f>SasukeRinnegan_G12_Enton_04</f>
+			<f>SasukeRinnegan_G12_G12_Enton_02</f>
+			<f>SasukeRinnegan_G12_G12_Enton_03</f>
+			<f>SasukeRinnegan_G12_G12_Enton_04</f>
 			<e type="setSound">Audio/SasukeRinnegan/Enton.ogg</e>
 			<e type="setAttackBox">n_hit</e>
-			<f>SasukeRinnegan_G12_Enton_05</f>
+			<f>SasukeRinnegan_G12_G12_Enton_05</f>
 			<e type="setAttackBox">n_hit</e>
-			<f>SasukeRinnegan_G12_Enton_06</f>
+			<f>SasukeRinnegan_G12_G12_Enton_06</f>
 			<e type="setAttackBox">n_hit</e>
-			<f>SasukeRinnegan_G12_Enton_07</f>
-			<f>SasukeRinnegan_G12_Enton_08</f>
+			<f>SasukeRinnegan_G12_G12_Enton_07</f>
+			<f>SasukeRinnegan_G12_G12_Enton_08</f>
 			<e type="setSound">Audio/SasukeRinnegan/3Basic.ogg</e>
-			<f>SasukeRinnegan_G12_Enton_09</f>
-			<f>SasukeRinnegan_G12_Enton_10</f>
-			<f>SasukeRinnegan_G12_Enton_11</f>
+			<f>SasukeRinnegan_G12_G12_Enton_09</f>
+			<f>SasukeRinnegan_G12_G12_Enton_10</f>
+			<f>SasukeRinnegan_G12_G12_Enton_11</f>
 			<e type="setSound">Audio/SasukeRinnegan/Enton.ogg</e>
 			<e type="setAttackBox">bl_hit</e>
-			<f>SasukeRinnegan_G12_Enton_12</f>
+			<f>SasukeRinnegan_G12_G12_Enton_12</f>
 			<e type="setAttackBox">bl_hit</e>
-			<f>SasukeRinnegan_G12_Enton_13</f>
+			<f>SasukeRinnegan_G12_G12_Enton_13</f>
 			<e type="setAttackBox">bl_hit</e>
-			<f>SasukeRinnegan_G12_Enton_14</f>
-			<f>SasukeRinnegan_G12_Enton_15</f>
-			<f>SasukeRinnegan_G12_Enton_16</f>
+			<f>SasukeRinnegan_G12_G12_Enton_14</f>
+			<f>SasukeRinnegan_G12_G12_Enton_15</f>
+			<f>SasukeRinnegan_G12_G12_Enton_16</f>
 			<e type="setSound">Audio/SasukeRinnegan/Slash.ogg</e>
-			<f>SasukeRinnegan_G12_Enton_17</f>
+			<f>SasukeRinnegan_G12_G12_Enton_17</f>
 			<e type="setAttackBox">f_hit</e>
-			<f>SasukeRinnegan_G12_Enton_18</f>
+			<f>SasukeRinnegan_G12_G12_Enton_18</f>
 			<e type="setSound">Audio/SasukeRinnegan/L6.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
-			<f>SasukeRinnegan_G12_Enton_19</f>
+			<f>SasukeRinnegan_G12_G12_Enton_19</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>SasukeRinnegan_G12_Enton_20</f>
-			<f>SasukeRinnegan_G12_Enton_21</f>
-			<f>SasukeRinnegan_G12_Enton_22</f>
-			<f>SasukeRinnegan_G12_Enton_23</f>
-			<f>SasukeRinnegan_G12_Enton_24</f>
+			<f>SasukeRinnegan_G12_G12_Enton_20</f>
+			<f>SasukeRinnegan_G12_G12_Enton_21</f>
+			<f>SasukeRinnegan_G12_G12_Enton_22</f>
+			<f>SasukeRinnegan_G12_G12_Enton_23</f>
+			<f>SasukeRinnegan_G12_G12_Enton_24</f>
 		</frame>
 	</action>
 </unit>

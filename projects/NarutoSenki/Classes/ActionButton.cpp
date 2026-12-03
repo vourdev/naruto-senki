@@ -269,6 +269,10 @@ bool ActionButton::isCanClick()
 					{
 						return true;
 					}
+					else if (_gearType == GearType::Gear12 && _delegate->getSkillFinish())
+					{
+						return true;
+					}
 				}
 			}
 			// ougis click solution
@@ -412,6 +416,103 @@ void ActionButton::clearGearType()
 		gearSign->removeFromParentAndCleanup(true);
 		gearSign = nullptr;
 	}
+}
+
+void ActionButton::syncActiveGearBadge(GearType type)
+{
+	constexpr int kActiveBadgeTag = 712;
+	removeChildByTag(kActiveBadgeTag, true);
+
+	if (type != GearType::Gear12)
+		return;
+
+	auto badge = Node::create();
+	badge->setTag(kActiveBadgeTag);
+	const CCSize btnSz = getContentSize();
+	badge->setPosition(Vec2(btnSz.width * 0.5f, btnSz.height * 0.5f));
+
+	// Match the NSWOS dark circular center behind the double black ring on item2..4
+	const float radius = MIN(btnSz.width, btnSz.height) * 0.36f;
+	auto bg = CCDrawNode::create();
+	bg->drawDot(Vec2(0.0f, 0.0f), radius, ccc4f(0.16f, 0.17f, 0.20f, 1.0f));
+	badge->addChild(bg, 0);
+
+	const string smallPath = format("UI/NSWOS/hud/smallgear_{:02d}.png", static_cast<int>(type));
+	Sprite *icon = FileUtils::sharedFileUtils()->isFileExist(smallPath)
+		? Sprite::create(smallPath.c_str())
+		: Sprite::createWithSpriteFrameName(format("gear_{:02d}.png", static_cast<int>(type)).c_str());
+	if (icon)
+	{
+		const CCSize iconSz = icon->getContentSize();
+		if (iconSz.width > 0.0f && iconSz.height > 0.0f)
+			icon->setScale(MIN((radius * 1.65f) / iconSz.width, (radius * 1.65f) / iconSz.height));
+		badge->addChild(icon, 1);
+	}
+	addChild(badge, 5);
+}
+
+void ActionButton::reduceCooldown(int reduceMs)
+{
+	if (reduceMs <= 0 || getTimeCount() == 0)
+		return;
+
+	auto syncPlayerReady = [this](float remSec) {
+		auto *gl = getGameLayer();
+		auto *player = gl ? gl->currentPlayer : nullptr;
+		if (!player)
+			return;
+		if (_abType == SKILL1)
+		{
+			player->unschedule(schedule_selector(CharacterBase::enableSkill1));
+			if (remSec <= 0.0f)
+				player->_isCanSkill1 = true;
+			else
+				player->scheduleOnce(schedule_selector(CharacterBase::enableSkill1), remSec);
+		}
+		else if (_abType == SKILL2)
+		{
+			player->unschedule(schedule_selector(CharacterBase::enableSkill2));
+			if (remSec <= 0.0f)
+				player->_isCanSkill2 = true;
+			else
+				player->scheduleOnce(schedule_selector(CharacterBase::enableSkill2), remSec);
+		}
+		else if (_abType == SKILL3)
+		{
+			player->unschedule(schedule_selector(CharacterBase::enableSkill3));
+			if (remSec <= 0.0f)
+				player->_isCanSkill3 = true;
+			else
+				player->scheduleOnce(schedule_selector(CharacterBase::enableSkill3), remSec);
+		}
+	};
+
+	const int remMs = static_cast<int>(getTimeCount()) - reduceMs;
+	if (remMs <= 1000)
+	{
+		reset();
+		if (_isDoubleSkill)
+			clearClick();
+		syncPlayerReady(0.0f);
+		return;
+	}
+
+	setTimeCount(remMs);
+	if (cdLabel)
+		cdLabel->setString(to_cstr(remMs / 1000));
+
+	if (markSprite && getCD() > 0)
+	{
+		markSprite->stopAllActions();
+		const float pct = clampf((static_cast<float>(remMs) / static_cast<float>(getCD())) * 100.0f, 0.0f, 99.999f);
+		auto from = ProgressTo::create(0, pct);
+		auto toZero = ProgressTo::create(remMs / 1000.0f, 0);
+		if (_isDoubleSkill)
+			markSprite->runAction(newSequence(from, toZero, CallFunc::create(std::bind(&ActionButton::clearClick, this))));
+		else
+			markSprite->runAction(newSequence(from, toZero));
+	}
+	syncPlayerReady(remMs / 1000.0f);
 }
 
 void ActionButton::updateCDLabel(float dt)

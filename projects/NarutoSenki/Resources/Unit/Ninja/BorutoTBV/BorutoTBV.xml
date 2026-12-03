@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">BorutoTBV</p>
+			<p type="attackValue">5000</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">70</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>BorutoTBV_Idle_01</f>
+			<f>BorutoTBV_Idle_02</f>
+			<f>BorutoTBV_Idle_03</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>BorutoTBV_Walk_01</f>
+			<e type="setMove">2</e>
+			<f>BorutoTBV_Walk_02</f>
+			<e type="setSound">Audio/BorutoTBV/Step.ogg</e>
+			<e type="setMove">2</e>
+			<f>BorutoTBV_Walk_03</f>
+			<e type="setMove">2</e>
+			<f>BorutoTBV_Walk_04</f>
+			<e type="setMove">2</e>
+			<f>BorutoTBV_Walk_05</f>
+			<e type="setSound">Audio/BorutoTBV/Step.ogg</e>
+			<e type="setMove">2</e>
+			<f>BorutoTBV_Walk_06</f>
+			<e type="setMove">2</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>BorutoTBV_Hurt_01</f>
+			<f>BorutoTBV_Hurt_02</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>BorutoTBV_AirHurt_001</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>BorutoTBV_Knock_01</f>
+			<e type="setDelay">10</e>
+			<f>BorutoTBV_Dead_01</f>
+			<e type="setDelay">40</e>
+			<f>BorutoTBV_Wake_01</f>
+			<e type="setDelay">20</e>
+			<f>BorutoTBV_Wake_01</f>
+			<e type="setDelay">20</e>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>BorutoTBV_Float_01</f>
+			<e type="setFont">dbtx</e>
+			<e type="setDelay">10</e>
+			<f>BorutoTBV_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>BorutoTBV_Float_01</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>BorutoTBV_Knock_01</f>
+			<f>BorutoTBV_Dead_01</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>BorutoTBV_NAttack_001</f>
+			<e type="setSound">Audio/BorutoTBV/close.ogg</e>
+			<e type="setDelay">10</e>
+			<f>BorutoTBV_NAttack_002</f>
+			<e type="setSound">Audio/BorutoTBV/Pedang1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>BorutoTBV_NAttack_003</f>
+			<f>BorutoTBV_NAttack_004</f>
+			<f>BorutoTBV_NAttack_005</f>
+			<f>BorutoTBV_NAttack_006</f>
+			<e type="setDelay">10</e>
+			<e type="setMove">12</e>
+			<f>BorutoTBV_NAttack_007</f>
+			<e type="setSound">Audio/BorutoTBV/Pedang2.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>BorutoTBV_NAttack_008</f>
+			<f>BorutoTBV_NAttack_009</f>
+			<f>BorutoTBV_NAttack_010</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">360</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>BorutoTBV_Skil01_01</f>
+			<e type="setSound">Audio/BorutoTBV/woos0.ogg</e>
+			<f>BorutoTBV_Skil01_02</f>
+			<f>BorutoTBV_Skil01_03</f>
+			<f>BorutoTBV_Skil01_04</f>
+			<f>BorutoTBV_Skil01_05</f>
+			<f>BorutoTBV_Skil01_06</f>
+			<e type="setMove">12</e>
+			<e type="setSound">Audio/BorutoTBV/01.ogg</e>
+			<f>BorutoTBV_Skil01_07</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setDelay">3</e>
+			<f>BorutoTBV_Skil01_08</f>
+			<e type="setSound">Audio/BorutoTBV/wind2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>BorutoTBV_Skil01_09</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setDelay">3</e>
+			<f>BorutoTBV_Skil01_10</f>
+			<e type="setSound">Audio/BorutoTBV/wind2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>BorutoTBV_Skil01_11</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setDelay">3</e>
+			<f>BorutoTBV_Skil01_12</f>
+			<e type="setSound">Audio/BorutoTBV/wind.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setDelay">3</e>
+			<f>BorutoTBV_Skil01_13</f>
+			<e type="setDelay">3</e>
+			<f>BorutoTBV_Skil01_14</f>
+			<e type="setDelay">3</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">360</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/BorutoTBV/02.ogg</e>
+			<f>BorutoTBV_ShidenBlade_01</f>
+			<f>BorutoTBV_ShidenBlade_02</f>
+			<f>BorutoTBV_ShidenBlade_03</f>
+			<e type="setSound">Audio/BorutoTBV/RaitonEfx.ogg</e>
+			<f>BorutoTBV_ShidenBlade_04</f>
+			<e type="setChargeB">280</e>
+			<f>BorutoTBV_ShidenBlade_05</f>
+			<f>BorutoTBV_ShidenBlade_06</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/BorutoTBV/Chidori2.ogg</e>
+			<f>BorutoTBV_ShidenBlade_07</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>BorutoTBV_ShidenBlade_08</f>
+			<f>BorutoTBV_ShidenBlade_09</f>
+			<f>BorutoTBV_ShidenBlade_10</f>
+			<f>BorutoTBV_ShidenBlade_11</f>
+			<f>BorutoTBV_ShidenBlade_12</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/BorutoTBV/Chidori2.ogg</e>
+			<e type="setDelay">4</e>
+			<f>BorutoTBV_ShidenBlade_13</f>
+			<e type="setDelay">4</e>
+			<f>BorutoTBV_ShidenBlade_14</f>
+			<e type="setDelay">4</e>
+			<f>BorutoTBV_ShidenBlade_15</f>
+			<e type="setDelay">4</e>
+			<f>BorutoTBV_ShidenBlade_16</f>
+			<e type="setDelay">4</e>
+			<e type="setSound">Audio/BorutoTBV/BugPillar.ogg</e>
+			<f>BorutoTBV_ShidenBlade_17</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setDelay">3</e>
+			<f>BorutoTBV_ShidenBlade_18</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<e type="setSound">Audio/BorutoTBV/L2.ogg</e>
+			<f>BorutoTBV_ShidenBlade_19</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>BorutoTBV_ShidenBlade_20</f>
+			<e type="setDelay">3</e>
+			<f>BorutoTBV_ShidenBlade_21</f>
+			<e type="setDelay">3</e>
+			<f>BorutoTBV_ShidenBlade_22</f>
+			<e type="setDelay">3</e>
+			<f>BorutoTBV_ShidenBlade_23</f>
+			<e type="setDelay">3</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<e type="setMon">BorutoTBVTodonPillar2</e>
+			<f>BorutoTBV_HiruzenChg03_01</f>
+			<e type="setSound">Audio/BorutoTBV/03_1.ogg</e>
+			<f>BorutoTBV_HiruzenChg03_02</f>
+			<f>BorutoTBV_HiruzenChg03_03</f>
+			<f>BorutoTBV_HiruzenChg03_04</f>
+			<f>BorutoTBV_HiruzenChg03_05</f>
+			<e type="setSound">Audio/BorutoTBV/fire3.ogg</e>
+			<e type="setBuff">17</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">460</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<f>BorutoTBV_NAttack_001</f>
+			<e type="setSound">Audio/BorutoTBV/shuriken.ogg</e>
+			<e type="setMon">BorutoTBVTodonPillar</e>
+			<f>BorutoTBV_BoruBlade_01</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">180</e>
+			<f>BorutoTBV_BoruBlade_02</f>
+			<e type="setChargeB">170</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>BorutoTBV_BoruBlade_03</f>
+			<e type="setChargeB">160</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>BorutoTBV_BoruBlade_04</f>
+			<e type="setChargeB">150</e>
+			<f>BorutoTBV_BoruBlade_05</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>BorutoTBV_BoruBlade_06</f>
+			<e type="setSound">Audio/BorutoTBV/03.ogg</e>
+			<f>BorutoTBV_skill04_05</f>
+			<e type="setSound">Audio/BorutoTBV/dash2.ogg</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setSkillEffect">Hiraishin2</e>
+			<e type="setCommand">setTransport</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>BorutoTBV_04Chg_01</f>
+			<f>BorutoTBV_04Chg_02</f>
+			<e type="setSound">Audio/Effect/hiraishin_effect2.ogg</e>
+			<f>BorutoTBV_04Chg_03</f>
+			<f>BorutoTBV_04Chg_04</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/BorutoTBV/RsChg.ogg</e>
+			<f>BorutoTBV_04Chg_05</f>
+			<f>BorutoTBV_04Chg_06</f>
+			<f>BorutoTBV_04Chg_07</f>
+			<f>BorutoTBV_04Chg_08</f>
+			<f>BorutoTBV_04Chg_09</f>
+			<f>BorutoTBV_04Chg_10</f>
+			<f>BorutoTBV_04Hit_01</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>BorutoTBV_04Hit_02</f>
+			<f>BorutoTBV_04Hit_03</f>
+			<e type="setSound">Audio/Effect/damage_h.ogg</e>
+			<f>BorutoTBV_04Hit_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>BorutoTBV_04Hit_05</f>
+			<f>BorutoTBV_04Hit_06</f>
+			<f>BorutoTBV_04Hit_01</f>
+			<e type="setSound">Audio/Effect/damage_h.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>BorutoTBV_04Hit_02</f>
+			<f>BorutoTBV_04Hit_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_04Hit_04</f>
+			<f>BorutoTBV_04Hit_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_04Hit_06</f>
+			<f>BorutoTBV_04Bom_01</f>
+			<e type="setSound">Audio/BorutoTBV/rasenS.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_04Bom_02</f>
+			<f>BorutoTBV_04Bom_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_04Bom_04</f>
+			<f>BorutoTBV_04Bom_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setCommand">reInvincible</e>
+			<f>BorutoTBV_04Bom_06</f>
+			<e type="setSound">Audio/BorutoTBV/rsShuriken.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_04Bom_07</f>
+			<f>BorutoTBV_04Bom_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_04Bom_09</f>
+			<f>BorutoTBV_04Bom_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_04Bom_11</f>
+			<f>BorutoTBV_04Bom_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_04Bom_13</f>
+			<f>BorutoTBV_04Bom_14</f>
+			<f>BorutoTBV_Skil4ED_05</f>
+			<f>BorutoTBV_Skil4ED_04</f>
+			<f>BorutoTBV_Skil4ED_03</f>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">500</p>
+			<p type="attackRangeX">150</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/BorutoTBV/RsgAura.ogg</e>
+			<f>BorutoTBV_Skill05_01</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>BorutoTBV_Skill05_02</f>
+			<e type="setSound">Audio/BorutoTBV/005.ogg</e>
+			<f>BorutoTBV_Skill05_03</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>BorutoTBV_Skill05_04</f>
+			<f>BorutoTBV_Skill05_05</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>BorutoTBV_Skill05_06</f>
+			<e type="setSound">Audio/BorutoTBV/RsgAura.ogg</e>
+			<f>BorutoTBV_Skill05_01</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>BorutoTBV_Skill05_02</f>
+			<f>BorutoTBV_Skill05_03</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>BorutoTBV_Skill05_04</f>
+			<f>BorutoTBV_Skill05_05</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>BorutoTBV_Skill05_06</f>
+			<e type="setSound">Audio/BorutoTBV/woos0.ogg</e>
+			<f>BorutoTBV_Skill05_03</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>BorutoTBV_Skill05_07</f>
+			<f>BorutoTBV_Skill05_08</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>BorutoTBV_Skill05_09</f>
+			<f>BorutoTBV_Skill05_10</f>
+			<f>BorutoTBV_Skill05_11</f>
+			<f>BorutoTBV_Skill05_12</f>
+			<e type="setSound">Audio/BorutoTBV/woos0.ogg</e>
+			<f>BorutoTBV_Skill05_07</f>
+			<f>BorutoTBV_Skill05_08</f>
+			<f>BorutoTBV_Skill05_09</f>
+			<f>BorutoTBV_Skill05_10</f>
+			<f>BorutoTBV_Skill05_11</f>
+			<f>BorutoTBV_Skill05_12</f>
+			<e type="setOugis">10</e>
+			<f>BorutoTBV_Skill05_12</f>
+			<e type="setMove">20</e>
+			<f>BorutoTBV_Skill05_13</f>
+			<f>BorutoTBV_Skill05_14</f>
+			<e type="setSound">Audio/BorutoTBV/windeffect.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>BorutoTBV_Skill05_15</f>
+			<f>BorutoTBV_Skill05_16</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_Skill05_17</f>
+			<e type="setSound">Audio/BorutoTBV/blade_dmg.ogg</e>
+			<f>BorutoTBV_Skill05_18</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_Skill05_19</f>
+			<f>BorutoTBV_Skill05_14</f>
+			<f>BorutoTBV_Skill05_15</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>BorutoTBV_Skill05_16</f>
+			<f>BorutoTBV_Skill05_17</f>
+			<e type="setSound">Audio/BorutoTBV/blade_dmg.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_Skill05_18</f>
+			<f>BorutoTBV_Skill05_19</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_Skill05_14</f>
+			<e type="setSound">Audio/BorutoTBV/windeffect.ogg</e>
+			<f>BorutoTBV_Skill05_15</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>BorutoTBV_Skill05_16</f>
+			<f>BorutoTBV_Skill05_17</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_Skill05_18</f>
+			<f>BorutoTBV_Skill05_19</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_Skill05_14</f>
+			<e type="setSound">Audio/BorutoTBV/windeffect.ogg</e>
+			<f>BorutoTBV_Skill05_15</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>BorutoTBV_Skill05_16</f>
+			<f>BorutoTBV_Skill05_17</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_Skill05_18</f>
+			<f>BorutoTBV_Skill05_19</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_Skill05_14</f>
+			<e type="setSound">Audio/BorutoTBV/windeffect.ogg</e>
+			<f>BorutoTBV_Skill05_15</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>BorutoTBV_Skill05_16</f>
+			<f>BorutoTBV_Skill05_17</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_Skill05_18</f>
+			<f>BorutoTBV_Skill05_19</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_Skill05_20</f>
+			<e type="setSound">Audio/Effect/blade_damage.ogg</e>
+			<f>BorutoTBV_Skill05_21</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>BorutoTBV_Skill05_22</f>
+			<f>BorutoTBV_Skill05_23</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>BorutoTBV_Skill05_24</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>BorutoTBV_Skill05_25</f>
+			<f>BorutoTBV_Skill05_26</f>
+			<e type="setSound">Audio/Effect/blade_damage.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>BorutoTBV_Skill05_27</f>
+			<e type="setAttackBox">sl_hit</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>BorutoTBV_Idle_001</f>
+			<f>BorutoTBV_Idle_002</f>
+			<f>BorutoTBV_Idle_003</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>BorutoTBV_Fly_01</f>
+			<e type="setChargeB">8</e>
+			<f>BorutoTBV_Fly_02</f>
+			<e type="setChargeB">8</e>
+			<f>BorutoTBV_Fly_03</f>
+			<e type="setChargeB">8</e>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/dash_effect.ogg</e>
+			<f>BorutoTBV_Skill03Atk_01</f>
+			<f>BorutoTBV_Skill03Atk_02</f>
+			<e type="setCharge">280</e>
+			<f>BorutoTBV_Nol</f>
+			<e type="setSound">Audio/Effect/hiraishin_effect2.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setChargeB">60</e>
+			<f>BorutoTBV_Skill03Atk_03</f>
+			<e type="setSound">Audio/BorutoTBV/04.ogg</e>
+			<f>BorutoTBV_Skill03Atk_04</f>
+			<f>BorutoTBV_Skill03Atk_05</f>
+			<f>BorutoTBV_Skill03Atk_06</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setSound">Audio/BorutoTBV/slsh.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>BorutoTBV_Skill03Atk_07</f>
+			<f>BorutoTBV_Skill03Atk_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_Skill03Atk_09</f>
+			<f>BorutoTBV_Skill03Atk_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>BorutoTBV_Skill03Atk_11</f>
+			<f>BorutoTBV_Skill03Atk_12</f>
+			<f>BorutoTBV_Skill03Atk_13</f>
+			<e type="setActionResume">20</e>
+			<f>BorutoTBV_Skill03Atk_02</f>
+			<f>BorutoTBV_Skill03Atk_01</f>
+		</frame>
+	</action>
+</unit>

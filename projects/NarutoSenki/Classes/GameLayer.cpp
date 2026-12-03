@@ -2959,16 +2959,19 @@ void GameLayer::applyOnlineHeroSnap(const HeroSnap &hs)
 	std::vector<GearType> serverGears;
 	for (int g = 0; g < 3; ++g)
 	{
-		if (hs.gears[g] < 12)
+		if (hs.gears[g] < 15)
 			serverGears.push_back(static_cast<GearType>(hs.gears[g]));
 	}
 	auto &curGears = hero->getGearArray();
 	if (serverGears != curGears)
 	{
 		const bool had10 = std::find(curGears.begin(), curGears.end(), GearType::Gear10) != curGears.end();
+		const bool had14 = std::find(curGears.begin(), curGears.end(), GearType::Gear14) != curGears.end();
 		curGears = serverGears;
 		bool has05 = false;
 		bool has10 = false;
+		bool has13 = false;
+		bool has14 = false;
 		for (auto gt : curGears)
 		{
 			if (gt == GearType::Gear00) hero->_isCanGear00 = true;
@@ -2976,10 +2979,17 @@ void GameLayer::applyOnlineHeroSnap(const HeroSnap &hs)
 			else if (gt == GearType::Gear05) has05 = true;
 			else if (gt == GearType::Gear06) hero->_isCanGear06 = true;
 			else if (gt == GearType::Gear10) has10 = true;
+			else if (gt == GearType::Gear12) hero->_isCanGear12 = true;
+			else if (gt == GearType::Gear13) has13 = true;
+			else if (gt == GearType::Gear14) has14 = true;
 		}
 		hero->isGearCD = has05;
+		hero->_hasVenomGourd = has13;
+		hero->_hasYouthBodysuit = has14;
 		if (has10 != had10 && _isStarted)
 			hero->setWalkSpeed(MAX(0, int(hero->getWalkSpeed()) + (has10 ? 40 : -40)));
+		if (has14 != had14 && _isStarted)
+			hero->setWalkSpeed(MAX(0, int(hero->getWalkSpeed()) + (has14 ? 40 : -40)));
 		if (hero == currentPlayer)
 			handleOnlineGearRefresh();
 	}
