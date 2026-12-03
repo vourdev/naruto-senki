@@ -118,7 +118,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "Hashirama": [("char", "SageHashirama")],
     "ObitoRikudou": [("deferred", "ObitoZetsu")],
     "NarutoHokage": [("deferred", "NarutoBaryon")],
-    "Boruto": [("deferred", "Borushiki"), ("deferred", "BorutoAdult")],
+    "Boruto": [("deferred", "Borushiki"), ("deferred", "BorutoTBV")],
     "Kawaki": [("deferred", "KawakiAdult")],
     "Momoshiki": [("char", "MomoshikiImmortal")],
     "Danzo": [("char", "DanzoAwakened")],

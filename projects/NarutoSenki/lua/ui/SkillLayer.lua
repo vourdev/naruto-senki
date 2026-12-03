@@ -20,7 +20,7 @@ local transformList = {
     ['NarutoHokage'] = 'NarutoBaryon',
     ['Momoshiki'] = 'MomoshikiImmortal',
     ['Boruto'] = 'Borushiki',
-    ['Borushiki'] = 'BorutoAdult',
+    ['Borushiki'] = 'BorutoTBV',
     ['Kawaki'] = 'KawakiAdult',
     ['Kabuto'] = 'KabutoSageMode'
 }

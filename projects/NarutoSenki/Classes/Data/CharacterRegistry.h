@@ -55,11 +55,10 @@ public:
 			return HeroEnum::NarutoBaryon;
 		if (currentName == HeroEnum::Momoshiki)
 			return HeroEnum::MomoshikiImmortal;
-		// Boruto (Two Blue Vortex) is the selectable base of the chain since the V10 import
-		if (currentName == HeroEnum::BorutoTBV || currentName == HeroEnum::Boruto)
+		if (currentName == HeroEnum::Boruto)
 			return HeroEnum::Borushiki;
 		if (currentName == HeroEnum::Borushiki)
-			return HeroEnum::BorutoAdult;
+			return HeroEnum::BorutoTBV;
 		if (currentName == HeroEnum::Kawaki)
 			return HeroEnum::KawakiAdult;
 		if (currentName == HeroEnum::Kabuto)
@@ -95,8 +94,8 @@ public:
 			return HeroEnum::NarutoHokage;
 		if (name == HeroEnum::MomoshikiImmortal)
 			return HeroEnum::Momoshiki;
-		if (name == HeroEnum::Borushiki || name == HeroEnum::BorutoAdult)
-			return HeroEnum::BorutoTBV;
+		if (name == HeroEnum::Borushiki || name == HeroEnum::BorutoTBV)
+			return HeroEnum::Boruto;
 		if (name == HeroEnum::KawakiAdult)
 			return HeroEnum::Kawaki;
 		if (name == HeroEnum::KabutoSageMode)
@@ -206,11 +205,10 @@ public:
 			{"Hamura", true},
 			{"Momoshiki", true},
 			{"MomoshikiImmortal", false},
-			// BorutoTBV -> Borushiki -> BorutoAdult (V10 import; the old Jougan Boruto left the roster)
-			{"BorutoTBV", true},
-			{"Boruto", false},
+			// Boruto -> Borushiki -> BorutoTBV (BorutoTBV replaces old BorutoAdult final form)
+			{"Boruto", true},
 			{"Borushiki", false},
-			{"BorutoAdult", false},
+			{"BorutoTBV", false},
 			{"KonohamaruAdult", true},
 			{"Kawaki", true},
 			{"KawakiAdult", false},

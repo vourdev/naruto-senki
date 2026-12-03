@@ -67,7 +67,7 @@ HEROES = {
     "Neji": "one_form", "Karin": "one_form",
     "Sarada": "one_form", "Kushina": "one_form", "Pakura": "one_form", "Hanzo": "one_form",
     "Deepa": "one_form", "Inojin": "one_form", "Jura": "one_form", "Shibai": "one_form",
-    "Tsubaki": "one_form", "Urashiki": "one_form", "BorutoTBV": "one_form",
+    "Tsubaki": "one_form", "Urashiki": "one_form",
     "Haku": "one_form",
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
@@ -89,7 +89,7 @@ HEROES = {
     "Momoshiki": "two_form_base", "MomoshikiImmortal": "two_form_final",
     # ShindenSasuke (standalone Page Extra hero, ougi 2 = 12 s Perfect Susanoo transform using skill11)
     "ShindenSasuke": "one_form",
-    "Boruto": "three_form_base", "Borushiki": "three_form_mid", "BorutoAdult": "three_form_final",
+    "Boruto": "three_form_base", "Borushiki": "three_form_mid", "BorutoTBV": "three_form_final",
     "KonohamaruAdult": "one_form",
     # V6 Boruto-era packages
     "Kawaki": "two_form_base", "KawakiAdult": "two_form_final",
@@ -142,7 +142,7 @@ BEAST_MODE = {"OugaYatsume": {"skill": "skill03", "nattack": "skill09",
                               "summon_nattack": "skill12", "summon_bonus": "skill02"}}
 # Buff-transform forms (e.g. ShindenSasuke skill05 cBuff 18): damage = skill11 hits x swings during attackRangeY s.
 BUFF_TRANSFORM_ATTACK = {"ShindenSasuke": "skill11", "Hamura": "skill12", "Kakashi": "skill11",
-                         "NarutoKuramaLink": "skill12"}
+                         "NarutoKuramaLink": "skill12", "Deepa": "skill12"}
 SWING_INTERVAL = 1.5
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
 TOLERANCE = 0.25          # within +-25% of the curve target

@@ -9,8 +9,9 @@
 namespace online
 {
 constexpr uint32_t kMagic = 0x424F534E; // "NSOB" little-endian
-constexpr uint8_t kProtocolVersion = 4; // 3: split snapshots, unit snaps, nAttackSeq, Kicked, Surrender
+constexpr uint8_t kProtocolVersion = 5; // 3: split snapshots, unit snaps, nAttackSeq, Kicked, Surrender
 										// 4: UnitSnap carries the unit name and its current action + replay counter
+										// 5: DamageBatch synced damage popups
 constexpr uint16_t kDiscoveryPort = 47800;
 constexpr uint16_t kGamePort = 47801;
 constexpr uint8_t kMaxPlayers = 10;
@@ -49,7 +50,8 @@ enum class MsgType : uint8_t
 	BattleSnapshot = 19,
 	BattleEvent = 20,
 	LeaveBattle = 21,
-	Kicked = 22, // host -> joiner: you were removed (KickReason)
+	Kicked = 22,	  // host -> joiner: you were removed (KickReason)
+	DamageBatch = 23, // host -> joiners: floating damage popups for a tick
 };
 
 enum class Channel : uint8_t
@@ -384,6 +386,22 @@ struct LeaveBattle
 	uint8_t slotIndex = 0;
 };
 
+struct DamagePopup
+{
+	float x = 0;
+	float y = 0;
+	uint32_t value = 0;
+	uint8_t style = 0; // bits 0..1: 0=white, 1=yellow, 2=red; bit 2: 0x04 = flog scale
+	uint8_t attackerSlot = 255;
+	uint8_t targetSlot = 255;
+};
+
+struct DamageBatch
+{
+	uint32_t tick = 0;
+	std::vector<DamagePopup> popups;
+};
+
 bool encode(const Beacon &m, ByteWriter &w);
 bool decode(ByteReader &r, Beacon &m);
 bool encode(const Probe &m, ByteWriter &w);
@@ -431,6 +449,10 @@ bool encode(const UnitSnap &m, ByteWriter &w);
 bool decode(ByteReader &r, UnitSnap &m);
 bool encode(const FlogSnap &m, ByteWriter &w);
 bool decode(ByteReader &r, FlogSnap &m);
+bool encode(const DamagePopup &m, ByteWriter &w);
+bool decode(ByteReader &r, DamagePopup &m);
+bool encode(const DamageBatch &m, ByteWriter &w);
+bool decode(ByteReader &r, DamageBatch &m);
 
 template <typename T>
 std::vector<uint8_t> toBytes(const T &m)

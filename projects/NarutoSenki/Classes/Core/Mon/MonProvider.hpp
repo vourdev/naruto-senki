@@ -28,7 +28,6 @@
 #include "Gudodama.hpp"
 #include "ScreenBackdrop.hpp"
 #include "NarutoHokageFudonSRK.hpp"
-#include "BorutoAdultFudonSRK.hpp"
 
 /**
  * MonProvider — resolves a Monster subclass by unit file name or <p type="behaviour">.
@@ -43,7 +42,6 @@ public:
 		if (key == "Gudodama") return Gudodama::create();
 		if (key == "ScreenBackdrop") return ScreenBackdrop::create();
 		if (key == "NarutoHokageFudonSRK") return NarutoHokageFudonSRK::create();
-		if (key == "BorutoAdultFudonSRK") return BorutoAdultFudonSRK::create();
 		if (key == "ShindenSusano") return ShindenSusano::create();
 		if (key == "SasukeSusano") return SasukeSusano::create();
 		if (key == SkillEnum::Kage) return Kage::create();

@@ -373,7 +373,7 @@ void CharacterBase::update(float dt)
 		unschedule(schedule_selector(CharacterBase::setRestore));
 	}
 
-	if (_state == State::WALK)
+	if (_state == State::WALK && !(isOnlineClientPuppet() && !isPlayer()))
 	{
 		_desiredPosition = getPosition() + (_velocity * dt);
 
@@ -1539,6 +1539,12 @@ void CharacterBase::setDamage(CharacterBase *attacker, const string &effectType,
 			currentAttacker->increaseAllCkrs(gainValue);
 	}
 
+	if (isNotTower() && realValue > 0)
+	{
+		if (auto *gl = getGameLayer())
+			gl->onUnitDamaged(this, attacker, realValue, criticalValue);
+	}
+
 	if (isPlayer() || (isNotTower() &&
 					   abs((getPosition() - getGameLayer()->currentPlayer->getPosition()).x) < winSize.width / 2))
 	{
@@ -2463,7 +2469,7 @@ void CharacterBase::setAttackBox(const string &effectType)
 			f->runAction(newSequence(CCShake::create(0.05f, 12), call));
 		}
 	}
-	if (isHumanPlayer() && _isAttackButtonRelease && _state == State::NATTACK && !_isOnlySkillLocked && !_isAI && canCancelNAttackOnRelease())
+	if ((!isOnlineClientPuppet() || isPlayer()) && isHumanPlayer() && _isAttackButtonRelease && _state == State::NATTACK && !_isOnlySkillLocked && !_isAI && canCancelNAttackOnRelease())
 	{
 		idle();
 		return;
@@ -4592,6 +4598,8 @@ void CharacterBase::nAttack()
 						actionToRun = CCSpeed::create(interval, 1.3f);
 				}
 				runAction(actionToRun);
+				if (isOnlineClientPuppet() && isPlayer() && _onlineLocalPredNAttack < 250)
+					++_onlineLocalPredNAttack;
 				emitOnlineActionCast(this, NAttack);
 			}
 			else
@@ -4829,7 +4837,14 @@ void CharacterBase::idle()
 			}
 		}
 
-		if (!isOnlineClientPuppet() &&
+		if (isOnlineClientPuppet() && _onlineQueuedNAttack && !_attackType.empty() && !_isAllAttackLocked)
+		{
+			_onlineQueuedNAttack = false;
+			if (_isPlayer)
+				getGameLayer()->setSkillFinish(true);
+			attack(NAttack);
+		}
+		else if ((!isOnlineClientPuppet() || isPlayer()) &&
 			!_isAttackButtonRelease &&
 			isHumanPlayer() &&
 			!_isAI &&
@@ -5284,6 +5299,45 @@ void CharacterBase::knockDown()
 		stopAllActions();
 
 		runAction(_knockDownAction);
+	}
+}
+
+void CharacterBase::syncOnlineVisualState(State targetState, bool flipX)
+{
+	if (!isOnlineClientPuppet() || _state == State::DEAD)
+		return;
+	setFlipX(flipX);
+	_isFlipped = flipX;
+	if (_state == targetState)
+		return;
+
+	_onlineQueuedNAttack = false;
+	_onlineLocalPredNAttack = 0;
+	if (isPlayer())
+		getGameLayer()->setSkillFinish(false);
+
+	stopAllActions();
+	_state = targetState;
+	switch (targetState)
+	{
+	case State::HURT:
+		if (_hurtAction)
+			runAction(_hurtAction);
+		break;
+	case State::AIRHURT:
+		if (_airHurtAction)
+			runAction(_airHurtAction);
+		break;
+	case State::FLOAT:
+		if (_floatAction)
+			runAction(_floatAction);
+		break;
+	case State::KNOCKDOWN:
+		if (_knockDownAction)
+			runAction(_knockDownAction);
+		break;
+	default:
+		break;
 	}
 }
 

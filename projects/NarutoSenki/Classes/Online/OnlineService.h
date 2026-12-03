@@ -55,6 +55,7 @@ public:
 	std::vector<ClientActionQueued> pollClientActions();
 	void broadcastSnapshot(const BattleSnapshot &snap);
 	void broadcastBattleEvent(const BattleEvent &ev);
+	void broadcastDamageBatch(const DamageBatch &batch);
 	bool finishHostMatch(bool konohaWin, uint16_t kKills, uint16_t aKills, uint16_t totalSec);
 	uint8_t hostGroup() const; // lineup group of the host's own slot (0 = Konoha)
 
@@ -65,6 +66,7 @@ public:
 	bool surrender();
 	std::vector<BattleSnapshot> pollSnapshots();
 	std::vector<BattleEvent> pollBattleEvents();
+	std::vector<DamageBatch> pollDamageBatches();
 
 	double nowSec() const { return _now; }
 	// Why the last session ended on its own (host left, kicked, ...); empty if it did not.
