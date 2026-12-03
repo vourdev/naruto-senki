@@ -345,12 +345,11 @@
 	</action>
 	<action name="skill05">
 		<data>
-			<p type="attackType">cBuff</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">12</p>
+			<p type="attackType">acAttack</p>
+			<p type="attackValue">880</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
-			<p type="combatPoint">12000</p>
 		</data>
 		<frame>
 			<e type="setCommand">setInvincible</e>
@@ -361,114 +360,81 @@
 			<e type="setDelay">10</e>
 			<e type="setSound">Audio/Shisui/aaaaaaaaa.ogg</e>
 			<f>Shisui_Handseal_02</f>
-			<e type="setDelay">30</e>
+			<f>Shisui_Handseal_02</f>
+			<e type="setDelay">50</e>
+			<f>Shisui_Susanoo_01</f>
+			<e type="setDelay">3</e>
 			<e type="setSound">Audio/Shisui/sharinggan.ogg</e>
-			<e type="setSkillEffect">pscreen</e>
+			<f>Shisui_Susanoo_02</f>
 			<e type="setSound">Audio/Shisui/susanoo.ogg</e>
-			<f>ShisuiSusanoo_Transform_01</f>
-			<f>ShisuiSusanoo_Transform_02</f>
-			<f>ShisuiSusanoo_Transform_03</f>
-			<f>ShisuiSusanoo_Transform_04</f>
-			<f>ShisuiSusanoo_Transform_05</f>
-			<f>ShisuiSusanoo_Transform_06</f>
-			<e type="setDelay">10</e>
-			<e type="setBuff">18</e>
-			<f>ShisuiSusanoo_Idle_01</f>
-			<e type="setDelay">10</e>
-			<e type="setCommand">reInvincible</e>
-		</frame>
-	</action>
-	<action name="skill06">
-		<frame />
-	</action>
-	<action name="skill07">
-		<frame />
-	</action>
-	<action name="skill08">
-		<data>
-			<p type="attackType">Idle</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
-			<p type="cd">0</p>
-		</data>
-		<frame>
-			<f>Shisui_Idle_01</f>
-		</frame>
-	</action>
-	<action name="skill09">
-		<data>
-			<p type="attackType">Idle</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
-			<p type="cd">0</p>
-		</data>
-		<frame>
-			<f>ShisuiSusanoo_Idle_01</f>
-			<f>ShisuiSusanoo_Idle_02</f>
-			<f>ShisuiSusanoo_Idle_03</f>
-			<f>ShisuiSusanoo_Idle_04</f>
-		</frame>
-	</action>
-	<action name="skill10">
-		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">460</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
-			<p type="cd">0</p>
-		</data>
-		<frame>
-			<f>Shisui_Idle_01</f>
-		</frame>
-	</action>
-	<action name="skill11">
-		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">880</p>
-			<p type="attackRangeX">180</p>
-			<p type="attackRangeY">64</p>
-			<p type="cd">1</p>
-		</data>
-		<frame>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_03</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_04</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_05</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_06</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_07</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_08</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_09</f>
+			<e type="setDelay">3</e>
 			<e type="setSound">Audio/Shisui/susanooknife.ogg</e>
-			<f>ShisuiSusanoo_Attack_01</f>
-			<f>ShisuiSusanoo_Attack_02</f>
-			<e type="setDelay">6</e>
-			<f>ShisuiSusanoo_Attack_03</f>
-			<e type="setDelay">8</e>
-			<f>ShisuiSusanoo_Attack_04</f>
-			<f>ShisuiSusanoo_Attack_05</f>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setDSound">Audio/Effect/damage_l.ogg</e>
-			<e type="setDelay">6</e>
-			<f>ShisuiSusanoo_Attack_06</f>
-			<f>ShisuiSusanoo_Attack_07</f>
-			<f>ShisuiSusanoo_Attack_08</f>
-		</frame>
-	</action>
-	<action name="skill12">
-		<data>
-			<p type="attackType">Walk</p>
-			<p type="attackValue">128</p>
-			<p type="attackRangeX">128</p>
-			<p type="attackRangeY">48</p>
-			<p type="cd">128</p>
-		</data>
-		<frame>
-			<f>ShisuiSusanoo_Walk_01</f>
-			<e type="setDelay">5</e>
-			<f>ShisuiSusanoo_Walk_02</f>
-			<e type="setDelay">5</e>
-			<f>ShisuiSusanoo_Walk_03</f>
-			<e type="setDelay">5</e>
-			<f>ShisuiSusanoo_Walk_04</f>
-			<e type="setDelay">5</e>
-			<f>ShisuiSusanoo_Walk_05</f>
-			<e type="setDelay">5</e>
-			<f>ShisuiSusanoo_Walk_06</f>
-			<e type="setDelay">5</e>
+			<f>Shisui_Susanoo_10</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_11</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_13</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_14</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_15</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_16</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_17</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_18</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_19</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_20</f>
+			<e type="setDelay">3</e>
+			<e type="setSound">Audio/Shisui/susanooslash.ogg</e>
+			<f>Shisui_Susanoo_21</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Shisui/break.ogg</e>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_22</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_23</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_24</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_25</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_26</f>
+			<e type="setSound">Audio/Shisui/sharinggan1.ogg</e>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_27</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Susanoo_28</f>
+			<e type="setDelay">3</e>
+			<f>Shisui_Handseal_02</f>
+			<f>Shisui_Handseal_03</f>
+			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 </unit>

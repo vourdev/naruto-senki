@@ -10,7 +10,7 @@ replaced, then the main sheets are repacked (placement of every other frame is u
 Wire them in the hero XML, e.g. skill09 (SPC4 idle), skill12 (SPC3 walk), skill11 (SPC2
 attack) and the transform frames at the end of the ougi that starts the Susanoo.
 
-Usage: python3 tools/install_susanoo.py <Hero> [--prefix NAME] [--color purple|green] [--no-transform]
+Usage: python3 tools/install_susanoo.py <Hero> [--prefix NAME] [--color purple|green|blue] [--no-transform]
 """
 from __future__ import annotations
 
