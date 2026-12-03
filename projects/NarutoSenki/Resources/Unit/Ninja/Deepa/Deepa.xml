@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Deepa</p>
+			<p type="attackValue">5500</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">74</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Deepa_Idle_01</f>
+			<f>Deepa_Idle_01</f>
+			<f>Deepa_Idle_02</f>
+			<f>Deepa_Idle_03</f>
+			<f>Deepa_Idle_04</f>
+			<f>Deepa_Idle_05</f>
+			<f>Deepa_Idle_02</f>
+			<f>Deepa_Idle_03</f>
+			<f>Deepa_Idle_04</f>
+			<f>Deepa_Idle_05</f>
+			<f>Deepa_Idle_02</f>
+			<f>Deepa_Idle_03</f>
+			<f>Deepa_Idle_04</f>
+			<f>Deepa_Idle_05</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<e type="setMove">2</e>
+			<f>Deepa_Walk_01</f>
+			<e type="setMove">2</e>
+			<f>Deepa_Walk_02</f>
+			<e type="setMove">2</e>
+			<e type="setSound">Audio/Deepa/Step.ogg</e>
+			<f>Deepa_Walk_03</f>
+			<e type="setMove">2</e>
+			<f>Deepa_Walk_04</f>
+			<e type="setMove">2</e>
+			<f>Deepa_Walk_05</f>
+			<e type="setMove">2</e>
+			<e type="setSound">Audio/Deepa/Step.ogg</e>
+			<f>Deepa_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Deepa_Hurt_01</f>
+			<f>Deepa_Hurt_02</f>
+			<e type="setSound">Audio/Deepa/hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Deepa_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Deepa_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>Deepa_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>Deepa_KnockDown_03</f>
+			<f>Deepa_KnockDown_03</f>
+			<f>Deepa_KnockDown_03</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Deepa_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Deepa_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Deepa_Float_01</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Deepa_KnockDown_01</f>
+			<f>Deepa_KnockDown_02</f>
+			<e type="setSound">Audio/Deepa/die.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">120</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Deepa_NAttack_01</f>
+			<e type="setDelay">10</e>
+			<e type="setMove">8</e>
+			<f>Deepa_NAttack_02</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>Deepa_NAttack_03</f>
+			<f>Deepa_NAttack_01</f>
+			<e type="setDelay">10</e>
+			<f>Deepa_NAttack_04</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<f>Deepa_NAttack_05</f>
+			<f>Deepa_NAttack_06</f>
+			<e type="setDelay">10</e>
+			<e type="setMove">8</e>
+			<f>Deepa_NAttack_07</f>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Deepa_NAttack_08</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">260</p>
+			<p type="attackRangeX">150</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>Deepa_01_Chg_01</f>
+			<f>Deepa_01_Chg_02</f>
+			<f>Deepa_01_Chg_03</f>
+			<e type="setSound">Audio/Deepa/sfx00.ogg</e>
+			<e type="setDelay">10</e>
+			<f>Deepa_01_Chg_04</f>
+			<e type="setSound">Audio/Deepa/deepa_tawa.ogg</e>
+			<e type="setDelay">10</e>
+			<f>Deepa_Skill01_01</f>
+			<f>Deepa_Skill01_02</f>
+			<f>Deepa_Skill01_03</f>
+			<e type="setAttackBox">sl_hit</e>
+			<f>Deepa_Skill01_04</f>
+			<f>Deepa_Skill01_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Deepa/Deepa_Blt_Sfx.ogg</e>
+			<f>Deepa_Skill01_06</f>
+			<f>Deepa_Skill01_07</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Deepa_Skill01_08</f>
+			<f>Deepa_Skill01_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Deepa_Skill01_10</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Deepa_Skill01_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Deepa_Skill01_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Deepa_Skill01_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Deepa/Deepa_Blt_Sfx.ogg</e>
+			<f>Deepa_Skill01_14</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Deepa_Skill01_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Deepa_Skill01_16</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Deepa_Skill01_17</f>
+			<e type="setAttackBox">c_hit</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">340</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>Deepa_01_Chg_01</f>
+			<f>Deepa_Skill02_Chg_01</f>
+			<e type="setSound">Audio/Deepa/sfx00.ogg</e>
+			<f>Deepa_Skill02_Chg_02</f>
+			<f>Deepa_Skill02_Chg_03</f>
+			<e type="setSound">Audio/Deepa/takut_ya.ogg</e>
+			<e type="setSound">Audio/Deepa/sabel_throw.ogg</e>
+			<f>Deepa_Skill02_Chg_04</f>
+			<f>Deepa_Skill02_Chg_05</f>
+			<f>Deepa_Skill02_Chg_04</f>
+			<f>Deepa_Skill02_Chg_05</f>
+			<f>Deepa_Skill02_01</f>
+			<e type="setSound">Audio/Deepa/Throw.ogg</e>
+			<e type="setMon">DeepaTuji</e>
+        <e type="setFlipped">10</e>
+			<e type="setMon">DeepaTuji</e>
+        <e type="setFlipped">10</e>     
+            <f>Deepa_Skill02_02</f>
+			<f>Deepa_Skill02_03</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">260</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>Deepa_Skill03_Chg_01</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/Deepa/beling1.ogg</e>
+			<f>Deepa_Skill03_Chg_02</f>
+			<e type="setDelay">-5</e>
+			<f>Deepa_Skill03_Chg_03</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/Deepa/haa.ogg</e>
+			<f>Deepa_Skill03_Chg_04</f>
+			<e type="setDelay">-5</e>
+			<f>Deepa_Skill03_03</f>
+			<f>Deepa_Skill03_04</f>
+			<e type="setSound">Audio/Deepa/blading_sfx.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Deepa_Skill03_05</f>
+			<e type="setSound">Audio/Deepa/lempeng.ogg</e>
+			<f>Deepa_Skill03_06</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Deepa_Skill03_07</f>
+			<f>Deepa_Skill03_08</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Deepa_Skill03_09</f>
+			<f>Deepa_Skill03_03</f>
+			<e type="setCharge">400</e>
+			<e type="setSound">Audio/Deepa/vo00.ogg</e>
+			<f>Deepa_Skill03_Punch_01</f>
+			<e type="setSound">Audio/Deepa/sfx01.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Deepa_Skill03_Punch_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Deepa_Skill03_Punch_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Deepa_Skill03_Punch_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Deepa_Skill03_Punch_05</f>
+			<e type="setAttackBox">sl_hit</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">340</p>
+			<p type="attackRangeX">18</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Deepa/tose.ogg</e>
+			<f>Deepa_Skill04_CHG_01</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Deepa/ChgDeepa2.ogg</e>
+			<f>Deepa_Skill04_CHG_02</f>
+			<e type="setSound">Audio/Deepa/Chg_Deepa.ogg</e>
+			<f>Deepa_Skill04_CHG_02</f>
+			<f>Deepa_Skill04_CHG_03</f>
+			<f>Deepa_Skill04_CHG_04</f>
+			<f>Deepa_Skill04_CHG_05</f>
+			<f>Deepa_Skill04_CHG_06</f>
+			<f>Deepa_Skill04_CHG_07</f>
+			<e type="setSound">Audio/Deepa/Beam_deepa.ogg</e>
+			<f>Deepa_Skill04_01</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setDelay">0</e>
+			<f>Deepa_Skill04_02</f>
+			<e type="setDelay">0</e>
+			<f>Deepa_Skill04_03</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">0</e>
+			<f>Deepa_Skill04_05</f>
+			<e type="setDelay">0</e>
+			<f>Deepa_Skill04_06</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">0</e>
+			<f>Deepa_Skill04_07</f>
+			<e type="setDelay">0</e>
+			<f>Deepa_Skill04_08</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">0</e>
+			<f>Deepa_Skill04_09</f>
+			<e type="setSound">Audio/Effect/bom.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">5</e>
+			<f>Deepa_Skill04_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">5</e>
+			<f>Deepa_Skill04_11</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">5</e>
+			<f>Deepa_Skill04_12</f>
+			<e type="setDelay">5</e>
+			<f>Deepa_Skill04_13</f>
+			<e type="setDelay">5</e>
+			<f>Deepa_Skill04_14</f>
+			<e type="setDelay">5</e>
+			<f>Deepa_Skill04_15</f>
+			<e type="setDelay">5</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">160</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">15</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>Deepa_Trans_01</f>
+			<e type="setSound">Audio/Deepa/Korewa.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Deepa/deepa_trans.ogg</e>
+			<e type="setDelay">5</e>
+			<f>Deepa_Trans_02</f>
+			<e type="setAttackBox">f2_hit</e>
+			<e type="setDelay">5</e>
+			<f>Deepa_Trans_03</f>
+			<e type="setDelay">5</e>
+			<f>Deepa_Trans_04</f>
+			<e type="setDelay">5</e>
+			<f>Deepa_Trans_05</f>
+			<e type="setDelay">5</e>
+			<f>Deepa_Trans_06</f>
+			<e type="setDelay">5</e>
+			<f>Deepa_Trans_07</f>
+			<e type="setDelay">5</e>
+			<f>Deepa_Trans_08</f>
+			<e type="setDelay">5</e>
+			<e type="setOugis">10</e>
+			<f>Deepa_Trans_09</f>
+			<e type="setBuff">18</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Deepa_Idle</f>
+			<f>Deepa_Idle</f>
+			<f>Deepa_Idle</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>Deepa_Walk_01</f>
+			<e type="setShadow">10</e>
+			<f>Deepa_Walk_02</f>
+			<e type="setShadow">10</e>
+			<f>Deepa_Walk_03</f>
+			<e type="setShadow">10</e>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">500</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Deepa_Hit01_01</f>
+			<e type="setSound">Audio/Deepa/lempeng2.ogg</e>
+			<f>Deepa_Hit01_02</f>
+			<f>Deepa_Hit01_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Deepa_Hit01_04</f>
+			<f>Deepa_Hit01_05</f>
+			<f>Deepa_Hit01_06</f>
+			<f>Deepa_Hit01_07</f>
+			<f>Deepa_Hit02_01</f>
+			<e type="setSound">Audio/Deepa/geram.ogg</e>
+			<e type="setSound">Audio/Deepa/Burst_Deepa.ogg</e>
+			<f>Deepa_Hit02_02</f>
+			<f>Deepa_Hit02_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Deepa_Hit02_04</f>
+			<f>Deepa_Hit02_05</f>
+			<f>Deepa_Hit02_06</f>
+			<f>Deepa_Hit02_07</f>
+		</frame>
+	</action>
+</unit>

@@ -283,7 +283,7 @@ bool GearLayer::init(RenderTexture *snapshoot)
 
 	_screwLayer = ScrewLayer::create();
 	_screwLayer->setDelegate(this);
-	_screwLayer->gearNum = 12;
+	_screwLayer->gearNum = 15;
 	_screwLayer->screwBar = nullptr;
 	const int rows = (_screwLayer->gearNum + 2) / 3;
 	const float contentH = rows * kRowPitch * _k + 8;
@@ -507,7 +507,10 @@ void GearLayer::updateGearDetail(GearType type)
 		"Chain Armor",
 		"Akatsuki Cloak",
 		"Flying Raijin Kunai",
-		"Sage Scroll"
+		"Sage Scroll",
+		"Flying Raijin Seal",
+		"Venom Gourd",
+		"Youth Bodysuit"
 	};
 	static const char *kGearDescs[] = {
 		"Active (500): Turns invisible for 3s & boosts move speed for 6s.",
@@ -521,11 +524,14 @@ void GearLayer::updateGearDetail(GearType type)
 		"Passive (1000): Grants +6000 Max HP & reduces damage taken by 25%.",
 		"Passive (500): Grants +4000 Max HP & +1500 Ramen heal bonus.",
 		"Passive (1000): Grants +40 Move Speed & +120 Normal Attack DMG.",
-		"Passive (1000): Grants +200 Skill 1-3 DMG & +15% Chakra gain."
+		"Passive (1000): Grants +200 Skill 1-3 DMG & +15% Chakra gain.",
+		"Active (500): Flickers forward invincible & cuts fastest skill CD by 5s.",
+		"Passive (1000): Enemies you hit or hit by lose 33% damage Chakra gain.",
+		"Passive (1000): Increases normal attack speed by 30% & +40 Move Speed."
 	};
 
 	int idx = static_cast<int>(type);
-	if (idx >= 0 && idx < 12)
+	if (idx >= 0 && idx < 15)
 	{
 		string desc = kGearDescs[idx];
 		const auto colon = desc.find("): ");

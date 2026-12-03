@@ -58,6 +58,22 @@ namespace HeroEnum
 	mk_const(RikudoSennin);
 	mk_const(UzumakiAshina);
 	mk_const(UzumakiMito);
+	// Ninja Pixel 4 batch
+	mk_const(Sarada);
+	mk_const(Kushina);
+	mk_const(Pakura);
+	mk_const(Hanzo);
+	mk_const(Haku);
+	mk_const(KabutoSageMode);
+
+	// V10 sprite pack batch
+	mk_const(Deepa);
+	mk_const(Inojin);
+	mk_const(Jura);
+	mk_const(Shibai);
+	mk_const(Tsubaki);
+	mk_const(Urashiki);
+	mk_const(BorutoTBV);
 
 	// Pain Chikusudo summons (V7 "Chikusudo")
 	mk_const(PainBanteng);

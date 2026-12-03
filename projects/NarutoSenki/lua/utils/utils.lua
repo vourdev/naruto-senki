@@ -64,12 +64,14 @@ function tools.registerCustomHeroUISprites()
                     'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'HanJinchuriki', 'RoshiEdo',
                     'Nagato', 'PainChikusudo', 'PainNingendo', 'PainRoninSamurai', 'PainShurado',
                     'Fugaku', 'Gengetsu', 'KinkakuGinkaku', 'KashinKoji',
-                    'RikudoSennin', 'UzumakiAshina', 'UzumakiMito'}
+                    'RikudoSennin', 'UzumakiAshina', 'UzumakiMito',
+                    'Sarada', 'Kushina', 'Pakura', 'Hanzo', 'Haku', 'KabutoSageMode',
+                    'Deepa', 'Inojin', 'Jura', 'Shibai', 'Tsubaki', 'Urashiki', 'BorutoTBV'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,
                           FinalNaruto = true, NarutoRikudou = true, Borushiki = true, BorutoAdult = true,
-                          KawakiAdult = true}
+                          KawakiAdult = true, KabutoSageMode = true}
     local function addIfExists(filePath, frameName)
         if tools.fileExists(filePath) then
             tools.addSingleSprite(filePath, frameName)

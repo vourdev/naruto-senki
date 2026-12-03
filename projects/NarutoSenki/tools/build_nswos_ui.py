@@ -477,13 +477,13 @@ def build_shop() -> dict[str, float]:
     sel.save(shop_dir / "selected.png", optimize=True)
     ratios["shop/selected"] = 1.0
 
-    # 4. HUD smallgear 00..08 from S1/GearUI (09..11, shop/gear_00..11, gear_slot, shop_icon & item2..4 are installed by nswos_gear_ui)
+    # 4. HUD smallgear 00..08 from S1/GearUI (09..14, shop/gear_00..14, gear_slot, shop_icon & item2..4 are installed by nswos_gear_ui)
     for i in range(9):
         small = S1 / "GearUI" / f"smallgear_{i:02d}.png"
         ratios[f"hud/smallgear_{i:02d}"] = store(f"hud/smallgear_{i:02d}", small, 0.30, DENSITY)
-    for i in range(12):
+    for i in range(15):
         ratios[f"shop/gear_{i:02d}"] = 1.0
-    for i in (9, 10, 11):
+    for i in range(9, 15):
         ratios[f"hud/smallgear_{i:02d}"] = 1.0
 
     ig = S1 / "InGame"

@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Shibai</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">34</p>
+			<p type="attackRangeY">76</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Shibai_Idle_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Shibai_Walk_01</f>
+			<f>Shibai_Walk_02</f>
+			<f>Shibai_Walk_03</f>
+			<f>Shibai_Walk_04</f>
+			<f>Shibai_Walk_05</f>
+			<f>Shibai_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Shibai_Hurt_01</f>
+			<f>Shibai_Hurt_02</f>
+			<e type="setSound">Audio/Shibai/NagatoEdo_hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Shibai_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Shibai_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>Shibai_KnockDown_02</f>
+			<f>Shibai_KnockDown_03</f>
+			<e type="setDelay">60</e>
+			<f>Shibai_KnockDown_04</f>
+			<f>Shibai_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Shibai_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Shibai_Float_02</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Shibai_KnockDown_01</f>
+			<f>Shibai_KnockDown_02</f>
+			<f>Shibai_KnockDown_03</f>
+			<e type="setSound">Audio/Shibai/H_Dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">60</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Shibai_NAttack_01</f>
+			<e type="setMove">16</e>
+			<e type="setSound">Audio/Shibai/Madara_attack.ogg</e>
+			<f>Shibai_NAttack_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Shibai/tring.ogg</e>
+			<f>Shibai_NAttack_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shibai_NAttack_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shibai_NAttack_05</f>
+			<e type="setMove">-16</e>
+			<e type="setSound">Audio/Shibai/tring.ogg</e>
+			<f>Shibai_NAttack_06</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Shibai/Madara_attack.ogg</e>
+			<f>Shibai_NAttack_07</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shibai_NAttack_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">n_hit</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">10</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Shibai/Pain_Skill03_01.ogg</e>
+			<f>Shibai_Shinra_01</f>
+			<f>Shibai_Shinra_02</f>
+			<f>Shibai_Shinra_03</f>
+			<e type="setDelay">10</e>
+			<f>Shibai_Shinra_03</f>
+			<f>Shibai_Shinra_03</f>
+			<f>Shibai_Shinra_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Shibai/SFX_Skill04_02.ogg</e>
+			<f>Shibai_Shinra_05</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Shibai_Shinra_06</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Shibai_Shinra_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinra_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinra_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinra_010</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinra_011</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">200</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Shibai/H_Mokuton.ogg</e>
+			<f>Shibai_Mokuton_01</f>
+			<f>Shibai_Mokuton_02</f>
+			<f>Shibai_Mokuton_03</f>
+			<e type="setSound">Audio/Shibai/3.ogg</e>
+			<e type="setDelay">10</e>
+			<f>Shibai_Mokuton_03</f>
+			<f>Shibai_Mokuton_03</f>
+			<f>Shibai_Mokuton_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_07</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Shibai_Mokuton_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_09</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Shibai_Mokuton_010</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_011</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_012</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_014</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_015</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_016</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_017</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Shibai_Mokuton_018</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_019</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_020</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Mokuton_021</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">30</p>
+			<p type="attackRangeY">30</p>
+			<p type="cd">20</p>
+		</data>
+		<frame>
+			<f>Shibai_Mokuton_01</f>
+			<f>Shibai_Mokuton_02</f>
+			<f>Shibai_Mokuton_03</f>
+			<e type="setSound">Audio/Shibai/Madara_skill04_2.ogg</e>
+			<e type="setDelay">10</e>
+			<f>Shibai_Mokuton_03</f>
+			<f>Shibai_Mokuton_03</f>
+			<f>Shibai_Chibaku_01</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setSound">Audio/Shibai/SFX_Skill05_01.ogg</e>
+			<f>Shibai_Chibaku_02</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Shibai_Chibaku_03</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Shibai_Chibaku_04</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Shibai_Chibaku_05</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Shibai_Chibaku_06</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Shibai_Chibaku_07</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Shibai_Chibaku_08</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Shibai_Chibaku_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_010</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_011</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_012</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_014</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_015</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Shibai_Chibaku_016</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_017</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_018</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_019</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_020</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_022</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_024</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Chibaku_025</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">40</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Shibai_Mokuton_01</f>
+			<f>Shibai_Mokuton_02</f>
+			<f>Shibai_Mokuton_03</f>
+			<e type="setSound">Audio/Shibai/zetsuboowaziwae.ogg</e>
+			<e type="setDelay">10</e>
+			<f>Shibai_Mokuton_03</f>
+			<f>Shibai_Mokuton_03</f>
+			<f>Shibai_Shinju_01</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setSound">Audio/Shibai/skill04_2.ogg</e>
+			<f>Shibai_Shinju_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_05</f>
+			<f>Shibai_Shinju_06</f>
+			<e type="setAttackBox">s_hit</e>
+			<e type="setSound">Audio/Shibai/Charge.ogg</e>
+			<f>Shibai_Shinju_07</f>
+			<f>Shibai_Shinju_08</f>
+			<f>Shibai_Shinju_09</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Shibai_Shinju_010</f>
+			<f>Shibai_Shinju_011</f>
+			<f>Shibai_Shinju_012</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Shibai_Shinju_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Shibai/BOOM.ogg</e>
+			<f>Shibai_Shinju_014</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Shibai_Shinju_015</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_016</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_017</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_018</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_019</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_020</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_022</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_024</f>
+			<f>Shibai_Shinju_05</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setSound">Audio/Shibai/skill04_2.ogg</e>
+			<f>Shibai_Shinju_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Shinju_01</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">500</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">50</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Shibai_Mokuton_01</f>
+			<f>Shibai_Mokuton_02</f>
+			<f>Shibai_Mokuton_03</f>
+			<e type="setSound">Audio/Shibai/NagatoEdo_Skill04_01.ogg</e>
+			<e type="setDelay">10</e>
+			<f>Shibai_Mokuton_03</f>
+			<f>Shibai_Mokuton_03</f>
+			<f>Shibai_Juubi_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Shibai/Poof_03.ogg</e>
+			<f>Shibai_Juubi_02</f>
+			<f>Shibai_Juubi_03</f>
+			<f>Shibai_Juubi_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_05</f>
+			<f>Shibai_Juubi_06</f>
+			<f>Shibai_Juubi_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_08</f>
+			<e type="setOugis">10</e>
+			<f>Shibai_Juubi_08</f>
+			<f>Shibai_Juubi_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Shibai/Fx_Skill05_04.ogg</e>
+			<f>Shibai_Juubi_010</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Shibai_Juubi_011</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_012</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_014</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_015</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_016</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_017</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_018</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_019</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_020</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_022</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Shibai/Poof_03.ogg</e>
+			<f>Shibai_Juubi_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_024</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_025</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_026</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_027</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shibai_Juubi_028</f>
+			<f>Shibai_Juubi_029</f>
+			<f>Shibai_Juubi_030</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<frame />
+	</action>
+</unit>

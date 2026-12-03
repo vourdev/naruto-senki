@@ -4,642 +4,408 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>SasukeRinnegan_G01_G01_Skill03_001</key>
+		<key>SasukeRinnegan_G02_Skill01_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{392,612},{47,73}}</string>
+			<string>{{1867,1896},{168,131}}</string>
 			<key>offset</key>
-			<string>{-1.5,-1}</string>
+			<string>{27.5,-51.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{6,2},{47,73}}</string>
+			<string>{{153,91},{168,131}}</string>
 			<key>sourceSize</key>
-			<string>{62,75}</string>
+			<string>{419,210}</string>
 		</dict>
-		<key>SasukeRinnegan_G01_G01_Skill03_002</key>
+		<key>SasukeRinnegan_G02_Skill01_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{392,687},{47,73}}</string>
+			<string>{{1867,1755},{179,139}}</string>
 			<key>offset</key>
-			<string>{-1.5,-1}</string>
+			<string>{32,-56.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{6,2},{47,73}}</string>
+			<string>{{152,92},{179,139}}</string>
 			<key>sourceSize</key>
-			<string>{62,75}</string>
+			<string>{419,210}</string>
 		</dict>
-		<key>SasukeRinnegan_G03_Skill03_12</key>
+		<key>SasukeRinnegan_G02_Skill01_18</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1823},{368,216}}</string>
+			<string>{{399,1980},{119,65}}</string>
 			<key>offset</key>
-			<string>{32.5,-77}</string>
+			<string>{40,-73.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{150,124},{368,216}}</string>
+			<string>{{190,146},{119,65}}</string>
+			<key>sourceSize</key>
+			<string>{419,210}</string>
+		</dict>
+		<key>SasukeRinnegan_G03_G03_Skill03_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1788,1537},{257,216}}</string>
+			<key>offset</key>
+			<string>{-12,-96}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{160,143},{257,216}}</string>
 			<key>sourceSize</key>
 			<string>{602,310}</string>
 		</dict>
-		<key>SasukeRinnegan_G03_Skill03_13</key>
+		<key>SasukeRinnegan_G03_G03_Skill03_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{748,1589},{394,251}}</string>
+			<string>{{1748,364},{299,270}}</string>
+			<key>offset</key>
+			<string>{-16,-87}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{136,107},{299,270}}</string>
+			<key>sourceSize</key>
+			<string>{602,310}</string>
+		</dict>
+		<key>SasukeRinnegan_G03_G03_Skill03_09</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1788,1306},{259,229}}</string>
+			<key>offset</key>
+			<string>{-67,-99.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{104,140},{259,229}}</string>
+			<key>sourceSize</key>
+			<string>{602,310}</string>
+		</dict>
+		<key>SasukeRinnegan_G03_G03_Skill03_13</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1781},{396,253}}</string>
 			<key>offset</key>
 			<string>{37.5,-75.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{142,105},{394,251}}</string>
+			<string>{{140,104},{396,253}}</string>
 			<key>sourceSize</key>
 			<string>{602,310}</string>
 		</dict>
-		<key>SasukeRinnegan_G04_Skill04_01</key>
+		<key>SasukeRinnegan_G03_G03_Skill03_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{392,762},{47,73}}</string>
+			<string>{{399,1781},{188,197}}</string>
 			<key>offset</key>
-			<string>{-4,-141}</string>
+			<string>{27.5,-79.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{329,282},{47,73}}</string>
+			<string>{{234,136},{188,197}}</string>
 			<key>sourceSize</key>
-			<string>{713,355}</string>
+			<string>{602,310}</string>
 		</dict>
-		<key>SasukeRinnegan_G04_Skill04_03</key>
+		<key>SasukeRinnegan_G04_G04_Skill04_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1801,1},{228,216}}</string>
-			<key>offset</key>
-			<string>{86.5,-114.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,184},{228,216}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{908,300},{392,335}}</string>
-			<key>offset</key>
-			<string>{168.5,-76}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,86},{392,335}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1302,331},{381,334}}</string>
-			<key>offset</key>
-			<string>{163,-76.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,87},{381,334}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{392,911},{385,326}}</string>
-			<key>offset</key>
-			<string>{165,-72.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,87},{385,326}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1685,331},{360,322}}</string>
-			<key>offset</key>
-			<string>{152.5,-74.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,91},{360,322}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{834,1265},{360,322}}</string>
-			<key>offset</key>
-			<string>{152.5,-74.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,91},{360,322}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_11</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1396,1},{403,328}}</string>
-			<key>offset</key>
-			<string>{174,-71.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,85},{403,328}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_12</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,612},{389,336}}</string>
-			<key>offset</key>
-			<string>{167,-75.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,85},{389,336}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_13</key>
-		<dict>
-			<key>frame</key>
-			<string>{{868,637},{381,334}}</string>
-			<key>offset</key>
-			<string>{163,-76.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,87},{381,334}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_14</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,950},{385,326}}</string>
-			<key>offset</key>
-			<string>{165,-72.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,87},{385,326}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_15</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1251,667},{382,328}}</string>
-			<key>offset</key>
-			<string>{163.5,-70.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,84},{382,328}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_16</key>
-		<dict>
-			<key>frame</key>
-			<string>{{372,1538},{374,282}}</string>
-			<key>offset</key>
-			<string>{159.5,-55.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,92},{374,282}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_17</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1568},{365,253}}</string>
+			<string>{{1498,1776},{367,255}}</string>
 			<key>offset</key>
 			<string>{155,-51}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{329,102},{365,253}}</string>
+			<string>{{328,101},{367,255}}</string>
 			<key>sourceSize</key>
 			<string>{713,355}</string>
 		</dict>
-		<key>SasukeRinnegan_G04_Skill04_19</key>
+		<key>SasukeRinnegan_G04_G04_Skill04_27</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1196,1298},{405,281}}</string>
-			<key>offset</key>
-			<string>{175,-37}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,74},{405,281}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_20</key>
-		<dict>
-			<key>frame</key>
-			<string>{{779,973},{427,290}}</string>
-			<key>offset</key>
-			<string>{186,-33.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,66},{427,290}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_21</key>
-		<dict>
-			<key>frame</key>
-			<string>{{465,295},{441,303}}</string>
-			<key>offset</key>
-			<string>{193,-40}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,66},{441,303}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_22</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,306},{439,304}}</string>
-			<key>offset</key>
-			<string>{192,-40.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{329,66},{439,304}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_27</key>
-		<dict>
-			<key>frame</key>
-			<string>{{388,1265},{444,271}}</string>
+			<string>{{615,1773},{446,273}}</string>
 			<key>offset</key>
 			<string>{198.5,-42}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{333,84},{444,271}}</string>
+			<string>{{332,83},{446,273}}</string>
 			<key>sourceSize</key>
 			<string>{713,355}</string>
 		</dict>
-		<key>SasukeRinnegan_G04_Skill04_28</key>
+		<key>SasukeRinnegan_G04_G04_Skill04_28</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1616,1281},{431,267}}</string>
+			<string>{{1063,1776},{433,269}}</string>
 			<key>offset</key>
 			<string>{192,-44}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{333,88},{431,267}}</string>
+			<string>{{332,87},{433,269}}</string>
 			<key>sourceSize</key>
 			<string>{713,355}</string>
 		</dict>
-		<key>SasukeRinnegan_G04_Skill04_29</key>
+		<key>SasukeRinnegan_GAirHurt_GAirHurt_AirHurt_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{936,1},{458,297}}</string>
-			<key>offset</key>
-			<string>{205.5,-37}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{333,66},{458,297}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_30</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1},{462,303}}</string>
-			<key>offset</key>
-			<string>{207.5,-40}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{333,66},{462,303}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_31</key>
-		<dict>
-			<key>frame</key>
-			<string>{{465,1},{469,292}}</string>
-			<key>offset</key>
-			<string>{211,-48.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{333,80},{469,292}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_35</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1369,1865},{493,151}}</string>
-			<key>offset</key>
-			<string>{223,-116}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{333,218},{493,151}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_36</key>
-		<dict>
-			<key>frame</key>
-			<string>{{371,1865},{497,150}}</string>
-			<key>offset</key>
-			<string>{225,-116.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{333,219},{497,150}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G04_Skill04_37</key>
-		<dict>
-			<key>frame</key>
-			<string>{{870,1865},{497,150}}</string>
-			<key>offset</key>
-			<string>{225,-116.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{333,219},{497,150}}</string>
-			<key>sourceSize</key>
-			<string>{713,355}</string>
-		</dict>
-		<key>SasukeRinnegan_G05_Skill05_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1144,1662},{47,73}}</string>
-			<key>offset</key>
-			<string>{-1,-193}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{482,386},{47,73}}</string>
-			<key>sourceSize</key>
-			<string>{1014,459}</string>
-		</dict>
-		<key>SasukeRinnegan_G05_Skill05_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1144,1737},{47,73}}</string>
-			<key>offset</key>
-			<string>{-1,-193}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{482,386},{47,73}}</string>
-			<key>sourceSize</key>
-			<string>{1014,459}</string>
-		</dict>
-		<key>SasukeRinnegan_G05_Skill05_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1278},{369,288}}</string>
-			<key>offset</key>
-			<string>{16,-116.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{338,202},{369,288}}</string>
-			<key>sourceSize</key>
-			<string>{1014,459}</string>
-		</dict>
-		<key>SasukeRinnegan_G05_Skill05_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1196,1581},{399,282}}</string>
-			<key>offset</key>
-			<string>{16,-112.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{324,201},{399,282}}</string>
-			<key>sourceSize</key>
-			<string>{1014,459}</string>
-		</dict>
-		<key>SasukeRinnegan_G05_Skill05_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1603,1550},{404,280}}</string>
-			<key>offset</key>
-			<string>{13.5,-106.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{318,196},{404,280}}</string>
-			<key>sourceSize</key>
-			<string>{1014,459}</string>
-		</dict>
-		<key>SasukeRinnegan_G05_Skill05_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{442,600},{424,309}}</string>
-			<key>offset</key>
-			<string>{10.5,-123}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{306,198},{424,309}}</string>
-			<key>sourceSize</key>
-			<string>{1014,459}</string>
-		</dict>
-		<key>SasukeRinnegan_G05_Skill05_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1635,970},{396,309}}</string>
-			<key>offset</key>
-			<string>{23.5,-131}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{332,206},{396,309}}</string>
-			<key>sourceSize</key>
-			<string>{1014,459}</string>
-		</dict>
-		<key>SasukeRinnegan_G05_Skill05_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1208,997},{406,299}}</string>
-			<key>offset</key>
-			<string>{18.5,-127}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{322,207},{406,299}}</string>
-			<key>sourceSize</key>
-			<string>{1014,459}</string>
-		</dict>
-		<key>SasukeRinnegan_G05_Skill05_11</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1635,667},{410,301}}</string>
-			<key>offset</key>
-			<string>{17.5,-124}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{320,203},{410,301}}</string>
-			<key>sourceSize</key>
-			<string>{1014,459}</string>
-		</dict>
-		<key>SasukeRinnegan_G12_Enton_16</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1801,219},{245,104}}</string>
-			<key>offset</key>
-			<string>{47.5,-35.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{101,67},{245,104}}</string>
-			<key>sourceSize</key>
-			<string>{352,167}</string>
-		</dict>
-		<key>SasukeRinnegan_GFloat_Float_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1144,1589},{49,71}}</string>
-			<key>offset</key>
-			<string>{0,-5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{2,12},{49,71}}</string>
-			<key>sourceSize</key>
-			<string>{53,85}</string>
-		</dict>
-		<key>SasukeRinnegan_GHurt_Hurt_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{392,837},{45,72}}</string>
+			<string>{{1638,364},{47,74}}</string>
 			<key>offset</key>
 			<string>{-4,-4.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,11},{45,72}}</string>
+			<string>{{-1,10},{47,74}}</string>
 			<key>sourceSize</key>
 			<string>{53,85}</string>
 		</dict>
-		<key>SasukeRinnegan_GIdle_Idle_04</key>
+		<key>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2009,1550},{37,76}}</string>
+			<string>{{1687,364},{47,74}}</string>
 			<key>offset</key>
-			<string>{0,-1}</string>
+			<string>{-4,-4.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,2},{37,76}}</string>
+			<string>{{-1,10},{47,74}}</string>
 			<key>sourceSize</key>
-			<string>{41,78}</string>
+			<string>{53,85}</string>
 		</dict>
-		<key>SasukeRinnegan_GIdle_Idle_05</key>
+		<key>SasukeRinnegan_GnAttack_GnAttack_NAttack_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2009,1628},{37,76}}</string>
+			<string>{{1638,440},{50,61}}</string>
 			<key>offset</key>
-			<string>{0,-1}</string>
+			<string>{3.5,-76}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,2},{37,76}}</string>
+			<string>{{179,150},{50,61}}</string>
 			<key>sourceSize</key>
-			<string>{41,78}</string>
+			<string>{401,209}</string>
 		</dict>
-		<key>SasukeRinnegan_GIdle_Idle_06</key>
+		<key>SasukeRinnegan_GnAttack_GnAttack_NAttack_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2009,1706},{37,76}}</string>
+			<string>{{520,1980},{53,62}}</string>
 			<key>offset</key>
-			<string>{0,-1}</string>
+			<string>{3,-75.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,2},{37,76}}</string>
+			<string>{{177,149},{53,62}}</string>
 			<key>sourceSize</key>
-			<string>{41,78}</string>
+			<string>{401,209}</string>
 		</dict>
-		<key>SasukeRinnegan_GWalk_Walk_01</key>
+		<key>SasukeRinnegan_GnAttack_GnAttack_NAttack_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1931,1990},{66,56}}</string>
+			<string>{{1581,1306},{166,78}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{18.5,-71.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,1},{66,56}}</string>
+			<string>{{136,137},{166,78}}</string>
 			<key>sourceSize</key>
-			<string>{70,58}</string>
+			<string>{401,209}</string>
 		</dict>
-		<key>SasukeRinnegan_GWalk_Walk_02</key>
+		<key>SasukeRinnegan_Skill05_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{779,911},{66,56}}</string>
+			<string>{{1070,911},{509,477}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-16.5,-174.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,1},{66,56}}</string>
+			<string>{{19,210},{509,477}}</string>
 			<key>sourceSize</key>
-			<string>{70,58}</string>
+			<string>{580,548}</string>
 		</dict>
-		<key>SasukeRinnegan_GWalk_Walk_04</key>
+		<key>SasukeRinnegan_Skill05_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1864,1990},{65,57}}</string>
+			<string>{{1098,1},{538,507}}</string>
 			<key>offset</key>
-			<string>{0.5,-0.5}</string>
+			<string>{-9,-157.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{3,1},{65,57}}</string>
+			<string>{{12,178},{538,507}}</string>
 			<key>sourceSize</key>
-			<string>{70,58}</string>
+			<string>{580,548}</string>
 		</dict>
-		<key>SasukeRinnegan_Skill01_16</key>
+		<key>SasukeRinnegan_Skill05_021</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1864,1832},{179,156}}</string>
+			<string>{{615,1390},{596,381}}</string>
 			<key>offset</key>
-			<string>{7,-34}</string>
+			<string>{266,-142.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{127,61},{179,156}}</string>
+			<string>{{387,188},{596,381}}</string>
 			<key>sourceSize</key>
-			<string>{419,210}</string>
+			<string>{838,472}</string>
+		</dict>
+		<key>SasukeRinnegan_Skill05_022</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1017},{557,368}}</string>
+			<key>offset</key>
+			<string>{252.5,-134}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{393,186},{557,368}}</string>
+			<key>sourceSize</key>
+			<string>{838,472}</string>
+		</dict>
+		<key>SasukeRinnegan_Skill05_024</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1748,636},{263,256}}</string>
+			<key>offset</key>
+			<string>{239.5,-146}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{527,254},{263,256}}</string>
+			<key>sourceSize</key>
+			<string>{838,472}</string>
+		</dict>
+		<key>SasukeRinnegan_Skill05_027</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1638,1},{385,361}}</string>
+			<key>offset</key>
+			<string>{239.5,-152.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{466,208},{385,361}}</string>
+			<key>sourceSize</key>
+			<string>{838,472}</string>
+		</dict>
+		<key>SasukeRinnegan_Skill05_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{555,1},{541,515}}</string>
+			<key>offset</key>
+			<string>{-18.5,-157.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{1,174},{541,515}}</string>
+			<key>sourceSize</key>
+			<string>{580,548}</string>
+		</dict>
+		<key>SasukeRinnegan_Skill05_030</key>
+		<dict>
+			<key>frame</key>
+			<string>{{560,1000},{491,385}}</string>
+			<key>offset</key>
+			<string>{239.5,-146.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{413,190},{491,385}}</string>
+			<key>sourceSize</key>
+			<string>{838,472}</string>
+		</dict>
+		<key>SasukeRinnegan_Skill05_032</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1213,1390},{573,384}}</string>
+			<key>offset</key>
+			<string>{242.5,-145}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{375,189},{573,384}}</string>
+			<key>sourceSize</key>
+			<string>{838,472}</string>
+		</dict>
+		<key>SasukeRinnegan_Skill05_033</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1390},{612,389}}</string>
+			<key>offset</key>
+			<string>{246,-145.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{359,187},{612,389}}</string>
+			<key>sourceSize</key>
+			<string>{838,472}</string>
+		</dict>
+		<key>SasukeRinnegan_Skill05_034</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1098,510},{648,399}}</string>
+			<key>offset</key>
+			<string>{241,-145.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{336,182},{648,399}}</string>
+			<key>sourceSize</key>
+			<string>{838,472}</string>
+		</dict>
+		<key>SasukeRinnegan_Skill05_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1},{552,510}}</string>
+			<key>offset</key>
+			<string>{-21,-159}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-7,178},{552,510}}</string>
+			<key>sourceSize</key>
+			<string>{580,548}</string>
+		</dict>
+		<key>SasukeRinnegan_Skill05_06</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,513},{548,502}}</string>
+			<key>offset</key>
+			<string>{-17,-166}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,189},{548,502}}</string>
+			<key>sourceSize</key>
+			<string>{580,548}</string>
+		</dict>
+		<key>SasukeRinnegan_Skill05_07</key>
+		<dict>
+			<key>frame</key>
+			<string>{{551,518},{517,480}}</string>
+			<key>offset</key>
+			<string>{-4.5,-179}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{27,213},{517,480}}</string>
+			<key>sourceSize</key>
+			<string>{580,548}</string>
+		</dict>
+		<key>SasukeRinnegan_Skill05_09</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1581,911},{431,393}}</string>
+			<key>offset</key>
+			<string>{33.5,-227.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{108,305},{431,393}}</string>
+			<key>sourceSize</key>
+			<string>{580,548}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>

@@ -42,15 +42,20 @@ ns.CharactersLayout = {
     -- Row 2: Cloud & Mist Rare
     'Darui',        'Cee',          'Omoi',         'Motoi',        'Ao',           'Chojuro',      'Kushimaru',    'Mangetsu',
     -- Row 3: ANBU / Konoha + Edo Tensei legends (Gengetsu, Kinkaku & Ginkaku, Fugaku) + Uzumaki Ancestors
-    'Yamato',       'Gengetsu',     'KinkakuGinkaku', 'Fugaku',     'UzumakiAshina', 'UzumakiMito', _None,          _None,
+    'Yamato',       'Gengetsu',     'KinkakuGinkaku', 'Fugaku',     'UzumakiAshina', 'UzumakiMito', 'Kushina',      _None,
 
     -- Page 5: EXTRA — Movie, Shinden & Mythical / Otsutsuki
     -- Row 1: Movie & Shinden (left) | Otsutsuki / Mythical (right)
     'Toneri',       'Menma',        'ShindenSasuke', 'NarutoHokage', 'Kaguya',      'Hagoromo',     'Ashura',       'Isshiki',
     -- Row 2: New Era & Otsutsuki II
-    'Boruto',       'KonohamaruAdult', 'Kawaki',   'Mitsuki',      'Hamura',       'Momoshiki',    'RikudoSennin', _None,
-    -- Row 3: New Era II (Kashin Koji = Kara)
-    'OugaYatsume',  'Matsuri',       'KashinKoji',   _None,          _None,          _None,          _None,          _None,
+    'BorutoTBV',    'KonohamaruAdult', 'Kawaki',   'Mitsuki',      'Hamura',       'Momoshiki',    'RikudoSennin', _None,
+    -- Row 3: New Era II (Kashin Koji, Sarada) + Legends (Pakura, Hanzo, Haku)
+    'OugaYatsume',  'Matsuri',       'KashinKoji',  'Sarada',       'Pakura',       'Hanzo',        'Haku',         _None,
+
+    -- Page 6 (V10 sprite pack): KARA & NEW ERA
+    'Deepa',        'Jura',          'Shibai',       'Urashiki',     'Inojin',       'Tsubaki',      _None,          _None,
+    _None,          _None,           _None,          _None,          _None,          _None,          _None,          _None,
+    _None,          _None,           _None,          _None,          _None,          _None,          _None,          _None,
 }
 
 -- Centralized section & label metadata per page for SelectLayer UI
@@ -96,7 +101,7 @@ ns.RosterPages = {
             { row = 1, col = 0, cols = 8, label = 'CLOUD & MIST RARE' },
             { row = 2, col = 0, cols = 1, label = 'ANBU / KONOHA' },
             { row = 2, col = 1, cols = 3, label = 'EDO TENSEI' },
-            { row = 2, col = 4, cols = 2, label = 'UZUMAKI' },
+            { row = 2, col = 4, cols = 3, label = 'UZUMAKI' },
         },
     },
     {
@@ -108,7 +113,16 @@ ns.RosterPages = {
             { row = 0, col = 4, cols = 4, label = 'OTSUTSUKI' },
             { row = 1, col = 0, cols = 4, label = 'NEW ERA' },
             { row = 1, col = 4, cols = 3, label = 'OTSUTSUKI II' },
-            { row = 2, col = 0, cols = 3, label = 'NEW ERA II' },
+            { row = 2, col = 0, cols = 4, label = 'NEW ERA II' },
+            { row = 2, col = 4, cols = 3, label = 'LEGENDS' },
+        },
+    },
+    {
+        tab = '6',
+        title = 'KARA & NEW ERA',
+        sections = {
+            { row = 0, col = 0, cols = 3, label = 'KARA' },
+            { row = 0, col = 3, cols = 3, label = 'NEW ERA' },
         },
     },
 }

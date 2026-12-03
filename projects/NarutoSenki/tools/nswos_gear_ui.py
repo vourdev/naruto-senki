@@ -40,7 +40,7 @@ def copy(src: Path, dst: Path) -> None:
     print("[GEAR_UI]", dst.relative_to(PROJECT))
 
 
-def blank_disc(template: int) -> Image.Image:
+def blank_disc(template: int, icon_r_frac: float = 0.80) -> Image.Image:
     """Official NSWOS disc `template` with its icon painted over by the disc's own radial
     colour (sampled just outside the icon); rim and the baked price plate are kept."""
     img = Image.open(GEAR_UI / f"gear_{template:02d}.png").convert("RGBA")
@@ -50,11 +50,11 @@ def blank_disc(template: int) -> Image.Image:
     cx, cy = (w - 1) / 2, (h - 1) / 2
     r = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
     R = min(w, h) / 2
-    icon_r = R * 0.80
+    icon_r = R * icon_r_frac
     price_top = h * 0.74  # the price plate starts here: keep it
     ring = a[(r > icon_r) & (r < icon_r + 4) & (yy < price_top)]
     outer = np.median(ring, axis=0)
-    centre = outer * 0.55 + np.array([255, 255, 255, 255]) * 0.0
+    centre = outer * 0.55
     centre[3] = 255
     out = a.copy()
     mask = (r <= icon_r) & (yy < price_top)
@@ -64,11 +64,12 @@ def blank_disc(template: int) -> Image.Image:
     return Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA")
 
 
-GENERATED = Path("/Users/zero/Projects/NARSEN/raw_assets/branding/gear_icons/gear_09_11_raw.png")
+GENERATED_09_11 = Path("/Users/zero/Projects/NARSEN/raw_assets/branding/gear_icons/gear_09_11_raw.png")
+GENERATED_12_14 = Path("/Users/zero/Projects/NARSEN/raw_assets/branding/gear_icons/gear_12_14_raw.png")
 
 
-def key_white(tile: Image.Image) -> Image.Image:
-    """White background connected to the tile border -> transparent (enclosed white kept)."""
+def key_white(tile: Image.Image, clean_enclosed_holes: bool = False) -> Image.Image:
+    """White background connected to the tile border -> transparent (optional small pure-white ring holes)."""
     from collections import deque
     a = np.asarray(tile.convert("RGBA")).copy()
     h, w = a.shape[:2]
@@ -81,17 +82,56 @@ def key_white(tile: Image.Image) -> Image.Image:
             continue
         seen[y, x] = True
         q.extend(((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)))
+    if clean_enclosed_holes:
+        # Remove small enclosed pure-white holes (e.g. kunai ring/ribbon loops) while preserving cream/paper tones.
+        pure_white = (a[..., :3].min(axis=2) >= 244) & (~seen)
+        visited = np.zeros((h, w), bool)
+        for sy in range(h):
+            for sx in range(w):
+                if not pure_white[sy, sx] or visited[sy, sx]:
+                    continue
+                comp = []
+                cq = deque([(sy, sx)])
+                visited[sy, sx] = True
+                while cq:
+                    y, x = cq.popleft()
+                    comp.append((y, x))
+                    for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                        if 0 <= ny < h and 0 <= nx < w and not visited[ny, nx] and pure_white[ny, nx]:
+                            visited[ny, nx] = True
+                            cq.append((ny, nx))
+                if len(comp) <= (h * w) * 0.04:
+                    for py, px in comp:
+                        seen[py, px] = True
     a[seen, 3] = 0
     img = Image.fromarray(a, "RGBA")
     return img.crop(img.getbbox()) if img.getbbox() else img
 
 
+def split_sheet_3(sheet: Image.Image) -> list[Image.Image]:
+    """Split a 3-tile horizontal white-bg sheet along pure-white vertical column gaps."""
+    rgb = np.asarray(sheet.convert("RGB"))
+    w = sheet.width
+    nonwhite = (rgb.min(axis=2) < 235).sum(axis=0)
+    cuts = []
+    for target in (w // 3, (2 * w) // 3):
+        cand = [x for x in range(max(0, target - w // 10), min(w, target + w // 10)) if nonwhite[x] == 0]
+        cuts.append(cand[len(cand) // 2] if cand else target)
+    return [
+        sheet.crop((0, 0, cuts[0], sheet.height)),
+        sheet.crop((cuts[0], 0, cuts[1], sheet.height)),
+        sheet.crop((cuts[1], 0, w, sheet.height)),
+    ]
+
+
 def gear_art(idx: int) -> Image.Image:
-    """ChatGPT sheet (3 tiles: 09 cloak, 10 Flying Raijin kunai, 11 sage scroll), else old art."""
-    if GENERATED.exists():
-        sheet = Image.open(GENERATED).convert("RGBA")
-        tw = sheet.width // 3
-        return key_white(sheet.crop(((idx - 9) * tw, 0, (idx - 8) * tw, sheet.height)))
+    """ChatGPT sheets (09-11 & 12-14), else old art."""
+    if 9 <= idx <= 11 and GENERATED_09_11.exists():
+        tiles = split_sheet_3(Image.open(GENERATED_09_11).convert("RGBA"))
+        return key_white(tiles[idx - 9], clean_enclosed_holes=(idx == 10))
+    if 12 <= idx <= 14 and GENERATED_12_14.exists():
+        tiles = split_sheet_3(Image.open(GENERATED_12_14).convert("RGBA"))
+        return key_white(tiles[idx - 12], clean_enclosed_holes=(idx == 12))
     art = Image.open(RES / "Gears" / f"gear_{idx:02d}.png").convert("RGBA")
     return art.crop(art.getbbox()) if art.getbbox() else art
 
@@ -106,8 +146,20 @@ def small_icon(idx: int) -> Image.Image:
     return canvas
 
 
+def legacy_small_icon(idx: int) -> Image.Image:
+    """34x34 clean fallback in Resources/Gears/gear_{idx:02d}.png (no neon blur)."""
+    art = gear_art(idx)
+    k = 32 / max(art.size)
+    art = art.resize((max(1, round(art.width * k)), max(1, round(art.height * k))), Image.Resampling.LANCZOS)
+    canvas = Image.new("RGBA", (34, 34), (0, 0, 0, 0))
+    canvas.alpha_composite(art, ((34 - art.width) // 2, (34 - art.height) // 2))
+    return canvas
+
+
 def composed_icon(idx: int) -> Image.Image:
-    disc = blank_disc(6 if idx % 3 == 0 else 7)  # green discs: 500 / 1000 price plates
+    # Active gears (idx == 12) use the red active 500 disc (template 3); passives use green 500 (6) or 1000 (7)
+    tmpl = 3 if idx == 12 else (6 if idx % 3 == 0 else 7)
+    disc = blank_disc(tmpl, icon_r_frac=0.84 if idx >= 12 else 0.80)
     art = gear_art(idx)
     k = 70 / max(art.size)
     art = art.resize((round(art.width * k), round(art.height * k)), Image.Resampling.LANCZOS)
@@ -122,13 +174,15 @@ def main() -> int:
         copy(SLICED_UI / f"item{n}.png", OUT / "hud" / f"item{n}.png")
     for i in range(9):
         copy(GEAR_UI / f"gear_{i:02d}.png", OUT / "shop" / f"gear_{i:02d}.png")
-    for i in (9, 10, 11):
+    for i in (9, 10, 11, 12, 13, 14):
         dst = OUT / "shop" / f"gear_{i:02d}.png"
         composed_icon(i).save(dst, optimize=True)
         print("[GEAR_UI]", dst.relative_to(PROJECT), "(composed)")
         small = OUT / "hud" / f"smallgear_{i:02d}.png"
         small_icon(i).save(small, optimize=True)
         print("[GEAR_UI]", small.relative_to(PROJECT))
+        if i >= 12:
+            legacy_small_icon(i).save(RES / "Gears" / f"gear_{i:02d}.png", optimize=True)
     return 0
 
 

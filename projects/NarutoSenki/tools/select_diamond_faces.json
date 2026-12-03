@@ -5,9 +5,11 @@
   "Chiyo": [84.5, 77.0, 1.48, "bs_half"],
   "Danzo": [552.0, 248.0, 5.20, "branding"],
   "Darui": [565.0, 345.0, 6.20, "branding"],
-  "Fu": [90.0, 63.0, 1.46, "bs_half"],
+  "Fu": [416.0, 260.0, 4.70, "branding"],
+  "Fugaku": [216.0, 118.0, 3.65, "branding"],
+  "Gengetsu": [246.0, 152.0, 3.90, "branding"],
   "Hidan": [671.0, 228.0, 5.65, "branding"],
-  "Iruka": [93.0, 80.0, 1.75, "bs_full"],
+  "Iruka": [164.0, 96.0, 1.50, "branding"],
   "Jiraiya": [90.0, 76.0, 1.44, "bs_half"],
   "Jugo": [308.0, 232.0, 5.37, "face_refs"],
   "Kimimaro": [108.0, 71.0, 1.55, "bs_half"],
@@ -28,5 +30,10 @@
   "Hamura": [523.0, 207.0, 4.70, "face_refs"],
   "Momoshiki": [493.5, 266.0, 6.15, "branding"],
   "MomoshikiImmortal": [618.5, 302.0, 4.60, "branding"],
-  "Pain": [232.0, 148.0, 2.65, "face_refs"]
+  "Pain": [232.0, 148.0, 2.65, "face_refs"],
+  "UzumakiAshina": [292.0, 222.0, 5.00, "branding"],
+  "Hanzo": [248.0, 58.0, 1.80, "branding"],
+  "Kushina": [122.0, 68.0, 1.62, "branding"],
+  "Pakura": [230.0, 106.0, 1.75, "branding"],
+  "Sarada": [88.0, 77.0, 1.70, "branding"]
 }

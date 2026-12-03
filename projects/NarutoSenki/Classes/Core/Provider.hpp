@@ -41,6 +41,17 @@
 #include "Shinobi/RikudoSennin.hpp"
 #include "Shinobi/UzumakiAshina.hpp"
 #include "Shinobi/UzumakiMito.hpp"
+#include "Shinobi/Sarada.hpp"
+#include "Shinobi/Kushina.hpp"
+#include "Shinobi/Pakura.hpp"
+#include "Shinobi/Hanzo.hpp"
+#include "Shinobi/Deepa.hpp"
+#include "Shinobi/Inojin.hpp"
+#include "Shinobi/Jura.hpp"
+#include "Shinobi/Shibai.hpp"
+#include "Shinobi/Tsubaki.hpp"
+#include "Shinobi/Urashiki.hpp"
+#include "Shinobi/BorutoTBV.hpp"
 #include "Kuchiyose/PainBanteng.hpp"
 #include "Kuchiyose/PainBadak.hpp"
 #include "Kuchiyose/PainKepiting.hpp"
@@ -59,6 +70,7 @@
 #include "Shinobi/Tenten.hpp"
 #include "Shinobi/Anko.hpp"
 #include "Shinobi/Kabuto.hpp"
+#include "Shinobi/Haku.hpp"
 #include "Shinobi/Kurenai.hpp"
 #include "Shinobi/Fu.hpp"
 #include "Shinobi/Jirobo.hpp"
@@ -215,6 +227,19 @@ public:
 		is("RikudoSennin") ptr = new RikudoSennin();
 		is("UzumakiAshina") ptr = new UzumakiAshina();
 		is("UzumakiMito") ptr = new UzumakiMito();
+		// Ninja Pixel 4 batch
+		is("Sarada") ptr = new Sarada();
+		is("Kushina") ptr = new Kushina();
+		is("Pakura") ptr = new Pakura();
+		is("Hanzo") ptr = new Hanzo();
+		// V10 sprite pack batch
+		is("Deepa") ptr = new Deepa();
+		is("Inojin") ptr = new Inojin();
+		is("Jura") ptr = new Jura();
+		is("Shibai") ptr = new Shibai();
+		is("Tsubaki") ptr = new Tsubaki();
+		is("Urashiki") ptr = new Urashiki();
+		is("BorutoTBV") ptr = new BorutoTBV();
 		is("PainBanteng") ptr = new PainBanteng();
 		is("PainBadak") ptr = new PainBadak();
 		is("PainKepiting") ptr = new PainKepiting();
@@ -249,8 +274,9 @@ public:
 		is("YugitoEdo") 					ptr = new YugitoEdo();
 		// v1.27 server characters
 		is("Anko")							ptr = new Anko();
-		is("Kabuto")						ptr = new Kabuto();
+		is_or("Kabuto", "KabutoSageMode")	ptr = new Kabuto();
 		is("Kurenai")						ptr = new Kurenai();
+		is("Haku")							ptr = new Haku();
 		// v1.27 official batch
 		is("Danzo")							ptr = new Danzo();
 		is("DanzoAwakened")					ptr = new Danzo(); // transform form of Danzo: same class

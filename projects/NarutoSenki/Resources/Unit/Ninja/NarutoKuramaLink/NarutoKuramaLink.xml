@@ -395,188 +395,108 @@
 	</action>
 	<action name="skill05">
 		<data>
-			<p type="attackType">cAttack</p>
-			<p type="attackValue">129</p>
-			<p type="attackRangeX">32</p>
-			<p type="attackRangeY">32</p>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">480</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">20</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
 			<e type="setCommand">setInvincible</e>
-			<f>NarutoKuramaLink_Skill05_01</f>
-			<e type="setSound">Audio/NarutoKuramaLink/ChidKatna.ogg</e>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_02</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_03</f>
-			<e type="setDelay">-2</e>
-			<e type="setAttackBox">f_hit</e>
-			<e type="setSound">Audio/NarutoKuramaLink/LightswordS1.ogg</e>
-			<f>NarutoKuramaLink_Skill05_04</f>
-			<e type="setDelay">-2</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_05</f>
-			<e type="setDelay">-2</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_06</f>
-			<e type="setDelay">-2</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_07</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_08</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_09</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_010</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_011</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_012</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_013</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_014</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_015</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_016</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_017</f>
-			<e type="setSound">Audio/NarutoKuramaLink/DEG.ogg</e>
-			<e type="setDelay">-2</e>
-			<e type="setAttackBox">f_hit</e>
-			<f>NarutoKuramaLink_Skill05_018</f>
-			<e type="setDelay">-2</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_019</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_020</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_021</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_022</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_023</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_024</f>
-			<e type="setSound">Audio/NarutoKuramaLink/Amaterasu.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_025</f>
-			<e type="setSound">Audio/NarutoKuramaLink/SRNG.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_026</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_027</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_028</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_029</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_030</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_031</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_032</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_033</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoKuramaLink_Skill05_034</f>
-			<f>NarutoKuramaLink_Skill05_035</f>
-			<e type="setSound">Audio/NarutoKuramaLink/DUST.ogg</e>
-			<f>NarutoKuramaLink_Skill05_036</f>
-			<f>NarutoKuramaLink_Skill05_037</f>
-			<f>NarutoKuramaLink_Skill05_038</f>
-			<f>NarutoKuramaLink_Skill05_039</f>
-			<f>NarutoKuramaLink_Skill05_040</f>
-			<f>NarutoKuramaLink_Skill05_041</f>
-			<f>NarutoKuramaLink_Skill05_042</f>
-			<f>NarutoKuramaLink_Skill05_043</f>
-			<f>NarutoKuramaLink_Skill05_044</f>
-			<e type="setSound">Audio/NarutoKuramaLink/KURAMA.ogg</e>
-			<f>NarutoKuramaLink_Skill05_045</f>
-			<f>NarutoKuramaLink_Skill05_046</f>
-			<f>NarutoKuramaLink_Skill05_047</f>
-			<f>NarutoKuramaLink_Skill05_048</f>
-			<f>NarutoKuramaLink_Skill05_049</f>
-			<f>NarutoKuramaLink_Skill05_050</f>
-			<f>NarutoKuramaLink_Skill05_051</f>
-			<f>NarutoKuramaLink_Skill05_052</f>
-			<f>NarutoKuramaLink_Skill05_053</f>
-			<f>NarutoKuramaLink_Skill05_054</f>
-			<f>NarutoKuramaLink_Skill05_055</f>
-			<f>NarutoKuramaLink_Skill05_056</f>
-			<f>NarutoKuramaLink_Skill05_057</f>
 			<e type="setOugis">10</e>
-			<f>NarutoKuramaLink_Skill05_058</f>
-			<f>NarutoKuramaLink_Skill05_059</f>
-			<e type="setSound">Audio/NarutoKuramaLink/URA.ogg</e>
-			<e type="setSound">Audio/NarutoKuramaLink/FS.ogg</e>
+			<e type="setSound">Audio/NarutoKuramaLink/KURAMA.ogg</e>
+			<f>NarutoKuramaLink_KuramaTrans_36</f>
+			<f>NarutoKuramaLink_KuramaTrans_37</f>
+			<e type="setSound">Audio/NarutoKuramaLink/RAWR.ogg</e>
 			<e type="setAttackBox">f_hit</e>
-			<f>NarutoKuramaLink_Skill05_060</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_061</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_062</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_063</f>
-			<f>NarutoKuramaLink_Skill05_064</f>
-			<f>NarutoKuramaLink_Skill05_065</f>
-			<e type="setSound">Audio/NarutoKuramaLink/CHARGE.ogg</e>
-			<f>NarutoKuramaLink_Skill05_066</f>
-			<f>NarutoKuramaLink_Skill05_067</f>
-			<f>NarutoKuramaLink_Skill05_068</f>
-			<f>NarutoKuramaLink_Skill05_069</f>
-			<f>NarutoKuramaLink_Skill05_070</f>
-			<f>NarutoKuramaLink_Skill05_071</f>
-			<f>NarutoKuramaLink_Skill05_072</f>
-			<f>NarutoKuramaLink_Skill05_073</f>
-			<f>NarutoKuramaLink_Skill05_074</f>
-			<f>NarutoKuramaLink_Skill05_075</f>
-			<f>NarutoKuramaLink_Skill05_076</f>
-			<f>NarutoKuramaLink_Skill05_077</f>
-			<e type="setMon">NarutoKuramaLinkTuji</e>
-			<f>NarutoKuramaLink_Skill05_078</f>
-			<f>NarutoKuramaLink_Skill05_079</f>
-			<f>NarutoKuramaLink_Skill05_080</f>
-			<f>NarutoKuramaLink_Skill05_081</f>
-			<f>NarutoKuramaLink_Skill05_082</f>
-			<f>NarutoKuramaLink_Skill05_083</f>
-			<f>NarutoKuramaLink_Skill05_084</f>
-			<e type="setSound">Audio/NarutoKuramaLink/CHARGERS.ogg</e>
-			<e type="setSound">Audio/NarutoKuramaLink/01_01.ogg</e>
-			<f>NarutoKuramaLink_Skill05_085</f>
-			<f>NarutoKuramaLink_Skill05_086</f>
-			<f>NarutoKuramaLink_Skill05_087</f>
-			<f>NarutoKuramaLink_Skill05_088</f>
-			<f>NarutoKuramaLink_Skill05_089</f>
-			<f>NarutoKuramaLink_Skill05_090</f>
-			<f>NarutoKuramaLink_Skill05_091</f>
-			<f>NarutoKuramaLink_Skill05_092</f>
-			<f>NarutoKuramaLink_Skill05_093</f>
-			<e type="setChargeB">200</e>
-			<f>NarutoKuramaLink_Skill05_094</f>
-			<e type="setSound">Audio/NarutoKuramaLink/SAASKE.ogg</e>
-			<e type="setSound">Audio/NarutoKuramaLink/SRK.ogg</e>
-			<e type="setSound">Audio/NarutoKuramaLink/LightswordS1.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_095</f>
-			<f>NarutoKuramaLink_Skill05_096</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_097</f>
-			<f>NarutoKuramaLink_Skill05_098</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_099</f>
-			<e type="setMon">NarutoKuramaLinkJiuwei</e>
-			<f>NarutoKuramaLink_Skill05_0100</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_0101</f>
-			<f>NarutoKuramaLink_Skill05_0102</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKuramaLink_Skill05_0103</f>
-			<e type="setChargeB">-500</e>
-			<f>NarutoKuramaLink_Vauzi</f>
-			<e type="setTransform">40</e>
+			<f>NarutoKuramaLink_KuramaTrans_38</f>
+			<f>NarutoKuramaLink_KuramaTrans_39</f>
+			<f>NarutoKuramaLink_KuramaTrans_40</f>
+			<f>NarutoKuramaLink_KuramaTrans_41</f>
+			<f>NarutoKuramaLink_KuramaTrans_42</f>
+			<f>NarutoKuramaLink_KuramaTrans_43</f>
+			<f>NarutoKuramaLink_KuramaTrans_44</f>
+			<f>NarutoKuramaLink_KuramaTrans_45</f>
+			<e type="setBuff">17</e>
 			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>NarutoKuramaLink_KuramaIdle_01</f>
+			<f>NarutoKuramaLink_KuramaIdle_02</f>
+			<f>NarutoKuramaLink_KuramaIdle_03</f>
+			<f>NarutoKuramaLink_KuramaIdle_04</f>
+			<f>NarutoKuramaLink_KuramaIdle_05</f>
+			<f>NarutoKuramaLink_KuramaIdle_06</f>
+			<f>NarutoKuramaLink_KuramaIdle_07</f>
+			<f>NarutoKuramaLink_KuramaIdle_08</f>
+			<f>NarutoKuramaLink_KuramaIdle_09</f>
+			<f>NarutoKuramaLink_KuramaIdle_10</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoKuramaLink_KuramaWalk_01</f>
+			<f>NarutoKuramaLink_KuramaWalk_02</f>
+			<f>NarutoKuramaLink_KuramaWalk_03</f>
+			<f>NarutoKuramaLink_KuramaWalk_04</f>
+			<f>NarutoKuramaLink_KuramaWalk_05</f>
+			<f>NarutoKuramaLink_KuramaWalk_06</f>
+			<f>NarutoKuramaLink_KuramaWalk_07</f>
+			<f>NarutoKuramaLink_KuramaWalk_08</f>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">160</p>
+			<p type="attackRangeX">140</p>
+			<p type="attackRangeY">56</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoKuramaLink_KuramaAtk_01</f>
+			<e type="setSound">Audio/NarutoKuramaLink/kurama_combo.ogg</e>
+			<f>NarutoKuramaLink_KuramaAtk_02</f>
+			<f>NarutoKuramaLink_KuramaAtk_03</f>
+			<e type="setSound">Audio/NarutoKuramaLink/RAWR.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoKuramaLink_KuramaAtk_04</f>
+			<e type="setSound">Audio/NarutoKuramaLink/FS.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoKuramaLink_KuramaAtk_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoKuramaLink_KuramaAtk_06</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>NarutoKuramaLink_KuramaAtk_07</f>
+			<f>NarutoKuramaLink_KuramaAtk_08</f>
 		</frame>
 	</action>
 </unit>

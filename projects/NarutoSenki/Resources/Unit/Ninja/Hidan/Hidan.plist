@@ -4,980 +4,395 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>Hidan_AirHurt_001</key>
-		<dict>
-			<key>frame</key>
-			<string>{{807,127},{60,92}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{60,92}}</string>
-			<key>sourceSize</key>
-			<string>{58,90}</string>
-		</dict>
-		<key>Hidan_AirHurt_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{881,206},{60,86}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{60,86}}</string>
-			<key>sourceSize</key>
-			<string>{58,84}</string>
-		</dict>
-		<key>Hidan_Float_001</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1158,150},{92,60}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{92,60}}</string>
-			<key>sourceSize</key>
-			<string>{90,58}</string>
-		</dict>
-		<key>Hidan_Float_002</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1874,146},{60,86}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{60,86}}</string>
-			<key>sourceSize</key>
-			<string>{58,84}</string>
-		</dict>
-		<key>Hidan_Float_003</key>
-		<dict>
-			<key>frame</key>
-			<string>{{291,276},{83,86}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{83,86}}</string>
-			<key>sourceSize</key>
-			<string>{81,84}</string>
-		</dict>
-		<key>Hidan_Hurt_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{177,323},{86,81}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{86,81}}</string>
-			<key>sourceSize</key>
-			<string>{84,79}</string>
-		</dict>
-		<key>Hidan_Hurt_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1608,76},{86,62}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{86,62}}</string>
-			<key>sourceSize</key>
-			<string>{84,60}</string>
-		</dict>
-		<key>Hidan_Idle_001</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1432,1},{86,73}}</string>
-			<key>offset</key>
-			<string>{8.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{16,-1},{86,73}}</string>
-			<key>sourceSize</key>
-			<string>{101,71}</string>
-		</dict>
-		<key>Hidan_Idle_002</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1520,1},{86,73}}</string>
-			<key>offset</key>
-			<string>{8.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{16,-1},{86,73}}</string>
-			<key>sourceSize</key>
-			<string>{101,71}</string>
-		</dict>
-		<key>Hidan_Idle_003</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1855,1},{86,72}}</string>
-			<key>offset</key>
-			<string>{8.5,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{16,0},{86,72}}</string>
-			<key>sourceSize</key>
-			<string>{101,71}</string>
-		</dict>
-		<key>Hidan_Idle_004</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1608,1},{86,73}}</string>
-			<key>offset</key>
-			<string>{8.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{16,-1},{86,73}}</string>
-			<key>sourceSize</key>
-			<string>{101,71}</string>
-		</dict>
 		<key>Hidan_KnockDown_001</key>
 		<dict>
 			<key>frame</key>
-			<string>{{638,127},{79,86}}</string>
+			<string>{{1938,913},{96,109}}</string>
 			<key>offset</key>
-			<string>{1,0}</string>
+			<string>{4.5,-12}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{1,-1},{79,86}}</string>
+			<string>{{7,11},{96,109}}</string>
 			<key>sourceSize</key>
-			<string>{79,84}</string>
-		</dict>
-		<key>Hidan_KnockDown_002</key>
-		<dict>
-			<key>frame</key>
-			<string>{{90,197},{85,93}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{85,93}}</string>
-			<key>sourceSize</key>
-			<string>{83,91}</string>
-		</dict>
-		<key>Hidan_KnockDown_003</key>
-		<dict>
-			<key>frame</key>
-			<string>{{712,286},{92,49}}</string>
-			<key>offset</key>
-			<string>{0,0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{92,49}}</string>
-			<key>sourceSize</key>
-			<string>{90,48}</string>
-		</dict>
-		<key>Hidan_KnockDown_004</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1696,93},{88,60}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{88,60}}</string>
-			<key>sourceSize</key>
-			<string>{86,58}</string>
-		</dict>
-		<key>Hidan_KnockDown_005</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1943,1},{86,70}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{86,70}}</string>
-			<key>sourceSize</key>
-			<string>{84,68}</string>
-		</dict>
-		<key>Hidan_NAttack_001</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1168,1},{86,76}}</string>
-			<key>offset</key>
-			<string>{-23,-14}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{15,27},{86,76}}</string>
-			<key>sourceSize</key>
-			<string>{162,102}</string>
-		</dict>
-		<key>Hidan_NAttack_002</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1256,1},{86,76}}</string>
-			<key>offset</key>
-			<string>{-21,-14}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{17,27},{86,76}}</string>
-			<key>sourceSize</key>
-			<string>{162,102}</string>
-		</dict>
-		<key>Hidan_NAttack_003</key>
-		<dict>
-			<key>frame</key>
-			<string>{{992,1},{86,77}}</string>
-			<key>offset</key>
-			<string>{0,-13.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{38,26},{86,77}}</string>
-			<key>sourceSize</key>
-			<string>{162,102}</string>
-		</dict>
-		<key>Hidan_NAttack_004</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1080,1},{86,77}}</string>
-			<key>offset</key>
-			<string>{0,-13.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{38,26},{86,77}}</string>
-			<key>sourceSize</key>
-			<string>{162,102}</string>
-		</dict>
-		<key>Hidan_NAttack_005</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1696,1},{86,73}}</string>
-			<key>offset</key>
-			<string>{-20,-15.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{18,30},{86,73}}</string>
-			<key>sourceSize</key>
-			<string>{162,102}</string>
-		</dict>
-		<key>Hidan_NAttack_006</key>
-		<dict>
-			<key>frame</key>
-			<string>{{719,127},{86,79}}</string>
-			<key>offset</key>
-			<string>{-12,-12.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{26,24},{86,79}}</string>
-			<key>sourceSize</key>
-			<string>{162,102}</string>
-		</dict>
-		<key>Hidan_NAttack_007</key>
-		<dict>
-			<key>frame</key>
-			<string>{{435,91},{113,103}}</string>
-			<key>offset</key>
-			<string>{24.5,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{49,0},{113,103}}</string>
-			<key>sourceSize</key>
-			<string>{162,102}</string>
-		</dict>
-		<key>Hidan_NAttack_008</key>
-		<dict>
-			<key>frame</key>
-			<string>{{177,251},{112,70}}</string>
-			<key>offset</key>
-			<string>{-1,-17}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{24,33},{112,70}}</string>
-			<key>sourceSize</key>
-			<string>{162,102}</string>
-		</dict>
-		<key>Hidan_NAttack_009</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1256,142},{86,65}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{86,65}}</string>
-			<key>sourceSize</key>
-			<string>{84,63}</string>
+			<string>{101,107}</string>
 		</dict>
 		<key>Hidan_NAttack_010</key>
 		<dict>
 			<key>frame</key>
-			<string>{{992,80},{86,68}}</string>
+			<string>{{773,1965},{185,81}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{35,-7}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{86,68}}</string>
+			<string>{{42,12},{185,81}}</string>
 			<key>sourceSize</key>
-			<string>{84,66}</string>
-		</dict>
-		<key>Hidan_NAttack_011</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1256,79},{94,61}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{94,61}}</string>
-			<key>sourceSize</key>
-			<string>{92,59}</string>
+			<string>{198,91}</string>
 		</dict>
 		<key>Hidan_NAttack_012</key>
 		<dict>
 			<key>frame</key>
-			<string>{{184,182},{139,67}}</string>
+			<string>{{1,1980},{180,66}}</string>
 			<key>offset</key>
-			<string>{34.5,0}</string>
+			<string>{38.5,-14.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{68,-1},{139,67}}</string>
+			<string>{{48,27},{180,66}}</string>
 			<key>sourceSize</key>
-			<string>{206,65}</string>
+			<string>{198,91}</string>
 		</dict>
-		<key>Hidan_Run_01</key>
+		<key>Hidan_NAttack_013</key>
 		<dict>
 			<key>frame</key>
-			<string>{{376,285},{86,63}}</string>
+			<string>{{960,1965},{183,69}}</string>
 			<key>offset</key>
-			<string>{-7,0}</string>
+			<string>{46,-19}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{86,63}}</string>
+			<string>{{54,30},{183,69}}</string>
 			<key>sourceSize</key>
-			<string>{98,61}</string>
+			<string>{198,91}</string>
 		</dict>
-		<key>Hidan_Run_02</key>
+		<key>Hidan_NAttack_014</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1608,140},{86,61}}</string>
+			<string>{{584,1965},{187,81}}</string>
 			<key>offset</key>
-			<string>{-6,-1}</string>
+			<string>{47,-14}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,1},{86,61}}</string>
+			<string>{{52,19},{187,81}}</string>
 			<key>sourceSize</key>
-			<string>{98,61}</string>
+			<string>{198,91}</string>
 		</dict>
-		<key>Hidan_Run_03</key>
+		<key>Hidan_NAttack_016</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1696,218},{86,59}}</string>
+			<string>{{183,1980},{124,58}}</string>
 			<key>offset</key>
-			<string>{-6,-2}</string>
+			<string>{29.5,-18.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,3},{86,59}}</string>
+			<string>{{66,35},{124,58}}</string>
 			<key>sourceSize</key>
-			<string>{98,61}</string>
+			<string>{198,91}</string>
 		</dict>
-		<key>Hidan_Run_04</key>
+		<key>Hidan_Skill01_020</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1017,158},{86,63}}</string>
+			<string>{{1680,1940},{183,106}}</string>
 			<key>offset</key>
-			<string>{-6,0}</string>
+			<string>{1,-85.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,-1},{86,63}}</string>
+			<string>{{8,155},{183,106}}</string>
 			<key>sourceSize</key>
-			<string>{98,61}</string>
+			<string>{198,245}</string>
 		</dict>
-		<key>Hidan_Run_05</key>
+		<key>Hidan_Skill02_003</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1520,141},{86,61}}</string>
+			<string>{{309,1980},{94,62}}</string>
 			<key>offset</key>
-			<string>{-6,-1}</string>
+			<string>{19.5,-50}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,1},{86,61}}</string>
+			<string>{{156,98},{94,62}}</string>
 			<key>sourceSize</key>
-			<string>{98,61}</string>
+			<string>{366,158}</string>
 		</dict>
-		<key>Hidan_Run_06</key>
+		<key>Hidan_Skill02_021</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1516,204},{86,59}}</string>
+			<string>{{1865,1940},{161,102}}</string>
 			<key>offset</key>
-			<string>{-5,-2}</string>
+			<string>{63,-42}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{1,3},{86,59}}</string>
+			<string>{{166,70},{161,102}}</string>
 			<key>sourceSize</key>
-			<string>{98,61}</string>
+			<string>{366,158}</string>
 		</dict>
-		<key>Hidan_Skill01_001</key>
+		<key>Hidan_Skill03_002</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1344,1},{86,76}}</string>
+			<string>{{1938,1024},{88,117}}</string>
 			<key>offset</key>
-			<string>{6.5,-8}</string>
+			<string>{-30,-31.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{32,15},{86,76}}</string>
+			<string>{{91,71},{88,117}}</string>
 			<key>sourceSize</key>
-			<string>{137,90}</string>
+			<string>{330,196}</string>
 		</dict>
-		<key>Hidan_Skill01_002</key>
+		<key>Hidan_Skill03_004</key>
 		<dict>
 			<key>frame</key>
-			<string>{{325,182},{99,92}}</string>
+			<string>{{1938,799},{97,112}}</string>
 			<key>offset</key>
-			<string>{19,0}</string>
+			<string>{4.5,-5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{38,-1},{99,92}}</string>
+			<string>{{121,47},{97,112}}</string>
 			<key>sourceSize</key>
-			<string>{137,90}</string>
-		</dict>
-		<key>Hidan_Skill01_003</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1784,1},{69,90}}</string>
-			<key>offset</key>
-			<string>{4,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{38,1},{69,90}}</string>
-			<key>sourceSize</key>
-			<string>{137,90}</string>
-		</dict>
-		<key>Hidan_Skill01_004</key>
-		<dict>
-			<key>frame</key>
-			<string>{{550,127},{86,87}}</string>
-			<key>offset</key>
-			<string>{-5.5,-2.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{20,4},{86,87}}</string>
-			<key>sourceSize</key>
-			<string>{137,90}</string>
-		</dict>
-		<key>Hidan_Skill01_005</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,299},{86,89}}</string>
-			<key>offset</key>
-			<string>{-5.5,-1.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{20,2},{86,89}}</string>
-			<key>sourceSize</key>
-			<string>{137,90}</string>
-		</dict>
-		<key>Hidan_Skill04_001</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1784,209},{86,60}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{86,60}}</string>
-			<key>sourceSize</key>
-			<string>{84,58}</string>
-		</dict>
-		<key>Hidan_Skill04_002</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,197},{87,100}}</string>
-			<key>offset</key>
-			<string>{-18,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{87,100}}</string>
-			<key>sourceSize</key>
-			<string>{121,98}</string>
-		</dict>
-		<key>Hidan_Skill04_003</key>
-		<dict>
-			<key>frame</key>
-			<string>{{873,1},{117,125}}</string>
-			<key>offset</key>
-			<string>{3,4.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{5,-1},{117,125}}</string>
-			<key>sourceSize</key>
-			<string>{121,132}</string>
-		</dict>
-		<key>Hidan_Skill04_004</key>
-		<dict>
-			<key>frame</key>
-			<string>{{90,390},{69,99}}</string>
-			<key>offset</key>
-			<string>{3,6}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{29,-1},{69,99}}</string>
-			<key>sourceSize</key>
-			<string>{121,109}</string>
-		</dict>
-		<key>Hidan_Skill04_005</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,472},{69,99}}</string>
-			<key>offset</key>
-			<string>{1,1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{29,4},{69,99}}</string>
-			<key>sourceSize</key>
-			<string>{125,109}</string>
-		</dict>
-		<key>Hidan_Skill04_006</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,390},{87,80}}</string>
-			<key>offset</key>
-			<string>{16,-14.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{35,29},{87,80}}</string>
-			<key>sourceSize</key>
-			<string>{125,109}</string>
-		</dict>
-		<key>Hidan_Skill04_007</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1428,147},{86,61}}</string>
-			<key>offset</key>
-			<string>{-1.5,-34}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{34,67},{86,61}}</string>
-			<key>sourceSize</key>
-			<string>{157,127}</string>
-		</dict>
-		<key>Hidan_Skill04_008</key>
-		<dict>
-			<key>frame</key>
-			<string>{{435,1},{194,88}}</string>
-			<key>offset</key>
-			<string>{43,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{137,3},{194,88}}</string>
-			<key>sourceSize</key>
-			<string>{382,90}</string>
-		</dict>
-		<key>Hidan_Skill04_009</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1},{246,92}}</string>
-			<key>offset</key>
-			<string>{69,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{137,-1},{246,92}}</string>
-			<key>sourceSize</key>
-			<string>{382,90}</string>
-		</dict>
-		<key>Hidan_Skill04_010</key>
-		<dict>
-			<key>frame</key>
-			<string>{{631,1},{240,61}}</string>
-			<key>offset</key>
-			<string>{66,-15.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{137,30},{240,61}}</string>
-			<key>sourceSize</key>
-			<string>{382,90}</string>
-		</dict>
-		<key>Hidan_Skill04_011</key>
-		<dict>
-			<key>frame</key>
-			<string>{{631,64},{201,61}}</string>
-			<key>offset</key>
-			<string>{46.5,-15.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{137,30},{201,61}}</string>
-			<key>sourceSize</key>
-			<string>{382,90}</string>
-		</dict>
-		<key>Hidan_Skill04_012</key>
-		<dict>
-			<key>frame</key>
-			<string>{{337,104},{93,75}}</string>
-			<key>offset</key>
-			<string>{-21.5,-14}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{23,27},{93,75}}</string>
-			<key>sourceSize</key>
-			<string>{182,101}</string>
-		</dict>
-		<key>Hidan_Skill04_013</key>
-		<dict>
-			<key>frame</key>
-			<string>{{249,1},{184,101}}</string>
-			<key>offset</key>
-			<string>{0,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,1},{184,101}}</string>
-			<key>sourceSize</key>
-			<string>{182,101}</string>
-		</dict>
-		<key>Hidan_Skill04_014</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,95},{181,100}}</string>
-			<key>offset</key>
-			<string>{-0.5,-1.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,2},{181,100}}</string>
-			<key>sourceSize</key>
-			<string>{182,101}</string>
-		</dict>
-		<key>Hidan_Skill04_015</key>
-		<dict>
-			<key>frame</key>
-			<string>{{184,104},{151,76}}</string>
-			<key>offset</key>
-			<string>{-10.5,-13.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{5,26},{151,76}}</string>
-			<key>sourceSize</key>
-			<string>{182,101}</string>
-		</dict>
-		<key>Hidan_Skill05_001</key>
-		<dict>
-			<key>frame</key>
-			<string>{{719,208},{72,76}}</string>
-			<key>offset</key>
-			<string>{0,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{3,1},{72,76}}</string>
-			<key>sourceSize</key>
-			<string>{78,76}</string>
-		</dict>
-		<key>Hidan_Skill05_002</key>
-		<dict>
-			<key>frame</key>
-			<string>{{638,215},{72,76}}</string>
-			<key>offset</key>
-			<string>{0,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{3,1},{72,76}}</string>
-			<key>sourceSize</key>
-			<string>{78,76}</string>
-		</dict>
-		<key>Hidan_Skill05_003</key>
-		<dict>
-			<key>frame</key>
-			<string>{{869,128},{72,76}}</string>
-			<key>offset</key>
-			<string>{0,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{3,1},{72,76}}</string>
-			<key>sourceSize</key>
-			<string>{78,76}</string>
-		</dict>
-		<key>Hidan_Skill05_004</key>
-		<dict>
-			<key>frame</key>
-			<string>{{514,216},{72,76}}</string>
-			<key>offset</key>
-			<string>{0,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{3,1},{72,76}}</string>
-			<key>sourceSize</key>
-			<string>{78,76}</string>
+			<string>{330,196}</string>
 		</dict>
 		<key>Hidan_Skill05_005</key>
 		<dict>
 			<key>frame</key>
-			<string>{{943,150},{72,76}}</string>
+			<string>{{1938,1143},{97,61}}</string>
 			<key>offset</key>
-			<string>{0,-1}</string>
+			<string>{-3,-5.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{3,1},{72,76}}</string>
+			<string>{{6,27},{97,61}}</string>
 			<key>sourceSize</key>
-			<string>{78,76}</string>
+			<string>{114,104}</string>
 		</dict>
 		<key>Hidan_Skill05_006</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1352,79},{74,76}}</string>
+			<string>{{405,1980},{92,62}}</string>
 			<key>offset</key>
-			<string>{1,-1}</string>
+			<string>{-3.5,-6}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{3,1},{74,76}}</string>
+			<string>{{8,27},{92,62}}</string>
 			<key>sourceSize</key>
-			<string>{78,76}</string>
+			<string>{114,104}</string>
 		</dict>
-		<key>Hidan_Skill05_007</key>
+		<key>Hidan_Skill05_014</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1080,80},{76,76}}</string>
+			<string>{{1680,1579},{326,359}}</string>
 			<key>offset</key>
-			<string>{2,-1}</string>
+			<string>{32,-65}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{3,1},{76,76}}</string>
+			<string>{{214,92},{326,359}}</string>
 			<key>sourceSize</key>
-			<string>{78,76}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Skill10_001</key>
+		<key>Hidan_Skill05_015</key>
 		<dict>
 			<key>frame</key>
-			<string>{{426,196},{86,87}}</string>
+			<string>{{1680,1210},{367,367}}</string>
 			<key>offset</key>
-			<string>{3,-1}</string>
+			<string>{32.5,-69}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{5,1},{86,87}}</string>
+			<string>{{194,92},{367,367}}</string>
 			<key>sourceSize</key>
-			<string>{90,87}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Skill10_002</key>
+		<key>Hidan_Skill05_031</key>
 		<dict>
 			<key>frame</key>
-			<string>{{89,299},{86,89}}</string>
+			<string>{{1167,1626},{511,413}}</string>
 			<key>offset</key>
-			<string>{3,0}</string>
+			<string>{57.5,-94}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{5,-1},{86,89}}</string>
+			<string>{{146,94},{511,413}}</string>
 			<key>sourceSize</key>
-			<string>{90,87}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Skill12_001</key>
+		<key>Hidan_Skill05_032</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1943,73},{86,69}}</string>
+			<string>{{1167,1210},{510,414}}</string>
 			<key>offset</key>
-			<string>{7.5,0}</string>
+			<string>{58,-93.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{21,-1},{86,69}}</string>
+			<string>{{148,93},{510,414}}</string>
 			<key>sourceSize</key>
-			<string>{113,67}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Skill12_002</key>
+		<key>Hidan_Skill05_034</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1855,75},{86,69}}</string>
+			<string>{{1,1180},{547,410}}</string>
 			<key>offset</key>
-			<string>{7.5,0}</string>
+			<string>{39.5,-93.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{21,-1},{86,69}}</string>
+			<string>{{110,95},{547,410}}</string>
 			<key>sourceSize</key>
-			<string>{113,67}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Skill12_003</key>
+		<key>Hidan_Skill05_035</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1943,144},{86,69}}</string>
+			<string>{{694,418},{645,406}}</string>
 			<key>offset</key>
-			<string>{7.5,0}</string>
+			<string>{-9.5,-88.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{21,-1},{86,69}}</string>
+			<string>{{12,92},{645,406}}</string>
 			<key>sourceSize</key>
-			<string>{113,67}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Skill12_004</key>
+		<key>Hidan_Skill05_036</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1432,76},{86,69}}</string>
+			<string>{{1355,1},{636,415}}</string>
 			<key>offset</key>
-			<string>{7.5,0}</string>
+			<string>{-5,-93}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{21,-1},{86,69}}</string>
+			<string>{{22,92},{636,415}}</string>
 			<key>sourceSize</key>
-			<string>{113,67}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Skill12_005</key>
+		<key>Hidan_Skill05_037</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1168,79},{86,69}}</string>
+			<string>{{694,1},{659,415}}</string>
 			<key>offset</key>
-			<string>{-14.5,0}</string>
+			<string>{-9.5,-93}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{86,69}}</string>
+			<string>{{6,92},{659,415}}</string>
 			<key>sourceSize</key>
-			<string>{113,67}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Skill12_006</key>
+		<key>Hidan_Skill05_038</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1786,146},{86,61}}</string>
+			<string>{{1,1},{691,415}}</string>
 			<key>offset</key>
-			<string>{-2.5,-4}</string>
+			<string>{-9.5,-93}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{11,7},{86,61}}</string>
+			<string>{{-10,92},{691,415}}</string>
 			<key>sourceSize</key>
-			<string>{113,67}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Walk_01</key>
+		<key>Hidan_Skill05_039</key>
 		<dict>
 			<key>frame</key>
-			<string>{{793,221},{86,63}}</string>
+			<string>{{1,1592},{581,386}}</string>
 			<key>offset</key>
-			<string>{-7,0}</string>
+			<string>{-9.5,-78.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{86,63}}</string>
+			<string>{{44,92},{581,386}}</string>
 			<key>sourceSize</key>
-			<string>{98,61}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Walk_02</key>
+		<key>Hidan_Skill05_040</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1696,155},{86,61}}</string>
+			<string>{{1341,799},{595,409}}</string>
 			<key>offset</key>
-			<string>{-6,-1}</string>
+			<string>{-9.5,-90}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,1},{86,61}}</string>
+			<string>{{38,92},{595,409}}</string>
 			<key>sourceSize</key>
-			<string>{98,61}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Walk_03</key>
+		<key>Hidan_Skill05_055</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1936,215},{86,59}}</string>
+			<string>{{1341,418},{645,379}}</string>
 			<key>offset</key>
-			<string>{-6,-2}</string>
+			<string>{-9.5,-75}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,3},{86,59}}</string>
+			<string>{{12,92},{645,379}}</string>
 			<key>sourceSize</key>
-			<string>{98,61}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Walk_04</key>
+		<key>Hidan_Skill05_056</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1520,76},{86,63}}</string>
+			<string>{{662,826},{627,376}}</string>
 			<key>offset</key>
-			<string>{-6,0}</string>
+			<string>{-8.5,-73.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,-1},{86,63}}</string>
+			<string>{{22,92},{627,376}}</string>
 			<key>sourceSize</key>
-			<string>{98,61}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Walk_05</key>
+		<key>Hidan_Skill05_057</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1608,203},{86,61}}</string>
+			<string>{{1,799},{659,379}}</string>
 			<key>offset</key>
-			<string>{-6,-1}</string>
+			<string>{-9.5,-75}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,1},{86,61}}</string>
+			<string>{{6,92},{659,379}}</string>
 			<key>sourceSize</key>
-			<string>{98,61}</string>
+			<string>{689,413}</string>
 		</dict>
-		<key>Hidan_Walk_06</key>
+		<key>Hidan_Skill05_058</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1784,271},{86,59}}</string>
+			<string>{{1,418},{691,379}}</string>
 			<key>offset</key>
-			<string>{-5,-2}</string>
+			<string>{-9.5,-75}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{1,3},{86,59}}</string>
+			<string>{{-10,92},{691,379}}</string>
 			<key>sourceSize</key>
-			<string>{98,61}</string>
+			<string>{689,413}</string>
+		</dict>
+		<key>Hidan_Skill05_059</key>
+		<dict>
+			<key>frame</key>
+			<string>{{584,1586},{581,377}}</string>
+			<key>offset</key>
+			<string>{-9.5,-74}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{44,92},{581,377}}</string>
+			<key>sourceSize</key>
+			<string>{689,413}</string>
+		</dict>
+		<key>Hidan_Skill05_060</key>
+		<dict>
+			<key>frame</key>
+			<string>{{550,1210},{595,374}}</string>
+			<key>offset</key>
+			<string>{-9.5,-72.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{38,92},{595,374}}</string>
+			<key>sourceSize</key>
+			<string>{689,413}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -987,7 +402,7 @@
 		<key>realTextureFileName</key>
 		<string>Hidan.png</string>
 		<key>size</key>
-		<string>{2031,573}</string>
+		<string>{2048,2048}</string>
 		<key>textureFileName</key>
 		<string>Hidan.png</string>
 	</dict>

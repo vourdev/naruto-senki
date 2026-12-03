@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">InojinLittleBird02</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">724</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Inojin_LittleBirds2_001</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<f>Inojin_LittleBirds2_002</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<f>Inojin_LittleBirds2_003</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Inojin_LittleBirds2_001</f>
+			<f>Inojin_LittleBirds2_002</f>
+			<f>Inojin_LittleBirds2_001</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Inojin_LittleBirdsAtk2_001</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Inojin_LittleBirdsAtk2_001</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">5</e>
+			<e type="setSound">Audio/Inojin/stick_damage.ogg</e>
+			<f>Inojin_LittleBirdsAtk2_002</f>
+			<e type="setDelay">5</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

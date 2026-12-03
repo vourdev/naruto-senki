@@ -26,6 +26,16 @@ enum class State : uint16_t
 class HPBar;
 class Hero;
 
+enum class BuffCategory : uint8_t
+{
+	AttackUp,
+	SpeedUp,
+	DefenseUp,
+	Heal,
+	Stealth,
+	Special
+};
+
 struct ActiveBuff
 {
 	std::string key;
@@ -33,6 +43,9 @@ struct ActiveBuff
 	float duration = 0.0f;
 	float remaining = 0.0f;
 	bool timed = true;
+	std::string shortTag;
+	std::string detail;
+	BuffCategory category = BuffCategory::Special;
 };
 
 class CharacterBase : public Sprite
@@ -172,7 +185,10 @@ public:
 	bool				_isCanGear00;
 	bool				_isCanGear03;
 	bool				_isCanGear06;
+	bool				_isCanGear12;
 	bool				_isGear00SpeedUp = false;
+	bool				_hasVenomGourd = false;
+	bool				_hasYouthBodysuit = false;
 
 	VPROP(int,_walkSpeed,WalkSpeed);
 	int					_originSpeed;
@@ -379,6 +395,8 @@ public:
 	void				enableGear00(float dt);
 	void				enableGear03(float dt);
 	void				enableGear06(float dt);
+	void				enableGear12(float dt);
+	void				endGear12Invincible(float dt);
 
 	void				disableGear1(float dt);
 	void				disableGear2(float dt);
@@ -493,7 +511,9 @@ public:
 	void				healBuff(float dt);
 	void				dehealBuff(float dt);
 
-	void				upsertActiveBuff(const std::string &key, const std::string &iconFrame, float duration, bool timed = true);
+	void				upsertActiveBuff(const std::string &key, const std::string &iconFrame, float duration, bool timed = true,
+										 const std::string &shortTag = "", const std::string &detail = "",
+										 BuffCategory category = BuffCategory::Special);
 	void				removeActiveBuff(const std::string &key);
 	void				clearActiveBuffs();
 	std::string			resolveBuffIconFrame(int skillSlot = 0) const;
@@ -576,6 +596,24 @@ public:
 		if (isPlayer()) {
 			getGameLayer()->getHudLayer()->skill4Button->unLock();
 			getGameLayer()->getHudLayer()->skill5Button->unLock();
+		}
+	}
+	void lockAllSkillButtons() {
+		if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer()) {
+			auto *hud = getGameLayer()->getHudLayer();
+			for (auto *btn : {hud->skill1Button, hud->skill2Button, hud->skill3Button, hud->skill4Button, hud->skill5Button}) {
+				if (btn)
+					btn->setLock();
+			}
+		}
+	}
+	void unlockAllSkillButtons() {
+		if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer()) {
+			auto *hud = getGameLayer()->getHudLayer();
+			for (auto *btn : {hud->skill1Button, hud->skill2Button, hud->skill3Button, hud->skill4Button, hud->skill5Button}) {
+				if (btn)
+					btn->unLock();
+			}
 		}
 	}
 	// character extensions

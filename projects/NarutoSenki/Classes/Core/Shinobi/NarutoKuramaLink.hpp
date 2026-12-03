@@ -1,5 +1,6 @@
 #pragma once
 #include "GenericShinobi.hpp"
+#include "Utils/FormSheets.hpp"
 
 /**
  * NarutoKuramaLink — own class (player and COM). AI: data-driven GenericShinobi profile built
@@ -22,6 +23,9 @@ public:
 
 	void setID(const string &name, Role role, Group group) override
 	{
+		unschedule(schedule_selector(CharacterBase::resumeAction));
+		_inKuramaMode = false;
+		_kuramaAttack = 0;
 		_nAttackHoldTime = 0.0f;
 		_inRikudouHold = false;
 		_triggeredRikudouHold = false;
@@ -34,6 +38,11 @@ public:
 
 	void dead() override
 	{
+		if (_inKuramaMode)
+		{
+			unschedule(schedule_selector(CharacterBase::resumeAction));
+			cleanupKuramaMode();
+		}
 		_nAttackHoldTime = 0.0f;
 		_inRikudouHold = false;
 		_triggeredRikudouHold = false;
@@ -45,6 +54,20 @@ public:
 		if (getName() == HeroEnum::NarutoRikudou && _state == State::O2ATTACK)
 			return 145.0f;
 		return GenericShinobi::getAttackExtentHalfWidth();
+	}
+
+	bool aiCanCast(int skill) override
+	{
+		if (_inKuramaMode)
+			return false;
+		return GenericShinobi::aiCanCast(skill);
+	}
+
+	float aiMeleeRange() override
+	{
+		if (_inKuramaMode)
+			return 140.0f;
+		return GenericShinobi::aiMeleeRange();
 	}
 
 	bool canCancelNAttackOnRelease() const override
@@ -81,6 +104,8 @@ public:
 	{
 		if (type != NAttack)
 			_inRikudouHold = false;
+		if (_inKuramaMode && type != NAttack)
+			return;
 		if (type == NAttack && inGudodamaStance() && skillSPC3Array)
 		{
 			if (isPlayer() && !getGameLayer()->getSkillFinish() && !_isOnlySkillLocked)
@@ -95,6 +120,40 @@ public:
 
 	void changeAction() override
 	{
+		if (getName() == HeroEnum::NarutoKuramaLink && _skillChangeBuffValue == 17)
+		{
+			if (!_inKuramaMode)
+			{
+				_inKuramaMode = true;
+				formsheets::prefetch(HeroEnum::FinalNaruto);
+				if (skillSPC1Array)
+					setIdleAction(createAnimation(skillSPC1Array, 8, true, false));
+				if (skillSPC2Array)
+					setWalkAction(createAnimation(skillSPC2Array, 10, true, false));
+				if (skillSPC3Array)
+					setNAttackAction(createAnimation(skillSPC3Array, 10, false, true));
+
+				setWalkSpeed(256);
+				_originSpeed = 256;
+
+				setTempAttackValue1(getNAttackValue());
+				const uint32_t baseKuramaAtk = getSpcAttackValue3() ? getSpcAttackValue3() : 160;
+				const uint32_t bonus = getTempAttackValue1() > _chainBaseNAttack
+					? getTempAttackValue1() - _chainBaseNAttack
+					: 0;
+				_kuramaAttack = baseKuramaAtk + bonus;
+				setNAttackValue(_kuramaAttack);
+
+				_nAttackRangeX = _spcAttackRangeX3 ? _spcAttackRangeX3 : 140;
+				_nAttackRangeY = _spcAttackRangeY3 ? _spcAttackRangeY3 : 56;
+				_defense += 3000;
+				_isArmored = true;
+				_isOnlySkillLocked = true;
+				lockAllSkillButtons();
+				setBuffEffect("tBuff");
+			}
+			return;
+		}
 		if (inGudodamaStance())
 		{
 			_gudodamaArmed = true;
@@ -124,6 +183,24 @@ public:
 	// stance time is up: throw the ball at the nearest enemy, if any
 	void resumeAction(float dt) override
 	{
+		if (getName() == HeroEnum::NarutoKuramaLink && (_skillChangeBuffValue == 17 || _inKuramaMode))
+		{
+			cleanupKuramaMode();
+			CharacterBase::resumeAction(dt);
+			if (_state != State::DEAD)
+			{
+				setSkillEffect("smk2");
+				setSound("Audio/NarutoKuramaLink/KURAMA.ogg");
+				setTransform();
+				if (_state != State::DEAD)
+				{
+					stopAllActions();
+					_state = State::WALK;
+					idle();
+				}
+			}
+			return;
+		}
 		if (_inRikudouHold)
 		{
 			_inRikudouHold = false;
@@ -210,6 +287,35 @@ private:
 		return _sAttackValue6 + bonus;
 	}
 
+	void cleanupKuramaMode()
+	{
+		_inKuramaMode = false;
+		_skillChangeBuffValue = 0;
+		setIdleAction(createAnimation(idleArray, 5, true, false));
+		setWalkAction(createAnimation(walkArray, 10, true, false));
+		setNAttackAction(createAnimation(nattackArray, 10, false, true));
+
+		_isOnlySkillLocked = false;
+		unlockAllSkillButtons();
+		setWalkSpeed(224);
+		_originSpeed = 224;
+
+		if (hasTempAttackValue1())
+		{
+			int gained = MAX(0, (int)getNAttackValue() - (int)_kuramaAttack);
+			setNAttackValue(getTempAttackValue1() + gained);
+			setTempAttackValue1(0);
+		}
+		_kuramaAttack = 0;
+		resetDefenseValue(3000);
+		_isArmored = false;
+		_nAttackRangeX = 10;
+		_nAttackRangeY = 16;
+		removeBuffEffect("sBuff");
+	}
+
+	bool _inKuramaMode = false;
+	uint32_t _kuramaAttack = 0;
 	bool _gudodamaArmed = false;
 	uint32_t _chainBaseNAttack = 0;
 	FiniteTimeAction *_rikudouHoldAction = nullptr;

@@ -65,6 +65,8 @@ public:
 	void captureOverlayBase();
 	void setGearType(GearType type);
 	void clearGearType();
+	void syncActiveGearBadge(GearType type);
+	void reduceCooldown(int reduceMs);
 
 	void setDisplayFrame(SpriteFrame *newFrame) override;
 	void draw() override;

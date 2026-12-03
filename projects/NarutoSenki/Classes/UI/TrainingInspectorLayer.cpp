@@ -29,9 +29,9 @@ static const GearInfo kGearsInfo[15] = {
 	{ "AKATSUKI CLOAK", false, 500, "Increases max HP by 4000 and increases ramen HP recovery." },
 	{ "FLYING RAIJIN KUNAI", false, 1000, "Grants +40 movement speed and +120 normal attack damage." },
 	{ "SAGE SCROLL", false, 1000, "Grants +200 damage to skills 1-3 and +15% Chakra gain." },
-	{ "FLYING RAIJIN KUNAI", true, 500, "Flickers forward a medium distance, invincible on the way, and cuts 5s off the skill closest to ready." },
+	{ "FLYING RAIJIN SEAL", true, 500, "Flickers forward a medium distance, invincible on the way, and cuts 5s off the skill closest to ready." },
 	{ "VENOM GOURD", false, 1000, "Enemies you hit, and enemies hitting you, gain Chakra worth 33% less of the damage." },
-	{ "YOUTH BODYSUIT", false, 1000, "Increases normal attack speed and grants bonus movement speed." }
+	{ "YOUTH BODYSUIT", false, 1000, "Increases normal attack speed by 30% and grants +40 movement speed." }
 };
 
 TrainingInspectorLayer::TrainingInspectorLayer()
@@ -77,12 +77,16 @@ bool TrainingInspectorLayer::init(RenderTexture *snapshoot)
 	SimpleAudioEngine::sharedEngine()->stopAllEffects();
 	nswos::playUiSfx(nswos::UiSfx::PopupOpen);
 
-	// Preload all 15 gear frames into sprite frame cache if needed
+	// Preload all 15 gear frames into sprite frame cache if needed (prefer NSWOS smallgear art)
 	for (int g = 0; g < kTotalGears; ++g)
 	{
 		if (!getSpriteFrame("gear_{:02d}.png", g))
 		{
-			addSingleSprite(format("Gears/gear_{:02d}.png", g), format("gear_{:02d}.png", g));
+			const string nswosPath = format("UI/NSWOS/hud/smallgear_{:02d}.png", g);
+			if (FileUtils::sharedFileUtils()->isFileExist(nswosPath))
+				addSingleSprite(nswosPath, format("gear_{:02d}.png", g));
+			else
+				addSingleSprite(format("Gears/gear_{:02d}.png", g), format("gear_{:02d}.png", g));
 		}
 	}
 
@@ -364,7 +368,9 @@ void TrainingInspectorLayer::setupUI()
 		_gridIcons[i] = Sprite::createWithSpriteFrameName(format("gear_{:02d}.png", i).c_str());
 		if (_gridIcons[i])
 		{
-			_gridIcons[i]->setScale(0.95f);
+			const CCSize sz = _gridIcons[i]->getContentSize();
+			const float fit = (sz.width > 0.0f && sz.height > 0.0f) ? MIN(36.0f / sz.width, 34.0f / sz.height) : 0.85f;
+			_gridIcons[i]->setScale(fit);
 			_gridIcons[i]->setPosition(Vec2(cx + 22.0f, cy + 21.0f));
 			_dialogNode->addChild(_gridIcons[i], 6);
 		}
@@ -525,7 +531,9 @@ void TrainingInspectorLayer::updateTargetUI()
 			if (frame)
 			{
 				_gearIcons[i]->setDisplayFrame(frame);
-				_gearIcons[i]->setScale(0.95f);
+				const CCSize sz = frame->getOriginalSizeInPixels();
+				const float fit = (sz.width > 0.0f && sz.height > 0.0f) ? MIN(36.0f / sz.width, 34.0f / sz.height) : 0.85f;
+				_gearIcons[i]->setScale(fit);
 				_gearIcons[i]->setVisible(true);
 			}
 			if (_gearBorders[i])

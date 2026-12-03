@@ -89,6 +89,9 @@ enum class GearType : uint8_t
 	Gear09,
 	Gear10,
 	Gear11,
+	Gear12,
+	Gear13,
+	Gear14,
 	None
 };
 

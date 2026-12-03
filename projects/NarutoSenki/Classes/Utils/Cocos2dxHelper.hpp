@@ -287,7 +287,7 @@ static inline void registerCustomHeroUISprites()
 	}
 	// every small gear icon (result screen, Training inspector, HUD fallback) uses the NSWOS
 	// art instead of the 34 px Blacksoul icons from Gears.plist
-	for (int g = 0; g <= 11; ++g)
+	for (int g = 0; g <= 14; ++g)
 	{
 		const string path = format("UI/NSWOS/hud/smallgear_{:02d}.png", g);
 		if (FileUtils::sharedFileUtils()->isFileExist(path))

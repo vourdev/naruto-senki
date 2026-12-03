@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">UrashikiBatangHitam</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">57</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Urashiki_Blank_01</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Urashiki_Blank_01</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+          
+          
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">205</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Urashiki_Besi_Hitam1_01</f>
+			<e type="setDelay">-5</e>
+			<f>Urashiki_Besi_Hitam1_02</f>
+			<e type="setDelay">-5</e>
+			<f>Urashiki_Besi_Hitam1_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<f>Urashiki_Besi_Hitam1_04</f>
+			<e type="setAttackBox">fb_hit</e>
+			<f>Urashiki_Besi_Hitam1_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Besi_Hitam1_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Besi_Hitam1_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Urashiki_Besi_Hitam1_08</f>
+			<e type="setDelay">500</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
