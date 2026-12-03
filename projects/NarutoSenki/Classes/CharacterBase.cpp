@@ -2711,7 +2711,7 @@ void CharacterBase::setBuff(int buffValue)
 		else if ((getName() == HeroEnum::ImmortalSasuke ||
 				  getName() == HeroEnum::Sasuke ||
 				  getName() == HeroEnum::ShindenSasuke ||
-				  getName() == HeroEnum::Shisui) &&
+				  getName() == HeroEnum::Kakashi) &&
 				 _skillChangeBuffValue == 18)
 		{
 			unschedule(schedule_selector(CharacterBase::resumeAction));
@@ -2963,7 +2963,7 @@ void CharacterBase::disableDebuff(float dt)
 	if ((getName() == HeroEnum::ImmortalSasuke ||
 		 getName() == HeroEnum::Itachi ||
 		 getName() == HeroEnum::ShindenSasuke ||
-		 getName() == HeroEnum::Shisui) && _isArmored)
+		 getName() == HeroEnum::Kakashi) && _isArmored)
 	{
 		return;
 	}
