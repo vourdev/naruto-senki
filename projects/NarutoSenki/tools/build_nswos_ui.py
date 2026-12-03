@@ -253,21 +253,26 @@ def card_alpha(im: Image.Image) -> Image.Image:
 
 
 def build_user_cards() -> dict[str, float]:
-    """Trim, fit to 2x HD NSWOS card size (656x992) and return ratio relative to 328 px base."""
+    """Fit mode cards to NSWOS card size (328x496) and online cards to 2x HD (656x992)."""
     ratios = {}
     for key, src in USER_CARDS.items():
         if not src.exists():
             print(f"[NSWOS_UI] {key}: {src.name} missing, card skipped")
             continue
-        im = card_alpha(Image.open(src))
-        bbox = im.getbbox()
-        if bbox:
-            im = im.crop(bbox)
-        im = im.resize(USER_CARD_HD, Image.Resampling.LANCZOS)
+        raw = Image.open(src)
+        has_alpha = raw.mode in ("RGBA", "LA") and raw.getchannel("A").getextrema()[0] < 255
+        im = raw.convert("RGBA") if has_alpha else card_alpha(raw)
+        target = NSWOS_CARD if key.startswith("mode/") else USER_CARD_HD
+        if not (key.startswith("mode/") and has_alpha and im.size in (NSWOS_CARD, USER_CARD_HD)):
+            bbox = im.getbbox()
+            if bbox:
+                im = im.crop(bbox)
+        if im.size != target:
+            im = im.resize(target, Image.Resampling.LANCZOS)
         out = OUT_DIR / f"{key}.png"
         out.parent.mkdir(parents=True, exist_ok=True)
         im.save(out, optimize=True)
-        ratios[key] = USER_CARD_HD[0] / float(NSWOS_CARD[0])
+        ratios[key] = target[0] / float(NSWOS_CARD[0])
     return ratios
 
 
