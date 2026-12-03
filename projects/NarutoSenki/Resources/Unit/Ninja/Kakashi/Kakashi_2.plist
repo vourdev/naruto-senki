@@ -7,7 +7,7 @@
 		<key>KakashiSusanoo_Attack_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{716,1},{272,300}}</string>
+			<string>{{683,295},{272,300}}</string>
 			<key>offset</key>
 			<string>{-3,-11}</string>
 			<key>rotated</key>
@@ -20,7 +20,7 @@
 		<key>KakashiSusanoo_Attack_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{287,299},{272,286}}</string>
+			<string>{{1,506},{272,286}}</string>
 			<key>offset</key>
 			<string>{-9,-18}</string>
 			<key>rotated</key>
@@ -33,7 +33,7 @@
 		<key>KakashiSusanoo_Idle_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{253,587},{226,288}}</string>
+			<string>{{275,701},{226,288}}</string>
 			<key>offset</key>
 			<string>{-2,-2}</string>
 			<key>rotated</key>
@@ -46,7 +46,7 @@
 		<key>KakashiSusanoo_Idle_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{789,445},{224,290}}</string>
+			<string>{{1189,445},{224,290}}</string>
 			<key>offset</key>
 			<string>{1,-1}</string>
 			<key>rotated</key>
@@ -59,7 +59,7 @@
 		<key>KakashiSusanoo_Idle_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{561,303},{226,292}}</string>
+			<string>{{515,597},{226,292}}</string>
 			<key>offset</key>
 			<string>{-2,0}</string>
 			<key>rotated</key>
@@ -72,7 +72,7 @@
 		<key>KakashiSusanoo_Idle_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,796},{226,288}}</string>
+			<string>{{1,794},{226,288}}</string>
 			<key>offset</key>
 			<string>{-2,-2}</string>
 			<key>rotated</key>
@@ -85,7 +85,7 @@
 		<key>KakashiSusanoo_Transform_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1229},{294,158}}</string>
+			<string>{{800,1100},{294,158}}</string>
 			<key>offset</key>
 			<string>{8,-85}</string>
 			<key>rotated</key>
@@ -98,7 +98,7 @@
 		<key>KakashiSusanoo_Transform_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{428,1},{286,296}}</string>
+			<string>{{1,208},{286,296}}</string>
 			<key>offset</key>
 			<string>{2,-16}</string>
 			<key>rotated</key>
@@ -111,7 +111,7 @@
 		<key>KakashiSusanoo_Transform_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,208},{284,292}}</string>
+			<string>{{683,1},{284,292}}</string>
 			<key>offset</key>
 			<string>{13,-18}</string>
 			<key>rotated</key>
@@ -124,85 +124,85 @@
 		<key>KakashiSusanoo_Walk_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1708,587},{234,288}}</string>
+			<string>{{289,341},{224,358}}</string>
 			<key>offset</key>
-			<string>{-4,-2}</string>
+			<string>{-14,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{11,7},{234,288}}</string>
+			<string>{{31,3},{224,358}}</string>
 			<key>sourceSize</key>
-			<string>{264,298}</string>
+			<string>{314,364}</string>
 		</dict>
 		<key>KakashiSusanoo_Walk_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1472,297},{234,290}}</string>
+			<string>{{1683,1},{236,290}}</string>
 			<key>offset</key>
-			<string>{4,-1}</string>
+			<string>{-11,-34}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{19,5},{234,290}}</string>
+			<string>{{28,71},{236,290}}</string>
 			<key>sourceSize</key>
-			<string>{264,298}</string>
+			<string>{314,364}</string>
 		</dict>
 		<key>KakashiSusanoo_Walk_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1714,1},{238,290}}</string>
+			<string>{{1683,293},{233,287}}</string>
 			<key>offset</key>
-			<string>{-10,-1}</string>
+			<string>{-8.5,-35.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{3,5},{238,290}}</string>
+			<string>{{32,74},{233,287}}</string>
 			<key>sourceSize</key>
-			<string>{264,298}</string>
+			<string>{314,364}</string>
 		</dict>
 		<key>KakashiSusanoo_Walk_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,502},{250,292}}</string>
+			<string>{{957,359},{230,298}}</string>
 			<key>offset</key>
-			<string>{2,0}</string>
+			<string>{-9,-30}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{9,3},{250,292}}</string>
+			<string>{{33,63},{230,298}}</string>
 			<key>sourceSize</key>
-			<string>{264,298}</string>
+			<string>{314,364}</string>
 		</dict>
 		<key>KakashiSusanoo_Walk_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{990,1},{240,292}}</string>
+			<string>{{428,1},{253,338}}</string>
 			<key>offset</key>
-			<string>{1,0}</string>
+			<string>{-27.5,-10}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{13,3},{240,292}}</string>
+			<string>{{3,23},{253,338}}</string>
 			<key>sourceSize</key>
-			<string>{264,298}</string>
+			<string>{314,364}</string>
 		</dict>
 		<key>KakashiSusanoo_Walk_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1714,293},{236,292}}</string>
+			<string>{{969,1},{230,356}}</string>
 			<key>offset</key>
-			<string>{-9,0}</string>
+			<string>{-16,-1}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{5,3},{236,292}}</string>
+			<string>{{26,5},{230,356}}</string>
 			<key>sourceSize</key>
-			<string>{264,298}</string>
+			<string>{314,364}</string>
 		</dict>
 		<key>Kakashi_AirHurt_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1996,322},{50,78}}</string>
+			<string>{{158,1084},{50,78}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -215,7 +215,7 @@
 		<key>Kakashi_Float_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1089,699},{54,67}}</string>
+			<string>{{1993,479},{54,67}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -228,7 +228,7 @@
 		<key>Kakashi_Hurt_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1996,402},{50,78}}</string>
+			<string>{{1993,240},{50,78}}</string>
 			<key>offset</key>
 			<string>{0,-4}</string>
 			<key>rotated</key>
@@ -241,7 +241,7 @@
 		<key>Kakashi_Idle_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{481,806},{60,66}}</string>
+			<string>{{1,1974},{60,66}}</string>
 			<key>offset</key>
 			<string>{3,-1}</string>
 			<key>rotated</key>
@@ -254,7 +254,7 @@
 		<key>Kakashi_Idle_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{543,806},{60,65}}</string>
+			<string>{{63,1974},{60,65}}</string>
 			<key>offset</key>
 			<string>{3,-1.5}</string>
 			<key>rotated</key>
@@ -267,7 +267,7 @@
 		<key>Kakashi_Idle_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1015,637},{60,64}}</string>
+			<string>{{187,1974},{60,64}}</string>
 			<key>offset</key>
 			<string>{3,-2}</string>
 			<key>rotated</key>
@@ -280,7 +280,7 @@
 		<key>Kakashi_Idle_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{722,1264},{60,65}}</string>
+			<string>{{125,1974},{60,65}}</string>
 			<key>offset</key>
 			<string>{3,-1.5}</string>
 			<key>rotated</key>
@@ -293,7 +293,7 @@
 		<key>Kakashi_KnockDown_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1996,716},{51,55}}</string>
+			<string>{{1993,605},{51,55}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -306,7 +306,7 @@
 		<key>Kakashi_KnockDown_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{964,913},{53,55}}</string>
+			<string>{{1993,548},{53,55}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -319,7 +319,7 @@
 		<key>Kakashi_NAttack_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1996,562},{50,77}}</string>
+			<string>{{1993,400},{50,77}}</string>
 			<key>offset</key>
 			<string>{0.5,-3}</string>
 			<key>rotated</key>
@@ -332,7 +332,7 @@
 		<key>Kakashi_NAttack_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{215,1389},{75,52}}</string>
+			<string>{{1014,1260},{75,52}}</string>
 			<key>offset</key>
 			<string>{15,-15.5}</string>
 			<key>rotated</key>
@@ -345,7 +345,7 @@
 		<key>Kakashi_NAttack_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1644,1141},{43,68}}</string>
+			<string>{{229,794},{43,68}}</string>
 			<key>offset</key>
 			<string>{9,-6.5}</string>
 			<key>rotated</key>
@@ -358,7 +358,7 @@
 		<key>Kakashi_Shenwei_Move_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{605,806},{58,61}}</string>
+			<string>{{1921,1},{58,61}}</string>
 			<key>offset</key>
 			<string>{-1,-2.5}</string>
 			<key>rotated</key>
@@ -371,7 +371,7 @@
 		<key>Kakashi_Skill01_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1996,243},{51,77}}</string>
+			<string>{{1993,161},{51,77}}</string>
 			<key>offset</key>
 			<string>{2,-49.5}</string>
 			<key>rotated</key>
@@ -384,7 +384,7 @@
 		<key>Kakashi_Skill01_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{906,913},{56,58}}</string>
+			<string>{{800,1040},{56,58}}</string>
 			<key>offset</key>
 			<string>{16.5,-59}</string>
 			<key>rotated</key>
@@ -397,7 +397,7 @@
 		<key>Kakashi_Skill01_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1323,1355},{290,130}}</string>
+			<string>{{210,1785},{290,130}}</string>
 			<key>offset</key>
 			<string>{127.5,-44}</string>
 			<key>rotated</key>
@@ -410,7 +410,7 @@
 		<key>Kakashi_Skill01_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{424,1476},{286,146}}</string>
+			<string>{{682,1473},{286,146}}</string>
 			<key>offset</key>
 			<string>{127.5,-36}</string>
 			<key>rotated</key>
@@ -423,7 +423,7 @@
 		<key>Kakashi_Skill01_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1644,1237},{294,151}}</string>
+			<string>{{1310,1141},{294,151}}</string>
 			<key>offset</key>
 			<string>{133.5,-33.5}</string>
 			<key>rotated</key>
@@ -436,7 +436,7 @@
 		<key>Kakashi_Skill01_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1125,1141},{303,151}}</string>
+			<string>{{281,1216},{303,151}}</string>
 			<key>offset</key>
 			<string>{140,-33.5}</string>
 			<key>rotated</key>
@@ -449,7 +449,7 @@
 		<key>Kakashi_Skill01_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1010,1294},{311,142}}</string>
+			<string>{{1310,1294},{311,142}}</string>
 			<key>offset</key>
 			<string>{144,-38}</string>
 			<key>rotated</key>
@@ -462,7 +462,7 @@
 		<key>Kakashi_Skill01_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{229,877},{321,174}}</string>
+			<string>{{1059,737},{321,174}}</string>
 			<key>offset</key>
 			<string>{149,-22}</string>
 			<key>rotated</key>
@@ -475,7 +475,7 @@
 		<key>Kakashi_Skill01_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{765,737},{322,174}}</string>
+			<string>{{1699,777},{322,174}}</string>
 			<key>offset</key>
 			<string>{149.5,-22}</string>
 			<key>rotated</key>
@@ -488,7 +488,7 @@
 		<key>Kakashi_Skill01_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{516,1088},{278,174}}</string>
+			<string>{{1,1167},{278,174}}</string>
 			<key>offset</key>
 			<string>{127.5,-22}</string>
 			<key>rotated</key>
@@ -501,7 +501,7 @@
 		<key>Kakashi_Skill01_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{841,973},{282,174}}</string>
+			<string>{{516,1040},{282,174}}</string>
 			<key>offset</key>
 			<string>{127.5,-22}</string>
 			<key>rotated</key>
@@ -514,7 +514,7 @@
 		<key>Kakashi_Skill01_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{229,1053},{285,174}}</string>
+			<string>{{229,991},{285,174}}</string>
 			<key>offset</key>
 			<string>{128,-22}</string>
 			<key>rotated</key>
@@ -527,7 +527,7 @@
 		<key>Kakashi_Skill01_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{552,913},{287,173}}</string>
+			<string>{{1649,1133},{287,173}}</string>
 			<key>offset</key>
 			<string>{127,-21.5}</string>
 			<key>rotated</key>
@@ -540,7 +540,7 @@
 		<key>Kakashi_Skill01_15</key>
 		<dict>
 			<key>frame</key>
-			<string>{{841,913},{63,54}}</string>
+			<string>{{210,1917},{63,54}}</string>
 			<key>offset</key>
 			<string>{20,-61}</string>
 			<key>rotated</key>
@@ -553,7 +553,7 @@
 		<key>Kakashi_Skill02_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{789,303},{74,132}}</string>
+			<string>{{1571,445},{74,132}}</string>
 			<key>offset</key>
 			<string>{6,-33}</string>
 			<key>rotated</key>
@@ -566,7 +566,7 @@
 		<key>Kakashi_Skill02_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{931,1362},{74,133}}</string>
+			<string>{{1495,445},{74,133}}</string>
 			<key>offset</key>
 			<string>{7,-28.5}</string>
 			<key>rotated</key>
@@ -579,7 +579,7 @@
 		<key>Kakashi_Skill02_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1625,589},{78,132}}</string>
+			<string>{{1415,445},{78,132}}</string>
 			<key>offset</key>
 			<string>{7,-29}</string>
 			<key>rotated</key>
@@ -592,7 +592,7 @@
 		<key>Kakashi_Skill02_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1125,973},{256,166}}</string>
+			<string>{{424,1430},{256,166}}</string>
 			<key>offset</key>
 			<string>{-14.5,-67}</string>
 			<key>rotated</key>
@@ -605,7 +605,7 @@
 		<key>Kakashi_Skill02_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{481,597},{282,207}}</string>
+			<string>{{1415,582},{282,207}}</string>
 			<key>offset</key>
 			<string>{-23.5,-77.5}</string>
 			<key>rotated</key>
@@ -618,7 +618,7 @@
 		<key>Kakashi_Skill02_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1089,784},{297,187}}</string>
+			<string>{{743,851},{297,187}}</string>
 			<key>offset</key>
 			<string>{-28,-61.5}</string>
 			<key>rotated</key>
@@ -631,7 +631,7 @@
 		<key>Kakashi_Skill02_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1702,877},{292,185}}</string>
+			<string>{{1042,913},{292,185}}</string>
 			<key>offset</key>
 			<string>{-22.5,-56.5}</string>
 			<key>rotated</key>
@@ -644,7 +644,7 @@
 		<key>Kakashi_Skill02_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1015,445},{314,190}}</string>
+			<string>{{743,659},{314,190}}</string>
 			<key>offset</key>
 			<string>{-8.5,-57}</string>
 			<key>rotated</key>
@@ -657,7 +657,7 @@
 		<key>Kakashi_Skill02_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1331,589},{292,193}}</string>
+			<string>{{1699,582},{292,193}}</string>
 			<key>offset</key>
 			<string>{-1.5,-57.5}</string>
 			<key>rotated</key>
@@ -670,7 +670,7 @@
 		<key>Kakashi_Skill02_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1996,1},{51,78}}</string>
+			<string>{{1,1084},{51,78}}</string>
 			<key>offset</key>
 			<string>{3,-83.5}</string>
 			<key>rotated</key>
@@ -683,7 +683,7 @@
 		<key>Kakashi_Skill02_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1996,482},{50,78}}</string>
+			<string>{{1993,320},{50,78}}</string>
 			<key>offset</key>
 			<string>{1.5,-83.5}</string>
 			<key>rotated</key>
@@ -696,7 +696,7 @@
 		<key>Kakashi_Skill02_18</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1944,587},{49,73}}</string>
+			<string>{{1059,659},{49,73}}</string>
 			<key>offset</key>
 			<string>{-1,-85}</string>
 			<key>rotated</key>
@@ -722,7 +722,7 @@
 		<key>Kakashi_Skill02_27</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1388,961},{302,178}}</string>
+			<string>{{1696,953},{302,178}}</string>
 			<key>offset</key>
 			<string>{118.5,-52.5}</string>
 			<key>rotated</key>
@@ -735,7 +735,7 @@
 		<key>Kakashi_Skill02_28</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1692,1064},{311,171}}</string>
+			<string>{{1336,968},{311,171}}</string>
 			<key>offset</key>
 			<string>{123,-53}</string>
 			<key>rotated</key>
@@ -748,7 +748,7 @@
 		<key>Kakashi_Skill02_29</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1388,784},{312,175}}</string>
+			<string>{{1382,791},{312,175}}</string>
 			<key>offset</key>
 			<string>{123.5,-54}</string>
 			<key>rotated</key>
@@ -761,7 +761,7 @@
 		<key>Kakashi_Skill03_01_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{287,208},{54,78}}</string>
+			<string>{{1993,1},{54,78}}</string>
 			<key>offset</key>
 			<string>{0,40}</string>
 			<key>rotated</key>
@@ -774,7 +774,7 @@
 		<key>Kakashi_Skill03_01_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{343,208},{54,78}}</string>
+			<string>{{1993,81},{54,78}}</string>
 			<key>offset</key>
 			<string>{0,60}</string>
 			<key>rotated</key>
@@ -787,7 +787,7 @@
 		<key>Kakashi_Skill03_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1996,81},{50,79}}</string>
+			<string>{{54,1084},{50,79}}</string>
 			<key>offset</key>
 			<string>{0,40}</string>
 			<key>rotated</key>
@@ -800,7 +800,7 @@
 		<key>Kakashi_Skill03_12_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1996,162},{50,79}}</string>
+			<string>{{106,1084},{50,79}}</string>
 			<key>offset</key>
 			<string>{0,20}</string>
 			<key>rotated</key>
@@ -813,7 +813,7 @@
 		<key>Kakashi_Skill03_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1996,641},{49,73}}</string>
+			<string>{{1110,659},{49,73}}</string>
 			<key>offset</key>
 			<string>{-5,-68.5}</string>
 			<key>rotated</key>
@@ -826,7 +826,7 @@
 		<key>Kakashi_Skill03_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1811},{205,205}}</string>
+			<string>{{210,1578},{205,205}}</string>
 			<key>offset</key>
 			<string>{-1,-66.5}</string>
 			<key>rotated</key>
@@ -839,7 +839,7 @@
 		<key>Kakashi_Skill03_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{297,1229},{212,212}}</string>
+			<string>{{586,1216},{212,212}}</string>
 			<key>offset</key>
 			<string>{-1.5,-66}</string>
 			<key>rotated</key>
@@ -852,7 +852,7 @@
 		<key>Kakashi_Skill03_18</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1389},{212,211}}</string>
+			<string>{{1,1343},{212,211}}</string>
 			<key>offset</key>
 			<string>{-1.5,-66.5}</string>
 			<key>rotated</key>
@@ -865,7 +865,7 @@
 		<key>Kakashi_Skill03_19</key>
 		<dict>
 			<key>frame</key>
-			<string>{{722,1362},{207,207}}</string>
+			<string>{{215,1369},{207,207}}</string>
 			<key>offset</key>
 			<string>{-1,-66.5}</string>
 			<key>rotated</key>
@@ -878,7 +878,7 @@
 		<key>Kakashi_Skill03_20</key>
 		<dict>
 			<key>frame</key>
-			<string>{{215,1443},{207,207}}</string>
+			<string>{{1,1556},{207,207}}</string>
 			<key>offset</key>
 			<string>{-1,-66.5}</string>
 			<key>rotated</key>
@@ -891,7 +891,7 @@
 		<key>Kakashi_Skill03_21</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1430,1141},{212,212}}</string>
+			<string>{{1096,1100},{212,212}}</string>
 			<key>offset</key>
 			<string>{-1.5,-66}</string>
 			<key>rotated</key>
@@ -904,7 +904,7 @@
 		<key>Kakashi_Skill03_22</key>
 		<dict>
 			<key>frame</key>
-			<string>{{796,1149},{212,211}}</string>
+			<string>{{800,1260},{212,211}}</string>
 			<key>offset</key>
 			<string>{-1.5,-66.5}</string>
 			<key>rotated</key>
@@ -917,7 +917,7 @@
 		<key>Kakashi_Skill03_23</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1602},{207,207}}</string>
+			<string>{{1,1765},{207,207}}</string>
 			<key>offset</key>
 			<string>{-1,-66.5}</string>
 			<key>rotated</key>
@@ -930,7 +930,7 @@
 		<key>Kakashi_Skill03_24</key>
 		<dict>
 			<key>frame</key>
-			<string>{{511,1264},{209,210}}</string>
+			<string>{{1014,1314},{209,210}}</string>
 			<key>offset</key>
 			<string>{-1,-67}</string>
 			<key>rotated</key>
@@ -943,7 +943,7 @@
 		<key>Kakashi_Skill03_25</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1952,293},{42,81}}</string>
+			<string>{{970,1473},{42,81}}</string>
 			<key>offset</key>
 			<string>{-1.5,-65.5}</string>
 			<key>rotated</key>
@@ -956,7 +956,7 @@
 		<key>Kakashi_Skill04_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1232,1},{480,146}}</string>
+			<string>{{1201,1},{480,146}}</string>
 			<key>offset</key>
 			<string>{8,-224}</string>
 			<key>rotated</key>
@@ -969,7 +969,7 @@
 		<key>Kakashi_Skill04_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1232,149},{480,146}}</string>
+			<string>{{1201,149},{480,146}}</string>
 			<key>offset</key>
 			<string>{8,-224}</string>
 			<key>rotated</key>
@@ -982,7 +982,7 @@
 		<key>Kakashi_Skill04_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{990,297},{480,146}}</string>
+			<string>{{1201,297},{480,146}}</string>
 			<key>offset</key>
 			<string>{8,-224}</string>
 			<key>rotated</key>
@@ -995,7 +995,7 @@
 		<key>Kakashi_Skill04_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1077,637},{64,60}}</string>
+			<string>{{743,597},{64,60}}</string>
 			<key>offset</key>
 			<string>{0,-202}</string>
 			<key>rotated</key>
@@ -1013,7 +1013,7 @@
 		<key>realTextureFileName</key>
 		<string>Kakashi_2.png</string>
 		<key>size</key>
-		<string>{2048,2018}</string>
+		<string>{2048,2042}</string>
 		<key>textureFileName</key>
 		<string>Kakashi_2.png</string>
 	</dict>

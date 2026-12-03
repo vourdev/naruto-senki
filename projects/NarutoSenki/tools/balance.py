@@ -142,7 +142,7 @@ BEAST_MODE = {"OugaYatsume": {"skill": "skill03", "nattack": "skill09",
                               "summon_nattack": "skill12", "summon_bonus": "skill02"}}
 # Buff-transform forms (e.g. ShindenSasuke skill05 cBuff 18): damage = skill11 hits x swings during attackRangeY s.
 BUFF_TRANSFORM_ATTACK = {"ShindenSasuke": "skill11", "Hamura": "skill12", "Kakashi": "skill11",
-                         "NarutoKuramaLink": "skill12", "Deepa": "skill12"}
+                         "Shisui": "skill11", "NarutoKuramaLink": "skill12", "Deepa": "skill12"}
 SWING_INTERVAL = 1.5
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
 TOLERANCE = 0.25          # within +-25% of the curve target
