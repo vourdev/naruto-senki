@@ -131,13 +131,17 @@
 			<f>Hidan_Skill01_005</f>
 			<f>Hidan_Skill01_006</f>
 			<f>Hidan_Skill01_007</f>
+			<e type="setAttackBox">c_hit</e>
 			<e type="setSound">Audio/Hidan/SndSkill01_01.ogg</e>
 			<f>Hidan_Skill01_008</f>
 			<f>Hidan_Skill01_009</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>Hidan_Skill01_010</f>
 			<f>Hidan_Skill01_011</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>Hidan_Skill01_012</f>
 			<f>Hidan_Skill01_013</f>
+			<e type="setAttackBox">l_hit</e>
 			<f>Hidan_Skill01_014</f>
 			<f>Hidan_Skill01_015</f>
 			<f>Hidan_Skill01_016</f>

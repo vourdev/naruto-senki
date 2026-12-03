@@ -1303,6 +1303,27 @@ TEST(unit_mirror_replays_every_action_counter_change)
 	CHECK(!steps[0].replay);
 }
 
+TEST(damage_batch_roundtrip)
+{
+	DamageBatch in;
+	in.tick = 420;
+	in.popups.push_back({1234.0f, 96.0f, 350u, 0, 1, 5});
+	in.popups.push_back({1500.0f, 80.0f, 1280u, 2 | 0x04, 255, 255});
+	const auto bytes = toBytes(in);
+	DamageBatch out;
+	CHECK(fromBytes(bytes, out));
+	CHECK_EQ(out.tick, 420u);
+	CHECK_EQ(out.popups.size(), 2u);
+	CHECK_EQ(out.popups[0].value, 350u);
+	CHECK_EQ(out.popups[0].style, 0u);
+	CHECK_EQ(out.popups[0].attackerSlot, 1u);
+	CHECK_EQ(out.popups[0].targetSlot, 5u);
+	CHECK_EQ(out.popups[1].value, 1280u);
+	CHECK_EQ(out.popups[1].style, uint8_t(2 | 0x04));
+	CHECK_EQ(out.popups[1].attackerSlot, 255u);
+	CHECK_EQ(out.popups[1].targetSlot, 255u);
+}
+
 int main()
 {
 	int failed = 0;

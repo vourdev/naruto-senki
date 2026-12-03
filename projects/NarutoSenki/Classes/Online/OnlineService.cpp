@@ -329,6 +329,12 @@ void OnlineService::broadcastBattleEvent(const BattleEvent &ev)
 		_host->broadcastBattleEvent(ev);
 }
 
+void OnlineService::broadcastDamageBatch(const DamageBatch &batch)
+{
+	if (_host)
+		_host->broadcastDamageBatch(batch);
+}
+
 bool OnlineService::finishHostMatch(bool konohaWin, uint16_t kKills, uint16_t aKills, uint16_t totalSec)
 {
 	return _host && _host->finishMatch(konohaWin, kKills, aKills, totalSec);
@@ -357,6 +363,11 @@ std::vector<BattleEvent> OnlineService::pollBattleEvents()
 	std::vector<BattleEvent> out;
 	out.swap(_lateBattleEvents);
 	return out;
+}
+
+std::vector<DamageBatch> OnlineService::pollDamageBatches()
+{
+	return _client ? _client->pollDamageBatches() : std::vector<DamageBatch>{};
 }
 
 void OnlineService::update(float)

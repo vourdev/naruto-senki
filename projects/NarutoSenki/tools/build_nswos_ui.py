@@ -568,6 +568,11 @@ def build_heroes() -> dict[str, float]:
         "Mangetsu": 0.74,
         "Hamura": 0.78,
         "Momoshiki": 0.88,
+        "Deepa": 0.61,
+        "Inojin": 0.56,
+        "Jura": 0.62,
+        "Tsubaki": 0.71,
+        "Urashiki": 0.65,
     }
     ratios = {}
     with tempfile.TemporaryDirectory() as tmp:

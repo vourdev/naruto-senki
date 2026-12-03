@@ -16,12 +16,28 @@
 #include "Online/Battle/UnitMirror.h"
 #include "Online/OnlineService.h"
 #include "Utils/Diagnostics.hpp"
+#include <cmath>
+#include <cstdlib>
 #include <map>
+#include <unordered_map>
 #include "UI/NswosTheme.hpp"
 #include "UI/NswosOptions.hpp"
 #include "Systems/BattleRuntimeSystem.hpp"
 #include "Systems/SpawnSystem.hpp"
 #include "Systems/SessionState.hpp"
+
+struct OnlineSmoothBody
+{
+	bool active = false;
+	float targetX = 0.0f;
+	float targetY = 0.0f;
+	float velX = 0.0f;
+	float velY = 0.0f;
+	uint32_t lastTick = 0;
+	double lastRecvSec = 0.0;
+	uint8_t state = 0;
+	bool flipX = false;
+};
 
 // Online battle state kept out of GameLayer.h (online isolation rule)
 struct OnlineSyncState
@@ -29,6 +45,8 @@ struct OnlineSyncState
 	online::SnapshotAssembler assembler;
 	online::UnitMirror units;
 	std::map<std::string, bool> unitSheetLoaded; // unit name -> Idle frame present (checked once)
+	std::vector<online::DamagePopup> damageQueue;
+	std::unordered_map<CharacterBase *, OnlineSmoothBody> bodies;
 };
 
 GameLayer *_gLayer = nullptr;
@@ -1241,6 +1259,9 @@ void GameLayer::attackButtonClick(ABType type)
 			if ((_onlinePendingBtnEdges & bit) && _onlineBeginTriggered)
 				flushOnlineInput(online::OnlineService::get()->nowSec());
 			_onlinePendingBtnEdges |= bit;
+			// Optimistic local NAttack so joiners swing immediately at 60 FPS without waiting 1+ RTT.
+			if (type == NAttack && currentPlayer && currentPlayer->isFreeState())
+				currentPlayer->attack(NAttack);
 		}
 		return;
 	}
@@ -2347,27 +2368,170 @@ void replayOnlineUnitAction(CharacterBase *u, uint8_t action)
 inline uint8_t onlineGroupBit(Group g) { return g == Group::Konoha ? 0 : 1; }
 inline Group onlineGroupOf(uint8_t bit) { return bit == 0 ? Group::Konoha : Group::Akatsuki; }
 
-// Joiner: pull a puppet minion/clone/guardian towards the host's position and basic state.
-// Units with an action counter (UnitSnap) replay attacks from it, so playAttack is off for them.
-void followOnlineState(CharacterBase *unit, float x, float y, bool flipX, State target, float snapDist,
-					   bool playAttack = true)
+bool isOnlineSkillState(State st)
 {
-	const float dx = x - unit->getPositionX();
-	const float dy = y - unit->getPositionY();
-	if (dx * dx + dy * dy > snapDist * snapDist)
-		unit->setPosition(Vec2(x, y));
-	else
-		unit->setPosition(Vec2(unit->getPositionX() + dx * 0.45f, unit->getPositionY() + dy * 0.45f));
-	unit->_isFlipped = flipX;
-	unit->setFlipX(flipX);
+	return st == State::SATTACK || st == State::OATTACK || st == State::O2ATTACK;
+}
+
+bool isOnlineHitState(State st)
+{
+	return st == State::HURT || st == State::AIRHURT || st == State::FLOAT || st == State::KNOCKDOWN;
+}
+
+// Joiner: record snapshot target + smoothed 2D velocity and sync non-movement animations.
+void recordOnlineSmoothTarget(OnlineSyncState *sync, CharacterBase *unit, float x, float y, bool flipX,
+							  State target, uint32_t tick, double now, float snapDist, bool playAttack,
+							  bool isLocalPlayer)
+{
+	if (!unit)
+		return;
+	if (sync)
+	{
+		OnlineSmoothBody &b = sync->bodies[unit];
+		if (!b.active)
+		{
+			b.active = true;
+			b.targetX = x;
+			b.targetY = y;
+			b.velX = 0.0f;
+			b.velY = 0.0f;
+			b.lastTick = tick;
+			b.lastRecvSec = now;
+			if (!isLocalPlayer)
+				unit->setPosition(Vec2(x, y));
+		}
+		else if (tick > b.lastTick)
+		{
+			const double rawDt = now - b.lastRecvSec;
+			const float rx = x - b.targetX;
+			const float ry = y - b.targetY;
+			const float jump2 = rx * rx + ry * ry;
+			if (jump2 > snapDist * snapDist || rawDt > 0.35)
+			{
+				b.velX = 0.0f;
+				b.velY = 0.0f;
+				if (!isLocalPlayer && jump2 > snapDist * snapDist)
+					unit->setPosition(Vec2(x, y));
+			}
+			else if (target == State::WALK || target == State::FLOAT)
+			{
+				const float sdt = std::max(0.016f, std::min(static_cast<float>(rawDt), 0.16f));
+				const float nvx = std::max(-650.0f, std::min(650.0f, rx / sdt));
+				const float nvy = std::max(-450.0f, std::min(450.0f, ry / sdt));
+				if (b.velX == 0.0f && b.velY == 0.0f)
+				{
+					b.velX = nvx;
+					b.velY = nvy;
+				}
+				else
+				{
+					b.velX = 0.65f * nvx + 0.35f * b.velX;
+					b.velY = 0.65f * nvy + 0.35f * b.velY;
+				}
+			}
+			else
+			{
+				b.velX *= 0.25f;
+				b.velY *= 0.25f;
+			}
+			b.targetX = x;
+			b.targetY = y;
+			b.lastTick = tick;
+			b.lastRecvSec = now;
+		}
+		b.state = static_cast<uint8_t>(target);
+		b.flipX = flipX;
+	}
 
 	const State cur = unit->getState();
-	if (target == State::WALK && cur == State::IDLE)
+	if (isLocalPlayer)
+	{
+		if (isOnlineHitState(target))
+			unit->syncOnlineVisualState(target, flipX);
+		else if (target == State::IDLE && isOnlineHitState(cur))
+			unit->idle();
+		if (cur != State::WALK && !isOnlineSkillState(cur) && cur != State::NATTACK)
+		{
+			unit->_isFlipped = flipX;
+			unit->setFlipX(flipX);
+		}
+		return;
+	}
+
+	unit->_isFlipped = flipX;
+	unit->setFlipX(flipX);
+	if (isOnlineHitState(target))
+	{
+		if (!isOnlineSkillState(cur))
+			unit->syncOnlineVisualState(target, flipX);
+	}
+	else if (target == State::WALK && cur == State::IDLE)
+	{
 		unit->walk(Vec2(flipX ? -1.0f : 1.0f, 0.0f));
+	}
 	else if (playAttack && target == State::NATTACK && (cur == State::IDLE || cur == State::WALK))
+	{
 		unit->attack(NAttack);
-	else if (target == State::IDLE && cur == State::WALK)
+	}
+	else if (target == State::IDLE && (cur == State::WALK || isOnlineHitState(cur)))
+	{
 		unit->idle();
+	}
+}
+
+void advanceOnlineSmoothBody(GameLayer *layer, CharacterBase *unit, const OnlineSmoothBody &b, float dt,
+							 double now, bool isLocalPlayer, bool localMoving, bool keepSkillLocal)
+{
+	if (!unit || !b.active || unit->getState() == State::DEAD)
+		return;
+
+	const State cur = unit->getState();
+	const State snapState = static_cast<State>(b.state);
+	const bool allowExtrapolate = (snapState == State::WALK || snapState == State::FLOAT);
+	const float maxLead = isLocalPlayer ? 0.12f : 0.08f;
+	const float lead = allowExtrapolate ? std::max(0.0f, std::min(static_cast<float>(now - b.lastRecvSec), maxLead)) : 0.0f;
+	const float predX = b.targetX + b.velX * lead;
+	const float predY = b.targetY + b.velY * lead;
+	const float curX = unit->getPositionX();
+	const float curY = unit->getPositionY();
+	const float dx = predX - curX;
+	const float dy = predY - curY;
+	const float err2 = dx * dx + dy * dy;
+
+	// Never stomp position while a skill dash/jump Cocos action runs locally unless badly desynced.
+	if (keepSkillLocal && isOnlineSkillState(cur))
+	{
+		if (err2 > 160.0f * 160.0f)
+			unit->setPosition(Vec2(b.targetX, b.targetY));
+		layer->reorderChild(unit, -int(unit->getPositionY()));
+		return;
+	}
+
+	if (isLocalPlayer && localMoving)
+	{
+		// Keep local movement prediction crisp inside a generous deadband; gently correct larger drift.
+		if (err2 > 220.0f * 220.0f)
+			unit->setPosition(Vec2(b.targetX, b.targetY));
+		else if (err2 > 72.0f * 72.0f)
+		{
+			const float rate = (err2 > 140.0f * 140.0f) ? 10.0f : 3.5f;
+			const float alpha = 1.0f - std::exp(-rate * dt);
+			unit->setPosition(Vec2(curX + dx * alpha, curY + dy * alpha));
+		}
+		layer->reorderChild(unit, -int(unit->getPositionY()));
+		return;
+	}
+
+	if (err2 > 180.0f * 180.0f)
+	{
+		unit->setPosition(Vec2(b.targetX, b.targetY));
+	}
+	else if (err2 > 0.25f)
+	{
+		const float alpha = 1.0f - std::exp(-18.0f * dt);
+		unit->setPosition(Vec2(curX + dx * alpha, curY + dy * alpha));
+	}
+	layer->reorderChild(unit, -int(unit->getPositionY()));
 }
 } // namespace
 
@@ -2451,6 +2615,27 @@ void GameLayer::notifyOnlineTowerDestroyed(int towerCharId, const string &slayer
 	ev.arg1 = static_cast<uint16_t>(towerCharId);
 	ev.name = slayerName;
 	online::OnlineService::get()->broadcastBattleEvent(ev);
+}
+
+void GameLayer::onUnitDamaged(CharacterBase *victim, CharacterBase *attacker, int realValue, int criticalValue)
+{
+	if (!isOnlineHost() || !victim || realValue <= 0)
+		return;
+	if (!_onlineSync)
+		_onlineSync.reset(new OnlineSyncState());
+	if (_onlineSync->damageQueue.size() >= 64)
+		return;
+	online::DamagePopup pop;
+	pop.x = victim->getPositionX();
+	pop.y = victim->getPositionY() + victim->getHeight();
+	pop.value = static_cast<uint32_t>(realValue);
+	uint8_t style = criticalValue <= 20 ? 0 : (criticalValue <= 40 ? 1 : 2);
+	if (victim->isFlog())
+		style |= 0x04;
+	pop.style = style;
+	pop.attackerSlot = attacker ? (attacker->_onlineSlot != 255 ? attacker->_onlineSlot : onlineOwnerSlot(attacker)) : 255;
+	pop.targetSlot = victim->_onlineSlot;
+	_onlineSync->damageQueue.push_back(pop);
 }
 
 bool GameLayer::tryOnlineGearBuy(GearType type)
@@ -2763,6 +2948,13 @@ void GameLayer::broadcastOnlineSnapshot()
 	}
 
 	online::OnlineService::get()->broadcastSnapshot(snap);
+	if (_onlineSync && !_onlineSync->damageQueue.empty())
+	{
+		online::DamageBatch batch;
+		batch.tick = snap.tick;
+		batch.popups.swap(_onlineSync->damageQueue);
+		online::OnlineService::get()->broadcastDamageBatch(batch);
+	}
 }
 
 template <class Snapshot>
@@ -2797,7 +2989,7 @@ void GameLayer::applyOnlineSnapshotHeader(const Snapshot &snap)
 }
 
 template <class HeroSnap>
-void GameLayer::applyOnlineHeroSnap(const HeroSnap &hs)
+void GameLayer::applyOnlineHeroSnap(const HeroSnap &hs, uint32_t snapTick)
 {
 	Hero *hero = (hs.slotIndex < _onlineSlotHeroes.size()) ? _onlineSlotHeroes[hs.slotIndex] : nullptr;
 	if (!hero)
@@ -2888,69 +3080,45 @@ void GameLayer::applyOnlineHeroSnap(const HeroSnap &hs)
 
 	if (!isDead)
 	{
-		const float dx = hs.x - hero->getPositionX();
-		const float dy = hs.y - hero->getPositionY();
-		const float d2 = dx * dx + dy * dy;
-		if (hero == currentPlayer)
-		{
-			const bool localMoving = (_onlineJoyX != 0 || _onlineJoyY != 0 || hero->getState() == State::WALK);
-			if (localMoving)
-			{
-				// Keep local movement prediction fluid while still correcting severe desync
-				if (d2 > 160.0f * 160.0f)
-					hero->setPosition(Vec2(hs.x, hs.y));
-				else if (d2 > 88.0f * 88.0f)
-					hero->setPosition(Vec2(hero->getPositionX() + dx * 0.18f, hero->getPositionY() + dy * 0.18f));
-				if (_onlineJoyX == 0 && d2 > 88.0f * 88.0f)
-				{
-					hero->_isFlipped = flipX;
-					hero->setFlipX(flipX);
-				}
-			}
-			else
-			{
-				if (d2 > 140.0f * 140.0f)
-					hero->setPosition(Vec2(hs.x, hs.y));
-				else if (d2 > 10.0f * 10.0f)
-					hero->setPosition(Vec2(hero->getPositionX() + dx * 0.35f, hero->getPositionY() + dy * 0.35f));
-				hero->_isFlipped = flipX;
-				hero->setFlipX(flipX);
-			}
-		}
-		else
-		{
-			if (d2 > 96.0f * 96.0f)
-				hero->setPosition(Vec2(hs.x, hs.y));
-			else
-				hero->setPosition(Vec2(hero->getPositionX() + dx * 0.45f, hero->getPositionY() + dy * 0.45f));
-			hero->_isFlipped = flipX;
-			hero->setFlipX(flipX);
-			const State targetState = static_cast<State>(hs.state);
-			if (targetState == State::IDLE && hero->getState() == State::WALK)
-				hero->idle();
-			else if (targetState == State::WALK && hero->getState() == State::IDLE)
-				hero->walk(Vec2(flipX ? -1.0f : 1.0f, 0.0f));
-		}
+		const double svcNow = online::OnlineService::get()->nowSec();
+		const State targetState = static_cast<State>(hs.state);
+		recordOnlineSmoothTarget(_onlineSync.get(), hero, hs.x, hs.y, flipX, targetState, snapTick, svcNow,
+								 hero == currentPlayer ? 180.0f : 140.0f, false, hero == currentPlayer);
 		reorderChild(hero, -hero->getPositionY());
 
-		// basic attacks: the host counts swings, the puppet plays one per new count
-		if (hs.nAttackSeq != hero->_onlineNAttackSeq)
+		// Basic attacks: host counts swings; reconcile without mid-swing truncation or double-swings.
+		const uint8_t delta = static_cast<uint8_t>(hs.nAttackSeq - hero->_onlineNAttackSeq);
+		if (delta > 0)
 		{
 			hero->_onlineNAttackSeq = hs.nAttackSeq;
-			const State cur = hero->getState();
-			if (cur == State::NATTACK)
-				hero->setState(State::IDLE);
-			if (cur == State::IDLE || cur == State::WALK || cur == State::NATTACK)
+			if (hero->_onlineLocalPredNAttack >= delta)
 			{
-				if (hero->isPlayer())
-					_isSkillFinish = true;
-				hero->attack(NAttack);
+				hero->_onlineLocalPredNAttack -= delta;
+			}
+			else
+			{
+				hero->_onlineLocalPredNAttack = 0;
+				const State cur = hero->getState();
+				if (cur == State::IDLE || cur == State::WALK)
+				{
+					if (hero->isPlayer())
+						_isSkillFinish = true;
+					hero->attack(NAttack);
+				}
+				else if (cur == State::NATTACK)
+				{
+					hero->_onlineQueuedNAttack = true;
+				}
 			}
 		}
 	}
 	else
 	{
 		hero->_onlineNAttackSeq = hs.nAttackSeq;
+		hero->_onlineLocalPredNAttack = 0;
+		hero->_onlineQueuedNAttack = false;
+		if (_onlineSync)
+			_onlineSync->bodies.erase(hero);
 	}
 
 	hero->updateHpBar();
@@ -3039,8 +3207,9 @@ void GameLayer::applyOnlineTowerSnaps(const TowerSnaps &towers)
 }
 
 template <class FlogSnaps>
-void GameLayer::applyOnlineFlogSnaps(const FlogSnaps &flogs)
+void GameLayer::applyOnlineFlogSnaps(const FlogSnaps &flogs, uint32_t snapTick)
 {
+	const double svcNow = online::OnlineService::get()->nowSec();
 	for (const auto &fs : flogs)
 	{
 		auto &arr = (fs.group == 0) ? _KonohaFlogArray : _AkatsukiFlogArray;
@@ -3072,7 +3241,8 @@ void GameLayer::applyOnlineFlogSnaps(const FlogSnaps &flogs)
 		found->setHPValue(fs.hp, false);
 		if (found->_hpBar)
 			found->_hpBar->loseHP(found->getHpPercent());
-		followOnlineState(found, fs.x, fs.y, fs.flipX, static_cast<State>(fs.state), 80.0f);
+		recordOnlineSmoothTarget(_onlineSync.get(), found, fs.x, fs.y, fs.flipX, static_cast<State>(fs.state),
+								 snapTick, svcNow, 80.0f, true, false);
 		reorderChild(found, -int(found->getPositionY()));
 	}
 }
@@ -3130,10 +3300,11 @@ Hero *GameLayer::spawnOnlineUnit(const UnitSnap &us)
 }
 
 template <class UnitSnaps>
-void GameLayer::applyOnlineUnitSnaps(const UnitSnaps &units)
+void GameLayer::applyOnlineUnitSnaps(const UnitSnaps &units, uint32_t snapTick)
 {
 	if (units.empty())
 		return;
+	const double svcNow = online::OnlineService::get()->nowSec();
 	// describe the local guardian/clone/summon copies for the engine-free UnitMirror
 	std::vector<Hero *> copies;
 	std::vector<online::UnitMirror::Local> locals;
@@ -3181,7 +3352,8 @@ void GameLayer::applyOnlineUnitSnaps(const UnitSnaps &units)
 		unit->setMaxHPValue(us.maxHp, false);
 		unit->setHPValue(us.hp, false);
 		unit->updateHpBar();
-		followOnlineState(unit, us.x, us.y, us.flipX, static_cast<State>(us.state), 96.0f, false);
+		recordOnlineSmoothTarget(_onlineSync.get(), unit, us.x, us.y, us.flipX, static_cast<State>(us.state),
+								 snapTick, svcNow, 96.0f, false, false);
 		if (step.replay)
 			replayOnlineUnitAction(unit, us.action);
 		reorderChild(unit, -int(unit->getPositionY()));
@@ -3198,7 +3370,11 @@ void GameLayer::sweepOnlineMissing(const Frame &frame)
 			if (!f || f->getState() == State::DEAD)
 				continue;
 			if (std::find(frame.flogIds.begin(), frame.flogIds.end(), f->_onlineFlogId) == frame.flogIds.end())
+			{
+				if (_onlineSync)
+					_onlineSync->bodies.erase(f);
 				f->dead();
+			}
 		}
 	};
 	sweepFlogs(_KonohaFlogArray);
@@ -3214,12 +3390,18 @@ void GameLayer::sweepOnlineMissing(const Frame &frame)
 		if (u->_onlineUnitId != 0)
 		{
 			if (std::find(frame.unitIds.begin(), frame.unitIds.end(), u->_onlineUnitId) == frame.unitIds.end())
+			{
+				if (_onlineSync)
+					_onlineSync->bodies.erase(u);
 				u->dead();
+			}
 		}
 		else if (!u->isGuardian() && ++u->_onlineUnboundSnaps > kOnlineUnboundGraceSnaps)
 		{
 			// a local clone/summon the host never had (the puppet replayed a skill the host
 			// cancelled): it must not keep fighting on this screen only
+			if (_onlineSync)
+				_onlineSync->bodies.erase(u);
 			u->dead();
 		}
 	}
@@ -3241,8 +3423,8 @@ void GameLayer::applyOnlineSnapshots()
 			continue;
 		if (part.part == 0)
 			header = &part;
-		applyOnlineFlogSnaps(part.flogs);
-		applyOnlineUnitSnaps(part.units);
+		applyOnlineFlogSnaps(part.flogs, part.tick);
+		applyOnlineUnitSnaps(part.units, part.tick);
 		if (res == online::SnapshotAssembler::Result::Complete)
 			sweepOnlineMissing(frame);
 	}
@@ -3250,7 +3432,7 @@ void GameLayer::applyOnlineSnapshots()
 	{
 		applyOnlineSnapshotHeader(*header);
 		for (const auto &hs : header->heroes)
-			applyOnlineHeroSnap(hs);
+			applyOnlineHeroSnap(hs, header->tick);
 		applyOnlineTowerSnaps(header->towers);
 	}
 }
@@ -3267,10 +3449,29 @@ bool GameLayer::processOnlineBattleEvents()
 			Hero *hero = (ev.slotIndex < _onlineSlotHeroes.size()) ? _onlineSlotHeroes[ev.slotIndex] : nullptr;
 			if (!hero || hero->getState() == State::DEAD)
 				continue;
-			hero->setPosition(Vec2(ev.x, ev.y));
+			const float dx = ev.x - hero->getPositionX();
+			const float dy = ev.y - hero->getPositionY();
+			if (hero != currentPlayer || (dx * dx + dy * dy) > 120.0f * 120.0f)
+				hero->setPosition(Vec2(ev.x, ev.y));
 			hero->_isFlipped = (ev.flags & 1) != 0;
 			hero->setFlipX(hero->_isFlipped);
 			const ABType ab = static_cast<ABType>(ev.arg1);
+			if (ab != NAttack)
+			{
+				hero->_onlineQueuedNAttack = false;
+				hero->_onlineLocalPredNAttack = 0;
+			}
+			if (_onlineSync)
+			{
+				auto &b = _onlineSync->bodies[hero];
+				b.active = true;
+				b.targetX = hero->getPositionX();
+				b.targetY = hero->getPositionY();
+				b.velX = 0.0f;
+				b.velY = 0.0f;
+				b.lastRecvSec = online::OnlineService::get()->nowSec();
+				b.flipX = hero->_isFlipped;
+			}
 			hero->_isCanSkill1 = true;
 			hero->_isCanSkill2 = true;
 			hero->_isCanSkill3 = true;
@@ -3378,9 +3579,105 @@ bool GameLayer::processOnlineBattleEvents()
 	return false;
 }
 
+void GameLayer::interpolateOnlineBodies(float dt)
+{
+	if (!_onlineSync || dt <= 0.0f)
+		return;
+	const float clampedDt = std::min(dt, 0.05f);
+	const double now = online::OnlineService::get()->nowSec();
+	const bool localMoving = (_onlineJoyX != 0 || _onlineJoyY != 0 ||
+							  (currentPlayer && currentPlayer->getState() == State::WALK));
+
+	for (Hero *hero : _onlineSlotHeroes)
+	{
+		if (!hero || hero->getState() == State::DEAD)
+			continue;
+		const auto it = _onlineSync->bodies.find(hero);
+		if (it != _onlineSync->bodies.end())
+			advanceOnlineSmoothBody(this, hero, it->second, clampedDt, now, hero == currentPlayer, localMoving, true);
+	}
+
+	auto advanceFlogs = [&](const std::vector<Flog *> &arr) {
+		for (Flog *f : arr)
+		{
+			if (!f || f->getState() == State::DEAD)
+				continue;
+			const auto it = _onlineSync->bodies.find(f);
+			if (it != _onlineSync->bodies.end())
+				advanceOnlineSmoothBody(this, f, it->second, clampedDt, now, false, false, false);
+		}
+	};
+	advanceFlogs(_KonohaFlogArray);
+	advanceFlogs(_AkatsukiFlogArray);
+
+	for (Hero *u : _CharacterArray)
+	{
+		if (!isOnlineExtraUnit(u) || u->getState() == State::DEAD)
+			continue;
+		const auto it = _onlineSync->bodies.find(u);
+		if (it != _onlineSync->bodies.end())
+			advanceOnlineSmoothBody(this, u, it->second, clampedDt, now, false, false, true);
+	}
+}
+
+void GameLayer::processOnlineDamageBatches()
+{
+	const auto batches = online::OnlineService::get()->pollDamageBatches();
+	if (batches.empty())
+		return;
+	const uint8_t localSlot = currentPlayer ? currentPlayer->_onlineSlot : 255;
+	int spawned = 0;
+	for (const auto &batch : batches)
+	{
+		for (const auto &pop : batch.popups)
+		{
+			if (pop.value == 0)
+				continue;
+			if (localSlot != 255 && pop.attackerSlot != localSlot && pop.targetSlot != localSlot)
+				continue;
+
+			const char *font = Fonts::White;
+			const uint8_t colorIdx = pop.style & 0x03;
+			if (colorIdx == 1)
+				font = Fonts::Yellow;
+			else if (colorIdx == 2)
+				font = Fonts::Red;
+
+			Hero *targetHero = (pop.targetSlot < _onlineSlotHeroes.size()) ? _onlineSlotHeroes[pop.targetSlot] : nullptr;
+			if (targetHero && targetHero->getState() != State::DEAD)
+			{
+				targetHero->setDamgeDisplay(static_cast<int>(pop.value), font);
+				continue;
+			}
+			if (spawned >= 16)
+				continue;
+			++spawned;
+			auto damageFont = CCLabelBMFont::create(to_cstr(static_cast<int>(pop.value)), font);
+			if (!damageFont)
+				continue;
+			damageFont->setAnchorPoint(Vec2(0.5f, 0.5f));
+			const bool isFlog = (pop.style & 0x04) != 0;
+			damageFont->setScale(isFlog ? 0.6f : 0.8f);
+			const float rx = static_cast<float>(rand() % 16);
+			const float ry = static_cast<float>(rand() % (isFlog ? 4 : 16));
+			damageFont->setPosition(Vec2(pop.x + rx, pop.y + ry));
+			addChild(damageFont, kNumberOrder);
+
+			auto sd = ScaleBy::create(0.2f, 0.5f);
+			auto mv = MoveBy::create(0.4f, Vec2(0, 12));
+			auto fadeOut = FadeOut::create(0.4f);
+			auto sp = Spawn::create(fadeOut, mv, nullptr);
+			auto call = CallFunc::create([damageFont]() {
+				if (damageFont)
+					damageFont->removeFromParent();
+			});
+			damageFont->runAction(newSequence(sd, sp, call));
+		}
+	}
+}
+
 void GameLayer::updateOnlineBattle(float dt)
 {
-	(void)dt;
 	if (!_isOnlineGame || _onlineHostLostShown)
 		return;
 	auto *svc = online::OnlineService::get();
@@ -3488,8 +3785,8 @@ void GameLayer::updateOnlineBattle(float dt)
 			}
 		}
 
-		// 4. Broadcast the authoritative BattleSnapshot at 20 Hz
-		if (_onlineLastSnapshotSentSec < 0.0 || (now - _onlineLastSnapshotSentSec) >= 0.05)
+		// 4. Broadcast the authoritative BattleSnapshot at 30 Hz (+ queued damage popups)
+		if (_onlineLastSnapshotSentSec < 0.0 || (now - _onlineLastSnapshotSentSec) >= (1.0 / 30.0))
 		{
 			_onlineLastSnapshotSentSec = now;
 			broadcastOnlineSnapshot();
@@ -3508,5 +3805,10 @@ void GameLayer::updateOnlineBattle(float dt)
 	applyOnlineSnapshots();
 
 	// 3. Apply reliable BattleEvents from Host
-	processOnlineBattleEvents();
+	if (processOnlineBattleEvents())
+		return;
+
+	// 4. Smoothly interpolate puppets at 60 FPS and spawn host-reported damage popups
+	interpolateOnlineBodies(dt);
+	processOnlineDamageBatches();
 }

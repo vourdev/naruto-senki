@@ -187,6 +187,27 @@ void HostSession::broadcastBattleEvent(const BattleEvent &ev)
 	if (!_socket.isOpen())
 		return;
 	broadcastReliable(MsgType::BattleEvent, toBytes(ev));
+	flushOutgoing();
+}
+
+void HostSession::broadcastDamageBatch(const DamageBatch &batch)
+{
+	if (!_socket.isOpen() || _phase != Phase::Battle || batch.popups.empty())
+		return;
+	const auto bytes = toBytes(batch);
+	for (auto &kv : _peers)
+		sendPacket(kv.first, kv.second.channel.wrapUnreliable(MsgType::DamageBatch, bytes));
+}
+
+void HostSession::flushOutgoing()
+{
+	for (auto &kv : _peers)
+	{
+		std::vector<std::vector<uint8_t>> packets;
+		kv.second.channel.buildOutgoing(_now, packets);
+		for (auto &pkt : packets)
+			sendPacket(kv.first, pkt);
+	}
 }
 
 void HostSession::refreshBeacon()

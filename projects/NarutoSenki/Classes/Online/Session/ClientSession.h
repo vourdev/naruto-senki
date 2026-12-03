@@ -54,6 +54,7 @@ public:
 
 	static constexpr size_t kMaxQueuedSnapshots = 4 * kMaxSnapshotParts;
 	static constexpr size_t kMaxQueuedBattleEvents = 1024;
+	static constexpr size_t kMaxQueuedDamageBatches = 64;
 
 	bool active() const { return _phase != Phase::Idle; }
 	bool joined() const { return _phase == Phase::Joined; }
@@ -66,6 +67,7 @@ public:
 
 	std::vector<BattleSnapshot> pollSnapshots();
 	std::vector<BattleEvent> pollBattleEvents();
+	std::vector<DamageBatch> pollDamageBatches();
 	std::vector<ClientEvent> pollEvents();
 
 private:
@@ -79,6 +81,7 @@ private:
 
 	void beginRequest(double now);
 	void sendJoinRequest();
+	void flushOutgoing();
 	void fail(ClientEvent::Type type, uint8_t reason = 0);
 
 	SessionOptions _opts;
@@ -89,7 +92,7 @@ private:
 	NetAddr _host;
 	std::string _code, _name;
 	uint32_t _clientId = 0;
-	double _requestStarted = 0, _lastRequest = -1, _lastHeard = 0, _lastBeat = -1;
+	double _now = 0, _requestStarted = 0, _lastRequest = -1, _lastHeard = 0, _lastBeat = -1;
 	LobbyState _lobby;
 	StartMatch _startMatch;
 	SelectState _selectState;
@@ -97,6 +100,7 @@ private:
 	uint8_t _myId = kNoPlayer;
 	std::deque<BattleSnapshot> _snapshots;
 	std::vector<BattleEvent> _battleEvents;
+	std::deque<DamageBatch> _damageBatches;
 	std::vector<ClientEvent> _events;
 	size_t _droppedBattleEvents = 0;
 };

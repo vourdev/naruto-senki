@@ -169,6 +169,7 @@ public:
 	void notifyOnlineTransform(CharacterBase *unit, const string &targetHero);
 	void notifyOnlineKillReport(CharacterBase *slayer, CharacterBase *victim);
 	void notifyOnlineTowerDestroyed(int towerCharId, const string &slayerName);
+	void onUnitDamaged(CharacterBase *victim, CharacterBase *attacker, int realValue, int criticalValue);
 	bool tryOnlineGearBuy(GearType type);
 	bool tryOnlineGearSell(GearType type);
 
@@ -301,12 +302,14 @@ private:
 	void syncOnlineRemoteToCom();
 	void broadcastOnlineSnapshot();
 	void applyOnlineSnapshots();
+	void interpolateOnlineBodies(float dt);
+	void processOnlineDamageBatches();
 	// defined and instantiated only in GameLayer.cpp with the online snapshot types
 	template <class Snapshot> void applyOnlineSnapshotHeader(const Snapshot &snap);
-	template <class HeroSnap> void applyOnlineHeroSnap(const HeroSnap &hs);
+	template <class HeroSnap> void applyOnlineHeroSnap(const HeroSnap &hs, uint32_t snapTick);
 	template <class TowerSnaps> void applyOnlineTowerSnaps(const TowerSnaps &towers);
-	template <class FlogSnaps> void applyOnlineFlogSnaps(const FlogSnaps &flogs);
-	template <class UnitSnaps> void applyOnlineUnitSnaps(const UnitSnaps &units);
+	template <class FlogSnaps> void applyOnlineFlogSnaps(const FlogSnaps &flogs, uint32_t snapTick);
+	template <class UnitSnaps> void applyOnlineUnitSnaps(const UnitSnaps &units, uint32_t snapTick);
 	template <class UnitSnap> Hero *spawnOnlineUnit(const UnitSnap &us);
 	template <class Frame> void sweepOnlineMissing(const Frame &frame);
 	// returns true when a MatchEnd ended the battle

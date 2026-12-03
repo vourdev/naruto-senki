@@ -48,7 +48,7 @@ ns.CharactersLayout = {
     -- Row 1: Movie & Shinden (left) | Otsutsuki / Mythical (right)
     'Toneri',       'Menma',        'ShindenSasuke', 'NarutoHokage', 'Kaguya',      'Hagoromo',     'Ashura',       'Isshiki',
     -- Row 2: New Era & Otsutsuki II
-    'BorutoTBV',    'KonohamaruAdult', 'Kawaki',   'Mitsuki',      'Hamura',       'Momoshiki',    'RikudoSennin', _None,
+    'Boruto',       'KonohamaruAdult', 'Kawaki',   'Mitsuki',      'Hamura',       'Momoshiki',    'RikudoSennin', _None,
     -- Row 3: New Era II (Kashin Koji, Sarada) + Legends (Pakura, Hanzo, Haku)
     'OugaYatsume',  'Matsuri',       'KashinKoji',  'Sarada',       'Pakura',       'Hanzo',        'Haku',         _None,
 

@@ -76,6 +76,7 @@ public:
 
 	void broadcastSnapshot(const BattleSnapshot &snap);
 	void broadcastBattleEvent(const BattleEvent &ev);
+	void broadcastDamageBatch(const DamageBatch &batch);
 
 	const StartMatch &matchConfig() const { return _startMatch; }
 	const SelectState &selectState() const { return _selectState; }
@@ -111,6 +112,7 @@ private:
 	bool convertPlayerToCom(uint8_t playerId);
 	void refreshBeacon();
 	void broadcastReliable(MsgType type, const std::vector<uint8_t> &bytes);
+	void flushOutgoing();
 	void advanceSelectIfReady(bool forceTimeout);
 	void advanceLoadingIfReady(bool forceTimeout);
 	int slotForPlayer(uint8_t playerId) const;

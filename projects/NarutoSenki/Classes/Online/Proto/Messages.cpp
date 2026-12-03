@@ -594,4 +594,46 @@ bool encode(const Kicked &m, ByteWriter &w)
 }
 
 bool decode(ByteReader &r, Kicked &m) { return r.u8(m.reason); }
+
+bool encode(const DamagePopup &m, ByteWriter &w)
+{
+	w.f32q(m.x, 1.0f);
+	w.f32q(m.y, 1.0f);
+	w.varint(m.value);
+	w.u8(m.style);
+	w.u8(m.attackerSlot);
+	w.u8(m.targetSlot);
+	return true;
+}
+
+bool decode(ByteReader &r, DamagePopup &m)
+{
+	return r.f32q(m.x, 1.0f) && r.f32q(m.y, 1.0f) && r.varint(m.value) && r.u8(m.style) &&
+		   r.u8(m.attackerSlot) && r.u8(m.targetSlot);
+}
+
+bool encode(const DamageBatch &m, ByteWriter &w)
+{
+	w.varint(m.tick);
+	const uint8_t n = uint8_t(m.popups.size() > 64 ? 64 : m.popups.size());
+	w.u8(n);
+	for (uint8_t i = 0; i < n; ++i)
+		encode(m.popups[i], w);
+	return true;
+}
+
+bool decode(ByteReader &r, DamageBatch &m)
+{
+	m.popups.clear();
+	uint8_t n = 0;
+	if (!r.varint(m.tick) || !r.u8(n))
+		return false;
+	if (n > 64)
+		n = 64;
+	m.popups.resize(n);
+	for (uint8_t i = 0; i < n; ++i)
+		if (!decode(r, m.popups[i]))
+			return false;
+	return true;
+}
 } // namespace online

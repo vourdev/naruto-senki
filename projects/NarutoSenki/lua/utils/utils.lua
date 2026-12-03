@@ -58,7 +58,7 @@ function tools.registerCustomHeroUISprites()
                     'Shisui', 'Zabuza', 'Menma', 'Dankato', 'Genma',
                     'Cee', 'Hayate', 'Iruka', 'Darui', 'Ao', 'ObitoRikudou', 'ObitoZetsu', 'Isshiki', 'Mizuki', 'Aoba', 'Chojuro',
                     'Kushimaru', 'Omoi', 'Raido', 'Motoi', 'Ibiki', 'Yamato', 'Mangetsu',
-                    'Hamura', 'Momoshiki', 'MomoshikiImmortal', 'NarutoHokage', 'NarutoBaryon', 'Boruto', 'Borushiki', 'BorutoAdult', 'KonohamaruAdult', 'Kawaki', 'KawakiAdult', 'Mitsuki', 'OugaYatsume', 'Matsuri', 'KillerBee',
+                    'Hamura', 'Momoshiki', 'MomoshikiImmortal', 'NarutoHokage', 'NarutoBaryon', 'Boruto', 'Borushiki', 'KonohamaruAdult', 'Kawaki', 'KawakiAdult', 'Mitsuki', 'OugaYatsume', 'Matsuri', 'KillerBee',
                     'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
                     'ImmortalSasuke', 'ShindenSasuke',
                     'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'HanJinchuriki', 'RoshiEdo',
@@ -70,7 +70,7 @@ function tools.registerCustomHeroUISprites()
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,
-                          FinalNaruto = true, NarutoRikudou = true, Borushiki = true, BorutoAdult = true,
+                          FinalNaruto = true, NarutoRikudou = true, Borushiki = true, BorutoTBV = true,
                           KawakiAdult = true, KabutoSageMode = true}
     local function addIfExists(filePath, frameName)
         if tools.fileExists(filePath) then
@@ -113,7 +113,7 @@ function tools.registerCustomHeroUISprites()
     for _, h in ipairs({'Naruto', 'SageNaruto', 'RikudoNaruto', 'RockLee', 'Lee',
                         'Deidara', 'Itachi', 'MinatoHokage', 'Guy', 'Hiruzen', 'Tobirama', 'Jiraiya',
                         'Choji', 'Fuu', 'Hinata', 'Kankuro', 'Karin', 'Kiba', 'Nagato',
-                        'Pain', 'PainChikusudo', 'PainNingendo', 'PainRoninSamurai', 'NarutoKuramaLink',
+                        'Pain', 'PainChikusudo', 'PainNingendo', 'PainRoninSamurai', 'NarutoKuramaLink', 'Hidan',
                         'Neji', 'Shikamaru', 'Shino', 'Tobi', 'SageJiraiya', 'ImmortalSasuke', 'SasukeImmortal'}) do
         for s = 1, 5 do
             local p = string.format('UI/%s_skill%d.png', h, s)

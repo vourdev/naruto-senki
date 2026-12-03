@@ -146,6 +146,8 @@ public:
 	uint8_t				_onlineUnboundSnaps = 0; // joiner: complete snapshots without a host match
 	uint8_t				_onlineUnitAction = 0;	  // host: ABType of a guardian/clone/summon's latest cast
 	uint8_t				_onlineUnitActionSeq = 0; // host: casts so far (joiners replay on change)
+	uint8_t				_onlineLocalPredNAttack = 0; // joiner: unconfirmed optimistic local NAttack casts
+	bool				_onlineQueuedNAttack = false; // joiner: replay next NAttack cleanly when current ends
 
 	PROP_Vector(vector<GearType>, _gearArray, GearArray);
 
@@ -351,6 +353,7 @@ public:
 	virtual void		dead();
 	void				floatUP(float floatHeight, bool isCancelSkill);
 	void				airHurt();
+	void				syncOnlineVisualState(State targetState, bool flipX);
 
 	virtual void		doAI();
 

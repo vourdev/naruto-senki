@@ -191,7 +191,6 @@ namespace HeroEnum
 	mk_const(NarutoBaryon);
 	mk_const(Boruto);
 	mk_const(Borushiki);
-	mk_const(BorutoAdult);
 	mk_const(KonohamaruAdult);
 	mk_const(Kawaki);
 	mk_const(KawakiAdult);

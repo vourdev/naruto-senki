@@ -347,9 +347,9 @@ void LoadLayer::perloadCharIMG(const string &name)
 	}
 	else if (name == HeroEnum::Boruto)
 	{
-		// Boruto -> Borushiki -> BorutoAdult (setTransform at the end of skill05); forms load on demand
+		// Boruto -> Borushiki -> BorutoTBV (setTransform at the end of skill05); forms load on demand
 		loadFormOnSelectOrDefer(HeroEnum::Borushiki);
-		loadFormOnSelectOrDefer(HeroEnum::BorutoAdult);
+		loadFormOnSelectOrDefer(HeroEnum::BorutoTBV);
 	}
 	else if (name == HeroEnum::Kawaki)
 	{
@@ -517,14 +517,14 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		KTools::prepareFileOGG(HeroEnum::NarutoHokage, true);
 		KTools::prepareFileOGG(HeroEnum::NarutoBaryon, true);
 	}
-	else if (name == HeroEnum::Boruto || name == HeroEnum::Borushiki || name == HeroEnum::BorutoAdult)
+	else if (name == HeroEnum::Boruto || name == HeroEnum::Borushiki || name == HeroEnum::BorutoTBV)
 	{
 		toggleCharSheets(HeroEnum::Boruto, true);
 		toggleCharSheets(HeroEnum::Borushiki, true);
-		toggleCharSheets(HeroEnum::BorutoAdult, true);
+		toggleCharSheets(HeroEnum::BorutoTBV, true);
 		KTools::prepareFileOGG(HeroEnum::Boruto, true);
 		KTools::prepareFileOGG(HeroEnum::Borushiki, true);
-		KTools::prepareFileOGG(HeroEnum::BorutoAdult, true);
+		KTools::prepareFileOGG(HeroEnum::BorutoTBV, true);
 	}
 	else if (name == HeroEnum::Kawaki || name == HeroEnum::KawakiAdult)
 	{

@@ -88,6 +88,7 @@ void ClientSession::fail(ClientEvent::Type type, uint8_t reason)
 										: "not found",
 		unsigned(reason));
 	_snapshots.clear(); // battle events stay: a MatchEnd may sit right before the host's Leave
+	_damageBatches.clear();
 }
 
 void ClientSession::leave()
@@ -108,6 +109,7 @@ void ClientSession::leave()
 	_goBattle = GoBattle();
 	_snapshots.clear();
 	_battleEvents.clear();
+	_damageBatches.clear();
 }
 
 bool ClientSession::sendPickHero(uint8_t slotIndex, const std::string &hero)
@@ -145,11 +147,22 @@ void ClientSession::sendInput(const std::vector<InputSample> &samples)
 	_socket.sendTo(_host, pkt.data(), pkt.size());
 }
 
+void ClientSession::flushOutgoing()
+{
+	if (!_socket.isOpen() || _phase != Phase::Joined)
+		return;
+	std::vector<std::vector<uint8_t>> packets;
+	_channel.buildOutgoing(_now, packets);
+	for (auto &p : packets)
+		_socket.sendTo(_host, p.data(), p.size());
+}
+
 bool ClientSession::sendClientAction(uint8_t kind, uint8_t arg)
 {
 	if (_phase != Phase::Joined)
 		return false;
 	_channel.queueReliable(MsgType::ClientAction, toBytes(ClientAction{kind, arg}));
+	flushOutgoing();
 	return true;
 }
 
@@ -181,6 +194,15 @@ std::vector<BattleEvent> ClientSession::pollBattleEvents()
 	return out;
 }
 
+std::vector<DamageBatch> ClientSession::pollDamageBatches()
+{
+	std::vector<DamageBatch> out;
+	out.insert(out.end(), std::make_move_iterator(_damageBatches.begin()),
+			   std::make_move_iterator(_damageBatches.end()));
+	_damageBatches.clear();
+	return out;
+}
+
 std::vector<ClientEvent> ClientSession::pollEvents()
 {
 	std::vector<ClientEvent> out;
@@ -190,6 +212,7 @@ std::vector<ClientEvent> ClientSession::pollEvents()
 
 void ClientSession::update(double now)
 {
+	_now = now;
 	if (_phase == Phase::Finding)
 	{
 		_finder.update(now);
@@ -312,6 +335,17 @@ void ClientSession::update(double now)
 							log("battle event queue full: dropping oldest");
 					}
 					_battleEvents.push_back(std::move(ev));
+				}
+				break;
+			}
+			case MsgType::DamageBatch:
+			{
+				DamageBatch db;
+				if (fromBytes(m.payload, db))
+				{
+					_damageBatches.push_back(std::move(db));
+					while (_damageBatches.size() > kMaxQueuedDamageBatches)
+						_damageBatches.pop_front();
 				}
 				break;
 			}

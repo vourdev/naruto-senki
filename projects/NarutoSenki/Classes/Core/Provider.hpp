@@ -51,7 +51,6 @@
 #include "Shinobi/Shibai.hpp"
 #include "Shinobi/Tsubaki.hpp"
 #include "Shinobi/Urashiki.hpp"
-#include "Shinobi/BorutoTBV.hpp"
 #include "Kuchiyose/PainBanteng.hpp"
 #include "Kuchiyose/PainBadak.hpp"
 #include "Kuchiyose/PainKepiting.hpp"
@@ -239,7 +238,6 @@ public:
 		is("Shibai") ptr = new Shibai();
 		is("Tsubaki") ptr = new Tsubaki();
 		is("Urashiki") ptr = new Urashiki();
-		is("BorutoTBV") ptr = new BorutoTBV();
 		is("PainBanteng") ptr = new PainBanteng();
 		is("PainBadak") ptr = new PainBadak();
 		is("PainKepiting") ptr = new PainKepiting();
@@ -324,7 +322,7 @@ public:
 		is("Yamato")						ptr = new Yamato();
 		is("Mangetsu")						ptr = new Mangetsu();
 		is("Hamura")						ptr = new Hamura();
-		else if (name == "Boruto" || name == "Borushiki" || name == "BorutoAdult") ptr = new Boruto(); // Boruto -> Borushiki -> BorutoAdult
+		else if (name == "Boruto" || name == "Borushiki" || name == "BorutoTBV") ptr = new Boruto(); // Boruto -> Borushiki -> BorutoTBV
 		is("KonohamaruAdult")				ptr = new KonohamaruAdult();
 		else if (name == "Kawaki" || name == "KawakiAdult") ptr = new Kawaki(); // Kawaki -> KawakiAdult
 		is("Mitsuki")						ptr = new Mitsuki();
