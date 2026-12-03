@@ -305,60 +305,64 @@ def _compose_scene_card(
     clipped.save(out_path)
 
 
-def generate_all() -> None:
-    # TRAINING: use ChatGPT-generated 2D cel anime scene if present, else crimson NSWOS composition
-    training_scene = BRANDING / "chatgpt_narsen_gen" / "training_scene_clean.png"
-    if training_scene.exists():
-        _compose_scene_card(
-            "TRAINING",
-            training_scene,
-            flare_rgb=(228, 32, 32),
-            out_path=BRANDING / "mode_training_src.png",
-        )
-    else:
-        frame_base = Image.open(GM_DIR / "8.png").convert("RGBA").resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
-        interior = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
-        bg = _apply_atmospheric_bg(frame_base, (95, 10, 14), 0.36)
-        interior.paste(bg, (0, 0))
-        glow = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
-        ImageDraw.Draw(glow).ellipse((68, 96, 588, 696), fill=(225, 28, 28, 90))
-        interior.alpha_composite(glow.filter(ImageFilter.GaussianBlur(64)))
-        for fname, h, cx, top_y, bright, mirror, tint in [
-            ("Lee.png", 600, 168, 76, 0.72, False, (80, 18, 22, 0.16)),
-            ("Kakashi.png", 620, 480, 48, 0.72, True, (80, 18, 22, 0.16)),
-            ("Guy.png", 700, 332, 132, 1.04, False, None),
-        ]:
-            _place_hero(interior, fname, h, cx, top_y, brightness=bright, mirror=mirror, tint=tint)
-        interior.alpha_composite(_clean_plate_and_flare((225, 32, 32), OUT_W, OUT_H))
-        clipped = Image.composite(interior, frame_base, _interior_mask(OUT_W, OUT_H))
-        lbl = render_nswos_label("TRAINING", target_h=39)
-        if lbl.width > 480:
-            scale = 480 / lbl.width
-            lbl = lbl.resize((480, max(1, round(lbl.height * scale))), Image.Resampling.LANCZOS)
-        clipped.alpha_composite(lbl, ((OUT_W - lbl.width) // 2, 852 + (74 - lbl.height) // 2))
-        clipped.save(BRANDING / "mode_training_src.png")
+def generate_all(force: bool = False) -> None:
+    # TRAINING: preserve existing custom artwork unless force=True
+    training_out = BRANDING / "mode_training_src.png"
+    if force or not training_out.exists():
+        training_scene = BRANDING / "chatgpt_narsen_gen" / "training_scene_clean.png"
+        if training_scene.exists():
+            _compose_scene_card(
+                "TRAINING",
+                training_scene,
+                flare_rgb=(228, 32, 32),
+                out_path=training_out,
+            )
+        else:
+            frame_base = Image.open(GM_DIR / "8.png").convert("RGBA").resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
+            interior = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
+            bg = _apply_atmospheric_bg(frame_base, (95, 10, 14), 0.36)
+            interior.paste(bg, (0, 0))
+            glow = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
+            ImageDraw.Draw(glow).ellipse((68, 96, 588, 696), fill=(225, 28, 28, 90))
+            interior.alpha_composite(glow.filter(ImageFilter.GaussianBlur(64)))
+            for fname, h, cx, top_y, bright, mirror, tint in [
+                ("Lee.png", 600, 168, 76, 0.72, False, (80, 18, 22, 0.16)),
+                ("Kakashi.png", 620, 480, 48, 0.72, True, (80, 18, 22, 0.16)),
+                ("Guy.png", 700, 332, 132, 1.04, False, None),
+            ]:
+                _place_hero(interior, fname, h, cx, top_y, brightness=bright, mirror=mirror, tint=tint)
+            interior.alpha_composite(_clean_plate_and_flare((225, 32, 32), OUT_W, OUT_H))
+            clipped = Image.composite(interior, frame_base, _interior_mask(OUT_W, OUT_H))
+            lbl = render_nswos_label("TRAINING", target_h=39)
+            if lbl.width > 480:
+                scale = 480 / lbl.width
+                lbl = lbl.resize((480, max(1, round(lbl.height * scale))), Image.Resampling.LANCZOS)
+            clipped.alpha_composite(lbl, ((OUT_W - lbl.width) // 2, 852 + (74 - lbl.height) // 2))
+            clipped.save(training_out)
 
-    # BOSS: Official HD Kartu Bos Madara Rikudou cleanly masked with NSWOS outer octagon alpha
-    kartu_bos = GM_DIR / "Kartu Bos Madara Rikudou Berenergi Merah.png"
-    if kartu_bos.exists():
-        f8 = Image.open(GM_DIR / "8.png").convert("RGBA").resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
-        kb = Image.open(kartu_bos).convert("RGBA").resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
-        kb.putalpha(f8.getchannel("A"))
-        kb.save(BRANDING / "mode_boss.png")
-    else:
-        _compose_card(
-            "BOSS",
-            [
-                ("Kaguya.png", 318, 86, 16, 0.72, False, (85, 18, 22, 0.18)),
-                ("Rikudo Obito.png", 315, 248, 24, 0.72, False, (85, 18, 22, 0.18)),
-                ("Rikudo Madara.png", 342, 164, 86, 1.0, False, (95, 18, 18, 0.06)),
-            ],
-            bg_tint=(95, 10, 12, 0.34),
-            flare_rgb=(235, 28, 28),
-            out_path=BRANDING / "mode_boss.png",
-        )
+    # BOSS: preserve existing custom artwork unless force=True
+    boss_out = BRANDING / "mode_boss.png"
+    if force or not boss_out.exists():
+        kartu_bos = GM_DIR / "Kartu Bos Madara Rikudou Berenergi Merah.png"
+        if kartu_bos.exists():
+            f8 = Image.open(GM_DIR / "8.png").convert("RGBA").resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
+            kb = Image.open(kartu_bos).convert("RGBA").resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
+            kb.putalpha(f8.getchannel("A"))
+            kb.save(boss_out)
+        else:
+            _compose_card(
+                "BOSS",
+                [
+                    ("Kaguya.png", 318, 86, 16, 0.72, False, (85, 18, 22, 0.18)),
+                    ("Rikudo Obito.png", 315, 248, 24, 0.72, False, (85, 18, 22, 0.18)),
+                    ("Rikudo Madara.png", 342, 164, 86, 1.0, False, (95, 18, 18, 0.06)),
+                ],
+                bg_tint=(95, 10, 12, 0.34),
+                flare_rgb=(235, 28, 28),
+                out_path=boss_out,
+            )
 
 
 if __name__ == "__main__":
-    generate_all()
+    generate_all(force=True)
     print("[make_mode_cards] generated mode_training_src.png and mode_boss.png")
