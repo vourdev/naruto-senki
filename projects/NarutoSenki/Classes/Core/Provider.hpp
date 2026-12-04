@@ -302,7 +302,7 @@ public:
 		is("Menma")							ptr = new Menma();
 		is("Dankato")						ptr = new Dankato();
 		is("Genma")							ptr = new Genma();
-		is("Muu")							ptr = new Muu();
+		is("Muu")							is_role(Role::Clone) ptr = new MuuClone();		else ptr = new Muu();
 		is("Hayate")						ptr = new Hayate();
 		is("Iruka")							ptr = new Iruka();
 		is("Darui")							ptr = new Darui();

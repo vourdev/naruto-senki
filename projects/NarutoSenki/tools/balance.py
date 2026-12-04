@@ -124,7 +124,10 @@ CD_BOUNDS = {"skill01": (8, 20), "skill02": (10, 25), "skill03": (15, 40)}
 # clone nAttack hits x master nAttack value x swings during the clone time (one swing per
 # SWING_INTERVAL s). setClone 0 = the summon stays until it is killed: counted over the skill's cd.
 # setMonAttack N (Kiba-style rider skills) adds the clone's skill0N damage (its own attackValue).
-CLONE_SUMMONS = {"OugaYatsume": "Kuchiyose/OugaYatsumeDog/OugaYatsumeDog.xml"}
+CLONE_SUMMONS = {
+    "OugaYatsume": "Kuchiyose/OugaYatsumeDog/OugaYatsumeDog.xml",
+    "Muu": "Ninja/Muu/Muu.xml",
+}
 # Heroes whose createClone() picks the summon by the casting skill slot (_currentActionSlot), see
 # Classes/Core/Shinobi/PainChikusudo.hpp: hero -> {skill: unit XML}. Counted like CLONE_SUMMONS.
 SLOT_CLONE_SUMMONS = {"PainChikusudo": {

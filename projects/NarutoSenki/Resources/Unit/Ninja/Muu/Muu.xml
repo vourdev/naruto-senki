@@ -102,7 +102,7 @@
 	</action>
 	<action name="skill01">
 		<data>
-			<p type="attackType">cBuff</p>
+			<p type="attackType">Summon</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">10</p>
@@ -111,23 +111,21 @@
 		<frame>
 			<f>Muu_Idle_01</f>
 			<e type="setSound">Audio/Muu/Poof.ogg</e>
-			<e type="setClone">0</e>
+			<e type="setClone">8</e>
 			<e type="setMove">20</e>
 			<f>Muu_Idle_01</f>
 			<e type="setMove">20</e>
-			<e type="setBuff">17</e>
 		</frame>
 	</action>
 	<action name="skill02">
 		<data>
-			<p type="attackType">cBuff</p>
+			<p type="attackType">cAttack</p>
 			<p type="attackValue">300</p>
 			<p type="attackRangeX">60</p>
 			<p type="attackRangeY">30</p>
 			<p type="cd">10</p>
 		</data>
 		<frame>
-			<e type="setMonAttack">2</e>
 			<f>Muu_Skill02_01</f>
 			<f>Muu_Skill02_02</f>
 			<e type="setSound">Audio/Muu/Sei.ogg</e>
@@ -207,11 +205,11 @@
 	</action>
 	<action name="skill04">
 		<data>
-			<p type="attackType">cBuff</p>
+			<p type="attackType">Summon</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">8</p>
-			<p type="cd">10</p>
+			<p type="cd">1</p>
 		</data>
 		<frame>
 			<f>Muu_Skill04_01</f>
@@ -221,7 +219,6 @@
 			<e type="setBullet">MuuUlala</e>
 			<f>Muu_Skill04_04</f>
 			<e type="setSound">Audio/Muu/JinGentong.ogg</e>
-			<e type="setMonAttack">1</e>
 			<e type="setSound">Audio/Muu/Jin.ogg</e>
 			<f>Muu_Skill04_05</f>
 			<f>Muu_Skill04_06</f>
@@ -248,7 +245,7 @@
 			<p type="attackValue">400</p>
 			<p type="attackRangeX">60</p>
 			<p type="attackRangeY">40</p>
-			<p type="cd">10</p>
+			<p type="cd">1</p>
 		</data>
 		<frame>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
