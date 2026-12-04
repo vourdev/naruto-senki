@@ -142,7 +142,7 @@ HeroDisplayConfig.Entries = {
     Zetsu          = { kanji = '绝',         name = 'ZETSU' },
 
     -- Page 4: NSWOS 2.01 & Extra
-    Cee            = { kanji = '希',         name = 'CEE' },
+    Muu            = { kanji = '無',         name = 'MUU' },
     Hayate         = { kanji = '月光疾风',   name = 'GEKKO HAYATE' },
     Iruka          = { kanji = '海野伊鲁卡', name = 'UMINO IRUKA' },
     Darui          = { kanji = '达鲁伊',     name = 'DARUI' },

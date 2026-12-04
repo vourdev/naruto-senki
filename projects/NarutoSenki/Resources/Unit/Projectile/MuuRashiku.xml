@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MuuRashiku</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">57</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Muu_Sawah_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+      </frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Muu_Sawah_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">70</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">50</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Sawah_01</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Muu_Sawah_02</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Sawah_03</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Sawah_04</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Sawah_05</f>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Sawah_06</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Sawah_07</f>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Sawah_08</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Muu_Sawah_09</f>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Sawah_10</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Sawah_11</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Sawah_12</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Sawah_13</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Sawah_14</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Sawah_16</f>
+			<e type="setMove">-9.5</e>
+			<e type="setDetonation">10</e>
+		</frame>
+	</action>
+</unit>

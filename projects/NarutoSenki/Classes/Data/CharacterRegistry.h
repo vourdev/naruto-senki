@@ -182,7 +182,7 @@ public:
 			{"Menma", true},
 			{"Dankato", true},
 			{"Genma", true},
-			{"Cee", true},
+			{"Muu", true},
 			{"Hayate", true},
 			{"Iruka", true},
 			{"Darui", true},

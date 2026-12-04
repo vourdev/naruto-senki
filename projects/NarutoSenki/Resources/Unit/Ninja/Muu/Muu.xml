@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Muu</p>
+			<p type="attackValue">5500</p>
+			<p type="attackRangeX">45</p>
+			<p type="attackRangeY">75</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Muu_Idle_01</f>
+			<f>Muu_Idle_02</f>
+			<f>Muu_Idle_03</f>
+			<f>Muu_Idle_04</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Muu_Walk_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Muu_Hurt_01</f>
+			<f>Muu_Hurt_02</f>
+			<e type="setSound">Audio/Muu/Hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Muu_AirHurt_01</f>
+			<e type="setSound">Audio/Muu/AirHurt.ogg</e>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Muu_KnockDown_01</f>
+			<f>Muu_KnockDown_02</f>
+			<e type="setDelay">10</e>
+			<f>Muu_KnockDown_03</f>
+			<e type="setDelay">60</e>
+			<f>Muu_KnockDown_04</f>
+			<f>Muu_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Muu_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Muu_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>Muu_Float_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Muu_KnockDown_01</f>
+			<f>Muu_KnockDown_02</f>
+			<f>Muu_KnockDown_03</f>
+			<e type="setSound">Audio/Muu/Dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">90</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Muu_NAttack_01</f>
+			<f>Muu_NAttack_02</f>
+			<e type="setSound">Audio/Muu/He.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Muu_NAttack_03</f>
+			<e type="setSound">Audio/Muu/1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">7</e>
+			<e type="setMove">5</e>
+			<f>Muu_NAttack_04</f>
+			<f>Muu_NAttack_05</f>
+			<e type="setSound">Audio/Muu/Ho.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Muu_NAttack_06</f>
+			<e type="setSound">Audio/Muu/2.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">7</e>
+			<e type="setMove">5</e>
+			<f>Muu_NAttack_07</f>
+			<f>Muu_NAttack_08</f>
+			<e type="setSound">Audio/Muu/Het.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Muu_NAttack_09</f>
+			<e type="setSound">Audio/Muu/3.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setMove">10</e>
+			<e type="setDelay">7</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">10</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>Muu_Idle_01</f>
+			<e type="setSound">Audio/Muu/Poof.ogg</e>
+			<e type="setClone">0</e>
+			<e type="setMove">20</e>
+			<f>Muu_Idle_01</f>
+			<e type="setMove">20</e>
+			<e type="setBuff">17</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">60</p>
+			<p type="attackRangeY">30</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setMonAttack">2</e>
+			<f>Muu_Skill02_01</f>
+			<f>Muu_Skill02_02</f>
+			<e type="setSound">Audio/Muu/Sei.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Muu_Skill02_03</f>
+			<f>Muu_Skill02_04</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Muu_Skill02_05</f>
+			<e type="setSound">Audio/Muu/Dur.ogg</e>
+			<f>Muu_Skill02_06</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Muu_Skill02_07</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Muu_Skill02_08</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Muu_Skill02_09</f>
+			<f>Muu_Skill02_10</f>
+			<f>Muu_Skill02_11</f>
+			<f>Muu_Skill02_12</f>
+			<f>Muu_Skill02_13</f>
+			<f>Muu_Skill02_14</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">122</p>
+			<p type="attackRangeX">70</p>
+			<p type="attackRangeY">30</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>Muu_Skill03_01</f>
+			<f>Muu_Skill03_02</f>
+			<f>Muu_Skill03_03</f>
+			<e type="setSound">Audio/Muu/Hut.ogg</e>
+			<e type="setBullet">MuuRashiku</e>
+			<f>Muu_Skill03_04</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Muu_Skill03_05</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Muu_Skill03_06</f>
+			<f>Muu_Blank</f>
+			<e type="setChargeB">320</e>
+			<e type="setFlipped">10</e>
+			<f>Muu_Skill03_07</f>
+			<e type="setSound">Audio/Muu/Kochi.ogg</e>
+			<f>Muu_Skill03_08</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Muu/Wes.ogg</e>
+			<f>Muu_Skill03_09</f>
+			<f>Muu_Skill03_10</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Muu_Skill03_11</f>
+			<f>Muu_Skill03_12</f>
+			<f>Muu_Blank</f>
+			<e type="setChargeB">160</e>
+			<e type="setFlipped">10</e>
+			<f>Muu_Karasu_Skill03_01</f>
+			<f>Muu_Karasu_Skill03_02</f>
+			<e type="setSound">Audio/Muu/To.ogg</e>
+			<f>Muu_Karasu_Skill03_03</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Muu_Karasu_Skill03_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Muu_Karasu_Skill03_05</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Karasu_Skill03_06</f>
+			<f>Muu_Karasu_Skill03_07</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Karasu_Skill03_08</f>
+			<f>Muu_Karasu_Skill03_09</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Karasu_Skill03_10</f>
+			<f>Muu_Karasu_Skill03_11</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">8</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>Muu_Skill04_01</f>
+			<e type="setSound">Audio/Muu/Mudada.ogg</e>
+			<f>Muu_Skill04_02</f>
+			<f>Muu_Skill04_03</f>
+			<e type="setBullet">MuuUlala</e>
+			<f>Muu_Skill04_04</f>
+			<e type="setSound">Audio/Muu/JinGentong.ogg</e>
+			<e type="setMonAttack">1</e>
+			<e type="setSound">Audio/Muu/Jin.ogg</e>
+			<f>Muu_Skill04_05</f>
+			<f>Muu_Skill04_06</f>
+			<f>Muu_Skill04_07</f>
+			<f>Muu_Skill04_08</f>
+			<f>Muu_Skill04_09</f>
+			<f>Muu_Skill04_10</f>
+			<f>Muu_Skill04_11</f>
+			<f>Muu_Skill04_12</f>
+			<f>Muu_Skill04_13</f>
+			<f>Muu_Skill04_14</f>
+			<e type="setMon">MuuSandBall</e>
+			<f>Muu_Skill04_15</f>
+			<f>Muu_Skill04_16</f>
+			<f>Muu_Skill04_17</f>
+			<e type="setBullet">MuuUlala</e>
+			<f>Muu_Skill04_18</f>
+			<f>Muu_Skill04_19</f>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">60</p>
+			<p type="attackRangeY">40</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Muu_Skill05_01</f>
+			<e type="setSound">Audio/Muu/Oroka.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<f>Muu_Skill05_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Muu_Skill05_03</f>
+			<e type="setSound">Audio/Muu/Muncul.ogg</e>
+			<e type="setBullet">MuuUlala</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Muu_Skill05_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Muu_Skill05_05</f>
+			<e type="setSound">Audio/Muu/Jin.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Muu_Skill05_06</f>
+			<e type="setSound">Audio/Muu/JinGentong.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Muu_Skill05_07</f>
+			<f>Muu_Skill05_08</f>
+			<f>Muu_Skill05_09</f>
+			<f>Muu_Skill05_10</f>
+			<e type="setOugis">10</e>
+			<f>Muu_Skill05_11</f>
+			<e type="setSound">Audio/Muu/Genkai.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Muu_Skill05_12</f>
+			<f>Muu_Skill05_13</f>
+			<e type="setSound">Audio/Muu/Gentong.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Muu_Skill05_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Muu_Skill05_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Muu_Skill05_16</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Muu_Skill05_17</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Muu_Skill05_18</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Muu_Skill05_19</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Muu_Skill05_20</f>
+			<e type="setMon">MuuDeidaraBom</e>
+			<f>Muu_Skill04_17</f>
+			<f>Muu_Skill04_18</f>
+			<e type="setBullet">MuuUlala</e>
+			<f>Muu_Skill04_19</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

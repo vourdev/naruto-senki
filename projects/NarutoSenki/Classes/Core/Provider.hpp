@@ -84,7 +84,7 @@
 #include "Shinobi/Menma.hpp"
 #include "Shinobi/Dankato.hpp"
 #include "Shinobi/Genma.hpp"
-#include "Shinobi/Cee.hpp"
+#include "Shinobi/Muu.hpp"
 #include "Shinobi/Hayate.hpp"
 #include "Shinobi/Iruka.hpp"
 #include "Shinobi/Darui.hpp"
@@ -302,7 +302,7 @@ public:
 		is("Menma")							ptr = new Menma();
 		is("Dankato")						ptr = new Dankato();
 		is("Genma")							ptr = new Genma();
-		is("Cee")							ptr = new Cee();
+		is("Muu")							ptr = new Muu();
 		is("Hayate")						ptr = new Hayate();
 		is("Iruka")							ptr = new Iruka();
 		is("Darui")							ptr = new Darui();

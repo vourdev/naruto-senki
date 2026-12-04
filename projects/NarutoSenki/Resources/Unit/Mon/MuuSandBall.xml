@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MuuSandBall</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">SandBall</p>
+		</data>
+		<frame>
+			<f>Muu_FallingDown_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Muu_FallingDown_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">156</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Muu_FallingDown_01</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Muu_FallingDown_02</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Muu_FallingDown_03</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Muu_FallingDown_04</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Muu_FallingDown_05</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Muu_FallingDown_06</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Muu_FallingDown_07</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Muu_FallingDown_08</f>
+			<e type="setAttackBox">ct_hit</e>
+			<f>Muu_FallingDown_09</f>
+			<f>Muu_FallingDown_10</f>
+			<f>Muu_FallingDown_11</f>
+			<f>Muu_FallingDown_12</f>
+			<f>Muu_FallingDown_13</f>
+			<f>Muu_FallingDown_14</f>
+			<f>Muu_FallingDown_15</f>
+			<f>Muu_FallingDown_16</f>
+			<f>Muu_FallingDown_17</f>
+			<f>Muu_FallingDown_18</f>
+			<f>Muu_FallingDown_19</f>
+			<f>Muu_FallingDown_20</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setBullet">MuuCC</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

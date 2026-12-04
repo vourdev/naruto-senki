@@ -147,7 +147,7 @@ public:
 			{"Tayuya", "TAYUYA"},
 			{"Zetsu", "ZETSU"},
 			// Page 4: NSWOS 2.01 & Extra
-			{"Cee", "CEE"},
+			{"Muu", "MUU"},
 			{"Hayate", "GEKKO HAYATE"},
 			{"Iruka", "UMINO IRUKA"},
 			{"Darui", "DARUI"},

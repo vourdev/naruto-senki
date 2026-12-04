@@ -40,7 +40,7 @@ ns.CharactersLayout = {
     -- Row 1: Konoha Rare & New Era (8)
     'Iruka',        'Hayate',       'Genma',        'Ibiki',        'Dankato',      'Yamato',       'Inojin',       'Tsubaki',
     -- Row 2: Cloud, Mist & Sand Rare (8)
-    'Darui',        'Cee',          'Omoi',         'Ao',           'Chojuro',      'Kushimaru',    'Mangetsu',     'Pakura',
+    'Darui',        'Muu',          'Omoi',         'Ao',           'Chojuro',      'Kushimaru',    'Mangetsu',     'Pakura',
     -- Row 3: Edo Tensei, Uzumaki & Legends (8)
     'Gengetsu',     'KinkakuGinkaku', 'Fugaku',     'UzumakiAshina', 'UzumakiMito', 'Kushina',      'Hanzo',        'Haku',
 

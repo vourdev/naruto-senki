@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MuuUlala</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">57</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Muu_Shiawase_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+      </frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Muu_Shiawase_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">34</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">50</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">-14.5</e>
+			<f>Muu_Shiawase_01</f>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Shiawase_02</f>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Shiawase_03</f>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Shiawase_04</f>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Shiawase_05</f>
+			<e type="setMove">-9.5</e>
+			<f>Muu_Shiawase_06</f>
+			<e type="setMove">-9.5</e>
+			<e type="setDetonation">10</e>
+		</frame>
+	</action>
+</unit>

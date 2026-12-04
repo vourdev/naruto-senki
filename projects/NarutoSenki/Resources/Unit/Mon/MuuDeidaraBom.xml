@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MuuDeidaraBom</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">DeidaraBom</p>
+		</data>
+		<frame>
+			<f>Muu_Ulti_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Muu_Ulti_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Muu_Ulti_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">77</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Muu_Ulti_01</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_02</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_03</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_04</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_05</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_06</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_07</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_08</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_09</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_10</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_11</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_12</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_13</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_14</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_15</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_16</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_17</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_18</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_19</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_20</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_21</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_22</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_23</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Muu_Ulti_24</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

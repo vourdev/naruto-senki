@@ -100,7 +100,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Zetsu,
 
 	// Page 4: NSWOS 2.01 batch
-	HeroEnum::Cee,
+	HeroEnum::Muu,
 	HeroEnum::Hayate,
 	HeroEnum::Iruka,
 	HeroEnum::Darui,

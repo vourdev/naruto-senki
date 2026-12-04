@@ -167,7 +167,7 @@ namespace HeroEnum
 	mk_const(Genma);
 
 	// NSWOS 2.01 batch
-	mk_const(Cee);
+	mk_const(Muu);
 	mk_const(Hayate);
 	mk_const(Iruka);
 	mk_const(Darui);
