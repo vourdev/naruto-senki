@@ -83,7 +83,7 @@
           <f>Genma_n_02</f>
           <e type="setDelay">10</e>
           <f>Genma_n_03</f>
-          <e type="setSound">Audio/Genma/Ef3.wav</e>
+          <e type="setSound">Audio/Genma/Ef3.ogg</e>
           <e type="setAttackBox">n_hit</e>
           <f>Genma_n_04</f>
           <e type="setAttackBox">n_hit</e>
@@ -94,11 +94,11 @@
           <f>Genma_n_09</f>
           <e type="setAttackBox">n_hit</e>
           <e type="setSound">Audio/Genma/ora.ogg</e>
-          <e type="setSound">Audio/Genma/Ef3.wav</e>
+          <e type="setSound">Audio/Genma/Ef3.ogg</e>
           <f>Genma_n_10</f>
           <e type="setAttackBox">n_hit</e>
           <f>Genma_n_11</f>
-          <e type="setSound">Audio/Genma/Ef3.wav</e>
+          <e type="setSound">Audio/Genma/Ef3.ogg</e>
           <e type="setMove">16</e>
           <f>Genma_n_12</f>
           <f>Genma_n_13</f>
@@ -170,9 +170,9 @@
         <f>sk03_03</f>
         <f>sk03_04</f>
         <f>sk03_05</f>
-        <e type="setSound">Audio/Genma/Ef3.wav</e>
+        <e type="setSound">Audio/Genma/Ef3.ogg</e>
         <e type="setAttackBox">c_hit</e>
-        <e type="setSound">Audio/Genma/Ef3.wav</e>
+        <e type="setSound">Audio/Genma/Ef3.ogg</e>
         <f>sk03_06</f>
         <e type="setAttackBox">c_hit</e>
         <f>sk03_07</f>
@@ -180,7 +180,7 @@
         <f>sk03_09</f>
         <e type="setSound">Audio/Genma/seyep.ogg</e>
         <e type="setAttackBox">b_hit</e>
-        <e type="setSound">Audio/Genma/Ef3.wav</e>
+        <e type="setSound">Audio/Genma/Ef3.ogg</e>
         <f>sk03_10</f>
         <e type="setAttackBox">ac_hit</e>
         <f>sk03_11</f>

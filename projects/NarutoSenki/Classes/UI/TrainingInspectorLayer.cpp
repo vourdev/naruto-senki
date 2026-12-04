@@ -87,7 +87,7 @@ bool TrainingInspectorLayer::init(RenderTexture *snapshoot)
 			const string nswosPath = format("UI/NSWOS/hud/smallgear_{:02d}.png", g);
 			if (FileUtils::sharedFileUtils()->isFileExist(nswosPath))
 				addSingleSprite(nswosPath, format("gear_{:02d}.png", g));
-			else
+			else if (FileUtils::sharedFileUtils()->isFileExist(format("Gears/gear_{:02d}.png", g)))
 				addSingleSprite(format("Gears/gear_{:02d}.png", g), format("gear_{:02d}.png", g));
 		}
 	}
@@ -205,6 +205,8 @@ void TrainingInspectorLayer::setupUI()
 		_targetAvatar = Sprite::create(format("UI/{}_avator.png", targetName).c_str());
 	if (!_targetAvatar)
 		_targetAvatar = Sprite::createWithSpriteFrameName("Naruto_avatar.png");
+	if (!_targetAvatar)
+		_targetAvatar = Sprite::create("UI/NSWOS/hero/slain/Naruto.png");
 
 	if (_targetAvatar)
 	{

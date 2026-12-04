@@ -19,7 +19,7 @@ TOOLS = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TOOLS))
 import make_hero_ui as ui  # noqa: E402
 
-RES = TOOLS.parent / "Resources"
+FIXTURES = TOOLS / "tests" / "fixtures" / "bg_removal"
 HEROES = ["Select/Mei_half.png", "Record/Onoki_full.png", "Ougis/Ay_CutIn.png"]
 
 MAX_RESIDUAL = 0.005   # <= 0.5% of background pixels may survive
@@ -30,7 +30,7 @@ MARGIN = 24
 
 
 def load_hero(rel):
-    return Image.open(RES / rel).convert("RGBA")
+    return Image.open(FIXTURES / rel).convert("RGBA")
 
 
 def checker(size, a, b, cell=8):

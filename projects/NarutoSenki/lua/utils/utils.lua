@@ -96,20 +96,20 @@ function tools.registerCustomHeroUISprites()
         end
     end
     for s = 1, 5 do
-        tools.addSingleSprite(string.format('Record/Sasori_label%d.png', s), string.format('Sasori_label%d.png', s))
+        addIfExists(string.format('Record/Sasori_label%d.png', s), string.format('Sasori_label%d.png', s))
     end
     tools.addSingleSprite('UI/SasukeImmortal_skill1.png', 'SasukeImmortal_skill1.png')
     tools.addSingleSprite('UI/ImmortalSasuke_skill1.png', 'ImmortalSasuke_skill1.png')
-    tools.addSingleSprite('Select/MinatoHokage_select.png', 'MinatoHokage_select.png')
-    tools.addSingleSprite('Select/MinatoHokage_half.png', 'MinatoHokage_half.png')
-    tools.addSingleSprite('Select/MinatoHokage_font.png', 'MinatoHokage_font.png')
-    tools.addSingleSprite('UI/MinatoHokage_avatar.png', 'MinatoHokage_avatar.png')
-    tools.addSingleSprite('UI/MinatoHokage_avatar.png', 'MinatoHokage_avator.png')
-    tools.addSingleSprite('Ougis/MinatoHokage_CutIn.png', 'MinatoHokage_CutIn.png')
-    tools.addSingleSprite('Result/MinatoHokage_small.png', 'MinatoHokage_small.png')
-    tools.addSingleSprite('Report/MinatoHokage_rp.png', 'MinatoHokage_rp.png')
-    tools.addSingleSprite('Report/MinatoHokage_rpf.png', 'MinatoHokage_rpf.png')
-    tools.addSingleSprite('Record/MinatoHokage_full.png', 'Record/MinatoHokage_full.png')
+    addIfExists('Select/MinatoHokage_select.png', 'MinatoHokage_select.png')
+    addIfExists('Select/MinatoHokage_half.png', 'MinatoHokage_half.png')
+    addIfExists('Select/MinatoHokage_font.png', 'MinatoHokage_font.png')
+    addIfExists('UI/MinatoHokage_avatar.png', 'MinatoHokage_avatar.png')
+    addIfExists('UI/MinatoHokage_avatar.png', 'MinatoHokage_avator.png')
+    addIfExists('Ougis/MinatoHokage_CutIn.png', 'MinatoHokage_CutIn.png')
+    addIfExists('Result/MinatoHokage_small.png', 'MinatoHokage_small.png')
+    addIfExists('Report/MinatoHokage_rp.png', 'MinatoHokage_rp.png')
+    addIfExists('Report/MinatoHokage_rpf.png', 'MinatoHokage_rpf.png')
+    addIfExists('Record/MinatoHokage_full.png', 'Record/MinatoHokage_full.png')
     for _, h in ipairs({'Naruto', 'SageNaruto', 'RikudoNaruto', 'RockLee', 'Lee',
                         'Deidara', 'Itachi', 'MinatoHokage', 'Guy', 'Hiruzen', 'Tobirama', 'Jiraiya',
                         'Choji', 'Fuu', 'Hinata', 'Kankuro', 'Karin', 'Kiba', 'Nagato',
@@ -136,14 +136,19 @@ function tools.registerCustomHeroUISprites()
             end
         end
     end
-    tools.addSingleSprite('Report/Dummy_rp.png', 'Dummy_rp.png')
-    tools.addSingleSprite('Select/unknown_half.png', 'unknown_half.png')
-    tools.addSingleSprite('Select/left_arrow.png', 'left_arrow.png')
-    tools.addSingleSprite('Select/right_arrow.png', 'right_arrow.png')
-    tools.addSingleSprite('Select/undo.png', 'undo.png')
-    tools.addSingleSprite('Maps/selector_map.png', 'selector_map.png')
-    tools.addSingleSprite('Maps/map_seal.png', 'map_seal.png')
-    tools.addSingleSprite('UI/MG_avatar.png', 'MG_avatar.png')
+    addIfExists('UI/NSWOS/select/None_select.png', 'None_select.png')
+    addIfExists('UI/NSWOS/select/Black_select.png', 'Black_select.png')
+    for i = 1, 6 do
+        addIfExists(string.format('UI/NSWOS/record/skill_blink%d.png', i), string.format('skill_blink%d.png', i))
+    end
+    addIfExists('Report/Dummy_rp.png', 'Dummy_rp.png')
+    addIfExists('Select/unknown_half.png', 'unknown_half.png')
+    addIfExists('Select/left_arrow.png', 'left_arrow.png')
+    addIfExists('Select/right_arrow.png', 'right_arrow.png')
+    addIfExists('Select/undo.png', 'undo.png')
+    addIfExists('Maps/selector_map.png', 'selector_map.png')
+    addIfExists('Maps/map_seal.png', 'map_seal.png')
+    addIfExists('UI/MG_avatar.png', 'MG_avatar.png')
     tools.addSingleSprite('UI/MG_skill1_1.png', 'MG_skill1_1.png')
     tools.addSingleSprite('UI/MG_skill2_1.png', 'MG_skill2_1.png')
     tools.addSingleSprite('UI/MG_skill3_1.png', 'MG_skill3_1.png')
@@ -153,9 +158,9 @@ function tools.registerCustomHeroUISprites()
     tools.addSingleSprite('UI/Mifune_skill3_1.png', 'Mifune_skill3_1.png')
     tools.addSingleSprite('UI/Hagoromo_skill6.png', 'Hagoromo_skill6.png')
     tools.addSingleSprite('UI/Hagoromo_skill7.png', 'Hagoromo_skill7.png')
-    tools.addSingleSprite('Ougis/MG_CutIn.png', 'MG_CutIn.png')
-    tools.addSingleSprite('Result/MG_small.png', 'MG_small.png')
-    tools.addSingleSprite('Report/MG_rp.png', 'MG_rp.png')
+    addIfExists('Ougis/MG_CutIn.png', 'MG_CutIn.png')
+    addIfExists('Result/MG_small.png', 'MG_small.png')
+    addIfExists('Report/MG_rp.png', 'MG_rp.png')
 end
 
 function tools.is_c_type(userdata, cType)

@@ -128,8 +128,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
 PRELOAD_EXTRAS["HokageMinato"] = PRELOAD_EXTRAS["MinatoHokage"]
 
 # Sheets holding UI art for original heroes (frames named {Hero}_avatar.png etc.).
-UI_ATLASES = ["UI.plist", "Select.plist", "Record.plist", "Report.plist",
-              "Result.plist", "Ougis.plist", "Ougis2.plist"]
+UI_ATLASES = ["UI.plist", "Ougis.plist"]
 
 NSWOS_CUTIN_ALIASES = {
     "YugitoEdo": "Yugito",

@@ -9,7 +9,6 @@ function StartMenu:init()
     audio.setSoundsVolume(0.5)
 
     tools.addSprites('Menu.plist')
-    tools.addSprites('Result.plist')
 
     -- -- produce groud
     -- local gold_left = display.newSprite('#gold_left.png', 0, 20)
@@ -67,13 +66,9 @@ function StartMenu:init()
 end
 
 function enterSelectLayer(gameMode, enableCustomSelect)
-    tools.addSprites('Select.plist')
     tools.addSprites('UI.plist')
-    tools.addSprites('Report.plist')
     tools.addSprites('Ougis.plist')
-    tools.addSprites('Ougis2.plist')
     tools.addSprites('Map.plist')
-    tools.addSprites('Gears.plist')
 
     _G.mode = gameMode
     _G.enableCustomSelect = enableCustomSelect

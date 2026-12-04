@@ -246,6 +246,8 @@ void GameOver::listResult()
 					smallFrame = getSpriteFrame("Naruto_small.png");
 				if (smallFrame)
 					avatar = Sprite::createWithSpriteFrame(smallFrame);
+				else
+					avatar = Sprite::create(nswos::path("result/small/Naruto").c_str());
 			}
 			if (avatar)
 			{

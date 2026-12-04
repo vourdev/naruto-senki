@@ -196,12 +196,13 @@ static inline void registerCustomHeroUISprites()
 			addSingleSpriteIfExists(format("Record/{}_label{}.png", h, s), format("{}_label{}.png", h, s));
 		}
 	}
+	addSingleSpriteIfExists("UI/NSWOS/hud/skull.png", "skull.png");
 	for (int s = 1; s <= 5; ++s)
 	{
-		addSingleSprite(format("Record/Sasori_label{}.png", s), format("Sasori_label{}.png", s));
+		addSingleSpriteIfExists(format("Record/Sasori_label{}.png", s), format("Sasori_label{}.png", s));
 	}
-	addSingleSprite("Report/Dummy_rp.png", "Dummy_rp.png");
-	addSingleSprite("UI/MG_avatar.png", "MG_avatar.png");
+	addSingleSpriteIfExists("Report/Dummy_rp.png", "Dummy_rp.png");
+	addSingleSpriteIfExists("UI/MG_avatar.png", "MG_avatar.png");
 	addSingleSprite("UI/MG_skill1_1.png", "MG_skill1_1.png");
 	addSingleSprite("UI/MG_skill2_1.png", "MG_skill2_1.png");
 	addSingleSprite("UI/MG_skill3_1.png", "MG_skill3_1.png");
@@ -215,30 +216,30 @@ static inline void registerCustomHeroUISprites()
 	addSingleSprite("UI/NagatoKid_skill2_1.png", "NagatoKid_skill2_1.png");
 	addSingleSprite("UI/Hagoromo_skill6.png", "Hagoromo_skill6.png");
 	addSingleSprite("UI/Hagoromo_skill7.png", "Hagoromo_skill7.png");
-	addSingleSprite("Ougis/MG_CutIn.png", "MG_CutIn.png");
-	addSingleSprite("Result/MG_small.png", "MG_small.png");
-	addSingleSprite("Report/MG_rp.png", "MG_rp.png");
+	addSingleSpriteIfExists("Ougis/MG_CutIn.png", "MG_CutIn.png");
+	addSingleSpriteIfExists("Result/MG_small.png", "MG_small.png");
+	addSingleSpriteIfExists("Report/MG_rp.png", "MG_rp.png");
 	for (int i = 1; i <= 5; ++i)
 	{
 		addSingleSprite(format("UI/ImmortalSasuke_skill{}.png", i), format("ImmortalSasuke_skill{}.png", i));
 		addSingleSprite(format("UI/SasukeImmortal_skill{}.png", i), format("SasukeImmortal_skill{}.png", i));
 	}
-	addSingleSprite("UI/ImmortalSasuke_avatar.png", "ImmortalSasuke_avatar.png");
+	addSingleSpriteIfExists("UI/ImmortalSasuke_avatar.png", "ImmortalSasuke_avatar.png");
 	// SageJiraiya (Jiraiya's transform) has the same kit as the atlas JiraiyaSage: its art, own names
 	for (int i = 1; i <= 5; ++i)
 		addSingleSprite(format("UI/SageJiraiya_skill{}.png", i), format("SageJiraiya_skill{}.png", i));
-	addSingleSprite("UI/SageJiraiya_avatar.png", "SageJiraiya_avatar.png");
-	addSingleSprite("Ougis/SageJiraiya_CutIn.png", "SageJiraiya_CutIn.png");
-	addSingleSprite("Select/MinatoHokage_select.png", "MinatoHokage_select.png");
-	addSingleSprite("Select/MinatoHokage_half.png", "MinatoHokage_half.png");
-	addSingleSprite("Select/MinatoHokage_font.png", "MinatoHokage_font.png");
-	addSingleSprite("UI/MinatoHokage_avatar.png", "MinatoHokage_avatar.png");
-	addSingleSprite("UI/MinatoHokage_avatar.png", "MinatoHokage_avator.png");
-	addSingleSprite("Ougis/MinatoHokage_CutIn.png", "MinatoHokage_CutIn.png");
-	addSingleSprite("Result/MinatoHokage_small.png", "MinatoHokage_small.png");
-	addSingleSprite("Report/MinatoHokage_rp.png", "MinatoHokage_rp.png");
-	addSingleSprite("Report/MinatoHokage_rpf.png", "MinatoHokage_rpf.png");
-	addSingleSprite("Record/MinatoHokage_full.png", "Record/MinatoHokage_full.png");
+	addSingleSpriteIfExists("UI/SageJiraiya_avatar.png", "SageJiraiya_avatar.png");
+	addSingleSpriteIfExists("Ougis/SageJiraiya_CutIn.png", "SageJiraiya_CutIn.png");
+	addSingleSpriteIfExists("Select/MinatoHokage_select.png", "MinatoHokage_select.png");
+	addSingleSpriteIfExists("Select/MinatoHokage_half.png", "MinatoHokage_half.png");
+	addSingleSpriteIfExists("Select/MinatoHokage_font.png", "MinatoHokage_font.png");
+	addSingleSpriteIfExists("UI/MinatoHokage_avatar.png", "MinatoHokage_avatar.png");
+	addSingleSpriteIfExists("UI/MinatoHokage_avatar.png", "MinatoHokage_avator.png");
+	addSingleSpriteIfExists("Ougis/MinatoHokage_CutIn.png", "MinatoHokage_CutIn.png");
+	addSingleSpriteIfExists("Result/MinatoHokage_small.png", "MinatoHokage_small.png");
+	addSingleSpriteIfExists("Report/MinatoHokage_rp.png", "MinatoHokage_rp.png");
+	addSingleSpriteIfExists("Report/MinatoHokage_rpf.png", "MinatoHokage_rpf.png");
+	addSingleSpriteIfExists("Record/MinatoHokage_full.png", "Record/MinatoHokage_full.png");
 	// forms / units / stock replacements with HD UI/{h}_skill{i}.png overriding UI.plist frames
 	for (auto h : {"Naruto", "SageNaruto", "RikudoNaruto", "RockLee", "Lee",
 				   "Deidara", "Itachi", "MinatoHokage", "Guy", "Hiruzen", "Tobirama", "Jiraiya",
@@ -278,14 +279,14 @@ static inline void registerCustomHeroUISprites()
 				addSingleSprite(p, frame);
 		}
 	}
-	addSingleSprite("UI/SasukeImmortal_avatar.png", "SasukeImmortal_avatar.png");
-	addSingleSprite("Select/page_extra_off.png", "page_extra_off.png");
-	addSingleSprite("Select/page_extra_on.png", "page_extra_on.png");
-	addSingleSprite("UI/option_btn.png", "option_btn.png");
+	addSingleSpriteIfExists("UI/SasukeImmortal_avatar.png", "SasukeImmortal_avatar.png");
+	addSingleSpriteIfExists("Select/page_extra_off.png", "page_extra_off.png");
+	addSingleSpriteIfExists("Select/page_extra_on.png", "page_extra_on.png");
+	addSingleSpriteIfExists("UI/option_btn.png", "option_btn.png");
 	for (int g = 9; g <= 11; ++g)
 	{
-		addSingleSprite(format("Gears/gear_{:02d}.png", g), format("gear_{:02d}.png", g));
-		addSingleSprite(format("Gears/gearDetail_{:02d}.png", g), format("gearDetail_{:02d}.png", g));
+		addSingleSpriteIfExists(format("Gears/gear_{:02d}.png", g), format("gear_{:02d}.png", g));
+		addSingleSpriteIfExists(format("Gears/gearDetail_{:02d}.png", g), format("gearDetail_{:02d}.png", g));
 	}
 	// every small gear icon (result screen, Training inspector, HUD fallback) uses the NSWOS
 	// art instead of the 34 px Blacksoul icons from Gears.plist

@@ -60,9 +60,8 @@ bool StartMenu::init()
 {
 	RETURN_FALSE_IF(!Layer::init());
 
-	// Frames still used by other front-end screens (credits text, result icons).
+	// Frames still used by other front-end screens (credits text).
 	addSprites("Menu.plist");
-	addSprites("Result.plist");
 
 	const float w = winSize.width;
 

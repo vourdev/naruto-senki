@@ -16,13 +16,12 @@ V6_PLATES = (
 )
 
 
+FIXTURES = TOOLS / "tests" / "fixtures" / "name_plate"
+
+
 def official_naruto_ratio():
-    import import_lib as L
     from PIL import Image
-    sheet = L.read_sheet(TOOLS.parent / "Resources" / "Select.plist")["Naruto_font"]
-    official = Image.new("RGBA", (sheet.src_w, sheet.src_h))
-    official.alpha_composite(sheet.img, (int(sheet.place_x), int(sheet.place_y)))
-    return R.black_ratio(official)
+    return R.black_ratio(Image.open(FIXTURES / "Naruto_font.png").convert("RGBA"))
 
 
 @unittest.skipUnless(R.FONT_KANJI.exists() and R.FONT_LATIN.exists(), "official fonts not in raw_assets")
@@ -48,7 +47,7 @@ class NamePlateTest(unittest.TestCase):
             with self.subTest(hero=hero):
                 self.assertGreaterEqual(ratio, 0.24, (latin, ratio))
                 self.assertLessEqual(ratio, 0.28, (latin, ratio))
-                shipped = TOOLS.parent / "Resources" / "Select" / f"{hero}_font.png"
+                shipped = FIXTURES / f"{hero}_font.png"
                 if shipped.exists():
                     self.assertLessEqual(abs(R.black_ratio(Image.open(shipped)) - ratio), 0.01, hero)
         self.assertEqual((R.SS, R.KANJI_STROKE, R.LATIN_STROKE), (3, 1.2, 1.0))
