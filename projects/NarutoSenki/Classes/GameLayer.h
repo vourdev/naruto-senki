@@ -213,11 +213,16 @@ public:
 
 	void clearAllFlogsMainTarget(CharacterBase *target);
 	void clearAllUnitsMainTarget(CharacterBase *target);
+	Hero *getTrainingComHero() const;
+	bool switchTrainingComHero(const string &newHeroName);
 
 	CREATE_FUNC(GameLayer);
+	static constexpr float kTrainingArenaCenterX = 1536.0f;
+	static constexpr float kTrainingEdgeMargin = 24.0f;
 	static bool checkHasAnyMovement();
 	static int getMapCount();
 	static void computeCameraBounds(const GameLayer *layer, float &minX, float &maxX, float &minY, float &maxY);
+	static void getArenaBoundsX(const GameLayer *layer, float &outMinX, float &outMaxX, float edgeMargin = kTrainingEdgeMargin);
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_LINUX || CC_TARGET_PLATFORM == CC_PLATFORM_WIN32)
 	static void keyEventHandle(GLFWwindow *window, int key, int scancode, int action, int modes);

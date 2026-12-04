@@ -8,6 +8,7 @@ private:
 
 public:
 	bool dummyAIEnabled = false;
+	string selectedComHero = HeroEnum::Naruto;
 	bool isDummyAIEnabled() const override { return dummyAIEnabled; }
 
 	void init() override
@@ -16,6 +17,7 @@ public:
 
 		isAddCallback = false;
 		dummyAIEnabled = false;
+		selectedComHero = HeroEnum::Naruto;
 		gd.enableGear = true;
 		gd.isHardCore = false;
 		skipInitFlogs = true;
@@ -34,8 +36,9 @@ public:
 		auto playerHero = getSelectedOrRandomHero();
 		addHero(playerHero, Role::Player, pGroup);
 
-		// Add Naruto as sparring partner (default passive)
-		addHero(HeroEnum::Naruto, Role::Com, dGroup);
+		// Default sparring partner is Naruto unless changed in Training.
+		const char *comName = selectedComHero.empty() ? HeroEnum::Naruto : selectedComHero.c_str();
+		addHero(comName, Role::Com, dGroup);
 	}
 
 	void onGameStart() override

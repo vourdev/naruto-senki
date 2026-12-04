@@ -99,4 +99,10 @@ namespace formsheets
 		forEachCharSheet(form, [](const string &plist) { addSprites(plist); });
 		CCLOG("[NARSEN_INFO] form sheets loaded on demand: %s", form.c_str());
 	}
+
+	inline void unmark(const string &form)
+	{
+		resident().erase(form);
+		prefetched().erase(form);
+	}
 } // namespace formsheets

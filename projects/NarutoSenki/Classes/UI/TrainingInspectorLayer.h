@@ -36,7 +36,16 @@ private:
 	void onMaxLvClicked(Ref *sender);
 	void onFullHpClicked(Ref *sender);
 	void onKillOrRespawnClicked(Ref *sender);
+	void onSwitchComClicked(Ref *sender);
 	void onCloseClicked(Ref *sender);
+	void onComPickerClose(Ref *sender);
+	void onComPickerPrev(Ref *sender);
+	void onComPickerNext(Ref *sender);
+
+	void openComPicker();
+	void closeComPicker();
+	void populateComPickerPage();
+	void updateComStatusLabel();
 
 	// Gear actions (single tap = buy, double tap on an equipped gear = unequip + refund)
 	static uint32_t gearCost(int type) { return type % 3 == 0 ? 500 : 1000; }
@@ -75,11 +84,25 @@ private:
 	Rect _slotRects[3];
 
 	// Action buttons
+	Menu *_topMenu = nullptr;
+	MenuItemSprite *_switchComItem = nullptr;
+	CCLabelBMFont *_comNameLabel = nullptr;
 	MenuItemSprite *_maxLvItem = nullptr;
 	MenuItemSprite *_fullHpItem = nullptr;
 	MenuItemSprite *_killItem = nullptr;
 	bool _wasTargetAlive = true;
 	Menu *_actionMenu = nullptr;
+
+	// Switch COM hero picker overlay
+	static constexpr int kPickerPerPage = 24;
+	Node *_comPickerOverlay = nullptr;
+	Node *_pickerGridNode = nullptr;
+	CCLabelBMFont *_pickerPageLabel = nullptr;
+	CCLabelBMFont *_pickerActiveComLabel = nullptr;
+	int _pickerPage = 0;
+	int _pickerPageCount = 1;
+	Rect _pickerRects[kPickerPerPage];
+	std::string _pickerHeroNames[kPickerPerPage];
 
 	// Right Panel (15 Gear Grid)
 	static constexpr int kTotalGears = 15;
