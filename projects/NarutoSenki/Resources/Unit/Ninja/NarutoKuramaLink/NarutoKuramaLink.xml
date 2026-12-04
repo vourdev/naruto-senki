@@ -397,7 +397,7 @@
 		<data>
 			<p type="attackType">cBuff</p>
 			<p type="attackValue">480</p>
-			<p type="attackRangeX">64</p>
+			<p type="attackRangeX">120</p>
 			<p type="attackRangeY">20</p>
 			<p type="cd">1</p>
 		</data>
@@ -477,8 +477,8 @@
 		<data>
 			<p type="attackType">nAttack</p>
 			<p type="attackValue">160</p>
-			<p type="attackRangeX">140</p>
-			<p type="attackRangeY">56</p>
+			<p type="attackRangeX">220</p>
+			<p type="attackRangeY">84</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>

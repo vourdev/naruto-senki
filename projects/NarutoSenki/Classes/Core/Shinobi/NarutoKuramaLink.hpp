@@ -144,8 +144,8 @@ public:
 				_kuramaAttack = baseKuramaAtk + bonus;
 				setNAttackValue(_kuramaAttack);
 
-				_nAttackRangeX = _spcAttackRangeX3 ? _spcAttackRangeX3 : 140;
-				_nAttackRangeY = _spcAttackRangeY3 ? _spcAttackRangeY3 : 56;
+				_nAttackRangeX = _spcAttackRangeX3 ? _spcAttackRangeX3 : 220;
+				_nAttackRangeY = _spcAttackRangeY3 ? _spcAttackRangeY3 : 84;
 				_defense += 3000;
 				_isArmored = true;
 				_isOnlySkillLocked = true;
