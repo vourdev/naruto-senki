@@ -46,7 +46,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Pain,
 	HeroEnum::PainChikusudo,
 	HeroEnum::PainNingendo,
-	HeroEnum::PainRoninSamurai,
+	HeroEnum::NagatoKid,
 	HeroEnum::PainShurado,
 	HeroEnum::Nagato,
 	// V8 sprite pack batch

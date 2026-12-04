@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NagatoKidC3</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>NagatoKid_WaterMon_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NagatoKid_WaterMon_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1125</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NagatoKid_WaterMon_01</f>
+			<f>NagatoKid_WaterMon_02</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>NagatoKid_WaterMon_03</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>NagatoKid_WaterMon_04</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

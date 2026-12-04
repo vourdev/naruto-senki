@@ -32,7 +32,7 @@
 #include "Shinobi/Pain.hpp"
 #include "Shinobi/PainChikusudo.hpp"
 #include "Shinobi/PainNingendo.hpp"
-#include "Shinobi/PainRoninSamurai.hpp"
+#include "Shinobi/NagatoKid.hpp"
 #include "Shinobi/PainShurado.hpp"
 #include "Shinobi/Fugaku.hpp"
 #include "Shinobi/Gengetsu.hpp"
@@ -212,7 +212,7 @@ public:
 		is("Nagato") ptr = new Nagato();
 		is("PainChikusudo") ptr = new PainChikusudo();
 		is("PainNingendo") ptr = new PainNingendo();
-		is("PainRoninSamurai") ptr = new PainRoninSamurai();
+		is("NagatoKid") ptr = new NagatoKid();
 		is("PainShurado") ptr = new PainShurado();
 		// V8 sprite pack batch
 		is("Fugaku") ptr = new Fugaku();

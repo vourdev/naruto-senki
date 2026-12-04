@@ -46,7 +46,7 @@ namespace HeroEnum
 	mk_const(Pain);
 	mk_const(PainChikusudo);
 	mk_const(PainNingendo);
-	mk_const(PainRoninSamurai);
+	mk_const(NagatoKid);
 	mk_const(PainShurado);
 
 	// V8 sprite pack batch

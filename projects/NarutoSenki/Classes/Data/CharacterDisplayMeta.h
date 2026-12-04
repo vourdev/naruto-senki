@@ -101,7 +101,7 @@ public:
 			{"Nagato", "NAGATO EDO TENSEI"},
 			{"PainChikusudo", "PAIN CHIKUSUDO"},
 			{"PainNingendo", "PAIN NINGENDO"},
-			{"PainRoninSamurai", "PAIN RONIN SAMURAI"},
+			{"NagatoKid", "NAGATO KID"},
 			{"PainShurado", "PAIN SHURADO"},
 			// V8 sprite pack batch
 			{"Fugaku", "UCHIHA FUGAKU"},

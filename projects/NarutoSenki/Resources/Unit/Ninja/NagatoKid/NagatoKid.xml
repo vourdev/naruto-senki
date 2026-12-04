@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NagatoKid</p>
+			<p type="attackValue">5500</p>
+			<p type="attackRangeX">29</p>
+			<p type="attackRangeY">75</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>NagatoKid_Idle_01</f>
+			<f>NagatoKid_Idle_02</f>
+			<f>NagatoKid_Idle_03</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NagatoKid_Walk_06</f>
+			<f>NagatoKid_Walk_05</f>
+			<f>NagatoKid_Walk_04</f>
+			<f>NagatoKid_Walk_03</f>
+			<f>NagatoKid_Walk_02</f>
+			<f>NagatoKid_Walk_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>NagatoKid_Hurt_01</f>
+			<f>NagatoKid_Hurt_02</f>
+			<e type="setSound">Audio/NagatoKid/hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>NagatoKid_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>NagatoKid_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>NagatoKid_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>NagatoKid_KnockDown_03</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>NagatoKid_Float_01</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>NagatoKid_Dead_01</f>
+			<e type="setSound">Audio/NagatoKid/dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">60</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NagatoKid_NAttack_01</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/NagatoKid/N1.ogg</e>
+			<f>NagatoKid_NAttack_02</f>
+			<f>NagatoKid_NAttack_03</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NagatoKid_NAttack_04</f>
+			<f>NagatoKid_NAttack_05</f>
+			<e type="setSound">Audio/NagatoKid/N2.ogg</e>
+			<f>NagatoKid_NAttack_06</f>
+			<e type="setMove">8</e>
+			<f>NagatoKid_NAttack_07</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NagatoKid_NAttack_08</f>
+			<f>NagatoKid_NAttack_09</f>
+			<e type="setSound">Audio/NagatoKid/N3.ogg</e>
+			<e type="setMove">16</e>
+			<f>NagatoKid_NAttack_10</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>NagatoKid_NAttack_11</f>
+			<f>NagatoKid_NAttack_12</f>
+			<f>NagatoKid_NAttack_13</f>
+			<f>NagatoKid_NAttack_14</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NagatoKid_NAttack_15</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">965</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>NagatoKid_Skill01_01</f>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/NagatoKid/Futon.ogg</e>
+			<f>NagatoKid_Skill01_02</f>
+			<e type="setDelay">-2</e>
+			<f>NagatoKid_Skill01_03</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/NagatoKid/windeffect.ogg</e>
+			<f>NagatoKid_Skill01_04</f>
+			<f>NagatoKid_Skill01_05</f>
+			<f>NagatoKid_Skill01_06</f>
+			<f>NagatoKid_Skill01_07</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMon">NagatoKidShenwei</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">96</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>NagatoKid_Skill02_01</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/NagatoKid/Suiton.ogg</e>
+			<f>NagatoKid_Skill02_02</f>
+			<e type="setDelay">-1</e>
+			<f>NagatoKid_Skill02_03</f>
+			<f>NagatoKid_Skill02_04</f>
+			<f>NagatoKid_Skill02_05</f>
+			<f>NagatoKid_Skill02_06</f>
+			<f>NagatoKid_Skill02_07</f>
+			<f>NagatoKid_Skill02_08</f>
+			<e type="setDelay">-1</e>
+			<f>NagatoKid_Skill02_09</f>
+			<e type="setSound">Audio/NagatoKid/Suiton2.ogg</e>
+			<f>NagatoKid_Skill02_10</f>
+			<f>NagatoKid_Skill02_11</f>
+			<e type="setMon">NagatoKidC3</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1000</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>NagatoKid_Skill05_01</f>
+			<e type="setSound">Audio/NagatoKid/Element.ogg</e>
+			<f>NagatoKid_Skill05_02</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NagatoKid_Skill05_03</f>
+			<f>NagatoKid_Skill05_04</f>
+			<e type="setSound">Audio/NagatoKid/RDamage.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NagatoKid_Skill05_05</f>
+			<f>NagatoKid_Skill05_06</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>NagatoKid_Skill05_07</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">15</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>NagatoKid_Skill03_01</f>
+			<e type="setSound">Audio/NagatoKid/Element.ogg</e>
+			<f>NagatoKid_Skill03_02</f>
+			<f>NagatoKid_Skill03_03</f>
+			<f>NagatoKid_Skill03_04</f>
+			<f>NagatoKid_Skill03_05</f>
+			<f>NagatoKid_Skill03_06</f>
+			<f>NagatoKid_Skill03_07</f>
+			<e type="setBuff">20</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">440</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>NagatoKid_Skill05_01</f>
+			<e type="setSound">Audio/NagatoKid/RinneUlt.ogg</e>
+			<e type="setOugis">10</e>
+			<f>NagatoKid_Skill05_02</f>
+			<f>NagatoKid_Skill05_03</f>
+			<f>NagatoKid_Skill05_04</f>
+			<f>NagatoKid_Skill05_05</f>
+			<e type="setMon">NagatoKidHasan</e>
+			<f>NagatoKid_Skill05_06</f>
+			<f>NagatoKid_Skill05_07</f>
+			<f>NagatoKid_Idle_01</f>
+			<f>NagatoKid_Idle_02</f>
+			<f>NagatoKid_Idle_03</f>
+			<f>NagatoKid_Idle_01</f>
+			<f>NagatoKid_Idle_02</f>
+			<f>NagatoKid_Idle_03</f>
+			<f>NagatoKid_Idle_01</f>
+			<f>NagatoKid_Idle_02</f>
+			<f>NagatoKid_Idle_03</f>
+			<f>NagatoKid_Idle_01</f>
+			<f>NagatoKid_Idle_02</f>
+			<f>NagatoKid_Idle_03</f>
+			<f>NagatoKid_Idle_01</f>
+			<f>NagatoKid_Idle_02</f>
+			<f>NagatoKid_Idle_03</f>
+			<f>NagatoKid_Idle_01</f>
+			<f>NagatoKid_Idle_02</f>
+			<f>NagatoKid_Idle_03</f>
+			<f>NagatoKid_Idle_01</f>
+			<f>NagatoKid_Idle_02</f>
+			<f>NagatoKid_Idle_03</f>
+			<f>NagatoKid_Idle_01</f>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">650</p>
+			<p type="attackRangeX">80</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>NagatoKid_Skill07_01</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/NagatoKid/Repuso.ogg</e>
+			<f>NagatoKid_Skill07_02</f>
+			<e type="setDelay">-3</e>
+			<f>NagatoKid_Skill07_03</f>
+			<e type="setDelay">-2</e>
+			<f>NagatoKid_Skill07_04</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">-1</e>
+			<f>NagatoKid_Skill07_05</f>
+			<f>NagatoKid_Skill07_06</f>
+			<e type="setDelay">2</e>
+			<e type="setSound">Audio/NagatoKid/Repuso2.ogg</e>
+			<f>NagatoKid_Skill07_07</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">-2</e>
+			<f>NagatoKid_Skill07_08</f>
+			<e type="setDelay">-1</e>
+			<f>NagatoKid_Skill07_09</f>
+			<f>NagatoKid_Skill07_10</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>NagatoKid_Skill07_11</f>
+			<f>NagatoKid_Skill07_12</f>
+			<f>NagatoKid_Skill07_13</f>
+			<f>NagatoKid_Skill07_14</f>
+			<f>NagatoKid_Skill07_15</f>
+			<f>NagatoKid_Skill07_16</f>
+			<f>NagatoKid_Skill07_17</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">96</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>NagatoKid_Skill06_01</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/NagatoKid/Katon.ogg</e>
+			<f>NagatoKid_Skill06_02</f>
+			<e type="setDelay">-1</e>
+			<f>NagatoKid_Skill06_03</f>
+			<e type="setDelay">-1</e>
+			<f>NagatoKid_Skill06_04</f>
+			<f>NagatoKid_Skill06_05</f>
+			<f>NagatoKid_Skill06_06</f>
+			<f>NagatoKid_Skill06_07</f>
+			<f>NagatoKid_Skill06_08</f>
+			<f>NagatoKid_Skill06_09</f>
+			<f>NagatoKid_Skill06_10</f>
+			<e type="setDelay">-2</e>
+			<f>NagatoKid_Skill06_11</f>
+			<e type="setDelay">-1</e>
+			<f>NagatoKid_Skill06_12</f>
+			<e type="setDelay">-3</e>
+			<f>NagatoKid_Skill06_13</f>
+			<f>NagatoKid_Skill06_14</f>
+			<f>NagatoKid_Skill06_15</f>
+			<e type="setMon">NagatoKidSuiRyuDan</e>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NagatoKid_Idle_01</f>
+			<f>NagatoKid_Idle_02</f>
+			<f>NagatoKid_Idle_03</f>
+		</frame>
+	</action>
+</unit>

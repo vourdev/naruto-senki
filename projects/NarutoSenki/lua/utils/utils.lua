@@ -62,7 +62,7 @@ function tools.registerCustomHeroUISprites()
                     'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
                     'ImmortalSasuke', 'ShindenSasuke',
                     'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'HanJinchuriki', 'RoshiEdo',
-                    'Nagato', 'PainChikusudo', 'PainNingendo', 'PainRoninSamurai', 'PainShurado',
+                    'Nagato', 'PainChikusudo', 'PainNingendo', 'NagatoKid', 'PainShurado',
                     'Fugaku', 'Gengetsu', 'KinkakuGinkaku', 'KashinKoji',
                     'RikudoSennin', 'UzumakiAshina', 'UzumakiMito',
                     'Sarada', 'Kushina', 'Pakura', 'Hanzo', 'Haku', 'KabutoSageMode',
@@ -113,7 +113,7 @@ function tools.registerCustomHeroUISprites()
     for _, h in ipairs({'Naruto', 'SageNaruto', 'RikudoNaruto', 'RockLee', 'Lee',
                         'Deidara', 'Itachi', 'MinatoHokage', 'Guy', 'Hiruzen', 'Tobirama', 'Jiraiya',
                         'Choji', 'Fuu', 'Hinata', 'Kankuro', 'Karin', 'Kiba', 'Nagato',
-                        'Pain', 'PainChikusudo', 'PainNingendo', 'PainRoninSamurai', 'NarutoKuramaLink', 'Hidan',
+                        'Pain', 'PainChikusudo', 'PainNingendo', 'NagatoKid', 'NarutoKuramaLink', 'Hidan',
                         'Neji', 'Shikamaru', 'Shino', 'Tobi', 'SageJiraiya', 'ImmortalSasuke', 'SasukeImmortal'}) do
         for s = 1, 5 do
             local p = string.format('UI/%s_skill%d.png', h, s)

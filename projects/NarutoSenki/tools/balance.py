@@ -57,7 +57,7 @@ HEROES = {
     # V7 Pain batch: Tendo replaces the old Pain kit, Nagato Edo Tensei is its own hero and the
     # three Paths are stand-alone one-form heroes (there is no Pain -> Nagato transform any more).
     "Pain": "one_form", "Nagato": "one_form",
-    "PainChikusudo": "one_form", "PainNingendo": "one_form", "PainRoninSamurai": "one_form",
+    "PainChikusudo": "one_form", "PainNingendo": "one_form", "NagatoKid": "one_form",
     "PainShurado": "one_form",
     # V8 sprite pack batch (Konan's kit was replaced by the "Konan Akatsuki" pack in the same batch)
     "Fugaku": "one_form", "Gengetsu": "one_form", "KinkakuGinkaku": "one_form",

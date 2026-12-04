@@ -230,7 +230,7 @@ public:
 			{"Nagato", true},
 			{"PainChikusudo", true},
 			{"PainNingendo", true},
-			{"PainRoninSamurai", true},
+			{"NagatoKid", true},
 			{"PainShurado", true},
 			// V8 sprite pack batch (Fugaku, Gengetsu ET, Kinkaku & Ginkaku ET, Kashin Koji)
 			{"Fugaku", true},

@@ -211,6 +211,8 @@ static inline void registerCustomHeroUISprites()
 	addSingleSprite("UI/Mifune_skill3_1.png", "Mifune_skill3_1.png");
 	addSingleSprite("UI/Yamato_skill1_1.png", "Yamato_skill1_1.png");
 	addSingleSprite("UI/Yamato_skill2_1.png", "Yamato_skill2_1.png");
+	addSingleSprite("UI/NagatoKid_skill1_1.png", "NagatoKid_skill1_1.png");
+	addSingleSprite("UI/NagatoKid_skill2_1.png", "NagatoKid_skill2_1.png");
 	addSingleSprite("UI/Hagoromo_skill6.png", "Hagoromo_skill6.png");
 	addSingleSprite("UI/Hagoromo_skill7.png", "Hagoromo_skill7.png");
 	addSingleSprite("Ougis/MG_CutIn.png", "MG_CutIn.png");
@@ -243,7 +245,7 @@ static inline void registerCustomHeroUISprites()
 				   "Choji", "Fuu", "Hinata", "Kankuro", "Karin", "Kiba", "Nagato",
 				   "Neji", "Shikamaru", "Shino", "Tobi", "SageJiraiya", "ImmortalSasuke", "SasukeImmortal",
 				   "Kakashi", "Kakuzu", "Kabuto", "Kiba", "Hinata", "Nagato", "Hidan",
-				   "Pain", "PainChikusudo", "PainNingendo", "PainRoninSamurai", "NarutoKuramaLink"})
+				   "Pain", "PainChikusudo", "PainNingendo", "NagatoKid", "NarutoKuramaLink"})
 	{
 		for (int i = 1; i <= 5; ++i)
 		{

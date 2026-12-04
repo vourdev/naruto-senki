@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NagatoKidSuiRyuDan</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">29</p>
+			<p type="attackRangeY">15</p>
+			<p type="cd">224</p>
+			<p type="behaviour">SuiRyuDan</p>
+		</data>
+		<frame>
+			<f>NagatoKid_KatonMon_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NagatoKid_KatonMon_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>NagatoKid_KatonMon_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">2400</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NagatoKid_KatonMon_01</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>NagatoKid_KatonMon_02</f>
+			<f>NagatoKid_KatonMon_03</f>
+			<f>NagatoKid_KatonMon_04</f>
+			<f>NagatoKid_KatonMon_05</f>
+			<f>NagatoKid_KatonMon_06</f>
+			<f>NagatoKid_KatonMon_07</f>
+			<f>NagatoKid_KatonMon_08</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

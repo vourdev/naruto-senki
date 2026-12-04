@@ -94,7 +94,7 @@ HeroDisplayConfig.Entries = {
     Nagato         = { kanji = '长门',       name = 'NAGATO EDO TENSEI' },
     PainChikusudo  = { kanji = '佩恩 畜生道', name = 'PAIN CHIKUSUDO' },
     PainNingendo   = { kanji = '佩恩 人间道', name = 'PAIN NINGENDO' },
-    PainRoninSamurai = { kanji = '佩恩 浪人', name = 'PAIN RONIN SAMURAI' },
+    NagatoKid      = { kanji = '长门 (少年)', name = 'NAGATO KID' },
     PainShurado    = { kanji = '佩恩 修罗道', name = 'PAIN SHURADO' },
     -- V8 sprite pack batch
     Fugaku         = { kanji = '宇智波富岳', name = 'UCHIHA FUGAKU' },
