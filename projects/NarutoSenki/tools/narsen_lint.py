@@ -996,7 +996,7 @@ class Linter:
                                f"of 0.10 s, legs cycle faster than the stock walk")
                     break
         summoned_only = hero in extras_owner_map() and hero not in transform_map().values()
-        ougi_idx = 10 if hero in {"NagatoKid"} else 12
+        ougi_idx = 11 if hero in {"NagatoKid"} else 12
         if is_ninja and len(actions) > ougi_idx and hero in reachable_units() and not summoned_only and \
                 not any(k == "setOugis" for k, _ in actions[ougi_idx].events):
             report.add(hero, "ougi-cutin", "warning",

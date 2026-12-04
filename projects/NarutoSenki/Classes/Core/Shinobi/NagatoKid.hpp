@@ -3,11 +3,11 @@
 
 /**
  * Nagato Kid — Amegakure Rinnegan orphan training under Jiraiya (replaces PainRoninSamurai).
- * Displays 4 skills on HUD (Skill 4 activates Elemental Awakening swapping Skill 1 & Skill 2 for 15s):
+ * Displays 4 skills on HUD (Skill 3 activates Elemental Awakening aura swapping Skill 1 & Skill 2 for 20s):
  * - Skill01: Futon Wind Push + Tornado (NagatoKidShenwei); empowered in cBuff 20 -> skill10 (Doton/Raiton Repuso)
  * - Skill02: Suiton Water Vortex (NagatoKidC3); empowered in cBuff 20 -> skill11 (Katon + NagatoKidSuiRyuDan)
- * - Skill03: Rinnegan Domain (setOugis 10 + NagatoKidHasan ScreenBackdrop + 8-hit AoE slash)
- * - Skill04 (Ougi 1, cBuff 20, cd 1): Elemental Awakening — swaps Skill 1 & Skill 2 + HUD icons for 15s
+ * - Skill03 (cBuff 20, cd 25): Elemental Awakening aura — swaps Skill 1 & Skill 2 + HUD icons for 20s (no Ougi)
+ * - Skill04 (Ougi 1): Rinnegan Domain Ultimate (setOugis 10 + NagatoKidHasan ScreenBackdrop + 8-hit AoE slash)
  */
 class NagatoKid : public GenericShinobi
 {
@@ -118,7 +118,7 @@ protected:
 		{
 			for (int s = 4; s >= 1; --s)
 			{
-				if (s == 4 && _skillChangeBuffValue)
+				if (s == 3 && _skillChangeBuffValue)
 					continue;
 				if (aiIsSupportSkill(s) && aiCanCast(s))
 				{
@@ -133,7 +133,7 @@ protected:
 		{
 			for (int s = 4; s >= 1; --s)
 			{
-				if (s == 4 && _skillChangeBuffValue)
+				if (s == 3 && _skillChangeBuffValue)
 					continue;
 				int reach = aiSkillReach(s);
 				if (aiIsRangedSkill(s) && aiCanCast(s) && abs(sp.x) <= reach && abs(sp.y) < 48)
@@ -154,7 +154,7 @@ protected:
 			return true;
 		}
 
-		if (_isCanOugis1 && !_isControlled && !_skillChangeBuffValue && targetOpen && isTargetSafeForOugi(_mainTarget))
+		if (_isCanOugis1 && !_isControlled && targetOpen && isTargetSafeForOugi(_mainTarget))
 		{
 			changeSide(sp);
 			attack(OUGIS1);

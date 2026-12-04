@@ -36,7 +36,7 @@ class PowerCurveTest(unittest.TestCase):
         for hero, curve in balance.HEROES.items():
             if curve != "one_form" and not curve.endswith("_final"):
                 continue  # earlier forms may spend ougi 2 on the transform
-            slot = "skill03" if hero in balance.FOUR_SKILL_HEROES else "skill05"
+            slot = "skill04" if hero in balance.FOUR_SKILL_HEROES else "skill05"
             e = balance.effective(balance.hero_stats(hero), slot)
             with self.subTest(hero=hero):
                 self.assertGreaterEqual(e, balance.UTILITY_FRAC * balance.target(hero, slot))

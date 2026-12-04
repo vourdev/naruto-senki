@@ -149,11 +149,31 @@
 	</action>
 	<action name="skill03">
 		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>NagatoKid_Skill03_01</f>
+			<e type="setSound">Audio/NagatoKid/Element.ogg</e>
+			<f>NagatoKid_Skill03_02</f>
+			<f>NagatoKid_Skill03_03</f>
+			<f>NagatoKid_Skill03_04</f>
+			<f>NagatoKid_Skill03_05</f>
+			<f>NagatoKid_Skill03_06</f>
+			<f>NagatoKid_Skill03_07</f>
+			<e type="setBuff">20</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">375</p>
+			<p type="attackValue">412</p>
 			<p type="attackRangeX">160</p>
 			<p type="attackRangeY">80</p>
-			<p type="cd">25</p>
+			<p type="cd">1</p>
 		</data>
 		<frame>
 			<f>NagatoKid_Skill05_01</f>
@@ -190,26 +210,6 @@
 			<f>NagatoKid_Idle_03</f>
 			<f>NagatoKid_Idle_01</f>
 			<e type="setAttackBox">s_hit</e>
-		</frame>
-	</action>
-	<action name="skill04">
-		<data>
-			<p type="attackType">cBuff</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">15</p>
-			<p type="cd">1</p>
-		</data>
-		<frame>
-			<f>NagatoKid_Skill03_01</f>
-			<e type="setSound">Audio/NagatoKid/Element.ogg</e>
-			<f>NagatoKid_Skill03_02</f>
-			<f>NagatoKid_Skill03_03</f>
-			<f>NagatoKid_Skill03_04</f>
-			<f>NagatoKid_Skill03_05</f>
-			<f>NagatoKid_Skill03_06</f>
-			<f>NagatoKid_Skill03_07</f>
-			<e type="setBuff">20</e>
 		</frame>
 	</action>
 	<action name="skill05">
