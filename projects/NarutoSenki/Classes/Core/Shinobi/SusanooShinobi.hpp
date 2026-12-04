@@ -28,8 +28,8 @@ protected:
 			setTempAttackValue1(getNAttackValue());
 			_susanooAttack = getSpcAttackValue2() ? getSpcAttackValue2() : defaultSusanooAttack();
 			setNAttackValue(_susanooAttack);
-			_nAttackRangeX = 180;
-			_nAttackRangeY = 64;
+			_nAttackRangeX = _spcAttackRangeX2 ? _spcAttackRangeX2 : 220;
+			_nAttackRangeY = _spcAttackRangeY2 ? _spcAttackRangeY2 : 84;
 
 			_defense += 5000;
 			_isArmored = true;

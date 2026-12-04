@@ -444,9 +444,9 @@
 		</data>
 		<frame>
 			<f>ShindenSusanoo_Idle_01</f>
+			<f>ShindenSusanoo_Idle_01</f>
 			<f>ShindenSusanoo_Idle_02</f>
-			<f>ShindenSusanoo_Idle_03</f>
-			<f>ShindenSusanoo_Idle_04</f>
+			<f>ShindenSusanoo_Idle_02</f>
 		</frame>
 	</action>
 	<action name="skill10">
@@ -465,29 +465,37 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">270</p>
-			<p type="attackRangeX">180</p>
-			<p type="attackRangeY">64</p>
+			<p type="attackRangeX">220</p>
+			<p type="attackRangeY">84</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
 			<e type="setSound">Audio/ShindenSasuke/Susanoo.ogg</e>
 			<f>ShindenSusanoo_Attack_01</f>
-			<e type="setDelay">4</e>
+			<e type="setDelay">2</e>
 			<f>ShindenSusanoo_Attack_02</f>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setDSound">Audio/Effect/damage_l.ogg</e>
-			<e type="setDelay">5</e>
+			<e type="setDelay">2</e>
 			<f>ShindenSusanoo_Attack_03</f>
-			<e type="setDelay">4</e>
-			<e type="setSound">Audio/ShindenSasuke/Susanoo.ogg</e>
+			<e type="setDelay">2</e>
 			<f>ShindenSusanoo_Attack_04</f>
-			<e type="setDelay">4</e>
-			<f>ShindenSusanoo_Attack_05</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDSound">Audio/Effect/damage_l.ogg</e>
-			<e type="setDelay">6</e>
+			<e type="setDelay">3</e>
+			<f>ShindenSusanoo_Attack_05</f>
+			<e type="setDelay">2</e>
 			<f>ShindenSusanoo_Attack_06</f>
-			<e type="setDelay">5</e>
+			<e type="setDelay">2</e>
+			<e type="setSound">Audio/ShindenSasuke/Susanoo.ogg</e>
+			<f>ShindenSusanoo_Attack_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDSound">Audio/Effect/damage_l.ogg</e>
+			<e type="setDelay">3</e>
+			<f>ShindenSusanoo_Attack_08</f>
+			<e type="setDelay">2</e>
+			<f>ShindenSusanoo_Attack_09</f>
+			<e type="setDelay">2</e>
+			<f>ShindenSusanoo_Attack_10</f>
+			<e type="setDelay">2</e>
 		</frame>
 	</action>
 	<action name="skill12">
@@ -499,17 +507,13 @@
 			<p type="cd">128</p>
 		</data>
 		<frame>
-			<f>ShindenSusanoo_Walk_01</f>
+			<f>ShindenSusanoo_Idle_01</f>
 			<e type="setDelay">5</e>
-			<f>ShindenSusanoo_Walk_02</f>
+			<f>ShindenSusanoo_Idle_01</f>
 			<e type="setDelay">5</e>
-			<f>ShindenSusanoo_Walk_03</f>
+			<f>ShindenSusanoo_Idle_02</f>
 			<e type="setDelay">5</e>
-			<f>ShindenSusanoo_Walk_04</f>
-			<e type="setDelay">5</e>
-			<f>ShindenSusanoo_Walk_05</f>
-			<e type="setDelay">5</e>
-			<f>ShindenSusanoo_Walk_06</f>
+			<f>ShindenSusanoo_Idle_02</f>
 			<e type="setDelay">5</e>
 		</frame>
 	</action>

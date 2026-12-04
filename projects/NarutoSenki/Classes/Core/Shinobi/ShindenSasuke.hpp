@@ -32,8 +32,8 @@ class ShindenSasuke : public Sasuke
 			_susanooAttack = getSpcAttackValue2() ? getSpcAttackValue2() : 1540;
 			setNAttackValue(_susanooAttack);
 
-			_nAttackRangeX = 180;
-			_nAttackRangeY = 64;
+			_nAttackRangeX = _spcAttackRangeX2 ? _spcAttackRangeX2 : 220;
+			_nAttackRangeY = _spcAttackRangeY2 ? _spcAttackRangeY2 : 84;
 
 			// Keep _isVisable = true and hitbox active so incoming attacks still process damage & reduction.
 			_defense += 5000;
