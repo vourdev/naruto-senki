@@ -149,6 +149,7 @@ MANIFEST: dict[str, tuple[Path, float, float]] = {
     "buttons/tertiary": (WORKSPACE / "raw_assets" / "branding" / "btn_tertiary.png", 0.60, DENSITY),
     "buttons/icon": (WORKSPACE / "raw_assets" / "branding" / "btn_icon.png", 0.60, DENSITY),
     "buttons/form": (WORKSPACE / "raw_assets" / "branding" / "btn_form.png", 0.60, DENSITY),
+    "online/input_bg": (WORKSPACE / "raw_assets" / "branding" / "online_input_bg.png", 1.0, 1.0),
     "online/input_inset": (WORKSPACE / "raw_assets" / "branding" / "online_input_inset.png", 1.0, 1.0),
 }
 
@@ -169,6 +170,8 @@ USER_CARDS = {
     "mode/card_boss": BRANDING / "mode_boss.png",
     "online/card_create": BRANDING / "online_create_src.png",
     "online/card_join": BRANDING / "online_join_src.png",
+    "online/card_wifi": BRANDING / "online_wifi_src.png",
+    "online/card_classic": BRANDING / "online_classic_src.png",
 }
 
 # Official NSWOS logo ("NARUTO 疾風伝 War of Shinobi"), falling back to local title art.

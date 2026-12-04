@@ -1,6 +1,6 @@
 --
 -- Online Battle: shared NSWOS look (menu background, clouds/fog, ornate header plaque,
--- cards, padded edit boxes, buttons, typography). Only lua/online uses it.
+-- cards, recessed gold-rimmed edit boxes, buttons, typography). Only lua/online uses it.
 --
 OnlineUi = {}
 
@@ -73,13 +73,13 @@ end
 function OnlineUi.chrome(layer, title, onBack)
     layer:addChild(nswos.cover('menu/menu_bg'), -5)
     nswos.addFogs(layer, -4, -3)
-    local shade = CCLayerColor:create(ccc4(0, 0, 0, 85))
+    local shade = CCLayerColor:create(ccc4(0, 0, 0, 88))
     layer:addChild(shade, -2)
 
     local line = nswos.sprite('select/line', 0.465, display.cx, display.height - u(43))
     layer:addChild(line, 4)
 
-    local plaque = OnlineUi.panel('record/stat_bg', u(240), u(30))
+    local plaque = OnlineUi.panel('record/stat_bg', u(246), u(30))
     plaque:setPosition(display.cx, display.height - u(25))
     layer:addChild(plaque, 4)
 
@@ -103,26 +103,48 @@ function OnlineUi.button(caption, width, listener, variant, height)
                              height = height or 30, listener = listener})
 end
 
---- Illustrated tall NSWOS mode card with crisp brush caption in the dark footer strip
-function OnlineUi.makeCard(key, caption, nswosScale, listener)
+--- Illustrated tall NSWOS mode card with optional disabled Coming Soon badge or selection glow
+-- opts = { disabled = bool, badge = string, sfx = string|false }
+function OnlineUi.makeCard(key, caption, nswosScale, listener, opts)
+    opts = opts or {}
     local sc = nswosScale or 0.33
     local function buildFace(selected)
         local sp = nswos.sprite(key, sc)
-        if selected then sp:setColor(ccc3(205, 190, 175)) end
+        local sz = sp:getContentSize()
+        local inv = 1 / math.max(0.01, sp:getScale())
+
+        if opts.disabled then
+            sp:setColor(selected and ccc3(145, 138, 146) or ccc3(168, 160, 168))
+        elseif selected then
+            sp:setColor(ccc3(212, 198, 182))
+        end
+
         if caption and caption ~= '' then
-            local sz = sp:getContentSize()
             local lbl = CCLabelBMFont:create(caption, nswos.FONT)
             local lw = math.max(1, lbl:getContentSize().width)
             local targetScale = math.min(nswos.textScale(nswos.FONT, 13.5), (sz.width * 0.70) / lw)
-            -- Undo sprite scale on child so caption renders at clean crisp design scale
-            local inv = 1 / sp:getScale()
             lbl:setScale(targetScale * inv)
             lbl:setColor(selected and nswos.COLORS.gold or ccc3(250, 245, 232))
             lbl:setPosition(sz.width * 0.5, sz.height * 0.10)
             sp:addChild(lbl, 2)
         end
+
+        if opts.badge and opts.badge ~= '' then
+            local badgeW, badgeH = 104 * inv, 22 * inv
+            local ribbon = OnlineUi.panel('buttons/danger', badgeW, badgeH)
+            ribbon:setPosition(sz.width * 0.5, sz.height * 0.255)
+            sp:addChild(ribbon, 3)
+
+            local bl = CCLabelBMFont:create(opts.badge, nswos.FONT)
+            local blw = math.max(1, bl:getContentSize().width)
+            bl:setScale(math.min(nswos.textScale(nswos.FONT, 9.5), 80 / blw) * inv)
+            bl:setColor(nswos.COLORS.gold)
+            bl:setPosition(sz.width * 0.5, sz.height * 0.258)
+            sp:addChild(bl, 4)
+        end
         return sp
     end
+
     local normal, pressed = buildFace(false), buildFace(true)
     local item = CCMenuItemSprite:create(normal, pressed)
     -- CCMenuItemSprite resets child anchors to (0,0); restore (0.5,0.5) before centering
@@ -134,17 +156,44 @@ function OnlineUi.makeCard(key, caption, nswosScale, listener)
     normal:setPosition(dispW / 2, dispH / 2)
     pressed:setPosition(dispW / 2, dispH / 2)
     item:registerScriptTapHandler(function()
-        nswos.playUiSfx('click')
+        if opts.sfx ~= false then
+            nswos.playUiSfx(opts.sfx or 'click')
+        end
         if listener then listener() end
     end)
     return item
 end
 
---- Padded edit box centered inside a wider ornate `buttons/secondary` plate so text
--- never overlaps the pointed gold bevel tips on the left/right edges.
-function OnlineUi.addEditBox(parent, z, x, y, innerWidth, placeholder, maxLen, onDone)
-    local frame = OnlineUi.panel('buttons/secondary', innerWidth + 36, 32)
+--- Add pulsing crimson NSWOS selection glow around a card menu item (matching GameModeLayer)
+function OnlineUi.addCardGlow(parent, z, x, y, nswosScale)
+    local frame = display.newSprite(nswos.path('mode/frame'))
+    local fsz = frame:getContentSize()
+    if fsz.height > 0 then
+        -- mode cards are 328x496; match their exact rendered height
+        frame:setScale((496 * nswos.scale('online/card_wifi', nswosScale or 0.33)) / fsz.height)
+    end
     frame:setPosition(x, y)
+    frame:setOpacity(240)
+    frame:runAction(CCRepeatForever:create(transition.sequence({
+        CCFadeTo:create(0.55, 110),
+        CCFadeTo:create(0.55, 245),
+    })))
+    parent:addChild(frame, z)
+    return frame
+end
+
+--- Crisp 9-sliced ornate NSWOS recessed input field (4x online/input_bg rendered at 0.25 scale
+-- with transparent CCEditBox backing so no black box ever clashes with the gold rim).
+function OnlineUi.addEditBox(parent, z, x, y, innerWidth, placeholder, maxLen, onDone)
+    local frameW = innerWidth + 26
+    local frameH = 31
+    local frame = display.newScale9Sprite(
+        nswos.path('online/input_bg'),
+        x, y,
+        CCSize(frameW * 4, frameH * 4),
+        CCRect(48, 34, 384, 60)
+    )
+    frame:setScale(0.25)
     parent:addChild(frame, z)
 
     local plate = display.newScale9Sprite(nswos.path('online/input_inset'))
@@ -154,8 +203,10 @@ function OnlineUi.addEditBox(parent, z, x, y, innerWidth, placeholder, maxLen, o
     end)
     box:setPlaceHolder(placeholder)
     box:setMaxLength(maxLen)
-    box:setFontColor(ccc3(250, 245, 230))
-    box:setPlaceholderFontColor(ccc3(170, 165, 150))
+    box:setFontSize(13)
+    box:setPlaceholderFontSize(11)
+    box:setFontColor(ccc3(252, 246, 232))
+    box:setPlaceholderFontColor(ccc3(160, 148, 128))
     box:setReturnType(kKeyboardReturnTypeDone)
     box:setPosition(x, y)
     parent:addChild(box, z + 1)

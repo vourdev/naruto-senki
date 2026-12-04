@@ -97,7 +97,7 @@
 	<action name="skill01">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">965</p>
+			<p type="attackValue">322</p>
 			<p type="attackRangeX">64</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">10</p>
@@ -112,8 +112,10 @@
 			<e type="setDelay">-1</e>
 			<e type="setSound">Audio/NagatoKid/windeffect.ogg</e>
 			<f>NagatoKid_Skill01_04</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>NagatoKid_Skill01_05</f>
 			<f>NagatoKid_Skill01_06</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>NagatoKid_Skill01_07</f>
 			<e type="setAttackBox">f_hit</e>
 			<e type="setMon">NagatoKidShenwei</e>
@@ -121,10 +123,10 @@
 	</action>
 	<action name="skill02">
 		<data>
-			<p type="attackType">Summon</p>
-			<p type="attackValue">0</p>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">375</p>
 			<p type="attackRangeX">96</p>
-			<p type="attackRangeY">32</p>
+			<p type="attackRangeY">36</p>
 			<p type="cd">15</p>
 		</data>
 		<frame>
@@ -135,12 +137,16 @@
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_Skill02_03</f>
 			<f>NagatoKid_Skill02_04</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>NagatoKid_Skill02_05</f>
 			<f>NagatoKid_Skill02_06</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>NagatoKid_Skill02_07</f>
 			<f>NagatoKid_Skill02_08</f>
 			<e type="setDelay">-1</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>NagatoKid_Skill02_09</f>
+			<e type="setAttackBox">o_hit</e>
 			<e type="setSound">Audio/NagatoKid/Suiton2.ogg</e>
 			<f>NagatoKid_Skill02_10</f>
 			<f>NagatoKid_Skill02_11</f>
@@ -150,8 +156,8 @@
 	<action name="skill03">
 		<data>
 			<p type="attackType">cBuff</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">20</p>
 			<p type="cd">25</p>
 		</data>
@@ -161,7 +167,9 @@
 			<f>NagatoKid_Skill03_02</f>
 			<f>NagatoKid_Skill03_03</f>
 			<f>NagatoKid_Skill03_04</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>NagatoKid_Skill03_05</f>
+			<e type="setAttackBox">f_hit</e>
 			<f>NagatoKid_Skill03_06</f>
 			<f>NagatoKid_Skill03_07</f>
 			<e type="setBuff">20</e>
@@ -239,7 +247,7 @@
 	<action name="skill10">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">650</p>
+			<p type="attackValue">500</p>
 			<p type="attackRangeX">80</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">10</p>
@@ -251,18 +259,19 @@
 			<f>NagatoKid_Skill07_02</f>
 			<e type="setDelay">-3</e>
 			<f>NagatoKid_Skill07_03</f>
+			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">-2</e>
 			<f>NagatoKid_Skill07_04</f>
-			<e type="setAttackBox">o_hit</e>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_Skill07_05</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>NagatoKid_Skill07_06</f>
 			<e type="setDelay">2</e>
 			<e type="setSound">Audio/NagatoKid/Repuso2.ogg</e>
 			<f>NagatoKid_Skill07_07</f>
-			<e type="setAttackBox">o_hit</e>
 			<e type="setDelay">-2</e>
 			<f>NagatoKid_Skill07_08</f>
+			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_Skill07_09</f>
 			<f>NagatoKid_Skill07_10</f>
@@ -278,10 +287,10 @@
 	</action>
 	<action name="skill11">
 		<data>
-			<p type="attackType">Summon</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">96</p>
-			<p type="attackRangeY">32</p>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">80</p>
+			<p type="attackRangeY">40</p>
 			<p type="cd">15</p>
 		</data>
 		<frame>
@@ -293,16 +302,21 @@
 			<f>NagatoKid_Skill06_03</f>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_Skill06_04</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>NagatoKid_Skill06_05</f>
 			<f>NagatoKid_Skill06_06</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>NagatoKid_Skill06_07</f>
 			<f>NagatoKid_Skill06_08</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>NagatoKid_Skill06_09</f>
 			<f>NagatoKid_Skill06_10</f>
+			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">-2</e>
 			<f>NagatoKid_Skill06_11</f>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_Skill06_12</f>
+			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">-3</e>
 			<f>NagatoKid_Skill06_13</f>
 			<f>NagatoKid_Skill06_14</f>
