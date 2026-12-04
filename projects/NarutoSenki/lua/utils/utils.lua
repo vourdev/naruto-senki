@@ -79,7 +79,7 @@ function tools.registerCustomHeroUISprites()
     end
     for _, h in ipairs(heroes) do
         for s = 1, 5 do
-            tools.addSingleSprite(string.format('UI/%s_skill%d.png', h, s), string.format('%s_skill%d.png', h, s))
+            addIfExists(string.format('UI/%s_skill%d.png', h, s), string.format('%s_skill%d.png', h, s))
         end
         addIfExists(string.format('Select/%s_select.png', h), string.format('%s_select.png', h))
         if not noSelectMenu[h] then

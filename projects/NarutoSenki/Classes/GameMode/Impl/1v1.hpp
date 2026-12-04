@@ -68,7 +68,7 @@ public:
 							layer->getHudLayer()->coinLabel->setString(to_cstr(hero->getCoin()));
 							if (!hero->isEnableSkill04())
 								layer->getHudLayer()->skill4Button->setLock();
-							if (!hero->isEnableSkill05())
+							if (!hero->isEnableSkill05() && layer->getHudLayer()->skill5Button)
 								layer->getHudLayer()->skill5Button->setLock();
 						}
 					}

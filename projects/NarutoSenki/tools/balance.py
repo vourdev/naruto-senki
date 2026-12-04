@@ -146,6 +146,8 @@ SPAWN_FOLDERS = ("Kuchiyose", "Ninja", "Kugutsu", "Guardian")
 BEAST_MODE = {"OugaYatsume": {"skill": "skill03", "nattack": "skill09",
                               "summon_nattack": "skill12", "summon_bonus": "skill02"}}
 # Buff-transform forms (e.g. ShindenSasuke skill05 cBuff 18): damage = skill11 hits x swings during attackRangeY s.
+# Heroes with a 4-button HUD (skill05 unused/hidden; skill03 carries their main special).
+FOUR_SKILL_HEROES = frozenset(["NagatoKid"])
 BUFF_TRANSFORM_ATTACK = {"ShindenSasuke": "skill11", "Hamura": "skill12", "Kakashi": "skill11",
                          "NarutoKuramaLink": "skill12", "Deepa": "skill12"}
 SWING_INTERVAL = 1.5
@@ -338,7 +340,7 @@ def check(hero):
         cd = stats[k]["cd"]
         if not lo <= cd <= hi:
             bad.append((k, f"cd {cd:g}", f"{lo}-{hi}"))
-    for k in SKILLS:
+    for k in (SKILLS[:4] if hero in FOUR_SKILL_HEROES else SKILLS):
         t = target(hero, k)
         e = effective(stats, k)
         if e < UTILITY_FRAC * t:

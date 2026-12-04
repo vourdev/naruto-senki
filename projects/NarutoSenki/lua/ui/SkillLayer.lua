@@ -334,8 +334,15 @@ function SkillLayer:onChangeBtn()
     self:updateSkillGroup()
 end
 
+local FOUR_SKILL_HEROES = { NagatoKid = true }
+
+local function skillCountFor(hero)
+    return FOUR_SKILL_HEROES[hero] and 4 or 5
+end
+
 function SkillLayer:skillX(i)
-    return self.L.cardCX + (i - 3) * SKILL_PITCH
+    local n = skillCountFor(self.selectHero)
+    return self.L.cardCX + (i - (n + 1) / 2) * SKILL_PITCH
 end
 
 function SkillLayer:updateSkillGroup()
@@ -345,7 +352,8 @@ function SkillLayer:updateSkillGroup()
 
     local trayY = self.L.trayY
     local menuItems = {}
-    for i = 1, 5 do
+    local nSkills = skillCountFor(self.selectHero)
+    for i = 1, nSkills do
         local slot = i
         local frameName = self.selectHero .. '_skill' .. i .. '.png'
         if not display.newSpriteFrame(frameName) then
@@ -385,7 +393,7 @@ function SkillLayer:setSkillExplain(buttonType)
 
     local L, T = self.L, nswos.TYPE
     local box = self._infoBox
-    local slotIdx = math.max(1, math.min(5, (buttonType or 3) - 2))
+    local slotIdx = math.max(1, math.min(skillCountFor(self.selectHero), (buttonType or 3) - 2))
     self._activeSkillSlot = slotIdx
     if self._skillHintLabel then self._skillHintLabel:setVisible(false) end
 

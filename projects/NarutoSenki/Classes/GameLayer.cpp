@@ -2064,7 +2064,7 @@ void GameLayer::keyEventHandle(GLFWwindow *window, int key, int scancode, int ke
 			_gLayer->_hudLayer->item1Button->click();
 		break;
 	case KEY_H: // Ougis 2 buttons
-		if (keyState)
+		if (keyState && _gLayer->_hudLayer->skill5Button)
 			_gLayer->_hudLayer->skill5Button->click();
 		break;
 	case KEY_K: // Ougis 1 buttons
@@ -2315,7 +2315,7 @@ void GameLayer::keyEventHandle(int key, int keyState)
 			_gLayer->_hudLayer->item1Button->click();
 		break;
 	case KEY_H:
-		if (keyState)
+		if (keyState && _gLayer->_hudLayer->skill5Button)
 			_gLayer->_hudLayer->skill5Button->click();
 		break;
 	case KEY_K:

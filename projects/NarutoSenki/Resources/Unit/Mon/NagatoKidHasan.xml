@@ -7,7 +7,8 @@
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">11</p>
 			<p type="cd">224</p>
-			<p type="behaviour">Hasan</p>
+			<p type="behaviour">ScreenBackdrop</p>
+			<p type="backdropInset">24,24,26,26</p>
 		</data>
 		<frame>
 			<f>NagatoKid_RinneDomain_01</f>
@@ -43,9 +44,9 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">880</p>
+			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackRangeY">0</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
@@ -55,24 +56,20 @@
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_RinneDomain_03</f>
 			<e type="setDelay">-1</e>
-			<e type="setAttackBox">c_hit</e>
 			<f>NagatoKid_RinneDomain_04</f>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_RinneDomain_05</f>
 			<e type="setDelay">-1</e>
-			<e type="setAttackBox">s_hit</e>
 			<f>NagatoKid_RinneDomain_06</f>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_RinneDomain_07</f>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_RinneDomain_08</f>
 			<e type="setDelay">-1</e>
-			<e type="setAttackBox">s_hit</e>
 			<f>NagatoKid_RinneDomain_09</f>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_RinneDomain_10</f>
 			<e type="setDelay">-1</e>
-			<e type="setAttackBox">s_hit</e>
 			<f>NagatoKid_RinneDomain_11</f>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_RinneDomain_12</f>
@@ -80,28 +77,24 @@
 			<e type="setSound">Audio/NagatoKid/RDamage.ogg</e>
 			<f>NagatoKid_RinneDomain_13</f>
 			<e type="setDelay">-1</e>
-			<e type="setAttackBox">s_hit</e>
 			<f>NagatoKid_RinneDomain_14</f>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_RinneDomain_15</f>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_RinneDomain_16</f>
 			<e type="setDelay">-1</e>
-			<e type="setAttackBox">s_hit</e>
 			<f>NagatoKid_RinneDomain_17</f>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_RinneDomain_18</f>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_RinneDomain_19</f>
 			<e type="setDelay">-1</e>
-			<e type="setAttackBox">s_hit</e>
 			<f>NagatoKid_RinneDomain_20</f>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_RinneDomain_21</f>
 			<e type="setDelay">-1</e>
 			<f>NagatoKid_RinneDomain_22</f>
 			<e type="setDelay">-1</e>
-			<e type="setAttackBox">s_hit</e>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

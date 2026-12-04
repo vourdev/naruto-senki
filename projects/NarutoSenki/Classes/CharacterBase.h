@@ -584,23 +584,27 @@ public:
 			getGameLayer()->getHudLayer()->skill4Button->unLock();
 	}
 	void lockSkill5Button() {
-		if (isPlayer())
+		if (isPlayer() && getGameLayer()->getHudLayer()->skill5Button)
 			getGameLayer()->getHudLayer()->skill5Button->setLock();
 	}
 	void unlockSkill5Button() {
-		if (isPlayer())
+		if (isPlayer() && getGameLayer()->getHudLayer()->skill5Button)
 			getGameLayer()->getHudLayer()->skill5Button->unLock();
 	}
 	void lockOugisButtons() {
 		if (isPlayer()) {
-			getGameLayer()->getHudLayer()->skill4Button->setLock();
-			getGameLayer()->getHudLayer()->skill5Button->setLock();
+			if (getGameLayer()->getHudLayer()->skill4Button)
+				getGameLayer()->getHudLayer()->skill4Button->setLock();
+			if (getGameLayer()->getHudLayer()->skill5Button)
+				getGameLayer()->getHudLayer()->skill5Button->setLock();
 		}
 	}
 	void unlockOugisButtons() {
 		if (isPlayer()) {
-			getGameLayer()->getHudLayer()->skill4Button->unLock();
-			getGameLayer()->getHudLayer()->skill5Button->unLock();
+			if (getGameLayer()->getHudLayer()->skill4Button)
+				getGameLayer()->getHudLayer()->skill4Button->unLock();
+			if (getGameLayer()->getHudLayer()->skill5Button)
+				getGameLayer()->getHudLayer()->skill5Button->unLock();
 		}
 	}
 	void lockAllSkillButtons() {

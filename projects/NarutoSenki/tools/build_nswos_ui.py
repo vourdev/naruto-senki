@@ -579,7 +579,6 @@ def build_heroes() -> dict[str, float]:
         "Sarada": 0.72,
         "Haku": 0.50,
         "NarutoHokage": 0.62,
-        "NarutoBaryon": 0.62,
         "UzumakiAshina": 0.55,
         "Jura": 0.62,
         "Tsubaki": 0.71,

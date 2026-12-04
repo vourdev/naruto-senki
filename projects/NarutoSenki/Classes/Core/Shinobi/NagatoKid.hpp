@@ -3,11 +3,11 @@
 
 /**
  * Nagato Kid — Amegakure Rinnegan orphan training under Jiraiya (replaces PainRoninSamurai).
+ * Displays 4 skills on HUD (Skill 4 activates Elemental Awakening swapping Skill 1 & Skill 2 for 15s):
  * - Skill01: Futon Wind Push + Tornado (NagatoKidShenwei); empowered in cBuff 20 -> skill10 (Doton/Raiton Repuso)
  * - Skill02: Suiton Water Vortex (NagatoKidC3); empowered in cBuff 20 -> skill11 (Katon + NagatoKidSuiRyuDan)
- * - Skill03: Rinnegan Chakra Pulse (AoE violet burst + knockback)
+ * - Skill03: Rinnegan Domain (setOugis 10 + NagatoKidHasan ScreenBackdrop + 8-hit AoE slash)
  * - Skill04 (Ougi 1, cBuff 20, cd 1): Elemental Awakening — swaps Skill 1 & Skill 2 + HUD icons for 15s
- * - Skill05 (Ougi 2, cd 1): Rinnegan Domain (setOugis 10 + NagatoKidHasan)
  */
 class NagatoKid : public GenericShinobi
 {
@@ -116,7 +116,7 @@ protected:
 
 		if (abs(sp.x) < aiSupportRange() && abs(sp.y) < 64)
 		{
-			for (int s = 5; s >= 1; --s)
+			for (int s = 4; s >= 1; --s)
 			{
 				if (s == 4 && _skillChangeBuffValue)
 					continue;
@@ -131,7 +131,7 @@ protected:
 
 		if (targetOpen)
 		{
-			for (int s = 5; s >= 1; --s)
+			for (int s = 4; s >= 1; --s)
 			{
 				if (s == 4 && _skillChangeBuffValue)
 					continue;
@@ -154,15 +154,7 @@ protected:
 			return true;
 		}
 
-		if (_isCanOugis2 && !_isControlled && getGameLayer()->_isOugis2Game && targetOpen &&
-			!_mainTarget->_isArmored && _mainTarget->getState() != State::KNOCKDOWN && !_mainTarget->_isSticking)
-		{
-			if (checkMove(32, 32))
-				return true;
-			changeSide(sp);
-			attack(OUGIS2);
-		}
-		else if (_isCanOugis1 && !_isControlled && !_skillChangeBuffValue && targetOpen && isTargetSafeForOugi(_mainTarget))
+		if (_isCanOugis1 && !_isControlled && !_skillChangeBuffValue && targetOpen && isTargetSafeForOugi(_mainTarget))
 		{
 			changeSide(sp);
 			attack(OUGIS1);

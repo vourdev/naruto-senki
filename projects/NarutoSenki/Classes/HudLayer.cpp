@@ -529,10 +529,14 @@ void HudLayer::initHeroInterface()
 	skill4Button->setABType(OUGIS1);
 	addActionButton(skill4Button);
 
-	skill5Button = ActionButton::create(currCharName + "_skill5.png");
-	skill5Button->setDelegate(this);
-	skill5Button->setABType(OUGIS2);
-	addActionButton(skill5Button);
+	const bool isFourSkillHero = (currCharName == HeroEnum::NagatoKid);
+	if (!isFourSkillHero)
+	{
+		skill5Button = ActionButton::create(currCharName + "_skill5.png");
+		skill5Button->setDelegate(this);
+		skill5Button->setABType(OUGIS2);
+		addActionButton(skill5Button);
+	}
 
 	// init Item
 	item1Button = ActionButton::create(getSpriteFrame("nswos_item1.png") ? "nswos_item1.png" : "item1.png");
@@ -584,7 +588,8 @@ void HudLayer::initHeroInterface()
 	skill2Button->setPosition(Vec2(winWidth - 95, 50));
 	skill3Button->setPosition(Vec2(winWidth - 44, 8 + nAttackButton->getContentSize().height + 8));
 	skill4Button->setPosition(Vec2(skill1Button->getPositionX() - skill4Button->getContentSize().width - 8, 2));
-	skill5Button->setPosition(Vec2(skill4Button->getPositionX() - skill5Button->getContentSize().width - 8, 2));
+	if (skill5Button)
+		skill5Button->setPosition(Vec2(skill4Button->getPositionX() - skill5Button->getContentSize().width - 8, 2));
 
 	item1Button->setPosition(Vec2(8, skill3Button->getPositionY() + skill3Button->getContentSize().height));
 	item2Button->setPosition(Vec2(winWidth - 44, skill3Button->getPositionY() + skill3Button->getContentSize().height + 8));
@@ -613,8 +618,11 @@ void HudLayer::initHeroInterface()
 	skill3Button->setScale(DESKTOP_UI_SCALE);
 	skill4Button->setPosition(Vec2(winWidth / 2 + width + 8, 2));
 	skill4Button->setScale(DESKTOP_UI_SCALE);
-	skill5Button->setPosition(Vec2(winWidth / 2 + (width + 8) * 2, 2));
-	skill5Button->setScale(DESKTOP_UI_SCALE);
+	if (skill5Button)
+	{
+		skill5Button->setPosition(Vec2(winWidth / 2 + (width + 8) * 2, 2));
+		skill5Button->setScale(DESKTOP_UI_SCALE);
+	}
 
 	item1Button->setScale(DESKTOP_UI_SCALE);
 	item2Button->setScale(DESKTOP_UI_SCALE);
@@ -639,14 +647,18 @@ void HudLayer::initHeroInterface()
 	if (s_GameMode == GameMode::Training)
 	{
 		skill4Button->_isMarkVisable = false;
-		skill5Button->_isMarkVisable = false;
 		skill4Button->setProgressMark();
-		skill5Button->setProgressMark();
+		if (skill5Button)
+		{
+			skill5Button->_isMarkVisable = false;
+			skill5Button->setProgressMark();
+		}
 	}
 	else
 	{
 		skill4Button->setOugisMark();
-		skill5Button->setOugisMark();
+		if (skill5Button)
+			skill5Button->setOugisMark();
 	}
 
 	item1Button->setMarkSprite("skill_freeze.png");
@@ -1756,8 +1768,8 @@ void HudLayer::setSkillButtons(bool isVisable)
 	skill1Button->setVisible(isVisable);
 	skill2Button->setVisible(isVisable);
 	skill3Button->setVisible(isVisable);
-	skill4Button->setVisible(isVisable);
-	skill5Button->setVisible(isVisable);
+	if (skill4Button) skill4Button->setVisible(isVisable);
+	if (skill5Button) skill5Button->setVisible(isVisable);
 	// items
 	item1Button->setVisible(isVisable);
 	item2Button->setVisible(isVisable);
@@ -1842,8 +1854,8 @@ void HudLayer::resetSkillButtons()
 	skill1Button->reset();
 	skill2Button->reset();
 	skill3Button->reset();
-	skill4Button->reset();
-	skill5Button->reset();
+	if (skill4Button) skill4Button->reset();
+	if (skill5Button) skill5Button->reset();
 }
 
 void HudLayer::addActionButton(ActionButton *btn)

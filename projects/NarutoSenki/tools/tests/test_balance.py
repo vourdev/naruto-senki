@@ -36,9 +36,10 @@ class PowerCurveTest(unittest.TestCase):
         for hero, curve in balance.HEROES.items():
             if curve != "one_form" and not curve.endswith("_final"):
                 continue  # earlier forms may spend ougi 2 on the transform
-            e = balance.effective(balance.hero_stats(hero), "skill05")
+            slot = "skill03" if hero in balance.FOUR_SKILL_HEROES else "skill05"
+            e = balance.effective(balance.hero_stats(hero), slot)
             with self.subTest(hero=hero):
-                self.assertGreaterEqual(e, balance.UTILITY_FRAC * balance.target(hero, "skill05"))
+                self.assertGreaterEqual(e, balance.UTILITY_FRAC * balance.target(hero, slot))
 
     def test_v6_skills_all_deal_curve_damage(self):
         """V6 heroes: every skill 1-5 is within the tolerance (no ~0-damage utility escapes)."""

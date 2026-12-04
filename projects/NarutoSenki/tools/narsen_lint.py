@@ -996,8 +996,9 @@ class Linter:
                                f"of 0.10 s, legs cycle faster than the stock walk")
                     break
         summoned_only = hero in extras_owner_map() and hero not in transform_map().values()
-        if is_ninja and len(actions) > 12 and hero in reachable_units() and not summoned_only and \
-                not any(k == "setOugis" for k, _ in actions[12].events):
+        ougi_idx = 10 if hero in {"NagatoKid"} else 12
+        if is_ninja and len(actions) > ougi_idx and hero in reachable_units() and not summoned_only and \
+                not any(k == "setOugis" for k, _ in actions[ougi_idx].events):
             report.add(hero, "ougi-cutin", "warning",
                        "skill05 (ougi 2) has no setOugis event: the ougi plays without the CutIn panel")
         if is_ninja and hero not in reachable_units():
@@ -1316,7 +1317,8 @@ class Linter:
         # skill icons: present and not the same placeholder copied five times
         import hashlib
         seen = {}
-        for i in range(1, 6):
+        icon_max = 5 if hero in {"NagatoKid"} else 6
+        for i in range(1, icon_max):
             rel = f"UI/{hero}_skill{i}.png"
             if self.loader.case.exists(rel):
                 digest = hashlib.md5((self.res / rel).read_bytes()).hexdigest()
