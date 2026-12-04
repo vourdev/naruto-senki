@@ -477,8 +477,8 @@
 		<data>
 			<p type="attackType">nAttack</p>
 			<p type="attackValue">160</p>
-			<p type="attackRangeX">220</p>
-			<p type="attackRangeY">84</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">56</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>

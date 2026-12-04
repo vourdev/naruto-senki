@@ -53,6 +53,9 @@ public:
 	{
 		if (getName() == HeroEnum::NarutoRikudou && _state == State::O2ATTACK)
 			return 145.0f;
+		// KuramaAtk sprites (481px) devote most of their width to the rear tail; claw strikes land around +175px ahead.
+		if (_inKuramaMode && _state == State::NATTACK)
+			return 175.0f;
 		return GenericShinobi::getAttackExtentHalfWidth();
 	}
 
@@ -144,8 +147,8 @@ public:
 				_kuramaAttack = baseKuramaAtk + bonus;
 				setNAttackValue(_kuramaAttack);
 
-				_nAttackRangeX = _spcAttackRangeX3 ? _spcAttackRangeX3 : 220;
-				_nAttackRangeY = _spcAttackRangeY3 ? _spcAttackRangeY3 : 84;
+				_nAttackRangeX = _spcAttackRangeX3;
+				_nAttackRangeY = _spcAttackRangeY3 ? _spcAttackRangeY3 : 56;
 				_defense += 3000;
 				_isArmored = true;
 				_isOnlySkillLocked = true;
