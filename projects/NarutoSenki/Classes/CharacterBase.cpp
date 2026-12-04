@@ -25,6 +25,32 @@ bool CharacterBase::isOnlineBattleHost() const
 	return gl && gl->isOnlineGame() && gl->isOnlineHost();
 }
 
+bool CharacterBase::isTrainingMode() const
+{
+	extern GameMode s_GameMode;
+	return s_GameMode == GameMode::Training;
+}
+
+static inline void getUnitWallX(const GameLayer *gl, float &minX, float &maxX)
+{
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Training)
+	{
+		GameLayer::getArenaBoundsX(gl, minX, maxX);
+	}
+	else if (gl && gl->currentMap)
+	{
+		const float tileW = gl->currentMap->getTileSize().width;
+		minX = tileW;
+		maxX = (gl->currentMap->getMapSize().width - 1) * tileW;
+	}
+	else
+	{
+		minX = 0.0f;
+		maxX = winSize.width;
+	}
+}
+
 CharacterBase::CharacterBase()
 {
 	_state = State::WALK;
@@ -414,8 +440,15 @@ void CharacterBase::update(float dt)
 			}
 		}
 
-		float posX = MIN(getGameLayer()->currentMap->getMapSize().width * getGameLayer()->currentMap->getTileSize().width,
-						 MAX(0, _desiredPosition.x));
+		float minX = 0.0f;
+		float maxX = getGameLayer()->currentMap->getMapSize().width * getGameLayer()->currentMap->getTileSize().width;
+		extern GameMode s_GameMode;
+		if (s_GameMode == GameMode::Training &&
+			(isPlayerOrCom() || isClone() || isSummon() || isKugutsu()))
+		{
+			GameLayer::getArenaBoundsX(getGameLayer(), minX, maxX);
+		}
+		float posX = clampf(_desiredPosition.x, minX, maxX);
 
 		// map height		: 10
 		// backgroud height	: 4.5
@@ -434,6 +467,22 @@ void CharacterBase::update(float dt)
 	{
 		_hpBar->setPositionX(getContentSize().width / 2 - _hpBar->getDisplayWidth() / 2);
 	}
+}
+
+void CharacterBase::setPosition(const Vec2 &pos)
+{
+	Vec2 clamped = pos;
+	extern GameMode s_GameMode;
+	auto *gl = getGameLayer();
+	// In Training mode, keep all characters, clones, summons, and puppets inside the 1-screen arena even under knockback/skills.
+	if (s_GameMode == GameMode::Training && gl && gl->currentMap &&
+		(isPlayerOrCom() || isClone() || isSummon() || isKugutsu()))
+	{
+		float minX = 0.0f, maxX = 0.0f;
+		GameLayer::getArenaBoundsX(gl, minX, maxX);
+		clamped.x = clampf(clamped.x, minX, maxX);
+	}
+	Sprite::setPosition(clamped);
 }
 
 void CharacterBase::updateHpBarPosition(float dt)
@@ -2151,8 +2200,11 @@ void CharacterBase::useGear(GearType type)
 				idle();
 
 			const float dist = 160.0f;
-			const float maxX = getGameLayer()->currentMap->getMapSize().width * getGameLayer()->currentMap->getTileSize().width - 16.0f;
-			float nx = clampf(getPositionX() + (_isFlipped ? -dist : dist), 16.0f, maxX);
+			float minX = 16.0f, maxX = getGameLayer()->currentMap->getMapSize().width * getGameLayer()->currentMap->getTileSize().width - 16.0f;
+			extern GameMode s_GameMode;
+			if (s_GameMode == GameMode::Training)
+				GameLayer::getArenaBoundsX(getGameLayer(), minX, maxX);
+			float nx = clampf(getPositionX() + (_isFlipped ? -dist : dist), minX, maxX);
 			setSkillEffect("tishen");
 			setPositionX(nx);
 			setSound("Audio/Effect/poof2.ogg");
@@ -2514,8 +2566,11 @@ void CharacterBase::setMove(int moveLength)
 		moveLength = getKnockLength();
 	}
 
-	if (getPositionX() > getGameLayer()->currentMap->getTileSize().width &&
-		getPositionX() < (getGameLayer()->currentMap->getMapSize().width - 1) * getGameLayer()->currentMap->getTileSize().width)
+	float wallMinX = 0.0f, wallMaxX = 0.0f;
+	getUnitWallX(getGameLayer(), wallMinX, wallMaxX);
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Training ||
+		(getPositionX() > wallMinX && getPositionX() < wallMaxX))
 	{
 		ActionInterval *mv;
 		if (_state == State::HURT)
@@ -2562,14 +2617,17 @@ void CharacterBase::setJump(bool jumpDirection)
 
 void CharacterBase::setCharge(int moveLength)
 {
-	if ((getPositionX() < getGameLayer()->currentMap->getTileSize().width && _isFlipped) ||
-		(getPositionX() > (getGameLayer()->currentMap->getMapSize().width - 1) * getGameLayer()->currentMap->getTileSize().width && !_isFlipped))
+	float wallMinX = 0.0f, wallMaxX = 0.0f;
+	getUnitWallX(getGameLayer(), wallMinX, wallMaxX);
+	const float dx = _isFlipped ? -moveLength * kSpeedBase : moveLength * kSpeedBase;
+	if ((getPositionX() <= wallMinX && dx < 0) ||
+		(getPositionX() >= wallMaxX && dx > 0))
 	{
 		return;
 	}
 	else
 	{
-		_moveAction = MoveBy::create(0.1f, Vec2(_isFlipped ? -moveLength * kSpeedBase : moveLength * kSpeedBase, 0));
+		_moveAction = MoveBy::create(0.1f, Vec2(dx, 0));
 		runAction(_moveAction);
 	}
 }
@@ -2577,8 +2635,11 @@ void CharacterBase::setCharge(int moveLength)
 // without getCollider
 void CharacterBase::setChargeB(int moveLength)
 {
-	if ((getPositionX() < getGameLayer()->currentMap->getTileSize().width && _isFlipped) ||
-		(getPositionX() > (getGameLayer()->currentMap->getMapSize().width - 1) * getGameLayer()->currentMap->getTileSize().width && !_isFlipped))
+	float wallMinX = 0.0f, wallMaxX = 0.0f;
+	getUnitWallX(getGameLayer(), wallMinX, wallMaxX);
+	const float dx = _isFlipped ? -moveLength * kSpeedBase : moveLength * kSpeedBase;
+	if ((getPositionX() <= wallMinX && dx < 0) ||
+		(getPositionX() >= wallMaxX && dx > 0))
 	{
 		return;
 	}
@@ -2587,19 +2648,22 @@ void CharacterBase::setChargeB(int moveLength)
 		float delay = (_state == State::OATTACK || _state == State::O2ATTACK)
 						  ? 0.4f
 						  : 0.1f;
-		_moveAction = MoveBy::create(delay, Vec2(_isFlipped ? -moveLength * kSpeedBase : moveLength * kSpeedBase, 0));
+		_moveAction = MoveBy::create(delay, Vec2(dx, 0));
 		runAction(_moveAction);
 	}
 }
 
 void CharacterBase::setSlideL(const string &param)
 {
-	if ((getPositionX() < getGameLayer()->currentMap->getTileSize().width && _isFlipped) ||
-		(getPositionX() > (getGameLayer()->currentMap->getMapSize().width - 1) * getGameLayer()->currentMap->getTileSize().width && !_isFlipped))
+	float wallMinX = 0.0f, wallMaxX = 0.0f;
+	getUnitWallX(getGameLayer(), wallMinX, wallMaxX);
+	int moveLength = std::atoi(param.c_str());
+	const float dx = _isFlipped ? -moveLength * kSpeedBase : moveLength * kSpeedBase;
+	if ((getPositionX() <= wallMinX && dx < 0) ||
+		(getPositionX() >= wallMaxX && dx > 0))
 	{
 		return;
 	}
-	int moveLength = std::atoi(param.c_str());
 	float duration = 0.2f;
 	const size_t comma = param.find(',');
 	if (comma != string::npos)
@@ -3394,8 +3458,9 @@ void CharacterBase::getCollider()
 
 void CharacterBase::stopMove(float dt)
 {
-	if (getPositionX() <= getGameLayer()->currentMap->getTileSize().width ||
-		getPositionX() >= (getGameLayer()->currentMap->getMapSize().width - 1) * getGameLayer()->currentMap->getTileSize().width)
+	float wallMinX = 0.0f, wallMaxX = 0.0f;
+	getUnitWallX(getGameLayer(), wallMinX, wallMaxX);
+	if (getPositionX() <= wallMinX || getPositionX() >= wallMaxX)
 	{
 		unschedule(schedule_selector(CharacterBase::stopMove));
 		getActionManager()->removeAction(_moveAction);
@@ -5894,6 +5959,33 @@ bool CharacterBase::checkBase()
 // [For AI] 血量充足后，使AI前进
 void CharacterBase::stepOn()
 {
+	if (isTrainingMode())
+	{
+		// Training has no lanes or towers: puppets/summons/clones stay near their master instead of walking to map corners.
+		if (isClone() || isSummon() || isKugutsu())
+		{
+			if (_master && _master->_state != State::DEAD)
+			{
+				const Vec2 delta = _master->getPosition() - getPosition();
+				if (abs(delta.x) > 64.0f || abs(delta.y) > 32.0f)
+				{
+					if (isFreeState())
+						walk(delta.getNormalized());
+					return;
+				}
+			}
+			if (_state == State::WALK)
+				idle();
+			return;
+		}
+		if (isPlayerOrCom())
+		{
+			if (_state == State::WALK)
+				idle();
+			return;
+		}
+	}
+
 	Vec2 moveDirection;
 
 	if (isKonohaGroup())
@@ -5916,8 +6008,21 @@ bool CharacterBase::stepBack()
 	else
 		moveDirection = Vec2(1, 0).getNormalized();
 
-	if (getPositionX() >= getGameLayer()->currentMap->getTileSize().width * 2 &&
-		getPositionX() <= (getGameLayer()->currentMap->getMapSize().width - 2) * getGameLayer()->currentMap->getTileSize().width)
+	float minX = 0.0f, maxX = 0.0f;
+	if (isTrainingMode())
+	{
+		GameLayer::getArenaBoundsX(getGameLayer(), minX, maxX);
+		minX += 8.0f;
+		maxX -= 8.0f;
+	}
+	else
+	{
+		const float tileW = getGameLayer()->currentMap->getTileSize().width;
+		minX = tileW * 2;
+		maxX = (getGameLayer()->currentMap->getMapSize().width - 2) * tileW;
+	}
+
+	if (getPositionX() >= minX && getPositionX() <= maxX)
 	{
 		walk(moveDirection);
 
@@ -5998,13 +6103,27 @@ bool CharacterBase::stepBack2()
 		}
 	}
 
-	if (isKonohaGroup() && getPositionX() >= getGameLayer()->currentMap->getTileSize().width * 2)
+	float minX = 0.0f, maxX = 0.0f;
+	if (isTrainingMode())
+	{
+		GameLayer::getArenaBoundsX(getGameLayer(), minX, maxX);
+		minX += 8.0f;
+		maxX -= 8.0f;
+	}
+	else
+	{
+		const float tileW = getGameLayer()->currentMap->getTileSize().width;
+		minX = tileW * 2;
+		maxX = (getGameLayer()->currentMap->getMapSize().width - 2) * tileW;
+	}
+
+	if (isKonohaGroup() && getPositionX() >= minX)
 	{
 		moveDirection = Vec2(-1, _diretionY);
 		walk(moveDirection);
 		return true;
 	}
-	else if (isAkatsukiGroup() && getPositionX() <= (getGameLayer()->currentMap->getMapSize().width - 2) * getGameLayer()->currentMap->getTileSize().width)
+	else if (isAkatsukiGroup() && getPositionX() <= maxX)
 	{
 		moveDirection = Vec2(1, _diretionY);
 		walk(moveDirection);

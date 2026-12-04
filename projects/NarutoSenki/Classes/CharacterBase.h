@@ -563,6 +563,8 @@ protected:
 	void				removeDamageDisplay(CCNode *damageDisplay);
 
 public:
+	using Sprite::setPosition;
+	void setPosition(const Vec2 &pos) override;
 	bool hasTempAttackValue1() { return getTempAttackValue1() > 0; }
 	virtual float getAttackExtentHalfWidth() { return getContentSize().width / 2; }
 	void addMonEntry(CharacterBase *m) { _monsterArray.push_back(m); }
@@ -738,8 +740,11 @@ protected:
 	static bool isTargetSafeForOugi(CharacterBase *target);
 	bool hasFollowUpOpportunity(CharacterBase *target);
 	bool tryFollowUpTarget(CharacterBase *target, float chaseRange = 260.0f);
+	bool isTrainingMode() const;
 	bool isInBaseXRange(float konohaTiles, float akatsukiTiles)
 	{
+		if (isTrainingMode())
+			return false;
 		auto layer = getGameLayer();
 		if (!layer || !layer->currentMap)
 			return false;
@@ -754,6 +759,8 @@ protected:
 	bool isInBaseHealCore() { return isInBaseXRange(9.5f, 9.5f); }
 	bool needBackToTowerToRestoreHP(bool isNeedBack = true)
 	{
+		if (isTrainingMode())
+			return false;
 		if (_isControlled || _state == State::DEAD || !isNeedBack)
 		{
 			if (_aiHealState != AIHealState::Normal)
@@ -884,6 +891,8 @@ protected:
 		return false;
 	}
 	bool needBackToDefendTower(bool isNeedBack = true) {
+		if (isTrainingMode())
+			return false;
 		auto *gl = getGameLayer();
 		bool urgentLastTower = gl && gl->isLastTowerUnderAttack(getGroup());
 		bool baseInvaded = isBaseDanger && checkBase();

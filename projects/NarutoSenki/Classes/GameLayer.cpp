@@ -175,18 +175,9 @@ void GameLayer::computeCameraBounds(const GameLayer *layer, float &minX, float &
 	extern GameMode s_GameMode;
 	if (s_GameMode == GameMode::Training)
 	{
-		float trainMin = 960.0f + winSize.width * 0.5f;
-		float trainMax = 2112.0f - winSize.width * 0.5f;
-		if (trainMin <= trainMax)
-		{
-			minX = trainMin;
-			maxX = trainMax;
-		}
-		else
-		{
-			minX = 1536.0f;
-			maxX = 1536.0f;
-		}
+		// Lock camera horizontally to exactly 1 device screen width at map center.
+		minX = kTrainingArenaCenterX;
+		maxX = kTrainingArenaCenterX;
 	}
 	else
 	{
@@ -196,6 +187,24 @@ void GameLayer::computeCameraBounds(const GameLayer *layer, float &minX, float &
 
 	minY = winSize.height * 0.5f;
 	maxY = MAX(minY, mapH - winSize.height * 0.5f);
+}
+
+void GameLayer::getArenaBoundsX(const GameLayer *layer, float &outMinX, float &outMaxX, float edgeMargin)
+{
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Training)
+	{
+		const float halfSpan = MAX(edgeMargin, winSize.width * 0.5f - edgeMargin);
+		outMinX = kTrainingArenaCenterX - halfSpan;
+		outMaxX = kTrainingArenaCenterX + halfSpan;
+		return;
+	}
+
+	const float mapW = (layer && layer->currentMap)
+						   ? layer->currentMap->getMapSize().width * layer->currentMap->getTileSize().width
+						   : winSize.width;
+	outMinX = edgeMargin;
+	outMaxX = MAX(outMinX, mapW - edgeMargin);
 }
 
 void SpawnSystem::initMatchUnits(GameLayer *layer) const
@@ -882,6 +891,9 @@ void GameLayer::ccTouchesBegan(CCSet *pTouches, CCEvent *pEvent)
 
 void GameLayer::ccTouchesMoved(CCSet *pTouches, CCEvent *pEvent)
 {
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Training)
+		return;
 	if (!_hasPanTouch || !_isStarted || _isPause || _isGear || ougisChar || !currentMap || !currentPlayer || !pTouches || pTouches->count() == 0)
 		return;
 	auto touch = findPanTouch(pTouches, _panTouchId);
@@ -1774,7 +1786,144 @@ void GameLayer::clearAllFlogsMainTarget(CharacterBase *target)
 void GameLayer::clearAllUnitsMainTarget(CharacterBase *target)
 {
 	clearAllFlogsMainTarget(target);
-	UnitEx::clearMainTarget(target, _AkatsukiFlogArray);
+	UnitEx::clearMainTarget(target, _CharacterArray);
+	UnitEx::clearMainTarget(target, _TowerArray);
+	if (auto *children = getChildren())
+	{
+		Ref *child = nullptr;
+		CCARRAY_FOREACH(children, child)
+		{
+			if (auto *unit = dynamic_cast<CharacterBase *>(child))
+			{
+				if (unit->_mainTarget == target)
+					unit->_mainTarget = nullptr;
+			}
+		}
+	}
+}
+
+Hero *GameLayer::getTrainingComHero() const
+{
+	for (auto *hero : _CharacterArray)
+	{
+		if (hero && hero->isCom() && hero->isNotGuardian())
+			return hero;
+	}
+	return nullptr;
+}
+
+bool GameLayer::switchTrainingComHero(const string &newHeroName)
+{
+	extern GameMode s_GameMode;
+	if (s_GameMode != GameMode::Training || newHeroName.empty())
+		return false;
+
+	bool validHero = false;
+	for (size_t i = 0; i < kHeroNum; ++i)
+	{
+		if (newHeroName == kHeroList[i])
+		{
+			validHero = true;
+			break;
+		}
+	}
+	if (!validHero)
+		return false;
+
+	Hero *oldCom = getTrainingComHero();
+	if (!oldCom)
+		return false;
+
+	const int charId = oldCom->getCharId();
+	const string oldName = oldCom->getName();
+
+	if (oldName == newHeroName && oldCom->getState() != State::DEAD)
+	{
+		oldCom->setHPValue(oldCom->getMaxHP(), true);
+		oldCom->setPosition(Vec2(kTrainingArenaCenterX + 74.0f, 80.0f));
+		oldCom->_isFlipped = true;
+		oldCom->setFlipX(true);
+		oldCom->idle();
+		return true;
+	}
+
+	auto teardownAuxUnit = [this](CharacterBase *u) {
+		if (!u)
+			return;
+		if (ougisChar == u)
+			removeOugis();
+		if (controlChar == u)
+			controlChar = nullptr;
+		clearAllUnitsMainTarget(u);
+		CCNotificationCenter::sharedNotificationCenter()->removeAllObservers(u);
+		u->stopAllActions();
+		u->unscheduleAllSelectors();
+		if (u->_shadow)
+			u->_shadow->removeFromParent();
+		u->removeFromParentAndCleanup(true);
+	};
+
+	// Tear down COM-owned monsters, summons, puppets, and clones before deleting COM.
+	const auto monsters = oldCom->getMonsterArray();
+	for (auto *mo : monsters)
+		teardownAuxUnit(mo);
+
+	std::vector<Hero *> oldClones;
+	for (auto *unit : _CharacterArray)
+	{
+		if (unit && unit != oldCom && unit->getMaster() == oldCom)
+			oldClones.push_back(unit);
+	}
+	for (auto *clone : oldClones)
+	{
+		std::erase(_CharacterArray, clone);
+		teardownAuxUnit(clone);
+	}
+
+	if (ougisChar == oldCom)
+		removeOugis();
+	if (controlChar == oldCom)
+		controlChar = nullptr;
+	clearAllUnitsMainTarget(oldCom);
+	std::erase(_CharacterArray, oldCom);
+
+	const string oldBase = CharacterRegistry::getBaseCharacter(oldName);
+	const string newBase = CharacterRegistry::getBaseCharacter(newHeroName);
+	const string playerBase = currentPlayer ? CharacterRegistry::getBaseCharacter(currentPlayer->getName()) : "";
+	const bool shouldUnloadOld = (oldBase != newBase) && (oldBase != playerBase);
+
+	CCNotificationCenter::sharedNotificationCenter()->removeAllObservers(oldCom);
+	oldCom->stopAllActions();
+	oldCom->unscheduleAllSelectors();
+	if (oldCom->_shadow)
+		oldCom->_shadow->removeFromParent();
+	if (shouldUnloadOld)
+		LoadLayer::unloadCharIMG(oldCom);
+	oldCom->removeFromParentAndCleanup(true);
+
+	LoadLayer::perloadCharIMG(newHeroName);
+	const Vec2 spawnPt(kTrainingArenaCenterX + 74.0f, 80.0f);
+	Hero *newCom = addHero(newHeroName, Role::Com, Group::Akatsuki, spawnPt, charId);
+	if (!newCom)
+		return false;
+
+	newCom->setWalkSpeed(newCom->_originSpeed);
+	newCom->setSkillEffect("smk");
+	if (auto *training = dynamic_cast<ModeTraining *>(getGameModeHandler()))
+	{
+		training->selectedComHero = newHeroName;
+		if (training->dummyAIEnabled)
+		{
+			newCom->doAI();
+		}
+		else
+		{
+			newCom->unschedule(schedule_selector(CharacterBase::setAI));
+			newCom->idle();
+		}
+	}
+	CCNotificationCenter::sharedNotificationCenter()->postNotification("updateMap", newCom);
+	return true;
 }
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_WIN32 || CC_TARGET_PLATFORM == CC_PLATFORM_LINUX)

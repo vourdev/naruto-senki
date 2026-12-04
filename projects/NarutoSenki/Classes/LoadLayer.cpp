@@ -186,6 +186,8 @@ static void toggleCharSheets(const string &heroName, bool unload)
 		else
 			addSprites(path);
 	});
+	if (unload)
+		formsheets::unmark(heroName);
 }
 
 static void loadFormOnSelectOrDefer(const string &formName)
