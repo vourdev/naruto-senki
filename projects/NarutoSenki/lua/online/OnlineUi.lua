@@ -9,9 +9,8 @@ local u = nswos.u
 OnlineUi.MAP_NAMES = NswosStageSelect.MAP_NAMES
 OnlineUi.MAX_MAP = 30
 
--- GameMode values used online (Classes/Online/Session/Lobby.h)
+-- GameMode values used online (Classes/Online/Session/Lobby.h); minimum 2v2
 OnlineUi.MODES = {
-    {id = 0, caption = '1v1'},
     {id = 6, caption = '2v2'},
     {id = 1, caption = '3v3'},
     {id = 2, caption = '4v4'},
@@ -182,18 +181,24 @@ function OnlineUi.addCardGlow(parent, z, x, y, nswosScale)
     return frame
 end
 
---- Crisp 9-sliced ornate NSWOS recessed input field (4x online/input_bg rendered at 0.25 scale
+--- Crisp 9-sliced ornate NSWOS recessed input field (scaled to match NswosAssets.ratio
 -- with transparent CCEditBox backing so no black box ever clashes with the gold rim).
 function OnlineUi.addEditBox(parent, z, x, y, innerWidth, placeholder, maxLen, onDone)
     local frameW = innerWidth + 26
     local frameH = 31
+    local ratio = NswosAssets.ratio['online/input_bg'] or 1
+    local texScale = 0.25 / ratio
+    local capX = math.floor(48 * ratio + 0.5)
+    local capY = math.floor(34 * ratio + 0.5)
+    local texW = math.floor(480 * ratio + 0.5)
+    local texH = math.floor(128 * ratio + 0.5)
     local frame = display.newScale9Sprite(
         nswos.path('online/input_bg'),
         x, y,
-        CCSize(frameW * 4, frameH * 4),
-        CCRect(48, 34, 384, 60)
+        CCSize(frameW / texScale, frameH / texScale),
+        CCRect(capX, capY, math.max(1, texW - capX * 2), math.max(1, texH - capY * 2))
     )
-    frame:setScale(0.25)
+    frame:setScale(texScale)
     parent:addChild(frame, z)
 
     local plate = display.newScale9Sprite(nswos.path('online/input_inset'))

@@ -312,8 +312,8 @@ bool HostSession::startSelect(uint32_t matchSeed, bool enemyGuardian, bool teamG
 
 	const auto &st = _lobby.snapshot();
 	uint8_t ts = teamSizeForOnlineMode(st.mode);
-	if (ts == 0)
-		ts = 3;
+	if (ts < 2)
+		ts = 2;
 	const size_t totalSlots = size_t(ts) * 2;
 	if (st.slots.size() > totalSlots)
 		return false;
@@ -332,9 +332,9 @@ bool HostSession::startSelect(uint32_t matchSeed, bool enemyGuardian, bool teamG
 	_startMatch.teamGuardian = teamGuardian;
 	_startMatch.slots.clear();
 
-	// Slots 0..ts-1 are Konoha, ts..2ts-1 Akatsuki. Humans alternate sides in lobby order
-	// (host -> Konoha, 2nd -> Akatsuki, 3rd -> Konoha, ...); the rest are COM picks
-	// (playerId = kNoPlayer) chosen by the host.
+	// Slots 0..ts-1 are Konoha (host's team), ts..2ts-1 Akatsuki.
+	// Joined players fill Host's team first in lobby order (so friends are teammates),
+	// overflowing to Akatsuki only if more than `ts` humans join; empty slots become COMs.
 	std::vector<SelectSlot> slots(totalSlots);
 	for (size_t i = 0; i < totalSlots; ++i)
 	{
@@ -342,15 +342,10 @@ bool HostSession::startSelect(uint32_t matchSeed, bool enemyGuardian, bool teamG
 		slots[i].group = uint8_t(i < ts ? 0 : 1);
 		slots[i].playerId = kNoPlayer;
 	}
-	size_t filled[2] = {0, 0};
-	for (size_t h = 0; h < st.slots.size(); ++h)
+	for (size_t h = 0; h < st.slots.size() && h < totalSlots; ++h)
 	{
-		size_t side = h % 2;
-		if (filled[side] >= ts) // that side is full: overflow to the other
-			side ^= 1;
-		SelectSlot &slot = slots[side * ts + filled[side]++];
-		slot.playerId = st.slots[h].playerId;
-		slot.name = st.slots[h].name;
+		slots[h].playerId = st.slots[h].playerId;
+		slots[h].name = st.slots[h].name;
 	}
 	size_t comNum = 1;
 	for (auto &slot : slots)

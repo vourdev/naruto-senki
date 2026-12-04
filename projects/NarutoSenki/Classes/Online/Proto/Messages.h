@@ -144,7 +144,7 @@ struct LobbySlot
 struct LobbyState
 {
 	uint32_t rev = 0;
-	uint8_t mode = 1; // OnlineMode: 0=1v1, 6=2v2, 1=3v3, 2=4v4, 10=5v5
+	uint8_t mode = 6; // OnlineMode: 6=2v2 (min), 1=3v3, 2=4v4, 10=5v5
 	uint8_t mapId = 1;
 	std::vector<LobbySlot> slots;
 };

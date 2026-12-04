@@ -497,8 +497,7 @@
 			<f>KawakiAdult_Skill05_064</f>
 			<e type="setOugis">10</e>
 			<f>KawakiAdult_Skill05_065</f>
-      
---Ex   <e type="setMon">KawakiAdultKawakiKokuganSCR</e>
+			<e type="setMon">KawakiAdultKawakiKokuganSCR</e>
 			<f>KawakiAdult_Skill05_065</f>
 			<f>KawakiAdult_Skill05_065</f>
 			<e type="setAttackBox">s_hit</e>

@@ -79,7 +79,7 @@ function RoomLayer:ctor()
     panel:setPosition(rightX, u(156))
     self:addChild(panel, 3)
 
-    local modeCaption = OnlineUi.label('MODE (AUTO)', nswos.TYPE.caption, nswos.COLORS.gold)
+    local modeCaption = OnlineUi.label('MODE (MIN 2v2)', nswos.TYPE.caption, nswos.COLORS.gold)
     modeCaption:setPosition(rightX, u(228))
     self:addChild(modeCaption, 5)
 
@@ -87,7 +87,7 @@ function RoomLayer:ctor()
     self._modeActiveBadges = {}
     local modeMenuItems = {}
     local modeCount = #OnlineUi.MODES
-    local btnW, btnPitch = 42, 44
+    local btnW, btnPitch = 48, 52
     for idx, m in ipairs(OnlineUi.MODES) do
         local mx = rightX + (idx - (modeCount + 1) / 2) * btnPitch
         local my = u(204)
@@ -111,9 +111,6 @@ function RoomLayer:ctor()
     end
     self._modeMenu = ui.newMenu(modeMenuItems)
     self._modeMenu:setPosition(0, 0)
-    -- the mode follows the player count (2 -> 1v1, 3-4 -> 2v2, 5-6 -> 3v3, 7-8 -> 4v4, 9-10 -> 5v5);
-    -- the buttons only show which one is active
-    self._modeMenu:setEnabled(false)
     self:addChild(self._modeMenu, 5)
 
     local mapCaption = OnlineUi.label('STAGE', nswos.TYPE.caption, nswos.COLORS.gold)
@@ -228,7 +225,14 @@ function RoomLayer:openStagePicker()
 end
 
 function RoomLayer:pickMode(mode)
-    -- automatic mode: nothing to pick
+    local lobby = online.lobby()
+    if not lobby or not lobby.isHost then return end
+    if online.setMode(mode, lobby.map or 1) then
+        nswos.playUiSfx('mode')
+        self:refresh()
+    else
+        nswos.playUiSfx('error')
+    end
 end
 
 function RoomLayer:refresh()
@@ -274,12 +278,14 @@ function RoomLayer:refresh()
         end
     end
 
+    self._modeMenu:setEnabled(lobby.isHost)
     for _, m in ipairs(OnlineUi.MODES) do
         local item = self._modeItems[m.id]
         local active = (m.id == lobby.mode)
-        item:setEnabled(false) -- automatic mode
+        local allowed = lobby.isHost and OnlineUi.modeAllowed(m.id, #lobby.slots)
+        item:setEnabled(allowed and not active)
         self._modeActiveBadges[m.id]:setVisible(active)
-        item:setOpacity(active and 0 or 205)
+        item:setOpacity(active and 0 or (allowed and 235 or 110))
     end
     self._stageMenu:setVisible(lobby.isHost)
     self._guestStageNote:setVisible(not lobby.isHost)

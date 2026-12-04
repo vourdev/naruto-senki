@@ -173,20 +173,20 @@ function OnlineSelectLayer:ctor()
 
     self:showPage(1, false)
 
-    -- Bottom action buttons: PICK CARD + READY (plus AUTO COM shortcut when host has empty COM slots)
-    self._pickBtn = OnlineUi.button('PICK HERO', 112, function()
+    -- Bottom action buttons: PICK HERO + READY (plus RANDOM PICK when host has COM slots)
+    self._pickBtn = OnlineUi.button('PICK HERO', 108, function()
         if self._cursorHero then self:assignHero(self._cursorHero) end
     end, 'secondary', 26)
-    self._readyBtn = OnlineUi.button('', 120, function() self:onReadyClick() end, 'primary', 26)
+    self._readyBtn = OnlineUi.button('', 112, function() self:onReadyClick() end, 'primary', 26)
     local rbSz = self._readyBtn:getContentSize()
     self._readyLbl = OnlineUi.label('READY', nswos.TYPE.button * 0.92, ccc3(252, 246, 232))
     self._readyLbl:setPosition(rbSz.width * 0.5, rbSz.height * 0.5 + 0.5)
     self._readyBtn:addChild(self._readyLbl, 5)
-    self._autoComBtn = OnlineUi.button('AUTO COM', 96, function() self:onAutoComClick() end, 'secondary', 26)
-    local actions = ui.newMenu({self._pickBtn, self._readyBtn, self._autoComBtn})
-    actions:alignItemsHorizontallyWithPadding(u(12))
-    actions:setPosition(display.cx, u(24))
-    self:addChild(actions, 10)
+    self._randomPickBtn = OnlineUi.button('RANDOM PICK', 112, function() self:onRandomPickClick() end, 'secondary', 26)
+    self._actionsMenu = ui.newMenu({self._pickBtn, self._readyBtn, self._randomPickBtn})
+    self._actionsMenu:alignItemsHorizontallyWithPadding(u(10))
+    self._actionsMenu:setPosition(display.cx, u(24))
+    self:addChild(self._actionsMenu, 10)
 
     local defaultHero
     for _, name in ipairs(ns.CharactersLayout) do
@@ -308,6 +308,7 @@ function OnlineSelectLayer:assignHero(charName)
     if online.pickHero(target, charName) then
         nswos.playUiSfx('confirm')
         self._targetSlot = nil -- auto-advance to next unpicked slot on next refresh
+        self:refresh(true)
     else
         nswos.playUiSfx('error')
     end
@@ -331,7 +332,7 @@ function OnlineSelectLayer:onReadyClick()
             if s.isCom and s.hero == '' then
                 nswos.playUiSfx('error')
                 self._targetSlot = s.slot
-                self._targetNote:setString('Pick a hero for ' .. s.name .. ' (or tap AUTO COM)')
+                self._targetNote:setString('Pick a hero for ' .. s.name .. ' (or tap RANDOM PICK)')
                 self:refresh(true)
                 return
             end
@@ -341,27 +342,68 @@ function OnlineSelectLayer:onReadyClick()
     online.setReady(not mine.ready)
 end
 
-function OnlineSelectLayer:onAutoComClick()
+function OnlineSelectLayer:onRandomPickClick()
     local ss = online.selectState()
     if not ss or not ss.isHost then return end
+    if not OnlineSelectLayer._rngSeeded then
+        math.randomseed(os.time() + math.floor(os.clock() * 1000))
+        OnlineSelectLayer._rngSeeded = true
+    end
+
+    local emptyComs = {}
+    local allComs = {}
+    local targetedCom
+    for _, s in ipairs(ss.slots) do
+        if s.isCom then
+            allComs[#allComs + 1] = s
+            if s.hero == '' then emptyComs[#emptyComs + 1] = s end
+            if s.slot == self._targetSlot then targetedCom = s end
+        end
+    end
+    if #allComs == 0 then return end
+
+    local targets
+    if #emptyComs > 0 then
+        targets = emptyComs
+    elseif targetedCom then
+        targets = {targetedCom}
+    else
+        targets = allComs
+    end
+
+    local replacing = {}
+    for _, s in ipairs(targets) do replacing[s.slot] = true end
     local used = {}
     for _, s in ipairs(ss.slots) do
-        if s.hero ~= '' then used[s.hero] = true end
+        if s.hero ~= '' and not replacing[s.slot] then used[s.hero] = true end
     end
+
     local pool = {}
     for _, name in ipairs(ns.CharactersLayout) do
         if name ~= SelectButton.Char_None and name ~= SelectButton.Char_None2 and not used[name] then
             pool[#pool + 1] = name
         end
     end
-    local idx = 1
-    for _, s in ipairs(ss.slots) do
-        if s.isCom and s.hero == '' and idx <= #pool then
-            online.pickHero(s.slot, pool[idx])
-            idx = idx + 1
+    for i = #pool, 2, -1 do
+        local j = math.random(i)
+        pool[i], pool[j] = pool[j], pool[i]
+    end
+
+    local lastHero
+    for idx, s in ipairs(targets) do
+        local h = pool[idx]
+        if h and online.pickHero(s.slot, h) then
+            lastHero = h
         end
     end
-    nswos.playUiSfx('click')
+    if lastHero then
+        self:previewHero(lastHero)
+        if #emptyComs > 0 then self._targetSlot = nil end
+        self:refresh(true)
+        nswos.playUiSfx('confirm')
+    else
+        nswos.playUiSfx('error')
+    end
 end
 
 function OnlineSelectLayer:refresh(force)
@@ -393,7 +435,7 @@ function OnlineSelectLayer:refresh(force)
 
     local used = {}
     local mine
-    local hasEmptyCom = false
+    local hasComSlots = false
     for i = 1, 10 do
         local row = self._slotRows[i]
         local slot = ss.slots[i]
@@ -403,7 +445,7 @@ function OnlineSelectLayer:refresh(force)
             row.st:setVisible(true)
             if slot.hero ~= '' then used[slot.hero] = true end
             if slot.isMine then mine = slot end
-            if slot.isCom and slot.hero == '' then hasEmptyCom = true end
+            if slot.isCom then hasComSlots = true end
 
             local side = (slot.group == 0) and 'K' or 'A'
             local who = slot.isMine and 'YOU' or (slot.isCom and slot.name or slot.name)
@@ -430,14 +472,21 @@ function OnlineSelectLayer:refresh(force)
         b:setOpacity(taken and 160 or 255)
     end
 
-    self._autoComBtn:setVisible(ss.isHost and hasEmptyCom)
+    local showRandom = ss.isHost and hasComSlots
+    self._randomPickBtn:setVisible(showRandom)
+    if showRandom then
+        self._actionsMenu:alignItemsHorizontallyWithPadding(u(10))
+    else
+        self._pickBtn:setPosition(-u(60), 0)
+        self._readyBtn:setPosition(u(60), 0)
+    end
     if mine and self._readyLbl then
         self._readyLbl:setString(mine.ready and 'UNREADY' or 'READY')
     end
     for _, s in ipairs(ss.slots) do
         if s.slot == self._targetSlot then
             if s.isCom then
-                self._targetNote:setString('HOST PICK COM: ' .. s.name)
+                self._targetNote:setString('PICK COM: ' .. s.name .. ' (tap card or RANDOM PICK)')
             elseif s.isMine then
                 self._targetNote:setString(s.hero == '' and 'Pick YOUR hero (double-tap card)' or 'Tap READY when set (or pick COM slots)')
             end

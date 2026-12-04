@@ -543,7 +543,7 @@ function display.newSprite(filename, x, y, params)
                 CCTexture2D:setDefaultAlphaPixelFormat(kCCTexture2DPixelFormat_RGBA8888)
             else
                 if params and params.capInsets then
-                    sprite = spriteClass:createWithInsets(params.capInsets, filename)
+                    sprite = spriteClass:create(params.capInsets, filename)
                 else
                     sprite = spriteClass:create(filename)
                 end
@@ -560,7 +560,13 @@ function display.newSprite(filename, x, y, params)
 
     if sprite then
         if x and y then sprite:setPosition(x, y) end
-        if size then sprite:setContentSize(size) end
+        if size then
+            if sprite.setPreferredSize then
+                sprite:setPreferredSize(size)
+            else
+                sprite:setContentSize(size)
+            end
+        end
     else
         printError("display.newSprite() - create sprite failure, filename %s", tostring(filename))
         sprite = spriteClass:create()

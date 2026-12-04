@@ -7,7 +7,8 @@
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">11</p>
 			<p type="cd">700</p>
-			<p type="behaviour">Effect</p>
+			<p type="behaviour">ScreenBackdrop</p>
+			<p type="backdropInset">44,44,2,2</p>
 		</data>
 		<frame>
 			<e type="setCommand">setDead</e>

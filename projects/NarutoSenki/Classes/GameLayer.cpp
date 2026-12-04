@@ -258,6 +258,7 @@ GameLayer::GameLayer()
 	_isGear = false;
 	_isPause = false;
 	_isAutoMode = false;
+	_pauseLayer = nullptr;
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_WIN32)
 	_lastPressedMovementKey = -100;
@@ -1149,7 +1150,7 @@ void GameLayer::clearDoubleClick()
 
 bool GameLayer::isPlayerManualInputBlocked() const
 {
-	return _isAutoMode || (currentPlayer && currentPlayer->_isAI);
+	return _isPause || _isAutoMode || (currentPlayer && currentPlayer->_isAI);
 }
 
 void GameLayer::setAutoMode(bool enabled)
@@ -1313,6 +1314,39 @@ void GameLayer::onPause()
 		return;
 
 	_isPause = true;
+
+	if (_isOnlineGame)
+	{
+		// Online pause is local to this player only: do NOT pushScene (which would halt
+		// GameLayer::update, match timers, and network snapshots for the whole room).
+		_onlineJoyX = 0;
+		_onlineJoyY = 0;
+		if (_hudLayer && _hudLayer->_joyStick)
+			_hudLayer->_joyStick->resetPosition();
+		_isAttackButtonRelease = true;
+		if (currentPlayer)
+		{
+			currentPlayer->_isAttackButtonRelease = true;
+			if (currentPlayer->getState() == State::WALK)
+				currentPlayer->idle();
+		}
+
+		Scene *f = dynamic_cast<Scene *>(getParent());
+		if (!f)
+			f = Director::sharedDirector()->getRunningScene();
+		PauseLayer *layer = PauseLayer::create(nullptr);
+		if (f && layer)
+		{
+			_pauseLayer = layer;
+			f->addChild(layer, 9000);
+		}
+		else
+		{
+			_isPause = false;
+		}
+		return;
+	}
+
 	RenderTexture *snapshoot = RenderTexture::create(winSize.width, winSize.height);
 	Scene *f = dynamic_cast<Scene *>(getParent());
 	if (!f)
@@ -1337,6 +1371,15 @@ void GameLayer::resumeFromPause()
 {
 	if (!_isPause)
 		return;
+
+	if (_pauseLayer)
+	{
+		_pauseLayer->removeFromParentAndCleanup(true);
+		_pauseLayer = nullptr;
+		_isPause = false;
+		nswos::playUiSfx(nswos::UiSfx::PopupClose);
+		return;
+	}
 
 	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM"))
 	{
@@ -1426,7 +1469,15 @@ void GameLayer::onGameOver(bool isWin)
 	if (_isPause)
 	{
 		_isPause = false;
-		Director::sharedDirector()->popScene();
+		if (_pauseLayer)
+		{
+			_pauseLayer->removeFromParentAndCleanup(true);
+			_pauseLayer = nullptr;
+		}
+		else
+		{
+			Director::sharedDirector()->popScene();
+		}
 	}
 	if (_isGear)
 	{
@@ -1459,6 +1510,12 @@ void GameLayer::onGameOver(bool isWin)
 
 void GameLayer::cleanupMatchResources(bool endAudioEngine)
 {
+	if (_pauseLayer)
+	{
+		_pauseLayer->removeFromParentAndCleanup(true);
+		_pauseLayer = nullptr;
+		_isPause = false;
+	}
 	CCNotificationCenter::sharedNotificationCenter()->purgeNotificationCenter();
 
 	unscheduleUpdate();
@@ -2781,6 +2838,11 @@ void GameLayer::onUnitDamaged(CharacterBase *victim, CharacterBase *attacker, in
 	uint8_t style = criticalValue <= 20 ? 0 : (criticalValue <= 40 ? 1 : 2);
 	if (victim->isFlog())
 		style |= 0x04;
+	CharacterBase *src = attacker ? (attacker->getMaster() ? attacker->getMaster()
+										: (attacker->getSecMaster() ? attacker->getSecMaster() : attacker))
+								  : nullptr;
+	if (victim->isHumanPlayer() || (src && src->isHumanPlayer()))
+		style |= 0x08;
 	pop.style = style;
 	pop.attackerSlot = attacker ? (attacker->_onlineSlot != 255 ? attacker->_onlineSlot : onlineOwnerSlot(attacker)) : 255;
 	pop.targetSlot = victim->_onlineSlot;
@@ -3116,9 +3178,7 @@ void GameLayer::applyOnlineSnapshotHeader(const Snapshot &snap)
 		_second = snap.gameSeconds % 60;
 		if (_hudLayer && _hudLayer->gameClock)
 		{
-			const int hh = _minute / 60;
-			const int mm = _minute % 60;
-			_hudLayer->gameClock->setString(format("{:02d}:{:02d}:{:02d}", hh, mm, _second).c_str());
+			_hudLayer->gameClock->setString(format("{:02d}:{:02d}", _minute, _second).c_str());
 		}
 	}
 
@@ -3775,6 +3835,7 @@ void GameLayer::processOnlineDamageBatches()
 	if (batches.empty())
 		return;
 	const uint8_t localSlot = currentPlayer ? currentPlayer->_onlineSlot : 255;
+	const float playerX = currentPlayer ? currentPlayer->getPositionX() : 0.0f;
 	int spawned = 0;
 	for (const auto &batch : batches)
 	{
@@ -3782,7 +3843,11 @@ void GameLayer::processOnlineDamageBatches()
 		{
 			if (pop.value == 0)
 				continue;
-			if (localSlot != 255 && pop.attackerSlot != localSlot && pop.targetSlot != localSlot)
+			const bool involvesLocal = (localSlot != 255 && (pop.attackerSlot == localSlot || pop.targetSlot == localSlot));
+			const bool involvesHuman = (pop.style & 0x08) != 0;
+			if (!involvesLocal && !involvesHuman)
+				continue;
+			if (!involvesLocal && currentPlayer && std::abs(pop.x - playerX) > winSize.width)
 				continue;
 
 			const char *font = Fonts::White;
@@ -3798,7 +3863,7 @@ void GameLayer::processOnlineDamageBatches()
 				targetHero->setDamgeDisplay(static_cast<int>(pop.value), font);
 				continue;
 			}
-			if (spawned >= 16)
+			if (spawned >= 32)
 				continue;
 			++spawned;
 			auto damageFont = CCLabelBMFont::create(to_cstr(static_cast<int>(pop.value)), font);

@@ -556,7 +556,7 @@ def build_hud() -> dict[str, float]:
     return ratios
 
 
-def build_heroes() -> dict[str, float]:
+def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
     """Diamond select button for every selectable hero, NSWOS full-body preview across all battle units."""
     import tempfile
     import nswos_heroes as H
@@ -579,7 +579,7 @@ def build_heroes() -> dict[str, float]:
         "Deepa": 0.61,
         "Inojin": 0.56,
         "Muu": 0.58,
-        "Sarada": 0.72,
+        "Sarada": 0.93,
         "Haku": 0.50,
         "NarutoHokage": 0.62,
         "UzumakiAshina": 0.55,
@@ -587,18 +587,35 @@ def build_heroes() -> dict[str, float]:
         "Tsubaki": 0.71,
         "Urashiki": 0.65,
         "Code": 0.58,
+        "Pain": 0.58,
+        "PainChikusudo": 0.54,
+        "PainNingendo": 0.56,
+        "Sakon&Ukon": 0.55,
+    }
+    # Per-hero placement tweaks on the 1226x886 canvas to match MadaraEMS / MadaraUchiha SoT framing
+    HALF_LAYOUT = {
+        "Pain": {"off_x": 15},
+        "PainChikusudo": {"off_x": -52},
+        "PainNingendo": {"off_x": 10},
+        "Sakon&Ukon": {"off_x": -70},
+        "Darui": {"target_h": 670, "off_x": 35},
+        "Sarada": {"off_x": -22},
+        "Urashiki": {"off_x": 75, "fade_right": (515, 625)},
     }
     ratios = {}
     with tempfile.TemporaryDirectory() as tmp:
         diamond_faces = D.load_diamond_faces()
         for hero in H.roster():
+            if only_heroes is not None and hero not in only_heroes:
+                continue
             if hero in diamond_faces:
                 dim = D.build_diamond(hero)
                 if dim is not None:
                     src = Path(tmp) / f"{hero}_sel.png"
                     dim.save(src)
                 else:
-                    src = None
+                    print(f"[NSWOS_UI] {hero}: diamond source missing, keeping existing")
+                    continue
             else:
                 src = (H.N1_UI / "SelectButton" / "Hashirama.png") if hero == "Hashirama" else H.nswos_art(hero, "SelectButton")
                 if src is not None and not src.exists():
@@ -621,6 +638,8 @@ def build_heroes() -> dict[str, float]:
             ratios[f"hero/sel/{hero}"] = store(f"hero/sel/{hero}", src, HERO_SEL_SCALE, DENSITY) * (raw_w / 176)
         # NSWOS full-body preview (HeroHalf), HUD heads & uniform 72x72 result small portraits for all battle units
         for unit in H.battle_units():
+            if only_heroes is not None and unit not in only_heroes:
+                continue
             half_src = H.nswos_art(unit, "HeroHalf")
             if unit == "MinatoHokage" and half_src is not None and half_src.parent != H.USER_HEROES:
                 # Zoom NSWOS Minato thigh-up pose ~15% to match Naruto SoT head scale without clipping Rasengan/kunai
@@ -646,11 +665,24 @@ def build_heroes() -> dict[str, float]:
                 if unit in HALF_CROP_BOTTOM_FRAC:
                     keep_h = max(1, round(im.height * HALF_CROP_BOTTOM_FRAC[unit]))
                     im = im.crop((0, 0, im.width, keep_h))
-                k = min(795 / im.height, 1140 / im.width)
+                layout = HALF_LAYOUT.get(unit, {})
+                target_h = layout.get("target_h", 795)
+                k = min(target_h / im.height, 1140 / im.width)
                 nw, nh_px = max(1, round(im.width * k)), max(1, round(im.height * k))
                 im = im.resize((nw, nh_px), Image.Resampling.LANCZOS)
+                if "fade_right" in layout:
+                    x0, x1 = layout["fade_right"]
+                    span = max(1, x1 - x0)
+                    fade_row = bytes(
+                        255 if x <= x0 else (0 if x >= x1 else round(255 * (x1 - x) / span))
+                        for x in range(nw)
+                    )
+                    mask = Image.frombytes("L", (nw, 1), fade_row).resize((nw, nh_px), Image.Resampling.NEAREST)
+                    r, g, b, a = im.split()
+                    from PIL import ImageChops
+                    im = Image.merge("RGBA", (r, g, b, ImageChops.multiply(a, mask)))
                 canvas = Image.new("RGBA", (1226, 886), (0, 0, 0, 0))
-                px = max(0, min(1226 - nw, 630 - nw // 2))
+                px = max(0, min(1226 - nw, 630 - nw // 2 + layout.get("off_x", 0)))
                 canvas.alpha_composite(im, (px, 886 - nh_px))
                 half_src = Path(tmp) / f"{unit}_userhalf.png"
                 canvas.save(half_src)
@@ -662,6 +694,8 @@ def build_heroes() -> dict[str, float]:
                 out_sm.parent.mkdir(parents=True, exist_ok=True)
                 sm.save(out_sm, optimize=True)
                 ratios[f"result/small/{unit}"] = 1.0
+        if only_heroes is not None:
+            return ratios
         # HUD heads and 144x144 HasSlain circle portraits across all reachable units + form aliases
         extra_forms = ("ETMadara", "MG", "HokageMinato", "SasukeImmortal", "NarutoSage", "NarutoRikudo", "JiraiyaSage")
         head_targets = list(dict.fromkeys([*H.reachable_all_units(), *extra_forms]))
@@ -765,14 +799,22 @@ def write_tables(ratios: dict[str, float]) -> None:
 
 
 def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Build NSWOS UI assets")
+    ap.add_argument("--heroes", help="Comma-separated hero/unit IDs to rebuild (hero/sel, hero/half, result/small) in place")
+    args = ap.parse_args()
+    if args.heroes:
+        only = {h.strip() for h in args.heroes.split(",") if h.strip()}
+        ratios = build_heroes(only_heroes=only)
+        print(f"[NSWOS_UI] targeted rebuild ({len(only)} hero(es), {len(ratios)} assets)")
+        return 0
     missing = [str(src) for src, _, _ in MANIFEST.values() if not src.exists()]
     if missing:
         print("[NSWOS_UI] missing sources:\n  " + "\n  ".join(missing))
         return 1
-    # HUD head/slain art for units that have no sprite sheets (AnimalPath, AsuraPath, NarakaPath,
-    # SakonUkon) is hand-made and cannot be regenerated; keep it across the full rebuild.
+    # HUD head/slain art and legacy-sheet diamonds/halfs may be pre-built when legacy plists are absent; keep them if unregenerated.
     preserved: dict[str, Path] = {}
-    for sub in ("hero/head", "hero/slain"):
+    for sub in ("hero/head", "hero/slain", "hero/sel", "hero/half", "result/small"):
         for png in sorted((OUT_DIR / sub).glob("*.png")):
             preserved[f"{sub}/{png.stem}"] = png
     stash = Path(tempfile.mkdtemp(prefix="nswos_keep_"))

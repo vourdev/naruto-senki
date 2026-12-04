@@ -25,8 +25,8 @@
   ],
   "Darui": [
     565.0,
-    345.0,
-    6.2,
+    328.0,
+    8.2,
     "branding"
   ],
   "Fu": [
@@ -179,10 +179,22 @@
     2.65,
     "face_refs"
   ],
+  "PainChikusudo": [
+    225.0,
+    110.0,
+    2.22,
+    "branding"
+  ],
+  "PainNingendo": [
+    250.0,
+    88.0,
+    2.35,
+    "branding"
+  ],
   "UzumakiAshina": [
     195.0,
-    117.0,
-    2.1,
+    119.0,
+    2.65,
     "branding"
   ],
   "Hanzo": [
@@ -205,8 +217,8 @@
   ],
   "Sarada": [
     247.0,
-    200.0,
-    3.1,
+    196.0,
+    4.0,
     "branding"
   ],
   "Borushiki": [
@@ -222,9 +234,9 @@
     "branding"
   ],
   "Inojin": [
-    279.0,
-    149.0,
-    2.5,
+    278.0,
+    144.0,
+    3.45,
     "branding"
   ],
   "Jura": [
@@ -279,6 +291,12 @@
     445.0,
     250.0,
     3.9,
+    "branding"
+  ],
+  "KinkakuGinkaku": [
+    344.0,
+    116.0,
+    2.15,
     "branding"
   ]
 }

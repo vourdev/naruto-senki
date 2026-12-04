@@ -70,6 +70,8 @@ def bs_frame(frame: str, loose_dirs: tuple[str, ...]) -> Image.Image | None:
         if p.exists():
             return Image.open(p).convert("RGBA")
     for sheet in ("Select.plist", "UI.plist", "Record.plist", "Report.plist", "Result.plist"):
+        if not (RESOURCES / sheet).exists():
+            continue
         frames = _sheet(sheet)
         if frame in frames:
             return _full(frames[frame])

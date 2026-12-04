@@ -356,40 +356,40 @@ TEST(finder_ignores_other_codes_and_times_out)
 
 TEST(lobby_mode_rules)
 {
-	// the mode follows the player count automatically (up and down); setMode only picks the map
+	// Host chooses mode (minimum 2v2); 1v1 is rejected, capacity overflows bump mode up,
+	// and leaving preserves the host's chosen mode.
 	Lobby l;
 	CHECK_EQ(l.addPlayer("H", true), 0);
-	CHECK_EQ(l.snapshot().mode, ModeOneVsOne);
+	CHECK_EQ(l.snapshot().mode, ModeDeathmatch);
 	CHECK_EQ(l.addPlayer("A", false), 1);
-	CHECK_EQ(l.snapshot().mode, ModeOneVsOne);
-	CHECK(l.setMode(ModeClassic, 5)); // mode ignored, map applied
-	CHECK_EQ(l.snapshot().mode, ModeOneVsOne);
+	CHECK_EQ(l.snapshot().mode, ModeDeathmatch);
+	CHECK(!l.setMode(ModeOneVsOne, 5)); // 1v1 is below minimum 2v2
+	CHECK(l.setMode(ModeClassic, 5));     // host switches 2 players -> 3v3
+	CHECK_EQ(l.snapshot().mode, ModeClassic);
 	CHECK_EQ(l.snapshot().mapId, 5);
-	CHECK(!l.setMode(ModeClassic, 99));
+	CHECK(l.setMode(ModeFourVsFour, 5)); // host switches 2 players -> 4v4
+	CHECK_EQ(l.snapshot().mode, ModeFourVsFour);
+	CHECK(!l.setMode(ModeClassic, 99)); // invalid map
 	l.addPlayer("B", false);
-	CHECK_EQ(l.snapshot().mode, ModeDeathmatch);
 	l.addPlayer("C", false);
-	CHECK_EQ(l.snapshot().mode, ModeDeathmatch);
 	l.addPlayer("D", false);
-	CHECK_EQ(l.snapshot().mode, ModeClassic);
 	l.addPlayer("E", false);
-	CHECK_EQ(l.snapshot().mode, ModeClassic);
 	l.addPlayer("F", false);
-	CHECK_EQ(l.snapshot().mode, ModeFourVsFour);
 	l.addPlayer("G", false);
-	CHECK_EQ(l.snapshot().mode, ModeFourVsFour);
+	CHECK_EQ(l.snapshot().mode, ModeFourVsFour); // 8 players fit 4v4
+	CHECK(!l.setMode(ModeDeathmatch, 5));        // 8 players cannot shrink into 2v2
 	l.addPlayer("I", false);
-	CHECK_EQ(l.snapshot().mode, ModeFiveVsFive);
+	CHECK_EQ(l.snapshot().mode, ModeFiveVsFive); // 9 players auto-bomp 4v4 -> 5v5
 	CHECK(l.addPlayer("J", false) != kNoPlayer);
 	CHECK_EQ(l.snapshot().slots.size(), 10u);
 	CHECK_EQ(l.addPlayer("K", false), 255);
 	const uint32_t rev = l.snapshot().rev;
 	l.removePlayer(2);
-	CHECK(l.snapshot().rev > rev);
-	CHECK_EQ(l.snapshot().mode, ModeFiveVsFive); // 9 players
 	l.removePlayer(3);
-	CHECK_EQ(l.snapshot().mode, ModeFourVsFour); // 8 players: back down
-	CHECK_EQ(l.addPlayer("L", false), 2); // lowest free id is reused
+	CHECK(l.snapshot().rev > rev);
+	CHECK_EQ(l.snapshot().mode, ModeFiveVsFive); // preserves host mode on leave
+	CHECK(l.setMode(ModeFourVsFour, 5));         // now 8 players: host may shrink to 4v4
+	CHECK_EQ(l.addPlayer("L", false), 2);        // lowest free id is reused
 }
 
 // Loopback rig: one host and N clients on 127.0.0.1 with test ports and a fake clock.
@@ -506,9 +506,10 @@ TEST(host_mode_change_reaches_clients)
 	CHECK(rig.host.start("Host", 3, rig.opts));
 	auto &c = rig.addClient("Ani");
 	rig.step(1.0);
-	CHECK(rig.host.setMode(2, 5)); // mode is automatic: 2 players -> 1v1, the map reaches clients
+	CHECK_EQ(c.lobby().mode, ModeDeathmatch);
+	CHECK(rig.host.setMode(ModeFourVsFour, 5));
 	rig.step(0.5);
-	CHECK_EQ(c.lobby().mode, ModeOneVsOne);
+	CHECK_EQ(c.lobby().mode, ModeFourVsFour);
 	CHECK_EQ(c.lobby().mapId, 5);
 }
 
@@ -717,7 +718,7 @@ TEST(start_select_rejects_late_join_and_completes_load_barrier)
 	CHECK(rig.host.start("Host", 12, rig.opts));
 	auto &c = rig.addClient("Ani");
 	rig.step(1.0);
-	CHECK(rig.host.setMode(ModeClassic, 4)); // mode automatic: 2 humans -> 1v1, map 4
+	CHECK(rig.host.setMode(ModeDeathmatch, 4)); // 2v2: 2 humans + 2 COMs
 	std::vector<std::string> pool = {"NarutoKuramaLink", "Sakura", "Sai", "Kakashi", "Lee", "Neji", "Guy"};
 	CHECK(rig.host.startSelect(777u, true, false, pool));
 	rig.step(0.5);
@@ -738,9 +739,11 @@ TEST(start_select_rejects_late_join_and_completes_load_barrier)
 		rejectedStarted = rejectedStarted || (e.type == ClientEvent::Rejected && e.reason == uint8_t(RejectReason::Started));
 	CHECK(rejectedStarted);
 
-	CHECK_EQ(rig.host.selectState().slots.size(), 2u);
-	// Slot 0 = Host, Slot 1 = Ani (1v1, no COM)
+	CHECK_EQ(rig.host.selectState().slots.size(), 4u);
+	// Slots 0,1 = Host, Ani (Konoha teammates); Slots 2,3 = COMs (Akatsuki, chosen by host)
 	CHECK(rig.host.pickHero(0, "NarutoKuramaLink", 0));
+	CHECK(rig.host.pickHero(2, "Sai", 0));
+	CHECK(rig.host.pickHero(3, "Lee", 0));
 	CHECK(c.sendPickHero(1, "Kakashi"));
 	rig.step(0.4);
 	CHECK(c.sendSelectReady(true));
@@ -749,7 +752,7 @@ TEST(start_select_rejects_late_join_and_completes_load_barrier)
 	rig.step(0.5);
 
 	CHECK(rig.host.phase() == HostSession::Phase::Loading);
-	CHECK_EQ(c.goBattleConfig().lineup.size(), 2u);
+	CHECK_EQ(c.goBattleConfig().lineup.size(), 4u);
 	CHECK_EQ(c.goBattleConfig().lineup[1].hero, std::string("Kakashi"));
 
 	CHECK(c.sendLoaded());
@@ -986,31 +989,50 @@ static size_t countEvents(const std::vector<BattleEvent> &evs, BattleEventKind k
 	return n;
 }
 
-TEST(teams_alternate_humans_between_sides)
+TEST(teams_group_joiners_with_host_first)
 {
 	Rig rig(140);
 	CHECK(rig.host.start("Host", 31, rig.opts));
 	rig.addClient("Ani");
 	rig.addClient("Bo");
 	rig.step(1.0);
-	CHECK(rig.host.setMode(ModeDeathmatch, 2)); // 3 humans -> 2v2
+	CHECK(rig.host.setMode(ModeDeathmatch, 2)); // 3 humans in 2v2: 2 Konoha teammates + overflow Akatsuki + COM
 	std::vector<std::string> pool = {"A", "B", "C", "D", "E"};
 	CHECK(rig.host.startSelect(5u, true, false, pool));
 	const auto &slots = rig.host.selectState().slots;
 	CHECK_EQ(slots.size(), 4u);
 	if (slots.size() == 4)
 	{
-		// lobby order host, Ani, Bo -> Konoha, Akatsuki, Konoha
+		// lobby order Host, Ani, Bo -> Host+Ani on Konoha (group 0), Bo + COM on Akatsuki (group 1)
 		CHECK_EQ(slots[0].playerId, 0);
 		CHECK_EQ(slots[0].group, 0);
-		CHECK_EQ(slots[1].playerId, rig.clients[1]->myId());
+		CHECK_EQ(slots[1].playerId, rig.clients[0]->myId());
 		CHECK_EQ(slots[1].group, 0);
-		CHECK_EQ(slots[2].playerId, rig.clients[0]->myId());
+		CHECK_EQ(slots[2].playerId, rig.clients[1]->myId());
 		CHECK_EQ(slots[2].group, 1);
 		CHECK_EQ(slots[3].playerId, kNoPlayer);
 		CHECK_EQ(slots[3].group, 1);
 		for (size_t i = 0; i < slots.size(); ++i)
 			CHECK_EQ(slots[i].slotIndex, uint8_t(i));
+	}
+
+	// 2 humans in 3v3: both humans are teammates on Konoha, remaining 4 slots are COMs
+	Rig rig2(144);
+	CHECK(rig2.host.start("Host", 32, rig2.opts));
+	rig2.addClient("Ani");
+	rig2.step(1.0);
+	CHECK(rig2.host.setMode(ModeClassic, 2));
+	CHECK(rig2.host.startSelect(6u, true, false, pool));
+	const auto &s2 = rig2.host.selectState().slots;
+	CHECK_EQ(s2.size(), 6u);
+	if (s2.size() == 6)
+	{
+		CHECK_EQ(s2[0].playerId, 0);
+		CHECK_EQ(s2[0].group, 0);
+		CHECK_EQ(s2[1].playerId, rig2.clients[0]->myId());
+		CHECK_EQ(s2[1].group, 0);
+		for (size_t i = 2; i < 6; ++i)
+			CHECK_EQ(s2[i].playerId, kNoPlayer);
 	}
 }
 

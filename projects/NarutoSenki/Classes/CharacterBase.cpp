@@ -1594,8 +1594,10 @@ void CharacterBase::setDamage(CharacterBase *attacker, const string &effectType,
 			gl->onUnitDamaged(this, attacker, realValue, criticalValue);
 	}
 
-	if (isPlayer() || (isNotTower() &&
-					   abs((getPosition() - getGameLayer()->currentPlayer->getPosition()).x) < winSize.width / 2))
+	auto *gl = getGameLayer();
+	const float viewRadius = (gl && gl->isOnlineGame()) ? winSize.width : (winSize.width / 2);
+	if (isPlayer() || (isNotTower() && gl && gl->currentPlayer &&
+					   abs((getPosition() - gl->currentPlayer->getPosition()).x) < viewRadius))
 	{
 		// create damage value display
 		bool _isDisplay = false;
@@ -1607,6 +1609,12 @@ void CharacterBase::setDamage(CharacterBase *attacker, const string &effectType,
 		if (attacker->_master)
 		{
 			if (attacker->_master->isPlayer())
+				_isDisplay = true;
+		}
+		if (gl && gl->isOnlineHost())
+		{
+			CharacterBase *src = attacker->_master ? attacker->_master : attacker;
+			if (isHumanPlayer() || (src && src->isHumanPlayer()))
 				_isDisplay = true;
 		}
 

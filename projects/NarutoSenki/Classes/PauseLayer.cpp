@@ -8,6 +8,26 @@
 #include "GameMode/GameModeImpl.h"
 #include <vector>
 
+namespace
+{
+class OnlinePauseBlocker : public Layer
+{
+public:
+	CREATE_FUNC(OnlinePauseBlocker);
+	void onEnter() override
+	{
+		Layer::onEnter();
+		Director::sharedDirector()->getTouchDispatcher()->addTargetedDelegate(this, -60, true);
+	}
+	void onExit() override
+	{
+		Director::sharedDirector()->getTouchDispatcher()->removeDelegate(this);
+		Layer::onExit();
+	}
+	bool ccTouchBegan(Touch *, Event *) override { return isVisible(); }
+};
+} // namespace
+
 // Custom HUD editor items: index order matches the targets[] list in onCustomHud()
 static constexpr int kHudItemCount = 11;
 static const char *const kHudItemKeys[kHudItemCount] = {
@@ -25,25 +45,39 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 	if (!Layer::init())
 		return false;
 
-	SimpleAudioEngine::sharedEngine()->stopAllEffects();
-	SimpleAudioEngine::sharedEngine()->pauseAllEffects();
-	SimpleAudioEngine::sharedEngine()->pauseBackgroundMusic();
+	const bool isOnline = getGameLayer() && getGameLayer()->isOnlineGame();
+	if (!isOnline)
+	{
+		SimpleAudioEngine::sharedEngine()->stopAllEffects();
+		SimpleAudioEngine::sharedEngine()->pauseAllEffects();
+		SimpleAudioEngine::sharedEngine()->pauseBackgroundMusic();
+	}
 	nswos::playUiSfx(nswos::UiSfx::PopupOpen);
 
-	Texture2D *bgTexture = snapshoot->getSprite()->getTexture();
-	Sprite *bg = Sprite::createWithTexture(bgTexture);
-	bg->setAnchorPoint(Vec2(0, 0));
-	bg->setFlipY(true);
-	addChild(bg, 0);
+	if (snapshoot && snapshoot->getSprite())
+	{
+		Texture2D *bgTexture = snapshoot->getSprite()->getTexture();
+		Sprite *bg = Sprite::createWithTexture(bgTexture);
+		bg->setAnchorPoint(Vec2(0, 0));
+		bg->setFlipY(true);
+		addChild(bg, 0);
+	}
 
-	blend = LayerColor::create(ccc4(0, 0, 0, 150), winSize.width, winSize.height);
+	blend = LayerColor::create(ccc4(0, 0, 0, isOnline ? 145 : 150), winSize.width, winSize.height);
 	addChild(blend, 1);
+
+	if (isOnline)
+	{
+		// Intercept HUD / camera touches under the menu (-60 sits above JoyStick/ActionButton at -50
+		// and below PauseLayer CCMenu items at -128).
+		if (auto *blocker = OnlinePauseBlocker::create())
+			addChild(blocker, 0);
+	}
 
 	float cx = winSize.width * 0.5f;
 	float cy = winSize.height * 0.5f;
 
 	// NSWOS pause dialog: glossy dark notif_bg panel with centered clean serif menu rows
-	const bool isOnline = getGameLayer() && getGameLayer()->isOnlineGame();
 	const bool hasSelectRow = !isOnline;
 	const bool hasAiRow = (s_GameMode == GameMode::Training);
 
@@ -112,6 +146,15 @@ void PauseLayer::setMainPauseVisible(bool visible)
 
 void PauseLayer::onResume(Ref *sender)
 {
+	if (auto *gl = getGameLayer())
+	{
+		if (gl->_pauseLayer)
+		{
+			gl->resumeFromPause();
+			return;
+		}
+	}
+
 	if (nswos::options::isBgmEnabled())
 	{
 		SimpleAudioEngine::sharedEngine()->resumeBackgroundMusic();
@@ -160,10 +203,21 @@ void PauseLayer::onBackToMenu(Ref *sender)
 void PauseLayer::onLeft(Ref *sender)
 {
 	nswos::playUiSfx(nswos::UiSfx::Confirm);
-	getGameLayer()->_isSurrender = true;
+	auto *gl = getGameLayer();
+	if (!gl)
+		return;
+	gl->_isSurrender = true;
+	if (gl->_pauseLayer)
+	{
+		gl->_pauseLayer = nullptr;
+		gl->_isPause = false;
+		removeFromParentAndCleanup(true);
+		gl->onGameOver(false);
+		return;
+	}
 	Director::sharedDirector()->popScene();
 
-	getGameLayer()->_isPause = false;
+	gl->_isPause = false;
 }
 
 void PauseLayer::onCancel(Ref *sender)
