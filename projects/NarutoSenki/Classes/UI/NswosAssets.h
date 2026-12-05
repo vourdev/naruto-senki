@@ -461,7 +461,6 @@ static constexpr Entry kEntries[] = {
 	{"hero/sel/Sakura", 1.000000f},
 	{"hero/sel/Sarada", 1.000000f},
 	{"hero/sel/Sasori", 1.000000f},
-	{"hero/sel/SasukeRinnegan", 1.000000f},
 	{"hero/sel/Shibai", 1.000000f},
 	{"hero/sel/Shikamaru", 1.000000f},
 	{"hero/sel/ShindenSasuke", 1.000000f},

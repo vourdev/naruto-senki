@@ -710,13 +710,20 @@ public:
 		if (!rebornSprite)
 		{
 			rebornSprite = Sprite::create();
-			Sprite *skullSpirte = Sprite::createWithSpriteFrameName("skull.png");
-			skullSpirte->setPosition(Vec2(0, 0));
-			rebornSprite->addChild(skullSpirte);
+			// skull.png comes from UI/NSWOS/hud; if the art is missing the countdown still shows
+			float skullW = 0;
+			if (Sprite *skullSpirte = Sprite::createWithSpriteFrameName("skull.png"))
+			{
+				skullSpirte->setPosition(Vec2(0, 0));
+				rebornSprite->addChild(skullSpirte);
+				skullW = skullSpirte->getContentSize().width;
+			}
+			else
+				Diagnostics::logUnitError(getName().c_str(), "reborn indicator: sprite frame skull.png missing");
 
 			rebornLabel = CCLabelBMFont::create(to_cstr(rebornLabelTime), Fonts::Default);
 			rebornLabel->setScale(0.3f);
-			rebornLabel->setPosition(Vec2(skullSpirte->getContentSize().width, 0));
+			rebornLabel->setPosition(Vec2(skullW, 0));
 			rebornSprite->addChild(rebornLabel);
 
 			rebornSprite->setPosition(Vec2(getContentSize().width / 2, getContentSize().height / 2));
