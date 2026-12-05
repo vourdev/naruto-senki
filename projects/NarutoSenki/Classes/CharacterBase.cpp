@@ -4487,6 +4487,16 @@ float CharacterBase::getHpPercent()
 	return maxHp > 0 ? (1.0f * getHP() / maxHp) : 0.0f;
 }
 
+bool CharacterBase::isHudDriven()
+{
+	// The local player's hero, or the unit the player currently drives through mind control
+	// (Fu/Ino Shintenshin): both own the HUD's skill-finish gate and ougi chakra.
+	if (isPlayer())
+		return true;
+	auto gl = getGameLayer();
+	return gl && gl->controlChar == this && gl->currentPlayer == this;
+}
+
 void CharacterBase::attack(ABType type)
 {
 	// Debug builds only: trace COM skill use to verify each character's AI in gameplay
@@ -4496,7 +4506,7 @@ void CharacterBase::attack(ABType type)
 			  type == SKILL1 ? "skill1" : type == SKILL2 ? "skill2" : type == SKILL3 ? "skill3" :
 			  type == OUGIS1 ? "ougi1" : type == OUGIS2 ? "ougi2" : "other");
 
-	if (isPlayer() && type == NAttack)
+	if (isHudDriven() && type == NAttack)
 	{
 		if (!getGameLayer()->getSkillFinish() && !_isOnlySkillLocked)
 			return;
@@ -4570,7 +4580,7 @@ void CharacterBase::attack(ABType type)
 		break;
 	case OUGIS1:
 		_currentActionSlot = 4;
-		if (isNotPlayer() || _isAI)
+		if (!isHudDriven() || _isAI)
 		{
 			extern GameMode s_GameMode;
 			if (s_GameMode != GameMode::Training)
@@ -4589,7 +4599,7 @@ void CharacterBase::attack(ABType type)
 				{
 					_isCanOugis1 = false;
 				}
-				if (isPlayer() && getGameLayer())
+				if (isHudDriven() && getGameLayer())
 					getGameLayer()->setCKRLose(false);
 			}
 		}
@@ -4602,7 +4612,7 @@ void CharacterBase::attack(ABType type)
 		break;
 	case OUGIS2:
 		_currentActionSlot = 5;
-		if (isNotPlayer() || _isAI)
+		if (!isHudDriven() || _isAI)
 		{
 			extern GameMode s_GameMode;
 			if (s_GameMode != GameMode::Training)
@@ -4621,7 +4631,7 @@ void CharacterBase::attack(ABType type)
 				{
 					_isCanOugis2 = false;
 				}
-				if (isPlayer() && getGameLayer())
+				if (isHudDriven() && getGameLayer())
 					getGameLayer()->setCKRLose(true);
 			}
 		}
@@ -4653,7 +4663,7 @@ void CharacterBase::nAttack()
 	{
 		if (!_isAllAttackLocked || _isOnlySkillLocked)
 		{
-			if (isPlayer())
+			if (isHudDriven())
 			{
 				getGameLayer()->setSkillFinish(false);
 			}
@@ -4678,7 +4688,7 @@ void CharacterBase::nAttack()
 			else
 			{
 				CCLOG("Warning: _nAttackAction is null for %s", getName().c_str());
-				if (isPlayer())
+				if (isHudDriven())
 				{
 					getGameLayer()->setSkillFinish(true);
 				}
@@ -4722,7 +4732,7 @@ void CharacterBase::sAttack(ABType type)
 			if (_isCanSkill1)
 			{
 				_state = State::SATTACK;
-				if (isPlayer())
+				if (isHudDriven())
 				{
 					getGameLayer()->setSkillFinish(false);
 				}
@@ -4734,7 +4744,7 @@ void CharacterBase::sAttack(ABType type)
 				else
 				{
 					CCLOG("Warning: _skill1Action is null for %s", getName().c_str());
-					if (isPlayer())
+					if (isHudDriven())
 					{
 						getGameLayer()->setSkillFinish(true);
 					}
@@ -4749,7 +4759,7 @@ void CharacterBase::sAttack(ABType type)
 			if (_isCanSkill2)
 			{
 				_state = State::SATTACK;
-				if (isPlayer())
+				if (isHudDriven())
 				{
 					getGameLayer()->setSkillFinish(false);
 				}
@@ -4761,7 +4771,7 @@ void CharacterBase::sAttack(ABType type)
 				else
 				{
 					CCLOG("Warning: _skill2Action is null for %s", getName().c_str());
-					if (isPlayer())
+					if (isHudDriven())
 					{
 						getGameLayer()->setSkillFinish(true);
 					}
@@ -4777,7 +4787,7 @@ void CharacterBase::sAttack(ABType type)
 			if (_isCanSkill3)
 			{
 				_state = State::SATTACK;
-				if (isPlayer())
+				if (isHudDriven())
 				{
 					getGameLayer()->setSkillFinish(false);
 				}
@@ -4789,7 +4799,7 @@ void CharacterBase::sAttack(ABType type)
 				else
 				{
 					CCLOG("Warning: _skill3Action is null for %s", getName().c_str());
-					if (isPlayer())
+					if (isHudDriven())
 					{
 						getGameLayer()->setSkillFinish(true);
 					}
@@ -4810,7 +4820,7 @@ void CharacterBase::oAttack(ABType type)
 {
 	if (_state == State::IDLE || _state == State::WALK || _state == State::NATTACK)
 	{
-		if (isPlayer())
+		if (isHudDriven())
 		{
 			getGameLayer()->setSkillFinish(false);
 		}
@@ -4846,7 +4856,7 @@ void CharacterBase::oAttack(ABType type)
 			else
 			{
 				CCLOG("Warning: _skill4Action is null for %s", getName().c_str());
-				if (isPlayer())
+				if (isHudDriven())
 				{
 					getGameLayer()->setSkillFinish(true);
 				}
@@ -4863,7 +4873,7 @@ void CharacterBase::oAttack(ABType type)
 			else
 			{
 				CCLOG("Warning: _skill5Action is null for %s", getName().c_str());
-				if (isPlayer())
+				if (isHudDriven())
 				{
 					getGameLayer()->setSkillFinish(true);
 				}
@@ -4900,7 +4910,7 @@ void CharacterBase::idle()
 
 		unschedule(schedule_selector(CharacterBase::stopMove));
 
-		bool _isPlayer = isPlayer();
+		bool _isPlayer = isHudDriven();
 
 		if (_isPlayer)
 		{
