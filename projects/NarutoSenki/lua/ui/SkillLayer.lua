@@ -77,10 +77,10 @@ end
 
 function SkillLayer:init()
     log('Initial SkillLayer')
-    nswos.overrideFrames() -- NSWOS rank cards (skill_bg1..6)
+    nswos.overrideFrames() -- rank cards (skill_bg1..6)
     nswos.playUiSfx('popup_open')
 
-    -- NSWOS chrome: drifting fog and the leaf back button (no title)
+    -- Chrome: drifting fog and the leaf back button (no title)
     nswos.addFogs(self, -3, -2)
 
     local back = ui.newMenu({nswos.imageItem('menu/back_btn', 0.12, handler(self, SkillLayer.onCancel))})

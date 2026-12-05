@@ -4102,7 +4102,7 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "Shexxxgh" ||
 			 monName == "UtaBubble" ||
 			 monName == "UtaTuji" ||
-			 // NSWOS 2.01 batch entities
+			 // 2.01 batch entities
 			 monName == "FakeMizuki" ||
 			 monName == "LightningFX" ||
 			 monName == "Lightning" ||

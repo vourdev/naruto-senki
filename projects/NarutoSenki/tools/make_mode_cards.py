@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 2D cel-shaded NSWOS mode cards for Training and Boss matching 1.png..6.png."""
+"""Generate 2D cel-shaded mode cards for Training and Boss matching 1.png..6.png."""
 
 from __future__ import annotations
 
@@ -72,7 +72,7 @@ def load_nswos_font() -> tuple[Image.Image, dict[int, Glyph], dict[tuple[int, in
 
 
 def render_nswos_label(text: str, target_h: int = 36) -> Image.Image:
-    """Render bold condensed Impact label with dark outline to match NSWOS 1..6.png."""
+    """Render bold condensed Impact label with dark outline to match the stock cards 1..6.png."""
     font_candidates = [
         Path("/System/Library/Fonts/Supplemental/Impact.ttf"),
         Path("/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf"),
@@ -111,7 +111,7 @@ def render_nswos_label(text: str, target_h: int = 36) -> Image.Image:
     assert bbox is not None
     trimmed = canvas.crop(bbox)
     scale = (target_h * 2) / trimmed.height
-    # Subtle horizontal condense (0.94x) matches NSWOS's Impact proportions on 1..6.png
+    # Subtle horizontal condense (0.94x) matches the Impact proportions on 1..6.png
     w = max(1, round(trimmed.width * scale * 0.92))
     out_lbl = trimmed.resize((w, target_h * 2), Image.Resampling.LANCZOS)
     # Apply subtle vertical white-to-silver inner highlight gradient matching Kartu Bos & 6.png
@@ -124,7 +124,7 @@ def render_nswos_label(text: str, target_h: int = 36) -> Image.Image:
 
 
 def _interior_mask(w: int = OUT_W, h: int = OUT_H) -> Image.Image:
-    """Return antialiased alpha mask covering the octagonal interior of NSWOS mode cards."""
+    """Return antialiased alpha mask covering the octagonal interior of the mode cards."""
     ss = 2
     sx = w / float(CARD_W)
     sy = h / float(CARD_H)
@@ -145,7 +145,7 @@ def _interior_mask(w: int = OUT_W, h: int = OUT_H) -> Image.Image:
 
 
 def _clean_plate_and_flare(accent_rgb: tuple[int, int, int], w: int = OUT_W, h: int = OUT_H) -> Image.Image:
-    """Create the NSWOS bottom dark nameplate and glowing horizon flare at HD resolution."""
+    """Create the bottom dark nameplate and glowing horizon flare at HD resolution."""
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     arr = np.zeros((h, w, 4), dtype=np.float32)
     sy = h / float(CARD_H)
@@ -166,7 +166,7 @@ def _clean_plate_and_flare(accent_rgb: tuple[int, int, int], w: int = OUT_W, h: 
     plate = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
     overlay.alpha_composite(plate)
 
-    # Signature horizontal light beam matching NSWOS 1..6.png & Kartu Bos
+    # Signature horizontal light beam matching cards 1..6.png & Kartu Bos
     farr = np.zeros((h, w, 4), dtype=np.float32)
     xs = np.arange(w, dtype=np.float32)[None, :]
     ys = np.arange(h, dtype=np.float32)[:, None]
@@ -273,7 +273,7 @@ def _compose_scene_card(
     flare_rgb: tuple[int, int, int],
     out_path: Path,
 ) -> None:
-    """Composite a full-bleed HD scene illustration cleanly into the NSWOS metallic card bevel & nameplate."""
+    """Composite a full-bleed HD scene illustration cleanly into the metallic card bevel & nameplate."""
     frame_base = Image.open(GM_DIR / "8.png").convert("RGBA").resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
     scene = Image.open(scene_path).convert("RGBA")
     # Center-crop scene to match OUT_W / OUT_H aspect and resize crisply

@@ -391,7 +391,6 @@ def main():
     # 2. Hero specifics
     audio_entries = []
 
-    # ---------------- DANZO ----------------
     log("--- Danzo ---")
     d_dir = RES / "Unit" / "Ninja" / "Danzo"
     process_spritesheet(
@@ -439,7 +438,6 @@ def main():
     audio_entries.extend([("DanzoAwakened", p) for p in da_audio])
     copy_and_normalize_ui("Danzo")
 
-    # ---------------- FU ----------------
     log("--- Fu ---")
     f_dir = RES / "Unit" / "Ninja" / "Fu"
     process_spritesheet(
@@ -464,7 +462,6 @@ def main():
     audio_entries.extend([("Fu", p) for p in f_audio])
     copy_and_normalize_ui("Fu")
 
-    # ---------------- TORUNE ----------------
     log("--- Torune ---")
     t_dir = RES / "Unit" / "Ninja" / "Torune"
     process_spritesheet(
@@ -489,7 +486,6 @@ def main():
     audio_entries.extend([("Torune", p) for p in t_audio])
     copy_and_normalize_ui("Torune")
 
-    # ---------------- JIROBO ----------------
     log("--- Jirobo ---")
     # Sprites & XML already present in Resources/Unit/Ninja/Jirobo
     copy_and_normalize_ui("Jirobo")
@@ -498,7 +494,6 @@ def main():
         for f in j_audio_dir.glob("*.ogg"):
             audio_entries.append(("Jirobo", f"Audio/Jirobo/{f.name}"))
 
-    # ---------------- KIDOMARU ----------------
     log("--- Kidomaru ---")
     k_dir = RES / "Unit" / "Ninja" / "Kidomaru"
     process_spritesheet(
@@ -522,7 +517,6 @@ def main():
     audio_entries.extend([("Kidomaru", p) for p in k_audio])
     copy_and_normalize_ui("Kidomaru")
 
-    # ---------------- SAKON & UKON ----------------
     log("--- Sakon&Ukon ---")
     s_dir = RES / "Unit" / "Ninja" / "Sakon&Ukon"
     process_spritesheet(
@@ -547,7 +541,6 @@ def main():
     audio_entries.extend([("Sakon&Ukon", p) for p in s_audio])
     copy_and_normalize_ui("Sakon&Ukon")
 
-    # ---------------- TAYUYA ----------------
     log("--- Tayuya ---")
     # Sprites & XML already present in Resources/Unit/Ninja/Tayuya
     copy_and_normalize_ui("Tayuya")
@@ -556,7 +549,6 @@ def main():
         for f in t_audio_dir.glob("*.ogg"):
             audio_entries.append(("Tayuya", f"Audio/Tayuya/{f.name}"))
 
-    # ---------------- ZETSU ----------------
     log("--- Zetsu ---")
     z_dir = RES / "Unit" / "Ninja" / "Zetsu"
     process_spritesheet(

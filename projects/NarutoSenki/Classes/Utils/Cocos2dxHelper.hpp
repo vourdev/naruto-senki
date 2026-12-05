@@ -179,7 +179,7 @@ static inline void registerCustomHeroUISprites()
 		{
 			addSingleSprite(format("UI/{}_skill{}.png", h, s), format("{}_skill{}.png", h, s));
 		}
-		// Legacy UI files are optional under pure NSWOS UI; register only when present on disk.
+		// Legacy UI files are optional under the current UI; register only when present on disk.
 		addSingleSpriteIfExists(format("Select/{}_select.png", h), format("{}_select.png", h));
 		if (hero.hasSelectMenu)
 		{
@@ -259,7 +259,7 @@ static inline void registerCustomHeroUISprites()
 		}
 	}
 	// stock heroes whose kit was replaced by a pack with another costume (V5: Kiba/Hinata War,
-	// Nagato Edo Tensei; V7: Pain Tendo): loose UI art made from their NSWOS portraits overrides the
+	// Nagato Edo Tensei; V7: Pain Tendo): loose UI art made from their new portraits overrides the
 	// atlas frames (Select.plist ships its own Pain_font.png plate: the loose V7 one wins)
 	for (const string h : {"Kiba", "Hinata", "Nagato", "Pain", "Neji", "Karin"})
 	{
@@ -289,7 +289,7 @@ static inline void registerCustomHeroUISprites()
 		addSingleSpriteIfExists(format("Gears/gear_{:02d}.png", g), format("gear_{:02d}.png", g));
 		addSingleSpriteIfExists(format("Gears/gearDetail_{:02d}.png", g), format("gearDetail_{:02d}.png", g));
 	}
-	// every small gear icon (result screen, Training inspector, HUD fallback) uses the NSWOS
+	// every small gear icon (result screen, Training inspector, HUD fallback) uses the new
 	// art instead of the 34 px Blacksoul icons from Gears.plist
 	for (int g = 0; g <= 14; ++g)
 	{

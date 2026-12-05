@@ -61,7 +61,7 @@ def official_ring() -> Image.Image:
 
 
 def glass_overlay() -> Image.Image | None:
-    """NSWOS glass dome (white gloss on the upper half, dark rim under the ring) as an RGBA layer.
+    """Glass dome (white gloss on the upper half, dark rim under the ring) as an RGBA layer.
 
     The empty official button is that layer composited over an 80% black disc, so the layer is
     recovered as alpha g = (A - 0.8) / 0.2 and colour = RGB * A / g, kept inside the ring.

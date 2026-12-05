@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Normalize and pack NSWOS 1.0.2 Ultimate Cut-In & skill aura assets for Blacksoul."""
+"""Normalize and pack the 1.0.2 Ultimate Cut-In & skill aura assets for Blacksoul."""
 
 from __future__ import annotations
 
@@ -89,7 +89,7 @@ def build_skill_aura(out_dir: Path) -> None:
 
 
 def build_hero_cutins(out_dir: Path) -> None:
-    """Normalize 32 official NSWOS HeroOugis CutIn portraits to HD 934x720 PNGs."""
+    """Normalize 32 official HeroOugis CutIn portraits to HD 934x720 PNGs."""
     src_dir = NSWOS_DIR / "Standalone_PNG" / "UI" / "HeroOugis"
     out_dir.mkdir(parents=True, exist_ok=True)
     count = 0

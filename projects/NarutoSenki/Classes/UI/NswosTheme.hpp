@@ -6,18 +6,18 @@
 #include "Utils/CCActionExtensions.hpp"
 #include <unordered_map>
 
-// NSWOS front-end theme (title, main menu, options, credits).
+// Front-end theme (title, main menu, options, credits).
 //
-// NSWOS lays its UI out on a 640x352 design; BlackSoul uses 570x320 (fixed height), so every
-// NSWOS coordinate is multiplied by K. Art lives in Resources/UI/NSWOS/<key>.png and is
+// The UI art is laid out on a 640x352 design; BlackSoul uses 570x320 (fixed height), so every
+// art coordinate is multiplied by K. Art lives in Resources/UI/NSWOS/<key>.png and is
 // produced by tools/build_nswos_ui.py, which also writes the stored/raw ratio of each asset
-// to UI/NswosAssets.h. Call sites only state the scale NSWOS uses (scale("menu/menu_bg", 0.40)).
+// to UI/NswosAssets.h. Call sites only state the art's reference scale (scale("menu/menu_bg", 0.40)).
 // Lua mirror: lua/ui/nswos.lua.
 namespace nswos
 {
 static constexpr float K = NswosAssets::K;
 
-// Colours & typography sampled from the NSWOS art.
+// Colours & typography sampled from the UI art.
 static const ccColor3B kChrome = {253, 253, 253};
 static const ccColor3B kGold = {192, 139, 86};
 static const ccColor3B kCrimson = {208, 80, 48};
@@ -59,7 +59,7 @@ static inline float textScale(const char *font, float heightUnits)
 	return heightUnits / lineHeight;
 }
 
-/** NSWOS design units -> BlackSoul design units. */
+/** Art design units -> BlackSoul design units. */
 static inline float u(float nswosUnits) { return nswosUnits * K; }
 
 static inline string path(const string &key) { return "UI/NSWOS/" + key + ".png"; }
@@ -73,10 +73,10 @@ static inline float ratio(const string &key)
 	return 1.0f;
 }
 
-/** Runtime scale that draws `key` at the size NSWOS draws its source art at `nswosScale`. */
+/** Runtime scale that draws `key` at the size the reference layout draws it at `nswosScale`. */
 static inline float scale(const string &key, float nswosScale) { return nswosScale * K / ratio(key); }
 
-/** NSWOS dialog panel (notif_bg art) stretched to `width` x `height` design units. */
+/** Dialog panel (notif_bg art) stretched to `width` x `height` design units. */
 static inline Sprite *panelSized(float width, float height)
 {
 	auto s = Sprite::create(path("options/panel").c_str());
@@ -108,7 +108,7 @@ static inline Sprite *cover(const string &key)
 	return s;
 }
 
-/** Black and white fog bands drifting across the screen (NSWOS main menu, 130 s each way). */
+/** Black and white fog bands drifting across the screen (main menu, 130 s each way). */
 static inline void addFogs(Node *parent, int zBlack, int zWhite)
 {
 	const float cx = winSize.width / 2, cy = winSize.height / 2;
@@ -128,7 +128,7 @@ static inline void addFogs(Node *parent, int zBlack, int zWhite)
 }
 
 /**
- * Menu item from NSWOS art. The sprites keep their own size and the item carries the scale,
+ * Menu item from the UI art. The sprites keep their own size and the item carries the scale,
  * so the touch area matches what is drawn. A pressed image equal to the normal one is dimmed.
  */
 static inline MenuItemSprite *imageItem(const string &key, const string &pressedKey, float nswosScale,
@@ -143,7 +143,7 @@ static inline MenuItemSprite *imageItem(const string &key, const string &pressed
 	return item;
 }
 
-/** NSWOS text button: smoke strip with a brush caption, `width` x `height` design units. */
+/** Text button: smoke strip with a brush caption, `width` x `height` design units. */
 static inline MenuItemSprite *textItem(const char *caption, float width, float height, Ref *target, SEL_MenuHandler selector)
 {
 	auto make = [&](bool pressed) {
@@ -166,7 +166,7 @@ static inline MenuItemSprite *textItem(const char *caption, float width, float h
 	return MenuItemSprite::create(make(false), make(true), nullptr, target, selector);
 }
 
-/** Gold leaf back button (NSWOS credits/select), top-left. */
+/** Gold leaf back button (credits/select), top-left. */
 static inline Menu *backButton(Ref *target, SEL_MenuHandler selector)
 {
 	auto item = imageItem("menu/back_btn", "menu/back_btn", 0.12f, target, selector);
@@ -174,7 +174,7 @@ static inline Menu *backButton(Ref *target, SEL_MenuHandler selector)
 	menu->setPosition(Vec2(u(24), winSize.height - u(18)));
 	return menu;
 }
-/** Centralized NSWOS UI sound feedback categories with per-cue 80ms cooldown & isVoice check. */
+/** UI sound cues; each has an 80 ms cooldown and respects isVoice. */
 enum class UiSfx
 {
 	Click,
@@ -223,7 +223,7 @@ static inline void playUiSfx(UiSfx cue)
 	SimpleAudioEngine::sharedEngine()->playEffect(uiSfxPath(cue));
 }
 
-/** Standardized NSWOS Button Variants across all C++ dialogs & scenes. */
+/** Button variants shared by all C++ dialogs and scenes. */
 enum class ButtonVariant
 {
 	Primary,
@@ -322,7 +322,7 @@ static inline MenuItemSprite *makeButton(const char *caption, ButtonVariant vari
 	return MenuItemSprite::create(norm, sel, dis, target, selector);
 }
 
-/** Shared NSWOS confirmation modal (used identically by PauseLayer and GameOver). */
+/** Shared confirmation modal (used identically by PauseLayer and GameOver). */
 static inline Layer *createConfirmDialog(const char *line1Text, const char *line2Text,
 										 Ref *target, SEL_MenuHandler onYes, SEL_MenuHandler onNo)
 {
@@ -367,7 +367,7 @@ static inline Layer *createConfirmDialog(const char *line1Text, const char *line
 }
 
 /**
- * Re-register BlackSoul frames (pause, confirm dialogs, gear shop, result) with their NSWOS art,
+ * Re-register BlackSoul frames (pause, confirm dialogs, gear shop, result) with the new art,
  * same names and sizes (tools/nswos_overrides.py). addSpriteFrame replaces an existing entry,
  * so call this after the BlackSoul atlases are loaded (it is cheap and idempotent).
  */

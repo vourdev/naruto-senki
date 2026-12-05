@@ -1,7 +1,7 @@
-"""Per-hero NSWOS select art (diamond button, team icon, full-body preview).
+"""Per-hero select art (diamond button, team icon, full-body preview).
 
-Heroes with NSWOS 1.0.2 art (tools/nswos_hero_map.json) use it directly. For the others the
-diamond/team icons are built from the hero's BlackSoul `_half` art inside the NSWOS frames:
+Heroes with ported 1.0.2 art (tools/nswos_hero_map.json) use it directly. For the others the
+diamond/team icons are built from the hero's BlackSoul `_half` art inside the UI frames:
 the face is located by matching the eyes/nose patch of the hero's HUD avatar (same artwork,
 standardised framing: eyes at y~34, face centre x~53.5) against the half portrait.
 Faces that cannot be matched reliably get a manual entry in FACE_OVERRIDES.
@@ -26,10 +26,10 @@ N1_SLICED = WORKSPACE / "raw_assets" / "nswos_1.0.2_extracted" / "Sliced_Sprites
 
 HERO_MAP: dict[str, str] = json.loads((TOOLS_DIR / "nswos_hero_map.json").read_text(encoding="utf-8"))
 
-# avatar point (eyes centre) and the place it lands on in the 176px NSWOS diamond
+# avatar point (eyes centre) and the place it lands on in the 176px diamond
 AVATAR_EYES = (53.5, 34.0)
 DIAMOND_EYES = (88.0, 84.0)
-DIAMOND_SCALE = 1.6  # diamond px per avatar px (matches the face size of NSWOS diamonds)
+DIAMOND_SCALE = 1.6  # diamond px per avatar px (matches the face size of the stock diamonds)
 TEAM_EYES = (66.5, 62.0)
 TEAM_SCALE = 1.25
 
@@ -128,7 +128,7 @@ def locate_face(hero: str, half: Image.Image) -> tuple[float, float, float, floa
 
 @lru_cache(maxsize=None)
 def _interior(kind: str) -> tuple[Image.Image, Image.Image]:
-    """(empty NSWOS frame, mask of the area a face is drawn in) for 'SelectButton'/'TeamSelect'."""
+    """(empty diamond frame, mask of the area a face is drawn in) for 'SelectButton'/'TeamSelect'."""
     none = Image.open(N1_UI / kind / "None.png").convert("RGBA")
     mask = Image.new("L", none.size, 0)
     for h in ("Naruto", "Sakura", "Kakashi", "Gaara", "Itachi", "Hinata", "Kaguya", "Hashirama", "Madara", "Deidara"):
@@ -170,7 +170,7 @@ def framed_face(kind: str, half: Image.Image, face: tuple[float, float, float, f
 
 @lru_cache(maxsize=1)
 def _diamond_glass_layers() -> tuple[Image.Image, Image.Image, "np.ndarray"]:
-    """(gloss, frame band, None alpha) measured from the official NSWOS SelectButton set.
+    """(gloss, frame band, None alpha) measured from the official SelectButton set.
 
     Official diamonds draw a white glass dome over the upper portrait and keep the thin frame
     bevel on top of the art. The dome is the 3rd-percentile brightness of all official
@@ -226,7 +226,7 @@ def nswos_art(hero: str, kind: str) -> Path | None:
                 p = base / cand
                 if p.exists():
                     return p
-    # user-made full-body art (same framing as NSWOS HeroHalf) for heroes NSWOS does not have
+    # user-made full-body art (same framing as HeroHalf) for heroes without ported art
     user = USER_HEROES / f"{hero}.png"
     if kind == "HeroHalf" and user.exists():
         return user
@@ -245,9 +245,9 @@ def roster() -> list[str]:
     return names
 
 
-# HUD head (NSWOS HeroHead canvas 748x206, aligned with the HUD panel art)
+# HUD head (HeroHead canvas 748x206, aligned with the HUD panel art)
 HEAD_CANVAS = (748, 206)
-HEAD_EYES = (118.0, 98.0)  # measured on NSWOS Naruto_head
+HEAD_EYES = (118.0, 98.0)  # measured on the stock Naruto_head
 HEAD_SCALE = 1.5           # canvas px per avatar px
 
 
@@ -291,7 +291,7 @@ def user_hero_face(hero: str) -> tuple[Image.Image, tuple[float, float, float, f
 def head_canvas(hero: str) -> Image.Image | None:
     if hero in FORM_BASE and nswos_art(hero, "HeroHead") is None and user_hero_face(hero) is None and bs_frame(f"{hero}_half", ("Select",)) is None:
         return head_canvas(FORM_BASE[hero])
-    """NSWOS HeroHead when the hero has one, else the face of the user/BlackSoul half portrait
+    """HeroHead art when the hero has one, else the face of the user/BlackSoul half portrait
     cut out into the same canvas region (fading out towards the HP bars)."""
     p = nswos_art(hero, "HeroHead")
     if p is not None:
@@ -459,7 +459,7 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
     bg_col = (49, 50, 50, 255)
     sz = 144
     target_eyes = (72.0, 62.0)  # 62/144 = 43.1% from top (middle of 40-45% spec)
-    # Official NSWOS badges (path 2) are the diamond's inner 96px blown up to 144px, so the face is
+    # Official badges (path 2) are the diamond's inner 96px blown up to 144px, so the face is
     # 1.5x diamond size with the eyes at ((88-40)*1.5, (84-44)*1.5). Calibrated custom heroes use the
     # same framing so their badge matches ImmortalSasuke/Madara instead of a small head-and-shoulders.
     off_eyes = ((DIAMOND_EYES[0] - 40) * sz / 96.0, (DIAMOND_EYES[1] - 44) * sz / 96.0)
@@ -497,7 +497,7 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
             out.paste(rs, (round(off_eyes[0] - ex * k), round(off_eyes[1] - ey * k)), rs)
             return out
 
-    # 2. Official NSWOS SelectButton (centered face at 88,84): extract inner diamond free of bevel
+    # 2. Official SelectButton (centered face at 88,84): extract inner diamond free of bevel
     sb_path = nswos_art(hero, "SelectButton")
     if sb_path is not None:
         sb = Image.open(sb_path).convert("RGBA")
@@ -555,7 +555,7 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
 
 
 def small_portrait(hero: str) -> Image.Image | None:
-    """Uniform 72x72 NSWOS square close-up portrait for GameOver scoreboard rows."""
+    """Uniform 72x72 square close-up portrait for GameOver scoreboard rows."""
     from PIL import ImageDraw
     import make_select_diamond as D
     base_hero = FORM_BASE.get(hero, hero)

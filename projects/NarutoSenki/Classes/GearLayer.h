@@ -28,7 +28,7 @@ public:
 	CCLabelBMFont *gearDescLabel = nullptr;
 	CCLabelBMFont *gearTagLabel = nullptr;
 
-	// NSWOS shop layout (art coordinates of UI/GearUI/gear_bg, 629 x 441)
+	// Shop layout (art coordinates of UI/GearUI/gear_bg, 629 x 441)
 	static constexpr float kShopScale = 0.544f;
 	static constexpr float kRowPitch = 112.0f;
 	static constexpr float kIconD = 40.0f;  // list icon diameter, design units

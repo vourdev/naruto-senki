@@ -1,5 +1,5 @@
 --
--- Online Battle: join a room by its 4-character code (manual IP inside ornate NSWOS frame when discovery fails).
+-- Online Battle: join a room by its 4-character code (manual IP inside an ornate frame when discovery fails).
 --
 JoinLayer = class('JoinLayer', function() return display.newLayer() end)
 
@@ -9,7 +9,7 @@ function JoinLayer:ctor()
     OnlineUi.chrome(self, 'JOIN ROOM', function() online_backToOnlineMenu() end)
     self._code = ''
 
-    -- Ornate crimson/gold NSWOS container card (spacious width for manual IP fallback row)
+    -- Ornate crimson/gold container card (spacious width for manual IP fallback row)
     local panel = OnlineUi.panel('record/info_box', u(368), u(206))
     panel:setPosition(display.cx, u(136))
     self:addChild(panel, 3)

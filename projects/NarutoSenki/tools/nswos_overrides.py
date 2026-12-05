@@ -1,12 +1,12 @@
-"""NSWOS art for BlackSoul UI frames that layouts address by name and size.
+"""UI art for BlackSoul UI frames that layouts address by name and size.
 
 Pause, options, confirm dialogs, gear shop, result screen and training popup place their
-sprites from the BlackSoul frame sizes, so the NSWOS art is fitted into a canvas of exactly the
+sprites from the BlackSoul frame sizes, so the new art is fitted into a canvas of exactly the
 original size:
   - atlas frames  -> Resources/UI/NSWOS/frames/<frame>.png, re-registered under the same frame
                      name at runtime (nswos::overrideFrames, list in Classes/UI/NswosFrames.h);
   - loose files   -> overwritten in place (same size, so code using them is unchanged).
-Captions without NSWOS art are rendered with the NSWOS brush BMFont (Fonts/nswos_1.fnt).
+Captions without art are rendered with the brush BMFont (Fonts/nswos_1.fnt).
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ NLP = WORKSPACE / "raw_assets" / "nswos_ninja_legends_extracted" / "Standalone_P
 OUT = RESOURCES / "UI" / "NSWOS" / "frames"
 
 
-# ---------- BMFont text ----------
+# BMFont text
 @lru_cache(maxsize=None)
 def _font():
     fnt = (RESOURCES / "Fonts" / "nswos_1.fnt").read_text(encoding="utf-8", errors="replace")
@@ -59,7 +59,7 @@ def text(caption: str) -> Image.Image:
     return img.crop(img.getbbox()) if img.getbbox() else img
 
 
-# ---------- fitting ----------
+# Fitting
 def contain(img: Image.Image, size, fill=0.92) -> Image.Image:
     w, h = size
     s = min(w * fill / img.width, h * fill / img.height)
@@ -128,7 +128,7 @@ def serif_text(caption_str: str) -> Image.Image:
 
 
 def pill_button(caption_str: str, size, pressed=False, fill=(28, 28, 36, 238), border=(200, 164, 93, 230)) -> Image.Image:
-    """Clean NSWOS bordered pill button with centered serif typography."""
+    """Clean bordered pill button with centered serif typography."""
     from PIL import ImageDraw
     w, h = size
     bg_col = (min(255, fill[0] + 24), min(255, fill[1] + 18), min(255, fill[2] + 16), fill[3]) if pressed else fill
@@ -164,7 +164,7 @@ def art(path: Path):
     return Image.open(path).convert("RGBA")
 
 
-# ---------- what is replaced ----------
+# What is replaced
 def _rank(letter):
     # the rank letters keep their aspect; cropped to the glyphs so they fill the frame height
     def make(size):
@@ -177,7 +177,7 @@ RANK_TINTS = {1: (70, 150, 70), 2: (175, 175, 180), 3: (214, 168, 60), 4: (200, 
 
 
 def record_card(rank):
-    """Record screen card: ChatGPT-generated dark NSWOS frame with subtle gold filigree and crimson smoke."""
+    """Record screen card: ChatGPT-generated dark frame with subtle gold filigree and crimson smoke."""
     def make(size):
         src = WORKSPACE / "raw_assets" / "branding" / "skill_record_bg.png"
         if src.exists():
@@ -219,7 +219,7 @@ def training_gear_slot(size):
 
 
 def training_gear_border_equipped(size):
-    """NSWOS antique gold frame with crisp corner brackets for equipped Training gears."""
+    """Antique gold frame with crisp corner brackets for equipped Training gears."""
     w, h = size
     out = Image.new("RGBA", size, (0, 0, 0, 0))
     from PIL import ImageDraw
@@ -235,7 +235,7 @@ def training_gear_border_equipped(size):
 
 
 def training_gear_border_selected(size):
-    """NSWOS crimson-and-gold targeting reticle frame for selected gear in Training."""
+    """Crimson-and-gold targeting reticle frame for selected gear in Training."""
     w, h = size
     out = Image.new("RGBA", size, (0, 0, 0, 0))
     from PIL import ImageDraw
@@ -275,7 +275,7 @@ FRAME_OVERRIDES = {
     "no_btn2": lambda s: contain(art(P1 / "UIPause" / "btn_no2.png"), s),
     "close_btn1": lambda s: contain(art(NLS / "Result" / "close_btn1.png").crop((0, 2, 61, 56)), s, fill=0.95),
     "close_btn2": lambda s: dim(contain(art(NLS / "Result" / "close_btn2.png").crop((0, 2, 61, 56)), s, fill=0.95)),
-    # gear shop (reuse redesigned NSWOS shop art)
+    # gear shop (reuse the redesigned shop art)
     "gears_bg": lambda s: cover(_shop_art_or("shop/bg.png", lambda: art(S1 / "GearUI" / "gear_bg.png")), s),
     "gearBuy_btn": lambda s: contain(_shop_art_or("shop/buy.png", lambda: art(S1 / "GearUI" / "gear_buy.png")), s, fill=1.0),
     "gearBuy_btn2": lambda s: dim(contain(_shop_art_or("shop/buy.png", lambda: art(S1 / "GearUI" / "gear_buy.png")), s, fill=1.0)),

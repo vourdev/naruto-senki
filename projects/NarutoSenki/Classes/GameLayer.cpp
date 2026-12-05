@@ -690,7 +690,7 @@ void GameLayer::addFlog(float dt)
 	}
 }
 
-// NSWOS maps 1..30 each have their own tower art (tools/import_nswos_towers.py);
+// Ported maps 1..30 each have their own tower art (tools/import_nswos_towers.py);
 // other maps fall back to the 5 legacy tower sets.
 int GameLayer::getTowerSheetId() const
 {

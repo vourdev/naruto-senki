@@ -20,7 +20,7 @@ GameOver::~GameOver()
 
 bool GameOver::init(RenderTexture *snapshoot)
 {
-	nswos::overrideFrames(); // NSWOS art for this screen's BlackSoul frames
+	nswos::overrideFrames(); // new art for this screen's BlackSoul frames
 	RETURN_FALSE_IF(!Layer::init());
 
 	SimpleAudioEngine::sharedEngine()->stopAllEffects();
@@ -70,7 +70,7 @@ void GameOver::listResult()
 
 	constexpr const char *kResultFont = "Fonts/nswos_serif.fnt";
 
-	// Top-left NSWOS spiral back button (no top header bar or close button)
+	// Top-left spiral back button (no top header bar or close button)
 	auto backItem = nswos::imageItem("menu/back_btn", "menu/back_btn", 0.12f, this, menu_selector(GameOver::onBackToMenu));
 	auto backMenu = Menu::create(backItem, nullptr);
 	backMenu->setPosition(Vec2(nswos::u(24), winSize.height - nswos::u(18)));

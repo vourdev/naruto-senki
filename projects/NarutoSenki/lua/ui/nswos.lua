@@ -1,10 +1,10 @@
 --
--- NSWOS front-end theme helpers (Lua mirror of Classes/UI/NswosTheme.hpp).
+-- Front-end theme helpers (Lua mirror of Classes/UI/NswosTheme.hpp).
 --
--- NSWOS lays its UI out on a 640x352 design; BlackSoul uses 570x320 (fixed height), so every
--- NSWOS coordinate goes through nswos.u(). Art lives in Resources/UI/NSWOS/<key>.png and is
+-- The reference UI is laid out on a 640x352 design; BlackSoul uses 570x320 (fixed height), so every
+-- source coordinate goes through nswos.u(). Art lives in Resources/UI/NSWOS/<key>.png and is
 -- built by tools/build_nswos_ui.py, which also generates lua/ui/NswosAssets.lua (the
--- stored/raw ratio of each asset). Call sites only state the scale NSWOS uses.
+-- stored/raw ratio of each asset). Call sites only state the source scale.
 --
 require 'ui.NswosAssets'
 
@@ -135,12 +135,12 @@ function nswos.textScale(font, heightUnits)
     return heightUnits / lineHeight
 end
 
---- NSWOS design units -> BlackSoul design units
+--- Source (640x352) design units -> BlackSoul design units
 function nswos.u(v) return v * nswos.K end
 
 function nswos.path(key) return 'UI/NSWOS/' .. key .. '.png' end
 
---- runtime scale that draws `key` at the size NSWOS draws its source art at `nswosScale`
+--- runtime scale that draws `key` at the size its source art has at `nswosScale`
 function nswos.scale(key, nswosScale)
     local ratio = NswosAssets.ratio[key]
     if not ratio then
@@ -164,7 +164,7 @@ function nswos.cover(key)
     return sprite
 end
 
---- black and white fog bands drifting across the screen (NSWOS main menu, 130 s each way)
+--- black and white fog bands drifting across the screen (main menu, 130 s each way)
 function nswos.addFogs(parent, zBlack, zWhite)
     local u = nswos.u
     local black = nswos.sprite('menu/black_fog', 1.0, display.cx - u(1667), display.cy - u(96))
@@ -191,7 +191,7 @@ function nswos.imageItem(key, nswosScale, listener, pressedKey)
     return item
 end
 
---- a leaf flying across the title screen (NSWOS GameScene.lua)
+--- a leaf flying across the title screen (ported from the reference GameScene.lua)
 function nswos.leaf(parent, key, nswosScale, x, y, delay, duration, distance)
     local leaf = nswos.sprite(key, nswosScale, x, y)
     parent:addChild(leaf)
@@ -206,7 +206,7 @@ function nswos.leaf(parent, key, nswosScale, x, y, delay, duration, distance)
     return leaf
 end
 
---- re-register BlackSoul frames with their NSWOS art (Lua mirror of nswos::overrideFrames)
+--- re-register BlackSoul frames with the new UI art (Lua mirror of nswos::overrideFrames)
 function nswos.overrideFrames()
     local cache = CCSpriteFrameCache:sharedSpriteFrameCache()
     for _, name in ipairs(NswosAssets.frames or {}) do
@@ -218,7 +218,7 @@ function nswos.overrideFrames()
     end
 end
 
---- NSWOS scene change: an ink brush sweeps over the new scene while it fades in
+--- Scene change: an ink brush sweeps over the new scene while it fades in
 function director.replaceSceneWithBrush(scene, time)
     if scene == nil or type(time) ~= 'number' or time <= 0 then return end
     local brush = nswos.sprite('menu/brush', 0.62, display.cx - nswos.u(1300),

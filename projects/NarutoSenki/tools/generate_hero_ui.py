@@ -87,9 +87,7 @@ def first_font(paths, size):
     return ImageFont.load_default()
 
 
-# ------------------------------------------------------------------------------------------
-# sprite sheet access
-# ------------------------------------------------------------------------------------------
+# Sprite sheet access
 
 def parse_rect(s):
     n = [int(float(v)) for v in re.findall(r"-?\d+(?:\.\d+)?", s)]
@@ -142,9 +140,7 @@ def peak_frame(lib, names):
     return best
 
 
-# ------------------------------------------------------------------------------------------
-# rendering
-# ------------------------------------------------------------------------------------------
+# Rendering
 
 def dominant_color(im):
     small = im.resize((24, 24), Image.Resampling.BILINEAR)
@@ -267,8 +263,6 @@ def render_font(kanji, latin, size=(152, 56)):
     bbox = img.getbbox()
     return img.crop((0, 0, W, H)) if not bbox else img
 
-
-# ------------------------------------------------------------------------------------------
 
 _STOCK_UI = None
 

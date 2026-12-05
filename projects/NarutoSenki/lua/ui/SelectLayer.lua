@@ -61,7 +61,7 @@ function SelectLayer:init()
     local selectNameList = {}
     local selectButtons = {}
 
-    -- NSWOS 8x3 grid matching basic.lua (left 4 + right 4 squads per page, preserving None slots)
+    -- 8x3 grid matching basic.lua (left 4 + right 4 squads per page, preserving None slots)
     local perPage = NswosSelect.COLS * NswosSelect.ROWS
     self.pageNum = math.max(1, math.ceil(#ns.CharactersLayout / perPage))
 
@@ -121,7 +121,7 @@ function SelectLayer:init()
         selectButtons[#selectButtons + 1] = select_btn
     end
 
-    -- NSWOS page arrows beside the grid, symmetric around display.cx
+    -- Page arrows beside the grid, symmetric around display.cx
     self.pageButtons = {}
     local arrowOffset = (gridRight - display.cx) + u(16)
     self:buildPageArrows(display.cx - arrowOffset, display.cx + arrowOffset, row0Y - pitch)
@@ -160,7 +160,7 @@ function SelectLayer:init()
     end
 
     -- DETAIL + UNDO stacked together in the right corner, low over the COM card, well above the
-    -- START brush so it stays clear; then the NSWOS START brush
+    -- START brush so it stays clear; then the START brush itself
     local skillMenu = ui.newMenu({NswosSelect.textButton('DETAIL', handler(self, SelectLayer.onSkillMenuButtonClick))})
     skillMenu:setPosition(width - u(38), u(152))
     self:addChild(skillMenu, 10)
@@ -177,7 +177,7 @@ function SelectLayer:init()
     self:addChild(startMenu, 10)
 
     if save.isBGM() then
-        -- same tracks as NSWOS SelectLayer: 1v1 -> select_onevsone, 4v4 -> select_clone, else select
+        -- same tracks as the reference select screen: 1v1 -> select_onevsone, 4v4 -> select_clone, else select
         local bgm = ns.music.SELECT_MUSIC
         if self.is1v1Mode and ns.music.SELECT_ONEVSONE_MUSIC then
             bgm = ns.music.SELECT_ONEVSONE_MUSIC
@@ -550,7 +550,7 @@ function SelectLayer:showMapSelect()
 
     nswos.playUiSfx('popup_open')
 
-    -- Reuse shared NSWOS stage select overlay (NswosStageSelect.lua)
+    -- Reuse the shared stage select overlay (NswosStageSelect.lua)
     self._mapSelectLayer = NswosStageSelect.create({
         parent = self,
         initialMapId = 1,
@@ -572,7 +572,7 @@ function SelectLayer:showMapSelect()
 end
 
 function backToStartMenu()
-    -- hardware back while the stage select is open closes it (NSWOS has no back button there)
+    -- hardware back while the stage select is open closes it (the overlay has no back button)
     local layer = _G.currentSelectLayer
     if layer and not tolua.isnull(layer) and layer._mapSelectLayer then
         audio.stopAllSounds()

@@ -1,5 +1,5 @@
 --
--- Shared NSWOS Stage Select modal (used by offline SelectLayer and Online RoomLayer).
+-- Shared stage select modal (used by offline SelectLayer and Online RoomLayer).
 -- Layout: big stage preview, title-case stage banner between two toad statues,
 -- 10 x 4 icon grid (maps 1..30 + RANDOM at slot 31 + none.png), "Select Stage" brush title,
 -- bamboo leaves on both sides. Tap an icon to preview; tap the highlighted icon again to confirm.
@@ -46,7 +46,7 @@ function NswosStageSelect.formatName(mapId)
     return (name:gsub(" Of ", " of "):gsub(" The ", " the "))
 end
 
---- Create and mount the NSWOS Stage Select overlay onto `opts.parent`.
+--- Create and mount the stage select overlay onto `opts.parent`.
 -- opts: {
 --   parent (CCNode), initialMapId (0..30, default 1),
 --   showBack (bool), zOrder (default 1000),
@@ -147,7 +147,7 @@ function NswosStageSelect.create(opts)
         selectedLabel:setString(NswosStageSelect.formatName(mapId))
     end
 
-    -- maps 1..30 fill rows 1..3, RANDOM (0) at slot 31, remaining slots are NSWOS none.png
+    -- maps 1..30 fill rows 1..3, RANDOM (0) at slot 31, remaining slots are none.png
     local order = {}
     for id = 1, 30 do order[#order + 1] = id end
     order[#order + 1] = 0
@@ -173,7 +173,7 @@ function NswosStageSelect.create(opts)
         layer:addChild(seal, 9)
         seal:runAction(CCSpawn:createWithTwoActions(CCFadeIn:create(0.15), CCEaseBackOut:create(CCScaleTo:create(0.25, base))))
         nswos.playUiSfx('confirm_seal')
-        -- NSWOS start jingle on stage confirm (before the loading screen)
+        -- Start jingle on stage confirm (before the loading screen)
         if save.isVoice() and ns.music.START_MUSIC then
             audio.stopMusic()
             audio.playSound(ns.music.START_MUSIC)

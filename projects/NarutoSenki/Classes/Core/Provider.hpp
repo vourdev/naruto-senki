@@ -289,7 +289,7 @@ public:
 		is("Mei")							ptr = new Mei();
 		is("Onoki")							ptr = new Onoki();
 		is("Ay")							ptr = new Ay();
-		// NSWOS pack
+		// Ported pack
 		is("Utakata")						ptr = new Utakata();
 		is("Ashura")						ptr = new Ashura();
 		is("Mifune")						ptr = new Mifune();

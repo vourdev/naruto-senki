@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Import the NSWOS 1.0.2 per-map tower sprites (Maps/Tower/Tower1..30) as Unit/Tower/Tower<N>.
+"""Import the ported 1.0.2 per-map tower sprites (Maps/Tower/Tower1..30) as Unit/Tower/Tower<N>.
 
-The battle maps 1..30 come from NSWOS (tools/import_nswos_maps.py); each NSWOS map has its own
+The battle maps 1..30 are ported too (tools/import_nswos_maps.py); each map has its own
 tower art with the same number. Only the frames the engine uses are kept ('tower', 'htower'),
 renamed to BlackSoul's key format (no '.png'), so Unit/Tower/TowerData.xml keeps working.
 GameLayer::initTower loads Unit/Tower/Tower<mapId>.plist when it exists.

@@ -7,7 +7,7 @@
  * from the current form's XML across the 3-form chain:
  *   NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
  *
- * FinalNaruto skill03 (cBuff 17, NSWOS design): Naruto turns into the floating Truth-Seeking
+ * FinalNaruto skill03 (cBuff 17, ported design): Naruto turns into the floating Truth-Seeking
  * Ball for attackRangeY seconds. Idle / Walk / basic attack become skill10 / skill11 / skill12
  * (skillSPC1-3). The basic attack launches the ball (Mon FinalNarutoGudodamaYa, Gudodama
  * behaviour) at the nearest enemy and ends the stance; when the time runs out the ball is

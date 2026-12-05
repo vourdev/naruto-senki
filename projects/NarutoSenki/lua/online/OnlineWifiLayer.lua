@@ -29,7 +29,7 @@ function OnlineWifiLayer:ctor(message)
     end)
     nameField.setText(online.playerName())
 
-    -- Side-by-side tall NSWOS illustrated cards
+    -- Side-by-side tall illustrated cards
     local cardScale = 0.315
     local cardPad = u(42)
     local halfOffset = (328 * nswos.scale('online/card_create', cardScale) + cardPad) * 0.5

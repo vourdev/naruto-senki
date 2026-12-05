@@ -4,7 +4,7 @@
 #include <string>
 
 /**
- * NSWOS-style Has Slain / Tower Destroy notification banner:
+ * Has Slain / Tower Destroy notification banner:
  * soft-feathered dark backdrop, circular metallic hero badges clipped via rp_mask,
  * "Defeated" / "has destroyed the tower." graphics, and animated crimson slash on victim.
  */
@@ -21,7 +21,7 @@ public:
 
 	struct StyleConfig
 	{
-		float portraitSize = 44.0f;     // 138px NSWOS ring scaled cleanly for 320pt HUD
+		float portraitSize = 44.0f;     // 138px ring scaled cleanly for 320pt HUD
 		float itemGap = 6.0f;
 		float bgScaleX = 0.56f;         // 317px -> ~178pt wide behind hero vs hero banner
 		float bgScaleY = 0.52f;         // 84px -> ~44pt tall

@@ -839,7 +839,7 @@ TEST(remote_controller_orders_inputs_and_drops_stale)
 	CHECK_EQ(rc.lastTick(), 10u);
 }
 
-// --- Stage 3: sync fixes (split snapshots, surrender, MatchEnd, teams, presses) ---------
+// Stage 3: sync fixes (split snapshots, surrender, MatchEnd, teams, presses)
 
 static BattleSnapshot worstCaseSnapshot(size_t flogCount, size_t unitCount)
 {

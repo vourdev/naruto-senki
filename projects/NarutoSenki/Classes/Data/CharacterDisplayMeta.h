@@ -146,7 +146,7 @@ public:
 			{"Sakon&Ukon", "SAKON & UKON"},
 			{"Tayuya", "TAYUYA"},
 			{"Zetsu", "ZETSU"},
-			// Page 4: NSWOS 2.01 & Extra
+			// Page 4: 2.01 & Extra
 			{"Muu", "MUU"},
 			{"Hayate", "GEKKO HAYATE"},
 			{"Iruka", "UMINO IRUKA"},

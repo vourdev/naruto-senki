@@ -374,7 +374,7 @@ void ActionButton::setGearType(GearType type)
 	Sprite *icon = nullptr;
 	if (_abType == GearBtn)
 	{
-		// HUD gear slot: NSWOS small gear art, drawn at full opacity inside the (invisible) button
+		// HUD gear slot: small gear UI art, drawn at full opacity inside the (invisible) button
 		icon = Sprite::create(format("UI/NSWOS/hud/smallgear_{:02d}.png", (int)type).c_str());
 		if (icon)
 		{
@@ -431,7 +431,7 @@ void ActionButton::syncActiveGearBadge(GearType type)
 	const CCSize btnSz = getContentSize();
 	badge->setPosition(Vec2(btnSz.width * 0.5f, btnSz.height * 0.5f));
 
-	// Match the NSWOS dark circular center behind the double black ring on item2..4
+	// Match the reference art's dark circular center behind the double black ring on item2..4
 	const float radius = MIN(btnSz.width, btnSz.height) * 0.36f;
 	auto bg = CCDrawNode::create();
 	bg->drawDot(Vec2(0.0f, 0.0f), radius, ccc4f(0.16f, 0.17f, 0.20f, 1.0f));

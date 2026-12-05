@@ -123,7 +123,7 @@ Node *HasSlainTemplate::createCircularPortrait(const std::string &unitId, const 
 	inner->setPosition(Vec2(targetSize * 0.5f, targetSize * 0.5f));
 	inner->setScale(innerScale);
 
-	// Solid charcoal circle matches NSWOS _rp.png interior so no portrait corner can look transparent
+	// Solid charcoal circle matches the _rp.png interior so no portrait corner can look transparent
 	auto darkBacking = Sprite::createWithSpriteFrame(maskFrame);
 	darkBacking->setColor(ccc3(49, 50, 50));
 	darkBacking->setPosition(Vec2(kRingCanvas * 0.5f, kRingCanvas * 0.5f));

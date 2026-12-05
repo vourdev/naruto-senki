@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate aligned NSWOS SelectButton diamond portraits (176x176) using Naruto SoT framing.
+"""Generate aligned SelectButton diamond portraits (176x176) using Naruto SoT framing.
 
 Reads calibrated [eye_x, eye_y, face_scale] entries from tools/select_diamond_faces.json,
-crops/scales the hero source portrait (SelectButton -> NSWOS HeroHalf / branding -> Select *_half)
+crops/scales the hero source portrait (SelectButton -> HeroHalf / branding -> Select *_half)
 and composites inside the official None.png diamond frame & interior mask.
 
 Usage:

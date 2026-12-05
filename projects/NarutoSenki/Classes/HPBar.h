@@ -1,7 +1,7 @@
 #pragma once
 #include "CharacterBase.h"
 
-// NSWOS HP bar art (Resources/UI/NSWOS/hpbar, tools/build_nswos_hpbar.py) is drawn at this scale
+// HP bar art (Resources/UI/NSWOS/hpbar, tools/build_nswos_hpbar.py) is drawn at this scale
 constexpr float kHpBarArtScale = 0.2f;
 
 class HPBar : public Sprite
@@ -16,7 +16,7 @@ public:
 	void setBottomFrame(SpriteFrame *frame);
 	// on-screen width of the plate (centre the bar over a unit with it)
 	float getDisplayWidth() const;
-	// registers the NSWOS art under the BlackSoul hpBar / flogBar frame names (idempotent)
+	// registers the new art under the BlackSoul hpBar / flogBar frame names (idempotent)
 	static void registerNswosFrames();
 
 	PROP(CharacterBase *, _delegate, Delegate);

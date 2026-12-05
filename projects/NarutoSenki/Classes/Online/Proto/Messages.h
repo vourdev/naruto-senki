@@ -155,7 +155,7 @@ struct HostSetMode
 	uint8_t mapId = 1;
 };
 
-// Stage 2: Character Select & Match Launch ---------------------------------
+// Stage 2: character select and match launch
 
 struct SelectSlot
 {
@@ -218,7 +218,7 @@ struct BeginMatch
 	uint32_t serverTick = 0;
 };
 
-// Stage 2: Battle Input / Snapshot / Reliable Events -----------------------
+// Stage 2: battle input, snapshots and reliable events
 
 enum InputButtonBits : uint16_t
 {

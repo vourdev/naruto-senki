@@ -31,7 +31,7 @@ struct MenuEntry
 	const char *sound;
 };
 
-// Order and captions follow NSWOS MainMenu.lua.
+// Order and captions follow the reference MainMenu.lua.
 const MenuEntry kEntries[] = {
 	{"menu/menu01", "Enjoy free battles.", CONFIRM_SOUND},
 	{"menu/menu05", "Battle with friends nearby.", SELECT_SOUND}, // Online Battle (lua/online)
@@ -215,9 +215,7 @@ void StartMenu::onMenuItem(Ref *sender)
 	}
 }
 
-/*----------------------
-Options panel (NSWOS has none: built from its pause-menu art)
-----------------------*/
+// Options panel: the reference UI has none, so it is built from the pause-menu art
 
 void StartMenu::openOptions()
 {
@@ -243,9 +241,7 @@ void StartMenu::closeOptions()
 	_optionsLayer = nullptr;
 }
 
-/*----------------------
-Navigation
-----------------------*/
+// Navigation
 
 void StartMenu::onTrainingCallBack()
 {
