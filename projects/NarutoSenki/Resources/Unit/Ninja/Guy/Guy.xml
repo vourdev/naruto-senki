@@ -670,4 +670,47 @@
 			<e type="setCommand">setDead</e>
 		</frame>
 	</action>
+	<action name="skill14">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">450</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">40</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/GuyV2/Sekizo.ogg</e>
+			<f>MGRed_Skill04_001</f>
+			<e type="setDelay">8</e>
+			<f>MGRed_Skill04_002</f>
+			<f>MGRed_Skill04_003</f>
+			<f>MGRed_Skill04_004</f>
+			<f>MGRed_Skill04_005</f>
+			<f>MGRed_Skill04_006</f>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>MGRed_Skill04_007</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>MGRed_Skill04_008</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>MGRed_Skill04_009</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>MGRed_Skill04_010</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>MGRed_Skill04_011</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>MGRed_Skill04_012</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MGRed_Skill04_013</f>
+			<f>MGRed_Skill04_014</f>
+			<f>MGRed_Skill04_015</f>
+			<f>MGRed_Skill04_016</f>
+			<f>MGRed_Skill04_017</f>
+			<f>MGRed_Skill04_018</f>
+			<f>MGRed_Skill04_019</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
 </unit>
