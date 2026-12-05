@@ -43,7 +43,7 @@ namespace
 
 	// Layout of the picker inside the 454 x 282 dialog (design units)
 	constexpr float kPreviewL = 14.0f, kPreviewW = 166.0f;
-	constexpr float kGridL = 206.0f, kGridR = 428.0f;
+	constexpr float kGridL = 216.0f, kGridR = 412.0f; // centred in the right pane (divider x 178, border x 450)
 	// 3 rows spread evenly between the header rule (y 249 of the 282 dialog) and the page row (y 20):
 	// first diamond top clears the rule, last name label clears the "< n / m >" row
 	constexpr float kGridTop = 208.0f, kGridStepY = 67.0f;
