@@ -16,6 +16,11 @@
  * OugaYatsumeOugaDm2) declares the faded band in its Idle data,
  *   <p type="backdropInset">left,right,top,bottom</p>   (px of the reference frame's rect)
  * and only the opaque core inside it is scaled to cover the view.
+ *
+ * Towers share the units' depth (-y), so they would sit in front of the backdrop. While any
+ * backdrop is on screen the towers drop to kMapOrder + 1 (above the map, below the backdrop at
+ * kMapOrder + 2); heroes, minions and effects stay in front. The last backdrop to leave puts
+ * the towers back at -y.
  */
 class ScreenBackdrop : public CustomSpawnMonster
 {
@@ -28,11 +33,40 @@ public:
 		pickReference();
 		follow(0);
 		attack(NAttack); // setDetonation at the end removes it
-		getGameLayer()->addChild(this, kMapOrder + 1);
+		getGameLayer()->addChild(this, kMapOrder + 2);
+		if (s_active++ == 0)
+			setTowersBehind(true);
+		_counted = true;
 		schedule(schedule_selector(ScreenBackdrop::follow), 0.0f);
 	}
 
+	void onExit() override
+	{
+		if (_counted)
+		{
+			_counted = false;
+			if (--s_active == 0)
+				setTowersBehind(false);
+		}
+		CustomSpawnMonster::onExit();
+	}
+
 private:
+	static void setTowersBehind(bool behind)
+	{
+		auto layer = getGameLayer();
+		if (!layer)
+			return;
+		for (auto tower : layer->_TowerArray)
+		{
+			if (tower && tower->getParent() == layer)
+				layer->reorderChild(tower, behind ? kMapOrder + 1 : (int)-tower->getPositionY());
+		}
+	}
+
+	static inline int s_active = 0;
+	bool _counted = false;
+
 	// drawn-rect centre of a frame relative to the sprite's anchor point (0.5, 0), unscaled
 	static Vec2 drawnCentre(SpriteFrame *f)
 	{
