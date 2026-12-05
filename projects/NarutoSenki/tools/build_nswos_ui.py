@@ -587,6 +587,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Kawaki": 0.50,
         "Hanzo": 0.52,
         "KawakiAdult": 0.50,
+        "SasukeRinnegan": 0.50,
         "Jura": 0.62,
         "Tsubaki": 0.71,
         "Urashiki": 0.65,

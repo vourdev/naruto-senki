@@ -379,6 +379,16 @@ def _slain_circle_mask(sz: int = 144) -> Image.Image:
     return mask.resize((sz, sz), Image.Resampling.LANCZOS)
 
 
+# Per-hero (zoom multiplier, dx, dy) on top of the official slain framing, for art whose
+# calibrated face size/position differs from the ImmortalSasuke/Madara badges.
+SLAIN_TUNE = {
+    "Tayuya": (0.9, -40, 40), "Kushimaru": (0.9, -25, 20), "Suigetsu": (1.0, -24, 12),
+    "Sarada": (0.7, 0, 0), "Inojin": (0.65, 0, 0), "Darui": (0.75, 0, 10), "Ibiki": (0.75, 0, 6),
+    "Ao": (0.8, 0, 0), "Hashirama": (0.85, 0, 0), "KinkakuGinkaku": (0.85, -25, 0),
+    "Zetsu": (1.0, -10, -10), "Chojuro": (0.75, -15, 0), "SasukeRinnegan": (0.85, 0, 0),
+}
+
+
 def slain_portrait(hero: str) -> Image.Image | None:
     """Centered 144x144 circular-masked HasSlain badge portrait (eyes ~42-44% from top)."""
     im = _slain_portrait_raw(hero)
@@ -398,6 +408,13 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
     bg_col = (49, 50, 50, 255)
     sz = 144
     target_eyes = (72.0, 62.0)  # 62/144 = 43.1% from top (middle of 40-45% spec)
+    # Official NSWOS badges (path 2) are the diamond's inner 96px blown up to 144px, so the face is
+    # 1.5x diamond size with the eyes at ((88-40)*1.5, (84-44)*1.5). Calibrated custom heroes use the
+    # same framing so their badge matches ImmortalSasuke/Madara instead of a small head-and-shoulders.
+    off_eyes = ((DIAMOND_EYES[0] - 40) * sz / 96.0, (DIAMOND_EYES[1] - 44) * sz / 96.0)
+    tmul, tdx, tdy = SLAIN_TUNE.get(hero, (1.0, 0, 0))
+    off_eyes = (off_eyes[0] + tdx, off_eyes[1] + tdy)
+    off_k = sz / 96.0 * tmul
 
     # Form/Edo-specific overrides matching exact in-battle appearance
     special_specs = {
@@ -420,11 +437,11 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
         src = D.diamond_source(hero)
         if src is not None:
             ex, ey, s = d_faces[hero]
-            k = (sz / 176.0) * (DIAMOND_SCALE / s)
+            k = off_k * (DIAMOND_SCALE / s)
             rw, rh = max(1, round(src.width * k)), max(1, round(src.height * k))
             rs = src.resize((rw, rh), Image.Resampling.LANCZOS)
             out = Image.new("RGBA", (sz, sz), bg_col)
-            out.paste(rs, (round(target_eyes[0] - ex * k), round(target_eyes[1] - ey * k)), rs)
+            out.paste(rs, (round(off_eyes[0] - ex * k), round(off_eyes[1] - ey * k)), rs)
             return out
 
     # 2. Official NSWOS SelectButton (centered face at 88,84): extract inner diamond free of bevel
@@ -447,11 +464,11 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
     ures = user_hero_face(hero)
     if ures is not None:
         half, (ex, ey, s, _) = ures
-        k = (sz / 176.0) * (DIAMOND_SCALE / s)
+        k = off_k * (DIAMOND_SCALE / s)
         rw, rh = max(1, round(half.width * k)), max(1, round(half.height * k))
         rs = half.resize((rw, rh), Image.Resampling.LANCZOS)
         out = Image.new("RGBA", (sz, sz), bg_col)
-        out.paste(rs, (round(target_eyes[0] - ex * k), round(target_eyes[1] - ey * k)), rs)
+        out.paste(rs, (round(off_eyes[0] - ex * k), round(off_eyes[1] - ey * k)), rs)
         return out
 
     # 4. Sprite head crop (Pain paths / summons) or summon owner
