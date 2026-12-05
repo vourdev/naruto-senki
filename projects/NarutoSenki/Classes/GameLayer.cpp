@@ -2457,6 +2457,7 @@ bool GameLayer::checkHasAnyMovement()
 namespace
 {
 constexpr int kOnlineWaitingBannerTag = 9481;
+constexpr int kOnlineWeakSignalTag = 9482;
 constexpr int kOnlineHostLostBannerTag = 9482;
 // complete snapshots a joiner keeps a locally spawned clone/summon the host never reported
 constexpr uint8_t kOnlineUnboundGraceSnaps = 20;
@@ -3916,6 +3917,25 @@ void GameLayer::updateOnlineBattle(float dt)
 		}
 	}
 
+	// Joiner: say so while the host has been silent for a moment (the match timeout is 15 s)
+	if (!svc->isHost() && _hudLayer)
+	{
+		auto *weak = static_cast<CCLabelBMFont *>(_hudLayer->getChildByTag(kOnlineWeakSignalTag));
+		const bool silent = svc->hostSilenceSec() > 1.2;
+		if (silent && !weak)
+		{
+			weak = CCLabelBMFont::create("Weak signal - reconnecting...", nswos::kFont);
+			weak->setScale(0.42f * nswos::K);
+			weak->setColor(ccc3(250, 196, 90));
+			weak->setPosition(Vec2(winSize.width / 2, winSize.height - 58));
+			weak->setTag(kOnlineWeakSignalTag);
+			weak->runAction(RepeatForever::create(newSequence(FadeTo::create(0.5f, 110), FadeTo::create(0.5f, 255))));
+			_hudLayer->addChild(weak, 5000);
+		}
+		else if (!silent && weak)
+			weak->removeFromParent();
+	}
+
 	// Load barrier before opening countdown
 	if (!_onlineBeginTriggered)
 	{
@@ -4002,7 +4022,11 @@ void GameLayer::updateOnlineBattle(float dt)
 		// 4. Broadcast the authoritative BattleSnapshot at 30 Hz (+ queued damage popups)
 		if (_onlineLastSnapshotSentSec < 0.0 || (now - _onlineLastSnapshotSentSec) >= (1.0 / 30.0))
 		{
-			_onlineLastSnapshotSentSec = now;
+			// advance by the period (not to `now`) so frame-time jitter does not drop the rate to ~22 Hz;
+			// resync after a long hitch instead of bursting the backlog
+			_onlineLastSnapshotSentSec = (_onlineLastSnapshotSentSec < 0.0 || now - _onlineLastSnapshotSentSec > 0.1)
+											 ? now
+											 : _onlineLastSnapshotSentSec + 1.0 / 30.0;
 			broadcastOnlineSnapshot();
 		}
 		return;

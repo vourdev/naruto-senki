@@ -66,9 +66,13 @@ void ReliableChannel::buildOutgoing(double now, std::vector<std::vector<uint8_t>
 			const int32_t dist = seqDiff(p.seq, oldest);
 			if (dist < 0 || dist >= int32_t(kWindow))
 				break;
-			if (p.lastSent >= 0 && now - p.lastSent < kResendDelay)
+			// back off while the air is busy instead of bursting resends into it
+			const double delay = kResendDelay * std::min(4, 1 + p.sends / 8);
+			if (p.lastSent >= 0 && now - p.lastSent < delay)
 				continue;
-			if (p.sends >= kMaxSends)
+			if (p.firstSent < 0)
+				p.firstSent = now;
+			else if (now - p.firstSent > kGiveUpSec)
 			{
 				_failed = true;
 				return;

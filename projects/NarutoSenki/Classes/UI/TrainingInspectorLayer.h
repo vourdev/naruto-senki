@@ -45,6 +45,9 @@ private:
 	void openComPicker();
 	void closeComPicker();
 	void populateComPickerPage();
+	void onComPickerConfirm(Ref *sender);
+	void focusComPickerHero(const std::string &hero, bool animated);
+	void applyComPickerHero(const std::string &hero);
 	void updateComStatusLabel();
 
 	// Gear actions (single tap = buy, double tap on an equipped gear = unequip + refund)
@@ -94,11 +97,19 @@ private:
 	Menu *_actionMenu = nullptr;
 
 	// Switch COM hero picker overlay
-	static constexpr int kPickerPerPage = 24;
+	// 4 x 3 diamonds per page next to a full-body preview of the focused hero
+	static constexpr int kPickerCols = 4;
+	static constexpr int kPickerRows = 3;
+	static constexpr int kPickerPerPage = kPickerCols * kPickerRows;
 	Node *_comPickerOverlay = nullptr;
 	Node *_pickerGridNode = nullptr;
+	Node *_pickerPreviewNode = nullptr;
+	Sprite *_pickerCursor = nullptr;
 	CCLabelBMFont *_pickerPageLabel = nullptr;
 	CCLabelBMFont *_pickerActiveComLabel = nullptr;
+	CCLabelBMFont *_pickerNameLabel = nullptr;
+	CCLabelBMFont *_pickerStateLabel = nullptr;
+	std::string _pickerFocus;
 	int _pickerPage = 0;
 	int _pickerPageCount = 1;
 	Rect _pickerRects[kPickerPerPage];

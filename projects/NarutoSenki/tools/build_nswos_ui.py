@@ -582,7 +582,12 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Sarada": 0.93,
         "Haku": 0.50,
         "NarutoHokage": 0.62,
-        "UzumakiAshina": 0.55,
+        "UzumakiAshina": 0.50,
+        "ObitoZetsu": 0.56,
+        "Kawaki": 0.50,
+        "Hanzo": 0.52,
+        "KawakiAdult": 0.50,
+        "SasukeRinnegan": 0.50,
         "Jura": 0.62,
         "Tsubaki": 0.71,
         "Urashiki": 0.65,
@@ -598,9 +603,16 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "PainChikusudo": {"off_x": -52},
         "PainNingendo": {"off_x": 10},
         "Sakon&Ukon": {"off_x": -70},
-        "Darui": {"target_h": 670, "off_x": 35},
+        "Darui": {"target_h": 670, "off_x": 35, "top": 70, "fade_bottom": 90},
+        "Haku": {"off_x": -150},
+        "KawakiAdult": {"off_x": -35},
         "Sarada": {"off_x": -22},
         "Urashiki": {"off_x": 75, "fade_right": (515, 625)},
+    }
+    # Official NSWOS HeroHalf art zoomed about its bbox (scale, top y on the 1226x886 canvas): the figure is
+    # small next to the Madara SoT once the detail card crops the canvas to x 163..1063.
+    HALF_ZOOM = {
+        "Fuu": (1.22, 70),
     }
     ratios = {}
     with tempfile.TemporaryDirectory() as tmp:
@@ -612,7 +624,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                 dim = D.build_diamond(hero)
                 if dim is not None:
                     src = Path(tmp) / f"{hero}_sel.png"
-                    dim.save(src)
+                    H.diamond_glass(dim).save(src)
                 else:
                     print(f"[NSWOS_UI] {hero}: diamond source missing, keeping existing")
                     continue
@@ -625,7 +637,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                 if user_res is not None:
                     uhalf, uface = user_res
                     src = Path(tmp) / f"{hero}_sel.png"
-                    H.framed_face("SelectButton", uhalf, uface).save(src)
+                    H.diamond_glass(H.framed_face("SelectButton", uhalf, uface)).save(src)
                 else:
                     half = H.bs_frame(f"{hero}_half", ("Select",))
                     face = H.locate_face(hero, half) if half is not None else None
@@ -633,7 +645,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                         print(f"[NSWOS_UI] {hero}: no half/avatar, diamond skipped")
                         continue
                     src = Path(tmp) / f"{hero}_sel.png"
-                    H.framed_face("SelectButton", half, face).save(src)
+                    H.diamond_glass(H.framed_face("SelectButton", half, face)).save(src)
             raw_w = Image.open(src).width
             ratios[f"hero/sel/{hero}"] = store(f"hero/sel/{hero}", src, HERO_SEL_SCALE, DENSITY) * (raw_w / 176)
         # NSWOS full-body preview (HeroHalf), HUD heads & uniform 72x72 result small portraits for all battle units
@@ -657,6 +669,17 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                     canvas.alpha_composite(rs, (px, py))
                     half_src = Path(tmp) / f"{unit}_minatohalf.png"
                     canvas.save(half_src)
+            elif half_src is not None and unit in HALF_ZOOM:
+                zs, top = HALF_ZOOM[unit]
+                im = Image.open(half_src).convert("RGBA")
+                im = im.crop(im.getbbox())
+                im = im.resize((round(im.width * zs), round(im.height * zs)), Image.Resampling.LANCZOS)
+                canvas = Image.new("RGBA", (1226, 886), (0, 0, 0, 0))
+                canvas.alpha_composite(im.crop((0, 0, im.width, min(im.height, 886 - top))), (613 - im.width // 2, top)) \
+                    if 613 - im.width // 2 >= 0 else canvas.alpha_composite(
+                        im.crop((im.width // 2 - 613, 0, im.width // 2 + 613, min(im.height, 886 - top))), (0, top))
+                half_src = Path(tmp) / f"{unit}_zoomhalf.png"
+                canvas.save(half_src)
             elif half_src is not None and half_src.parent == H.USER_HEROES:
                 # user art: trim and place cleanly inside the NSWOS 1226x886 canvas
                 im = Image.open(half_src).convert("RGBA")
@@ -681,9 +704,16 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                     r, g, b, a = im.split()
                     from PIL import ImageChops
                     im = Image.merge("RGBA", (r, g, b, ImageChops.multiply(a, mask)))
+                if "fade_bottom" in layout:
+                    # waist-up busts lifted to the SoT head line: soften the flat bottom edge
+                    fb = layout["fade_bottom"]
+                    col = bytes(255 if y < nh_px - fb else round(255 * (nh_px - y) / fb) for y in range(nh_px))
+                    mask = Image.frombytes("L", (1, nh_px), col).resize((nw, nh_px), Image.Resampling.NEAREST)
+                    from PIL import ImageChops
+                    im.putalpha(ImageChops.multiply(im.getchannel("A"), mask))
                 canvas = Image.new("RGBA", (1226, 886), (0, 0, 0, 0))
                 px = max(0, min(1226 - nw, 630 - nw // 2 + layout.get("off_x", 0)))
-                canvas.alpha_composite(im, (px, 886 - nh_px))
+                canvas.alpha_composite(im, (px, layout.get("top", 886 - nh_px)))
                 half_src = Path(tmp) / f"{unit}_userhalf.png"
                 canvas.save(half_src)
             if half_src is not None:

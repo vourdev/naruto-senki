@@ -14,6 +14,7 @@ public class NarutoSenki extends Cocos2dxActivity{
 	// Online Battle: Android drops broadcast/multicast UDP unless a MulticastLock is held.
 	// Called from C++ (OnlineService) while a room is open or being searched.
 	private static WifiManager.MulticastLock sMulticastLock;
+	private static WifiManager.WifiLock sWifiLock;
 
 	// Online Battle: DHCP gateway of the joined Wi-Fi (the hotspot phone when joining a hotspot;
 	// Android 11+ hotspots do not use x.x.x.1). 0 when unknown.
@@ -42,6 +43,30 @@ public class NarutoSenki extends Cocos2dxActivity{
 			}
 		} catch (Exception e) {
 			android.util.Log.w("NARSEN_NET", "multicast lock: " + e);
+		}
+		setWifiLowLatency(on);
+	}
+
+	// While Online is open keep the Wi-Fi radio out of power save: a dozing client batches the
+	// hotspot's packets every 100-300 ms, which shows up as stutter and timeouts for joiners.
+	private static void setWifiLowLatency(boolean on) {
+		try {
+			if (on) {
+				if (sWifiLock == null) {
+					WifiManager wifi = (WifiManager) getContext().getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+					if (wifi == null) return;
+					int mode = android.os.Build.VERSION.SDK_INT >= 29
+						? WifiManager.WIFI_MODE_FULL_LOW_LATENCY
+						: WifiManager.WIFI_MODE_FULL_HIGH_PERF;
+					sWifiLock = wifi.createWifiLock(mode, "narsen_online");
+					sWifiLock.setReferenceCounted(false);
+				}
+				sWifiLock.acquire();
+			} else if (sWifiLock != null && sWifiLock.isHeld()) {
+				sWifiLock.release();
+			}
+		} catch (Exception e) {
+			android.util.Log.w("NARSEN_NET", "wifi lock: " + e);
 		}
 	}
 

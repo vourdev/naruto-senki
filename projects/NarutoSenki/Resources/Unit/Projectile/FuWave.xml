@@ -56,9 +56,11 @@
       </data>
       <frame>
           <f>FuWave_Move_01</f>
+          <e type="setAttackBox">a_hit</e>
           <f>FuWave_Move_02</f>
           <f>FuWave_Move_03</f>
           <f>FuWave_Move_04</f>
+          <e type="setAttackBox">a_hit</e>
           <f>FuWave_Move_05</f>
           <f>FuWave_Move_06</f>
           <f>FuWave_Move_07</f>

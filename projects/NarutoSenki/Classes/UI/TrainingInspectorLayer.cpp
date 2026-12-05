@@ -7,6 +7,46 @@
 #include "Data/UnitDefines.h"
 #include "SimpleAudioEngine.h"
 #include <algorithm>
+#include "Data/CharacterDisplayMeta.h"
+
+namespace
+{
+	string upperCopy(string text)
+	{
+		for (auto &ch : text)
+			ch = static_cast<char>(toupper(static_cast<unsigned char>(ch)));
+		return text;
+	}
+
+	// "UZUMAKI NARUTO" -> "NARUTO": the grid only has room for the given name
+	string shortDisplayName(const string &hero)
+	{
+		string full = CharacterDisplayMeta::getBaseDisplayName(hero);
+		if (full.empty())
+			full = upperCopy(hero);
+		const auto pos = full.find_last_of(' ');
+		return (pos == string::npos || pos + 1 >= full.size()) ? full : full.substr(pos + 1);
+	}
+
+	string fullDisplayName(const string &hero)
+	{
+		string full = CharacterDisplayMeta::getBaseDisplayName(hero);
+		return full.empty() ? upperCopy(hero) : full;
+	}
+
+	void fitLabel(CCLabelBMFont *label, float size, float maxWidth)
+	{
+		const float w = label->getContentSize().width;
+		const float base = nswos::textScale(nswos::kFont, size);
+		label->setScale(w > 0.0f ? std::min(base, maxWidth / w) : base);
+	}
+
+	// Layout of the picker inside the 454 x 282 dialog (design units)
+	constexpr float kPreviewL = 14.0f, kPreviewW = 166.0f;
+	constexpr float kGridL = 206.0f, kGridR = 428.0f;
+	constexpr float kGridTop = 230.0f, kGridStepY = 62.0f;
+	constexpr float kCellIcon = 50.0f;
+} // namespace
 
 using namespace CocosDenshion;
 
@@ -727,10 +767,8 @@ void TrainingInspectorLayer::updateComStatusLabel()
 		return;
 	auto *gl = getGameLayer();
 	Hero *com = gl ? gl->getTrainingComHero() : nullptr;
-	string comName = com ? com->getName() : HeroEnum::Naruto;
-	for (auto &ch : comName)
-		ch = static_cast<char>(toupper(static_cast<unsigned char>(ch)));
-	string text = format("COM: {}", comName);
+	const string comName = com ? CharacterRegistry::getBaseCharacter(com->getName()) : HeroEnum::Naruto;
+	string text = format("COM: {}", fullDisplayName(comName));
 	_comNameLabel->setString(text.c_str());
 	const float w = _comNameLabel->getContentSize().width;
 	const float baseScale = nswos::textScale(nswos::kFont, 8.5f);
@@ -763,6 +801,7 @@ void TrainingInspectorLayer::onComPickerNext(Ref *sender)
 	populateComPickerPage();
 }
 
+
 void TrainingInspectorLayer::openComPicker()
 {
 	if (_comPickerOverlay || !_dialogNode)
@@ -789,17 +828,18 @@ void TrainingInspectorLayer::openComPicker()
 	}
 
 	_comPickerOverlay = Node::create();
-	_comPickerOverlay->setPosition(Vec2(0, 0));
 	_dialogNode->addChild(_comPickerOverlay, 100);
 
-	LayerColor *scrim = LayerColor::create(ccc4(8, 10, 14, 242), _dialogW, _dialogH);
+	LayerColor *scrim = LayerColor::create(ccc4(8, 10, 14, 235), _dialogW, _dialogH);
 	_comPickerOverlay->addChild(scrim, 0);
 
-	Sprite *panel = nswos::panelSized(_dialogW, _dialogH);
-	if (panel)
+	// same charcoal / crimson / gold plate as the Training dialog itself (no stretched notif art)
+	Sprite *panel = Sprite::create(nswos::path("training/panel_bg").c_str());
+	if (panel && panel->getContentSize().width > 0)
 	{
 		panel->setAnchorPoint(Vec2(0, 0));
-		panel->setPosition(Vec2(0, 0));
+		panel->setScaleX(_dialogW / panel->getContentSize().width);
+		panel->setScaleY(_dialogH / panel->getContentSize().height);
 		_comPickerOverlay->addChild(panel, 1);
 	}
 
@@ -810,52 +850,95 @@ void TrainingInspectorLayer::openComPicker()
 	title->setPosition(Vec2(14.0f, _dialogH - 17.0f));
 	_comPickerOverlay->addChild(title, 5);
 
-	string activeUpper = activeBase;
-	for (auto &ch : activeUpper)
-		ch = static_cast<char>(toupper(static_cast<unsigned char>(ch)));
-	_pickerActiveComLabel = CCLabelBMFont::create(format("ACTIVE: {}", activeUpper).c_str(), nswos::kFont);
-	_pickerActiveComLabel->setScale(nswos::textScale(nswos::kFont, 9.0f));
+	_pickerActiveComLabel = CCLabelBMFont::create(format("ACTIVE: {}", fullDisplayName(activeBase)).c_str(), nswos::kFont);
+	fitLabel(_pickerActiveComLabel, 8.5f, 170.0f);
 	_pickerActiveComLabel->setColor(ccc3(240, 212, 130));
 	_pickerActiveComLabel->setAnchorPoint(Vec2(1, 0.5f));
 	_pickerActiveComLabel->setPosition(Vec2(_dialogW - 36.0f, _dialogH - 17.0f));
 	_comPickerOverlay->addChild(_pickerActiveComLabel, 5);
 
+	if (auto *line = nswos::sprite("select/line", 0.3f))
+	{
+		line->setScaleX(line->getScaleX() * (_dialogW - 28.0f) / std::max(1.0f, line->getContentSize().width * line->getScaleX()));
+		line->setPosition(Vec2(_dialogW * 0.5f, _dialogH - 33.0f));
+		_comPickerOverlay->addChild(line, 4);
+	}
+
+	// --- left: full-body preview of the focused hero, NSWOS gold rings behind it ---
+	const float previewCX = kPreviewL + kPreviewW * 0.5f;
+	const float previewBot = 52.0f, previewTop = _dialogH - 38.0f;
+	if (auto *ring = nswos::sprite("select/circle", 0.30f))
+	{
+		ring->setPosition(Vec2(previewCX, previewBot + 92.0f));
+		ring->setOpacity(150);
+		ring->runAction(RepeatForever::create(RotateBy::create(24.0f, 360.0f)));
+		_comPickerOverlay->addChild(ring, 2);
+	}
+	auto *stencil = LayerColor::create(ccc4(255, 255, 255, 255), kPreviewW, previewTop - previewBot);
+	stencil->setPosition(Vec2(kPreviewL, previewBot));
+	auto *clipper = ClippingNode::create(stencil);
+	_comPickerOverlay->addChild(clipper, 3);
+	_pickerPreviewNode = Node::create();
+	clipper->addChild(_pickerPreviewNode, 1);
+	auto *fade = CCLayerGradient::create(ccc4(14, 10, 12, 245), ccc4(14, 10, 12, 0), Vec2(0, 1));
+	fade->setContentSize(CCSize(kPreviewW, 34.0f));
+	fade->setPosition(Vec2(kPreviewL, previewBot));
+	clipper->addChild(fade, 2);
+
+	if (auto *plate = Sprite::create(nswos::path("select/button_bg").c_str()))
+	{
+		plate->setScaleX(kPreviewW / plate->getContentSize().width);
+		plate->setScaleY(30.0f / plate->getContentSize().height);
+		plate->setPosition(Vec2(previewCX, previewBot + 4.0f));
+		_comPickerOverlay->addChild(plate, 4);
+	}
+	_pickerNameLabel = CCLabelBMFont::create("", nswos::kFont);
+	_pickerNameLabel->setPosition(Vec2(previewCX, previewBot + 6.0f));
+	_comPickerOverlay->addChild(_pickerNameLabel, 5);
+	_pickerStateLabel = CCLabelBMFont::create("", nswos::kFont);
+	_pickerStateLabel->setPosition(Vec2(previewCX, previewTop - 8.0f));
+	_comPickerOverlay->addChild(_pickerStateLabel, 5);
+
+	// --- right: diamond grid + paging ---
 	_pickerGridNode = Node::create();
 	_comPickerOverlay->addChild(_pickerGridNode, 10);
 
-	_pickerPageLabel = CCLabelBMFont::create("PAGE 1 / 5", nswos::kFont);
-	_pickerPageLabel->setScale(nswos::textScale(nswos::kFont, 9.5f));
-	_pickerPageLabel->setColor(ccc3(244, 240, 230));
-	_pickerPageLabel->setPosition(Vec2(_dialogW * 0.5f, 24.0f));
+	_pickerPageLabel = CCLabelBMFont::create("1 / 1", nswos::kFont);
+	_pickerPageLabel->setScale(nswos::textScale(nswos::kFont, 9.0f));
+	_pickerPageLabel->setColor(ccc3(228, 214, 180));
+	_pickerPageLabel->setPosition(Vec2((kGridL + kGridR) * 0.5f, 22.0f));
 	_comPickerOverlay->addChild(_pickerPageLabel, 10);
 
-	auto *closeBtn = nswos::makeButton("X", nswos::ButtonVariant::Icon, 20.0f, 18.0f,
-									   this, menu_selector(TrainingInspectorLayer::onComPickerClose));
-	if (closeBtn)
-		closeBtn->setPosition(Vec2(_dialogW - 18.0f, _dialogH - 17.0f));
-
-	auto *prevBtn = nswos::makeButton("PREV", nswos::ButtonVariant::Secondary, 82.0f, 22.0f,
-									  this, menu_selector(TrainingInspectorLayer::onComPickerPrev));
-	if (prevBtn)
-		prevBtn->setPosition(Vec2(66.0f, 24.0f));
-
-	auto *nextBtn = nswos::makeButton("NEXT", nswos::ButtonVariant::Secondary, 82.0f, 22.0f,
-									  this, menu_selector(TrainingInspectorLayer::onComPickerNext));
-	if (nextBtn)
-		nextBtn->setPosition(Vec2(_dialogW - 66.0f, 24.0f));
-
 	CCArray *pickerItems = CCArray::create();
-	if (closeBtn)
+	if (auto *closeBtn = nswos::makeButton("X", nswos::ButtonVariant::Icon, 20.0f, 18.0f,
+										   this, menu_selector(TrainingInspectorLayer::onComPickerClose)))
+	{
+		closeBtn->setPosition(Vec2(_dialogW - 18.0f, _dialogH - 17.0f));
 		pickerItems->addObject(closeBtn);
-	if (prevBtn)
-		pickerItems->addObject(prevBtn);
-	if (nextBtn)
-		pickerItems->addObject(nextBtn);
+	}
+	if (auto *confirmBtn = nswos::makeButton("SWITCH", nswos::ButtonVariant::Primary, 116.0f, 24.0f,
+											 this, menu_selector(TrainingInspectorLayer::onComPickerConfirm)))
+	{
+		confirmBtn->setPosition(Vec2(previewCX, 22.0f));
+		pickerItems->addObject(confirmBtn);
+	}
+	const float arrowY = kGridTop - kGridStepY;
+	auto arrow = [&](const char *key, float x, float dx, SEL_MenuHandler sel) {
+		auto *item = nswos::imageItem(key, key, 0.06f, this, sel);
+		item->setPosition(Vec2(x, arrowY));
+		auto *move = MoveBy::create(0.9f, Vec2(dx, 0));
+		item->runAction(RepeatForever::create(newSequence(move, move->reverse())));
+		pickerItems->addObject(item);
+	};
+	arrow("select/arrow_l", kGridL - 16.0f, -4.0f, menu_selector(TrainingInspectorLayer::onComPickerPrev));
+	arrow("select/arrow_r", kGridR + 14.0f, 4.0f, menu_selector(TrainingInspectorLayer::onComPickerNext));
 	Menu *pickerMenu = Menu::createWithArray(pickerItems);
 	pickerMenu->setPosition(Vec2(0, 0));
 	_comPickerOverlay->addChild(pickerMenu, 20);
 
+	_pickerFocus.clear();
 	populateComPickerPage();
+	focusComPickerHero(activeBase, false);
 }
 
 void TrainingInspectorLayer::closeComPicker()
@@ -865,9 +948,14 @@ void TrainingInspectorLayer::closeComPicker()
 		_comPickerOverlay->removeFromParentAndCleanup(true);
 		_comPickerOverlay = nullptr;
 		_pickerGridNode = nullptr;
+		_pickerPreviewNode = nullptr;
+		_pickerCursor = nullptr;
 		_pickerPageLabel = nullptr;
 		_pickerActiveComLabel = nullptr;
+		_pickerNameLabel = nullptr;
+		_pickerStateLabel = nullptr;
 	}
+	_pickerFocus.clear();
 	for (int i = 0; i < kPickerPerPage; ++i)
 	{
 		_pickerRects[i] = Rect(0, 0, 0, 0);
@@ -884,19 +972,17 @@ void TrainingInspectorLayer::populateComPickerPage()
 	if (!_pickerGridNode)
 		return;
 	_pickerGridNode->removeAllChildren();
+	_pickerCursor = nullptr;
 
 	auto *gl = getGameLayer();
 	Hero *com = gl ? gl->getTrainingComHero() : nullptr;
 	const string activeBase = com ? CharacterRegistry::getBaseCharacter(com->getName()) : HeroEnum::Naruto;
 
 	if (_pickerPageLabel)
-		_pickerPageLabel->setString(format("PAGE {} / {}", _pickerPage + 1, _pickerPageCount).c_str());
+		_pickerPageLabel->setString(format("{} / {}", _pickerPage + 1, _pickerPageCount).c_str());
 
 	const size_t startIdx = static_cast<size_t>(_pickerPage) * kPickerPerPage;
-	const float startX = 36.0f;
-	const float stepX = 54.5f;
-	const float startY = 212.0f;
-	const float stepY = 59.0f;
+	const float stepX = (kGridR - kGridL) / (kPickerCols - 1);
 
 	for (int slot = 0; slot < kPickerPerPage; ++slot)
 	{
@@ -911,27 +997,9 @@ void TrainingInspectorLayer::populateComPickerPage()
 		const string heroName = kHeroList[heroIdx];
 		_pickerHeroNames[slot] = heroName;
 
-		const int row = slot / 8;
-		const int col = slot % 8;
-		const float cx = startX + col * stepX;
-		const float cy = startY - row * stepY;
-		_pickerRects[slot] = Rect(_dialogX + cx - 25.0f, _dialogY + cy - 26.0f, 50.0f, 54.0f);
-
-		const bool isActive = (activeBase == heroName);
-		if (isActive)
-		{
-			Sprite *sel = Sprite::create(nswos::path("select/com_select").c_str());
-			if (!sel)
-				sel = Sprite::create("UI/Training/gear_border_orange.png");
-			if (sel)
-			{
-				const float m = std::max(sel->getContentSize().width, sel->getContentSize().height);
-				if (m > 0.0f)
-					sel->setScale(44.0f / m);
-				sel->setPosition(Vec2(cx, cy + 5.0f));
-				_pickerGridNode->addChild(sel, 2);
-			}
-		}
+		const float cx = kGridL + (slot % kPickerCols) * stepX;
+		const float cy = kGridTop - (slot / kPickerCols) * kGridStepY;
+		_pickerRects[slot] = Rect(_dialogX + cx - stepX * 0.5f, _dialogY + cy - 34.0f, stepX, kGridStepY);
 
 		Sprite *icon = Sprite::create(nswos::path("hero/sel/" + heroName).c_str());
 		if (!icon)
@@ -942,24 +1010,135 @@ void TrainingInspectorLayer::populateComPickerPage()
 		{
 			const float maxDim = std::max(icon->getContentSize().width, icon->getContentSize().height);
 			if (maxDim > 0.0f)
-				icon->setScale(40.0f / maxDim);
-			icon->setPosition(Vec2(cx, cy + 5.0f));
+				icon->setScale(kCellIcon / maxDim);
+			icon->setPosition(Vec2(cx, cy));
+			// pop in row by row like the NSWOS select grid
+			const float base = icon->getScale();
+			icon->setScale(base * 0.6f);
+			icon->setOpacity(0);
+			icon->runAction(newSequence(DelayTime::create(0.025f * slot),
+										Spawn::createWithTwoActions(FadeIn::create(0.12f), CCEaseBackOut::create(ScaleTo::create(0.18f, base)))));
 			_pickerGridNode->addChild(icon, 1);
 		}
 
-		string upperName = heroName;
-		for (auto &ch : upperName)
-			ch = static_cast<char>(toupper(static_cast<unsigned char>(ch)));
-		auto *lbl = CCLabelBMFont::create(upperName.c_str(), nswos::kFont);
+		if (activeBase == heroName)
+		{
+			// small gold seal on the hero currently fighting as COM
+			if (auto *seal = nswos::sprite("select/picked", 0.10f))
+			{
+				seal->setScale(16.0f / std::max(1.0f, seal->getContentSize().width));
+				seal->setPosition(Vec2(cx + 17.0f, cy + 16.0f));
+				_pickerGridNode->addChild(seal, 4);
+			}
+		}
+
+		auto *lbl = CCLabelBMFont::create(shortDisplayName(heroName).c_str(), nswos::kFont);
 		if (lbl)
 		{
-			const float w = lbl->getContentSize().width;
-			const float baseScale = nswos::textScale(nswos::kFont, 7.0f);
-			lbl->setScale(w > 0.0f ? std::min(baseScale, 50.0f / w) : baseScale);
-			lbl->setColor(isActive ? ccc3(240, 212, 130) : ccc3(228, 224, 214));
-			lbl->setPosition(Vec2(cx, cy - 20.0f));
+			fitLabel(lbl, 7.0f, stepX - 6.0f);
+			lbl->setColor(activeBase == heroName ? ccc3(240, 212, 130) : ccc3(228, 224, 214));
+			lbl->setPosition(Vec2(cx, cy - 29.0f));
 			_pickerGridNode->addChild(lbl, 3);
 		}
+
+		if (heroName == _pickerFocus)
+		{
+			_pickerCursor = Sprite::create(nswos::path("select/com_select").c_str());
+			if (_pickerCursor)
+			{
+				const float m = std::max(_pickerCursor->getContentSize().width, _pickerCursor->getContentSize().height);
+				const float sc = (kCellIcon + 8.0f) / std::max(1.0f, m);
+				_pickerCursor->setScale(sc);
+				_pickerCursor->setPosition(Vec2(cx, cy));
+				_pickerCursor->runAction(RepeatForever::create(newSequence(ScaleTo::create(0.45f, sc * 1.06f), ScaleTo::create(0.45f, sc))));
+				_pickerGridNode->addChild(_pickerCursor, 2);
+			}
+		}
+	}
+}
+
+void TrainingInspectorLayer::focusComPickerHero(const std::string &hero, bool animated)
+{
+	if (!_comPickerOverlay || hero.empty())
+		return;
+	_pickerFocus = hero;
+
+	auto *gl = getGameLayer();
+	Hero *com = gl ? gl->getTrainingComHero() : nullptr;
+	const string activeBase = com ? CharacterRegistry::getBaseCharacter(com->getName()) : HeroEnum::Naruto;
+
+	if (_pickerPreviewNode)
+	{
+		_pickerPreviewNode->removeAllChildren();
+		Sprite *art = Sprite::create(nswos::path("hero/half/" + hero).c_str());
+		const float previewCX = kPreviewL + kPreviewW * 0.5f;
+		const float previewTop = _dialogH - 38.0f;
+		if (art && art->getContentSize().width > 0)
+		{
+			// same framing as the Skill detail card: canvas width -> card width / 0.72, anchored at the top
+			const float sc = (kPreviewW + 30.0f) / (art->getContentSize().width * 0.72f);
+			art->setScale(sc);
+			art->setAnchorPoint(Vec2(0.5f, 1.0f));
+			art->setPosition(Vec2(previewCX, previewTop + 6.0f));
+		}
+		else
+		{
+			art = Sprite::create(nswos::path("hero/sel/" + hero).c_str());
+			if (art)
+			{
+				art->setScale(120.0f / std::max(1.0f, art->getContentSize().width));
+				art->setPosition(Vec2(previewCX, 150.0f));
+			}
+		}
+		if (art)
+		{
+			_pickerPreviewNode->addChild(art);
+			if (animated)
+			{
+				const Vec2 to = art->getPosition();
+				art->setPosition(to - Vec2(0, 26.0f));
+				art->setOpacity(0);
+				art->runAction(Spawn::createWithTwoActions(EaseOut::create(MoveTo::create(0.22f, to), 2.0f), FadeIn::create(0.18f)));
+			}
+		}
+	}
+	if (_pickerNameLabel)
+	{
+		_pickerNameLabel->setString(fullDisplayName(hero).c_str());
+		fitLabel(_pickerNameLabel, 10.5f, kPreviewW - 22.0f);
+		_pickerNameLabel->setColor(ccc3(250, 244, 230));
+	}
+	if (_pickerStateLabel)
+	{
+		const bool active = hero == activeBase;
+		_pickerStateLabel->setString(active ? "CURRENT COM" : "TAP AGAIN OR SWITCH");
+		fitLabel(_pickerStateLabel, 7.5f, kPreviewW - 16.0f);
+		_pickerStateLabel->setColor(active ? ccc3(240, 212, 130) : ccc3(190, 200, 210));
+	}
+	populateComPickerPage();
+}
+
+void TrainingInspectorLayer::onComPickerConfirm(Ref *sender)
+{
+	if (!_pickerFocus.empty())
+		applyComPickerHero(_pickerFocus);
+}
+
+void TrainingInspectorLayer::applyComPickerHero(const std::string &hero)
+{
+	const string chosenHero = hero;
+	auto *gl = getGameLayer();
+	if (gl && gl->switchTrainingComHero(chosenHero))
+	{
+		nswos::playUiSfx(nswos::UiSfx::Confirm);
+		closeComPicker();
+		updateComStatusLabel();
+		showFeedback(format("COM -> {}", fullDisplayName(chosenHero)).c_str(), ccc3(118, 224, 40));
+	}
+	else
+	{
+		nswos::playUiSfx(nswos::UiSfx::Error);
+		showFeedback("SWITCH FAILED", ccc3(240, 90, 60));
 	}
 }
 
@@ -1061,37 +1240,35 @@ void TrainingInspectorLayer::removeGearWithRefund(CharacterBase *target, GearTyp
 
 void TrainingInspectorLayer::ccTouchEnded(Touch *touch, Event *event)
 {
-	if (_touchMoved)
-		return;
-
 	Vec2 touchLoc = touch->getLocation();
 	if (_comPickerOverlay)
 	{
+		if (_touchMoved)
+		{
+			// horizontal swipe on the picker turns the page
+			const float dx = touchLoc.x - _touchStart.x;
+			if (std::abs(dx) > 40.0f && std::abs(dx) > std::abs(touchLoc.y - _touchStart.y))
+				dx < 0 ? onComPickerNext(nullptr) : onComPickerPrev(nullptr);
+			return;
+		}
 		for (int i = 0; i < kPickerPerPage; ++i)
 		{
 			if (_pickerHeroNames[i].empty() || !_pickerRects[i].containsPoint(touchLoc))
 				continue;
-			const string chosenHero = _pickerHeroNames[i];
-			auto *gl = getGameLayer();
-			if (gl && gl->switchTrainingComHero(chosenHero))
-			{
-				nswos::playUiSfx(nswos::UiSfx::Confirm);
-				closeComPicker();
-				updateComStatusLabel();
-				string upper = chosenHero;
-				for (auto &ch : upper)
-					ch = static_cast<char>(toupper(static_cast<unsigned char>(ch)));
-				showFeedback(format("COM -> {}", upper).c_str(), ccc3(118, 224, 40));
-			}
+			const string tapped = _pickerHeroNames[i];
+			if (tapped == _pickerFocus)
+				applyComPickerHero(tapped);
 			else
 			{
-				nswos::playUiSfx(nswos::UiSfx::Error);
-				showFeedback("SWITCH FAILED", ccc3(240, 90, 60));
+				nswos::playUiSfx(nswos::UiSfx::Hover);
+				focusComPickerHero(tapped, true);
 			}
 			return;
 		}
 		return;
 	}
+	if (_touchMoved)
+		return;
 
 	auto target = getTarget();
 	if (!target)

@@ -192,15 +192,15 @@
     "branding"
   ],
   "UzumakiAshina": [
-    195.0,
-    119.0,
+    270.0,
+    145.0,
     2.65,
     "branding"
   ],
   "Hanzo": [
-    248.0,
-    58.0,
-    1.8,
+    742.0,
+    152.0,
+    4.65,
     "branding"
   ],
   "Kushina": [
@@ -297,6 +297,12 @@
     344.0,
     116.0,
     2.15,
+    "branding"
+  ],
+  "SasukeRinnegan": [
+    675.0,
+    400.0,
+    5.3,
     "branding"
   ]
 }

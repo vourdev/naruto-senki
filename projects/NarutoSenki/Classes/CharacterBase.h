@@ -647,6 +647,7 @@ public:
 	// role extensions
 	bool isCom() { return _role == Role::Com; }
 	bool isPlayer() { return _role == Role::Player; }
+	bool isHudDriven();
 	bool isRemotePlayer() const { return _isRemotePlayer; }
 	bool isHumanPlayer() const { return _role == Role::Player || _isRemotePlayer; }
 	bool isOnlineClientPuppet() const;

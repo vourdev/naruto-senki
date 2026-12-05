@@ -254,15 +254,20 @@ TEST(reliable_delivers_once_under_loss)
 	CHECK_EQ(a.pendingCount(), 0u);
 }
 
-TEST(reliable_marks_failed_after_50_tries)
+TEST(reliable_survives_short_dropout_then_gives_up)
 {
 	ReliableChannel a, b;
 	a.queueReliable(MsgType::Leave, {});
 	std::mt19937 rng(7);
 	std::vector<Delivered> got;
-	for (double t = 0; t < 10.0 && !a.failed(); t += 0.01)
+	double t = 0;
+	for (; t < 10.0 && !a.failed(); t += 0.01) // a hotspot dropout of 10 s is not fatal
+		pump(a, b, t, rng, 1.0, 0.0, got);
+	CHECK(!a.failed());
+	for (; t < 20.0 && !a.failed(); t += 0.01)
 		pump(a, b, t, rng, 1.0, 0.0, got);
 	CHECK(a.failed());
+	CHECK(t > ReliableChannel::kGiveUpSec);
 }
 
 TEST(unreliable_carries_acks)
@@ -342,7 +347,7 @@ TEST(finder_ignores_other_codes_and_times_out)
 	opts.overrideTargets = {NetAddr{ipv4(127, 0, 0, 1), port}};
 	CHECK(finder.start("K7QX", 0.0, opts));
 	double now = 0;
-	for (int i = 0; i < 600 && finder.state() == RoomFinder::Searching; ++i)
+	for (int i = 0; i < 1100 && finder.state() == RoomFinder::Searching; ++i)
 	{
 		now += 0.01;
 		finder.update(now);
@@ -351,7 +356,7 @@ TEST(finder_ignores_other_codes_and_times_out)
 			sleepMs(1);
 	}
 	CHECK(finder.state() == RoomFinder::NotFound);
-	CHECK(now >= 5.0);
+	CHECK(now >= opts.timeout);
 }
 
 TEST(lobby_mode_rules)
@@ -525,6 +530,25 @@ TEST(peer_timeout_removes_player)
 	drain(rig.host, ev);
 	CHECK(sawEvent(ev, HostEvent::PlayerTimedOut));
 	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 1u);
+}
+
+TEST(match_timeout_keeps_a_briefly_silent_joiner)
+{
+	Rig rig(65);
+	CHECK(rig.host.start("Host", 6, rig.opts));
+	rig.addClient("Ani");
+	rig.step(1.0);
+	std::vector<std::string> pool = {"A", "B", "C"};
+	CHECK(rig.host.startSelect(3u, true, false, pool));
+	rig.step(0.5);
+	std::vector<HostEvent> ev;
+	drain(rig.host, ev);
+	rig.step(8.0, true, 0); // hotspot dropout longer than the lobby timeout
+	drain(rig.host, ev);
+	CHECK(!sawEvent(ev, HostEvent::PlayerTimedOut));
+	rig.step(rig.opts.matchTimeout, true, 0);
+	drain(rig.host, ev);
+	CHECK(sawEvent(ev, HostEvent::PlayerTimedOut));
 }
 
 TEST(client_reports_host_lost)

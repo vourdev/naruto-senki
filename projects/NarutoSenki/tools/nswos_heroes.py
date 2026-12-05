@@ -168,6 +168,52 @@ def framed_face(kind: str, half: Image.Image, face: tuple[float, float, float, f
     return out
 
 
+@lru_cache(maxsize=1)
+def _diamond_glass_layers() -> tuple[Image.Image, Image.Image, "np.ndarray"]:
+    """(gloss, frame band, None alpha) measured from the official NSWOS SelectButton set.
+
+    Official diamonds draw a white glass dome over the upper portrait and keep the thin frame
+    bevel on top of the art. The dome is the 3rd-percentile brightness of all official
+    diamonds (dark-haired heroes reveal it), the bevel is where no official portrait reaches."""
+    none = Image.open(N1_UI / "SelectButton" / "None.png").convert("RGBA")
+    rgb = none.convert("RGB")
+    lum, cover = [], []
+    for p in sorted((N1_UI / "SelectButton").glob("*.png")):
+        if p.name == "None.png":
+            continue
+        im = Image.open(p).convert("RGB").resize(none.size)
+        lum.append(np.asarray(im, dtype=float).mean(-1) / 255)
+        cover.append(np.asarray(ImageChops.difference(im, rgb).convert("L")) > 18)
+    floor = np.percentile(np.stack(lum), 3, axis=0)
+    cnt = np.mean(np.stack(cover), axis=0)
+    _, mask = _interior("SelectButton")
+    inner = np.asarray(mask.filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(2)), dtype=float) / 255
+    yy = np.mgrid[0:none.height, 0:none.width][0]
+    g = np.clip(floor - 0.05, 0, 1) * inner * np.clip((92 - yy) / 30, 0, 1)
+    g = np.asarray(Image.fromarray((g * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), dtype=float) / 255
+    gloss = Image.fromarray((np.dstack([np.ones(g.shape + (3,)), g]) * 255).astype(np.uint8), "RGBA")
+    na = np.asarray(none)[..., 3]
+    band = ((cnt < 0.03) & (na > 0)).astype(np.uint8) * 255
+    band = np.asarray(Image.fromarray(band).filter(ImageFilter.GaussianBlur(0.7)), dtype=float) / 255
+    frame = np.asarray(none, dtype=float).copy()
+    frame[..., 3] *= band
+    return gloss, Image.fromarray(frame.astype(np.uint8), "RGBA"), na
+
+
+def diamond_glass(im: Image.Image) -> Image.Image:
+    """Finish a 176px custom diamond like the official ones: clip to the frame, glass dome, bevel on top."""
+    gloss, frame, na = _diamond_glass_layers()
+    im = im.convert("RGBA")
+    if im.size != frame.size:
+        im = im.resize(frame.size, Image.Resampling.LANCZOS)
+    a = np.asarray(im).copy()
+    a[..., 3] = np.minimum(a[..., 3], na)
+    out = Image.fromarray(a, "RGBA")
+    out.alpha_composite(gloss)
+    out.alpha_composite(frame)
+    return out
+
+
 USER_HEROES = WORKSPACE / "raw_assets" / "branding" / "heroes"
 USER_FACE_REFS = WORKSPACE / "raw_assets" / "branding" / "face_refs"
 
@@ -379,6 +425,16 @@ def _slain_circle_mask(sz: int = 144) -> Image.Image:
     return mask.resize((sz, sz), Image.Resampling.LANCZOS)
 
 
+# Per-hero (zoom multiplier, dx, dy) on top of the official slain framing, for art whose
+# calibrated face size/position differs from the ImmortalSasuke/Madara badges.
+SLAIN_TUNE = {
+    "Tayuya": (0.9, -40, 40), "Kushimaru": (0.9, -25, 20), "Suigetsu": (1.0, -24, 12),
+    "Sarada": (0.7, 0, 0), "Inojin": (0.65, 0, 0), "Darui": (0.75, 0, 10), "Ibiki": (0.75, 0, 6),
+    "Ao": (0.8, 0, 0), "Hashirama": (0.85, 0, 0), "KinkakuGinkaku": (0.85, -25, 0),
+    "Zetsu": (1.0, -10, -10), "Chojuro": (0.75, -15, 0), "SasukeRinnegan": (0.85, 0, 0),
+}
+
+
 def slain_portrait(hero: str) -> Image.Image | None:
     """Centered 144x144 circular-masked HasSlain badge portrait (eyes ~42-44% from top)."""
     im = _slain_portrait_raw(hero)
@@ -398,6 +454,13 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
     bg_col = (49, 50, 50, 255)
     sz = 144
     target_eyes = (72.0, 62.0)  # 62/144 = 43.1% from top (middle of 40-45% spec)
+    # Official NSWOS badges (path 2) are the diamond's inner 96px blown up to 144px, so the face is
+    # 1.5x diamond size with the eyes at ((88-40)*1.5, (84-44)*1.5). Calibrated custom heroes use the
+    # same framing so their badge matches ImmortalSasuke/Madara instead of a small head-and-shoulders.
+    off_eyes = ((DIAMOND_EYES[0] - 40) * sz / 96.0, (DIAMOND_EYES[1] - 44) * sz / 96.0)
+    tmul, tdx, tdy = SLAIN_TUNE.get(hero, (1.0, 0, 0))
+    off_eyes = (off_eyes[0] + tdx, off_eyes[1] + tdy)
+    off_k = sz / 96.0 * tmul
 
     # Form/Edo-specific overrides matching exact in-battle appearance
     special_specs = {
@@ -420,11 +483,11 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
         src = D.diamond_source(hero)
         if src is not None:
             ex, ey, s = d_faces[hero]
-            k = (sz / 176.0) * (DIAMOND_SCALE / s)
+            k = off_k * (DIAMOND_SCALE / s)
             rw, rh = max(1, round(src.width * k)), max(1, round(src.height * k))
             rs = src.resize((rw, rh), Image.Resampling.LANCZOS)
             out = Image.new("RGBA", (sz, sz), bg_col)
-            out.paste(rs, (round(target_eyes[0] - ex * k), round(target_eyes[1] - ey * k)), rs)
+            out.paste(rs, (round(off_eyes[0] - ex * k), round(off_eyes[1] - ey * k)), rs)
             return out
 
     # 2. Official NSWOS SelectButton (centered face at 88,84): extract inner diamond free of bevel
@@ -447,11 +510,11 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
     ures = user_hero_face(hero)
     if ures is not None:
         half, (ex, ey, s, _) = ures
-        k = (sz / 176.0) * (DIAMOND_SCALE / s)
+        k = off_k * (DIAMOND_SCALE / s)
         rw, rh = max(1, round(half.width * k)), max(1, round(half.height * k))
         rs = half.resize((rw, rh), Image.Resampling.LANCZOS)
         out = Image.new("RGBA", (sz, sz), bg_col)
-        out.paste(rs, (round(target_eyes[0] - ex * k), round(target_eyes[1] - ey * k)), rs)
+        out.paste(rs, (round(off_eyes[0] - ex * k), round(off_eyes[1] - ey * k)), rs)
         return out
 
     # 4. Sprite head crop (Pain paths / summons) or summon owner

@@ -10,6 +10,7 @@ public:
 		CC_SAFE_RELEASE(_eightGatesSkill1Array);
 		CC_SAFE_RELEASE(_eightGatesSkill2Array);
 		CC_SAFE_RELEASE(_eightGatesSkill3Array);
+		CC_SAFE_RELEASE(_eightGatesSkill4Array);
 	}
 
 	void setID(const string &name, Role role, Group group) override
@@ -21,10 +22,12 @@ public:
 		CC_SAFE_RELEASE(_eightGatesSkill1Array);
 		CC_SAFE_RELEASE(_eightGatesSkill2Array);
 		CC_SAFE_RELEASE(_eightGatesSkill3Array);
+		CC_SAFE_RELEASE(_eightGatesSkill4Array);
 		_eightGatesDeadArray = nullptr;
 		_eightGatesSkill1Array = nullptr;
 		_eightGatesSkill2Array = nullptr;
 		_eightGatesSkill3Array = nullptr;
+		_eightGatesSkill4Array = nullptr;
 
 		string fpath = FileUtils::sharedFileUtils()->fullPathForFilename(format("Unit/Ninja/{}/{}.xml", name, name).c_str());
 		CCArray *animationArray = CCArray::create();
@@ -61,6 +64,16 @@ public:
 				_eightGatesSkill3Array = (CCArray *)(act9->objectAtIndex(1));
 				_eightGatesSkill3Array->retain();
 			}
+			// skill14 (index 21): Sekizo (Evening Elephant), the 8 Gates ougi on the skill 4 button
+			if (animationArray->count() > 21)
+			{
+				auto act14 = (CCArray *)(animationArray->objectAtIndex(21));
+				auto data14 = (CCArray *)(act14->objectAtIndex(0));
+				uint32_t cd4 = 0;
+				readData(data14, _egType4, _egVal4, _egRangeX4, _egRangeY4, cd4, dummyCP);
+				_eightGatesSkill4Array = (CCArray *)(act14->objectAtIndex(1));
+				_eightGatesSkill4Array->retain();
+			}
 		}
 
 		setAIHandler(Guy::perform);
@@ -85,7 +98,8 @@ public:
 
 	void attack(ABType type) override
 	{
-		if (_isEightGates && (type == OUGIS1 || type == OUGIS2))
+		// 8 Gates: skill 4 becomes Sekizo, skill 5 stays locked
+		if (_isEightGates && (type == OUGIS2 || (type == OUGIS1 && !hasSekizo())))
 		{
 			return;
 		}
@@ -114,6 +128,19 @@ public:
 			_baseCD2 = _sAttackCD2;
 			_baseCD3 = _sAttackCD3;
 			_baseCDGeared = isGearCD;
+			_baseSkillVal4 = getSAttackValue4();
+			_baseSkillType4 = _sAttackType4;
+			_baseRangeX4 = _sAttackRangeX4;
+			_baseRangeY4 = _sAttackRangeY4;
+
+			if (hasSekizo())
+			{
+				setSkill4Action(createAnimation(_eightGatesSkill4Array, 10, false, true));
+				setSAttackValue4(_egVal4);
+				_sAttackType4 = _egType4;
+				_sAttackRangeX4 = _egRangeX4;
+				_sAttackRangeY4 = _egRangeY4;
+			}
 
 			if (skillSPC1Array && skillSPC1Array->count() > 0)
 				setIdleAction(createAnimation(skillSPC1Array, 5, true, false));
@@ -160,7 +187,7 @@ public:
 			_originSpeed = 320;
 			_defense += 3000;
 			_isArmored = true;
-			lockOugisButtons();
+			lockEightGatesOugis();
 
 			if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
 			{
@@ -169,10 +196,10 @@ public:
 				hud->setSkillIcon(1, "MG_skill1_1.png");
 				hud->setSkillIcon(2, "MG_skill2_1.png");
 				hud->setSkillIcon(3, "MG_skill3_1.png");
-				hud->setSkillIcon(4, "MG_skill4.png");
+				hud->setSkillIcon(4, hasSekizo() ? "MG_skill4_1.png" : "MG_skill4.png");
 				hud->setSkillIcon(5, "MG_skill5.png");
 				hud->updateSpecialSkillButtons();
-				lockOugisButtons();
+				lockEightGatesOugis();
 				if (hud->skill1Button) hud->skill1Button->reset();
 				if (hud->skill2Button) hud->skill2Button->reset();
 				if (hud->skill3Button) hud->skill3Button->reset();
@@ -239,7 +266,8 @@ public:
 					return;
 				}
 
-				if (_isCanOugis1 && !_isControlled && !_isEightGates && _mainTarget->getDEF() < 5000 && !_mainTarget->_isArmored)
+				if (_isCanOugis1 && !_isControlled &&
+					(_isEightGates ? hasSekizo() : (_mainTarget->getDEF() < 5000 && !_mainTarget->_isArmored)))
 				{
 					changeSide(sp);
 					attack(OUGIS1);
@@ -309,6 +337,19 @@ public:
 	}
 
 private:
+	bool hasSekizo() const { return _eightGatesSkill4Array && _eightGatesSkill4Array->count() > 0; }
+
+	void lockEightGatesOugis()
+	{
+		if (hasSekizo())
+		{
+			lockSkill5Button();
+			unlockSkill4Button();
+		}
+		else
+			lockOugisButtons();
+	}
+
 	void restoreNormalFromEightGates(bool goIdle, bool preserveDeadAction = false)
 	{
 		_isEightGates = false;
@@ -321,6 +362,14 @@ private:
 		setSkill1Action(createAnimation(skill1Array, 10, false, true));
 		setSkill2Action(createAnimation(skill2Array, 10, false, true));
 		setSkill3Action(createAnimation(skill3Array, 10, false, true));
+		if (hasSekizo() && skill4Array)
+		{
+			setSkill4Action(createAnimation(skill4Array, 10, false, true));
+			setSAttackValue4(_baseSkillVal4);
+			_sAttackType4 = _baseSkillType4;
+			_sAttackRangeX4 = _baseRangeX4;
+			_sAttackRangeY4 = _baseRangeY4;
+		}
 
 		setSAttackValue1(_baseSkillVal1);
 		setSAttackValue2(_baseSkillVal2);
@@ -379,8 +428,14 @@ private:
 	CCArray *_eightGatesSkill1Array = nullptr;
 	CCArray *_eightGatesSkill2Array = nullptr;
 	CCArray *_eightGatesSkill3Array = nullptr;
+	CCArray *_eightGatesSkill4Array = nullptr;
 
-	string _egType1, _egType2, _egType3;
+	string _egType1, _egType2, _egType3, _egType4;
+	uint32_t _egVal4 = 450;
+	int _egRangeX4 = 32, _egRangeY4 = 40;
+	uint32_t _baseSkillVal4 = 0;
+	string _baseSkillType4;
+	int _baseRangeX4 = 0, _baseRangeY4 = 0;
 	uint32_t _egVal1 = 0, _egVal2 = 0, _egVal3 = 920, _egCD1 = 8, _egCD2 = 12, _egCD3 = 15;
 	int _egRangeX1 = 16, _egRangeY1 = 32, _egRangeX2 = 20, _egRangeY2 = 30, _egRangeX3 = 30, _egRangeY3 = 38;
 

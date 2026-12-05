@@ -688,7 +688,8 @@ void HostSession::update(double now)
 	for (auto &kv : _peers)
 	{
 		const double silence = now - kv.second.lastHeard;
-		if (silence > _opts.timeout || kv.second.channel.failed())
+		const double timeout = _phase == Phase::Lobby ? _opts.timeout : _opts.matchTimeout;
+		if (silence > timeout || kv.second.channel.failed())
 			lost.push_back(kv.first);
 		else if (_phase == Phase::Lobby && silence > _opts.timeout * 0.45)
 			_lobby.setSlotConnected(kv.second.id, false);

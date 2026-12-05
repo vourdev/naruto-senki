@@ -38,6 +38,7 @@ public:
 
 	bool active() const { return _host || _client; }
 	bool isHost() const { return _host != nullptr; }
+	double hostSilenceSec() const { return _client ? _client->silenceSec() : 0.0; }
 	bool isMatchBegun() const { return _matchBegun; }
 	bool hasGoBattle() const { return _hasGoBattle; }
 	std::string code() const;

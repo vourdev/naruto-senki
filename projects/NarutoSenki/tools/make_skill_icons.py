@@ -60,6 +60,25 @@ def official_ring() -> Image.Image:
     return icon
 
 
+def glass_overlay() -> Image.Image | None:
+    """NSWOS glass dome (white gloss on the upper half, dark rim under the ring) as an RGBA layer.
+
+    The empty official button is that layer composited over an 80% black disc, so the layer is
+    recovered as alpha g = (A - 0.8) / 0.2 and colour = RGB * A / g, kept inside the ring.
+    Official icons draw it on top of the jutsu art; drawing the art over it looks flat."""
+    import numpy as np
+
+    if not NSWOS_RING_SRC.exists():
+        return None
+    t = np.asarray(Image.open(NSWOS_RING_SRC).convert("RGBA").resize((S, S), Image.Resampling.LANCZOS)).astype(float) / 255
+    a = t[..., 3]
+    g = np.clip((a - 0.8) / 0.2, 0, 1)
+    rgb = np.clip(t[..., :3] * a[..., None] / np.maximum(g, 1e-3)[..., None], 0, 1)
+    yy, xx = np.mgrid[0:S, 0:S]
+    g = g * np.clip((65.5 - np.hypot(xx - C, yy - C)) / 1.5, 0, 1)
+    return Image.fromarray((np.dstack([rgb, g]) * 255).round().astype("uint8"), "RGBA")
+
+
 def tiles(sheet: Image.Image, n: int) -> list[Image.Image]:
     import numpy as np
 
@@ -136,6 +155,9 @@ def icon(art: Image.Image, ring: Image.Image) -> Image.Image:
     shaded.putalpha(mask)
     out = Image.new("RGBA", (S, S))
     out.alpha_composite(shaded.resize((S, S), Image.Resampling.LANCZOS))
+    glass = glass_overlay()
+    if glass is not None:
+        out.alpha_composite(glass)
     out.alpha_composite(ring)
     return out
 

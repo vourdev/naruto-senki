@@ -1,5 +1,7 @@
 #include "Online/Session/ClientSession.h"
 
+#include <algorithm>
+
 #include "Online/Core/Log.h"
 #include "Online/Session/RoomCode.h"
 
@@ -20,7 +22,7 @@ bool ClientSession::join(const std::string &code, const std::string &name, doubl
 	d.port = opts.discoveryPort;
 	d.overrideTargets = opts.discoveryTargets;
 	d.gateways = opts.gateways;
-	d.timeout = opts.timeout;
+	d.timeout = std::max(opts.timeout, d.timeout); // search a little longer than a lobby timeout
 	_finder.start(_code, now, d);
 	_phase = Phase::Finding;
 	_events.push_back({ClientEvent::Searching});
@@ -80,6 +82,7 @@ void ClientSession::fail(ClientEvent::Type type, uint8_t reason)
 	_finder.stop();
 	_socket.close();
 	_phase = Phase::Idle;
+	_inMatch = false;
 	_myId = kNoPlayer;
 	log("client: %s (reason %u)",
 		type == ClientEvent::HostLost	? "host lost"
@@ -102,6 +105,7 @@ void ClientSession::leave()
 	_finder.stop();
 	_socket.close();
 	_phase = Phase::Idle;
+	_inMatch = false;
 	_myId = kNoPlayer;
 	_lobby = LobbyState();
 	_startMatch = StartMatch();
@@ -276,6 +280,7 @@ void ClientSession::update(double now)
 				break;
 			}
 			case MsgType::StartMatch:
+				_inMatch = true;
 			{
 				StartMatch sm;
 				if (fromBytes(m.payload, sm))
@@ -367,7 +372,7 @@ void ClientSession::update(double now)
 	if (_phase == Phase::Idle)
 		return;
 
-	if (now - _lastHeard > _opts.timeout || _channel.failed())
+	if (now - _lastHeard > (_inMatch ? _opts.matchTimeout : _opts.timeout) || _channel.failed())
 	{
 		fail(_phase == Phase::Joined ? ClientEvent::HostLost : ClientEvent::NotFound,
 			 uint8_t(HostLostReason::Timeout));

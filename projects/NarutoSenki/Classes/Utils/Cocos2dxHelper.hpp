@@ -207,6 +207,7 @@ static inline void registerCustomHeroUISprites()
 	addSingleSprite("UI/MG_skill2_1.png", "MG_skill2_1.png");
 	addSingleSprite("UI/MG_skill3_1.png", "MG_skill3_1.png");
 	addSingleSprite("UI/MG_skill4.png", "MG_skill4.png");
+	addSingleSprite("UI/MG_skill4_1.png", "MG_skill4_1.png");
 	addSingleSprite("UI/MG_skill5.png", "MG_skill5.png");
 	addSingleSprite("UI/Mifune_skill1_1.png", "Mifune_skill1_1.png");
 	addSingleSprite("UI/Mifune_skill3_1.png", "Mifune_skill3_1.png");

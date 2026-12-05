@@ -48,6 +48,7 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
+			<e type="setCommand">setInvisible</e>
 			<f>Pain_Rinegan_Move_01</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Pain_Rinegan_Move_02</f>
