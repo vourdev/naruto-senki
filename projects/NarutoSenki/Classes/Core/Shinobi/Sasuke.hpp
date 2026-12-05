@@ -12,7 +12,7 @@ class Sasuke : public Hero
 						HeroEnum::SasukeRinnegan, setAIHandler(Sasuke::perform_SasukeRinnegan));
 
 		if (name == HeroEnum::ImmortalSasuke && skill2Array && skill2Array->count() > 0)
-			setSkill2Action(createAnimation(skill2Array, 15, false, true));
+			setSkill2Action(createAnimation(skill2Array, 12, false, true));
 	}
 
 	void changeAction() override
@@ -501,8 +501,8 @@ protected:
 			setIdleAction(createAnimation(skillSPC1Array, 10, true, false));
 			setWalkAction(createAnimation(skillSPC2Array, 10, true, false));
 			setNAttackAction(createAnimation(skillSPC3Array, 12, false, true));
-			setWalkSpeed(160);
-			_originSpeed = 160;
+			setWalkSpeed(192);
+			_originSpeed = 192;
 
 			setTempAttackValue1(getNAttackValue());
 			setNAttackValue(1160);
