@@ -562,8 +562,11 @@ function SelectLayer:showMapSelect()
         onConfirm = function(mapId, modal)
             if self._isStartingGame then return end
             self._isStartingGame = true
+            -- Keep the stage screen on top while the scene fades to the loading screen (removing
+            -- it first flashed the character select); it only stops taking touches and goes away
+            -- with this scene.
             if self._mapSelectLayer then
-                self._mapSelectLayer:removeFromParentAndCleanup(true)
+                self._mapSelectLayer:setTouchEnabled(false)
                 self._mapSelectLayer = nil
             end
             self:onGameStart()

@@ -601,6 +601,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Akatsuchi": 1.0,
     }
     # Per-hero placement tweaks on the 1226x886 canvas to match MadaraEMS / MadaraUchiha SoT framing
+    HALF_ART_OVERRIDE = {"MinatoHokage": H.USER_HEROES / "MinatoHokage_EdoTensei.png"}
     HALF_LAYOUT = {
         "Pain": {"off_x": 15},
         "PainChikusudo": {"off_x": -52},
@@ -660,6 +661,11 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
             if only_heroes is not None and unit not in only_heroes:
                 continue
             half_src = H.nswos_art(unit, "HeroHalf")
+            # preview-only art that differs from the official set (MinatoHokage = Edo Tensei Minato,
+            # "Minato (Edo tensei) render [Naruto Mobile]" by Maxiuchiha22 on DeviantArt)
+            override = HALF_ART_OVERRIDE.get(unit)
+            if override is not None and override.exists():
+                half_src = override
             if unit == "MinatoHokage" and half_src is not None and half_src.parent != H.USER_HEROES:
                 # Zoom the official Minato thigh-up pose ~15% to match Naruto SoT head scale without clipping Rasengan/kunai
                 im = Image.open(half_src).convert("RGBA")
