@@ -145,9 +145,9 @@
 	<action name="skill02">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">250</p>
-			<p type="attackRangeX">132</p>
-			<p type="attackRangeY">132</p>
+			<p type="attackValue">375</p>
+			<p type="attackRangeX">96</p>
+			<p type="attackRangeY">80</p>
 			<p type="cd">15</p>
 		</data>
 		<frame>
@@ -161,16 +161,13 @@
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">30</e>
 			<f>Sakura_SakuraChan2_05</f>
-			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">30</e>
 			<f>Sakura_SakuraChan2_06</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">30</e>
 			<f>Sakura_SakuraChan2_07</f>
-			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">30</e>
 			<f>Sakura_SakuraChan2_08</f>
-			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">30</e>
 			<f>Sakura_SakuraChan2_09</f>
 			<e type="setDelay">4</e>
@@ -182,22 +179,18 @@
 			<e type="setDelay">10</e>
 			<f>Sakura_SakuraChan2_12</f>
 			<e type="setSound">Audio/Effect/bom.ogg</e>
-			<e type="setAttackBox">bl_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan2_13</f>
 			<e type="setAttackBox">bl_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan2_14</f>
-			<e type="setAttackBox">bl_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan2_15</f>
-			<e type="setAttackBox">bl_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan2_16</f>
 			<e type="setAttackBox">bl_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan2_17</f>
-			<e type="setAttackBox">bl_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan2_18</f>
 			<e type="setAttackBox">b_hit</e>
@@ -207,9 +200,9 @@
 	<action name="skill03">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">300</p>
-			<p type="attackRangeX">200</p>
-			<p type="attackRangeY">164</p>
+			<p type="attackValue">480</p>
+			<p type="attackRangeX">120</p>
+			<p type="attackRangeY">96</p>
 			<p type="cd">20</p>
 		</data>
 		<frame>
@@ -222,7 +215,6 @@
 			<e type="setSound">Audio/Effect/damage_o2.ogg</e>
 			<e type="setAttackBox">f_hit</e>
 			<f>Sakura_SakuraChan3_03</f>
-			<e type="setAttackBox">a_hit</e>
 			<f>Sakura_SakuraChan3_04</f>
 			<e type="setAttackBox">a_hit</e>
 			<f>Sakura_SakuraChan3_05</f>
@@ -233,19 +225,16 @@
 			<e type="setSound">Audio/Effect/damage_c.ogg</e>
 			<f>Sakura_SakuraChan3_08</f>
 			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
-			<e type="setAttackBox">b_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_SakuraChan3_09</f>
 			<e type="setAttackBox">a_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_SakuraChan3_10</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_SakuraChan3_11</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_SakuraChan3_12</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_SakuraChan3_13</f>
 			<e type="setAttackBox">ac_hit</e>
@@ -255,9 +244,9 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">400</p>
-			<p type="attackRangeX">160</p>
-			<p type="attackRangeY">132</p>
+			<p type="attackValue">550</p>
+			<p type="attackRangeX">120</p>
+			<p type="attackRangeY">90</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
@@ -273,22 +262,17 @@
 			<e type="setAttackBox">o2_hit</e>
 			<f>Sakura_SakuraChan4_03</f>
 			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
-			<e type="setAttackBox">f2_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_SakuraChan4_04</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_SakuraChan4_05</f>
-			<e type="setAttackBox">a_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_SakuraChan4_06</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_SakuraChan4_07</f>
-			<e type="setAttackBox">a_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_SakuraChan4_08</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_SakuraChan4_09</f>
 			<e type="setSound">Audio/Sakura/Sakura_02_6.ogg</e>
@@ -296,47 +280,38 @@
 			<e type="setMove">20</e>
 			<f>Sakura_SakuraChan4_10</f>
 			<e type="setSound">Audio/Effect/damage_haken.ogg</e>
-			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan4_11</f>
 			<e type="setAttackBox">a_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan4_12</f>
-			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan4_13</f>
 			<e type="setSound">Audio/Sakura/Sakura_02_2.ogg</e>
 			<e type="setDelay">10</e>
 			<f>Sakura_SakuraChan4_14</f>
 			<e type="setSound">Audio/Effect/damage_haken.ogg</e>
-			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan4_15</f>
 			<e type="setAttackBox">a_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan4_16</f>
-			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan4_17</f>
 			<e type="setSound">Audio/Sakura/Sakura_01_5.ogg</e>
 			<e type="setDelay">20</e>
 			<f>Sakura_SakuraChan4_02</f>
 			<e type="setMove">60</e>
-			<e type="setAttackBox">o2_hit</e>
 			<f>Sakura_SakuraChan4_18</f>
 			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
-			<e type="setAttackBox">f2_hit</e>
 			<f>Sakura_SakuraChan4_19</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan4_20</f>
-			<e type="setAttackBox">a_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan4_22</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan4_23</f>
-			<e type="setAttackBox">a_hit</e>
 			<e type="setDelay">1</e>
 			<f>Sakura_SakuraChan4_24</f>
 			<e type="setAttackBox">ac_hit</e>
@@ -347,9 +322,9 @@
 	<action name="skill05">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">769</p>
-			<p type="attackRangeX">132</p>
-			<p type="attackRangeY">148</p>
+			<p type="attackValue">700</p>
+			<p type="attackRangeX">110</p>
+			<p type="attackRangeY">110</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
@@ -368,131 +343,98 @@
 			<e type="setAttackBox">b_hit</e>
 			<f>Sakura_KuchioseyNoJutsu_03</f>
 			<e type="setDelay">2</e>
-			<e type="setAttackBox">a_hit</e>
 			<f>Sakura_KuchioseyNoJutsu_04</f>
 			<e type="setDelay">2</e>
-			<e type="setAttackBox">a_hit</e>
 			<f>Sakura_KuchioseyNoJutsu_05</f>
 			<e type="setDelay">2</e>
-			<e type="setAttackBox">a_hit</e>
 			<f>Sakura_KuchioseyNoJutsu_06</f>
 			<e type="setDelay">2</e>
-			<e type="setAttackBox">a_hit</e>
 			<f>Sakura_KuchioseyNoJutsu_07</f>
 			<e type="setDelay">2</e>
 			<e type="setAttackBox">a_hit</e>
 			<f>Sakura_KuchioseyNoJutsu_08</f>
-			<e type="setAttackBox">ab_hit</e>
 			<f>Sakura_Qatzuyu_Attack_01</f>
-			<e type="setAttackBox">f2_hit</e>
 			<e type="setSound">Audio/Sakura/Qatzuyu.ogg</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_02</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_03</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_04</f>
-			<e type="setAttackBox">a_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_05</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_06</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_07</f>
-			<e type="setAttackBox">a_hit</e>
 			<e type="setSound">Audio/Sakura/Qatzuyu.ogg</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_08</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_09</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_10</f>
-			<e type="setAttackBox">a_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_11</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_12</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_13</f>
 			<e type="setAttackBox">a_hit</e>
 			<e type="setSound">Audio/Sakura/Qatzuyu.ogg</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_14</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_15</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_16</f>
-			<e type="setAttackBox">a_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_17</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_18</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_01</f>
-			<e type="setAttackBox">f2_hit</e>
 			<e type="setSound">Audio/Sakura/Qatzuyu.ogg</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_02</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_03</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_04</f>
 			<e type="setAttackBox">a_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_05</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_06</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_07</f>
-			<e type="setAttackBox">a_hit</e>
 			<e type="setSound">Audio/Sakura/Qatzuyu.ogg</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_08</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_09</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_10</f>
-			<e type="setAttackBox">a_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_11</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_12</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_13</f>
 			<e type="setAttackBox">a_hit</e>
 			<e type="setSound">Audio/Sakura/Qatzuyu.ogg</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_14</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_15</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_16</f>
-			<e type="setAttackBox">a_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_17</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>Sakura_Qatzuyu_Attack_18</f>
 			<e type="setAttackBox">ac_hit</e>

@@ -3,7 +3,7 @@
 	<action name="Idle">
 		<data>
 			<p type="attackType">Akamaru</p>
-			<p type="attackValue">6000</p>
+			<p type="attackValue">7500</p>
 			<p type="attackRangeX">66</p>
 			<p type="attackRangeY">70</p>
 			<p type="cd">224</p>
@@ -67,7 +67,7 @@
 	<action name="skill01">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">500</p>
+			<p type="attackValue">650</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">10</p>
@@ -97,7 +97,7 @@
 	<action name="skill02">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">600</p>
+			<p type="attackValue">800</p>
 			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">10</p>
