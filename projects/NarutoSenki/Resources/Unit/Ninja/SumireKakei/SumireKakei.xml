@@ -383,7 +383,7 @@
 	<action name="skill05">
 		<data>
 			<p type="attackType">cBuff</p>
-			<p type="attackValue">0</p>
+			<p type="attackValue">1760</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">15</p>
 			<p type="cd">1</p>
