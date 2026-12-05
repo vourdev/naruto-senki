@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PainTendoRainBg</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">52</p>
+			<p type="attackRangeY">50</p>
+			<p type="cd">0</p>
+			<p type="behaviour">ScreenBackdrop</p>
+			<p type="backdropInset">2,2,2,2</p>
+		</data>
+		<frame><f>Pain_Tuji2_Move_01</f></frame>
+	</action>
+	<action name="Walk"><frame /></action>
+	<action name="Hurt"><frame /></action>
+	<action name="AirHurt"><frame /></action>
+	<action name="KnockDown"><frame /></action>
+	<action name="Float"><frame /></action>
+	<action name="Dead"><frame /></action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_01</f>
+			<f>Pain_Tuji2_Move_02</f>
+			<f>Pain_Tuji2_Move_03</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<f>Pain_Tuji2_Move_05</f>
+			<f>Pain_Tuji2_Move_06</f>
+			<f>Pain_Tuji2_Move_07</f>
+			<f>Pain_Tuji2_Move_08</f>
+			<f>Pain_Tuji2_Move_09</f>
+			<f>Pain_Tuji2_Move_10</f>
+			<f>Pain_Tuji2_Move_04</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

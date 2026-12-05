@@ -431,6 +431,7 @@
 			<e type="setAttackBox">ac_hit</e>
 			<f>Pain_Nagato_Skill05_19</f>
 			<e type="setAttackBox">ac_hit</e>
+			<e type="setMon">PainTendoRinneganBg</e>
 			<e type="setMon">PainPaperRain</e>
 			<f>Pain_Nagato_Skill05_20</f>
 			<f>Pain_Nagato_Skill05_22</f>
@@ -680,7 +681,9 @@
 			<e type="setAttackBox">c_hit</e>
 			<f>Pain_AnimalPath_Skill01_20</f>
 			<e type="setSound">Audio/Pain/Pain1ougis.ogg</e>
+			<e type="setMon">PainTendoRinneganBg</e>
 			<e type="setMon">PainPaperRain</e>
+			<e type="setMon">PainTendoRainBg</e>
 			<e type="setMon">PainTuji2</e>
 			<f>Pain_Nagato_Skill05_20</f>
 			<f>Pain_Nagato_Skill05_22</f>

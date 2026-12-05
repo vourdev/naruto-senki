@@ -49,6 +49,7 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
+			<e type="setCommand">setInvisible</e>
 			<e type="setMon">PainShoryu</e>
 			<e type="setCommand">reTransport</e>
 			<f>Pain_Tuji2_Move_01</f>
