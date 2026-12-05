@@ -471,8 +471,8 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
     special_specs = {
         "Itachi": (WORKSPACE / "raw_assets" / "ninja_storm_connections_extracted" / "Sliced_Sprites" / "Unit" / "Record" / "ItachiEdo_full.png", 218.0, 66.0, 0.92),
         "ETMadara": (PROJECT_ROOT / "Resources" / "Ougis" / "ETMadara_CutIn.png", 106.0, 86.0, 0.98),
-        # adult Sasuke (cloak) from the NxB Ninja Voltage render, matching the battle sprite
-        "ShindenSasuke": (WORKSPACE / "raw_assets" / "branding" / "face_refs" / "slain" / "ShindenSasuke_NxB_Voltage.png", 231.9, 134.5, 1.35),
+        # adult Sasuke (cloak) from the user's NxB Ninja Tribes render, matching the battle sprite
+        "ShindenSasuke": (WORKSPACE / "raw_assets" / "branding" / "face_refs" / "slain" / "ShindenSasuke_NxB_Tribes.png", 220.8, 100.9, 1.05),
     }
     if hero in special_specs:
         sp_path, ex, ey, k = special_specs[hero]
