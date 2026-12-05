@@ -594,91 +594,91 @@
 			<key>frame</key>
 			<string>{{1301,372},{246,232}}</string>
 			<key>offset</key>
-			<string>{-18,-8}</string>
+			<string>{-10,-8}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{19,19},{246,232}}</string>
+			<string>{{21,19},{246,232}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>ShindenSusanoo_Attack_04</key>
 		<dict>
 			<key>frame</key>
 			<string>{{727,794},{232,222}}</string>
 			<key>offset</key>
-			<string>{-35,-9}</string>
+			<string>{-17,-9}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{9,25},{232,222}}</string>
+			<string>{{21,25},{232,222}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>ShindenSusanoo_Attack_05</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1366,910},{192,228}}</string>
 			<key>offset</key>
-			<string>{-45,-10}</string>
+			<string>{-35,-10}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{19,23},{192,228}}</string>
+			<string>{{23,23},{192,228}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>ShindenSusanoo_Attack_06</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1035,372},{264,228}}</string>
 			<key>offset</key>
-			<string>{-15,8}</string>
+			<string>{7,8}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{13,5},{264,228}}</string>
+			<string>{{29,5},{264,228}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>ShindenSusanoo_Attack_08</key>
 		<dict>
 			<key>frame</key>
 			<string>{{759,369},{274,228}}</string>
 			<key>offset</key>
-			<string>{-12,10}</string>
+			<string>{14,10}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{11,3},{274,228}}</string>
+			<string>{{31,3},{274,228}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>ShindenSusanoo_Attack_09</key>
 		<dict>
 			<key>frame</key>
 			<string>{{337,901},{178,230}}</string>
 			<key>offset</key>
-			<string>{-42,9}</string>
+			<string>{-36,9}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
 			<string>{{29,3},{178,230}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>ShindenSusanoo_Attack_10</key>
 		<dict>
 			<key>frame</key>
 			<string>{{517,901},{178,228}}</string>
 			<key>offset</key>
-			<string>{-40,8}</string>
+			<string>{-38,8}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{31,5},{178,228}}</string>
+			<string>{{27,5},{178,228}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>ShindenSusanoo_Idle_01</key>
 		<dict>

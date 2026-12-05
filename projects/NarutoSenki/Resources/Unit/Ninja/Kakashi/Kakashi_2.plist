@@ -9,91 +9,91 @@
 			<key>frame</key>
 			<string>{{1079,174},{222,228}}</string>
 			<key>offset</key>
-			<string>{-20,-10}</string>
+			<string>{-18,-10}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{29,23},{222,228}}</string>
+			<string>{{25,23},{222,228}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>KakashiSusanoo_Attack_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{776,363},{184,246}}</string>
 			<key>offset</key>
-			<string>{-53,-1}</string>
+			<string>{-37,-1}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{15,5},{184,246}}</string>
+			<string>{{25,5},{184,246}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>KakashiSusanoo_Attack_04</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1392,1},{232,222}}</string>
 			<key>offset</key>
-			<string>{-35,-9}</string>
+			<string>{-17,-9}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{9,25},{232,222}}</string>
+			<string>{{21,25},{232,222}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>KakashiSusanoo_Attack_05</key>
 		<dict>
 			<key>frame</key>
 			<string>{{970,618},{192,228}}</string>
 			<key>offset</key>
-			<string>{-45,-10}</string>
+			<string>{-35,-10}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{19,23},{192,228}}</string>
+			<string>{{23,23},{192,228}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>KakashiSusanoo_Attack_07</key>
 		<dict>
 			<key>frame</key>
 			<string>{{776,618},{192,230}}</string>
 			<key>offset</key>
-			<string>{-61,9}</string>
+			<string>{-43,9}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{3,3},{192,230}}</string>
+			<string>{{15,3},{192,230}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>KakashiSusanoo_Attack_09</key>
 		<dict>
 			<key>frame</key>
 			<string>{{970,848},{178,230}}</string>
 			<key>offset</key>
-			<string>{-42,9}</string>
+			<string>{-36,9}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
 			<string>{{29,3},{178,230}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>KakashiSusanoo_Attack_10</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1150,905},{178,228}}</string>
 			<key>offset</key>
-			<string>{-40,8}</string>
+			<string>{-38,8}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{31,5},{178,228}}</string>
+			<string>{{27,5},{178,228}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>KakashiSusanoo_Idle_01</key>
 		<dict>

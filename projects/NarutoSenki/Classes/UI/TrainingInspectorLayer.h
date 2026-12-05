@@ -44,7 +44,7 @@ private:
 
 	void openComPicker();
 	void closeComPicker();
-	void populateComPickerPage();
+	void populateComPickerPage(bool popIn = true);
 	void onComPickerConfirm(Ref *sender);
 	void focusComPickerHero(const std::string &hero, bool animated);
 	void applyComPickerHero(const std::string &hero);

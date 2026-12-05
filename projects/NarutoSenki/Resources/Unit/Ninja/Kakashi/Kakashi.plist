@@ -9,39 +9,39 @@
 			<key>frame</key>
 			<string>{{1698,1505},{246,232}}</string>
 			<key>offset</key>
-			<string>{-18,-8}</string>
+			<string>{-10,-8}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{19,19},{246,232}}</string>
+			<string>{{21,19},{246,232}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>KakashiSusanoo_Attack_06</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1148,1783},{264,228}}</string>
 			<key>offset</key>
-			<string>{-15,8}</string>
+			<string>{7,8}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{13,5},{264,228}}</string>
+			<string>{{29,5},{264,228}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>KakashiSusanoo_Attack_08</key>
 		<dict>
 			<key>frame</key>
 			<string>{{872,1783},{274,228}}</string>
 			<key>offset</key>
-			<string>{-12,10}</string>
+			<string>{14,10}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{11,3},{274,228}}</string>
+			<string>{{31,3},{274,228}}</string>
 			<key>sourceSize</key>
-			<string>{320,254}</string>
+			<string>{308,254}</string>
 		</dict>
 		<key>Kakashi_Float_02</key>
 		<dict>

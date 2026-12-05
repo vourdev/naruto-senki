@@ -972,7 +972,7 @@ void TrainingInspectorLayer::closeComPicker()
 		_topMenu->setEnabled(true);
 }
 
-void TrainingInspectorLayer::populateComPickerPage()
+void TrainingInspectorLayer::populateComPickerPage(bool popIn)
 {
 	if (!_pickerGridNode)
 		return;
@@ -1018,11 +1018,15 @@ void TrainingInspectorLayer::populateComPickerPage()
 				icon->setScale(kCellIcon / maxDim);
 			icon->setPosition(Vec2(cx, cy));
 			// pop in row by row like the NSWOS select grid
-			const float base = icon->getScale();
-			icon->setScale(base * 0.6f);
-			icon->setOpacity(0);
-			icon->runAction(newSequence(DelayTime::create(0.025f * slot),
-										Spawn::createWithTwoActions(FadeIn::create(0.12f), CCEaseBackOut::create(ScaleTo::create(0.18f, base)))));
+			// (only when a page opens: tapping a hero redraws the grid without any motion)
+			if (popIn)
+			{
+				const float base = icon->getScale();
+				icon->setScale(base * 0.6f);
+				icon->setOpacity(0);
+				icon->runAction(newSequence(DelayTime::create(0.025f * slot),
+											Spawn::createWithTwoActions(FadeIn::create(0.12f), CCEaseBackOut::create(ScaleTo::create(0.18f, base)))));
+			}
 			_pickerGridNode->addChild(icon, 1);
 		}
 
@@ -1055,7 +1059,6 @@ void TrainingInspectorLayer::populateComPickerPage()
 				const float sc = (kCellIcon + 8.0f) / std::max(1.0f, m);
 				_pickerCursor->setScale(sc);
 				_pickerCursor->setPosition(Vec2(cx, cy));
-				_pickerCursor->runAction(RepeatForever::create(newSequence(ScaleTo::create(0.45f, sc * 1.06f), ScaleTo::create(0.45f, sc))));
 				_pickerGridNode->addChild(_pickerCursor, 2);
 			}
 		}
@@ -1120,7 +1123,7 @@ void TrainingInspectorLayer::focusComPickerHero(const std::string &hero, bool an
 		fitLabel(_pickerStateLabel, 7.5f, kPreviewW - 16.0f);
 		_pickerStateLabel->setColor(active ? ccc3(240, 212, 130) : ccc3(190, 200, 210));
 	}
-	populateComPickerPage();
+	populateComPickerPage(false);
 }
 
 void TrainingInspectorLayer::onComPickerConfirm(Ref *sender)
@@ -1266,7 +1269,7 @@ void TrainingInspectorLayer::ccTouchEnded(Touch *touch, Event *event)
 			else
 			{
 				nswos::playUiSfx(nswos::UiSfx::Hover);
-				focusComPickerHero(tapped, true);
+				focusComPickerHero(tapped, false);
 			}
 			return;
 		}
