@@ -74,6 +74,7 @@ HEROES = {
     "Cee": "one_form", "Mizuki": "one_form", "Aoba": "one_form", "Raido": "one_form", "Motoi": "one_form", "PainRoninSamurai": "one_form",
     "Rin": "one_form", "Raikage3": "one_form", "Rasa": "one_form", "ObitoWar": "one_form",
     "Haku": "one_form",
+    "MetalLee": "one_form", "SumireKakei": "one_form",
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "Jiraiya": "two_form_base", "SageJiraiya": "two_form_final",
@@ -94,7 +95,8 @@ HEROES = {
     "Momoshiki": "two_form_base", "MomoshikiImmortal": "two_form_final",
     # ShindenSasuke (adult Sasuke pack, ougi 2 = fire rain)
     "ShindenSasuke": "one_form",
-    "Boruto": "three_form_base", "Borushiki": "three_form_mid", "BorutoTBV": "three_form_final",
+    # base Boruto left the roster: Borushiki (base) -> BorutoTBV (final)
+    "Borushiki": "two_form_base", "BorutoTBV": "two_form_final",
     "KonohamaruAdult": "one_form",
     # V6 Boruto-era packages
     "Kawaki": "two_form_base", "KawakiAdult": "two_form_final",
@@ -102,6 +104,10 @@ HEROES = {
     "OugaYatsume": "one_form",
     "Matsuri": "one_form",
     "KillerBee": "one_form",
+    "Temari": "one_form",
+    "Tenten": "one_form",
+    "Fukasaku": "one_form",
+    "Akatsuchi": "one_form",
     # three forms: weak early, strong late (first two forms are stock)
     "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm
 }
@@ -112,10 +118,10 @@ NOT_ON_CURVE = frozenset([
     "DanzoAwakened", "Darui", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
     "Hidan", "Ibiki", "Ino", "Iruka", "Izuna",
     "Jirobo", "Jugo", "Juzo", "Kaguya",
-    "Kidomaru", "Kimimaro", "Kisame", "Kushimaru", "Lee", "Menma", "Mifune",
+    "Kidomaru", "Kimimaro", "Kushimaru", "Lee", "Menma", "Mifune",
     "MinatoHokage", "Naruto", "Omoi", "Orochimaru",
     "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
-    "Sakura", "Sasori", "Shikamaru", "Shino", "Suigetsu", "Tayuya", "Temari", "Tenten",
+    "Sakura", "Sasori", "Shikamaru", "Shino", "Suigetsu", "Tayuya",
     "Torune", "Tsunade", "Utakata", "Zabuza", "Zetsu"
 ])
 

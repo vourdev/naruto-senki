@@ -1,0 +1,818 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MetalLee</p>
+			<p type="attackValue">4000</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">100</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>MetalLee_Idle_001</f>
+			<f>MetalLee_Idle_001</f>
+			<f>MetalLee_Idle_002</f>
+			<f>MetalLee_Idle_002</f>
+			<f>MetalLee_Idle_003</f>
+			<f>MetalLee_Idle_003</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>MetalLee_Walk_01</f>
+			<e type="setMove">2</e>
+			<f>MetalLee_Walk_02</f>
+			<e type="setSound">Audio/MetalLee/step3.ogg</e>
+			<e type="setMove">2</e>
+			<f>MetalLee_Walk_03</f>
+			<e type="setMove">2</e>
+			<f>MetalLee_Walk_04</f>
+			<e type="setMove">2</e>
+			<f>MetalLee_Walk_05</f>
+			<e type="setSound">Audio/MetalLee/step3.ogg</e>
+			<e type="setMove">2</e>
+			<f>MetalLee_Walk_06</f>
+			<e type="setMove">2</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>MetalLee_Hurt_01</f>
+			<f>MetalLee_Hurt_02</f>
+			<e type="setSound">Audio/MetalLee/hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>MetalLee_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>MetalLee_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>MetalLee_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>MetalLee_KnockDown_03</f>
+			<e type="setDelay">30</e>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>MetalLee_Float_01</f>
+			<f>MetalLee_Float_01</f>
+			<f>MetalLee_Float_01</f>
+			<f>MetalLee_Float_02</f>
+			<f>MetalLee_Float_02</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>MetalLee_KnockDown_01</f>
+			<f>MetalLee_KnockDown_02</f>
+			<e type="setSound">Audio/MetalLee/dies.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MetalLee_NAttack_01</f>
+			<e type="setDelay">10</e>
+			<f>MetalLee_NAttack_02</f>
+			<e type="setBullet">MetalLeeNHit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>MetalLee_NAttack_03</f>
+			<e type="setDelay">10</e>
+			<f>MetalLee_NAttack_04</f>
+			<e type="setBullet">MetalLeeNHit</e>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/MetalLee/hok.ogg</e>
+			<f>MetalLee_NAttack_05</f>
+			<e type="setDelay">10</e>
+			<f>MetalLee_NAttack_06</f>
+			<e type="setMove">8</e>
+			<f>MetalLee_NAttack_07</f>
+			<e type="setBullet">MetalLeeNHit</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>MetalLee_NAttack_08</f>
+			<f>MetalLee_NAttack_09</f>
+			<f>MetalLee_NAttack_10</f>
+			<e type="setBullet">MetalLeeNHit</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>MetalLee_NAttack_11</f>
+			<f>MetalLee_NAttack_09</f>
+			<f>MetalLee_NAttack_12</f>
+			<e type="setBullet">MetalLeeNHit</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>MetalLee_NAttack_13</f>
+			<f>MetalLee_NAttack_14</f>
+			<f>MetalLee_NAttack_01</f>
+			<e type="setDelay">10</e>
+			<f>MetalLee_NAttack_02</f>
+			<e type="setBullet">MetalLeeNHit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>MetalLee_NAttack_03</f>
+			<e type="setDelay">10</e>
+			<f>MetalLee_NAttack_04</f>
+			<e type="setBullet">MetalLeeNHit</e>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/MetalLee/hok.ogg</e>
+			<f>MetalLee_NAttack_05</f>
+			<e type="setDelay">10</e>
+			<f>MetalLee_NAttack_06</f>
+			<e type="setMove">8</e>
+			<f>MetalLee_NAttack_07</f>
+			<e type="setBullet">MetalLeeNHit</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>MetalLee_NAttack_08</f>
+			<f>MetalLee_NAttack_09</f>
+			<f>MetalLee_NAttack_10</f>
+			<e type="setBullet">MetalLeeNHit</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>MetalLee_NAttack_11</f>
+			<f>MetalLee_NAttack_09</f>
+			<f>MetalLee_NAttack_12</f>
+			<e type="setBullet">MetalLeeNHit</e>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>MetalLee_NAttack_13</f>
+			<f>MetalLee_NAttack_14</f>
+			
+			
+			
+
+❗
+
+		
+	❗❗
+
+
+  <e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/MetalLee/ikimasyo.ogg</e>
+			<f>MetalLee_AdlChg_01</f>
+			<e type="setSound">Audio/MetalLee/AuraGates.ogg</e>
+			<f>MetalLee_AdlChg_02</f>
+			<f>MetalLee_AdlChg_03</f>
+			<f>MetalLee_AdlChg_04</f>
+			<f>MetalLee_AdlChg_05</f>
+			<f>MetalLee_AdlChg_06</f>
+			<f>MetalLee_AdlChg_07</f>
+			<e type="setCommand">reInvincible</e>
+			<f>MetalLee_NAttack_21</f>
+			<e type="setDelay">10</e>
+			<e type="setMove">12</e>
+			<f>MetalLee_NAttack_22</f>
+			<e type="setSound">Audio/MetalLee/punch_1.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/MetalLee/seik.ogg</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>MetalLee_NAttack_23</f>
+			<f>MetalLee_NAttack_24</f>
+			<e type="setMove">8</e>
+			<f>MetalLee_NAttack_25</f>
+			<f>MetalLee_NAttack_26</f>
+			<f>MetalLee_NAttack_27</f>
+			<e type="setMove">12</e>
+			<f>MetalLee_NAttack_28</f>
+			<e type="setSound">Audio/MetalLee/punch_2.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/MetalLee/seik.ogg</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>MetalLee_NAttack_29</f>
+			<f>MetalLee_NAttack_30</f>
+			<f>MetalLee_NAttack_31</f>
+			<e type="setDelay">10</e>
+			<e type="setMove">60</e>
+			<f>MetalLee_NAttack_32</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/MetalLee/hit3.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/MetalLee/huats.ogg</e>
+			<f>MetalLee_NAttack_33</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>MetalLee_NAttack_34</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>MetalLee_NAttack_35</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">o2_hit</e>
+			<f>MetalLee_NAttack_36</f>
+			<e type="setDelay">-2</e>
+			<e type="setMove">60</e>
+			<f>MetalLee_NAttack_32</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/MetalLee/hit3.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>MetalLee_NAttack_33</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>MetalLee_NAttack_34</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>MetalLee_NAttack_35</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MetalLee_NAttack_36</f>
+			<e type="setDelay">-2</e>
+			<f>MetalLee_NAttack_37</f>
+			<e type="setDelay">-2</e>
+			<f>MetalLee_NAttack_38</f>
+			<e type="setDelay">-2</e>
+			<e type="setMove">30</e>
+			<f>MetalLee_NAttack_39</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/MetalLee/Hit.ogg</e>
+			<e type="setMove">30</e>
+			<f>MetalLee_NAttack_40</f>
+			<e type="setDelay">-2</e>
+			<e type="setMove">30</e>
+			<f>MetalLee_NAttack_41</f>
+			<e type="setDelay">-2</e>
+			<f>MetalLee_NAttack_42</f>
+			<e type="setDelay">-2</e>
+			<f>MetalLee_NAttack_43</f>
+			<f>MetalLee_NAttack_44</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MetalLee_NAttack_45</f>
+			<e type="setDelay">-2</e>
+			<f>MetalLee_NAttack_46</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>MetalLee_NAttack_47</f>
+			<e type="setDelay">-2</e>
+			<f>MetalLee_NAttack_48</f>
+			<e type="setSound">Audio/Effect/damage_o2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/MetalLee/saah.ogg</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>MetalLee_NAttack_49</f>
+			<f>MetalLee_NAttack_50</f>
+			<f>MetalLee_NAttack_51</f>
+			<f>MetalLee_NAttack_52</f>
+			<f>MetalLee_NAttack_53</f>
+			<f>MetalLee_NAttack_54</f>
+			<f>MetalLee_NAttack_55</f>
+			<f>MetalLee_NAttack_56</f>
+			<f>MetalLee_NAttack_57</f>
+			<e type="setSound">Audio/MetalLee/landing2.ogg</e>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">244</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+			<p type="combatPoint">1040</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/MetalLee/Hoa.ogg</e>
+			<f>MetalLee_Skill01_001</f>
+			<e type="setCharge">200</e>
+			<f>MetalLee_Skill01_002</f>
+			<e type="setSound">Audio/Effect/damage_o2.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>MetalLee_Skill01_003</f>
+			<f>MetalLee_Skill01_004</f>
+			<f>MetalLee_Skill01_005</f>
+			<f>MetalLee_Skill01_006</f>
+			<f>MetalLee_Skill01_007</f>
+			<f>MetalLee_Skill01_008</f>
+			<e type="setSound">Audio/MetalLee/N2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>MetalLee_Skill01_009</f>
+			<f>MetalLee_Skill01_010</f>
+			<f>MetalLee_Skill01_011</f>
+			<f>MetalLee_Skill01_012</f>
+			<e type="setSound">Audio/MetalLee/EfxJump2.ogg</e>
+			<f>MetalLee_Skill01_013</f>
+			<f>MetalLee_Skill01_014</f>
+			<f>MetalLee_Skill01_015</f>
+			<f>MetalLee_Skill01_016</f>
+			<f>MetalLee_Skill01_017</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Effect/damage_i2.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>MetalLee_Skill01_018</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/MetalLee/Duar.ogg</e>
+			<f>MetalLee_Skill01_019</f>
+			<e type="setDelay">-2</e>
+			<f>MetalLee_Skill01_020</f>
+			<e type="setDelay">-2</e>
+			<f>MetalLee_Skill01_021</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>MetalLee_Skill01_021</f>
+			<f>MetalLee_Skill01_023</f>
+			<f>MetalLee_Skill01_024</f>
+			<f>MetalLee_Skill01_025</f>
+			<f>MetalLee_Skill01_026</f>
+			<f>MetalLee_Skill01_027</f>
+			<f>MetalLee_Skill01_028</f>
+			<f>MetalLee_NAttack_57</f>
+			<e type="setSound">Audio/MetalLee/landing2.ogg</e>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">333</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">20</p>
+			<p type="combatPoint">1840</p>
+		</data>
+		<frame>
+			<f>MetalLee_Skill02_001</f>
+			<e type="setDelay">10</e>
+			<f>MetalLee_Skill02_002</f>
+			<e type="setCharge">300</e>
+			<f>MetalLee_Skill02_003</f>
+			<e type="setSound">Audio/MetalLee/rock_hit.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>MetalLee_Skill02_004</f>
+			<f>MetalLee_Skill02_005</f>
+			<f>MetalLee_Skill02_006</f>
+			<e type="setCharge">200</e>
+			<f>MetalLee_Skill02_007</f>
+			<e type="setSound">Audio/MetalLee/rock_hit2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/MetalLee/kagebuyo.ogg</e>
+			<f>MetalLee_Skill02_008</f>
+			<f>MetalLee_Skill02_009</f>
+			<f>MetalLee_Skill02_010</f>
+			<f>MetalLee_Skill02_011</f>
+			<e type="setSound">Audio/MetalLee/Hit.ogg</e>
+			<f>MetalLee_Skill02_012</f>
+			<f>MetalLee_KisameNOL</f>
+			<e type="setCharge">280</e>
+			<f>MetalLee_KisameNOL</f>
+			<f>MetalLee_Skill02_013</f>
+			<f>MetalLee_Skill02_014</f>
+			<f>MetalLee_Skill02_015</f>
+			<e type="setSound">Audio/MetalLee/Bukgh.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>MetalLee_Skill02_016</f>
+			<f>MetalLee_Skill02_017</f>
+			<f>MetalLee_Skill02_018</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MetalLee_Skill02_019</f>
+			<f>MetalLee_Skill02_020</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MetalLee_Skill02_021</f>
+			<f>MetalLee_Skill02_022</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MetalLee_Skill02_023</f>
+			<f>MetalLee_Skill02_024</f>
+			<f>MetalLee_Skill02_025</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">25</p>
+			<p type="combatPoint">3700</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/MetalLee/twi.ogg</e>
+			<f>MetalLee_Skill03_001</f>
+			<e type="setDelay">30</e>
+			<e type="setSound">Audio/MetalLee/Panics.ogg</e>
+			<f>MetalLee_Skill03_002</f>
+			<f>MetalLee_Skill03_003</f>
+			<f>MetalLee_Skill03_002</f>
+			<f>MetalLee_Skill03_003</f>
+			<f>MetalLee_Skill03_002</f>
+			<f>MetalLee_Skill03_003</f>
+			<e type="setBuff">17</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1720</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">3440</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/MetalLee/angry0.ogg</e>
+			<f>MetalLee_Skill04_001</f>
+			<f>MetalLee_Skill04_002</f>
+			<e type="setCommand">setInvincible</e>
+			<f>MetalLee_Skill04_003</f>
+			<e type="setSound">Audio/MetalLee/GaaraWar_Skill_04_04.ogg</e>
+			<f>MetalLee_Skill04_004</f>
+			<f>MetalLee_Skill04_005</f>
+			<f>MetalLee_Skill04_006</f>
+			<f>MetalLee_Skill04_007</f>
+			<f>MetalLee_Skill04_008</f>
+			<e type="setCommand">reInvincible</e>
+			<f>MetalLee_Skill04_009</f>
+			<f>MetalLee_Skill04_010</f>
+			<e type="setCharge">430</e>
+			<e type="setSound">Audio/MetalLee/yat.ogg</e>
+			<f>MetalLee_Skill04_011</f>
+			<e type="setSound">Audio/MetalLee/HitDMG4.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MetalLee_Skill04_012</f>
+			<e type="setChargeB">60</e>
+			<f>MetalLee_Skill04_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setChargeB">60</e>
+			<f>MetalLee_Skill04_014</f>
+			<e type="setChargeB">60</e>
+			<f>MetalLee_Skill04_015</f>
+			<e type="setChargeB">60</e>
+			<f>MetalLee_Skill04_016</f>
+			<f>MetalLee_Skill04_017</f>
+			<f>MetalLee_Skill04_018</f>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">176</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">9280</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<f>MetalLee_Skill05_01</f>
+			<f>MetalLee_Skill05_02</f>
+			<e type="setCharge">200</e>
+			<f>MetalLee_Skill05_03</f>
+			<e type="setSound">Audio/MetalLee/huaat.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/MetalLee/Pukul.ogg</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>MetalLee_Skill05_04</f>
+			<f>MetalLee_Skill05_05</f>
+			<f>MetalLee_Skill05_06</f>
+			<f>MetalLee_Skill05_07</f>
+			<e type="setDelay">10</e>
+			<e type="setMove">60</e>
+			<f>MetalLee_Skill05_08</f>
+			<e type="setSound">Audio/MetalLee/rock_hit2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>MetalLee_Skill05_09</f>
+			<f>MetalLee_Skill05_10</f>
+			<f>MetalLee_Skill05_11</f>
+			<f>MetalLee_Skill05_12</f>
+			<e type="setSound">Audio/MetalLee/kagebuyo0.ogg</e>
+			<f>MetalLee_Skill05_13</f>
+			<e type="setSound">Audio/MetalLee/Hit.ogg</e>
+			<f>MetalLee_Skill05_14</f>
+			<f>MetalLee_KisameNOL</f>
+			<e type="setCharge">200</e>
+			<f>MetalLee_KisameNOL</f>
+			<f>MetalLee_Skill05_15</f>
+			<f>MetalLee_Skill05_16</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MetalLee_Skill05_17</f>
+			<f>MetalLee_Skill05_18</f>
+			<f>MetalLee_Skill05_19</f>
+			<f>MetalLee_Skill05_20</f>
+			<f>MetalLee_Skill05_21</f>
+			<f>MetalLee_Skill05_22</f>
+			<f>MetalLee_Skill05_23</f>
+			<f>MetalLee_Skill05_24</f>
+			<e type="setSound">Audio/MetalLee/whip0.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>MetalLee_Skill05_25</f>
+			<f>MetalLee_Skill05_26</f>
+			<f>MetalLee_Skill05_27</f>
+			<f>MetalLee_Skill05_28</f>
+			<f>MetalLee_Skill05_29</f>
+			<f>MetalLee_Skill05_30</f>
+			<e type="setSound">Audio/MetalLee/Die.ogg</e>
+			<e type="setDelay">10</e>
+			<f>MetalLee_Skill05_31</f>
+			<e type="setDelay">10</e>
+			<f>MetalLee_Skill05_32</f>
+			<e type="setDelay">30</e>
+			<e type="setOugis">10</e>
+			<e type="setBullet">MetalLeepreBgFr</e>
+			<f>MetalLee_Skill05_001</f>
+			<e type="setSound">Audio/MetalLee/fire_effect.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>MetalLee_Skill05_002</f>
+			<f>MetalLee_Skill05_003</f>
+			<e type="setSound">Audio/MetalLee/M2.ogg</e>
+			<f>MetalLee_Skill05_004</f>
+			<e type="setSound">Audio/MetalLee/fire_effect.ogg</e>
+			<e type="setAttackBox">sl_hit</e>
+			<f>MetalLee_Skill05_005</f>
+			<f>MetalLee_Skill05_006</f>
+			<f>MetalLee_Skill05_007</f>
+			<e type="setSound">Audio/MetalLee/fire_effect.ogg</e>
+			<e type="setSound">Audio/MetalLee/goong.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>MetalLee_Skill05_008</f>
+			<f>MetalLee_Skill05_009</f>
+			<f>MetalLee_Skill05_010</f>
+			<e type="setSound">Audio/MetalLee/fire_effect.ogg</e>
+			<e type="setAttackBox">sl_hit</e>
+			<f>MetalLee_Skill05_011</f>
+			<f>MetalLee_Skill05_012</f>
+			<f>MetalLee_Skill05_013</f>
+			<e type="setSound">Audio/MetalLee/fire_effect.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>MetalLee_Skill05_014</f>
+			<f>MetalLee_Skill05_015</f>
+			<f>MetalLee_Skill05_016</f>
+			<e type="setSound">Audio/MetalLee/fire_effect.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<f>MetalLee_Skill05_017</f>
+			<e type="setCharge">280</e>
+			<f>MetalLee_Skill05_018</f>
+			<e type="setSound">Audio/MetalLee/EfxJump2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/MetalLee/huats.ogg</e>
+			<f>MetalLee_Skill05_019</f>
+			<f>MetalLee_Skill05_020</f>
+			<f>MetalLee_Skill05_021</f>
+			<e type="setSound">Audio/MetalLee/Wush.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MetalLee_Skill05_022</f>
+			<f>MetalLee_Skill05_023</f>
+			<e type="setSound">Audio/MetalLee/Wush.ogg</e>
+			<f>MetalLee_Skill05_024</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MetalLee_Skill05_025</f>
+			<e type="setSound">Audio/MetalLee/Wush.ogg</e>
+			<f>MetalLee_Skill05_026</f>
+			<f>MetalLee_Skill05_027</f>
+			<e type="setSound">Audio/MetalLee/Wush.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MetalLee_Skill05_028</f>
+			<f>MetalLee_Skill05_029</f>
+			<e type="setSound">Audio/MetalLee/Wush.ogg</e>
+			<f>MetalLee_Skill05_030</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MetalLee_Skill05_031</f>
+			<e type="setSound">Audio/MetalLee/Wush.ogg</e>
+			<f>MetalLee_Skill05_032</f>
+			<f>MetalLee_Skill05_033</f>
+			<e type="setSound">Audio/MetalLee/Wush.ogg</e>
+			<f>MetalLee_Skill05_034</f>
+			<f>MetalLee_Skill05_035</f>
+			<e type="setSound">Audio/MetalLee/Tangkis.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MetalLee_Skill05_036</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MetalLee_Skill05_037</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MetalLee_Skill05_038</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MetalLee_Skill05_039</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MetalLee_Skill05_040</f>
+			<f>MetalLee_Skill05_041</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MetalLee_Skill05_042</f>
+			<f>MetalLee_Skill05_043</f>
+			<f>MetalLee_Skill05_044</f>
+			<e type="setSound">Audio/MetalLee/hyper_punch.ogg</e>
+			<e type="setAttackBox">f2_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>MetalLee_Skill05_045</f>
+			<f>MetalLee_Skill05_046</f>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<f>MetalLee_Skill05_047</f>
+			<f>MetalLee_Skill05_048</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>MetalLee_Skill05_049</f>
+			<f>MetalLee_Skill05_050</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<f>MetalLee_Skill05_051</f>
+			<f>MetalLee_Skill05_052</f>
+			<e type="setDelay">-4</e>
+			<e type="setMove">-3</e>
+			<f>MetalLee_Skill05_053</f>
+			<e type="setDelay">-4</e>
+			<e type="setMove">-3</e>
+			<f>MetalLee_Skill05_054</f>
+			<e type="setDelay">-4</e>
+			<e type="setMove">-3</e>
+			<f>MetalLee_Skill05_055</f>
+			<e type="setDelay">-4</e>
+			<e type="setMove">-3</e>
+			<f>MetalLee_Skill05_056</f>
+			<e type="setDelay">-4</e>
+			<e type="setMove">-3</e>
+			<f>MetalLee_Skill05_057</f>
+			<e type="setDelay">-4</e>
+			<e type="setMove">-3</e>
+			<f>MetalLee_Skill05_058</f>
+			<e type="setDelay">-4</e>
+			<e type="setMove">-3</e>
+			<f>MetalLee_Skill05_059</f>
+			<e type="setDelay">-4</e>
+			<e type="setMove">-3</e>
+			<f>MetalLee_Skill05_060</f>
+			<e type="setDelay">-4</e>
+			<f>MetalLee_Skill05_061</f>
+			<e type="setDelay">-4</e>
+			<f>MetalLee_NAttack_57</f>
+			<e type="setSound">Audio/MetalLee/landing2.ogg</e>
+			<e type="setDelay">30</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MetalLee_Skill10_001</f>
+			<f>MetalLee_Skill10_002</f>
+		</frame>
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MetalLee_Skill11_001</f>
+			<e type="setDelay">10</e>
+			<f>MetalLee_Skill11_002</f>
+			<e type="setSound">Audio/MetalLee/puik.ogg</e>
+			<f>MetalLee_Skill11_003</f>
+			<f>MetalLee_Skill11_004</f>
+			<e type="setDelay">10</e>
+			<f>MetalLee_Skill11_005</f>
+			<e type="setSound">Audio/MetalLee/puik.ogg</e>
+			<f>MetalLee_Skill11_005</f>
+		</frame>
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">135</p>
+			<p type="attackRangeX">25</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MetalLee_Skill12_001</f>
+			<e type="setDelay">10</e>
+			<f>MetalLee_Skill12_002</f>
+			<e type="setCharge">280</e>
+			<f>MetalLee_Skill12_003</f>
+			<e type="setSound">Audio/MetalLee/rock_hit.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setSound">Audio/MetalLee/seik.ogg</e>
+			<f>MetalLee_Skill12_004</f>
+			<f>MetalLee_Skill12_005</f>
+			<f>MetalLee_Skill12_006</f>
+			<f>MetalLee_Skill12_007</f>
+			<e type="setCharge">160</e>
+			<f>MetalLee_Skill12_008</f>
+			<e type="setSound">Audio/MetalLee/rock_hit.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setSound">Audio/MetalLee/hurt0.ogg</e>
+			<f>MetalLee_Skill12_009</f>
+			<f>MetalLee_Skill12_010</f>
+			<f>MetalLee_Skill12_011</f>
+			<e type="setChargeB">-150</e>
+			<f>MetalLee_Skill12_012</f>
+			<f>MetalLee_Skill12_013</f>
+			<f>MetalLee_Skill12_014</f>
+			<e type="setChargeB">-60</e>
+			<f>MetalLee_Skill12_015</f>
+			<f>MetalLee_Skill12_016</f>
+			<f>MetalLee_Skill12_017</f>
+			<e type="setCommand">setInvincible</e>
+			<e type="setCharge">380</e>
+			<f>MetalLee_Skill12_018</f>
+			<e type="setBullet">MetalLeeWvfx</e>
+			<e type="setSound">Audio/Effect/damage_o2.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/MetalLee/panic.ogg</e>
+			<e type="setChargeB">30</e>
+			<f>MetalLee_Skill12_019</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">30</e>
+			<f>MetalLee_Skill12_020</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">30</e>
+			<f>MetalLee_Skill12_021</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>MetalLee_Skill12_018</f>
+			<e type="setBullet">MetalLeeWvfx</e>
+			<e type="setSound">Audio/Effect/damage_o2.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">30</e>
+			<f>MetalLee_Skill12_019</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">30</e>
+			<f>MetalLee_Skill12_020</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">30</e>
+			<f>MetalLee_Skill12_021</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>MetalLee_Skill12_022</f>
+			<e type="setCommand">reInvincible</e>
+			<e type="setDelay">30</e>
+			<e type="setCharge">180</e>
+			<f>MetalLee_Skill12_023</f>
+			<e type="setSound">Audio/MetalLee/rock_hit2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setSound">Audio/MetalLee/hurt.ogg</e>
+			<e type="setJump">true</e>
+			<f>MetalLee_Skill12_024</f>
+			<f>MetalLee_Skill12_025</f>
+			<e type="setSound">Audio/MetalLee/Efx3_1.ogg</e>
+			<f>MetalLee_Skill12_026</f>
+			<f>MetalLee_Skill12_027</f>
+			<f>MetalLee_Skill12_028</f>
+			<f>MetalLee_Skill12_029</f>
+			<e type="setDelay">30</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setActionResume">20</e>
+			<f>MetalLee_Skill12_030</f>
+			<e type="setSound">Audio/MetalLee/landing.ogg</e>
+			<f>MetalLee_Skill12_031</f>
+			<f>MetalLee_Skill12_032</f>
+			<f>MetalLee_Skill12_033</f>
+			<f>MetalLee_Skill12_034</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

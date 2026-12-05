@@ -1569,14 +1569,7 @@ void CharacterBase::setDamage(CharacterBase *attacker, const string &effectType,
 	{
 		uint32_t gainValue = 0;
 
-		if (attacker->getName() == HeroEnum::Kisame && attacker->_skillChangeBuffValue)
-		{
-			if (currentAttacker->isAttackGainCKR)
-				gainValue = realValue * 80 / 100;
-			else
-				gainValue = realValue * 65 / 100;
-		}
-		else if (currentAttacker->isAttackGainCKR)
+		if (currentAttacker->isAttackGainCKR)
 		{
 			gainValue = realValue * 15 / 100;
 		}
@@ -2973,7 +2966,6 @@ void CharacterBase::setBuff(int buffValue)
 				getName() != HeroEnum::Hiruzen &&
 				getName() != HeroEnum::Suigetsu &&
 				getName() != HeroEnum::Jugo &&
-				getName() != HeroEnum::Kisame &&
 				getName() != KugutsuEnum::Parents &&
 				getName() != HeroEnum::Lee &&
 				getName() != HeroEnum::RockLee)
@@ -4959,8 +4951,7 @@ void CharacterBase::walk(Vec2 direction)
 			_isOnlySkillLocked &&
 			(getName() == HeroEnum::Suigetsu ||
 			 getName() == HeroEnum::Jugo ||
-			 getName() == HeroEnum::Hiruzen ||
-			 getName() == HeroEnum::Kisame))
+			 getName() == HeroEnum::Hiruzen))
 		{
 			if (!isHumanPlayer())
 			{

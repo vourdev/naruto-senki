@@ -595,6 +595,10 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "PainChikusudo": 0.54,
         "PainNingendo": 0.56,
         "Sakon&Ukon": 0.55,
+        "MetalLee": 1.0,
+        "SumireKakei": 0.65,
+        "Fukasaku": 1.0,
+        "Akatsuchi": 1.0,
     }
     # Per-hero placement tweaks on the 1226x886 canvas to match MadaraEMS / MadaraUchiha SoT framing
     HALF_LAYOUT = {
@@ -607,6 +611,10 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Haku": {"off_x": -150},
         "Sarada": {"off_x": -22},
         "Urashiki": {"off_x": 75, "fade_right": (515, 625)},
+        "MetalLee": {"target_h": 780, "fade_bottom": 80},
+        "SumireKakei": {"target_h": 780, "fade_bottom": 60},
+        "Fukasaku": {"target_h": 720, "fade_bottom": 60},
+        "Akatsuchi": {"target_h": 760, "fade_bottom": 60},
     }
     # Official HeroHalf art zoomed about its bbox (scale, top y on the 1226x886 canvas): the figure is
     # small next to the Madara SoT once the detail card crops the canvas to x 163..1063.

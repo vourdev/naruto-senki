@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PakuraAnxing</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">57</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Pakura_Queen_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+      </frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Pakura_Queen_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">550</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">50</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">-19.5</e>
+			<f>Pakura_Queen_01</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Pakura_Queen_02</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Pakura_Queen_03</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Pakura_Queen_04</f>
+			<e type="setMove">-9.5</e>
+			<f>Pakura_Queen_05</f>
+			<e type="setMove">-9.5</e>
+			<f>Pakura_Queen_06</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Pakura_Queen_07</f>
+			<e type="setMove">-9.5</e>
+			<f>Pakura_Queen_08</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Pakura_Queen_09</f>
+			<e type="setMove">-9.5</e>
+			<f>Pakura_Queen_10</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Pakura_Queen_11</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Pakura_Queen_12</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Pakura_Queen_13</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Pakura_Queen_14</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>Pakura_Queen_15</f>
+			<e type="setMove">-9.5</e>
+			<e type="setDetonation">10</e>
+		</frame>
+	</action>
+</unit>

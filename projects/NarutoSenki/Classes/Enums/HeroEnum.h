@@ -25,7 +25,8 @@ namespace HeroEnum
 	mk_const(Karin);
 	mk_const(Kiba);
 	mk_const(Kimimaro);
-	mk_const(Kisame);
+	mk_const(Fukasaku);
+	mk_const(Akatsuchi);
 	mk_const(Konan);
 	// Lee
 	mk_const(Lee);
@@ -185,7 +186,6 @@ namespace HeroEnum
 	mk_const(MomoshikiImmortal);
 	mk_const(NarutoHokage);
 	mk_const(NarutoBaryon);
-	mk_const(Boruto);
 	mk_const(Borushiki);
 	mk_const(KonohamaruAdult);
 	mk_const(Kawaki);
@@ -205,6 +205,10 @@ namespace HeroEnum
 	mk_const(Raikage3);
 	mk_const(Rasa);
 	mk_const(ObitoWar);
+
+	// V11 late batch
+	mk_const(MetalLee);
+	mk_const(SumireKakei);
 
 	// v1.27 official batch characters
 	mk_const(Danzo);

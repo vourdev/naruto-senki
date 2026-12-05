@@ -20,7 +20,8 @@
 #include "Shinobi/Karin.hpp"
 #include "Shinobi/Kiba.hpp"
 #include "Shinobi/Kimimaro.hpp"
-#include "Shinobi/Kisame.hpp"
+#include "Shinobi/Fukasaku.hpp"
+#include "Shinobi/Akatsuchi.hpp"
 #include "Shinobi/Konan.hpp"
 #include "Shinobi/Lee.hpp"
 #include "Shinobi/MinatoHokage.hpp"
@@ -134,7 +135,9 @@
 #include "Shinobi/Hamura.hpp"
 #include "Shinobi/Momoshiki.hpp"
 #include "Shinobi/NarutoHokage.hpp"
-#include "Shinobi/Boruto.hpp"
+#include "Shinobi/Borushiki.hpp"
+#include "Shinobi/MetalLee.hpp"
+#include "Shinobi/SumireKakei.hpp"
 #include "Shinobi/KonohamaruAdult.hpp"
 #include "Shinobi/Kawaki.hpp"
 #include "Shinobi/Mitsuki.hpp"
@@ -206,10 +209,11 @@ public:
 		is("Karin") 						ptr = new Karin();
 		is("Kiba") 							ptr = new Kiba();
 		is_or("Kimimaro", "Kimimaro2") 		ptr = new Kimimaro();
-		is("Kisame") 						ptr = new Kisame();
+		is("Fukasaku") 						ptr = new Fukasaku();
 		is("Konan") 						ptr = new Konan();
 		is("Kurama") 						ptr = new Kurama();
 		else if (name == "Lee" || name == "RockLee") ptr = new Lee();
+		is("Akatsuchi") 					ptr = new Akatsuchi();
 		else if (name == "Guy") ptr = new Guy();
 		else if (name == "MinatoHokage" || name == "HokageMinato" || name == "MinatoEdoKcm") ptr = new MinatoHokage();
 		is_or("Naruto", "NarutoHarem") 		is_role(Role::Clone) ptr = new NarutoClone();		else ptr = new Naruto();
@@ -336,7 +340,9 @@ public:
 		is("Yamato")						ptr = new Yamato();
 		is("Mangetsu")						ptr = new Mangetsu();
 		is("Hamura")						ptr = new Hamura();
-		else if (name == "Boruto" || name == "Borushiki" || name == "BorutoTBV") ptr = new Boruto(); // Boruto -> Borushiki -> BorutoTBV
+		else if (name == "Borushiki" || name == "BorutoTBV") ptr = new Borushiki(); // Borushiki -> BorutoTBV
+		is("MetalLee")						ptr = new MetalLee();
+		is("SumireKakei")					ptr = new SumireKakei();
 		is("KonohamaruAdult")				ptr = new KonohamaruAdult();
 		else if (name == "Kawaki" || name == "KawakiAdult") ptr = new Kawaki(); // Kawaki -> KawakiAdult
 		is("Mitsuki")						ptr = new Mitsuki();

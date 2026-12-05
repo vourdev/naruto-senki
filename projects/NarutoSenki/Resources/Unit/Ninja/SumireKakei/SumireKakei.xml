@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">SumireKakei</p>
+			<p type="attackValue">5000</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">100</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>SumireKakei_Idle2_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>SumireKakei_Walk_01</f>
+			<f>SumireKakei_Walk_02</f>
+			<e type="setSound">Audio/Effect/step1.mp3</e>
+			<f>SumireKakei_Walk_03</f>
+			<f>SumireKakei_Walk_04</f>
+			<f>SumireKakei_Walk_05</f>
+			<e type="setSound">Audio/Effect/step1.mp3</e>
+			<f>SumireKakei_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>SumireKakei_Hurt_01</f>
+			<f>SumireKakei_Hurt_01</f>
+			<e type="setSound">Audio/SumireKakei/SumireHurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>SumireKakei_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>SumireKakei_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>SumireKakei_KnockDown_02</f>
+			<e type="setDelay">50</e>
+			<f>SumireKakei_KnockDown_03</f>
+			<e type="setDelay">10</e>
+			<f>SumireKakei_KnockDown_04</f>
+			<e type="setDelay">10</e>
+			<f>SumireKakei_KnockDown_05</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>SumireKakei_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>SumireKakei_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>SumireKakei_Float_01</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>SumireKakei_KnockDown_01</f>
+			<f>SumireKakei_KnockDown_02</f>
+			<e type="setSound">Audio/SumireKakei/SumireKnock.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>SumireKakei_TsunadeAct_01</f>
+			<f>SumireKakei_TsunadeAct_02</f>
+			<e type="setMove">8</e>
+			<f>SumireKakei_NAttack_01</f>
+			<e type="setSound">Audio/SumireKakei/SLASH0.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/SumireKakei/Hit.ogg</e>
+			<f>SumireKakei_NAttack_02</f>
+			<f>SumireKakei_NAttack_03</f>
+			<f>SumireKakei_NAttack_04</f>
+			<e type="setDelay">10</e>
+			<f>SumireKakei_NAttack_05</f>
+			<e type="setSound">Audio/SumireKakei/SLASH0.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/SumireKakei/Hit.ogg</e>
+			<f>SumireKakei_NAttack_06</f>
+			<f>SumireKakei_NAttack_07</f>
+			<f>SumireKakei_NAttack_08</f>
+			<e type="setDelay">10</e>
+			<f>SumireKakei_Skill02_01</f>
+			<f>SumireKakei_Skill02_12</f>
+			<e type="setMove">16</e>
+			<f>SumireKakei_NAttack_09</f>
+			<f>SumireKakei_NAttack_10</f>
+			<e type="setSound">Audio/SumireKakei/SLASH0.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>SumireKakei_NAttack_11</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>SumireKakei_NAttack_12</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>SumireKakei_NAttack_13</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">100</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
+			<p type="combatPoint">1400</p>
+		</data>
+		<frame>
+			<f>SumireKakei_Skill01_07</f>
+			<e type="setSound">Audio/SumireKakei/SumireSuiton.ogg</e>
+			<e type="setDelay">20</e>
+			<e type="setSound">Audio/Effect/water.ogg</e>
+			<f>SumireKakei_Skill01_01</f>
+			<f>SumireKakei_Skill01_02</f>
+			<f>SumireKakei_Skill01_03</f>
+			<f>SumireKakei_Skill01_04</f>
+			<e type="setSound">Audio/SumireKakei/SureihaSfx.ogg</e>
+			<e type="setBullet">SumireKakeiSureiha</e>
+			<f>SumireKakei_Skill01_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/SumireKakei/Suireha.ogg</e>
+			<f>SumireKakei_Skill01_06</f>
+			<f>SumireKakei_Skill01_07</f>
+			<f>SumireKakei_Skill01_04</f>
+			<e type="setSound">Audio/SumireKakei/SureihaSfx.ogg</e>
+			<e type="setBullet">SumireKakeiSureiha</e>
+			<f>SumireKakei_Skill01_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>SumireKakei_Skill01_06</f>
+			<f>SumireKakei_Skill01_07</f>
+			<f>SumireKakei_Skill01_04</f>
+			<e type="setSound">Audio/SumireKakei/SureihaSfx.ogg</e>
+			<e type="setBullet">SumireKakeiSureiha</e>
+			<f>SumireKakei_Skill01_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>SumireKakei_Skill01_06</f>
+			<f>SumireKakei_Skill01_07</f>
+			<f>SumireKakei_Skill01_04</f>
+			<e type="setSound">Audio/SumireKakei/SureihaSfx.ogg</e>
+			<e type="setBullet">SumireKakeiSureiha</e>
+			<f>SumireKakei_Skill01_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>SumireKakei_Skill01_06</f>
+			<f>SumireKakei_Skill01_07</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">225</p>
+			<p type="attackRangeX">30</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+			<p type="combatPoint">1600</p>
+		</data>
+		<frame>
+ --Combo02     
+        
+        
+        <f>SumireKakei_Idle2_01</f>
+			<e type="setDelay">20</e>
+			<f>SumireKakei_Skill04_01</f>
+			<e type="setSound">Audio/SumireKakei/ikiyo.ogg</e>
+			<e type="setCharge">240</e>
+			<f>SumireKakei_Skill04_02</f>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setSound">Audio/SumireKakei/BladeDamageMD01.ogg</e>
+			<f>SumireKakei_Skill04_03</f>
+			<f>SumireKakei_Skill04_04</f>
+			<f>SumireKakei_Skill04_05</f>
+			<f>SumireKakei_Skill04_06</f>
+			<f>SumireKakei_Skill04_07</f>
+			<e type="setSound">Audio/SumireKakei/rock_hit.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/SumireKakei/Hit.ogg</e>
+			<f>SumireKakei_Skill04_08</f>
+			<f>SumireKakei_Skill04_09</f>
+			<f>SumireKakei_Skill04_10</f>
+			<f>SumireKakei_Skill04_11</f>
+			<e type="setCharge">30</e>
+			<e type="setSound">Audio/SumireKakei/EfxJump2.ogg</e>
+			<f>SumireKakei_Skill04_12</f>
+			<e type="setSound">Audio/SumireKakei/Nimata.ogg</e>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_13</f>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_14</f>
+			<f>SumireKakei_Skill04_15</f>
+			<e type="setSound">Audio/SumireKakei/rock_hit.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>SumireKakei_Skill04_16</f>
+			<f>SumireKakei_Skill04_17</f>
+			<f>SumireKakei_Skill04_18</f>
+			<f>SumireKakei_Skill04_19</f>
+			<f>SumireKakei_Skill04_20</f>
+			<f>SumireKakei_Skill04_21</f>
+			<e type="setDelay">10</e>
+			<e type="setCharge">300</e>
+			<f>SumireKakei_Skill04_22</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/SumireKakei/rock_hit2.ogg</e>
+			<e type="setAttackBox">f2_hit</e>
+			<e type="setSound">Audio/SumireKakei/haat.ogg</e>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_23</f>
+			<e type="setDelay">-2</e>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_24</f>
+			<e type="setDelay">-2</e>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_25</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_26</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_27</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_28</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_29</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_30</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_31</f>
+			<e type="setDelay">-2</e>
+			<f>SumireKakei_Skill04_32</f>
+			<e type="setDelay">10</e>
+			<f>SumireKakei_Skill04_33</f>
+			<e type="setDelay">-4</e>
+			<e type="setSound">Audio/SumireKakei/landing.ogg</e>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_34</f>
+			<e type="setDelay">-4</e>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_35</f>
+			<e type="setDelay">-4</e>
+			<e type="setChargeB">30</e>
+			<f>SumireKakei_Skill04_36</f>
+			<e type="setDelay">-4</e>
+			<f>SumireKakei_Skill04_37</f>
+			<e type="setDelay">-4</e>
+			<f>SumireKakei_Skill04_38</f>
+			<e type="setDelay">-4</e>
+			<f>SumireKakei_Skill04_39</f>
+ --15     
+        
+        
+        
+        
+        
+
+        </frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>SumireKakei_Skill03_01</f>
+			<e type="setSound">Audio/SumireKakei/kuciyose.ogg</e>
+			<e type="setDelay">10</e>
+			<f>SumireKakei_Skill03_02</f>
+			<e type="setDelay">5</e>
+			<f>SumireKakei_Skill03_03</f>
+			<e type="setDelay">5</e>
+			<f>SumireKakei_Skill03_04</f>
+			<f>SumireKakei_Skill03_05</f>
+			<e type="setSound">Audio/SumireKakei/sumireNue02.ogg</e>
+			<e type="setBullet">SumireKakeiAsapSumire</e>
+			<f>SumireKakei_Skill03_06</f>
+			<e type="setClone">15</e>
+			<f>SumireKakei_Skill03_07</f>
+			<e type="setSound">Audio/SumireKakei/NueF1.ogg</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">225</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">3360</p>
+		</data>
+		<frame>
+			<f>SumireKakei_Skill02_01</f>
+			<e type="setDelay">10</e>
+			<e type="setSkillEffect">Hiraishin</e>
+			<e type="setCharge">240</e>
+			<f>SumireKakei_Skill02_02</f>
+			<e type="setSound">Audio/SumireKakei/Hit.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade_damage.ogg</e>
+			<f>SumireKakei_Skill02_03</f>
+			<f>SumireKakei_Skill02_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>SumireKakei_Skill02_05</f>
+			<f>SumireKakei_Skill02_06</f>
+			<f>SumireKakei_Skill02_07</f>
+			<e type="setSound">Audio/Effect/blade_damage.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/SumireKakei/Hit.ogg</e>
+			<f>SumireKakei_Skill02_08</f>
+			<f>SumireKakei_Skill02_09</f>
+			<f>SumireKakei_Skill02_10</f>
+			<f>SumireKakei_Skill02_11</f>
+			<e type="setCharge">180</e>
+			<f>SumireKakei_Skill02_12</f>
+			<f>SumireKakei_Skill02_13</f>
+			<e type="setSound">Audio/Effect/blade_damage.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/SumireKakei/hitt.ogg</e>
+			<f>SumireKakei_Skill02_14</f>
+			<f>SumireKakei_Skill02_15</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>SumireKakei_Skill02_16</f>
+			<f>SumireKakei_Skill02_17</f>
+			<e type="setSound">Audio/SumireKakei/SumireSuiton.ogg</e>
+			<f>SumireKakei_Suiton_01</f>
+			<e type="setDelay">10</e>
+			<f>SumireKakei_Suiton_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">30</e>
+			<e type="setSound">Audio/Effect/water.ogg</e>
+			<f>SumireKakei_Suiton_03</f>
+			<e type="setCommand">setInvincible</e>
+			<f>SumireKakei_Suiton_04</f>
+			<e type="setSound">Audio/SumireKakei/WtrBarrier.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Effect/Water.mp3</e>
+			<f>SumireKakei_Suiton_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>SumireKakei_Suiton_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>SumireKakei_Suiton_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Effect/water.ogg</e>
+			<f>SumireKakei_Suiton_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>SumireKakei_Suiton_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>SumireKakei_Suiton_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>SumireKakei_Suiton_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setCommand">reInvincible</e>
+			<f>SumireKakei_Suiton_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>SumireKakei_Suiton_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>SumireKakei_Suiton_10</f>
+			<f>SumireKakei_Suiton_11</f>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">15</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/SumireKakei/Sumirevoice.ogg</e>
+			<e type="setSound">Audio/SumireKakei/AuraGate.ogg</e>
+			<f>SumireKakei_Ghost_01</f>
+			<f>SumireKakei_Ghost_02</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>SumireKakei_Ghost_03</f>
+			<f>SumireKakei_Ghost_04</f>
+			<f>SumireKakei_Ghost_05</f>
+			<f>SumireKakei_Ghost_06</f>
+			<f>SumireKakei_Ghost_07</f>
+			<e type="setMon">SumireKakeiGozuTenou</e>
+			<e type="setSound">Audio/SumireKakei/OmnipotenceSFx.ogg</e>
+			<f>SumireKakei_Ghost_01</f>
+			<f>SumireKakei_Ghost_02</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>SumireKakei_Ghost_03</f>
+			<f>SumireKakei_Ghost_04</f>
+			<f>SumireKakei_Ghost_05</f>
+			<f>SumireKakei_Ghost_06</f>
+			<f>SumireKakei_Ghost_07</f>
+			<e type="setSound">Audio/SumireKakei/sumireNue03.ogg</e>
+			<f>SumireKakei_Ghost_01</f>
+			<f>SumireKakei_Ghost_02</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>SumireKakei_Ghost_03</f>
+			<f>SumireKakei_Ghost_04</f>
+			<f>SumireKakei_Ghost_05</f>
+			<f>SumireKakei_Ghost_06</f>
+			<f>SumireKakei_Ghost_07</f>
+			<f>SumireKakei_Ghost_01</f>
+			<f>SumireKakei_Ghost_02</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>SumireKakei_Ghost_03</f>
+			<f>SumireKakei_BeastNue_01</f>
+			<f>SumireKakei_BeastNue_02</f>
+			<f>SumireKakei_BeastNue_03</f>
+			<f>SumireKakei_BeastNue_04</f>
+			<e type="setSound">Audio/SumireKakei/Nue02.ogg</e>
+			<e type="setBuff">18</e>
+			<e type="setOugis">10</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>SumireKakei_BeastNue_05</f>
+			<e type="setDelay">10</e>
+			<f>SumireKakei_BeastNue_06</f>
+			<e type="setDelay">10</e>
+			<f>SumireKakei_BeastNue_07</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>SumireKakei_BeastNueWalk_01</f>
+			<f>SumireKakei_BeastNueWalk_02</f>
+			<f>SumireKakei_BeastNueWalk_03</f>
+			<f>SumireKakei_BeastNueWalk_04</f>
+			<e type="setSound">Audio/SumireKakei/HitDMG.ogg</e>
+			<f>SumireKakei_BeastNueWalk_05</f>
+			<f>SumireKakei_BeastNueWalk_06</f>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">2000</p>
+		</data>
+		<frame>
+			<f>SumireKakei_BeastNueAtk_01</f>
+			<f>SumireKakei_BeastNueAtk_02</f>
+			<e type="setSound">Audio/Effect/blade_damage.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/SumireKakei/nueF202.ogg</e>
+			<f>SumireKakei_BeastNueAtk_03</f>
+			<f>SumireKakei_BeastNueAtk_04</f>
+			<f>SumireKakei_BeastNueAtk_05</f>
+			<f>SumireKakei_BeastNueAtk_06</f>
+			<f>SumireKakei_BeastNueAtk_07</f>
+			<f>SumireKakei_BeastNueAtk_08</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>SumireKakei_BeastNueAtk_09</f>
+			<e type="setSound">Audio/SumireKakei/slsh.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/SumireKakei/Babatuan.ogg</e>
+			<f>SumireKakei_BeastNueAtk_10</f>
+			<f>SumireKakei_BeastNueAtk_11</f>
+			<f>SumireKakei_BeastNueAtk_12</f>
+			<f>SumireKakei_BeastNueAtk_13</f>
+			<f>SumireKakei_BeastNueAtk_14</f>
+		</frame>
+	</action>
+</unit>

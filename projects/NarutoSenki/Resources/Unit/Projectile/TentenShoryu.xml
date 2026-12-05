@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">TentenShoryu</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Tenten_Ichi_000</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Tenten_Ichi_000</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame />
+	</action>
+	<action name="AirHurt">
+		<frame />
+	</action>
+	<action name="KnockDown">
+		<frame />
+	</action>
+	<action name="Float">
+		<frame />
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Tenten_Ichi_000</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">11</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Tenten_Kibaku_Kunai_001</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Tenten_Kibaku_Kunai_002</f>
+			<f>Tenten_Kibaku_Kunai_003</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Tenten_Kibaku_Kunai_004</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Tenten_Kibaku_Kunai_005</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Tenten_Kibaku_Kunai_006</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Tenten_Kibaku_Kunai_007</f>
+			<f>Tenten_Kibaku_Kunai_008</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>Tenten_Kibaku_Kunai_009</f>
+			<f>Tenten_KibakuKunai_010</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tenten_KibakuKunai_011</f>
+			<f>Tenten_KibakuKunai_012</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tenten_KibakuKunai_013</f>
+			<f>Tenten_KibakuKunai_014</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tenten_KibakuKunai_015</f>
+			<f>Tenten_KibakuKunai_016</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Tenten_KibakuKunai_017</f>
+			<f>Tenten_KibakuKunai_018</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">SumireKakeiGozuTenou</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">0</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<e type="setCommand">setDead</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<e type="setCommand">setDead</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<e type="setCommand">reTransport</e>
+			<f>SumireKakei_GozuTenou_01</f>
+			<f>SumireKakei_GozuTenou_02</f>
+			<f>SumireKakei_GozuTenou_03</f>
+			<f>SumireKakei_GozuTenou_04</f>
+			<f>SumireKakei_GozuTenou_05</f>
+			<f>SumireKakei_GozuTenou_06</f>
+			<f>SumireKakei_GozuTenou_07</f>
+			<f>SumireKakei_GozuTenou_08</f>
+			<f>SumireKakei_GozuTenou_09</f>
+			<f>SumireKakei_GozuTenou_10</f>
+			<f>SumireKakei_GozuTenou_11</f>
+			<f>SumireKakei_GozuTenou_12</f>
+			<f>SumireKakei_GozuTenou_13</f>
+			<f>SumireKakei_GozuTenou_14</f>
+			<f>SumireKakei_GozuTenou_15</f>
+			<f>SumireKakei_GozuTenou_16</f>
+			<f>SumireKakei_GozuTenou_17</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">reTransport</e>
+			<f>SumireKakei_GozuTenou_01</f>
+			<f>SumireKakei_GozuTenou_02</f>
+			<f>SumireKakei_GozuTenou_03</f>
+			<f>SumireKakei_GozuTenou_04</f>
+			<f>SumireKakei_GozuTenou_05</f>
+			<f>SumireKakei_GozuTenou_06</f>
+			<f>SumireKakei_GozuTenou_07</f>
+			<f>SumireKakei_GozuTenou_08</f>
+			<f>SumireKakei_GozuTenou_09</f>
+			<f>SumireKakei_GozuTenou_10</f>
+			<f>SumireKakei_GozuTenou_11</f>
+			<f>SumireKakei_GozuTenou_12</f>
+			<f>SumireKakei_GozuTenou_13</f>
+			<f>SumireKakei_GozuTenou_14</f>
+			<f>SumireKakei_GozuTenou_15</f>
+			<f>SumireKakei_GozuTenou_16</f>
+			<f>SumireKakei_GozuTenou_17</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

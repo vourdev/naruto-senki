@@ -18,7 +18,7 @@ ns.CharactersLayout = {
     'Hashirama',    'Tobirama',     'Hiruzen',      'MinatoHokage', 'Jiraiya',      'Tsunade',      'Orochimaru',   'Kabuto',
 
     -- Page 2: Akatsuki, Sunagakure & Team Taka
-    'Itachi',       'Kisame',       'Deidara',      'Sasori',       'Kakuzu',       'Hidan',        'Konan',        'Pain',
+    'Itachi',       'Fukasaku',     'Deidara',      'Sasori',       'Kakuzu',       'Hidan',        'Konan',        'Pain',
     'ObitoRikudou', 'Zetsu',        'Juzo',         'PainChikusudo', 'PainNingendo', 'NagatoKid',   'Nagato',       'PainShurado',
     'Gaara',        'Kankuro',      'Temari',       'Chiyo',        'ImmortalSasuke', 'Suigetsu',   'Karin',        'Jugo',
 
@@ -30,7 +30,7 @@ ns.CharactersLayout = {
     -- Page 4: Rare shinobi (Konoha, Kumo, Kiri, Suna)
     'Iruka',        'Hayate',       'Genma',        'Ibiki',        'Raido',        'Aoba',         'Mizuki',       'Motoi',
     'Yamato',       'Rin',          'Inojin',       'Tsubaki',      'Darui',        'Omoi',         'Cee',          'Raikage3',
-    'Ao',           'Chojuro',      'Haku',         'Rasa',          _None,          _None,          _None,          _None,
+    'Ao',           'Chojuro',      'Haku',         'Rasa',          'MetalLee',     'SumireKakei',  'Akatsuchi',    _None,
 
     -- Page 5: Underrated
     'RikudoSennin', 'Menma',        'UzumakiAshina', 'UzumakiMito', 'Kushina',      'Dankato',      'Hanzo',        'Pakura',
@@ -38,7 +38,7 @@ ns.CharactersLayout = {
     'ObitoWar',     'PainRoninSamurai', _None,      _None,          _None,          _None,          _None,          _None,
 
     -- Page 6: Extra (new era, Otsutsuki, Kara)
-    'Boruto',       'Sarada',       'Mitsuki',      'Kawaki',       'KonohamaruAdult', 'NarutoHokage', 'ShindenSasuke', 'Matsuri',
+    'Borushiki',    'Sarada',       'Mitsuki',      'Kawaki',       'KonohamaruAdult', 'NarutoHokage', 'ShindenSasuke', 'Matsuri',
     'Kaguya',       'Hagoromo',     'Ashura',       'Isshiki',      'Hamura',       'Momoshiki',    'Urashiki',     _None,
     'KashinKoji',   'Code',         'Deepa',        'Jura',         'OugaYatsume',  _None,          _None,          _None,
 }
@@ -86,7 +86,8 @@ ns.RosterPages = {
             { row = 1, col = 0, cols = 4, label = 'KONOHA II' },
             { row = 1, col = 4, cols = 4, label = 'KUMO' },
             { row = 2, col = 0, cols = 3, label = 'KIRI' },
-            { row = 2, col = 3, cols = 5, label = 'SUNA' },
+            { row = 2, col = 3, cols = 1, label = 'SUNA' },
+            { row = 2, col = 4, cols = 4, label = 'KONOHA III' },
         },
     },
     {

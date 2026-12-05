@@ -55,8 +55,6 @@ public:
 			return HeroEnum::NarutoBaryon;
 		if (currentName == HeroEnum::Momoshiki)
 			return HeroEnum::MomoshikiImmortal;
-		if (currentName == HeroEnum::Boruto)
-			return HeroEnum::Borushiki;
 		if (currentName == HeroEnum::Borushiki)
 			return HeroEnum::BorutoTBV;
 		if (currentName == HeroEnum::Kawaki)
@@ -94,8 +92,8 @@ public:
 			return HeroEnum::NarutoHokage;
 		if (name == HeroEnum::MomoshikiImmortal)
 			return HeroEnum::Momoshiki;
-		if (name == HeroEnum::Borushiki || name == HeroEnum::BorutoTBV)
-			return HeroEnum::Boruto;
+		if (name == HeroEnum::BorutoTBV)
+			return HeroEnum::Borushiki;
 		if (name == HeroEnum::KawakiAdult)
 			return HeroEnum::Kawaki;
 		if (name == HeroEnum::KabutoSageMode)
@@ -123,7 +121,7 @@ public:
 			charName == HeroEnum::Hinata ||
 			charName == HeroEnum::Asuma ||
 			charName == HeroEnum::Chiyo ||
-			charName == HeroEnum::Kisame)
+			charName == HeroEnum::Fukasaku)
 		{
 			config.flipX = true;
 		}
@@ -201,9 +199,8 @@ public:
 			{"Hamura", true},
 			{"Momoshiki", true},
 			{"MomoshikiImmortal", false},
-			// Boruto -> Borushiki -> BorutoTBV (BorutoTBV replaces old BorutoAdult final form)
-			{"Boruto", true},
-			{"Borushiki", false},
+			// Borushiki is the selectable base form (base Boruto left the roster); BorutoTBV is its transform
+			{"Borushiki", true},
 			{"BorutoTBV", false},
 			{"KonohamaruAdult", true},
 			{"Kawaki", true},
@@ -265,6 +262,11 @@ public:
 			{"Raikage3", true},
 			{"Rasa", true},
 			{"ObitoWar", true},
+			// V11 late batch
+			{"MetalLee", true},
+			{"SumireKakei", true},
+			{"Fukasaku", true},
+			{"Akatsuchi", true},
 			{"KabutoSageMode", false},
 			// Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
 			{"NarutoKuramaLink", true},

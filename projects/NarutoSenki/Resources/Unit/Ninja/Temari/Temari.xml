@@ -1,286 +1,486 @@
 <?xml version="1.0" encoding="utf-8"?>
 <unit>
-
 	<action name="Idle">
 		<data>
 			<p type="attackType">Temari</p>
 			<p type="attackValue">5500</p>
-			<p type="attackRangeX">55</p>
-			<p type="attackRangeY">80</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">78</p>
 			<p type="cd">224</p>
 		</data>
 		<frame>
-			<f>Temari_Idle_01</f>
-			<f>Temari_Idle_02</f>
-			<f>Temari_Idle_03</f>
-			<f>Temari_Idle_04</f>
-			<f>Temari_Idle_05</f>
-			<f>Temari_Idle_06</f>
-			<f>Temari_Idle_07</f>
-			<f>Temari_Idle_08</f>
+			<f>Temari_TemariWar_Idle_001</f>
+			<f>Temari_TemariWar_Idle_002</f>
+			<f>Temari_TemariWar_Idle_003</f>
+			<f>Temari_TemariWar_Idle_004</f>
 		</frame>
 	</action>
-
 	<action name="Walk">
 		<frame>
-			<f>Temari_Walk_01</f>
-			<f>Temari_Walk_02</f>
-			<f>Temari_Walk_03</f>
-			<f>Temari_Walk_04</f>
-			<f>Temari_Walk_05</f>
-			<f>Temari_Walk_06</f>
+			<f>Temari_TemariWar_Walk_01</f>
+			<f>Temari_TemariWar_Walk_02</f>
+			<f>Temari_TemariWar_Walk_03</f>
+			<f>Temari_TemariWar_Walk_04</f>
+			<f>Temari_TemariWar_Walk_05</f>
+			<f>Temari_TemariWar_Walk_06</f>
 		</frame>
 	</action>
-
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
-			<f>Temari_Hurt_01</f>
-			<f>Temari_Hurt_02</f>
-			<e type="setSound">Audio/Temari/Temari_hurt.ogg</e>
+			<f>Temari_TemariWar_Hurt_01</f>
+			<f>Temari_TemariWar_Hurt_02</f>
+			<e type="setSound">Audio/Temari/Hurts.ogg</e>
 		</frame>
 	</action>
-
 	<action name="AirHurt">
 		<frame>
-			<f>Temari_AirHurt_01</f>
+			<f>Temari_TemariWar_AirHurt_001</f>
 		</frame>
 	</action>
-
 	<action name="KnockDown">
 		<frame>
-			<f>Temari_KnockDown_01</f>
-			<f>Temari_KnockDown_02</f>
+			<f>Temari_TemariWar_KnockDown_001</f>
+			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_KnockDown_002</f>
 			<e type="setDelay">60</e>
-			<f>Temari_KnockDown_03</f>
-			<f>Temari_KnockDown_04</f>
-			<f>Temari_KnockDown_05</f>
+			<f>Temari_TemariWar_KnockDown_003</f>
+			<f>Temari_TemariWar_KnockDown_004</f>
+			<f>Temari_TemariWar_KnockDown_005</f>
 		</frame>
 	</action>
-
 	<action name="Float">
 		<frame>
-			<f>Temari_Float_01</f>
+			<f>Temari_TemariWar_Float_001</f>
 			<e type="setDelay">10</e>
-			<f>Temari_Float_02</f>
+			<f>Temari_TemariWar_Float_002</f>
 			<e type="setDelay">10</e>
-			<f>Temari_Float_03</f>
+			<f>Temari_TemariWar_Float_003</f>
 		</frame>
 	</action>
-
 	<action name="Dead">
 		<frame>
-			<f>Temari_KnockDown_01</f>
-			<f>Temari_KnockDown_02</f>
-			<e type="setSound">Audio/Temari/Temari_dead.ogg</e>
+			<f>Temari_TemariWar_KnockDown_001</f>
+			<f>Temari_TemariWar_KnockDown_002</f>
+			<e type="setSound">Audio/Temari/Death.ogg</e>
 		</frame>
 	</action>
-
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">80</p>
+			<p type="attackValue">120</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">16</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>Temari_NAttack_01</f>
-			<f>Temari_NAttack_02</f>
-			<f>Temari_NAttack_03</f>
+			<f>Temari_TemariWar_NAttack_001</f>
+			<f>Temari_TemariWar_NAttack_002</f>
+			<f>Temari_TemariWar_NAttack_003</f>
 			<e type="setAttackBox">n_hit</e>
-			<f>Temari_NAttack_04</f>
-			<e type="setMove">8</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>Temari_TemariWar_NAttack_004</f>
+			<f>Temari_TemariWar_Skill01_001</f>
+			<f>Temari_TemariWar_Skill01_002</f>
+			<f>Temari_TemariWar_Skill01_003</f>
+			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">10</e>
-			<f>Temari_NAttack_05</f>
-			<e type="setDelay">10</e>
-			<f>Temari_NAttack_06</f>
-			<e type="setAttackBox">n_hit</e>
-			<f>Temari_NAttack_07</f>
-			<f>Temari_NAttack_08</f>
-			<f>Temari_NAttack_09</f>
-			<e type="setMove">8</e>
-			<f>Temari_NAttack_10</f>
-			<e type="setMove">16</e>
-			<f>Temari_NAttack_11</f>
-			<f>Temari_NAttack_12</f>
-			<f>Temari_NAttack_13</f>
-			<f>Temari_NAttack_14</f>
-			<e type="setAttackBox">l_hit</e>
-			<e type="setSound">Audio/Temari/Temari_combo.ogg</e>
-			<f>Temari_NAttack_15</f>
-			<e type="setDelay">10</e>
-			<f>Temari_NAttack_16</f>
+			<f>Temari_TemariWar_Skill01_004</f>
+			<e type="setSound">Audio/Temari/Combo2.ogg</e>
+			<f>Temari_TemariWar_Skill03_001</f>
+			<f>Temari_TemariWar_Skill03_002</f>
+			<f>Temari_TemariWar_Skill03_003</f>
+			<f>Temari_TemariWar_Skill03_004</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Temari_TemariWar_Skill03_005</f>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
 		</frame>
 	</action>
-
 	<action name="skill01">
 		<data>
-			<p type="attackType">Bullet</p>
+			<p type="attackType">cAttack</p>
 			<p type="attackValue">0</p>
-			<p type="attackRangeX">100</p>
-			<p type="attackRangeY">28</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">10</p>
 			<p type="cd">10</p>
-			<p type="combatPoint">1120</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Temari/Temari_skill1.ogg</e>
-			<f>Temari_Skill04_02</f>
-			<f>Temari_Skill04_03</f>
-			<f>Temari_Skill04_04</f>
-			<f>Temari_Skill04_05</f>
-			<e type="setSound">Audio/Effect/blade.ogg</e>
-			<e type="setBullet">Sanpu</e>
-			<f>Temari_Skill04_06</f>
-			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Skill02_001</f>
+			<e type="setDelay">-2</e>
+			<f>Temari_TemariWar_Skill02_002</f>
+			<e type="setSound">Audio/Temari/Combo2.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill02_003</f>
+			<e type="setDelay">-2</e>
+			<f>Temari_TemariWar_Skill02_004</f>
+			<e type="setBullet">Temarikazei2</e>
+			<e type="setDelay">4</e>
+			<f>Temari_TemariWar_Skill02_001</f>
+			<e type="setDelay">-2</e>
+			<f>Temari_TemariWar_Skill02_002</f>
+			<e type="setSound">Audio/Temari/Combo4.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill02_003</f>
+			<e type="setDelay">-2</e>
+			<f>Temari_TemariWar_Skill02_004</f>
+			<e type="setBullet">Temarikazei2</e>
+			<e type="setDelay">4</e>
+			<f>Temari_TemariWar_Skill02_001</f>
+			<e type="setSound">Audio/Temari/Attack6.ogg</e>
+			<f>Temari_TemariWar_Skill02_002</f>
+			<f>Temari_TemariWar_Skill02_003</f>
+			<e type="setMove">-16</e>
+			<f>Temari_TemariWar_Skill02_004</f>
+			<e type="setBullet">Temarikazei3</e>
 		</frame>
 	</action>
-
 	<action name="skill02">
 		<data>
-			<p type="attackType">Bullet</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">95</p>
-			<p type="attackRangeY">28</p>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">200</p>
+			<p type="attackRangeY">332</p>
 			<p type="cd">15</p>
-			<p type="combatPoint">1520</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Temari/Temari_skill2.ogg</e>
-			<f>Temari_Skill03_01</f>
-			<f>Temari_Skill03_02</f>
-			<f>Temari_Skill03_03</f>
-			<f>Temari_Skill03_04</f>
-			<e type="setBullet">Daipu</e>
-			<e type="setSound">Audio/Effect/blade.ogg</e>
-			<f>Temari_Skill03_05</f>
-			<e type="setDelay">10</e>
+			<e type="setSound">Audio/Temari/Attack2.ogg</e>
+			<f>Temari_TemariWar_Skill01_001</f>
+			<f>Temari_TemariWar_Skill01_002</f>
+			<e type="setDelay">20</e>
+			<f>Temari_TemariWar_Skill01_003</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Temari_TemariWar_Skill01_004</f>
+			<e type="setBullet">Temarikazei1</e>
+			<f>Temari_TemariWar_Skill03_001</f>
+			<f>Temari_TemariWar_Skill03_002</f>
+			<f>Temari_TemariWar_Skill03_003</f>
+			<f>Temari_TemariWar_Skill03_004</f>
+			<f>Temari_TemariWar_Skill03_005</f>
+			<e type="setBullet">Temarikazei4</e>
+			<e type="setDelay">20</e>
 		</frame>
 	</action>
-
 	<action name="skill03">
 		<data>
-			<p type="attackType">cAttack</p>
-			<p type="attackValue">160</p>
-			<p type="attackRangeX">128</p>
-			<p type="attackRangeY">36</p>
-			<p type="cd">25</p>
-			<p type="combatPoint">3240</p>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">20</p>
 		</data>
 		<frame>
-			<f>Temari_Skill04_01</f>
-			<e type="setSound">Audio/Temari/Temari_skill3.ogg</e>
+			<e type="setSound">Audio/Temari/Attack4.ogg</e>
 			<e type="setDelay">10</e>
-			<f>Temari_Skill04_02</f>
-			<f>Temari_Skill04_03</f>
-			<f>Temari_Skill04_04</f>
-			<f>Temari_Skill04_05</f>
-			<e type="setMon">Tatsumaki</e>
-			<f>Temari_Skill04_06</f>
-			<f>Temari_Skill04_07</f>
-			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Skill03_001</f>
+			<f>Temari_TemariWar_Skill03_002</f>
+			<f>Temari_TemariWar_Skill03_003</f>
+			<f>Temari_TemariWar_Skill03_004</f>
+			<f>Temari_TemariWar_Skill03_005</f>
+			<e type="setBullet">TemariKazeikiri2</e>
+			<e type="setDelay">30</e>
 		</frame>
 	</action>
-
 	<action name="skill04">
 		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">10</p>
-			<p type="attackRangeX">180</p>
-			<p type="attackRangeY">32</p>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">1000</p>
+			<p type="attackRangeY">600</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>Temari_Skill04_01</f>
-			<f>Temari_Skill04_02</f>
-			<e type="setDelay">6</e>
-			<e type="setSound">Audio/Temari/Temari_skill4.ogg</e>
-			<f>Temari_Skill04_03</f>
-			<e type="setBullet">Kamaitachi1</e>
-			<f>Temari_Skill04_04</f>
-			<e type="setSound">Audio/Effect/blade.ogg</e>
-			<e type="setAttackBox">l_hit</e>
-			<f>Temari_Skill04_05</f>
-			<f>Temari_Skill04_06</f>
-			<e type="setDelay">8</e>
-			<f>Temari_Skill04_07</f>
-			<f>Temari_Skill04_08</f>
-			<e type="setDelay">6</e>
-			<e type="setBullet">Kamaitachi2</e>
-			<f>Temari_Skill04_09</f>
-			<e type="setSound">Audio/Effect/blade.ogg</e>
-			<e type="setAttackBox">l_hit</e>
-			<f>Temari_Skill04_10</f>
-			<f>Temari_Skill04_11</f>
-			<f>Temari_Skill04_12</f>
-			<e type="setBullet">Kamaitachi3</e>
-			<f>Temari_Skill04_13</f>
-			<e type="setSound">Audio/Effect/blade.ogg</e>
-			<e type="setAttackBox">f_hit</e>
-			<f>Temari_Skill04_14</f>
-			<f>Temari_Skill04_15</f>
-			<e type="setDelay">8</e>
-			<f>Temari_Skill04_16</f>
-			<e type="setDelay">8</e>
+			<f>Temari_TemariWar_Skill03_001</f>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Temari/Attack1.ogg</e>
+			<f>Temari_TemariWar_Skill03_002</f>
+			<e type="setDelay">20</e>
+			<e type="setSound">Audio/Temari/Combo.ogg</e>
+			<f>Temari_TemariWar_Skill03_003</f>
+			<e type="setBullet">Temarikazei5</e>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill03_004</f>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill03_005</f>
+			<e type="setMove">-16</e>
+			<f>Temari_TemariWar_Skill03_001</f>
+			<e type="setDelay">2</e>
+			<e type="setSound">Audio/Temari/Combo2.ogg</e>
+			<f>Temari_TemariWar_Skill03_002</f>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill03_003</f>
+			<e type="setBullet">Temarikazei5</e>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill03_004</f>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill03_005</f>
+			<e type="setMove">-16</e>
+			<f>Temari_TemariWar_Skill03_001</f>
+			<e type="setDelay">2</e>
+			<e type="setSound">Audio/Temari/Combo3.ogg</e>
+			<f>Temari_TemariWar_Skill03_002</f>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill03_003</f>
+			<e type="setBullet">Temarikazei5</e>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill03_004</f>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill03_005</f>
+			<e type="setMove">-16</e>
+			<f>Temari_TemariWar_Skill03_001</f>
+			<e type="setDelay">2</e>
+			<e type="setSound">Audio/Temari/Combo2.ogg</e>
+			<f>Temari_TemariWar_Skill03_002</f>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill03_003</f>
+			<e type="setBullet">Temarikazei5</e>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill03_004</f>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill03_005</f>
+			<e type="setMove">-16</e>
+			<f>Temari_TemariWar_Skill03_001</f>
+			<e type="setSound">Audio/Temari/Combo4.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill03_002</f>
+			<e type="setBullet">Temarikazei6</e>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill03_003</f>
+			<e type="setBullet">TemariKazeikiri1</e>
+			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Skill03_004</f>
+			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Skill03_005</f>
+			<e type="setCommand">reInvincible</e>
+			<e type="setDelay">20</e>
 		</frame>
 	</action>
-
 	<action name="skill05">
 		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">360</p>
-			<p type="attackRangeX">32</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackType">acAttack</p>
+			<p type="attackValue">138</p>
+			<p type="attackRangeX">600</p>
+			<p type="attackRangeY">600</p>
 			<p type="cd">1</p>
-			<p type="combatPoint">6500</p>
 		</data>
 		<frame>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Temari_TemariWar_Skill03_001</f>
+			<e type="setSound">Audio/Temari/Angry3.ogg</e>
+			<f>Temari_TemariWar_Skill03_002</f>
 			<e type="setCommand">setInvincible</e>
-			<f>Temari_Skill04_01</f>
+			<f>Temari_TemariWar_Skill03_003</f>
+			<e type="setDelay">15</e>
+			<f>Temari_TemariWar_Skill03_004</f>
+			<e type="setDelay">15</e>
+			<f>Temari_TemariWar_Skill03_005</f>
+			<e type="setMon">TemariBugPillar</e>
+			<f>Temari_TemariWar_Idle_004</f>
 			<e type="setDelay">10</e>
-			<e type="setOugis">10</e>
+			<f>Temari_TemariWar_Idle_003</f>
 			<e type="setDelay">10</e>
-			<f>Temari_Skill04_02</f>
-			<e type="setDelay">5</e>
-			<f>Temari_Skill04_03</f>
-			<e type="setDelay">5</e>
-			<e type="setSound">Audio/Temari/Temari_skill5.ogg</e>
-			<e type="setMon">Kirikirimai</e>
-			<e type="setAttackBox">l_hit</e>
-			<f>Temari_Skill04_05</f>
-			<f>Temari_Skill04_04</f>
-			<f>Temari_Skill04_06</f>
-			<e type="setDelay">8</e>
-			<f>Temari_Skill04_07</f>
-			<f>Temari_Skill04_08</f>
+			<f>Temari_TemariWar_Idle_002</f>
+			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Idle_004</f>
+			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Idle_003</f>
+			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Idle_002</f>
+			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Idle_004</f>
+			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Idle_003</f>
+			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Idle_002</f>
+			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Idle_004</f>
+			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Idle_003</f>
+			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Idle_002</f>
+			<e type="setDelay">10</e>
+			<f>Temari_TemariWar_Idle_004</f>
+			<e type="setSound">Audio/Temari/Combo7.ogg</e>
 			<e type="setDelay">20</e>
-			<f>final01</f>
-			<e type="setDelay">5</e>
-			<f>final02</f>
-			<e type="setDelay">5</e>
-			<f>final03</f>
-			<e type="setDelay">5</e>
-			<f>final04</f>
-			<e type="setDelay">5</e>
-			<f>final05</f>
-			<e type="setDelay">150</e>
+			<f>Temari_TemariWar_Idle_004</f>
+			<e type="setSound">Audio/Temari/Attack3.ogg</e>
+			<f>Temari_TemariWar_Idle_004</f>
+			<e type="setOugis">10</e>
+			<f>Temari_RayQamaitazhi_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/blade.ogg</e>
+			<f>Temari_RayQamaitazhi_08</f>
+			<e type="setAttackBox">f2_hit</e>
+			<e type="setSound">Audio/Temari/RayQamaitazhiSlash.ogg</e>
+			<e type="setDelay">10</e>
+			<f>Temari_RayQamaitazhi_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">20</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
-
 	<action name="skill06">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill07">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill08">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill09">
-		<frame></frame>
+		<frame />
 	</action>
-
+	<action name="skill10">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">160</p>
+			<p type="attackRangeY">320</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>Temari_TemariWar_Skill02_001</f>
+			<e type="setDelay">-2</e>
+			<f>Temari_TemariWar_Skill02_002</f>
+			<e type="setSound">Audio/Temari/Combo2.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill02_003</f>
+			<e type="setDelay">-2</e>
+			<f>Temari_TemariWar_Skill02_004</f>
+			<e type="setBullet">Temarikazei2</e>
+			<e type="setDelay">4</e>
+			<f>Temari_TemariWar_Skill02_001</f>
+			<e type="setDelay">-2</e>
+			<f>Temari_TemariWar_Skill02_002</f>
+			<e type="setSound">Audio/Temari/Combo4.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Temari_TemariWar_Skill02_003</f>
+			<e type="setDelay">-2</e>
+			<f>Temari_TemariWar_Skill02_004</f>
+			<e type="setBullet">Temarikazei2</e>
+			<e type="setDelay">4</e>
+			<f>Temari_TemariWar_Skill02_001</f>
+			<e type="setSound">Audio/Temari/Attack6.ogg</e>
+			<f>Temari_TemariWar_Skill02_002</f>
+			<f>Temari_TemariWar_Skill02_003</f>
+			<e type="setMove">-16</e>
+			<f>Temari_TemariWar_Skill02_004</f>
+			<e type="setBullet">Temarikazei3</e>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">200</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>Temari_TemariWar_Skill11_001</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_TemariWar_Skill11_002</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_TemariWar_Skill11_003</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_TemariWar_Skill11_004</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_TemariWar_Skill11_005</f>
+			<e type="setAttackBox">s_hit</e>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+          
+        </frame>
+	</action>
 </unit>

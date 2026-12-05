@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PakuraTuji2</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Tuji2</p>
+		</data>
+		<frame>
+			<f>Pakura_KiBlast_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Pakura_KiBlast_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Pakura_KiBlast_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">103</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Pakura_KiBlast_01</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Pakura_KiBlast_02</f>
+			<e type="setSound">Audio/Pakura/Hit00.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_03</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Pakura/Hit02.ogg</e>
+			<f>Pakura_KiBlast_04</f>
+			<f>Pakura_KiBlast_05</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Pakura/Hit01.ogg</e>
+			<f>Pakura_KiBlast_06</f>
+			<e type="setSound">Audio/Pakura/Hit01.ogg</e>
+			<f>Pakura_KiBlast_07</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Pakura/Hit00.ogg</e>
+			<f>Pakura_KiBlast_08</f>
+			<e type="setSound">Audio/Pakura/Hit02.ogg</e>
+			<f>Pakura_KiBlast_09</f>
+			<e type="setSound">Audio/Pakura/Hit00.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Pakura_KiBlast_10</f>
+			<f>Pakura_KiBlast_11</f>
+			<e type="setSound">Audio/Pakura/Hit02.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Pakura_KiBlast_12</f>
+			<e type="setSound">Audio/Pakura/Hit01.ogg</e>
+			<f>Pakura_KiBlast_13</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Pakura/Hit00.ogg</e>
+			<f>Pakura_KiBlast_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Pakura_KiBlast_15</f>
+			<f>Pakura_KiBlast_16</f>
+			<f>Pakura_KiBlast_17</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Pakura_KiBlast_18</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Pakura/Dem.ogg</e>
+			<f>Pakura_KiBlast_19</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Pakura_KiBlast_20</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Pakura_KiBlast_21</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Pakura_KiBlast_22</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Pakura_KiBlast_23</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_24</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_25</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_26</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_27</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_28</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_29</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_30</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_31</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_32</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_33</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_34</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_35</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_36</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_37</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_38</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Pakura_KiBlast_39</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

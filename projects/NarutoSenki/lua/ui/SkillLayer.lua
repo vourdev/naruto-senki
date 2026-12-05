@@ -19,7 +19,6 @@ local transformList = {
     ['Danzo'] = 'DanzoAwakened',
     ['NarutoHokage'] = 'NarutoBaryon',
     ['Momoshiki'] = 'MomoshikiImmortal',
-    ['Boruto'] = 'Borushiki',
     ['Borushiki'] = 'BorutoTBV',
     ['Kawaki'] = 'KawakiAdult',
     ['Kabuto'] = 'KabutoSageMode'

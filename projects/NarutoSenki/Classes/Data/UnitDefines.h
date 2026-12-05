@@ -37,7 +37,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Suigetsu,
 	HeroEnum::Jugo,
 	HeroEnum::Itachi,
-	HeroEnum::Kisame,
+	HeroEnum::Fukasaku,
 	HeroEnum::Deidara,
 	"Sasori",
 	HeroEnum::Hidan,
@@ -116,7 +116,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Hamura,
 	HeroEnum::Momoshiki,
 	HeroEnum::Isshiki,
-	HeroEnum::Boruto,
+	HeroEnum::Borushiki,
 	HeroEnum::KonohamaruAdult,
 	HeroEnum::Kawaki,
 	HeroEnum::Mitsuki,
@@ -151,6 +151,10 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Raido,
 	HeroEnum::Motoi,
 	HeroEnum::PainRoninSamurai,
+	// V11 late batch
+	HeroEnum::MetalLee,
+	HeroEnum::SumireKakei,
+	HeroEnum::Akatsuchi,
 };
 
 constexpr size_t kHeroNum =  std::size(kHeroList);

@@ -4,408 +4,590 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>MinatoEdoKcm_Skill3_01_11</key>
+		<key>MinatoEdoKcm_AirHurt_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,1596},{477,245}}</string>
+			<string>{{1148,1010},{75,93}}</string>
 			<key>offset</key>
-			<string>{186.5,-103}</string>
+			<string>{0.5,-0.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{477,245}}</string>
+			<string>{{13,17},{75,93}}</string>
 			<key>sourceSize</key>
-			<string>{477,245}</string>
+			<string>{100,126}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill3_01_12</key>
+		<key>MinatoEdoKcm_Idle_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{481,1596},{477,245}}</string>
+			<string>{{1843,308},{64,103}}</string>
 			<key>offset</key>
-			<string>{186.5,-103}</string>
+			<string>{6,-50.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{477,245}}</string>
+			<string>{{57,89},{64,103}}</string>
 			<key>sourceSize</key>
-			<string>{477,245}</string>
+			<string>{166,180}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill3_01_13</key>
+		<key>MinatoEdoKcm_Idle_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{960,1596},{477,245}}</string>
+			<string>{{1148,905},{68,103}}</string>
 			<key>offset</key>
-			<string>{186.5,-103}</string>
+			<string>{4,-50.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{477,245}}</string>
+			<string>{{53,89},{68,103}}</string>
 			<key>sourceSize</key>
-			<string>{477,245}</string>
+			<string>{166,180}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill3_01_14</key>
+		<key>MinatoEdoKcm_Idle_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1439,1596},{477,245}}</string>
+			<string>{{1148,795},{67,108}}</string>
 			<key>offset</key>
-			<string>{186.5,-103}</string>
+			<string>{4.5,-48}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{477,245}}</string>
+			<string>{{54,84},{67,108}}</string>
 			<key>sourceSize</key>
-			<string>{477,245}</string>
+			<string>{166,180}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_02_01</key>
+		<key>MinatoEdoKcm_KnockDown_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1466,555},{402,260}}</string>
+			<string>{{1843,534},{61,76}}</string>
 			<key>offset</key>
-			<string>{-5,-58}</string>
+			<string>{0.5,-1}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{402,260}}</string>
+			<string>{{20,26},{61,76}}</string>
 			<key>sourceSize</key>
-			<string>{402,260}</string>
+			<string>{100,126}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_02_02</key>
+		<key>MinatoEdoKcm_KnockDown_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,824},{402,260}}</string>
+			<string>{{1843,128},{65,81}}</string>
 			<key>offset</key>
-			<string>{-5,-58}</string>
+			<string>{0.5,-0.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{402,260}}</string>
+			<string>{{18,23},{65,81}}</string>
 			<key>sourceSize</key>
-			<string>{402,260}</string>
+			<string>{100,126}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_02_03</key>
+		<key>MinatoEdoKcm_NAttack_014</key>
 		<dict>
 			<key>frame</key>
-			<string>{{406,824},{402,260}}</string>
+			<string>{{1867,1},{155,125}}</string>
 			<key>offset</key>
-			<string>{-5,-58}</string>
+			<string>{4.5,-23.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{402,260}}</string>
+			<string>{{44,59},{155,125}}</string>
 			<key>sourceSize</key>
-			<string>{402,260}</string>
+			<string>{234,196}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_02_04</key>
+		<key>MinatoEdoKcm_NAttack_017</key>
 		<dict>
 			<key>frame</key>
-			<string>{{810,824},{402,260}}</string>
+			<string>{{1148,687},{71,106}}</string>
 			<key>offset</key>
-			<string>{-5,-58}</string>
+			<string>{-18.5,-26}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{402,260}}</string>
+			<string>{{63,71},{71,106}}</string>
 			<key>sourceSize</key>
-			<string>{402,260}</string>
+			<string>{234,196}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_02_05</key>
+		<key>MinatoEdoKcm_NAttack_019</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1214,824},{402,260}}</string>
+			<string>{{1911,128},{132,91}}</string>
 			<key>offset</key>
-			<string>{-5,-58}</string>
+			<string>{17,-36.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{402,260}}</string>
+			<string>{{68,89},{132,91}}</string>
 			<key>sourceSize</key>
-			<string>{402,260}</string>
+			<string>{234,196}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_02_06</key>
+		<key>MinatoEdoKcm_NAttack_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1618,824},{402,260}}</string>
+			<string>{{1911,1766},{93,84}}</string>
 			<key>offset</key>
-			<string>{-5,-58}</string>
+			<string>{-7.5,-66}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{402,260}}</string>
+			<string>{{63,122},{93,84}}</string>
 			<key>sourceSize</key>
-			<string>{402,260}</string>
+			<string>{234,196}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_02_07</key>
+		<key>MinatoEdoKcm_NAttack_020</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,1086},{402,260}}</string>
+			<string>{{447,1054},{139,98}}</string>
 			<key>offset</key>
-			<string>{-5,-58}</string>
+			<string>{11.5,-26}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{402,260}}</string>
+			<string>{{59,75},{139,98}}</string>
 			<key>sourceSize</key>
-			<string>{402,260}</string>
+			<string>{234,196}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_02_08</key>
+		<key>MinatoEdoKcm_NAttack_021</key>
 		<dict>
 			<key>frame</key>
-			<string>{{406,1086},{402,260}}</string>
+			<string>{{1911,785},{89,100}}</string>
 			<key>offset</key>
-			<string>{-5,-58}</string>
+			<string>{-23.5,-32}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{402,260}}</string>
+			<string>{{49,80},{89,100}}</string>
 			<key>sourceSize</key>
-			<string>{402,260}</string>
+			<string>{234,196}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_02_09</key>
+		<key>MinatoEdoKcm_NAttack_022</key>
 		<dict>
 			<key>frame</key>
-			<string>{{810,1086},{402,260}}</string>
+			<string>{{1911,1679},{92,85}}</string>
 			<key>offset</key>
-			<string>{-5,-58}</string>
+			<string>{-13,-57.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{402,260}}</string>
+			<string>{{58,113},{92,85}}</string>
 			<key>sourceSize</key>
-			<string>{402,260}</string>
+			<string>{234,196}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_02_10</key>
+		<key>MinatoEdoKcm_NAttack_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1214,1086},{402,260}}</string>
+			<string>{{1911,1304},{99,84}}</string>
 			<key>offset</key>
-			<string>{-5,-58}</string>
+			<string>{-3.5,-66}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{402,260}}</string>
+			<string>{{64,122},{99,84}}</string>
 			<key>sourceSize</key>
-			<string>{402,260}</string>
+			<string>{234,196}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_03_01</key>
+		<key>MinatoEdoKcm_NAttack_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1618,1086},{371,246}}</string>
+			<string>{{1911,400},{90,102}}</string>
 			<key>offset</key>
-			<string>{-20.5,-44}</string>
+			<string>{-1,-57}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{371,246}}</string>
+			<string>{{71,104},{90,102}}</string>
 			<key>sourceSize</key>
-			<string>{371,246}</string>
+			<string>{234,196}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_03_02</key>
+		<key>MinatoEdoKcm_NAttack_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,1348},{371,246}}</string>
+			<string>{{1911,1098},{89,97}}</string>
 			<key>offset</key>
-			<string>{-20.5,-44}</string>
+			<string>{-12.5,-58.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{371,246}}</string>
+			<string>{{60,108},{89,97}}</string>
 			<key>sourceSize</key>
-			<string>{371,246}</string>
+			<string>{234,196}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_03_03</key>
+		<key>MinatoEdoKcm_NAttack_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{375,1348},{371,246}}</string>
+			<string>{{1911,308},{132,90}}</string>
 			<key>offset</key>
-			<string>{-20.5,-44}</string>
+			<string>{-20,-62}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{371,246}}</string>
+			<string>{{31,115},{132,90}}</string>
 			<key>sourceSize</key>
-			<string>{371,246}</string>
+			<string>{234,196}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_03_04</key>
+		<key>MinatoEdoKcm_Skill01_011</key>
 		<dict>
 			<key>frame</key>
-			<string>{{748,1348},{371,246}}</string>
+			<string>{{1911,1946},{81,92}}</string>
 			<key>offset</key>
-			<string>{-20.5,-44}</string>
+			<string>{7,-60}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{371,246}}</string>
+			<string>{{226,111},{81,92}}</string>
 			<key>sourceSize</key>
-			<string>{371,246}</string>
+			<string>{520,194}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_03_05</key>
+		<key>MinatoEdoKcm_Skill01_027</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1121,1348},{371,246}}</string>
+			<string>{{1,1054},{444,98}}</string>
 			<key>offset</key>
-			<string>{-20.5,-44}</string>
+			<string>{154.5,-59}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{371,246}}</string>
+			<string>{{192,107},{444,98}}</string>
 			<key>sourceSize</key>
-			<string>{371,246}</string>
+			<string>{520,194}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_03_06</key>
+		<key>MinatoEdoKcm_Skill01_032</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1494,1348},{371,246}}</string>
+			<string>{{1148,580},{72,105}}</string>
 			<key>offset</key>
-			<string>{-20.5,-44}</string>
+			<string>{3.5,-56.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{371,246}}</string>
+			<string>{{228,101},{72,105}}</string>
 			<key>sourceSize</key>
-			<string>{371,246}</string>
+			<string>{520,194}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill4_04_06</key>
+		<key>MinatoEdoKcm_Skill01_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,2},{565,282}}</string>
+			<string>{{1911,1852},{82,92}}</string>
 			<key>offset</key>
-			<string>{123.5,-91}</string>
+			<string>{9.5,-60}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{565,282}}</string>
+			<string>{{228,111},{82,92}}</string>
 			<key>sourceSize</key>
-			<string>{565,282}</string>
+			<string>{520,194}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill5_02_14</key>
+		<key>MinatoEdoKcm_Skill01_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{569,2},{486,267}}</string>
+			<string>{{1911,887},{89,100}}</string>
 			<key>offset</key>
-			<string>{157,-62}</string>
+			<string>{11,-56}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{486,267}}</string>
+			<string>{{226,103},{89,100}}</string>
 			<key>sourceSize</key>
-			<string>{486,267}</string>
+			<string>{520,194}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill5_02_15</key>
+		<key>MinatoEdoKcm_Skill01_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1057,2},{486,267}}</string>
+			<string>{{1911,594},{95,96}}</string>
 			<key>offset</key>
-			<string>{157,-62}</string>
+			<string>{14,-58}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{486,267}}</string>
+			<string>{{226,107},{95,96}}</string>
 			<key>sourceSize</key>
-			<string>{486,267}</string>
+			<string>{520,194}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill5_02_16</key>
+		<key>MinatoEdoKcm_Skill02_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1545,2},{486,267}}</string>
+			<string>{{1867,221},{141,85}}</string>
 			<key>offset</key>
-			<string>{157,-62}</string>
+			<string>{20,-125.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{486,267}}</string>
+			<string>{{226,242},{141,85}}</string>
 			<key>sourceSize</key>
-			<string>{486,267}</string>
+			<string>{554,318}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill5_02_17</key>
+		<key>MinatoEdoKcm_Skill04_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,286},{486,267}}</string>
+			<string>{{1911,692},{98,91}}</string>
 			<key>offset</key>
-			<string>{157,-62}</string>
+			<string>{177,-250.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{486,267}}</string>
+			<string>{{473,482},{98,91}}</string>
 			<key>sourceSize</key>
-			<string>{486,267}</string>
+			<string>{690,554}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill5_02_18</key>
+		<key>MinatoEdoKcm_Skill04_011</key>
 		<dict>
 			<key>frame</key>
-			<string>{{490,286},{486,267}}</string>
+			<string>{{1319,1635},{590,410}}</string>
 			<key>offset</key>
-			<string>{157,-62}</string>
+			<string>{33,-223}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{486,267}}</string>
+			<string>{{83,295},{590,410}}</string>
 			<key>sourceSize</key>
-			<string>{486,267}</string>
+			<string>{690,554}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill5_02_19</key>
+		<key>MinatoEdoKcm_Skill04_012</key>
 		<dict>
 			<key>frame</key>
-			<string>{{978,286},{486,267}}</string>
+			<string>{{675,1154},{641,445}}</string>
 			<key>offset</key>
-			<string>{157,-62}</string>
+			<string>{39.5,-240.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{486,267}}</string>
+			<string>{{64,295},{641,445}}</string>
 			<key>sourceSize</key>
-			<string>{486,267}</string>
+			<string>{690,554}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill5_02_20</key>
+		<key>MinatoEdoKcm_Skill04_013</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1466,286},{486,267}}</string>
+			<string>{{675,1601},{642,433}}</string>
 			<key>offset</key>
-			<string>{157,-62}</string>
+			<string>{40,-259.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{486,267}}</string>
+			<string>{{64,320},{642,433}}</string>
 			<key>sourceSize</key>
-			<string>{486,267}</string>
+			<string>{690,554}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill5_02_21</key>
+		<key>MinatoEdoKcm_Skill04_028</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,555},{486,267}}</string>
+			<string>{{1319,1154},{546,479}}</string>
 			<key>offset</key>
-			<string>{157,-62}</string>
+			<string>{53,-257.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{486,267}}</string>
+			<string>{{125,295},{546,479}}</string>
 			<key>sourceSize</key>
-			<string>{486,267}</string>
+			<string>{690,554}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill5_02_22</key>
+		<key>MinatoEdoKcm_Skill04_030</key>
 		<dict>
 			<key>frame</key>
-			<string>{{490,555},{486,267}}</string>
+			<string>{{1,583},{675,469}}</string>
 			<key>offset</key>
-			<string>{157,-62}</string>
+			<string>{56.5,-207.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{486,267}}</string>
+			<string>{{64,250},{675,469}}</string>
 			<key>sourceSize</key>
-			<string>{486,267}</string>
+			<string>{690,554}</string>
 		</dict>
-		<key>MinatoEdoKcm_Skill5_02_23</key>
+		<key>MinatoEdoKcm_Skill04_035</key>
 		<dict>
 			<key>frame</key>
-			<string>{{978,555},{486,267}}</string>
+			<string>{{1843,413},{53,119}}</string>
 			<key>offset</key>
-			<string>{157,-62}</string>
+			<string>{34.5,-235.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{486,267}}</string>
+			<string>{{353,453},{53,119}}</string>
 			<key>sourceSize</key>
-			<string>{486,267}</string>
+			<string>{690,554}</string>
+		</dict>
+		<key>MinatoEdoKcm_Skill04_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1911,1493},{89,91}}</string>
+			<key>offset</key>
+			<string>{85.5,-184.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{386,416},{89,91}}</string>
+			<key>sourceSize</key>
+			<string>{690,554}</string>
+		</dict>
+		<key>MinatoEdoKcm_Skill04_06</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1911,1586},{89,91}}</string>
+			<key>offset</key>
+			<string>{42.5,-241.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{343,473},{89,91}}</string>
+			<key>sourceSize</key>
+			<string>{690,554}</string>
+		</dict>
+		<key>MinatoEdoKcm_Skill05_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{678,580},{468,570}}</string>
+			<key>offset</key>
+			<string>{7,-156}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{108,185},{468,570}}</string>
+			<key>sourceSize</key>
+			<string>{670,628}</string>
+		</dict>
+		<key>MinatoEdoKcm_Skill05_050</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1229,1},{612,576}}</string>
+			<key>offset</key>
+			<string>{110,-132}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{139,158},{612,576}}</string>
+			<key>sourceSize</key>
+			<string>{670,628}</string>
+		</dict>
+		<key>MinatoEdoKcm_Skill05_051</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1},{612,580}}</string>
+			<key>offset</key>
+			<string>{110,-130}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{139,154},{612,580}}</string>
+			<key>sourceSize</key>
+			<string>{670,628}</string>
+		</dict>
+		<key>MinatoEdoKcm_Skill05_056</key>
+		<dict>
+			<key>frame</key>
+			<string>{{615,1},{612,577}}</string>
+			<key>offset</key>
+			<string>{110,-131.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{139,157},{612,577}}</string>
+			<key>sourceSize</key>
+			<string>{670,628}</string>
+		</dict>
+		<key>MinatoEdoKcm_Skill05_057</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1229,579},{612,573}}</string>
+			<key>offset</key>
+			<string>{110,-133.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{139,161},{612,573}}</string>
+			<key>sourceSize</key>
+			<string>{670,628}</string>
+		</dict>
+		<key>MinatoEdoKcm_Skill05_063</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1634},{657,406}}</string>
+			<key>offset</key>
+			<string>{107.5,-241}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{114,352},{657,406}}</string>
+			<key>sourceSize</key>
+			<string>{670,628}</string>
+		</dict>
+		<key>MinatoEdoKcm_Skill05_069</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1154},{672,478}}</string>
+			<key>offset</key>
+			<string>{100,-53}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{99,128},{672,478}}</string>
+			<key>sourceSize</key>
+			<string>{670,628}</string>
+		</dict>
+		<key>MinatoEdoKcm_Skill05_08</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1911,504},{104,88}}</string>
+			<key>offset</key>
+			<string>{57,-281}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{340,551},{104,88}}</string>
+			<key>sourceSize</key>
+			<string>{670,628}</string>
+		</dict>
+		<key>MinatoEdoKcm_Walk_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{588,1054},{83,97}}</string>
+			<key>offset</key>
+			<string>{18.5,-58.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{69,108},{83,97}}</string>
+			<key>sourceSize</key>
+			<string>{184,196}</string>
+		</dict>
+		<key>MinatoEdoKcm_Walk_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1911,1197},{81,105}}</string>
+			<key>offset</key>
+			<string>{19.5,-54.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{71,100},{81,105}}</string>
+			<key>sourceSize</key>
+			<string>{184,196}</string>
+		</dict>
+		<key>MinatoEdoKcm_Walk_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1911,989},{82,107}}</string>
+			<key>offset</key>
+			<string>{19,-53.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{70,98},{82,107}}</string>
+			<key>sourceSize</key>
+			<string>{184,196}</string>
+		</dict>
+		<key>MinatoEdoKcm_Walk_06</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1911,1390},{81,101}}</string>
+			<key>offset</key>
+			<string>{19.5,-56.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{71,104},{81,101}}</string>
+			<key>sourceSize</key>
+			<string>{184,196}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -415,7 +597,7 @@
 		<key>realTextureFileName</key>
 		<string>MinatoEdoKcm_3.png</string>
 		<key>size</key>
-		<string>{2048,2048}</string>
+		<string>{2045,2047}</string>
 		<key>textureFileName</key>
 		<string>MinatoEdoKcm_3.png</string>
 	</dict>

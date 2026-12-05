@@ -296,10 +296,9 @@ void LoadLayer::perloadCharIMG(const string &name)
 	}
 	else if (name == HeroEnum::MinatoHokage || name == HeroEnum::HokageMinato)
 	{
+		// MinatoEdoKcm (Edo Tensei KCM pack) keeps every frame in its main shards.
 		addSprites(mk_ninja_plist("MinatoEdoKcm"));
 		toggleAtlasShards("MinatoEdoKcm", "", false);
-		addSprites("Unit/Ninja/MinatoEdoKcm/MinatoEdoKcm_Skill.plist");
-		toggleSkillAtlasShards("MinatoEdoKcm", false);
 		KTools::prepareFileOGG(HeroEnum::MinatoEdoKcm);
 	}
 	else if (name == HeroEnum::Guy)
@@ -347,10 +346,9 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		loadFormOnSelectOrDefer(HeroEnum::NarutoBaryon);
 	}
-	else if (name == HeroEnum::Boruto)
+	else if (name == HeroEnum::Borushiki)
 	{
-		// Boruto -> Borushiki -> BorutoTBV (setTransform at the end of skill05); forms load on demand
-		loadFormOnSelectOrDefer(HeroEnum::Borushiki);
+		// Borushiki -> BorutoTBV (setTransform at the end of skill05); the form loads on demand
 		loadFormOnSelectOrDefer(HeroEnum::BorutoTBV);
 	}
 	else if (name == HeroEnum::Kawaki)
@@ -519,12 +517,10 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		KTools::prepareFileOGG(HeroEnum::NarutoHokage, true);
 		KTools::prepareFileOGG(HeroEnum::NarutoBaryon, true);
 	}
-	else if (name == HeroEnum::Boruto || name == HeroEnum::Borushiki || name == HeroEnum::BorutoTBV)
+	else if (name == HeroEnum::Borushiki || name == HeroEnum::BorutoTBV)
 	{
-		toggleCharSheets(HeroEnum::Boruto, true);
 		toggleCharSheets(HeroEnum::Borushiki, true);
 		toggleCharSheets(HeroEnum::BorutoTBV, true);
-		KTools::prepareFileOGG(HeroEnum::Boruto, true);
 		KTools::prepareFileOGG(HeroEnum::Borushiki, true);
 		KTools::prepareFileOGG(HeroEnum::BorutoTBV, true);
 	}
