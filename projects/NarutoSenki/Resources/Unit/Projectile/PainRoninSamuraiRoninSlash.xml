@@ -1,0 +1,73 @@
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PainRoninSamuraiRoninSlash</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">49</p>
+			<p type="attackRangeY">47</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">120</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_01</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_02</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_03</f>
+			<e type="setAttackBox">c_hit</e><f>PainRoninSamurai_Ultimate_Slash_Bullet_04</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_04</f>
+			<e type="setSound">Audio/PainRoninSamurai/13_Itamio_Shine.ogg</e>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_04</f>
+			<e type="setAttackBox">c_hit</e><f>PainRoninSamurai_Ultimate_Slash_Bullet_04</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_04</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_04</f>
+			<e type="setAttackBox">c_hit</e><f>PainRoninSamurai_Ultimate_Slash_Bullet_04</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_05</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_05</f>
+			<e type="setAttackBox">c_hit</e><f>PainRoninSamurai_Ultimate_Slash_Bullet_05</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_05</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_05</f>
+			<e type="setAttackBox">f2_hit</e><f>PainRoninSamurai_Ultimate_Slash_Bullet_05</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_05</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_05</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_05</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_05</f>
+			<f>PainRoninSamurai_Ultimate_Slash_Bullet_05</f>
+			</frame>
+	</action>
+</unit>

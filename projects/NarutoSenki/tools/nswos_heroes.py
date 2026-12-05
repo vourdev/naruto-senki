@@ -41,7 +41,7 @@ FACE_OVERRIDES: dict[str, tuple[float, float, float]] = {
     "Suigetsu": (55, 47, 0.81), "Jugo": (63, 88, 1.05), "Shisui": (95, 72, 1.27),
     "Zabuza": (88, 99, 1.0), "Jirobo": (110, 71, 1.33), "Kidomaru": (150, 57, 1.17),
     "Sakon&Ukon": (94, 59, 1.23), "Genma": (88, 65, 1.0), "Ibiki": (74, 62, 1.05),
-    "Dankato": (85, 58, 1.2), "Ao": (73, 76, 1.28),
+    "Dankato": (85, 58, 1.2), "Cee": (92, 68, 1.05), "Ao": (73, 76, 1.28),
     "Kushimaru": (150, 82, 1.0), "Menma": (110, 62, 1.2),
     "MinatoHokage": (70, 82, 0.95), "Zetsu": (133, 152, 0.95),
     "Yamato": (106.0, 58.0, 1.38),
@@ -437,6 +437,8 @@ SLAIN_TUNE = {
     "NarutoBaryon": (0.8, 0, 0), "NarutoHokage": (0.75, 0, 0), "PainShurado": (0.8, 0, 0),
     "Torune": (0.8, 0, 0), "Zabuza": (0.85, 0, 0), "Genma": (0.75, 0, 0), "MinatoEdoKcm": (0.8, 0, 0),
     "Chiyo": (0.85, 0, 0),
+    "Cee": (0.7, 0, 4), "Mizuki": (0.7, 0, 4), "Aoba": (0.7, 0, 4), "Raido": (0.7, 0, 4),
+    "Motoi": (0.7, 0, 4), "PainRoninSamurai": (0.7, 0, 4), "Rin": (0.82, 0, 0),
 }
 
 

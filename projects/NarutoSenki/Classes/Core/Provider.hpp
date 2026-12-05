@@ -85,6 +85,16 @@
 #include "Shinobi/Dankato.hpp"
 #include "Shinobi/Genma.hpp"
 #include "Shinobi/Muu.hpp"
+#include "Shinobi/Cee.hpp"
+#include "Shinobi/Mizuki.hpp"
+#include "Shinobi/Aoba.hpp"
+#include "Shinobi/Raido.hpp"
+#include "Shinobi/Motoi.hpp"
+#include "Shinobi/PainRoninSamurai.hpp"
+#include "Shinobi/Rin.hpp"
+#include "Shinobi/Raikage3.hpp"
+#include "Shinobi/Rasa.hpp"
+#include "Shinobi/ObitoWar.hpp"
 #include "Shinobi/Hayate.hpp"
 #include "Shinobi/Iruka.hpp"
 #include "Shinobi/Darui.hpp"
@@ -236,6 +246,16 @@ public:
 		is("Tsubaki") ptr = new Tsubaki();
 		is("Urashiki") ptr = new Urashiki();
 		is("Code") ptr = new Code();
+		is("Cee") ptr = new Cee();
+		is("Mizuki") ptr = new Mizuki();
+		is("Aoba") ptr = new Aoba();
+		is("Raido") ptr = new Raido();
+		is("Motoi") ptr = new Motoi();
+		is("PainRoninSamurai") ptr = new PainRoninSamurai();
+		is("Rin") ptr = new Rin();
+		is("Raikage3") ptr = new Raikage3();
+		is("Rasa") ptr = new Rasa();
+		is("ObitoWar") ptr = new ObitoWar();
 		is("PainBanteng") ptr = new PainBanteng();
 		is("PainBadak") ptr = new PainBadak();
 		is("PainKepiting") ptr = new PainKepiting();

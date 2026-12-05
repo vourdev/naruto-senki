@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <unit>
-
 	<action name="Idle">
 		<data>
 			<p type="attackType">SakuraBom</p>
@@ -10,61 +9,87 @@
 			<p type="cd">224</p>
 		</data>
 		<frame>
-			<f>SakuraBom_Move_01</f>
+			<f>Sakura_OppaiTsunade:v_01</f>
 		</frame>
 	</action>
-
 	<action name="Walk">
 		<frame>
-			<f>SakuraBom_Move_01</f>
+			<f>Sakura_OppaiTsunade:v_01</f>
 		</frame>
 	</action>
-
 	<action name="Hurt">
 		<frame>
-		</frame>
+      </frame>
 	</action>
-
 	<action name="AirHurt">
 		<frame>
 
-		</frame>
+     </frame>
 	</action>
-
 	<action name="KnockDown">
 		<frame>
-		</frame>
+      </frame>
 	</action>
-
 	<action name="Float">
 		<frame>
-		</frame>
+      </frame>
 	</action>
-
 	<action name="Dead">
 		<frame>
-			<f>SakuraBom_Move_01</f>
+			<f>Sakura_OppaiTsunade:v_07</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Sakura_OppaiTsunade:v_08</f>
+			<e type="setAttackBox">a_hit</e>
 		</frame>
 	</action>
-
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">1000</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">99</p>
+			<p type="attackRangeX">148</p>
+			<p type="attackRangeY">148</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>SakuraBom_Move_01</f>
-			<e type="setAttackBox">b_hit</e>
-			<f>SakuraBom_Move_02</f>
-			<e type="setAttackBox">b_hit</e>
-			<f>SakuraBom_Move_03</f>
-			<e type="setAttackBox">b_hit</e>
-			<f>SakuraBom_Move_04</f>
+			<e type="setSound">Audio/Effect/kuwu.ogg</e>
+			<f>Sakura_OppaiTsunade:v_01</f>
+			<e type="setChargeB">100</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Sakura_OppaiTsunade:v_02</f>
+			<e type="setChargeB">100</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Sakura_OppaiTsunade:v_03</f>
+			<e type="setChargeB">100</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Sakura_OppaiTsunade:v_01</f>
+			<e type="setChargeB">100</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Sakura_OppaiTsunade:v_02</f>
+			<e type="setChargeB">100</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Sakura_OppaiTsunade:v_03</f>
+			<e type="setChargeB">100</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Sakura_OppaiTsunade:v_01</f>
+			<e type="setChargeB">100</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Sakura_OppaiTsunade:v_02</f>
+			<e type="setChargeB">100</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Sakura_OppaiTsunade:v_03</f>
+			<e type="setChargeB">100</e>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setSound">Audio/Effect/bom.ogg</e>
+			<f>Sakura_OppaiTsunade:v_04</f>
+			<e type="setDelay">10</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Sakura_OppaiTsunade:v_05</f>
+			<e type="setDelay">10</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Sakura_OppaiTsunade:v_06</f>
+			<e type="setDelay">10</e>
+			<e type="setAttackBox">c_hit</e>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>
-
 </unit>

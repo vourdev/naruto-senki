@@ -70,6 +70,9 @@ HEROES = {
     "Tsubaki": "one_form", "Urashiki": "one_form", "Code": "one_form",
     # Muu: imported from the kugutsu pack (Cee slot replaced)
     "Muu": "one_form",
+    # restored from git (replaced earlier by Muu, Code and NagatoKid)
+    "Cee": "one_form", "Mizuki": "one_form", "Aoba": "one_form", "Raido": "one_form", "Motoi": "one_form", "PainRoninSamurai": "one_form",
+    "Rin": "one_form", "Raikage3": "one_form", "Rasa": "one_form", "ObitoWar": "one_form",
     "Haku": "one_form",
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
@@ -89,7 +92,7 @@ HEROES = {
     "Hamura": "one_form",
     "NarutoHokage": "two_form_base", "NarutoBaryon": "two_form_final",
     "Momoshiki": "two_form_base", "MomoshikiImmortal": "two_form_final",
-    # ShindenSasuke (standalone Page Extra hero, ougi 2 = 12 s Perfect Susanoo transform using skill11)
+    # ShindenSasuke (adult Sasuke pack, ougi 2 = fire rain)
     "ShindenSasuke": "one_form",
     "Boruto": "three_form_base", "Borushiki": "three_form_mid", "BorutoTBV": "three_form_final",
     "KonohamaruAdult": "one_form",
@@ -148,7 +151,7 @@ BEAST_MODE = {"OugaYatsume": {"skill": "skill03", "nattack": "skill09",
 # Buff-transform forms (e.g. ShindenSasuke skill05 cBuff 18): damage = skill11 hits x swings during attackRangeY s.
 # Heroes with a 4-button HUD (skill05 unused/hidden; skill03 carries their main special).
 FOUR_SKILL_HEROES = frozenset(["NagatoKid"])
-BUFF_TRANSFORM_ATTACK = {"ShindenSasuke": "skill11", "Hamura": "skill12", "Kakashi": "skill11",
+BUFF_TRANSFORM_ATTACK = {"Hamura": "skill12", "Kakashi": "skill11",
                          "NarutoKuramaLink": "skill12", "Deepa": "skill12"}
 SWING_INTERVAL = 1.5
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form

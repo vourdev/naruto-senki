@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ShindenSasukeFireRain</p>
+			<p type="attackValue">500</p>
+			<p type="attackRangeX">800</p>
+			<p type="attackRangeY">800</p>
+			<p type="cd">224</p>
+			<p type="behaviour">FireRain</p>
+		</data>
+		<frame>
+			<f>ShindenSasuke_CK_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>ShindenSasuke_CK_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>ShindenSasuke_CK_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">934</p>
+			<p type="attackRangeX">200</p>
+			<p type="attackRangeY">208</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ShindenSasuke_CK_01</f>
+			<e type="setSound">Audio/ShindenSasuke/CB.ogg</e>
+			<f>ShindenSasuke_CK_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ShindenSasuke_CK_03</f>
+			<e type="setSound">Audio/ShindenSasuke/CB2.ogg</e>
+			<f>ShindenSasuke_CK_04</f>
+			<f>ShindenSasuke_CK_05</f>
+			<f>ShindenSasuke_CK_06</f>
+			<f>ShindenSasuke_CK_07</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ShindenSasuke_CK_08</f>
+			<f>ShindenSasuke_CK_09</f>
+			<e type="setSound">Audio/ShindenSasuke/Cbpas.ogg</e>
+			<e type="setSound">Audio/ShindenSasuke/EntryKirin.ogg</e>
+			<f>ShindenSasuke_CK_10</f>
+			<f>ShindenSasuke_CK_11</f>
+			<e type="setSound">Audio/ShindenSasuke/IntroKirin.ogg</e>
+			<f>ShindenSasuke_CK_12</f>
+			<f>ShindenSasuke_CK_13</f>
+			<f>ShindenSasuke_CK_14</f>
+			<f>ShindenSasuke_CK_15</f>
+			<e type="setSound">Audio/ShindenSasuke/UpKirin.ogg</e>
+			<f>ShindenSasuke_CK_16</f>
+			<f>ShindenSasuke_CK_17</f>
+			<f>ShindenSasuke_CK_18</f>
+			<f>ShindenSasuke_CK_19</f>
+			<f>ShindenSasuke_CK_20</f>
+			<f>ShindenSasuke_CK_21</f>
+			<f>ShindenSasuke_CK_22</f>
+			<e type="setSound">Audio/ShindenSasuke/DARR.ogg</e>
+			<f>ShindenSasuke_CK_23</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ShindenSasuke_CK_24</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ShindenSasuke_CK_25</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ShindenSasuke_CK_26</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ShindenSasuke_CK_27</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ShindenSasuke_CK_28</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
