@@ -290,6 +290,10 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		addSprites(mk_kuchiyose_plist("OugaYatsumeDog"));
 	}
+	else if (name == HeroEnum::SumireKakei)
+	{
+		addSprites(mk_kuchiyose_plist("SumireKakeiNue"));
+	}
 	else if (name == HeroEnum::Sasori)
 	{
 		addSprites(mk_kugutsu_plist("ThirdKazekage"));
@@ -460,6 +464,10 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 	else if (name == HeroEnum::OugaYatsume)
 	{
 		removeSprites(mk_kuchiyose_plist("OugaYatsumeDog"));
+	}
+	else if (name == HeroEnum::SumireKakei)
+	{
+		removeSprites(mk_kuchiyose_plist("SumireKakeiNue"));
 	}
 	else if (name == HeroEnum::PainChikusudo)
 	{

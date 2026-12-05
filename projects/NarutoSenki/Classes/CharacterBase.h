@@ -567,6 +567,21 @@ public:
 	void setPosition(const Vec2 &pos) override;
 	bool hasTempAttackValue1() { return getTempAttackValue1() > 0; }
 	virtual float getAttackExtentHalfWidth() { return getContentSize().width / 2; }
+	// x reach of the current attack box on the front (facing) or back side of the unit
+	virtual float getAttackReach(bool front) { return _attackRangeX + getAttackExtentHalfWidth(); }
+	// Reach measured from the drawn part of the current frame instead of its canvas: imported
+	// skill frames often sit on a wide canvas (500-700 px) with the effect on one side only, so
+	// half the canvas width made the box reach far behind the unit. For classes that opt in.
+	float getDrawnAttackReach(bool front)
+	{
+		auto frame = displayFrame();
+		if (!frame)
+			return _attackRangeX + getAttackExtentHalfWidth();
+		const float halfW = frame->getRect().size.width / 2;
+		const float offX = frame->getOffset().x;
+		const float extent = front ? offX + halfW : halfW - offX;
+		return _attackRangeX + MAX(0.0f, extent);
+	}
 	void addMonEntry(CharacterBase *m) { _monsterArray.push_back(m); }
 	size_t getMonCount() const { return _monsterArray.size(); }
 	CharacterBase *getMonMaster() const { return _master; }

@@ -7,15 +7,15 @@
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">11</p>
 			<p type="cd">0</p>
-			<p type="behaviour">Effect</p>
+			<p type="behaviour">ScreenBackdrop</p>
 		</data>
 		<frame>
-			<e type="setCommand">setDead</e>
+			<f>MetalLee_FireBG_01</f>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
-			<e type="setCommand">setDead</e>
+			<f>MetalLee_FireBG_01</f>
 		</frame>
 	</action>
 	<action name="Hurt">

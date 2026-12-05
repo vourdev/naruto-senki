@@ -100,182 +100,182 @@
 			<key>frame</key>
 			<string>{{1932,334},{31,78}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-2,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{31,78}}</string>
+			<string>{{2,-1},{31,78}}</string>
 			<key>sourceSize</key>
-			<string>{29,76}</string>
+			<string>{39,76}</string>
 		</dict>
 		<key>Temari_TemariWar_Float_001</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1864,269},{50,66}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{2,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{50,66}}</string>
+			<string>{{4,-1},{50,66}}</string>
 			<key>sourceSize</key>
-			<string>{48,64}</string>
+			<string>{54,64}</string>
 		</dict>
 		<key>Temari_TemariWar_Float_002</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1864,389},{66,50}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{6,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{66,50}}</string>
+			<string>{{29,-1},{66,50}}</string>
 			<key>sourceSize</key>
-			<string>{64,48}</string>
+			<string>{112,48}</string>
 		</dict>
 		<key>Temari_TemariWar_Float_003</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,2014},{74,27}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{74,27}}</string>
+			<string>{{33,-1},{74,27}}</string>
 			<key>sourceSize</key>
-			<string>{72,25}</string>
+			<string>{130,25}</string>
 		</dict>
 		<key>Temari_TemariWar_Hurt_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{2000,1},{46,66}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-4,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{46,66}}</string>
+			<string>{{0,-1},{46,66}}</string>
 			<key>sourceSize</key>
-			<string>{44,64}</string>
+			<string>{54,64}</string>
 		</dict>
 		<key>Temari_TemariWar_Hurt_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1682,525},{54,70}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{10,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{54,70}}</string>
+			<string>{{20,-1},{54,70}}</string>
 			<key>sourceSize</key>
-			<string>{52,68}</string>
+			<string>{74,68}</string>
 		</dict>
 		<key>Temari_TemariWar_Idle_001</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1610,181},{58,79}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{8,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{58,79}}</string>
+			<string>{{16,-1},{58,79}}</string>
 			<key>sourceSize</key>
-			<string>{56,77}</string>
+			<string>{74,77}</string>
 		</dict>
 		<key>Temari_TemariWar_Idle_002</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1982,269},{58,78}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{8,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{58,78}}</string>
+			<string>{{16,-1},{58,78}}</string>
 			<key>sourceSize</key>
-			<string>{56,76}</string>
+			<string>{74,76}</string>
 		</dict>
 		<key>Temari_TemariWar_Idle_003</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1982,349},{58,77}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{7,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{58,77}}</string>
+			<string>{{14,-1},{58,77}}</string>
 			<key>sourceSize</key>
-			<string>{56,75}</string>
+			<string>{72,75}</string>
 		</dict>
 		<key>Temari_TemariWar_Idle_004</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1982,428},{58,77}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{7,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{58,77}}</string>
+			<string>{{14,-1},{58,77}}</string>
 			<key>sourceSize</key>
-			<string>{56,75}</string>
+			<string>{72,75}</string>
 		</dict>
 		<key>Temari_TemariWar_KnockDown_001</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1864,337},{66,50}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{6,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{66,50}}</string>
+			<string>{{29,-1},{66,50}}</string>
 			<key>sourceSize</key>
-			<string>{64,48}</string>
+			<string>{112,48}</string>
 		</dict>
 		<key>Temari_TemariWar_KnockDown_002</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1906,485},{74,27}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{74,27}}</string>
+			<string>{{33,-1},{74,27}}</string>
 			<key>sourceSize</key>
-			<string>{72,25}</string>
+			<string>{130,25}</string>
 		</dict>
 		<key>Temari_TemariWar_KnockDown_003</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1906,441},{72,42}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{17,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{72,42}}</string>
+			<string>{{39,-1},{72,42}}</string>
 			<key>sourceSize</key>
-			<string>{70,40}</string>
+			<string>{116,40}</string>
 		</dict>
 		<key>Temari_TemariWar_KnockDown_004</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1982,721},{58,50}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{8,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{58,50}}</string>
+			<string>{{24,-1},{58,50}}</string>
 			<key>sourceSize</key>
-			<string>{56,48}</string>
+			<string>{90,48}</string>
 		</dict>
 		<key>Temari_TemariWar_KnockDown_005</key>
 		<dict>
@@ -286,254 +286,254 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{44,61}}</string>
+			<string>{{4,-1},{44,61}}</string>
 			<key>sourceSize</key>
-			<string>{42,59}</string>
+			<string>{52,59}</string>
 		</dict>
 		<key>Temari_TemariWar_NAttack_001</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1682,664},{50,75}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{11,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{50,75}}</string>
+			<string>{{22,-1},{50,75}}</string>
 			<key>sourceSize</key>
-			<string>{48,73}</string>
+			<string>{72,73}</string>
 		</dict>
 		<key>Temari_TemariWar_NAttack_002</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1610,1},{74,78}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{18,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{74,78}}</string>
+			<string>{{36,-1},{74,78}}</string>
 			<key>sourceSize</key>
-			<string>{72,76}</string>
+			<string>{110,76}</string>
 		</dict>
 		<key>Temari_TemariWar_NAttack_003</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1610,81},{71,78}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{18,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{71,78}}</string>
+			<string>{{36,-1},{71,78}}</string>
 			<key>sourceSize</key>
-			<string>{69,76}</string>
+			<string>{107,76}</string>
 		</dict>
 		<key>Temari_TemariWar_NAttack_004</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1682,741},{48,69}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-2,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{48,69}}</string>
+			<string>{{0,-1},{48,69}}</string>
 			<key>sourceSize</key>
-			<string>{46,67}</string>
+			<string>{52,67}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill01_001</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1683,98},{60,81}}</string>
 			<key>offset</key>
-			<string>{-7,0}</string>
+			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-8,-1},{60,81}}</string>
+			<string>{{0,-1},{60,81}}</string>
 			<key>sourceSize</key>
-			<string>{58,79}</string>
+			<string>{60,79}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill01_002</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1936,1731},{87,82}}</string>
 			<key>offset</key>
-			<string>{-16.5,0}</string>
+			<string>{-30,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-18,-1},{87,82}}</string>
+			<string>{{0,-1},{87,82}}</string>
 			<key>sourceSize</key>
-			<string>{85,80}</string>
+			<string>{147,80}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill01_003</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1936,1463},{98,97}}</string>
 			<key>offset</key>
-			<string>{20,0}</string>
+			<string>{-7,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{19,-1},{98,97}}</string>
+			<string>{{0,-1},{98,97}}</string>
 			<key>sourceSize</key>
-			<string>{96,95}</string>
+			<string>{112,95}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill01_004</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1023,987},{77,51}}</string>
 			<key>offset</key>
-			<string>{9,0}</string>
+			<string>{-18,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{8,-1},{77,51}}</string>
+			<string>{{0,-1},{77,51}}</string>
 			<key>sourceSize</key>
-			<string>{75,49}</string>
+			<string>{113,49}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill02_001</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1686,1},{57,95}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{12,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{57,95}}</string>
+			<string>{{24,-1},{57,95}}</string>
 			<key>sourceSize</key>
-			<string>{55,93}</string>
+			<string>{81,93}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill02_002</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1964,1255},{80,80}}</string>
 			<key>offset</key>
-			<string>{-11,0}</string>
+			<string>{-23,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-12,-1},{80,80}}</string>
+			<string>{{0,-1},{80,80}}</string>
 			<key>sourceSize</key>
-			<string>{78,78}</string>
+			<string>{126,78}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill02_003</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1747,1463},{73,71}}</string>
 			<key>offset</key>
-			<string>{-7,0}</string>
+			<string>{-22,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-8,-1},{73,71}}</string>
+			<string>{{0,-1},{73,71}}</string>
 			<key>sourceSize</key>
-			<string>{71,69}</string>
+			<string>{117,69}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill02_004</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1936,1562},{102,75}}</string>
 			<key>offset</key>
-			<string>{21.5,0}</string>
+			<string>{9,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{20,-1},{102,75}}</string>
+			<string>{{18,-1},{102,75}}</string>
 			<key>sourceSize</key>
-			<string>{100,73}</string>
+			<string>{120,73}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill03_001</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1964,1337},{78,81}}</string>
 			<key>offset</key>
-			<string>{-16.5,0}</string>
+			<string>{-8,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-18,-1},{78,81}}</string>
+			<string>{{0,-1},{78,81}}</string>
 			<key>sourceSize</key>
-			<string>{76,79}</string>
+			<string>{94,79}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill03_002</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1936,1815},{90,77}}</string>
 			<key>offset</key>
-			<string>{22,0}</string>
+			<string>{18,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{21,-1},{90,77}}</string>
+			<string>{{36,-1},{90,77}}</string>
 			<key>sourceSize</key>
-			<string>{88,75}</string>
+			<string>{126,75}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill03_003</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1964,1162},{82,91}}</string>
 			<key>offset</key>
-			<string>{-12,0}</string>
+			<string>{-18,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-13,-1},{82,91}}</string>
+			<string>{{0,-1},{82,91}}</string>
 			<key>sourceSize</key>
-			<string>{80,89}</string>
+			<string>{118,89}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill03_004</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1936,1639},{84,90}}</string>
 			<key>offset</key>
-			<string>{-12.5,0}</string>
+			<string>{-17,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-14,-1},{84,90}}</string>
+			<string>{{0,-1},{84,90}}</string>
 			<key>sourceSize</key>
-			<string>{82,88}</string>
+			<string>{118,88}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill03_005</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1950,773},{94,87}}</string>
 			<key>offset</key>
-			<string>{-18,0}</string>
+			<string>{-22,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-19,-1},{94,87}}</string>
+			<string>{{0,-1},{94,87}}</string>
 			<key>sourceSize</key>
-			<string>{92,85}</string>
+			<string>{138,85}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill11_001</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1864,441},{40,82}}</string>
 			<key>offset</key>
-			<string>{9,-10}</string>
+			<string>{-17,-10}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{17,19},{40,82}}</string>
+			<string>{{0,19},{40,82}}</string>
 			<key>sourceSize</key>
-			<string>{56,100}</string>
+			<string>{74,100}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill11_002</key>
 		<dict>
 			<key>frame</key>
 			<string>{{2028,1639},{19,76}}</string>
 			<key>offset</key>
-			<string>{-19.5,-13}</string>
+			<string>{6,-13}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,25},{19,76}}</string>
+			<string>{{24,25},{19,76}}</string>
 			<key>sourceSize</key>
 			<string>{56,100}</string>
 		</dict>
@@ -542,20 +542,20 @@
 			<key>frame</key>
 			<string>{{1670,181},{52,80}}</string>
 			<key>offset</key>
-			<string>{-1,-11}</string>
+			<string>{-4,-11}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{1,21},{52,80}}</string>
+			<string>{{0,21},{52,80}}</string>
 			<key>sourceSize</key>
-			<string>{56,100}</string>
+			<string>{60,100}</string>
 		</dict>
 		<key>Temari_TemariWar_Skill11_004</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1982,507},{56,75}}</string>
 			<key>offset</key>
-			<string>{0,-12.5}</string>
+			<string>{0,-12}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -568,91 +568,91 @@
 			<key>frame</key>
 			<string>{{2000,69},{42,67}}</string>
 			<key>offset</key>
-			<string>{1,-17.5}</string>
+			<string>{-18,-17}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{8,34},{42,67}}</string>
+			<string>{{0,34},{42,67}}</string>
 			<key>sourceSize</key>
-			<string>{56,100}</string>
+			<string>{78,100}</string>
 		</dict>
 		<key>Temari_TemariWar_Walk_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1982,584},{61,67}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-20,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{61,67}}</string>
+			<string>{{0,-1},{61,67}}</string>
 			<key>sourceSize</key>
-			<string>{59,65}</string>
+			<string>{101,65}</string>
 		</dict>
 		<key>Temari_TemariWar_Walk_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1982,653},{59,66}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-18,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{59,66}}</string>
+			<string>{{0,-1},{59,66}}</string>
 			<key>sourceSize</key>
-			<string>{57,64}</string>
+			<string>{95,64}</string>
 		</dict>
 		<key>Temari_TemariWar_Walk_03</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1883,1463},{51,65}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-14,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{51,65}}</string>
+			<string>{{0,-1},{51,65}}</string>
 			<key>sourceSize</key>
-			<string>{49,63}</string>
+			<string>{79,63}</string>
 		</dict>
 		<key>Temari_TemariWar_Walk_04</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1822,1463},{59,68}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-18,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{59,68}}</string>
+			<string>{{0,-1},{59,68}}</string>
 			<key>sourceSize</key>
-			<string>{57,66}</string>
+			<string>{95,66}</string>
 		</dict>
 		<key>Temari_TemariWar_Walk_05</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1682,597},{58,65}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-18,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{58,65}}</string>
+			<string>{{0,-1},{58,65}}</string>
 			<key>sourceSize</key>
-			<string>{56,63}</string>
+			<string>{94,63}</string>
 		</dict>
 		<key>Temari_TemariWar_Walk_06</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1916,269},{51,63}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-14,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{51,63}}</string>
+			<string>{{0,-1},{51,63}}</string>
 			<key>sourceSize</key>
-			<string>{49,61}</string>
+			<string>{79,61}</string>
 		</dict>
 		<key>Temari_kazei_01</key>
 		<dict>

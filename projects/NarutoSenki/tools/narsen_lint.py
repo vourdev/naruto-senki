@@ -105,6 +105,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "ImmortalSasuke": [("deferred", "SasukeRinnegan")],
     "Kiba": [_kuchiyose("Akamaru")],
     "OugaYatsume": [_kuchiyose("OugaYatsumeDog")],
+    "SumireKakei": [_kuchiyose("SumireKakeiNue")],
     "Sasori": [_kugutsu("ThirdKazekage")],
     "MinatoHokage": [_ninja("MinatoEdoKcm"), ("shards", "MinatoEdoKcm", "", "")],
     "Guy": [("plist", "Unit/Ninja/Guy/MGRed.plist"), ("shards", "MGRed", "", "Guy"),

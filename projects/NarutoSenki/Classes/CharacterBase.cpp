@@ -535,7 +535,7 @@ void CharacterBase::acceptAttack(Ref *object)
 				bool isHitX = false;
 				float distanceX = (attacker->getPosition() - getPosition()).x;
 
-				float atkRangeX = attacker->_attackRangeX + attacker->getAttackExtentHalfWidth() + getContentSize().width / 2;
+				float atkRangeX = attacker->getAttackReach(true) + getContentSize().width / 2;
 
 				if (!attacker->_isFlipped && distanceX < 0 && -distanceX < atkRangeX)
 				{
@@ -642,7 +642,9 @@ void CharacterBase::acceptAttack(Ref *object)
 
 			float distanceX = (attacker->getPosition() - getPosition()).x;
 
-			float atkRangeX = attacker->_attackRangeX + attacker->getAttackExtentHalfWidth() + getContentSize().width / 2;
+			// the attacker faces +x unless flipped; distanceX < 0 puts this unit on its +x side
+			const bool inFront = attacker->_isFlipped ? distanceX > 0 : distanceX < 0;
+			float atkRangeX = attacker->getAttackReach(inFront) + getContentSize().width / 2;
 
 			if (attacker->_attackType == "aAttack")
 			{

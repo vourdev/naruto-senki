@@ -144,6 +144,8 @@ SLOT_CLONE_SUMMONS = {"PainChikusudo": {
     "skill02": "Kuchiyose/PainBadak/PainBadak.xml",
     "skill04": "Kuchiyose/PainKadal/PainKadal.xml",
     "skill05": "Kuchiyose/PainKepiting/PainKepiting.xml",
+}, "SumireKakei": {
+    "skill03": "Kuchiyose/SumireKakeiNue/SumireKakeiNue.xml",
 }}
 # `setSpawn <Unit>,<s>` (CharacterBase::setSpawnHero) copies the master's nAttack value like setClone:
 # the unit's nAttack hits x master nAttack value x swings during <s> (0 = until killed: the skill's cd).
