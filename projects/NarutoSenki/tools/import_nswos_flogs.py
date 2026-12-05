@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Replace the BlackSoul frog minions (Unit/Flog) with the NSWOS 1.0.2 ninja minions.
+"""Replace the BlackSoul frog minions (Unit/Flog) with the 1.0.2 ninja minions from the ported pack.
 
-NSWOS ships the same six Flog units (KotetsuFlog, IzumoFlog, KakashiFlog, PainFlog,
+The ported pack ships the same six Flog units (KotetsuFlog, IzumoFlog, KakashiFlog, PainFlog,
 FemalePainFlog, ObitoFlog) with human ninja art and longer animations. For each unit:
   - frames are read with import_lib.read_sheet (pivot from `offset`), renamed to the BlackSoul
     key format (no '.png') and re-packed into Unit/Flog/<Name>.png/.plist (format 2);
     the old <Name>.pvr.ccz is removed;
-  - the NSWOS XML is converted to engine tags; the frame lists and delays come from NSWOS,
+  - the pack XML is converted to engine tags; the frame lists and delays come from the pack,
     the stats stay BlackSoul's (attackValue, ranges, cd), except the Idle attackRangeY which the
-    engine uses as the unit height (HP bar position) and is set from the NSWOS idle frame.
+    engine uses as the unit height (HP bar position) and is set from the pack's idle frame.
 
 Run:  python3 tools/import_nswos_flogs.py      (from projects/NarutoSenki)
 """

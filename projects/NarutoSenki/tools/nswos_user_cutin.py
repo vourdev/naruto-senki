@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""NSWOS-style ougi CutIn (Resources/OugisNSWOS/<Hero>_CutIn.png, 467x360) from user art.
+"""Ougi CutIn (Resources/OugisNSWOS/<Hero>_CutIn.png, 467x360) from user art.
 
 Uses raw_assets/branding/heroes/<Hero>.png and its eye point / scale in tools/user_hero_faces.json
-(same data nswos_heroes.py uses). The face is placed where the official NSWOS CutIns put it and
-clipped by the NSWOS CutIn silhouette (diagonal left edge, open top).
+(same data nswos_heroes.py uses). The face is placed where the official CutIns put it and
+clipped by the official CutIn silhouette (diagonal left edge, open top).
 
 Usage: python3 tools/nswos_user_cutin.py <Hero> [<Hero> ...]
 """
@@ -21,7 +21,7 @@ PROJECT_ROOT = TOOLS_DIR.parent
 OUT = PROJECT_ROOT / "Resources" / "OugisNSWOS"
 USER_HEROES = PROJECT_ROOT.parent.parent.parent / "raw_assets" / "branding" / "heroes"
 SIZE = (934, 720)
-EYES = (536.0, 256.0)   # eye centre in the official NSWOS CutIns (2x HD)
+EYES = (536.0, 256.0)   # eye centre in the official CutIns (2x HD)
 SCALE = 3.24             # CutIn px per avatar px (2x HD)
 
 

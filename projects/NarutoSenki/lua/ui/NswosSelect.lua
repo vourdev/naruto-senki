@@ -1,6 +1,6 @@
 --
--- NSWOS look for the character select screen (methods added to SelectLayer).
--- Layout and motion follow NSWOS Ninja Legends lua/ui/SelectLayer.lua (3v3 screen);
+-- Look for the character select screen (methods added to SelectLayer).
+-- Layout and motion follow the reference lua/ui/SelectLayer.lua (3v3 screen);
 -- the pick logic stays in SelectLayer.lua.
 --
 local u = nswos.u
@@ -81,7 +81,7 @@ function SelectLayer:buildNswosChrome()
     self:addChild(back, 10)
 end
 
---- NSWOS text button: smoke strip + brush caption (user-preferred NSWOS style)
+--- text button: smoke strip + brush caption (user-preferred style)
 function NswosSelect.textButton(caption, listener)
     local item = nswos.imageItem('select/button_bg', 0.14, function(...)
         nswos.playUiSfx(caption == 'UNDO' and 'cancel' or 'click')
@@ -95,7 +95,7 @@ function NswosSelect.textButton(caption, listener)
     return item
 end
 
---- page arrows on both sides of the grid, bobbing like NSWOS
+--- page arrows on both sides of the grid, bobbing like the reference select screen
 function SelectLayer:buildPageArrows(leftX, rightX, y)
     local function arrow(key, x, dx, step)
         local menu = ui.newMenu({nswos.imageItem(key, 0.068, function()
@@ -113,7 +113,7 @@ function SelectLayer:buildPageArrows(leftX, rightX, y)
     arrow('select/arrow_r', rightX, 8, 1)
 end
 
---- full-body preview of `hero` on the left; NSWOS art slides up from below with the gold rings
+--- full-body preview of `hero` on the left; the art slides up from below with the gold rings
 --- 1v1: the COM pick (the opponent) replaces the mystery silhouette on the COM side, mirrored
 --- to face the 1P preview; nil puts the silhouette back
 function SelectLayer:showComPreview(hero)
@@ -145,7 +145,7 @@ function SelectLayer:showPreview(hero, animated)
         image:setAnchorPoint(0.514, 0)
         image:setPosition(leftX, -u(20))
     elseif hero and display.newSpriteFrame(hero .. '_half.png') then
-        -- no NSWOS art: the BlackSoul bust, sized like the NSWOS figure with soft bottom fade
+        -- no half art: the BlackSoul bust, sized like the half figure with soft bottom fade
         image = display.newSprite('#' .. hero .. '_half.png')
         image:setAnchorPoint(0.5, 0)
         local sc = math.min(1.25, 245 / image:getContentSize().height)
@@ -189,7 +189,7 @@ function SelectLayer:showPreview(hero, animated)
     self:showHeroName(hero, animated and 0.4 or 0)
 end
 
---- hero name in the NSWOS brush font, family name above given name ("Uzumaki / Naruto")
+--- hero name in the brush font, family name above given name ("Uzumaki / Naruto")
 function SelectLayer:showHeroName(hero, delay)
     local leftX = NswosSelect.sideCenters()
     local _, latin = HeroDisplayConfig.resolve(hero)
@@ -215,7 +215,7 @@ function SelectLayer:showHeroName(hero, delay)
     end
 end
 
---- 1P (red) / COM (green) brackets around the hovered diamond, fading like NSWOS
+--- 1P (red) / COM (green) brackets around the hovered diamond, fading like the reference select screen
 function SelectLayer:nswosCursorKey()
     if self.enableCustomSelect and self._playerSelect then return 'select/com_select' end
     return 'select/1p_select'

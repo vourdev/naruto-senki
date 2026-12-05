@@ -1,5 +1,5 @@
 --
--- Online Battle: shared NSWOS look (menu background, clouds/fog, ornate header plaque,
+-- Online Battle: shared look (menu background, clouds/fog, ornate header plaque,
 -- cards, recessed gold-rimmed edit boxes, buttons, typography). Only lua/online uses it.
 --
 OnlineUi = {}
@@ -57,7 +57,7 @@ function OnlineUi.newScene(layer)
     return scene
 end
 
---- Decorative NSWOS panel / bar stretched cleanly to design size `(w, h)`
+--- Decorative panel / bar stretched cleanly to design size `(w, h)`
 function OnlineUi.panel(key, w, h)
     local sp = display.newSprite(nswos.path(key))
     local sz = sp:getContentSize()
@@ -102,7 +102,7 @@ function OnlineUi.button(caption, width, listener, variant, height)
                              height = height or 30, listener = listener})
 end
 
---- Illustrated tall NSWOS mode card with optional disabled Coming Soon badge or selection glow
+--- Illustrated tall mode card with optional disabled Coming Soon badge or selection glow
 -- opts = { disabled = bool, badge = string, sfx = string|false }
 function OnlineUi.makeCard(key, caption, nswosScale, listener, opts)
     opts = opts or {}
@@ -163,7 +163,7 @@ function OnlineUi.makeCard(key, caption, nswosScale, listener, opts)
     return item
 end
 
---- Add pulsing crimson NSWOS selection glow around a card menu item (matching GameModeLayer)
+--- Add pulsing crimson selection glow around a card menu item (matching GameModeLayer)
 function OnlineUi.addCardGlow(parent, z, x, y, nswosScale)
     local frame = display.newSprite(nswos.path('mode/frame'))
     local fsz = frame:getContentSize()
@@ -181,7 +181,7 @@ function OnlineUi.addCardGlow(parent, z, x, y, nswosScale)
     return frame
 end
 
---- Crisp 9-sliced ornate NSWOS recessed input field (scaled to match NswosAssets.ratio
+--- 9-sliced ornate recessed input field (scaled to match NswosAssets.ratio
 -- with transparent CCEditBox backing so no black box ever clashes with the gold rim).
 function OnlineUi.addEditBox(parent, z, x, y, innerWidth, placeholder, maxLen, onDone)
     local frameW = innerWidth + 26

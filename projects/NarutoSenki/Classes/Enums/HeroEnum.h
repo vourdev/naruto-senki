@@ -152,7 +152,7 @@ namespace HeroEnum
 	mk_const(Mei);
 	mk_const(Onoki);
 
-	// NSWOS pack
+	// Ported pack
 	mk_const(Utakata);
 	mk_const(Ashura);
 	mk_const(Mifune);
@@ -166,7 +166,7 @@ namespace HeroEnum
 	mk_const(Dankato);
 	mk_const(Genma);
 
-	// NSWOS 2.01 batch
+	// 2.01 batch
 	mk_const(Muu);
 	mk_const(Hayate);
 	mk_const(Iruka);

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Install the official NSWOS gear UI art (HUD gold button, gear slots, gear icons, item buttons).
+"""Install the official gear UI art (HUD gold button, gear slots, gear icons, item buttons).
 
 The earlier pipeline (build_nswos_ui.py sections 4-6) redrew these as custom gold medallions,
-a coin pill and gold-rimmed slots. The user wants the NSWOS originals (2026-11-29):
-  - HUD gold button  = NSWOS InGame/shop_icon.png (dark pill, white money bag)
-  - HUD gear slots   = NSWOS UI/gearbg.png (dark parallelograms under the chakra bar)
-  - shop gear icons  = NSWOS GearUI/gear_00..08.png (price baked in)
-  - item buttons 2-4 = NSWOS UI/item2..4.png (176 px)
-Gears 09-11 (Akatsuki Cloak, Flying Raijin Kunai, Sage Scroll) do not exist in NSWOS: their
-shop icon is composed on an official NSWOS disc (icon painted over, price plate kept) with the
-new art generated with ChatGPT in the NSWOS gear style
+a coin pill and gold-rimmed slots. The user wants the original art (2026-11-29):
+  - HUD gold button  = InGame/shop_icon.png (dark pill, white money bag)
+  - HUD gear slots   = UI/gearbg.png (dark parallelograms under the chakra bar)
+  - shop gear icons  = GearUI/gear_00..08.png (price baked in)
+  - item buttons 2-4 = UI/item2..4.png (176 px)
+Gears 09-11 (Akatsuki Cloak, Flying Raijin Kunai, Sage Scroll) do not exist in the source art: their
+shop icon is composed on an official disc (icon painted over, price plate kept) with the
+new art generated with ChatGPT in the same gear style
 (raw_assets/branding/gear_icons/gear_09_11_raw.png; fallback: old gear art).
 
 Usage: python3 tools/nswos_gear_ui.py
@@ -41,7 +41,7 @@ def copy(src: Path, dst: Path) -> None:
 
 
 def blank_disc(template: int, icon_r_frac: float = 0.80) -> Image.Image:
-    """Official NSWOS disc `template` with its icon painted over by the disc's own radial
+    """Official disc `template` with its icon painted over by the disc's own radial
     colour (sampled just outside the icon); rim and the baked price plate are kept."""
     img = Image.open(GEAR_UI / f"gear_{template:02d}.png").convert("RGBA")
     a = np.asarray(img).astype(np.float32)
@@ -137,7 +137,7 @@ def gear_art(idx: int) -> Image.Image:
 
 
 def small_icon(idx: int) -> Image.Image:
-    """HUD small gear (50x42 canvas, art in 40x40 at (5,1), like the NSWOS smallgear files)."""
+    """HUD small gear (50x42 canvas, art in 40x40 at (5,1), like the original smallgear files)."""
     art = gear_art(idx)
     k = 40 / max(art.size)
     art = art.resize((max(1, round(art.width * k)), max(1, round(art.height * k))), Image.Resampling.LANCZOS)

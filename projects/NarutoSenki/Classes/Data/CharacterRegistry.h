@@ -169,7 +169,7 @@ public:
 			{"Ay", true},
 			{"Mei", true},
 			{"Onoki", true},
-			// NSWOS pack
+			// Ported pack
 			{"Utakata", true},
 			{"Ashura", true},
 			{"Mifune", true},

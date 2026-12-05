@@ -71,9 +71,7 @@ def log(msg):
     REPORT.append(msg)
 
 
-# --------------------------------------------------------------------------------------------
 # plist helpers
-# --------------------------------------------------------------------------------------------
 
 def load_plist(path: Path) -> dict:
     content = path.read_bytes()
@@ -110,9 +108,7 @@ def existing_frame_owners(exclude_dirs) -> dict:
     return owners
 
 
-# --------------------------------------------------------------------------------------------
 # XML conversion
-# --------------------------------------------------------------------------------------------
 
 def legacy_to_engine_xml(text: str) -> str:
     # strip "// comment" lines some modders put between tags
@@ -223,9 +219,7 @@ def xml_sounds(text: str):
     return set(s.strip() for s in re.findall(r'<e type="set(?:D)?Sound">([^<]*)<', text))
 
 
-# --------------------------------------------------------------------------------------------
 # Family import (one playable + its transform forms + summons share one frame namespace)
-# --------------------------------------------------------------------------------------------
 
 class Family:
     def __init__(self, name, prefix_map, sheets, xmls, protect_prefixes, replace_dirs=()):
@@ -304,9 +298,7 @@ class Family:
         return written_keys
 
 
-# --------------------------------------------------------------------------------------------
 # Audio / UI copying
-# --------------------------------------------------------------------------------------------
 
 def copy_file(src: Path, dst: Path, overwrite=True):
     if not src.exists():
@@ -372,9 +364,7 @@ def copy_ui(hero):
     log(f"  UI art for {hero}: {n} files")
 
 
-# --------------------------------------------------------------------------------------------
 # Character specs
-# --------------------------------------------------------------------------------------------
 
 def main():
     global DRY_RUN
@@ -394,7 +384,6 @@ def main():
         for k in keys:
             owners.setdefault(k, plist)
 
-    # ---------------- Anko ----------------
     log("== Anko")
     fam = Family("Anko", {}, [(SRV_EL / "Anko/Anko.plist", SRV_EL / "Anko/Anko.png", f"{N}/Anko", "Anko", "Anko")],
                  [dict(src=SRV_EL / "Anko/Anko.xml", dst=f"{N}/Anko/Anko.xml", idle_type="Anko",
@@ -403,7 +392,7 @@ def main():
                  ["Anko_"])
     add_owned(fam.run(owners), "Anko")
 
-    # ---------------- Anko3 (former transform of Anko, assets kept but unused) ----------------
+    # Anko3 (former transform of Anko, assets kept but unused)
     log("== Anko3")
     fam = Family("Anko3", {"Anko_": "Anko3_"},
                  [(SRV_EL / "Anko3/Anko.plist", SRV_EL / "Anko3/Anko.png", f"{N}/Anko3", "Anko3", "Anko3"),
@@ -416,7 +405,6 @@ def main():
                  ["Anko3_", "AnkoSnake_"])
     add_owned(fam.run(owners), "Anko3")
 
-    # ---------------- Kabuto ----------------
     log("== Kabuto")
 
     def kabuto_fix(t):
@@ -435,7 +423,6 @@ def main():
                  ["Kabuto_"])
     add_owned(fam.run(owners), "Kabuto")
 
-    # ---------------- Kurenai ----------------
     log("== Kurenai")
     # Kurenai2.plist carries exactly the same 79 frame names as Kurenai.plist (alternate skin),
     # so only the default sheet is imported.
@@ -456,7 +443,6 @@ def main():
     copy_file(SRV_AUDIO[0] / "Ougis/Kurenai_ougis.ogg", RES / "Audio/Ougis/Kurenai_ougis.ogg")
     to_ogg(SRV_AUDIO[0] / "Ougis/Anko3_ougis.mp3", RES / "Audio/Ougis/Anko3_ougis.ogg")
 
-    # ---------------- Hashirama + SageHashirama ----------------
     log("== Hashirama / SageHashirama")
     hmap = {"Jugo_": "Hashirama_", "Kimimaro_": "SageHashirama_"}
     hsound = {"Audio/Effect/damage_b.ogg": "Audio/Effect/damage_l.ogg"}
@@ -486,7 +472,7 @@ def main():
     copy_file(H / "Audio/Ougis/Jugo_ougis.ogg", RES / "Audio/Ougis/Hashirama_ougis.ogg")
     copy_file(H / "Audio/Ougis/Kimimaro_ougis.ogg", RES / "Audio/Ougis/SageHashirama_ougis.ogg")
 
-    # ---------------- Ay (Raikage, from Lee) ----------------
+    # Ay (Raikage, from Lee)
     log("== Ay")
     R = KAGE / "Raikage"
     fam = Family("Ay", {"Lee_": "Ay_"},
@@ -498,7 +484,7 @@ def main():
     copy_file(R / "Audio/Intro/Lee.ogg", RES / "Audio/Intro/Ay.ogg")
     copy_file(R / "Audio/Ougis/Lee_ougis.ogg", RES / "Audio/Ougis/Ay_ougis.ogg")
 
-    # ---------------- Mei (from Neji) ----------------
+    # Mei (from Neji)
     log("== Mei")
     M = KAGE / "Mei"
     # Resources/Unit/Mon/Hasan.xml already belongs to Neji -> Mei gets her own "MeiHasan" summon.
@@ -514,7 +500,7 @@ def main():
     copy_file(M / "Audio/Intro/Neji.ogg", RES / "Audio/Intro/Mei.ogg")
     copy_file(M / "Audio/Ougis/Neji_ougis.ogg", RES / "Audio/Ougis/Mei_ougis.ogg")
 
-    # ---------------- Onoki (from Konan) ----------------
+    # Onoki (from Konan)
     log("== Onoki")
     O = KAGE / "Onoki"
     mon_name = "OnokiRain" if (RES / "Unit/Mon/PaperRain.xml").exists() else "PaperRain"
@@ -537,7 +523,7 @@ def main():
     # on request (archived in backups/sasuke_rinnegan_5kage_*), so it is no longer imported.
     S = KAGE / "Sasuke Rinnegan"
 
-    # ---------------- shared Effect sounds referenced by new XMLs ----------------
+    # Shared Effect sounds referenced by the new XMLs
     log("== shared sounds")
     texts = []
     for p in [f"{N}/{h}/{h}.xml" for h in ("Anko", "Anko3", "Kabuto", "Kurenai", "Hashirama", "SageHashirama",
@@ -548,7 +534,6 @@ def main():
             texts.append((RES / p).read_text(encoding="utf-8"))
     ensure_sounds(texts, SRV_AUDIO + [H / "Audio", S / "Audio"])
 
-    # ---------------- UI art ----------------
     log("== UI art")
     for hero in ("Anko", "Anko3", "Kabuto", "Kurenai", "Hashirama", "SageHashirama", "Ay", "Mei", "Onoki"):
         copy_ui(hero)

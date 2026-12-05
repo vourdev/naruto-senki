@@ -2,7 +2,7 @@
 """
 Generic, transactional character importer (`narsen import`).
 
-Ports a character package from another Naruto Senki project (NSWOS, v1.27,
+Ports a character package from another Naruto Senki project (other forks, v1.27,
 mod packs) into this engine without the usual breakage:
 
 * legacy XML schema -> engine schema, typo/cheat cleanup, stat sanity
@@ -63,7 +63,7 @@ def log(msg):
     print(f"[IMPORT] {msg}")
 
 
-# ---------------------------------------------------------------- XML conversion
+# XML conversion
 def legacy_to_engine_xml(text: str) -> str:
     """Legacy NS-pack tags -> engine tags (same rules as the old import scripts)."""
     text = text.lstrip("﻿ \t\r\n")
@@ -142,7 +142,7 @@ def write_xml(root: ET.Element, path: Path):
     path.write_text('<?xml version="1.0" encoding="utf-8"?>\n' + body + "\n", encoding="utf-8")
 
 
-# ---------------------------------------------------------------- atlas reading
+# Atlas reading
 def load_image(png: Path):
     from PIL import Image
     if png.suffix == ".ccz" or png.name.endswith(".pvr.ccz"):
@@ -307,7 +307,7 @@ def pack(frames: list[FrameImg], out_dir: Path, stem: str) -> list[Path]:
     return written
 
 
-# ---------------------------------------------------------------- audio
+# Audio
 def safe_audio_name(name: str) -> str:
     stem = Path(name).stem
     stem = re.sub(r"[^A-Za-z0-9_]+", "_", stem).strip("_") or "sound"
@@ -323,7 +323,7 @@ def to_ogg(src: Path, dst: Path):
                     "-ac", "2", "-q:a", "3", "-c:a", "vorbis", "-strict", "-2", str(dst)], check=True)
 
 
-# ---------------------------------------------------------------- transaction
+# Transaction
 class Transaction:
     def __init__(self, root: Path, backup_dir: Path):
         self.root = root
@@ -363,7 +363,7 @@ class Transaction:
                 p = p.parent
 
 
-# ---------------------------------------------------------------- importer
+# Importer
 @dataclass
 class UnitSpec:
     src_xml: Path
@@ -948,7 +948,7 @@ class Importer:
         log("  - NSWOS UI art: tools/build_nswos_ui.py + tools/nswos_user_cutin.py + tools/make_skill_icons.py (AGENTS.md §2-§3)")
 
 
-# ---------------------------------------------------------------- CLI glue
+# CLI glue
 def parse_unit_arg(src: Path, value: str) -> UnitSpec:
     xml, _, name = value.partition("=")
     if not name:

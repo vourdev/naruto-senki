@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""NSWOS overhead HP bars (level circle + bar) for heroes, towers, summons and minions.
+"""Overhead HP bars (level circle + bar) for heroes, towers, summons and minions.
 
 Writes Resources/UI/NSWOS/hpbar/<frame>.png under the BlackSoul frame names. HPBar registers
 them over the BlackSoul hpBar/flogBar frames (nswos::registerHpBarFrames) and draws its art
-node at kHpBarArtScale, so the NSWOS art keeps its full resolution.
+node at kHpBarArtScale, so the art keeps its full resolution.
 
 Geometry (art px, bottom-left origin), mirrored in Classes/HPBar.cpp:
   hp_bottom1..6  290 x 74  level circle + trough, bar at (79, 23)

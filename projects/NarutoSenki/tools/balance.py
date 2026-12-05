@@ -62,7 +62,7 @@ HEROES = {
     # V8 sprite pack batch (Konan's kit was replaced by the "Konan Akatsuki" pack in the same batch)
     "Fugaku": "one_form", "Gengetsu": "one_form", "KinkakuGinkaku": "one_form",
     "KashinKoji": "one_form", "Konan": "one_form",
-    # V9 sprite pack batch + NSWOS Neji & Karin kit replacements
+    # V9 sprite pack batch + ported Neji & Karin kit replacements
     "RikudoSennin": "one_form", "UzumakiAshina": "one_form", "UzumakiMito": "one_form",
     "Neji": "one_form", "Karin": "one_form",
     "Sarada": "one_form", "Kushina": "one_form", "Pakura": "one_form", "Hanzo": "one_form",

@@ -181,7 +181,7 @@ BUFF_EFFECT_FRAMES = {
 }
 
 
-# ---------------------------------------------------------------- issues
+# Issues
 # Online Battle isolation: online code lives in Classes/Online and lua/online; offline files
 # may reach it only from this list (each stage that needs a new hook adds it with a reason).
 ONLINE_HOOK_FILES = {
@@ -242,7 +242,7 @@ class Report:
         return [i for i in self.issues if i.severity == "error" or (strict and i.severity == "warning")]
 
 
-# ---------------------------------------------------------------- file helpers
+# File helpers
 class CaseIndex:
     """Case-exact existence checks. macOS is case-insensitive but Android
     assets are not, so Path.exists() alone hides real bugs."""
@@ -355,7 +355,7 @@ def norm_frame(name: str) -> str:
     return name[:-4] if name.endswith(".png") else name
 
 
-# ---------------------------------------------------------------- source parsing (C++/Lua registries)
+# Source parsing (C++/Lua registries)
 def _read(path: Path) -> str:
     try:
         return path.read_text(encoding="utf-8", errors="replace")
@@ -606,7 +606,7 @@ def reachable_units() -> set[str]:
     return out
 
 
-# ---------------------------------------------------------------- loader mirror
+# Loader mirror
 class Loader:
     def __init__(self, resources: Path = RESOURCES_DIR):
         self.res = resources
@@ -697,7 +697,7 @@ def global_frame_owners(res_str: str) -> dict[str, set[str]]:
     return owners
 
 
-# ---------------------------------------------------------------- XML parsing (mirrors KTools::readXMLToArray)
+# XML parsing (mirrors KTools::readXMLToArray)
 @dataclass
 class Action:
     index: int
@@ -787,7 +787,7 @@ def sound_refs(act: Action) -> list[str]:
     return out
 
 
-# ---------------------------------------------------------------- allowlist
+# Allowlist
 def load_allowlist(path: Path = ALLOWLIST_PATH) -> list[dict]:
     if not path.exists() or tomllib is None:
         return []
@@ -808,7 +808,7 @@ def is_allowed(issue: Issue, allow: list[dict]) -> bool:
     return False
 
 
-# ---------------------------------------------------------------- per-hero checks
+# Per-hero checks
 class Linter:
     def __init__(self, resources: Path = RESOURCES_DIR, check_registry: bool = True):
         self.res = resources
@@ -1282,7 +1282,7 @@ class Linter:
             return
         ui = self.ui_frames()
 
-        # Pure NSWOS UI validation (required for all new/existing select & form heroes).
+        # UI asset validation (required for all new/existing select & form heroes).
         for label, tmpl in NSWOS_HERO_ASSETS:
             if kind == "form" and label not in NSWOS_FORM_ASSETS:
                 continue
@@ -1378,7 +1378,7 @@ class Linter:
         return None
 
     def lint_reachable_portraits(self, report: Report):
-        """Every reachable unit must have NSWOS HUD head art and a valid HasSlain portrait.
+        """Every reachable unit must have HUD head art and a valid HasSlain portrait.
         A summon listed in CharacterDisplayMeta kExtraAliases (no HUD of its own) may use the
         art of the unit it aliases: HasSlainTemplate falls back to resolveCanonicalBase()."""
         ui = self.ui_frames()
@@ -1551,7 +1551,7 @@ def _is_extra_sheet(rel: str) -> bool:
     return False
 
 
-# ---------------------------------------------------------------- entry points
+# Entry points
 def all_heroes(resources: Path = RESOURCES_DIR) -> list[str]:
     ninja = resources / "Unit" / "Ninja"
     return sorted(d.name for d in ninja.iterdir() if d.is_dir() and (d / f"{d.name}.xml").exists())

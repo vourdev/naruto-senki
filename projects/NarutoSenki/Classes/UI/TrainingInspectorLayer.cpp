@@ -122,7 +122,7 @@ bool TrainingInspectorLayer::init(RenderTexture *snapshoot)
 	SimpleAudioEngine::sharedEngine()->stopAllEffects();
 	nswos::playUiSfx(nswos::UiSfx::PopupOpen);
 
-	// Preload all 15 gear frames into sprite frame cache if needed (prefer NSWOS smallgear art)
+	// Preload all 15 gear frames into sprite frame cache if needed (prefer the smallgear UI art)
 	for (int g = 0; g < kTotalGears; ++g)
 	{
 		if (!getSpriteFrame("gear_{:02d}.png", g))
@@ -170,7 +170,7 @@ void TrainingInspectorLayer::setupUI()
 
 	constexpr const char *kUiFont = nswos::kFont;
 
-	// ChatGPT 1-theme NSWOS dark charcoal/crimson/antique-gold panel
+	// ChatGPT 1-theme dark charcoal/crimson/antique-gold panel
 	Sprite *panelBg = Sprite::create(nswos::path("training/panel_bg").c_str());
 	if (panelBg && panelBg->getContentSize().width > 0)
 	{
@@ -205,7 +205,7 @@ void TrainingInspectorLayer::setupUI()
 	_comNameLabel->setPosition(Vec2(188.0f, _dialogH - 17.0f));
 	_dialogNode->addChild(_comNameLabel, 50);
 
-	// Crisp NSWOS 'X' icon close button top-right inside header bar
+	// 'X' close button top-right inside the header bar
 	auto closeItem = nswos::makeButton("X", nswos::ButtonVariant::Icon, 20.0f, 18.0f,
 									   this, menu_selector(TrainingInspectorLayer::onCloseClicked));
 	if (closeItem)
@@ -220,11 +220,11 @@ void TrainingInspectorLayer::setupUI()
 	_topMenu->setPosition(Vec2(0, 0));
 	_dialogNode->addChild(_topMenu, 50);
 
-	// ==================== LEFT PANEL: TARGET (DUMMY) INSPECTOR ====================
+	// Left panel: target dummy inspector
 	auto target = getTarget();
 	string targetName = target ? target->getName() : "Naruto";
 
-	// Avatar sprite resolution (NSWOS UI first, legacy fallbacks if present)
+	// Avatar sprite resolution (new UI art first, legacy fallbacks if present)
 	const string nswosSlain = format("UI/NSWOS/hero/slain/{}.png", targetName);
 	if (FileUtils::sharedFileUtils()->isFileExist(nswosSlain))
 		_targetAvatar = Sprite::create(nswosSlain.c_str());
@@ -260,7 +260,7 @@ void TrainingInspectorLayer::setupUI()
 		_dialogNode->addChild(_targetAvatar, 5);
 	}
 
-	// Target Name (clean NSWOS serif, clamped cleanly inside left column [10..172])
+	// Target name in the serif font, clamped inside the left column [10..172]
 	string displayName = targetName;
 	for (auto &c : displayName) c = toupper(c);
 	_targetNameLabel = CCLabelBMFont::create(displayName.c_str(), kUiFont);
@@ -381,7 +381,6 @@ void TrainingInspectorLayer::setupUI()
 		_slotRects[i] = Rect(_dialogX + slotX, _dialogY + slotY, 44.0f, 42.0f);
 	}
 
-	// Standardized NSWOS action buttons
 	_maxLvItem = nswos::makeButton("MAX LV", nswos::ButtonVariant::Secondary, 74.0f, 22.0f,
 								   this, menu_selector(TrainingInspectorLayer::onMaxLvClicked));
 	_maxLvItem->setPosition(Vec2(48.0f, 52.0f));
@@ -402,7 +401,7 @@ void TrainingInspectorLayer::setupUI()
 	_actionMenu->setPosition(Vec2(0, 0));
 	_dialogNode->addChild(_actionMenu, 20);
 
-	// ==================== RIGHT PANEL: 15 GEAR GRID (right of divider at x=178.2) ====================
+	// Right panel: 15-gear grid, right of the divider at x=178.2
 	float gridStartX = 191.0f;
 	float gridStartY = 195.0f;
 	float stepX = 50.0f;
@@ -463,7 +462,7 @@ void TrainingInspectorLayer::setupUI()
 		_dialogNode->addChild(_selectionBox, 9);
 	}
 
-	// ==================== DETAIL PANEL (BOTTOM RIGHT) ====================
+	// Detail panel (bottom right)
 	_gearTitleLabel = CCLabelBMFont::create("SMOKE BOMB", kUiFont);
 	_gearTitleLabel->setScale(nswos::textScale(nswos::kFont, 11.0f));
 	_gearTitleLabel->setColor(ccc3(242, 212, 120));
@@ -478,7 +477,7 @@ void TrainingInspectorLayer::setupUI()
 	_gearTagLabel->setPosition(Vec2(435.0f, 75.0f));
 	_dialogNode->addChild(_gearTagLabel, 10);
 
-	// Crisp NSWOS serif description text wrapped cleanly to right panel width
+	// Serif description text wrapped to the right panel width
 	const float descScale = nswos::textScale(nswos::kFontSerif, 10.5f);
 	_gearDescLabel = CCLabelBMFont::create("", nswos::kFontSerif, 244.0f, kCCTextAlignmentLeft);
 	_gearDescLabel->setScale(descScale);
@@ -867,7 +866,7 @@ void TrainingInspectorLayer::openComPicker()
 		_comPickerOverlay->addChild(line, 4);
 	}
 
-	// --- left: full-body preview of the focused hero, NSWOS gold rings behind it ---
+	// Left: full-body preview of the focused hero, gold rings behind it
 	const float previewCX = kPreviewL + kPreviewW * 0.5f;
 	const float previewBot = 52.0f, previewTop = _dialogH - 38.0f;
 	if (auto *ring = nswos::sprite("select/circle", 0.30f))
@@ -1017,7 +1016,7 @@ void TrainingInspectorLayer::populateComPickerPage(bool popIn)
 			if (maxDim > 0.0f)
 				icon->setScale(kCellIcon / maxDim);
 			icon->setPosition(Vec2(cx, cy));
-			// pop in row by row like the NSWOS select grid
+			// pop in row by row like the reference select grid
 			// (only when a page opens: tapping a hero redraws the grid without any motion)
 			if (popIn)
 			{

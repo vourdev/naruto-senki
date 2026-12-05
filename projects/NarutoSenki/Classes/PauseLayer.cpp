@@ -41,7 +41,7 @@ static constexpr float kHudScaleStep = 0.1f;
 
 bool PauseLayer::init(RenderTexture *snapshoot)
 {
-	nswos::overrideFrames(); // NSWOS art for this screen's BlackSoul frames
+	nswos::overrideFrames(); // UI art for this screen's BlackSoul frames
 	if (!Layer::init())
 		return false;
 
@@ -77,7 +77,7 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 	float cx = winSize.width * 0.5f;
 	float cy = winSize.height * 0.5f;
 
-	// NSWOS pause dialog: glossy dark notif_bg panel with centered clean serif menu rows
+	// Pause dialog: glossy dark notif_bg panel with centered serif menu rows
 	const bool hasSelectRow = !isOnline;
 	const bool hasAiRow = (s_GameMode == GameMode::Training);
 

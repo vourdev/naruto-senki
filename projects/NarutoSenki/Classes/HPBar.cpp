@@ -4,7 +4,7 @@
 
 void HPBar::registerNswosFrames()
 {
-	// already registered when the level plate has the NSWOS size (BlackSoul's is 58 px wide)
+	// already registered when the level plate has the new art size (BlackSoul's is 58 px wide)
 	auto current = SpriteFrameCache::sharedSpriteFrameCache()->spriteFrameByName("hp_bottom1.png");
 	if (current && current->getOriginalSize().width > 200)
 		return;
@@ -32,7 +32,7 @@ bool HPBar::init(const char *szImage)
 	strncpy(fileName, szImage, 2);
 	_isFlogBar = !is_same(fileName, "hp");
 
-	// NSWOS art node: plate + bar in art pixels, drawn at kHpBarArtScale
+	// Art node: plate + bar in art pixels, drawn at kHpBarArtScale
 	_art = Node::create();
 	_art->setScale(kHpBarArtScale);
 	addChild(_art);

@@ -4,10 +4,6 @@
 #include "HudLayer.h"
 #include "Core/Hero.hpp"
 
-/*----------------------
-init GearButton ;
-----------------------*/
-
 bool GearButton::init(const char *szImage)
 {
 	RETURN_FALSE_IF(!Sprite::init());
@@ -49,7 +45,7 @@ void GearButton::setBtnType(GearType type, GearButtonType btnType, bool isBuyed)
 	_btnType = btnType;
 	soIcon = nullptr;
 
-	// NSWOS round gear icon (price baked into the art), drawn at the size of the list cell
+	// Round gear icon (price baked into the art), drawn at the size of the list cell
 	const float d = (_btnType == GearButtonType::Buy) ? GearLayer::kIconD : GearLayer::kEquipD;
 	setContentSize(CCSize(d, d));
 	auto key = format("shop/gear_{:02d}", (int)_gearType);
@@ -228,7 +224,7 @@ int GearLayer::priceOf(GearType type)
 	return (static_cast<int>(type) % 3 == 0) ? 500 : 1000;
 }
 
-// NSWOS gear_bg art coordinates (629 x 441, top-left origin) -> design units
+// gear_bg art coordinates (629 x 441, top-left origin) -> design units
 Vec2 GearLayer::pt(float x, float y) const
 {
 	return _panelOrigin + Vec2(x * _k, (441 - y) * _k);
@@ -241,7 +237,7 @@ bool GearLayer::isInList(const Vec2 &p) const
 
 bool GearLayer::init(RenderTexture *snapshoot)
 {
-	nswos::overrideFrames(); // NSWOS art for this screen's BlackSoul frames
+	nswos::overrideFrames(); // new art for this screen's BlackSoul frames
 	RETURN_FALSE_IF(!Layer::init());
 
 	SimpleAudioEngine::sharedEngine()->stopAllEffects();
@@ -254,7 +250,7 @@ bool GearLayer::init(RenderTexture *snapshoot)
 	addChild(bg, 0);
 	addChild(LayerColor::create(ccc4(0, 0, 0, 110), winSize.width, winSize.height), 1);
 
-	// NSWOS shop (gear_bg art): list on the left, detail column on the right,
+	// Shop (gear_bg art): list on the left, detail column on the right,
 	// 3 equipped slots and the gold box along the bottom, back leaf top-left
 	gears_bg = nswos::sprite("shop/bg", kShopScale);
 	_k = kShopScale * nswos::K;
@@ -454,7 +450,7 @@ void GearLayer::updateGearList()
 		btn->removeFromParent();
 	gearBtns.clear();
 
-	// list cells: 3 columns, icon centres from the NSWOS screenshot (x 107/200/293, row pitch 120)
+	// list cells: 3 columns, icon centres from the reference screenshot (x 107/200/293, row pitch 120)
 	static const float kColX[3] = {113.0f, 209.5f, 306.0f};
 	currentGear = GearType::None;
 	GearButton *first = nullptr;

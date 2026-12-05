@@ -85,8 +85,8 @@ function SelectButton:create(image)
     return button
 end
 
--- NSWOS: clicking a hero plays one of its intro voices (Audio/Intro/<Hero>/<Hero>1..4.ogg).
--- Heroes whose NSWOS folder has another name also use that folder; the flat
+-- Clicking a hero plays one of its intro voices (Audio/Intro/<Hero>/<Hero>1..4.ogg).
+-- Heroes whose intro folder has another name also use that folder; the flat
 -- Audio/Intro/<Hero>.ogg / <Hero>2.ogg files cover the heroes added later.
 local INTRO_FOLDER_ALIAS = {
     NarutoKuramaLink = 'BijuuNaruto',
@@ -127,7 +127,7 @@ local function playIntroVoice(selectLayer, charName)
     if #voices == 0 then return end
     local path = voices[math.random(#voices)]
     local token = introToken
-    -- NSWOS starts the voice 0.2 s after the click sound; a newer click cancels it
+    -- The voice starts 0.2 s after the click sound; a newer click cancels it
     selectLayer:performWithDelay(function()
         if token == introToken and save.isVoice() then audio.playSound(path) end
     end, 0.20)
@@ -184,7 +184,7 @@ end
 function SelectButton:spriteToGrey()
     local black = ImageView:create()
     if self._nswos then
-        -- NSWOS: red paw seal over the picked diamond
+        -- Red paw seal over the picked diamond
         black:loadTexture(nswos.path('select/picked'), UI_TEX_TYPE_LOCAL or 0)
         black:setPosition(CCPoint(0, 0)) -- widget children are placed from its centre
     else

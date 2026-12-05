@@ -182,7 +182,7 @@ bool HudLayer::init()
 	}
 	nswos::overrideFrames();
 
-	// NSWOS HUD buttons: prefer full-res HD assets when present, falling back to legacy 1x frames
+	// HUD buttons: prefer full-res HD assets when present, falling back to legacy 1x frames
 	for (auto file : {"n_attack", "joy_bg", "joy", "item1", "item2", "item3", "item4"})
 	{
 		const string hdPath = format("UI/NSWOS/hud/{}.png", file);
@@ -220,7 +220,7 @@ void HudLayer::JoyStickUpdate(Vec2 direction)
 
 void HudLayer::initGearButton(const string &charName)
 {
-	// NSWOS head (aligned with the status panel) when the hero has one, else the old avatar
+	// Hero head (aligned with the status panel) when the hero has one, else the old avatar
 	if (FileUtils::sharedFileUtils()->isFileExist(nswos::path("hero/head/" + charName)))
 	{
 		applyGearImage(Sprite::create(nswos::path("hero/head/" + charName).c_str()), true);
@@ -271,7 +271,7 @@ void HudLayer::applyGearImage(Sprite *image, bool isHead)
 		gearMenuSprite->setNormalImage(image);
 	}
 	// the head canvas covers the whole status panel (scaled like it); avatars keep their 1x size
-	// heads are stored like the panel (same canvas, same NSWOS scale), so they share its scale
+	// heads are stored like the panel (same canvas, same scale), so they share its scale
 	const float scale = isHead ? nswos::scale("hud/panel", kHudPanelScale) : 1.0f;
 	gearMenuSprite->setScale(scale);
 	gearMenu->setPosition(Vec2(0, winSize.height - image->getContentSize().height * scale));
@@ -281,7 +281,7 @@ void HudLayer::setGearAvatar(const string &frameName)
 {
 	if (!gearMenuSprite)
 		return;
-	// "<Hero>_avatar.png" -> NSWOS head of <Hero> when there is one
+	// "<Hero>_avatar.png" -> head art of <Hero> when there is one
 	auto hero = frameName.substr(0, frameName.find("_av"));
 	if (FileUtils::sharedFileUtils()->isFileExist(nswos::path("hero/head/" + hero)))
 	{
@@ -344,10 +344,10 @@ void HudLayer::initHeroInterface()
 	// set relative position in large screen and small screen
 	_joyStick->setPosition(Vec2(mScaleX * 28, mScaleY * 16));
 	_joyStick->setDelegate(this);
-	addChild(_joyStick, 5); // NSWOS joystick art is not on the UI.png batch texture
+	addChild(_joyStick, 5); // joystick art is not on the UI.png batch texture
 #endif
 
-	// NSWOS status panel: flame ornament with HP / EXP bars, hero head on the left (gear button).
+	// Status panel: flame ornament with HP / EXP bars, hero head on the left (gear button).
 	// Panel raw coordinates (748x206 canvas) map to the screen with panelK, top-left anchored.
 	status_bar = nswos::sprite("hud/panel", kHudPanelScale);
 	status_bar->setAnchorPoint(Vec2(0, 1));
@@ -376,7 +376,7 @@ void HudLayer::initHeroInterface()
 	_hpFill = makeBar("hud/hpbar", 288, 706, 88.5f, 13);
 	status_hpbar->addChild(_hpFill);
 
-	status_hpMark = Sprite::create(); // the old HP dial mark has no NSWOS counterpart
+	status_hpMark = Sprite::create(); // the old HP dial mark has no counterpart in the new art
 	addChild(status_hpMark, 45);
 
 	status_expbar = makeBar("hud/expbar", 252, 596, 122.5f, 13);
@@ -390,7 +390,7 @@ void HudLayer::initHeroInterface()
 	pauseNenu->setPosition(Vec2(winWidth, winHeight));
 	addChild(pauseNenu);
 
-	// NSWOS: kills / deaths / clock in one row under the minimap, gold (shop) button below it
+	// Kills / deaths / clock in one row under the minimap, gold (shop) button below it
 	const float mapH = menu_button->boundingBox().size.height;
 	const float rowY = winHeight - mapH - 10;
 	const float textH = nswos::textScale(nswos::kFont, nswos::type::Body);
@@ -418,10 +418,10 @@ void HudLayer::initHeroInterface()
 	killLabel->setPosition(Vec2(winWidth - 104, rowY));
 	addChild(killLabel, 5001);
 
-	// gold / shop button: NSWOS shop_icon art 9-sliced so its width follows the gold amount
+	// gold / shop button: shop_icon art 9-sliced so its width follows the gold amount
 	_shopItem = MenuItem::create(this, menu_selector(HudLayer::gearButtonClick));
 	_shopItem->setAnchorPoint(Vec2(1, 1));
-	// NSWOS keeps ~10 units between the kill / death / clock row and the gold button
+	// keep ~10 units between the kill / death / clock row and the gold button
 	_shopItem->setPosition(Vec2(winWidth - 6, rowY - 17));
 	{
 		// stored art 89 x 41: money bag inside the left cap (34 px), rim caps 10/9 px
@@ -444,7 +444,7 @@ void HudLayer::initHeroInterface()
 	AkaLabel = CCLabelBMFont::create("0", Fonts::Red);
 	AkaLabel->setScale(0.34f);
 
-	// NSWOS score bar at the top centre: Konoha (blue) left, Akatsuki (red) right, symmetrically around "vs"
+	// Score bar at the top centre: Konoha (blue) left, Akatsuki (red) right, symmetrically around "vs"
 	auto killBg = nswos::sprite("hud/kill_bg", 0.5f);
 	killBg->setPosition(Vec2(winWidth / 2, winHeight - killBg->boundingBox().size.height / 2));
 	addChild(killBg, 4999);
@@ -639,7 +639,6 @@ void HudLayer::initHeroInterface()
 	item2Button->setPosition(Vec2(winWidth - 44, 8 + nAttackButton->getContentSize().height + 8));
 #endif
 
-	// Set mask
 	skill1Button->setMarkSprite("skill_freeze.png");
 	skill2Button->setMarkSprite("skill_freeze.png");
 	skill3Button->setMarkSprite("skill_freeze.png");
@@ -757,7 +756,7 @@ void HudLayer::updateKillScoreLayout()
 		return;
 	const float cx = winSize.width * 0.5f;
 	const float vsW = _vsLabel->boundingBox().size.width;
-	// NSWOS score digits (Fonts blue/red, lineHeight 44): 0.34 keeps them close to the "vs" size
+	// Score digits (Fonts blue/red, lineHeight 44): 0.34 keeps them close to the "vs" size
 	float scoreScale = 0.34f;
 	KonoLabel->setScale(scoreScale);
 	AkaLabel->setScale(scoreScale);
@@ -769,7 +768,7 @@ void HudLayer::updateKillScoreLayout()
 		KonoLabel->setScale(scoreScale);
 		AkaLabel->setScale(scoreScale);
 	}
-	// the NSWOS digit glyphs sit 8 font px below the label's vertical centre (yoffset 9,
+	// the digit glyphs sit 8 font px below the label's vertical centre (yoffset 9,
 	// height 42 in a 44 px line): lift them so they are centred on "vs"
 	const float y = _killScoreY + 8.0f * scoreScale;
 	KonoLabel->setPosition(Vec2(cx - gap, y));
@@ -820,7 +819,7 @@ void HudLayer::updateGears()
 {
 	if (!gear1Button && !gear2Button && !gear3Button)
 	{
-		// three NSWOS slanted gear slots filling the black bar under the chakra bar (panel art:
+		// three slanted gear slots filling the black bar under the chakra bar (panel art:
 		// bar y 139..171, x ~200..386 at its centre line; slots 56 art px wide (24 tall) laid out
 		// "space-around": equal free space around each slot, 62 px between centres)
 		const float panelK = kHudPanelScale * nswos::K;
@@ -1001,7 +1000,7 @@ void HudLayer::layoutShopButton()
 	if (labelW == _shopLabelW)
 		return;
 	_shopLabelW = labelW;
-	// NSWOS gold button: 27 units tall, money bag on the left, gold amount fills the rest
+	// Gold button: 27 units tall, money bag on the left, gold amount fills the rest
 	const float h = 27.0f;
 	const float native = _shopBg->getOriginalSize().height;
 	const float sc = h / native;
@@ -1086,7 +1085,7 @@ void HudLayer::setReportCache()
 
 	for (auto &data : _reportListArray)
 	{
-		if (data.isDisplay) // TODO: Improve performance
+		if (data.isDisplay)
 			continue;
 
 		auto banner = static_cast<HasSlainTemplate *>(createReport(data.slayer, data.dead));
@@ -1786,7 +1785,7 @@ void HudLayer::updateSkillButtons()
 	if (charName.length() == 0)
 		return;
 
-	// update the gear button: NSWOS head of the new form, else its avatar
+	// update the gear button: head art of the new form, else its avatar
 	initGearButton(charName);
 
 	auto cache = SpriteFrameCache::sharedSpriteFrameCache();
@@ -1932,7 +1931,7 @@ void HudLayer::applyCustomHudLayout()
 	syncSkillRings();
 }
 
-// NSWOS black bevel ring over the BlackSoul skill icons; follows the button position and scale
+// Black bevel ring over the BlackSoul skill icons; follows the button position and scale
 void HudLayer::syncSkillRings()
 {
 	for (auto btn : {skill1Button, skill2Button, skill3Button, skill4Button, skill5Button})
@@ -2111,7 +2110,7 @@ void HudLayer::reduceClosestSkillCD(int ms)
 void HudLayer::initPracticeOptionButton()
 {
 	// Same style as the DETAIL / UNDO buttons of the character select (NswosSelect.textButton):
-	// select/button_bg smoke strip at NSWOS scale 0.14, brush caption, bleeding off the right edge
+	// select/button_bg smoke strip at art scale 0.14, brush caption, bleeding off the right edge
 	auto normal = nswos::sprite("select/button_bg", 0.14f);
 	auto pressed = nswos::sprite("select/button_bg", 0.14f);
 	if (!normal || !pressed)

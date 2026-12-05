@@ -55,7 +55,7 @@ void LoadLayer::preloadIMG()
 			loadVector.push_back(name);
 		}
 
-		(void)count; // NSWOS loading has no team walk animation
+		(void)count; // the loading screen has no team walk animation
 		i++;
 	}
 
@@ -90,7 +90,7 @@ void LoadLayer::preloadIMG()
 	KTools::prepareFileOGG("Effect");
 	KTools::prepareFileOGG("Ougis");
 
-	// NSWOS loading screen (Ninja Legends SelectLayer:onTips): a random cinematic tips image
+	// Loading screen (reference SelectLayer:onTips): a random cinematic tips image
 	// zooms in from 1.365 to 0.465 (full screen), an English tip at the bottom, the Tomoe
 	// spinner bottom-right.
 	setRand();
@@ -624,7 +624,7 @@ void LoadLayer::setLoadingAnimation(const char *player, int index)
 	addChild(loadingAvator);
 }
 
-// NSWOS has no loading music: the start jingle plays when the stage is confirmed and the
+// No loading music: the start jingle plays when the stage is confirmed and the
 // loading screen is silent until the battle music starts
 void LoadLayer::playBGM(float dt)
 {

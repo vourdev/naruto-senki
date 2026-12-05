@@ -170,7 +170,7 @@ bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterG
 	panel->setContentSize(CCSize(kPanelWidth, kPanelHeight));
 	panel->setAnchorPoint(isLeftSide ? Vec2(0.0f, 0.0f) : Vec2(1.0f, 0.0f));
 
-	// Full-height NSWOS diagonal banner spanning the entire vertical screen
+	// Full-height diagonal banner spanning the whole screen height
 	const float panelScale = winSize.height / kPanelHeight;
 	panel->setScale(panelScale);
 
@@ -238,7 +238,7 @@ bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterG
 		panel->addChild(frameEdge, 3);
 	}
 
-	// 4. Portrait: official NSWOS CutIn or diagonal-clipped fallback on top of the frame edges
+	// 4. Portrait: official CutIn art or diagonal-clipped fallback on top of the frame edges
 	if (auto nswosFrame = resolveNswosCutInFrame(heroName))
 	{
 		auto cutIn = Sprite::createWithSpriteFrame(nswosFrame);

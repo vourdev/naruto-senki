@@ -1,5 +1,5 @@
 --
--- Online Battle room (lobby): 10-player roster (2x5 NSWOS cards), 1v1..5v5 mode
+-- Online Battle room (lobby): 10-player roster (2x5 cards), 1v1..5v5 mode
 -- selector, shared NswosStageSelect map picker, and START -> OnlineSelectLayer.
 --
 require 'online.OnlineSelectLayer'
@@ -30,7 +30,7 @@ function RoomLayer:ctor()
         online_backToOnlineMenu()
     end)
 
-    -- Share code + IP subtle NSWOS tip pill under header
+    -- Share code + IP in a subtle tip pill under the header
     local hintBg = OnlineUi.panel('record/tip_bg', u(292), u(18))
     hintBg:setPosition(display.cx, display.height - u(54))
     self:addChild(hintBg, 4)
@@ -38,7 +38,7 @@ function RoomLayer:ctor()
     self._hint:setPosition(display.cx, display.height - u(54))
     self:addChild(self._hint, 5)
 
-    -- Left column: 1P..10P compact 2-column x 5-row roster using ornate NSWOS bars
+    -- Left column: 1P..10P compact 2-column x 5-row roster using ornate bars
     local leftCx, topY, pitch = display.cx - u(142), u(224), u(34)
     local rosterCap = OnlineUi.label('PLAYERS (MAX 10)', nswos.TYPE.caption, nswos.COLORS.gold)
     rosterCap:setPosition(leftCx, u(248))
@@ -73,7 +73,7 @@ function RoomLayer:ctor()
         self._rows[i] = {name = name, badge = badge, bg = bg}
     end
 
-    -- Right column: ornate NSWOS card_bg holding MODE (1v1..5v5) + STAGE
+    -- Right column: ornate card_bg holding MODE (1v1..5v5) + STAGE
     local rightX = display.cx + u(142)
     local panel = OnlineUi.panel('record/card_bg', u(242), u(206))
     panel:setPosition(rightX, u(156))

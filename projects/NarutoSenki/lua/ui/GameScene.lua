@@ -1,11 +1,11 @@
 --
--- GameScene: studio splash -> NSWOS-style title (blood moon, Rinnegan ring, drifting clouds,
+-- GameScene: studio splash -> title (blood moon, Rinnegan ring, drifting clouds,
 -- falling leaves, logo bounce, pulsing START) -> loading spinner -> main menu.
--- Layout and timings follow NSWOS Ninja Legends lua/ui/GameScene.lua and LoadingLayer.lua.
+-- Layout and timings follow the reference lua/ui/GameScene.lua and LoadingLayer.lua.
 --
 local u = nswos.u
 
--- centre of the logo art on screen (NSWOS logo canvas centre + offset of its art)
+-- centre of the logo art on screen (logo canvas centre + offset of its art)
 local LOGO_X = 28.4
 local LOGO_Y = 191.6
 local LOGO_SCALE = 0.40
@@ -207,7 +207,7 @@ function GameScene:onPush()
 end
 
 --
--- NSWOS loading screen between the title and the main menu (Tomoe spinner)
+-- Loading screen between the title and the main menu (Tomoe spinner)
 --
 NswosLoadingLayer = class('NswosLoadingLayer', function() return display.newLayer() end)
 

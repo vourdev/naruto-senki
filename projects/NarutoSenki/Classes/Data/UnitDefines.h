@@ -75,7 +75,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Mei,
 	HeroEnum::Onoki,
 
-	// NSWOS pack
+	// Ported pack
 	HeroEnum::Utakata,
 	HeroEnum::Ashura,
 	HeroEnum::Mifune,
@@ -99,7 +99,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Tayuya,
 	HeroEnum::Zetsu,
 
-	// Page 4: NSWOS 2.01 batch
+	// Page 4: 2.01 batch
 	HeroEnum::Muu,
 	HeroEnum::Hayate,
 	HeroEnum::Iruka,

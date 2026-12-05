@@ -355,7 +355,7 @@ def _xor_bytes(data: bytes, key: int) -> bytes:
 
 
 def _write_apk_asset(rel: str, raw: bytes, dest_root: Path):
-    """Tulis aset APK ke disk sambil mendekripsi file NSWOS (.dsp/.dsr/.ds) jika terdeteksi."""
+    """Tulis aset APK ke disk sambil mendekripsi file terenkripsi (.dsp/.dsr/.ds) jika terdeteksi."""
     rl = rel.lower()
     if rl.endswith(".dsp"):
         out_rel = rel[:-4] + ".plist"
@@ -380,7 +380,7 @@ def _write_apk_asset(rel: str, raw: bytes, dest_root: Path):
 
 
 def extract_from_apk(apk_path: Path, output_dir: Path, ninja_filter: str = None) -> None:
-    """Ekstraksi langsung dari file APK (mendukung paket NSKP dan obfuscation NSWOS .dsp/.dsr/.ds)."""
+    """Ekstraksi langsung dari file APK (mendukung paket NSKP dan obfuscation .dsp/.dsr/.ds)."""
     print(f"[*] Membuka APK: {apk_path}")
     if not apk_path.is_file():
         print(f"[ERROR] File APK tidak ditemukan: {apk_path}")

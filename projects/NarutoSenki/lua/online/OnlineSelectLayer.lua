@@ -1,5 +1,5 @@
 --
--- Online Battle Character Select: reuses NSWOS diamond roster & preview style so every player
+-- Online Battle Character Select: reuses the offline diamond roster & preview style so every player
 -- picks their own hero and (when players < teamSize*2) the Host picks heroes for all COM slots.
 -- 30-second countdown; auto-assigns unpicked slots on timeout and launches LoadLayer on GoBattle.
 --

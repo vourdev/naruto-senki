@@ -350,7 +350,7 @@ public:
 		{
 			_hpBar = HPBar::create("hp_bar.png");
 		}
-		// NSWOS plate shows the level circle from level 1
+		// the plate shows the level circle from level 1
 		_hpBar->setBottomFrame(getSpriteFrame("hp_bottom{}.png", MAX(1, (int)_level)));
 		_hpBar->setPositionY(getHeight());
 		_hpBar->setDelegate(this);
