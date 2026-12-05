@@ -38,7 +38,7 @@ struct DiscoveryOptions
 	std::vector<NetAddr> sweepTargets;	  // tests; empty = sweepTargets() unless overrideTargets is set
 	std::vector<uint32_t> gateways;		  // DHCP gateway(s) of the Wi-Fi the phone is on
 	double sweepAfter = 1.5;			  // seconds of quick probes before the /24 sweep joins in
-	double timeout = 5.0;
+	double timeout = 9.0; // the subnet sweep starts at 1.5 s; slow hotspots answer late
 	double probeInterval = 0.5;
 };
 

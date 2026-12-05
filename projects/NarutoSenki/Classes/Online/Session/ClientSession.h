@@ -58,6 +58,8 @@ public:
 
 	bool active() const { return _phase != Phase::Idle; }
 	bool joined() const { return _phase == Phase::Joined; }
+	// seconds since the last packet from the host (0 while not joined)
+	double silenceSec() const { return _phase == Phase::Joined ? _now - _lastHeard : 0.0; }
 	const LobbyState &lobby() const { return _lobby; }
 	const StartMatch &matchConfig() const { return _startMatch; }
 	const SelectState &selectState() const { return _selectState; }
@@ -86,6 +88,7 @@ private:
 
 	SessionOptions _opts;
 	Phase _phase = Phase::Idle;
+	bool _inMatch = false; // past the lobby: use the longer match timeout
 	RoomFinder _finder;
 	UdpSocket _socket;
 	ReliableChannel _channel;

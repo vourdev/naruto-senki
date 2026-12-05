@@ -19,8 +19,8 @@ struct Delivered
 class ReliableChannel
 {
 public:
-	static constexpr double kResendDelay = 0.1; // seconds
-	static constexpr int kMaxSends = 50;
+	static constexpr double kResendDelay = 0.1; // seconds, grows to 4x while a message stays unacked
+	static constexpr double kGiveUpSec = 15.0;	// unacked this long = peer unreachable
 	static constexpr uint16_t kWindow = 32;
 	// Unacked reliable messages a peer may owe us. A peer that falls this far behind cannot
 	// catch up (ordering forbids dropping), so the channel is marked failed instead of growing.
@@ -51,6 +51,7 @@ private:
 		std::vector<uint8_t> payload;
 		double lastSent = -1;
 		int sends = 0;
+		double firstSent = -1; // keep last: Pending is aggregate-initialised
 	};
 
 	PacketHeader header(MsgType type, Channel ch, uint16_t seq) const;
