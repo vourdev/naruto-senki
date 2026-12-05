@@ -137,9 +137,9 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">80</p>
-			<p type="attackRangeX">56</p>
-			<p type="attackRangeY">52</p>
+			<p type="attackValue">65</p>
+			<p type="attackRangeX">160</p>
+			<p type="attackRangeY">56</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
@@ -289,6 +289,7 @@
 			<e type="setAttackBox">f2_hit</e>
 			<f>PainRoninSamurai_NAttack_050</f>
 			<f>PainRoninSamurai_NAttack_051</f>
+			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_NAttack_052</f>
 			<f>PainRoninSamurai_NAttack_053</f>
 			<e type="setDelay">50</e>
@@ -330,10 +331,12 @@
 			<f>PainRoninSamurai_NAttack_067</f>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_068</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_069</f>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_070</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/Nattack_change_fx.ogg</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_071</f>
@@ -348,8 +351,10 @@
 			<f>PainRoninSamurai_NAttack_076</f>
 			<f>PainRoninSamurai_NAttack_077</f>
 			<f>PainRoninSamurai_NAttack_078</f>
+			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_NAttack_079</f>
 			<f>PainRoninSamurai_NAttack_080</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_081</f>
 			<e type="setDelay">5</e>
 			<f>PainRoninSamurai_NAttack_082</f>
@@ -368,10 +373,12 @@
 			<f>PainRoninSamurai_SSSlash_Move_003</f>
 			<f>PainRoninSamurai_SSSlash_Move_004</f>
 			<f>PainRoninSamurai_SSSlash_Move_005</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_SSSlash_Move_006</f>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_SSSlash_Move_007</f>
+			<e type="setAttackBox">f2_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_SSSlash_Move_008</f>
 			<e type="setDelay">3</e>
@@ -385,7 +392,7 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">307</p>
-			<p type="attackRangeX">100</p>
+			<p type="attackRangeX">120</p>
 			<p type="attackRangeY">64</p>
 			<p type="cd">10</p>
 			<p type="combatPoint">600</p>
@@ -397,7 +404,7 @@
 			<e type="setSound">Audio/PainRoninSamurai/KingHell_Mon_1.ogg</e>
 			<f>PainRoninSamurai_NAttack_Skill01_03</f>
 			<f>PainRoninSamurai_NAttack_Skill01_04</f>
-			<e type="setBullet">PainRoninSamuraiKingOfHell</e>
+			<e type="setMon">PainRoninSamuraiKingOfHell</e>
 			<f>PainRoninSamurai_NAttack_Skill01_05</f>
 			<e type="setAttackBox">f2_hit</e>
 			<f>PainRoninSamurai_NAttack_Skill01_06</f>
@@ -419,8 +426,8 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">200</p>
-			<p type="attackRangeX">96</p>
-			<p type="attackRangeY">56</p>
+			<p type="attackRangeX">120</p>
+			<p type="attackRangeY">64</p>
 			<p type="cd">10</p>
 			<p type="combatPoint">800</p>
 		</data>
@@ -475,8 +482,8 @@
 		<data>
 			<p type="attackType">cBuff</p>
 			<p type="attackValue">1</p>
-			<p type="attackRangeX">96</p>
-			<p type="attackRangeY">56</p>
+			<p type="attackRangeX">120</p>
+			<p type="attackRangeY">64</p>
 			<p type="cd">20</p>
 			<p type="combatPoint">920</p>
 		</data>
@@ -534,9 +541,9 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">94</p>
-			<p type="attackRangeX">140</p>
-			<p type="attackRangeY">80</p>
+			<p type="attackValue">68</p>
+			<p type="attackRangeX">150</p>
+			<p type="attackRangeY">90</p>
 			<p type="cd">1</p>
 			<p type="combatPoint">1500</p>
 		</data>
@@ -559,24 +566,31 @@
 			<e type="setSound">Audio/PainRoninSamurai/Slash.ogg</e>
 			<f>PainRoninSamurai_Skill01_11</f>
 			<f>PainRoninSamurai_Skill01_12</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/Jugo_Skill4_1.ogg</e>
 			<f>PainRoninSamurai_Skill01_13</f>
 			<e type="setSound">Audio/PainRoninSamurai/break_sound.ogg</e>
 			<f>PainRoninSamurai_Skill01_14</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/Slash2.ogg</e>
 			<f>PainRoninSamurai_Skill01_15</f>
 			<f>PainRoninSamurai_Skill01_16</f>
+			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_Skill01_17</f>
 			<f>PainRoninSamurai_Skill01_18</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/break_sound.ogg</e>
 			<f>PainRoninSamurai_Skill01_19</f>
 			<f>PainRoninSamurai_Skill01_20</f>
+			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_Skill01_21</f>
 			<e type="setSound">Audio/PainRoninSamurai/Slash.ogg</e>
 			<f>PainRoninSamurai_Skill01_22</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/break_sound.ogg</e>
 			<f>PainRoninSamurai_Skill01_23</f>
 			<f>PainRoninSamurai_Skill01_24</f>
+			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_Skill01_25</f>
 			<f>PainRoninSamurai_Skill01_26</f>
 			<e type="setMove">-6</e>
@@ -957,8 +971,8 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">200</p>
-			<p type="attackRangeX">85</p>
-			<p type="attackRangeY">56</p>
+			<p type="attackRangeX">110</p>
+			<p type="attackRangeY">64</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>

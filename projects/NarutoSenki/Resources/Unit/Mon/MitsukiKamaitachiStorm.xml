@@ -50,35 +50,47 @@
 		</data>
 		<frame>
 			<f>Mitsuki_Kamaitachi_01</f>
+			<e type="setDelay">-4</e>
 			<f>Mitsuki_Kamaitachi_02</f>
+			<e type="setDelay">-4</e>
 			<e type="setSound">Audio/Mitsuki/efxKamaitachi.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Mitsuki_Kamaitachi_03</f>
+			<e type="setDelay">-4</e>
 			<e type="setSound">Audio/Mitsuki/efxKamaitachi.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Mitsuki_Kamaitachi_04</f>
+			<e type="setDelay">-4</e>
 			<e type="setSound">Audio/Mitsuki/efxKamaitachi.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Mitsuki_Kamaitachi_05</f>
+			<e type="setDelay">-4</e>
 			<e type="setSound">Audio/Mitsuki/efxKamaitachi.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Mitsuki_Kamaitachi_06</f>
+			<e type="setDelay">-4</e>
 			<e type="setSound">Audio/Mitsuki/efxKamaitachi.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Mitsuki_Kamaitachi_01</f>
+			<e type="setDelay">-4</e>
 			<f>Mitsuki_Kamaitachi_02</f>
+			<e type="setDelay">-4</e>
 			<e type="setSound">Audio/Mitsuki/efxKamaitachi.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Mitsuki_Kamaitachi_03</f>
+			<e type="setDelay">-4</e>
 			<e type="setSound">Audio/Mitsuki/efxKamaitachi.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Mitsuki_Kamaitachi_04</f>
+			<e type="setDelay">-4</e>
 			<e type="setSound">Audio/Mitsuki/efxKamaitachi.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Mitsuki_Kamaitachi_05</f>
+			<e type="setDelay">-4</e>
 			<e type="setSound">Audio/Mitsuki/efxKamaitachi.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Mitsuki_Kamaitachi_06</f>
+			<e type="setDelay">-4</e>
 			<e type="setSound">Audio/Mitsuki/efxKamaitachi.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDetonation">0</e>

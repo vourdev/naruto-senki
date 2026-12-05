@@ -220,18 +220,17 @@
 			<f>Mitsuki_UpperKick_05</f>
 			<e type="setJump">true</e>
 			<e type="setSound">Audio/Mitsuki/EfxJump2.ogg</e>
-			<f>Mitsuki_Kamaitachi_01</f>
-			<e type="setDelay">20</e>
-			<f>Mitsuki_Kamaitachi_02</f>
+			<f>Mitsuki_Float_01</f>
 			<e type="setSound">Audio/Mitsuki/MitsukiKamaitachi.ogg</e>
-			<f>Mitsuki_Kamaitachi_03</f>
 			<e type="setMon">MitsukiFireRain</e>
-			<e type="stopJump">120</e>
-			<f>Mitsuki_Kamaitachi_03</f>
-			<e type="setDelay">30</e>
+			<f>Mitsuki_Float_01</f>
+			<f>Mitsuki_Float_01</f>
+			<f>Mitsuki_Float_01</f>
+			<f>Mitsuki_Float_01</f>
+			<f>Mitsuki_Float_01</f>
 			<f>Mitsuki_wake_01</f>
 			<e type="setSound">Audio/Mitsuki/landing2.ogg</e>
-			<e type="setDelay">10</e>
+			<f>Mitsuki_wake_02</f>
 		</frame>
 	</action>
 	<action name="skill04">

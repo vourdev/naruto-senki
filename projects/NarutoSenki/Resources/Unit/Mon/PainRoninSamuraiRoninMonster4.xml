@@ -57,8 +57,8 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">200</p>
-			<p type="attackRangeX">72</p>
-			<p type="attackRangeY">56</p>
+			<p type="attackRangeX">96</p>
+			<p type="attackRangeY">64</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
@@ -81,7 +81,6 @@
 			<f>PainRoninSamurai_Jigokudo_Monster_02</f>
 			<e type="setSound">Audio/PainRoninSamurai/fx_2.ogg</e>
 			<e type="setDelay">-5</e>
-			<e type="setMove">5</e>
 			<e type="setAttackBox">f_hit</e>
 			<f>PainRoninSamurai_Jigokudo_Monster_03</f>
 			<e type="setDelay">-5</e>
@@ -103,7 +102,6 @@
 			<f>PainRoninSamurai_Jigokudo_Monster_02</f>
 			<e type="setSound">Audio/PainRoninSamurai/fx_2.ogg</e>
 			<e type="setDelay">-5</e>
-			<e type="setMove">5</e>
 			<e type="setAttackBox">f_hit</e>
 			<f>PainRoninSamurai_Jigokudo_Monster_03</f>
 			<e type="setDelay">-5</e>

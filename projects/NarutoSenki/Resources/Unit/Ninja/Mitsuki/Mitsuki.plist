@@ -321,7 +321,7 @@
 			<key>frame</key>
 			<string>{{988,255},{274,177}}</string>
 			<key>offset</key>
-			<string>{164,-9.5}</string>
+			<string>{164,-55}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>

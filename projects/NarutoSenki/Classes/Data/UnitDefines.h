@@ -141,7 +141,6 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Tsubaki,
 	HeroEnum::Urashiki,
 	HeroEnum::Code,
-	HeroEnum::Naruto,
 	HeroEnum::Rin,
 	HeroEnum::Raikage3,
 	HeroEnum::Rasa,
