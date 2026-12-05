@@ -586,7 +586,6 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "ObitoZetsu": 0.56,
         "Kawaki": 0.50,
         "Hanzo": 0.52,
-        "KawakiAdult": 0.50,
         "SasukeRinnegan": 0.50,
         "Jura": 0.62,
         "Tsubaki": 0.71,
@@ -605,7 +604,6 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Sakon&Ukon": {"off_x": -70},
         "Darui": {"target_h": 670, "off_x": 35, "top": 70, "fade_bottom": 90},
         "Haku": {"off_x": -150},
-        "KawakiAdult": {"off_x": -35},
         "Sarada": {"off_x": -22},
         "Urashiki": {"off_x": 75, "fade_right": (515, 625)},
     }
