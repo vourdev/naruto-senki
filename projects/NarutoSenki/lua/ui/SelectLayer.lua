@@ -190,6 +190,11 @@ end
 
 function SelectLayer:initCustomSelectMode()
     log('Initial Custom Select Mode...')
+    if self.is1v1Mode then
+        -- 1v1 has no team mate: the COM pick is the opponent, shown on the COM side (no team bar,
+        -- which drew a second diamond above the list)
+        return
+    end
     local slots = (self.is4v4Mode and 3) or (self.is3v3Mode and 2) or 1
     self:buildNswosTeamBar(slots)
 end
@@ -397,7 +402,11 @@ function SelectLayer:setSelected(btn)
 
         self:showPreview(btn._charName, btn._clickTime < 2)
     elseif not self._com1Select then
-        NswosSelect.setSlotHero(self._comSelector1, self.selectHero)
+        if self.is1v1Mode then
+            self:showComPreview(self.selectHero)
+        else
+            NswosSelect.setSlotHero(self._comSelector1, self.selectHero)
+        end
 
         if btn._clickTime >= 2 then
             self._com1Select = self.selectHero
@@ -511,6 +520,7 @@ end
 -- Team bar (custom 3v3 / 4v4): confirmed slots show their hero, every other slot goes back to "?"
 -- (this also clears the hover preview of a slot that was never confirmed).
 function SelectLayer:refreshTeamSlots()
+    if self.is1v1Mode then self:showComPreview(self._com1Select) end
     for n = 1, 3 do
         local picked = self['_com' .. n .. 'Select']
         NswosSelect.setSlotHero(self['_comSelector' .. n], picked)
