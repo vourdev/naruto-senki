@@ -47,6 +47,7 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
+			<e type="setCommand">setInvisible</e>
 			<e type="setCommand">reTransport</e>
 			<f>KabutoSageMode_Kaget_Efek1</f>
 			<e type="setAttackBox">a_hit</e>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KabutoSageModeBg</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">ScreenBackdrop</p>
+		</data>
+		<frame>
+			<f>KabutoSageMode_Kaget_Efek1</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>KabutoSageMode_Kaget_Efek1</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<f>KabutoSageMode_Kaget_Efek1</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>KabutoSageMode_Kaget_Efek1</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>KabutoSageMode_Kaget_Efek1</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>KabutoSageMode_Kaget_Efek1</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>KabutoSageMode_Kaget_Efek1</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>KabutoSageMode_Kaget_Efek1</f>
+			<e type="setDelay">6</e>
+			<f>KabutoSageMode_Kaget_Efek2</f>
+			<e type="setDelay">190</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

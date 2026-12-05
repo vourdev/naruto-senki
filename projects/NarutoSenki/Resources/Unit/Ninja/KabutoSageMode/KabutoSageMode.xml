@@ -19,11 +19,9 @@
 			<f>KabutoSageMode_Walk_01</f>
 			<f>KabutoSageMode_Walk_02</f>
 			<f>KabutoSageMode_Walk_03</f>
-			<e type="setSound">Audio/KabutoSageMode/Sokata.ogg</e>
 			<f>KabutoSageMode_Walk_04</f>
 			<f>KabutoSageMode_Walk_05</f>
 			<f>KabutoSageMode_Walk_06</f>
-			<e type="setSound">Audio/KabutoSageMode/Sokata.ogg</e>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -544,6 +542,7 @@
 			<e type="setSound">Audio/KabutoSageMode/Effect4_1.ogg</e>
 			<f>KabutoSageMode_Skill05_012</f>
 			<e type="setDelay">-5</e>
+			<e type="setMon">KabutoSageModeBg</e>
 			<e type="setBullet">KabutoSageModeBone</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
