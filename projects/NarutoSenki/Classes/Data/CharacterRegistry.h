@@ -255,6 +255,12 @@ public:
 			{"Tsubaki", true},
 			{"Urashiki", true},
 			{"Code", true},
+			{"Cee", true},
+			{"Mizuki", true},
+			{"Aoba", true},
+			{"Raido", true},
+			{"Motoi", true},
+			{"PainRoninSamurai", true},
 			{"KabutoSageMode", false},
 			// Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
 			{"NarutoKuramaLink", true},

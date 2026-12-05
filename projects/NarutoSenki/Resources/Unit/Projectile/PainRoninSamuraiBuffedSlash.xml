@@ -1,0 +1,74 @@
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PainRoninSamuraiBuffedSlash</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">49</p>
+			<p type="attackRangeY">47</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>PainRoninSamurai_Buffed_Slash_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">260</p>
+			<p type="attackRangeX">88</p>
+			<p type="attackRangeY">56</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>PainRoninSamurai_Buffed_Slash_01</f>
+			<f>PainRoninSamurai_Buffed_Slash_02</f>
+			<f>PainRoninSamurai_Buffed_Slash_03</f>
+			<f>PainRoninSamurai_Buffed_Slash_04</f>
+			<f>PainRoninSamurai_Buffed_Slash_05</f>
+			<f>PainRoninSamurai_blank</f>
+			<e type="setAttackBox">c_hit</e><f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<e type="setAttackBox">f2_hit</e><f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+		</frame>
+	</action>
+</unit>

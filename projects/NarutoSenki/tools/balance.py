@@ -70,6 +70,8 @@ HEROES = {
     "Tsubaki": "one_form", "Urashiki": "one_form", "Code": "one_form",
     # Muu: imported from the kugutsu pack (Cee slot replaced)
     "Muu": "one_form",
+    # restored from git (replaced earlier by Muu, Code and NagatoKid)
+    "Cee": "one_form", "Mizuki": "one_form", "Aoba": "one_form", "Raido": "one_form", "Motoi": "one_form", "PainRoninSamurai": "one_form",
     "Haku": "one_form",
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",

@@ -143,6 +143,12 @@ HeroDisplayConfig.Entries = {
 
     -- Page 4: 2.01 & Extra
     Muu            = { kanji = '無',         name = 'MUU' },
+    Cee            = { kanji = '希', name = 'CEE' },
+    Mizuki         = { kanji = '水木', name = 'MIZUKI' },
+    Aoba           = { kanji = '山城青叶', name = 'YAMASHIRO AOBA' },
+    Raido          = { kanji = '并足雷同', name = 'NAMIASHI RAIDO' },
+    Motoi          = { kanji = '基', name = 'MOTOI' },
+    PainRoninSamurai = { kanji = '佩恩 浪人', name = 'PAIN RONIN SAMURAI' },
     Hayate         = { kanji = '月光疾风',   name = 'GEKKO HAYATE' },
     Iruka          = { kanji = '海野伊鲁卡', name = 'UMINO IRUKA' },
     Darui          = { kanji = '达鲁伊',     name = 'DARUI' },

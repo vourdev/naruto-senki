@@ -184,6 +184,12 @@ public:
 			{"Urashiki", "OTSUTSUKI URASHIKI"},
 			{"BorutoTBV", "UZUMAKI BORUTO"},
 			{"Code", "CODE"},
+			{"Cee", "CEE"},
+			{"Mizuki", "MIZUKI"},
+			{"Aoba", "YAMASHIRO AOBA"},
+			{"Raido", "NAMIASHI RAIDO"},
+			{"Motoi", "MOTOI"},
+			{"PainRoninSamurai", "PAIN RONIN SAMURAI"},
 			{"KabutoSageMode", "KABUTO SAGE MODE"},
 			// Special entities & NPCs
 			{"Dummy", "DUMMY"},

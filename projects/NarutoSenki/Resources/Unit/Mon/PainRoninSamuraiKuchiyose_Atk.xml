@@ -1,0 +1,89 @@
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">PainRoninSamuraiKuchiyose_Atk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_09</f>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_10</f>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_11</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>PainRoninSamurai_Kuchiyose_Walk_01</f>
+			<e type="setMove">10</e>
+			<f>PainRoninSamurai_Kuchiyose_Walk_02</f>
+			<e type="setMove">10</e>
+			<f>PainRoninSamurai_Kuchiyose_Walk_03</f>
+			<e type="setMove">10</e>
+			<f>PainRoninSamurai_Kuchiyose_Walk_04</f>
+			<e type="setMove">10</e>
+			<f>PainRoninSamurai_Kuchiyose_Walk_05</f>
+			<e type="setMove">10</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_09</f>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_10</f>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_11</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">80</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_01</f>
+			<e type="setSound">Audio/PainRoninSamurai/fx_6.ogg</e>
+			<e type="setMove">20</e>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_02</f>
+			<e type="setMove">15</e>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_03</f>
+			<e type="setMove">10</e>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_04</f>
+			<e type="setSound">Audio/PainRoninSamurai/fx_7.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_05</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_06</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_07</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_08</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_09</f>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_10</f>
+			<f>PainRoninSamurai_Kuchiyose_Bullet_11</f>
+			<e type="setBullet">PainRoninSamuraiKuchiyose_Poof</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

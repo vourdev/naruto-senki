@@ -195,6 +195,12 @@ namespace HeroEnum
 	mk_const(Matsuri);
 	mk_const(KillerBee);
 	mk_const(Code);
+	mk_const(Cee);
+	mk_const(Mizuki);
+	mk_const(Aoba);
+	mk_const(Raido);
+	mk_const(Motoi);
+	mk_const(PainRoninSamurai);
 
 	// v1.27 official batch characters
 	mk_const(Danzo);

@@ -66,7 +66,8 @@ function tools.registerCustomHeroUISprites()
                     'Fugaku', 'Gengetsu', 'KinkakuGinkaku', 'KashinKoji',
                     'RikudoSennin', 'UzumakiAshina', 'UzumakiMito',
                     'Sarada', 'Kushina', 'Pakura', 'Hanzo', 'Haku', 'KabutoSageMode',
-                    'Deepa', 'Inojin', 'Jura', 'Shibai', 'Tsubaki', 'Urashiki', 'BorutoTBV', 'Code'}
+                    'Deepa', 'Inojin', 'Jura', 'Shibai', 'Tsubaki', 'Urashiki', 'BorutoTBV', 'Code',
+                    'Cee', 'Mizuki', 'Aoba', 'Raido', 'Motoi', 'PainRoninSamurai'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,
@@ -113,7 +114,7 @@ function tools.registerCustomHeroUISprites()
     for _, h in ipairs({'Naruto', 'SageNaruto', 'RikudoNaruto', 'RockLee', 'Lee',
                         'Deidara', 'Itachi', 'MinatoHokage', 'Guy', 'Hiruzen', 'Tobirama', 'Jiraiya',
                         'Choji', 'Fuu', 'Hinata', 'Kankuro', 'Karin', 'Kiba', 'Nagato',
-                        'Pain', 'PainChikusudo', 'PainNingendo', 'NagatoKid', 'NarutoKuramaLink', 'Hidan',
+                        'Pain', 'PainChikusudo', 'PainNingendo', 'NagatoKid', 'PainRoninSamurai', 'NarutoKuramaLink', 'Hidan',
                         'Neji', 'Shikamaru', 'Shino', 'Tobi', 'SageJiraiya', 'ImmortalSasuke', 'SasukeImmortal'}) do
         for s = 1, 5 do
             local p = string.format('UI/%s_skill%d.png', h, s)
