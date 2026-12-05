@@ -7,56 +7,51 @@
 			<p type="attackRangeX">49</p>
 			<p type="attackRangeY">47</p>
 			<p type="cd">0</p>
+			<p type="behaviour">ScreenBackdrop</p>
+			<p type="backdropInset">2,2,2,2</p>
 		</data>
 		<frame>
-			<f>ShindenSasuke_blank</f>
+			<f>ShindenSasuke_W_01</f>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
-
-      </frame>
+			<f>ShindenSasuke_W_01</f>
+		</frame>
 	</action>
 	<action name="Hurt">
 		<frame>
-      </frame>
+		</frame>
 	</action>
 	<action name="AirHurt">
 		<frame>
-
-     </frame>
+		</frame>
 	</action>
 	<action name="KnockDown">
 		<frame>
-      </frame>
+		</frame>
 	</action>
 	<action name="Float">
 		<frame>
-      </frame>
+		</frame>
 	</action>
 	<action name="Dead">
 		<frame>
-      </frame>
+			<f>ShindenSasuke_W_01</f>
+		</frame>
 	</action>
 	<action name="nAttack">
 		<data>
-			<p type="attackType">nAttack</p>
-			<p type="attackValue">200</p>
-			<p type="attackRangeX">32</p>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">0</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setCommand">reTransport</e>
-			<f>ShindenSasuke_blank</f>
-			<e type="setChargeB">205</e>
-			<f>ShindenSasuke_blank</f>
 			<f>ShindenSasuke_W_01</f>
-			<e type="setMove">-12</e>
 			<f>ShindenSasuke_W_02</f>
-			<e type="setMove">-12</e>
 			<f>ShindenSasuke_W_03</f>
-			<e type="setMove">-12</e>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

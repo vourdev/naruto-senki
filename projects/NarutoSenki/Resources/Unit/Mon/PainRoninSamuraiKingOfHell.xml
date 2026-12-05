@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -6,6 +7,7 @@
 			<p type="attackRangeX">49</p>
 			<p type="attackRangeY">47</p>
 			<p type="cd">0</p>
+			<p type="behaviour">Effect</p>
 		</data>
 		<frame>
 			<f>PainRoninSamurai_Bullet_KingOfHell_01</f>
@@ -13,7 +15,7 @@
 	</action>
 	<action name="Walk">
 		<frame>
-
+			<f>PainRoninSamurai_Bullet_KingOfHell_01</f>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -22,7 +24,6 @@
 	</action>
 	<action name="AirHurt">
 		<frame>
-
 		</frame>
 	</action>
 	<action name="KnockDown">
@@ -35,14 +36,15 @@
 	</action>
 	<action name="Dead">
 		<frame>
+			<f>PainRoninSamurai_Bullet_KingOfHell_01</f>
 		</frame>
 	</action>
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">41</p>
-			<p type="attackRangeX">88</p>
-			<p type="attackRangeY">56</p>
+			<p type="attackRangeX">180</p>
+			<p type="attackRangeY">64</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
@@ -52,23 +54,18 @@
 			<f>PainRoninSamurai_Bullet_KingOfHell_04</f>
 			<f>PainRoninSamurai_Bullet_KingOfHell_05</f>
 			<e type="setSound">Audio/PainRoninSamurai/KingHell_Mon_2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_06</f>
-			<e type="setAttackBox">f_hit</e><f>PainRoninSamurai_Bullet_KingOfHell_07</f>
+			<f>PainRoninSamurai_Bullet_KingOfHell_07</f>
 			<f>PainRoninSamurai_Bullet_KingOfHell_08</f>
 			<f>PainRoninSamurai_Bullet_KingOfHell_09</f>
+			<e type="setAttackBox">f_hit</e>
 			<f>PainRoninSamurai_Bullet_KingOfHell_10</f>
 			<f>PainRoninSamurai_Bullet_KingOfHell_11</f>
-			<e type="setAttackBox">f_hit</e><f>PainRoninSamurai_Bullet_KingOfHell_12</f>
+			<f>PainRoninSamurai_Bullet_KingOfHell_12</f>
 			<f>PainRoninSamurai_Bullet_KingOfHell_13</f>
-			<e type="setBullet">PainRoninSamuraiKingOfHellPoof</e>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
-			<f>PainRoninSamurai_blank</f>
+			<e type="setMon">PainRoninSamuraiKingOfHellPoof</e>
+			<e type="setDetonation">0</e>
 		</frame>
 	</action>
 </unit>

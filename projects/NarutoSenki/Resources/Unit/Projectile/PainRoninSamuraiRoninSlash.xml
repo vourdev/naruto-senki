@@ -41,8 +41,8 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">250</p>
-			<p type="attackRangeX">120</p>
-			<p type="attackRangeY">64</p>
+			<p type="attackRangeX">160</p>
+			<p type="attackRangeY">90</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>

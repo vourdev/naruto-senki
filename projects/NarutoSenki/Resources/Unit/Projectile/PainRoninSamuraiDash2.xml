@@ -41,24 +41,24 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">260</p>
-			<p type="attackRangeX">72</p>
-			<p type="attackRangeY">52</p>
+			<p type="attackRangeX">96</p>
+			<p type="attackRangeY">56</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
 			<f>PainRoninSamurai_Dash2_Move_001</f>
-			<f>PainRoninSamurai_Dash2_Move_002</f>
+			<e type="setAttackBox">c_hit</e><f>PainRoninSamurai_Dash2_Move_002</f>
 			<f>PainRoninSamurai_Dash2_Move_003</f>
-			<f>PainRoninSamurai_Dash2_Move_004</f>
+			<e type="setAttackBox">f2_hit</e><f>PainRoninSamurai_Dash2_Move_004</f>
 			<f>PainRoninSamurai_Dash2_Move_005</f>
 			<f>PainRoninSamurai_blank</f>
-			<e type="setAttackBox">c_hit</e><f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
-			<e type="setAttackBox">f2_hit</e><f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
+			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
 			<f>PainRoninSamurai_blank</f>
