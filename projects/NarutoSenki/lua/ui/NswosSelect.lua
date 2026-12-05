@@ -114,6 +114,25 @@ function SelectLayer:buildPageArrows(leftX, rightX, y)
 end
 
 --- full-body preview of `hero` on the left; NSWOS art slides up from below with the gold rings
+--- 1v1: the COM pick (the opponent) replaces the mystery silhouette on the COM side, mirrored
+--- to face the 1P preview; nil puts the silhouette back
+function SelectLayer:showComPreview(hero)
+    if self._comHalfImage then self._comHalfImage:removeFromParent() self._comHalfImage = nil end
+    local key = hero and hero ~= '' and ('hero/half/' .. tostring(hero)) or nil
+    if not key or not NswosAssets.ratio[key] then
+        if self._unknownHalf then self._unknownHalf:setVisible(true) end
+        return
+    end
+    local _, rightX = NswosSelect.sideCenters()
+    local image = nswos.sprite(key, 0.358)
+    image:setAnchorPoint(0.514, 0)
+    image:setFlipX(true)
+    image:setPosition(rightX, -u(20))
+    self:addChild(image, 1)
+    self._comHalfImage = image
+    if self._unknownHalf then self._unknownHalf:setVisible(false) end
+end
+
 function SelectLayer:showPreview(hero, animated)
     if self._heroHalfImage then self._heroHalfImage:removeFromParent() end
     if self._heroName then self._heroName:removeFromParent() self._heroName = nil end

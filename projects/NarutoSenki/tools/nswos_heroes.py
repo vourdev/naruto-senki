@@ -429,9 +429,14 @@ def _slain_circle_mask(sz: int = 144) -> Image.Image:
 # calibrated face size/position differs from the ImmortalSasuke/Madara badges.
 SLAIN_TUNE = {
     "Tayuya": (0.9, -40, 40), "Kushimaru": (0.9, -25, 20), "Suigetsu": (1.0, -24, 12),
-    "Sarada": (0.7, 0, 0), "Inojin": (0.65, 0, 0), "Darui": (0.75, 0, 10), "Ibiki": (0.75, 0, 6),
+    "Sarada": (0.7, 0, 0), "Inojin": (0.65, 0, 0), "Darui": (0.75, 0, 10), "Ibiki": (0.65, 0, 6),
     "Ao": (0.8, 0, 0), "Hashirama": (0.85, 0, 0), "KinkakuGinkaku": (0.85, -25, 0),
     "Zetsu": (1.0, -10, -10), "Chojuro": (0.75, -15, 0), "SasukeRinnegan": (0.85, 0, 0),
+    "DanzoAwakened": (0.7, 0, 6), "KawakiAdult": (0.55, 0, 4), "Kawaki": (0.75, 0, 0),
+    "Hidan": (0.85, 0, 0), "Jura": (0.8, 0, 0), "Danzo": (0.85, 0, 0), "Muu": (0.85, 0, 0),
+    "NarutoBaryon": (0.8, 0, 0), "NarutoHokage": (0.75, 0, 0), "PainShurado": (0.8, 0, 0),
+    "Torune": (0.8, 0, 0), "Zabuza": (0.85, 0, 0), "Genma": (0.75, 0, 0), "MinatoEdoKcm": (0.8, 0, 0),
+    "Chiyo": (0.85, 0, 0),
 }
 
 
@@ -466,6 +471,8 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
     special_specs = {
         "Itachi": (WORKSPACE / "raw_assets" / "ninja_storm_connections_extracted" / "Sliced_Sprites" / "Unit" / "Record" / "ItachiEdo_full.png", 218.0, 66.0, 0.92),
         "ETMadara": (PROJECT_ROOT / "Resources" / "Ougis" / "ETMadara_CutIn.png", 106.0, 86.0, 0.98),
+        # adult Sasuke (cloak) from the user's NxB Ninja Tribes render, matching the battle sprite
+        "ShindenSasuke": (WORKSPACE / "raw_assets" / "branding" / "face_refs" / "slain" / "ShindenSasuke_NxB_Tribes.png", 220.8, 100.9, 1.05),
     }
     if hero in special_specs:
         sp_path, ex, ey, k = special_specs[hero]

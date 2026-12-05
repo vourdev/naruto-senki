@@ -43,8 +43,11 @@ namespace
 
 	// Layout of the picker inside the 454 x 282 dialog (design units)
 	constexpr float kPreviewL = 14.0f, kPreviewW = 166.0f;
-	constexpr float kGridL = 206.0f, kGridR = 428.0f;
-	constexpr float kGridTop = 230.0f, kGridStepY = 62.0f;
+	constexpr float kGridL = 216.0f, kGridR = 412.0f; // centred in the right pane (divider x 178, border x 450)
+	// 3 rows spread evenly between the header rule (y 249 of the 282 dialog) and the page row (y 20):
+	// first diamond top clears the rule, last name label clears the "< n / m >" row
+	constexpr float kGridTop = 208.0f, kGridStepY = 67.0f;
+	constexpr float kPageRowY = 20.0f;
 	constexpr float kCellIcon = 50.0f;
 } // namespace
 
@@ -906,7 +909,7 @@ void TrainingInspectorLayer::openComPicker()
 	_pickerPageLabel = CCLabelBMFont::create("1 / 1", nswos::kFont);
 	_pickerPageLabel->setScale(nswos::textScale(nswos::kFont, 9.0f));
 	_pickerPageLabel->setColor(ccc3(228, 214, 180));
-	_pickerPageLabel->setPosition(Vec2((kGridL + kGridR) * 0.5f, 22.0f));
+	_pickerPageLabel->setPosition(Vec2((kGridL + kGridR) * 0.5f, kPageRowY));
 	_comPickerOverlay->addChild(_pickerPageLabel, 10);
 
 	CCArray *pickerItems = CCArray::create();
@@ -922,7 +925,9 @@ void TrainingInspectorLayer::openComPicker()
 		confirmBtn->setPosition(Vec2(previewCX, 22.0f));
 		pickerItems->addObject(confirmBtn);
 	}
-	const float arrowY = kGridTop - kGridStepY;
+	// page arrows flank the "n / m" label under the grid instead of overlapping the outer columns
+	const float arrowY = kPageRowY;
+	const float pageCX = (kGridL + kGridR) * 0.5f;
 	auto arrow = [&](const char *key, float x, float dx, SEL_MenuHandler sel) {
 		auto *item = nswos::imageItem(key, key, 0.06f, this, sel);
 		item->setPosition(Vec2(x, arrowY));
@@ -930,8 +935,8 @@ void TrainingInspectorLayer::openComPicker()
 		item->runAction(RepeatForever::create(newSequence(move, move->reverse())));
 		pickerItems->addObject(item);
 	};
-	arrow("select/arrow_l", kGridL - 16.0f, -4.0f, menu_selector(TrainingInspectorLayer::onComPickerPrev));
-	arrow("select/arrow_r", kGridR + 14.0f, 4.0f, menu_selector(TrainingInspectorLayer::onComPickerNext));
+	arrow("select/arrow_l", pageCX - 46.0f, -3.0f, menu_selector(TrainingInspectorLayer::onComPickerPrev));
+	arrow("select/arrow_r", pageCX + 46.0f, 3.0f, menu_selector(TrainingInspectorLayer::onComPickerNext));
 	Menu *pickerMenu = Menu::createWithArray(pickerItems);
 	pickerMenu->setPosition(Vec2(0, 0));
 	_comPickerOverlay->addChild(pickerMenu, 20);
@@ -967,7 +972,7 @@ void TrainingInspectorLayer::closeComPicker()
 		_topMenu->setEnabled(true);
 }
 
-void TrainingInspectorLayer::populateComPickerPage()
+void TrainingInspectorLayer::populateComPickerPage(bool popIn)
 {
 	if (!_pickerGridNode)
 		return;
@@ -1013,11 +1018,15 @@ void TrainingInspectorLayer::populateComPickerPage()
 				icon->setScale(kCellIcon / maxDim);
 			icon->setPosition(Vec2(cx, cy));
 			// pop in row by row like the NSWOS select grid
-			const float base = icon->getScale();
-			icon->setScale(base * 0.6f);
-			icon->setOpacity(0);
-			icon->runAction(newSequence(DelayTime::create(0.025f * slot),
-										Spawn::createWithTwoActions(FadeIn::create(0.12f), CCEaseBackOut::create(ScaleTo::create(0.18f, base)))));
+			// (only when a page opens: tapping a hero redraws the grid without any motion)
+			if (popIn)
+			{
+				const float base = icon->getScale();
+				icon->setScale(base * 0.6f);
+				icon->setOpacity(0);
+				icon->runAction(newSequence(DelayTime::create(0.025f * slot),
+											Spawn::createWithTwoActions(FadeIn::create(0.12f), CCEaseBackOut::create(ScaleTo::create(0.18f, base)))));
+			}
 			_pickerGridNode->addChild(icon, 1);
 		}
 
@@ -1050,7 +1059,6 @@ void TrainingInspectorLayer::populateComPickerPage()
 				const float sc = (kCellIcon + 8.0f) / std::max(1.0f, m);
 				_pickerCursor->setScale(sc);
 				_pickerCursor->setPosition(Vec2(cx, cy));
-				_pickerCursor->runAction(RepeatForever::create(newSequence(ScaleTo::create(0.45f, sc * 1.06f), ScaleTo::create(0.45f, sc))));
 				_pickerGridNode->addChild(_pickerCursor, 2);
 			}
 		}
@@ -1115,7 +1123,7 @@ void TrainingInspectorLayer::focusComPickerHero(const std::string &hero, bool an
 		fitLabel(_pickerStateLabel, 7.5f, kPreviewW - 16.0f);
 		_pickerStateLabel->setColor(active ? ccc3(240, 212, 130) : ccc3(190, 200, 210));
 	}
-	populateComPickerPage();
+	populateComPickerPage(false);
 }
 
 void TrainingInspectorLayer::onComPickerConfirm(Ref *sender)
@@ -1261,7 +1269,7 @@ void TrainingInspectorLayer::ccTouchEnded(Touch *touch, Event *event)
 			else
 			{
 				nswos::playUiSfx(nswos::UiSfx::Hover);
-				focusComPickerHero(tapped, true);
+				focusComPickerHero(tapped, false);
 			}
 			return;
 		}
