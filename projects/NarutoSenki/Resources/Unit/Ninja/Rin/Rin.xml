@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Rin</p>
+			<p type="attackValue">5000</p>
+			<p type="attackRangeX">55</p>
+			<p type="attackRangeY">70</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Rin_Idle_01</f>
+			<f>Rin_Idle_02</f>
+			<f>Rin_Idle_03</f>
+			<f>Rin_Idle_04</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Rin_Walk_01</f>
+			<f>Rin_Walk_03</f>
+			<f>Rin_Walk_05</f>
+			<f>Rin_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Rin_Hurt_01</f>
+			<f>Rin_Hurt_02</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Rin_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Rin_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>Rin_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>Rin_KnockDown_03</f>
+			<f>Rin_KnockDown_04</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Rin_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>Rin_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>Rin_Float_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Rin_KnockDown_03</f>
+			<f>Rin_KnockDown_02</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">70</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Rin_NAttack_01</f>
+			<f>Rin_NAttack_02</f>
+			<f>Rin_NAttack_03</f>
+			<f>Rin_NAttack_04</f>
+			<f>Rin_NAttack_05</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Rin_NAttack_06</f>
+			<e type="setSound">Audio/Rin/combo1.ogg</e>
+			<f>Rin_NAttack_07</f>
+			<f>Rin_NAttack_08</f>
+			<e type="setMove">10</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Rin_NAttack_09</f>
+			<e type="setSound">Audio/Rin/combo2.ogg</e>
+			<f>Rin_NAttack_10</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">542</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Rin/Rin_Skill01.ogg</e>
+			<f>Rin_Skill01_01</f>
+			<f>Rin_Skill01_02</f>
+			<f>Rin_Skill01_03</f>
+			<e type="setMove">10</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Rin/Effect01_1.ogg</e>
+			<f>Rin_Skill01_04</f>
+			<f>Rin_Skill01_05</f>
+			<f>Rin_Skill01_06</f>
+			<f>Rin_Skill01_07</f>
+			<f>Rin_Skill01_08</f>
+			<f>Rin_Skill01_09</f>
+			<f>Rin_Skill01_10</f>
+			<e type="setMove">20</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/Rin/Effect01_2.ogg</e>
+			<f>Rin_Skill01_11</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Rin_Skill01_12</f>
+			<f>Rin_Skill01_13</f>
+			<f>Rin_Skill01_14</f>
+			<f>Rin_Skill01_15</f>
+			<f>Rin_Skill01_16</f>
+			<f>Rin_Skill01_17</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Rin/Rin_Skill02.ogg</e>
+			<e type="setSound">Audio/Rin/Effect02_1.ogg</e>
+			<f>Rin_Skill02_01</f>
+			<f>Rin_Skill02_02</f>
+			<f>Rin_Skill02_03</f>
+			<f>Rin_Skill02_04</f>
+			<f>Rin_Skill02_05</f>
+			<f>Rin_Skill02_06</f>
+			<f>Rin_Skill02_07</f>
+			<f>Rin_Skill02_08</f>
+			<f>Rin_Skill02_09</f>
+			<f>Rin_Skill02_10</f>
+			<f>Rin_Skill02_11</f>
+			<e type="setSound">Audio/Rin/Effect02_2.ogg</e>
+			<e type="setCommand">addHP</e>
+			<f>Rin_Skill02_12</f>
+			<e type="setCommand">addHP</e>
+			<f>Rin_Skill02_13</f>
+			<e type="setCommand">addHP</e>
+			<f>Rin_Skill02_14</f>
+			<f>Rin_Skill02_15</f>
+			<f>Rin_Skill02_16</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">480</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">46</p>
+			<p type="cd">20</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Rin/Rin_Skill03.ogg</e>
+			<f>Rin_Skill03_01</f>
+			<f>Rin_Skill03_02</f>
+			<e type="setMove">10</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Rin/Effect03_1.ogg</e>
+			<f>Rin_Skill03_03</f>
+			<f>Rin_Skill03_04</f>
+			<f>Rin_Skill03_05</f>
+			<f>Rin_Skill03_06</f>
+			<f>Rin_Skill03_07</f>
+			<f>Rin_Skill03_08</f>
+			<f>Rin_Skill03_09</f>
+			<f>Rin_Skill03_10</f>
+			<f>Rin_Skill03_11</f>
+			<f>Rin_Skill03_12</f>
+			<f>Rin_Skill03_13</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Rin/Effect03_2.ogg</e>
+			<f>Rin_Skill03_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Rin_Skill03_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Rin_Skill03_16</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Rin_Skill03_17</f>
+			<f>Rin_Skill03_18</f>
+			<f>Rin_Skill03_19</f>
+			<f>Rin_Skill03_20</f>
+			<f>Rin_Skill03_21</f>
+			<f>Rin_Skill03_22</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">825</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">46</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Rin/ougis.ogg</e>
+			<f>Rin_Skill04_02</f>
+			<f>Rin_Skill04_02</f>
+			<f>Rin_Skill04_03</f>
+			<f>Rin_Skill04_04</f>
+			<f>Rin_Skill04_05</f>
+			<f>Rin_Skill04_06</f>
+			<f>Rin_Skill04_07</f>
+			<f>Rin_Skill04_08</f>
+			<e type="setSound">Audio/Rin/Rin_Skill04.ogg</e>
+			<f>Rin_Skill04_09</f>
+			<f>Rin_Skill04_10</f>
+			<f>Rin_Skill04_11</f>
+			<f>Rin_Skill04_12</f>
+			<f>Rin_Skill04_13</f>
+			<e type="setSound">Audio/Rin/Effect04_1.ogg</e>
+			<e type="setDelay">20</e>
+			<f>Rin_Skill04_14</f>
+			<e type="setSound">Audio/Rin/Effect04_2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Rin_Skill04_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Rin_Skill04_16</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Rin_Skill04_17</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Rin_Skill04_18</f>
+			<f>Rin_Skill04_19</f>
+			<f>Rin_Skill04_20</f>
+			<f>Rin_Skill04_21</f>
+			<f>Rin_Skill04_22</f>
+			<e type="setDelay">10</e>
+			<e type="setCommand">setInvincible</e>
+			<f>Rin_AirHurt_01</f>
+			<f>Rin_KnockDown_01</f>
+			<f>Rin_KnockDown_02</f>
+			<e type="setDelay">20</e>
+			<f>Rin_KnockDown_03</f>
+			<f>Rin_KnockDown_04</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">587</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Rin/ougis.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Rin/Rin_Skill04.ogg</e>
+			<f>Rin_Skill03_001</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">10</e>
+			<f>Rin_Skill03_002</f>
+			<e type="setOugis">10</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">10</e>
+			<f>Rin_Skill03_003</f>
+			<e type="setDelay">10</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Rin_Skill03_004</f>
+			<e type="setDelay">10</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Rin_Skill03_005</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">10</e>
+			<f>Rin_Skill03_006</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">20</e>
+			<f>Rin_Skill03_007</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">20</e>
+			<f>Rin_Skill03_008</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">30</e>
+			<f>Rin_Skill03_009</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">30</e>
+			<f>Rin_Skill03_010</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">30</e>
+			<f>Rin_Skill03_005</f>
+			<e type="setDelay">10</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Rin_Skill03_004</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">10</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+</unit>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Raikage3Lpt</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">0</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Raikage3_Lpt09</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Raikage3_Lpt09</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">238</p>
+			<p type="attackRangeX">25</p>
+			<p type="attackRangeY">51</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Raikage3_Lpt01</f>
+			<e type="setSound">Audio/Raikage3/Lpt.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>Raikage3_Lpt02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>Raikage3_Lpt03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>Raikage3_Lpt04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>Raikage3_Lpt05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>Raikage3_Lpt06</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>Raikage3_Lpt07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>Raikage3_Lpt08</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

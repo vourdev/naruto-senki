@@ -91,6 +91,10 @@
 #include "Shinobi/Raido.hpp"
 #include "Shinobi/Motoi.hpp"
 #include "Shinobi/PainRoninSamurai.hpp"
+#include "Shinobi/Rin.hpp"
+#include "Shinobi/Raikage3.hpp"
+#include "Shinobi/Rasa.hpp"
+#include "Shinobi/ObitoWar.hpp"
 #include "Shinobi/Hayate.hpp"
 #include "Shinobi/Iruka.hpp"
 #include "Shinobi/Darui.hpp"
@@ -248,6 +252,10 @@ public:
 		is("Raido") ptr = new Raido();
 		is("Motoi") ptr = new Motoi();
 		is("PainRoninSamurai") ptr = new PainRoninSamurai();
+		is("Rin") ptr = new Rin();
+		is("Raikage3") ptr = new Raikage3();
+		is("Rasa") ptr = new Rasa();
+		is("ObitoWar") ptr = new ObitoWar();
 		is("PainBanteng") ptr = new PainBanteng();
 		is("PainBadak") ptr = new PainBadak();
 		is("PainKepiting") ptr = new PainKepiting();

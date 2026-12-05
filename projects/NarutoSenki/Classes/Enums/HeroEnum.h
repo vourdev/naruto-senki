@@ -201,6 +201,10 @@ namespace HeroEnum
 	mk_const(Raido);
 	mk_const(Motoi);
 	mk_const(PainRoninSamurai);
+	mk_const(Rin);
+	mk_const(Raikage3);
+	mk_const(Rasa);
+	mk_const(ObitoWar);
 
 	// v1.27 official batch characters
 	mk_const(Danzo);

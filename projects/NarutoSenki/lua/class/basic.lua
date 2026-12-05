@@ -29,13 +29,13 @@ ns.CharactersLayout = {
 
     -- Page 4: Rare shinobi (Konoha, Kumo, Kiri, Suna)
     'Iruka',        'Hayate',       'Genma',        'Ibiki',        'Raido',        'Aoba',         'Mizuki',       'Motoi',
-    'Yamato',       _None,          'Inojin',       'Tsubaki',      'Darui',        'Omoi',         'Cee',          _None,
-    'Ao',           'Chojuro',      'Haku',         _None,          _None,          _None,          _None,          _None,
+    'Yamato',       'Rin',          'Inojin',       'Tsubaki',      'Darui',        'Omoi',         'Cee',          'Raikage3',
+    'Ao',           'Chojuro',      'Haku',         'Rasa',          _None,          _None,          _None,          _None,
 
     -- Page 5: Underrated
     'RikudoSennin', 'Menma',        'UzumakiAshina', 'UzumakiMito', 'Kushina',      'Dankato',      'Hanzo',        'Pakura',
     'Gengetsu',     'KinkakuGinkaku', 'Mangetsu',   'Kushimaru',    'Muu',          'Fugaku',       'Toneri',       'Shibai',
-    'Naruto',       _None,          'PainRoninSamurai', _None,      _None,          _None,          _None,          _None,
+    'Naruto',       'ObitoWar',     'PainRoninSamurai', _None,      _None,          _None,          _None,          _None,
 
     -- Page 6: Extra (new era, Otsutsuki, Kara)
     'Boruto',       'Sarada',       'Mitsuki',      'Kawaki',       'KonohamaruAdult', 'NarutoHokage', 'ShindenSasuke', 'Matsuri',

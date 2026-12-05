@@ -261,6 +261,10 @@ public:
 			{"Raido", true},
 			{"Motoi", true},
 			{"PainRoninSamurai", true},
+			{"Rin", true},
+			{"Raikage3", true},
+			{"Rasa", true},
+			{"ObitoWar", true},
 			{"KabutoSageMode", false},
 			// Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
 			{"NarutoKuramaLink", true},

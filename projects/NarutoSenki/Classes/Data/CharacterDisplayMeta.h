@@ -190,6 +190,10 @@ public:
 			{"Raido", "NAMIASHI RAIDO"},
 			{"Motoi", "MOTOI"},
 			{"PainRoninSamurai", "PAIN RONIN SAMURAI"},
+			{"Rin", "NOHARA RIN"},
+			{"Raikage3", "THIRD RAIKAGE"},
+			{"Rasa", "RASA"},
+			{"ObitoWar", "OBITO (WAR MASK)"},
 			{"KabutoSageMode", "KABUTO SAGE MODE"},
 			// Special entities & NPCs
 			{"Dummy", "DUMMY"},

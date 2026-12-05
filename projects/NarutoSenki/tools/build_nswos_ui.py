@@ -603,6 +603,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "PainNingendo": {"off_x": 10},
         "Sakon&Ukon": {"off_x": -70},
         "Darui": {"target_h": 670, "off_x": 35, "top": 70, "fade_bottom": 90},
+        "Rin": {"target_h": 820, "off_x": -30, "top": -90, "fade_bottom": 110},
         "Haku": {"off_x": -150},
         "Sarada": {"off_x": -22},
         "Urashiki": {"off_x": 75, "fade_right": (515, 625)},

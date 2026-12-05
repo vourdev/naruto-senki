@@ -438,7 +438,7 @@ SLAIN_TUNE = {
     "Torune": (0.8, 0, 0), "Zabuza": (0.85, 0, 0), "Genma": (0.75, 0, 0), "MinatoEdoKcm": (0.8, 0, 0),
     "Chiyo": (0.85, 0, 0),
     "Cee": (0.7, 0, 4), "Mizuki": (0.7, 0, 4), "Aoba": (0.7, 0, 4), "Raido": (0.7, 0, 4),
-    "Motoi": (0.7, 0, 4), "PainRoninSamurai": (0.7, 0, 4),
+    "Motoi": (0.7, 0, 4), "PainRoninSamurai": (0.7, 0, 4), "Rin": (0.82, 0, 0),
 }
 
 
