@@ -7,33 +7,20 @@
 		<key>Sakura_AirHurt_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{188,674},{53,57}}</string>
+			<string>{{854,1969},{61,69}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{53,57}}</string>
+			<string>{{-1,-1},{61,69}}</string>
 			<key>sourceSize</key>
-			<string>{51,55}</string>
+			<string>{59,67}</string>
 		</dict>
-		<key>Sakura_AirHurt_02</key>
+		<key>Sakura_Float_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1875},{35,72}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{35,72}}</string>
-			<key>sourceSize</key>
-			<string>{33,70}</string>
-		</dict>
-		<key>Sakura_Float_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{308,360},{57,46}}</string>
+			<string>{{1320,1994},{57,46}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -43,1128 +30,439 @@
 			<key>sourceSize</key>
 			<string>{55,44}</string>
 		</dict>
-		<key>Sakura_Float_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,742},{69,61}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{69,61}}</string>
-			<key>sourceSize</key>
-			<string>{67,59}</string>
-		</dict>
 		<key>Sakura_Float_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{303,245},{61,49}}</string>
+			<string>{{1545,1994},{72,32}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{61,49}}</string>
+			<string>{{-1,-1},{72,32}}</string>
 			<key>sourceSize</key>
-			<string>{59,47}</string>
-		</dict>
-		<key>Sakura_Hurt_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{211,397},{53,66}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{53,66}}</string>
-			<key>sourceSize</key>
-			<string>{51,64}</string>
-		</dict>
-		<key>Sakura_Hurt_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{307,296},{44,62}}</string>
-			<key>offset</key>
-			<string>{0,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,3},{44,62}}</string>
-			<key>sourceSize</key>
-			<string>{42,64}</string>
+			<string>{70,30}</string>
 		</dict>
 		<key>Sakura_Idle_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{133,601},{53,69}}</string>
+			<string>{{991,1969},{53,69}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
 			<string>{{-1,-1},{53,69}}</string>
-			<key>sourceSize</key>
-			<string>{51,67}</string>
-		</dict>
-		<key>Sakura_Idle_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{133,672},{53,67}}</string>
-			<key>offset</key>
-			<string>{0,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,1},{53,67}}</string>
-			<key>sourceSize</key>
-			<string>{51,67}</string>
-		</dict>
-		<key>Sakura_Idle_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{156,415},{53,69}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{53,69}}</string>
-			<key>sourceSize</key>
-			<string>{51,67}</string>
-		</dict>
-		<key>Sakura_Idle_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{199,327},{52,68}}</string>
-			<key>offset</key>
-			<string>{-0.5,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,0},{52,68}}</string>
 			<key>sourceSize</key>
 			<string>{51,67}</string>
 		</dict>
 		<key>Sakura_KnockDown_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{98,1838},{65,34}}</string>
+			<string>{{1619,1994},{65,34}}</string>
 			<key>offset</key>
-			<string>{0,-9}</string>
+			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,22},{65,34}}</string>
+			<string>{{-1,13},{65,34}}</string>
 			<key>sourceSize</key>
 			<string>{63,60}</string>
 		</dict>
 		<key>Sakura_KnockDown_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{66,333},{72,35}}</string>
+			<string>{{1748,1994},{74,28}}</string>
 			<key>offset</key>
-			<string>{0,-8.5}</string>
+			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,21},{72,35}}</string>
+			<string>{{-1,-1},{74,28}}</string>
 			<key>sourceSize</key>
-			<string>{70,60}</string>
+			<string>{72,26}</string>
 		</dict>
 		<key>Sakura_KnockDown_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{395,83},{74,28}}</string>
+			<string>{{1686,1994},{60,35}}</string>
 			<key>offset</key>
-			<string>{0,-17}</string>
+			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,33},{74,28}}</string>
+			<string>{{-1,-1},{60,35}}</string>
 			<key>sourceSize</key>
-			<string>{72,60}</string>
+			<string>{58,33}</string>
 		</dict>
 		<key>Sakura_KnockDown_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{114,1962},{61,35}}</string>
+			<string>{{1485,1994},{58,43}}</string>
 			<key>offset</key>
-			<string>{0,-7.5}</string>
+			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,20},{61,35}}</string>
+			<string>{{-1,-1},{58,43}}</string>
 			<key>sourceSize</key>
-			<string>{59,60}</string>
+			<string>{56,41}</string>
 		</dict>
 		<key>Sakura_KnockDown_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{38,1842},{58,43}}</string>
-			<key>offset</key>
-			<string>{0,-4.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,13},{58,43}}</string>
-			<key>sourceSize</key>
-			<string>{56,60}</string>
-		</dict>
-		<key>Sakura_KnockDown_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{249,555},{39,49}}</string>
-			<key>offset</key>
-			<string>{0,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,6},{39,49}}</string>
-			<key>sourceSize</key>
-			<string>{37,60}</string>
-		</dict>
-		<key>Sakura_KnockDown_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{38,1887},{38,57}}</string>
-			<key>offset</key>
-			<string>{0,2.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{38,57}}</string>
-			<key>sourceSize</key>
-			<string>{36,60}</string>
-		</dict>
-		<key>Sakura_NAttack_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{266,363},{40,69}}</string>
+			<string>{{1824,1994},{35,49}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{40,69}}</string>
+			<string>{{-1,-1},{35,49}}</string>
 			<key>sourceSize</key>
-			<string>{38,67}</string>
+			<string>{33,47}</string>
 		</dict>
 		<key>Sakura_NAttack_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,606},{65,66}}</string>
+			<string>{{559,1969},{70,66}}</string>
 			<key>offset</key>
-			<string>{0,-1.5}</string>
+			<string>{22,-3}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,2},{65,66}}</string>
+			<string>{{47,5},{70,66}}</string>
 			<key>sourceSize</key>
-			<string>{63,67}</string>
+			<string>{120,70}</string>
 		</dict>
 		<key>Sakura_NAttack_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{68,606},{63,66}}</string>
+			<string>{{631,1969},{70,66}}</string>
 			<key>offset</key>
-			<string>{0,-1.5}</string>
+			<string>{22,-3}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,2},{63,66}}</string>
+			<string>{{47,5},{70,66}}</string>
 			<key>sourceSize</key>
-			<string>{61,67}</string>
-		</dict>
-		<key>Sakura_NAttack_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1365},{43,67}}</string>
-			<key>offset</key>
-			<string>{0,-1}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,1},{43,67}}</string>
-			<key>sourceSize</key>
-			<string>{41,67}</string>
-		</dict>
-		<key>Sakura_NAttack_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1572},{42,68}}</string>
-			<key>offset</key>
-			<string>{0,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,0},{42,68}}</string>
-			<key>sourceSize</key>
-			<string>{40,67}</string>
+			<string>{120,70}</string>
 		</dict>
 		<key>Sakura_NAttack_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,418},{76,61}}</string>
+			<string>{{391,1969},{82,61}}</string>
 			<key>offset</key>
-			<string>{0,-4}</string>
+			<string>{28,-5.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,7},{76,61}}</string>
+			<string>{{47,10},{82,61}}</string>
 			<key>sourceSize</key>
-			<string>{74,67}</string>
+			<string>{120,70}</string>
 		</dict>
 		<key>Sakura_NAttack_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{79,418},{75,61}}</string>
+			<string>{{475,1969},{82,61}}</string>
 			<key>offset</key>
-			<string>{0,-4}</string>
+			<string>{28,-5.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,7},{75,61}}</string>
+			<string>{{47,10},{82,61}}</string>
 			<key>sourceSize</key>
-			<string>{73,67}</string>
-		</dict>
-		<key>Sakura_NAttack_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{51,1018},{50,66}}</string>
-			<key>offset</key>
-			<string>{0,-1.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,2},{50,66}}</string>
-			<key>sourceSize</key>
-			<string>{48,67}</string>
+			<string>{120,70}</string>
 		</dict>
 		<key>Sakura_NAttack_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1157},{50,64}}</string>
+			<string>{{917,1969},{72,57}}</string>
 			<key>offset</key>
-			<string>{0,-2.5}</string>
+			<string>{32,-7.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,4},{50,64}}</string>
+			<string>{{56,14},{72,57}}</string>
 			<key>sourceSize</key>
-			<string>{48,67}</string>
+			<string>{120,70}</string>
 		</dict>
-		<key>Sakura_NAttack_10</key>
+		<key>Sakura_NAttack_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{190,1},{78,60}}</string>
+			<string>{{130,1969},{93,68}}</string>
 			<key>offset</key>
-			<string>{0,-4.5}</string>
+			<string>{1.5,-2}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,8},{78,60}}</string>
+			<string>{{15,3},{93,68}}</string>
 			<key>sourceSize</key>
-			<string>{76,67}</string>
+			<string>{120,70}</string>
 		</dict>
-		<key>Sakura_NAttack_11</key>
+		<key>Sakura_NAttack_15</key>
 		<dict>
 			<key>frame</key>
-			<string>{{80,544},{67,55}}</string>
+			<string>{{316,1969},{73,72}}</string>
 			<key>offset</key>
-			<string>{0,-7}</string>
+			<string>{11.5,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,13},{67,55}}</string>
+			<string>{{35,-1},{73,72}}</string>
 			<key>sourceSize</key>
-			<string>{65,67}</string>
+			<string>{120,70}</string>
 		</dict>
-		<key>Sakura_NAttack_12</key>
+		<key>Sakura_OppaiTsunade:v_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{141,741},{59,54}}</string>
+			<string>{{1545,2031},{68,16}}</string>
 			<key>offset</key>
-			<string>{0,-7.5}</string>
+			<string>{44,-85.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,14},{59,54}}</string>
+			<string>{{210,208},{68,16}}</string>
 			<key>sourceSize</key>
-			<string>{57,67}</string>
+			<string>{399,261}</string>
 		</dict>
-		<key>Sakura_NAttack_13</key>
+		<key>Sakura_OppaiTsunade:v_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,886},{64,61}}</string>
+			<string>{{391,2032},{66,14}}</string>
 			<key>offset</key>
-			<string>{0,-4}</string>
+			<string>{44,-87.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,7},{64,61}}</string>
+			<string>{{210,211},{66,14}}</string>
 			<key>sourceSize</key>
-			<string>{62,67}</string>
+			<string>{399,261}</string>
 		</dict>
-		<key>Sakura_Skill03_02</key>
+		<key>Sakura_OppaiTsunade:v_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{213,465},{45,70}}</string>
+			<string>{{1615,2031},{66,16}}</string>
 			<key>offset</key>
-			<string>{0,-5}</string>
+			<string>{44,-88.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,9},{45,70}}</string>
+			<string>{{210,211},{66,16}}</string>
 			<key>sourceSize</key>
-			<string>{43,78}</string>
+			<string>{399,261}</string>
 		</dict>
-		<key>Sakura_Skill03_04</key>
+		<key>Sakura_Qatzuyu_Attack_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{252,222},{49,72}}</string>
+			<string>{{1,1},{1019,338}}</string>
 			<key>offset</key>
-			<string>{0,-4}</string>
+			<string>{340,-35}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,7},{49,72}}</string>
+			<string>{{354,34},{1019,338}}</string>
 			<key>sourceSize</key>
-			<string>{47,78}</string>
+			<string>{1048,336}</string>
 		</dict>
-		<key>Sakura_Skill03_05</key>
+		<key>Sakura_Qatzuyu_Attack_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1712},{35,77}}</string>
+			<string>{{1,992},{1032,325}}</string>
 			<key>offset</key>
-			<string>{0,-1.5}</string>
+			<string>{346.5,-28.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,2},{35,77}}</string>
+			<string>{{354,34},{1032,325}}</string>
 			<key>sourceSize</key>
-			<string>{33,78}</string>
+			<string>{1048,336}</string>
 		</dict>
-		<key>Sakura_Skill03_06</key>
+		<key>Sakura_Qatzuyu_Attack_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{53,805},{53,73}}</string>
+			<string>{{1,1647},{1044,320}}</string>
 			<key>offset</key>
-			<string>{0,-3.5}</string>
+			<string>{352.5,-26}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,6},{53,73}}</string>
+			<string>{{354,34},{1044,320}}</string>
 			<key>sourceSize</key>
-			<string>{51,78}</string>
+			<string>{1048,336}</string>
 		</dict>
-		<key>Sakura_Skill03_08</key>
+		<key>Sakura_Qatzuyu_Attack_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{143,333},{54,80}}</string>
+			<string>{{1047,1331},{989,332}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{325,-32}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{54,80}}</string>
+			<string>{{354,34},{989,332}}</string>
 			<key>sourceSize</key>
-			<string>{52,78}</string>
+			<string>{1048,336}</string>
 		</dict>
-		<key>Sakura_Skill03_10</key>
+		<key>Sakura_Qatzuyu_Attack_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,805},{50,79}}</string>
+			<string>{{1047,998},{994,331}}</string>
 			<key>offset</key>
-			<string>{0,-0.5}</string>
+			<string>{327.5,-31.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,0},{50,79}}</string>
+			<string>{{354,34},{994,331}}</string>
 			<key>sourceSize</key>
-			<string>{48,78}</string>
+			<string>{1048,336}</string>
 		</dict>
-		<key>Sakura_Skill04_01</key>
+		<key>Sakura_Qatzuyu_Attack_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{294,434},{34,80}}</string>
+			<string>{{1047,1665},{996,327}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{328.5,-29.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{34,80}}</string>
+			<string>{{354,34},{996,327}}</string>
 			<key>sourceSize</key>
-			<string>{32,78}</string>
+			<string>{1048,336}</string>
 		</dict>
-		<key>Sakura_Skill04_02</key>
+		<key>Sakura_Qatzuyu_Attack_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{45,1572},{33,73}}</string>
+			<string>{{1050,331},{995,331}}</string>
 			<key>offset</key>
-			<string>{0,-3.5}</string>
+			<string>{328,-31.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,6},{33,73}}</string>
+			<string>{{354,34},{995,331}}</string>
 			<key>sourceSize</key>
-			<string>{31,78}</string>
+			<string>{1048,336}</string>
 		</dict>
-		<key>Sakura_Skill04_03</key>
+		<key>Sakura_Qatzuyu_Attack_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{80,1962},{32,73}}</string>
+			<string>{{1040,666},{1003,330}}</string>
 			<key>offset</key>
-			<string>{0,-3.5}</string>
+			<string>{332,-31}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,6},{32,73}}</string>
+			<string>{{354,34},{1003,330}}</string>
 			<key>sourceSize</key>
-			<string>{30,78}</string>
+			<string>{1048,336}</string>
 		</dict>
-		<key>Sakura_Skill04_04</key>
+		<key>Sakura_Qatzuyu_Attack_15</key>
 		<dict>
 			<key>frame</key>
-			<string>{{60,949},{50,66}}</string>
+			<string>{{1022,1},{1014,328}}</string>
 			<key>offset</key>
-			<string>{0,-0.5}</string>
+			<string>{337.5,-30}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,0},{50,66}}</string>
+			<string>{{354,34},{1014,328}}</string>
 			<key>sourceSize</key>
-			<string>{48,65}</string>
+			<string>{1048,336}</string>
 		</dict>
-		<key>Sakura_Skill04_05</key>
+		<key>Sakura_Qatzuyu_Attack_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{301,125},{55,64}}</string>
+			<string>{{1,1319},{1027,326}}</string>
 			<key>offset</key>
-			<string>{0,-1.5}</string>
+			<string>{344,-29}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,2},{55,64}}</string>
+			<string>{{354,34},{1027,326}}</string>
 			<key>sourceSize</key>
-			<string>{53,65}</string>
+			<string>{1048,336}</string>
 		</dict>
-		<key>Sakura_Skill04_06</key>
+		<key>Sakura_Qatzuyu_Attack_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{217,160},{82,60}}</string>
+			<string>{{1,666},{1037,324}}</string>
 			<key>offset</key>
-			<string>{0,-3.5}</string>
+			<string>{349,-28}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,6},{82,60}}</string>
+			<string>{{354,34},{1037,324}}</string>
 			<key>sourceSize</key>
-			<string>{80,65}</string>
+			<string>{1048,336}</string>
 		</dict>
-		<key>Sakura_Skill04_07</key>
+		<key>Sakura_Qatzuyu_Attack_18</key>
 		<dict>
 			<key>frame</key>
-			<string>{{270,1},{77,60}}</string>
+			<string>{{1,341},{1047,323}}</string>
 			<key>offset</key>
-			<string>{0,-3.5}</string>
+			<string>{354,-27.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,6},{77,60}}</string>
+			<string>{{354,34},{1047,323}}</string>
 			<key>sourceSize</key>
-			<string>{75,65}</string>
+			<string>{1048,336}</string>
 		</dict>
-		<key>Sakura_Skill04_08</key>
+		<key>Sakura_SakuraChan1_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1434},{43,67}}</string>
+			<string>{{703,1969},{64,68}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{12,-99.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{43,67}}</string>
+			<string>{{180,196},{64,68}}</string>
 			<key>sourceSize</key>
-			<string>{41,65}</string>
+			<string>{399,261}</string>
 		</dict>
-		<key>Sakura_Skill04_09</key>
+		<key>Sakura_SakuraChan2_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{35,1949},{43,58}}</string>
+			<string>{{769,1994},{83,51}}</string>
 			<key>offset</key>
-			<string>{-0.5,0}</string>
+			<string>{17,-70}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{43,58}}</string>
+			<string>{{84,151},{83,51}}</string>
 			<key>sourceSize</key>
-			<string>{42,56}</string>
+			<string>{217,213}</string>
 		</dict>
-		<key>Sakura_Skill04_10</key>
+		<key>Sakura_SakuraChan2_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1018},{48,78}}</string>
+			<string>{{1,1994},{127,52}}</string>
 			<key>offset</key>
-			<string>{0,0.5}</string>
+			<string>{6,-70.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{48,78}}</string>
+			<string>{{51,151},{127,52}}</string>
 			<key>sourceSize</key>
-			<string>{46,77}</string>
+			<string>{217,213}</string>
 		</dict>
-		<key>Sakura_Skill04_11</key>
+		<key>Sakura_SakuraChan4_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{260,465},{32,88}}</string>
+			<string>{{225,1969},{89,65}}</string>
 			<key>offset</key>
-			<string>{0,0.5}</string>
+			<string>{2.5,-145}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{32,88}}</string>
+			<string>{{250,288},{89,65}}</string>
 			<key>sourceSize</key>
-			<string>{30,87}</string>
-		</dict>
-		<key>Sakura_Skill04_12</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1791},{31,82}}</string>
-			<key>offset</key>
-			<string>{0,0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{31,82}}</string>
-			<key>sourceSize</key>
-			<string>{29,81}</string>
-		</dict>
-		<key>Sakura_Skill04_13</key>
-		<dict>
-			<key>frame</key>
-			<string>{{45,1647},{44,52}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{44,52}}</string>
-			<key>sourceSize</key>
-			<string>{42,50}</string>
-		</dict>
-		<key>Sakura_Skill04_14</key>
-		<dict>
-			<key>frame</key>
-			<string>{{239,608},{57,50}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,0},{57,50}}</string>
-			<key>sourceSize</key>
-			<string>{55,50}</string>
-		</dict>
-		<key>Sakura_Skill04_15</key>
-		<dict>
-			<key>frame</key>
-			<string>{{114,1999},{47,45}}</string>
-			<key>offset</key>
-			<string>{0,-2.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,5},{47,45}}</string>
-			<key>sourceSize</key>
-			<string>{45,50}</string>
-		</dict>
-		<key>Sakura_Skill05_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1223},{43,69}}</string>
-			<key>offset</key>
-			<string>{0,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,0},{43,69}}</string>
-			<key>sourceSize</key>
-			<string>{41,68}</string>
-		</dict>
-		<key>Sakura_Skill05_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1294},{43,69}}</string>
-			<key>offset</key>
-			<string>{0,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,0},{43,69}}</string>
-			<key>sourceSize</key>
-			<string>{41,68}</string>
-		</dict>
-		<key>Sakura_Skill05_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{67,880},{50,66}}</string>
-			<key>offset</key>
-			<string>{0,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,3},{50,66}}</string>
-			<key>sourceSize</key>
-			<string>{48,68}</string>
-		</dict>
-		<key>Sakura_Skill05_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{156,486},{55,64}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{55,64}}</string>
-			<key>sourceSize</key>
-			<string>{53,62}</string>
-		</dict>
-		<key>Sakura_Skill05_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{92,1},{96,63}}</string>
-			<key>offset</key>
-			<string>{10,-5.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{19,10},{96,63}}</string>
-			<key>sourceSize</key>
-			<string>{114,72}</string>
-		</dict>
-		<key>Sakura_Skill05_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{85,101},{96,68}}</string>
-			<key>offset</key>
-			<string>{10,-3}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{19,5},{96,68}}</string>
-			<key>sourceSize</key>
-			<string>{114,72}</string>
-		</dict>
-		<key>Sakura_Skill05_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,204},{103,71}}</string>
-			<key>offset</key>
-			<string>{6.5,-1.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{12,2},{103,71}}</string>
-			<key>sourceSize</key>
-			<string>{114,72}</string>
-		</dict>
-		<key>Sakura_Skill05_10_1</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,544},{77,60}}</string>
-			<key>offset</key>
-			<string>{0.5,-7}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{19,13},{77,60}}</string>
-			<key>sourceSize</key>
-			<string>{114,72}</string>
-		</dict>
-		<key>Sakura_Skill05_11</key>
-		<dict>
-			<key>frame</key>
-			<string>{{174,274},{76,51}}</string>
-			<key>offset</key>
-			<string>{0.5,-4}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{1,7},{76,51}}</string>
-			<key>sourceSize</key>
-			<string>{77,57}</string>
-		</dict>
-		<key>Sakura_Skill05_12</key>
-		<dict>
-			<key>frame</key>
-			<string>{{106,171},{109,52}}</string>
-			<key>offset</key>
-			<string>{-0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{109,52}}</string>
-			<key>sourceSize</key>
-			<string>{108,50}</string>
-		</dict>
-		<key>Sakura_Skill05_13</key>
-		<dict>
-			<key>frame</key>
-			<string>{{106,225},{116,47}}</string>
-			<key>offset</key>
-			<string>{0,0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,-1},{116,47}}</string>
-			<key>sourceSize</key>
-			<string>{116,46}</string>
-		</dict>
-		<key>Sakura_Skill05_14</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,374},{140,42}}</string>
-			<key>offset</key>
-			<string>{0,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,0},{140,42}}</string>
-			<key>sourceSize</key>
-			<string>{138,41}</string>
-		</dict>
-		<key>Sakura_Skill05_15</key>
-		<dict>
-			<key>frame</key>
-			<string>{{66,277},{106,54}}</string>
-			<key>offset</key>
-			<string>{-0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,-1},{106,54}}</string>
-			<key>sourceSize</key>
-			<string>{107,52}</string>
-		</dict>
-		<key>Sakura_Skill05_16</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1},{89,98}}</string>
-			<key>offset</key>
-			<string>{1,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{1,-1},{89,98}}</string>
-			<key>sourceSize</key>
-			<string>{89,96}</string>
-		</dict>
-		<key>Sakura_Skill05_17</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,101},{82,101}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{4,-1},{82,101}}</string>
-			<key>sourceSize</key>
-			<string>{89,99}</string>
-		</dict>
-		<key>Sakura_Skill05_18</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,277},{63,95}}</string>
-			<key>offset</key>
-			<string>{1,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{14,-1},{63,95}}</string>
-			<key>sourceSize</key>
-			<string>{89,93}</string>
-		</dict>
-		<key>Sakura_Skill05_19</key>
-		<dict>
-			<key>frame</key>
-			<string>{{183,66},{60,92}}</string>
-			<key>offset</key>
-			<string>{0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{15,-1},{60,92}}</string>
-			<key>sourceSize</key>
-			<string>{89,90}</string>
-		</dict>
-		<key>Sakura_Skill05_21</key>
-		<dict>
-			<key>frame</key>
-			<string>{{463,1},{38,53}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{38,53}}</string>
-			<key>sourceSize</key>
-			<string>{36,51}</string>
-		</dict>
-		<key>Sakura_Skill05_22</key>
-		<dict>
-			<key>frame</key>
-			<string>{{115,1874},{35,57}}</string>
-			<key>offset</key>
-			<string>{1,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{1,-1},{35,57}}</string>
-			<key>sourceSize</key>
-			<string>{35,55}</string>
-		</dict>
-		<key>Sakura_Skill05_23</key>
-		<dict>
-			<key>frame</key>
-			<string>{{294,516},{34,80}}</string>
-			<key>offset</key>
-			<string>{-0.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{34,80}}</string>
-			<key>sourceSize</key>
-			<string>{33,78}</string>
-		</dict>
-		<key>Sakura_Skill05_24</key>
-		<dict>
-			<key>frame</key>
-			<string>{{370,170},{35,73}}</string>
-			<key>offset</key>
-			<string>{0,2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,0},{35,73}}</string>
-			<key>sourceSize</key>
-			<string>{33,77}</string>
-		</dict>
-		<key>Sakura_Skill05_25</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1949},{32,78}}</string>
-			<key>offset</key>
-			<string>{0,0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{32,78}}</string>
-			<key>sourceSize</key>
-			<string>{30,77}</string>
-		</dict>
-		<key>Sakura_Skill05_26</key>
-		<dict>
-			<key>frame</key>
-			<string>{{366,245},{32,80}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{32,80}}</string>
-			<key>sourceSize</key>
-			<string>{30,78}</string>
-		</dict>
-		<key>Sakura_Skill05_27</key>
-		<dict>
-			<key>frame</key>
-			<string>{{419,1},{42,80}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{42,80}}</string>
-			<key>sourceSize</key>
-			<string>{40,78}</string>
-		</dict>
-		<key>Sakura_Skill05_28</key>
-		<dict>
-			<key>frame</key>
-			<string>{{87,1763},{34,73}}</string>
-			<key>offset</key>
-			<string>{-1.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,-1},{34,73}}</string>
-			<key>sourceSize</key>
-			<string>{37,71}</string>
-		</dict>
-		<key>Sakura_Skill05_29</key>
-		<dict>
-			<key>frame</key>
-			<string>{{80,1887},{33,73}}</string>
-			<key>offset</key>
-			<string>{-2,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,-1},{33,73}}</string>
-			<key>sourceSize</key>
-			<string>{37,71}</string>
-		</dict>
-		<key>Sakura_Skill10_001</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,674},{65,66}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{65,66}}</string>
-			<key>sourceSize</key>
-			<string>{63,64}</string>
-		</dict>
-		<key>Sakura_Skill10_002</key>
-		<dict>
-			<key>frame</key>
-			<string>{{68,674},{63,66}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{63,66}}</string>
-			<key>sourceSize</key>
-			<string>{61,64}</string>
-		</dict>
-		<key>Sakura_Skill10_003</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1503},{43,67}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{43,67}}</string>
-			<key>sourceSize</key>
-			<string>{41,65}</string>
-		</dict>
-		<key>Sakura_Skill10_004</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1642},{42,68}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{42,68}}</string>
-			<key>sourceSize</key>
-			<string>{40,66}</string>
-		</dict>
-		<key>Sakura_Skill10_005</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,481},{76,61}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{76,61}}</string>
-			<key>sourceSize</key>
-			<string>{74,59}</string>
-		</dict>
-		<key>Sakura_Skill10_006</key>
-		<dict>
-			<key>frame</key>
-			<string>{{79,481},{75,61}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{75,61}}</string>
-			<key>sourceSize</key>
-			<string>{73,59}</string>
-		</dict>
-		<key>Sakura_Skill10_007</key>
-		<dict>
-			<key>frame</key>
-			<string>{{108,799},{50,66}}</string>
-			<key>offset</key>
-			<string>{0,-1.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,2},{50,66}}</string>
-			<key>sourceSize</key>
-			<string>{48,67}</string>
-		</dict>
-		<key>Sakura_Skill10_008</key>
-		<dict>
-			<key>frame</key>
-			<string>{{188,608},{49,64}}</string>
-			<key>offset</key>
-			<string>{0,-2.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,4},{49,64}}</string>
-			<key>sourceSize</key>
-			<string>{47,67}</string>
-		</dict>
-		<key>Sakura_Skill10_009</key>
-		<dict>
-			<key>frame</key>
-			<string>{{245,63},{78,60}}</string>
-			<key>offset</key>
-			<string>{0.5,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{78,60}}</string>
-			<key>sourceSize</key>
-			<string>{77,59}</string>
-		</dict>
-		<key>Sakura_Skill10_010</key>
-		<dict>
-			<key>frame</key>
-			<string>{{72,742},{67,55}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{67,55}}</string>
-			<key>sourceSize</key>
-			<string>{65,53}</string>
-		</dict>
-		<key>Sakura_Skill10_011</key>
-		<dict>
-			<key>frame</key>
-			<string>{{188,552},{59,54}}</string>
-			<key>offset</key>
-			<string>{-0.5,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,0},{59,54}}</string>
-			<key>sourceSize</key>
-			<string>{58,53}</string>
+			<string>{585,351}</string>
 		</dict>
 		<key>Sakura_Walk_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{325,63},{68,51}}</string>
+			<string>{{1046,1994},{68,51}}</string>
 			<key>offset</key>
 			<string>{0,1}</string>
 			<key>rotated</key>
@@ -1177,20 +475,20 @@
 		<key>Sakura_Walk_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{303,191},{65,52}}</string>
+			<string>{{1186,1994},{65,52}}</string>
 			<key>offset</key>
-			<string>{0,-0.5}</string>
+			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,0},{65,52}}</string>
+			<string>{{-1,-1},{65,52}}</string>
 			<key>sourceSize</key>
-			<string>{63,51}</string>
+			<string>{63,50}</string>
 		</dict>
 		<key>Sakura_Walk_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{34,1791},{51,49}}</string>
+			<string>{{1379,1994},{51,49}}</string>
 			<key>offset</key>
 			<string>{0,-2}</string>
 			<key>rotated</key>
@@ -1203,33 +501,33 @@
 		<key>Sakura_Walk_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{349,1},{68,51}}</string>
+			<string>{{1116,1994},{68,50}}</string>
 			<key>offset</key>
-			<string>{0,1}</string>
+			<string>{0,1.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{68,51}}</string>
+			<string>{{-1,-1},{68,50}}</string>
 			<key>sourceSize</key>
 			<string>{66,51}</string>
 		</dict>
 		<key>Sakura_Walk_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{358,116},{65,52}}</string>
+			<string>{{1253,1994},{65,52}}</string>
 			<key>offset</key>
-			<string>{0,-0.5}</string>
+			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,0},{65,52}}</string>
+			<string>{{-1,-1},{65,52}}</string>
 			<key>sourceSize</key>
-			<string>{63,51}</string>
+			<string>{63,50}</string>
 		</dict>
 		<key>Sakura_Walk_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{38,1712},{51,49}}</string>
+			<string>{{1432,1994},{51,49}}</string>
 			<key>offset</key>
 			<string>{0,-2}</string>
 			<key>rotated</key>
@@ -1239,45 +537,6 @@
 			<key>sourceSize</key>
 			<string>{49,51}</string>
 		</dict>
-		<key>hBuff_Effect_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1098},{58,57}}</string>
-			<key>offset</key>
-			<string>{0.5,-7.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{1,14},{58,57}}</string>
-			<key>sourceSize</key>
-			<string>{59,70}</string>
-		</dict>
-		<key>hBuff_Effect_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,949},{57,67}}</string>
-			<key>offset</key>
-			<string>{-1,-2.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,4},{57,67}}</string>
-			<key>sourceSize</key>
-			<string>{59,70}</string>
-		</dict>
-		<key>hBuff_Effect_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{253,296},{52,65}}</string>
-			<key>offset</key>
-			<string>{-1.5,1.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{2,1},{52,65}}</string>
-			<key>sourceSize</key>
-			<string>{59,70}</string>
-		</dict>
 	</dict>
 	<key>metadata</key>
 	<dict>
@@ -1286,7 +545,7 @@
 		<key>realTextureFileName</key>
 		<string>Sakura.png</string>
 		<key>size</key>
-		<string>{503,2046}</string>
+		<string>{2047,2048}</string>
 		<key>textureFileName</key>
 		<string>Sakura.png</string>
 	</dict>

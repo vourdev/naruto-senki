@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ShindenSasukeInkBird</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">80</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">224</p>
+			<p type="behaviour">InkBird</p>
+		</data>
+		<frame>
+			<f>ShindenSasuke_DUAR_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>ShindenSasuke_DUAR_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>ShindenSasuke_DUAR_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">378</p>
+			<p type="attackRangeX">80</p>
+			<p type="attackRangeY">42</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ShindenSasuke_DUAR_01</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/ShindenSasuke/Duar.ogg</e>
+			<f>ShindenSasuke_DUAR_02</f>
+			<e type="setSound">Audio/ShindenSasuke/Amt.ogg</e>
+			<f>ShindenSasuke_DUAR_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ShindenSasuke_DUAR_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ShindenSasuke_DUAR_05</f>
+			<f>ShindenSasuke_DUAR_06</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ShindenSasuke_DUAR_07</f>
+			<f>ShindenSasuke_DUAR_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>ShindenSasuke_DUAR_09</f>
+			<f>ShindenSasuke_DUAR_10</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
