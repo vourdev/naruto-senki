@@ -4,19 +4,6 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>ShindenSasuke_Idle_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2005,1236},{41,82}}</string>
-			<key>offset</key>
-			<string>{-3.5,-23}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{39,44},{41,82}}</string>
-			<key>sourceSize</key>
-			<string>{126,124}</string>
-		</dict>
 		<key>ShindenSasuke_NAttack_012</key>
 		<dict>
 			<key>frame</key>

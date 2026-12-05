@@ -30,19 +30,6 @@
 			<key>sourceSize</key>
 			<string>{522,572}</string>
 		</dict>
-		<key>ShindenSasuke_Skill01_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1823,1846},{202,193}}</string>
-			<key>offset</key>
-			<string>{-21,-5.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-22,9},{202,193}}</string>
-			<key>sourceSize</key>
-			<string>{200,200}</string>
-		</dict>
 		<key>ShindenSasuke_Skill02_018</key>
 		<dict>
 			<key>frame</key>
@@ -329,18 +316,44 @@
 			<key>sourceSize</key>
 			<string>{930,740}</string>
 		</dict>
-		<key>ShindenSusanoo_Idle_02</key>
+		<key>ShindenSasuke_Skill04_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1823,1550},{224,294}}</string>
+			<string>{{1291,1348},{145,134}}</string>
 			<key>offset</key>
-			<string>{-57,-1}</string>
+			<string>{51.5,-305}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{5,5},{224,294}}</string>
+			<string>{{444,608},{145,134}}</string>
 			<key>sourceSize</key>
-			<string>{348,302}</string>
+			<string>{930,740}</string>
+		</dict>
+		<key>ShindenSusanoo_Attack_07</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1823,1808},{192,230}}</string>
+			<key>offset</key>
+			<string>{-61,9}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{3,3},{192,230}}</string>
+			<key>sourceSize</key>
+			<string>{320,254}</string>
+		</dict>
+		<key>ShindenSusanoo_Walk_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1823,1550},{190,256}}</string>
+			<key>offset</key>
+			<string>{-54,13}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{3,17},{190,256}}</string>
+			<key>sourceSize</key>
+			<string>{304,316}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -350,7 +363,7 @@
 		<key>realTextureFileName</key>
 		<string>ShindenSasuke_4.png</string>
 		<key>size</key>
-		<string>{2048,2041}</string>
+		<string>{2048,2040}</string>
 		<key>textureFileName</key>
 		<string>ShindenSasuke_4.png</string>
 	</dict>
