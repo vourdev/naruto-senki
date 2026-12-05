@@ -382,9 +382,15 @@
 			<e type="setSound">Audio/Kakashi/SkillEffect3_1.ogg</e>
 			<e type="setSkillEffect">pscreen</e>
 			<f>Kakashi_Skill03_16</f>
-			<e type="setSkillEffect">Kujiyose</e>
-			<e type="setSkillEffect">smk2</e>
+			<e type="setDelay">12</e>
 			<e type="setSound">Audio/Effect/susano1.ogg</e>
+			<f>KakashiSusanoo_Transform_01</f>
+			<f>KakashiSusanoo_Transform_02</f>
+			<f>KakashiSusanoo_Transform_03</f>
+			<f>KakashiSusanoo_Transform_04</f>
+			<f>KakashiSusanoo_Transform_05</f>
+			<f>KakashiSusanoo_Transform_06</f>
+			<e type="setDelay">10</e>
 			<e type="setBuff">18</e>
 			<f>KakashiSusanoo_Idle_01</f>
 			<e type="setDelay">10</e>
@@ -419,9 +425,9 @@
 		</data>
 		<frame>
 			<f>KakashiSusanoo_Idle_01</f>
-			<f>KakashiSusanoo_Idle_01</f>
 			<f>KakashiSusanoo_Idle_02</f>
-			<f>KakashiSusanoo_Idle_02</f>
+			<f>KakashiSusanoo_Idle_03</f>
+			<f>KakashiSusanoo_Idle_04</f>
 		</frame>
 	</action>
 	<action name="skill10">
@@ -462,11 +468,11 @@
 			<e type="setDelay">2</e>
 			<e type="setSound">Audio/Kakashi/SkillEffect5.ogg</e>
 			<f>KakashiSusanoo_Attack_07</f>
+			<e type="setDelay">2</e>
+			<f>KakashiSusanoo_Attack_08</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDSound">Audio/Effect/damage_l.ogg</e>
 			<e type="setDelay">3</e>
-			<f>KakashiSusanoo_Attack_08</f>
-			<e type="setDelay">2</e>
 			<f>KakashiSusanoo_Attack_09</f>
 			<e type="setDelay">2</e>
 			<f>KakashiSusanoo_Attack_10</f>
@@ -482,13 +488,17 @@
 			<p type="cd">128</p>
 		</data>
 		<frame>
-			<f>KakashiSusanoo_Idle_01</f>
+			<f>KakashiSusanoo_Walk_01</f>
 			<e type="setDelay">5</e>
-			<f>KakashiSusanoo_Idle_01</f>
+			<f>KakashiSusanoo_Walk_02</f>
 			<e type="setDelay">5</e>
-			<f>KakashiSusanoo_Idle_02</f>
+			<f>KakashiSusanoo_Walk_03</f>
 			<e type="setDelay">5</e>
-			<f>KakashiSusanoo_Idle_02</f>
+			<f>KakashiSusanoo_Walk_04</f>
+			<e type="setDelay">5</e>
+			<f>KakashiSusanoo_Walk_05</f>
+			<e type="setDelay">5</e>
+			<f>KakashiSusanoo_Walk_06</f>
 			<e type="setDelay">5</e>
 		</frame>
 	</action>
