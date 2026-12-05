@@ -168,6 +168,52 @@ def framed_face(kind: str, half: Image.Image, face: tuple[float, float, float, f
     return out
 
 
+@lru_cache(maxsize=1)
+def _diamond_glass_layers() -> tuple[Image.Image, Image.Image, "np.ndarray"]:
+    """(gloss, frame band, None alpha) measured from the official NSWOS SelectButton set.
+
+    Official diamonds draw a white glass dome over the upper portrait and keep the thin frame
+    bevel on top of the art. The dome is the 3rd-percentile brightness of all official
+    diamonds (dark-haired heroes reveal it), the bevel is where no official portrait reaches."""
+    none = Image.open(N1_UI / "SelectButton" / "None.png").convert("RGBA")
+    rgb = none.convert("RGB")
+    lum, cover = [], []
+    for p in sorted((N1_UI / "SelectButton").glob("*.png")):
+        if p.name == "None.png":
+            continue
+        im = Image.open(p).convert("RGB").resize(none.size)
+        lum.append(np.asarray(im, dtype=float).mean(-1) / 255)
+        cover.append(np.asarray(ImageChops.difference(im, rgb).convert("L")) > 18)
+    floor = np.percentile(np.stack(lum), 3, axis=0)
+    cnt = np.mean(np.stack(cover), axis=0)
+    _, mask = _interior("SelectButton")
+    inner = np.asarray(mask.filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(2)), dtype=float) / 255
+    yy = np.mgrid[0:none.height, 0:none.width][0]
+    g = np.clip(floor - 0.05, 0, 1) * inner * np.clip((92 - yy) / 30, 0, 1)
+    g = np.asarray(Image.fromarray((g * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), dtype=float) / 255
+    gloss = Image.fromarray((np.dstack([np.ones(g.shape + (3,)), g]) * 255).astype(np.uint8), "RGBA")
+    na = np.asarray(none)[..., 3]
+    band = ((cnt < 0.03) & (na > 0)).astype(np.uint8) * 255
+    band = np.asarray(Image.fromarray(band).filter(ImageFilter.GaussianBlur(0.7)), dtype=float) / 255
+    frame = np.asarray(none, dtype=float).copy()
+    frame[..., 3] *= band
+    return gloss, Image.fromarray(frame.astype(np.uint8), "RGBA"), na
+
+
+def diamond_glass(im: Image.Image) -> Image.Image:
+    """Finish a 176px custom diamond like the official ones: clip to the frame, glass dome, bevel on top."""
+    gloss, frame, na = _diamond_glass_layers()
+    im = im.convert("RGBA")
+    if im.size != frame.size:
+        im = im.resize(frame.size, Image.Resampling.LANCZOS)
+    a = np.asarray(im).copy()
+    a[..., 3] = np.minimum(a[..., 3], na)
+    out = Image.fromarray(a, "RGBA")
+    out.alpha_composite(gloss)
+    out.alpha_composite(frame)
+    return out
+
+
 USER_HEROES = WORKSPACE / "raw_assets" / "branding" / "heroes"
 USER_FACE_REFS = WORKSPACE / "raw_assets" / "branding" / "face_refs"
 

@@ -112,7 +112,7 @@ def main() -> int:
             continue
         p = out_dir / f"{h}.png"
         # Save at native 176x176 HD matching SelectButton resolution
-        im.resize((176, 176), Image.Resampling.LANCZOS).save(p, optimize=True)
+        H.diamond_glass(im.resize((176, 176), Image.Resampling.LANCZOS)).save(p, optimize=True)
         print(f"[DIAMOND] wrote {p}")
     return 0
 

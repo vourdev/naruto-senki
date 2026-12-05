@@ -624,7 +624,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                 dim = D.build_diamond(hero)
                 if dim is not None:
                     src = Path(tmp) / f"{hero}_sel.png"
-                    dim.save(src)
+                    H.diamond_glass(dim).save(src)
                 else:
                     print(f"[NSWOS_UI] {hero}: diamond source missing, keeping existing")
                     continue
@@ -637,7 +637,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                 if user_res is not None:
                     uhalf, uface = user_res
                     src = Path(tmp) / f"{hero}_sel.png"
-                    H.framed_face("SelectButton", uhalf, uface).save(src)
+                    H.diamond_glass(H.framed_face("SelectButton", uhalf, uface)).save(src)
                 else:
                     half = H.bs_frame(f"{hero}_half", ("Select",))
                     face = H.locate_face(hero, half) if half is not None else None
@@ -645,7 +645,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                         print(f"[NSWOS_UI] {hero}: no half/avatar, diamond skipped")
                         continue
                     src = Path(tmp) / f"{hero}_sel.png"
-                    H.framed_face("SelectButton", half, face).save(src)
+                    H.diamond_glass(H.framed_face("SelectButton", half, face)).save(src)
             raw_w = Image.open(src).width
             ratios[f"hero/sel/{hero}"] = store(f"hero/sel/{hero}", src, HERO_SEL_SCALE, DENSITY) * (raw_w / 176)
         # NSWOS full-body preview (HeroHalf), HUD heads & uniform 72x72 result small portraits for all battle units
