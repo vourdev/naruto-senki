@@ -431,7 +431,16 @@ def cmd_optimize_assets(args) -> int:
 def cmd_import(args) -> int:
     """Transactional character import (see import_lib.py / AGENTS.md §9)."""
     import import_lib
-    return import_lib.main(args)
+    rc = import_lib.main(args)
+    if rc == 0 and not getattr(args, "dry_run", False):
+        # Classes/Data/AiProfiles.h is generated from the unit XML; a newly imported kit must be
+        # visible to the COM AI without a separate manual step.
+        try:
+            import ai_profile
+            ai_profile.main([])
+        except Exception as exc:  # noqa: BLE001 - never fail a successful import on this
+            print(f"[NARSEN_WARN] ai_profile regeneration failed: {exc}")
+    return rc
 
 
 def main():
