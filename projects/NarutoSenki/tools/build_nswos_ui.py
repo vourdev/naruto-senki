@@ -852,11 +852,15 @@ def main() -> int:
     if missing:
         print("[NSWOS_UI] missing sources:\n  " + "\n  ".join(missing))
         return 1
-    # HUD head/slain art and legacy-sheet diamonds/halfs may be pre-built when legacy plists are absent; keep them if unregenerated.
+    # Preserve pre-built hero portraits and standalone NSWOS functional sprites across OUT_DIR rebuilds.
     preserved: dict[str, Path] = {}
-    for sub in ("hero/head", "hero/slain", "hero/sel", "hero/half", "result/small"):
+    for sub in ("hero/head", "hero/slain", "hero/sel", "hero/half", "result/small", "record", "select"):
         for png in sorted((OUT_DIR / sub).glob("*.png")):
+            if sub in ("record", "select") and png.stem not in ("Black_select", "None_select") and not png.stem.startswith("skill_blink"):
+                continue
             preserved[f"{sub}/{png.stem}"] = png
+    if (OUT_DIR / "hud" / "skull.png").exists():
+        preserved["hud/skull"] = OUT_DIR / "hud" / "skull.png"
     stash = Path(tempfile.mkdtemp(prefix="nswos_keep_"))
     for key, src in preserved.items():
         shutil.copy2(src, stash / f"{key.replace('/', '__')}.png")
@@ -883,7 +887,8 @@ def main() -> int:
         dst = OUT_DIR / f"{key}.png"
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(stash / f"{key.replace('/', '__')}.png", dst)
-        ratios[key] = 1.0
+        if key.startswith(("hero/", "result/small")):
+            ratios[key] = 1.0
         kept.append(key)
     shutil.rmtree(stash, ignore_errors=True)
     if kept:
