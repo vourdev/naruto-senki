@@ -1378,13 +1378,16 @@ void HudLayer::onBuffSlotTapped(const std::string &key)
 	_buffTooltipHeader->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 1.12f));
 
 	const std::string descStr = found->detail.empty() ? "Active buff effect." : found->detail;
-	_buffTooltipBody = CCLabelBMFont::create(descStr.c_str(), Fonts::Default, (kMaxW - 2 * kPad) / kBodyScale, kCCTextAlignmentLeft);
+	// measure unwrapped first: a label created with a wrap width may report that width
+	_buffTooltipBody = CCLabelBMFont::create(descStr.c_str(), Fonts::Default);
+	if (_buffTooltipBody->getContentSize().width * kBodyScale > kMaxW - 2 * kPad)
+		_buffTooltipBody = CCLabelBMFont::create(descStr.c_str(), Fonts::Default, (kMaxW - 2 * kPad) / kBodyScale, kCCTextAlignmentLeft);
 	_buffTooltipBody->setAnchorPoint(Vec2(0.0f, 1.0f));
 	_buffTooltipBody->setColor(nswos::kColorText);
 	_buffTooltipBody->setScale(kBodyScale);
 
 	const float headerW = _buffTooltipHeader->getContentSize().width * _buffTooltipHeader->getScale();
-	const float bodyW = _buffTooltipBody->getContentSize().width * kBodyScale;
+	const float bodyW = MIN(_buffTooltipBody->getContentSize().width * kBodyScale, kMaxW - 2 * kPad);
 	const float bodyH = _buffTooltipBody->getContentSize().height * kBodyScale;
 	const float cardW = clampf(MAX(headerW, bodyW) + 2 * kPad, kMinW, kMaxW);
 	const float cardH = MAX(46.0f, 22.0f + bodyH + 7.0f);
