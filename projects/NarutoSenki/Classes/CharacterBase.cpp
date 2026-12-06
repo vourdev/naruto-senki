@@ -4180,8 +4180,10 @@ void CharacterBase::setMonPer(float dt)
 	}
 	else if (getName() == HeroEnum::Sai)
 	{
-		monster = MonProvider::create("Mouse");
-		monster->setID("Mouse", Role::Mon, _group);
+		// the imported Sai kit ships its rats as SaiMouse (Sai_Mouse_* frames, behaviour Mouse);
+		// the stock "Mouse" frames are gone with the old sheet
+		monster = MonProvider::create("SaiMouse");
+		monster->setID("SaiMouse", Role::Mon, _group);
 		setSound("Audio/Sai/ink_mouse.ogg");
 	}
 	else
