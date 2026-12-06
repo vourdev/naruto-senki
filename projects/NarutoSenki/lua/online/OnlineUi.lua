@@ -102,7 +102,7 @@ function OnlineUi.chrome(layer, title, onBack, opts)
     line:setOpacity(175)
     layer:addChild(line, 4)
 
-    local t = OnlineUi.label(title, nswos.TYPE.heading * 1.12, nswos.COLORS.text, nswos.FONT_SERIF)
+    local t = OnlineUi.label(title, nswos.TYPE.heading * 1.12, nswos.COLORS.text)
     t:setPosition(display.cx, display.height - u(20))
     layer:addChild(t, 5)
 

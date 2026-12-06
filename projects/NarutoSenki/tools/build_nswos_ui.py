@@ -152,6 +152,9 @@ MANIFEST: dict[str, tuple[Path, float, float]] = {
     "buttons/icon": (WORKSPACE / "raw_assets" / "branding" / "btn_icon.png", 0.60, DENSITY),
     "buttons/form": (WORKSPACE / "raw_assets" / "branding" / "btn_form.png", 0.60, DENSITY),
     "online/input_bg": (WORKSPACE / "raw_assets" / "branding" / "online_input_bg.png", 1.0, 1.0),
+    # Wi-Fi lobby panels (ChatGPT, NSWOS gold-frame style; raw: branding/chatgpt_narsen_gen/online_lobby_panels_raw.png)
+    "online/panel_create": (WORKSPACE / "raw_assets" / "branding" / "online_panel_create.png", 0.25, DENSITY),
+    "online/panel_join": (WORKSPACE / "raw_assets" / "branding" / "online_panel_join.png", 0.25, DENSITY),
     "online/input_inset": (WORKSPACE / "raw_assets" / "branding" / "online_input_inset.png", 1.0, 1.0),
 }
 

@@ -807,6 +807,8 @@ NswosAssets = { K = 0.909091, ratio = {
     ['online/card_wifi'] = 1.000000,
     ['online/input_bg'] = 0.908333,
     ['online/input_inset'] = 0.937500,
+    ['online/panel_create'] = 0.908579,
+    ['online/panel_join'] = 0.908451,
     ['options/music_off'] = 1.000000,
     ['options/music_on'] = 1.000000,
     ['options/panel'] = 1.000000,

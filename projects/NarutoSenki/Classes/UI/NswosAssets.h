@@ -819,6 +819,8 @@ static constexpr Entry kEntries[] = {
 	{"online/card_wifi", 1.000000f},
 	{"online/input_bg", 0.908333f},
 	{"online/input_inset", 0.937500f},
+	{"online/panel_create", 0.908579f},
+	{"online/panel_join", 0.908451f},
 	{"options/music_off", 1.000000f},
 	{"options/music_on", 1.000000f},
 	{"options/panel", 1.000000f},
