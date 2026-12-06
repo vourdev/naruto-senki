@@ -55,7 +55,6 @@ FLAGS = [
     ("kSummon", "setClone / setSpawn / Summon"),
     ("kBuffWithDamage", "*Buff skill that still deals damage"),
     ("kAoE", "wide box (>= 128 px) or a wide spawned entity"),
-    ("kRanged", "reach >= 150 px"),
     ("kTransform", "setTransform anywhere in the skill"),
 ]
 FLAG_BIT = {name: 1 << i for i, (name, _) in enumerate(FLAGS)}
@@ -69,11 +68,13 @@ def _num(value) -> float:
 
 
 def load(kind: str, name: str):
-    path = UNITS / kind / name / f"{name}.xml"
-    try:
-        return ET.parse(path).getroot()
-    except (OSError, ET.ParseError):
-        return None
+    """Heroes live in Unit/Ninja/<Name>/<Name>.xml, Mon/Projectile are flat (Unit/Mon/<Name>.xml)."""
+    for path in (UNITS / kind / name / f"{name}.xml", UNITS / kind / f"{name}.xml"):
+        try:
+            return ET.parse(path).getroot()
+        except (OSError, ET.ParseError):
+            continue
+    return None
 
 
 def actions(root) -> dict[str, tuple[dict, list[tuple[str, str]]]]:
@@ -190,8 +191,6 @@ def skill_profile(data: dict, events: list[tuple[str, str]]) -> tuple[int, int]:
     if not support:
         flags |= FLAG_BIT["kUtility"]
     reach = int(round(min(480.0, max(0.0, reach))))
-    if reach >= 150:
-        flags |= FLAG_BIT["kRanged"]
     return reach, flags
 
 

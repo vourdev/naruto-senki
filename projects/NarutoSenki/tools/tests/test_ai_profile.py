@@ -26,6 +26,22 @@ class AiProfileTests(unittest.TestCase):
                 self.assertGreaterEqual(reach, 0, unit)
                 self.assertLessEqual(reach, 480, unit)
 
+    def test_every_roster_unit_has_a_profile(self):
+        """The AI now trusts the profile: a roster hero without a row would lose skills."""
+        import narsen_lint as L
+        rows = dict(ai_profile.profiles())
+        roster = {h for h in L.select_heroes_lua() if h != "None"} | set(L.transform_map().values())
+        self.assertEqual(sorted(roster - set(rows)), [])
+
+    def test_every_skill_has_a_decided_role(self):
+        """Every skill must be damage, utility or an explicit support cast (never undecided)."""
+        known = 0
+        for flag in ("kDamage", "kUtility", "kSummon", "kStance17", "kStance18", "kHeal", "kTransform"):
+            known |= ai_profile.FLAG_BIT[flag]
+        for unit, skills in ai_profile.profiles():
+            for i, (_, flags) in enumerate(skills):
+                self.assertTrue(flags & known, f"{unit} skill{i + 1}")
+
     def test_projectile_travel_is_part_of_the_reach(self):
         rows = dict(ai_profile.profiles())
         # Temari's ougi are thrown far past their swing box (>= 300 px travel).

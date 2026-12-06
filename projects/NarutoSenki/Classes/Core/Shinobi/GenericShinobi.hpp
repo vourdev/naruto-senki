@@ -68,14 +68,9 @@ protected:
 	/** Open a stance/beast form once, when an enemy is close and no stance is running. */
 	bool aiOpenStance(int skill, float maxDx = 200.0f)
 	{
-		if (_skillChangeBuffValue || !isFreeState() || !_mainTarget || !aiIsStanceSkill(skill))
+		if (_skillChangeBuffValue || !aiIsStanceSkill(skill))
 			return false;
-		Vec2 sp = getDistanceToTarget();
-		if (!aiCanCast(skill) || abs(sp.x) > maxDx || abs(sp.y) > 64)
-			return false;
-		changeSide(sp);
-		aiCastSkill(skill, "stance");
-		return true;
+		return aiCastIfReady(skill, "stance", maxDx);
 	}
 
 	/** Summon/transform kits use this to cast a specific skill before the generic rotation. */
@@ -125,6 +120,18 @@ protected:
 		return p && (p->flags & flag) != 0;
 	}
 
+	/**
+	 * A skill that can hit something. Units without a generated profile row (a brand new import
+	 * before regeneration, or a kit the generator skips) keep the old behaviour: everything that
+	 * is not a buff/summon is treated as an attack instead of being locked out.
+	 */
+	bool aiDealsDamage(int skill)
+	{
+		if (!aiEntry())
+			return !aiIsSupportSkill(skill);
+		return aiFlag(skill, AiProfiles::kDamage);
+	}
+
 	// ---- hooks (override per character when the kit needs it) ----
 
 	/** Range in which buffs / summons are worth casting. */
@@ -139,7 +146,7 @@ protected:
 		float goal = 0.0f;
 		for (int s = 1; s <= 5; ++s)
 		{
-			if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kRanged) || aiIsSupportSkill(s))
+			if (!aiCanCast(s) || !aiIsRangedSkill(s))
 				continue;
 			float reach = static_cast<float>(aiReach(s));
 			if (goal <= 0.0f || reach < goal)
@@ -186,7 +193,7 @@ protected:
 	}
 	bool aiIsRangedSkill(int skill)
 	{
-		return !aiIsSupportSkill(skill) && (aiFlag(skill, AiProfiles::kRanged) || aiReach(skill) >= kRangedReach);
+		return !aiIsSupportSkill(skill) && aiReach(skill) >= kRangedReach;
 	}
 	bool aiIsStanceSkill(int skill)
 	{
@@ -195,6 +202,12 @@ protected:
 	bool aiIsComboStarter(int skill)
 	{
 		return aiFlag(skill, AiProfiles::kPull) || aiFlag(skill, AiProfiles::kLaunch);
+	}
+	/** Things the AI casts for their effect rather than their damage (cast from mid range). */
+	bool aiIsSupportCast(int skill)
+	{
+		return aiIsSupportSkill(skill) || aiIsStanceSkill(skill) || aiFlag(skill, AiProfiles::kSummon) ||
+			   aiFlag(skill, AiProfiles::kHeal) || aiFlag(skill, AiProfiles::kTransform);
 	}
 
 	/** Whether skill N (1-5) can be cast right now (cooldown/chakra flags, ougi rules). */
@@ -229,7 +242,6 @@ protected:
 			return false;
 		return CCRANDOM_0_1() < (level == ai::Easy ? 0.45f : 0.2f);
 	}
-	float aiChaseSlack() const { return ai::getLevel() == ai::Easy ? 48.0f : kRangeSlack; }
 
 	/** Ougi is only worth it against a target that cannot dodge it and is safe to hit. */
 	bool aiOugiWindow(int skill)
@@ -248,7 +260,7 @@ protected:
 	{
 		for (int s = 3; s >= 1; --s)
 		{
-			if (!aiCanCast(s) || aiIsStanceSkill(s) || aiFlag(s, AiProfiles::kUtility))
+			if (!aiCanCast(s) || aiIsStanceSkill(s))
 				continue;
 			if (aiFlag(s, AiProfiles::kHeal) || (ougiIncoming && aiFlag(s, AiProfiles::kInvuln)))
 				return s;
@@ -262,16 +274,13 @@ protected:
 		const float dx = abs(sp.x);
 		for (int s = 5; s >= 1; --s)
 		{
-			if (!aiIsSupportSkill(s) && !aiIsStanceSkill(s) && !aiFlag(s, AiProfiles::kSummon) &&
-				!aiFlag(s, AiProfiles::kHeal) && !aiFlag(s, AiProfiles::kTransform))
+			if (!aiIsSupportCast(s))
 				continue;
 			if (!aiCanCast(s))
 				continue;
 			if (aiIsStanceSkill(s) && _skillChangeBuffValue)
 				continue;
 			if (s >= 4 && !aiOugiWindow(s))
-				continue;
-			if (s <= 2 && aiSkipForReaction())
 				continue;
 			// Transform only into a fight it can win: engaged, healthy, not retreating.
 			if (aiFlag(s, AiProfiles::kTransform) && (getHpPercent() < 0.5f || dx > 240.0f))
@@ -296,7 +305,7 @@ protected:
 		const float dx = abs(sp.x);
 		for (int s = 5; s >= 1; --s)
 		{
-			if (!aiCanCast(s) || !aiIsRangedSkill(s) || aiIsStanceSkill(s) || aiFlag(s, AiProfiles::kUtility))
+			if (!aiCanCast(s) || !aiIsRangedSkill(s) || aiIsStanceSkill(s) || !aiDealsDamage(s))
 				continue;
 			if (aiSkipForReaction())
 				continue;
@@ -323,7 +332,7 @@ protected:
 			return false;
 		for (int s = 5; s >= 1; --s)
 		{
-			if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kGapCloser) || aiFlag(s, AiProfiles::kUtility))
+			if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kGapCloser))
 				continue;
 			if (aiSkipForReaction())
 				continue;
@@ -340,7 +349,7 @@ protected:
 		const float dx = abs(sp.x);
 		for (int s = 5; s >= 4; --s)
 		{
-			if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kDamage) || aiFlag(s, AiProfiles::kUtility) || !aiOugiWindow(s))
+			if (!aiCanCast(s) || !aiDealsDamage(s) || !aiOugiWindow(s))
 				continue;
 			// never spend ougi 2 on a target that is about to die anyway
 			if (s == 5 && _mainTarget->getHpPercent() <= 0.25f)
@@ -370,7 +379,7 @@ protected:
 			for (int s = 3; s >= 1; --s)
 			{
 				if (!aiCanCast(s) || aiIsSupportSkill(s) || aiIsStanceSkill(s) || aiIsRangedSkill(s) ||
-					aiFlag(s, AiProfiles::kUtility) || !aiFlag(s, AiProfiles::kDamage))
+					!aiDealsDamage(s))
 					continue;
 				if (pass == 0 && !aiIsComboStarter(s))
 					continue;
@@ -452,9 +461,9 @@ protected:
 			return true;
 
 		float approach = aiApproachRange();
-		if (dx > approach + aiChaseSlack() || abs(sp.y) > 32)
+		if (dx > approach + kRangeSlack || abs(sp.y) > 32)
 		{
-			if (dx >= aiSightRange() && !aiFlag(1, AiProfiles::kRanged))
+			if (dx >= aiSightRange() && aiReach(1) < kRangedReach)
 				return false;
 			walk(sp.getNormalized());
 			return true;
@@ -491,8 +500,7 @@ protected:
 				{
 					for (int s = 3; s >= 1; --s)
 					{
-						if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kAoE) || aiIsSupportSkill(s) ||
-							aiIsStanceSkill(s) || aiFlag(s, AiProfiles::kUtility) || !aiFlag(s, AiProfiles::kDamage))
+						if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kAoE) || aiIsSupportCast(s) || !aiDealsDamage(s))
 							continue;
 						if (abs(sp.x) <= static_cast<float>(aiReach(s)))
 						{

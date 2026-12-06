@@ -87,7 +87,7 @@ protected:
 	{
 		if (!_skillChangeBuffValue && aiCastIfReady(3, "summon", 280.0f))
 			return true;
-		if (!_skillChangeBuffValue && getHpPercent() > 0.4f && aiOpenStance(5, 300.0f))
+		if (getHpPercent() > 0.4f && aiOpenStance(5, 300.0f))
 			return true;
 		return GenericShinobi::aiEngageHero();
 	}
