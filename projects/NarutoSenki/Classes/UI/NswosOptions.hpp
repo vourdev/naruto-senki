@@ -1,5 +1,6 @@
 #pragma once
 #include "Defines.h"
+#include "Data/AiDifficulty.hpp"
 #include "UI/NswosTheme.hpp"
 #include "UI/VoiceSetting.hpp"
 #include <functional>
@@ -205,6 +206,10 @@ private:
 							ud->flush();
 							applyFpsSetting();
 						}});
+		rows.push_back({"COM Skill",
+						[]() { return ai::getLevel() == ai::Hard; },
+						[]() { return ai::levelName(ai::getLevel()); },
+						[]() { ai::setLevel((ai::getLevel() + 1) % 3); }});
 		if (_cfg.showComAi)
 		{
 			rows.push_back({"COM AI",
@@ -216,7 +221,7 @@ private:
 							}});
 		}
 
-		const float pitch = _cfg.showComAi ? 25.0f : 27.0f;
+		const float pitch = 25.0f;
 		const float panelW = 336.0f;
 		const float panelH = _cfg.showComAi ? 272.0f : 254.0f;
 		auto panel = nswos::panelSized(panelW, panelH);
