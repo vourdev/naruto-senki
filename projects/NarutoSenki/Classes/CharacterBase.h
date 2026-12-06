@@ -778,6 +778,38 @@ protected:
 	// Cover friendly spawn points and Center Tower fountain (Konoha <= 368, Akatsuki >= mapW - 400).
 	bool isInBaseHealZone() { return isInBaseXRange(11.5f, 12.5f); }
 	bool isInBaseHealCore() { return isInBaseXRange(9.5f, 9.5f); }
+	// COM: whether to back away from a stronger group of enemy heroes (enemyCombatPoint, filled by
+	// findEnemy2By). It used to fire whenever the enemy side was 3000 points ahead, which in practice
+	// is "always" against a levelled player: the COM walked away for the whole fight, froze once it
+	// reached the map edge and only fought again right after respawning. Now it only gives ground
+	// when that is sensible; otherwise it stands and fights.
+	bool aiShouldBackOff()
+	{
+		if (_isHealing || _isControlled || isTrainingMode())
+			return false;
+		if (enemyCombatPoint <= friendCombatPoint + 3000)
+			return false;
+		const float hp = getHpPercent();
+		if (hp >= 0.5f)
+			return false; // healthy: trade blows
+		if (_mainTarget && _mainTarget->isNotFlog() && _mainTarget->getHpPercent() <= hp + 0.1f)
+			return false; // the target is as hurt as we are: go for the kill
+		if (isCorneredForRetreat())
+			return false; // nowhere left to go
+		return true;
+	}
+	// Retreat goes towards the own base; within 4 tiles of the own map edge there is no room left.
+	bool isCorneredForRetreat()
+	{
+		auto layer = getGameLayer();
+		if (!layer || !layer->currentMap)
+			return false;
+		const float tileW = layer->currentMap->getTileSize().width;
+		const float mapW = layer->currentMap->getMapSize().width * tileW;
+		if (isKonohaGroup())
+			return getPositionX() <= tileW * 4;
+		return getPositionX() >= mapW - tileW * 4;
+	}
 	bool needBackToTowerToRestoreHP(bool isNeedBack = true)
 	{
 		if (isTrainingMode())
@@ -885,8 +917,7 @@ protected:
 
 		// low HP against a clearly stronger group: fall back instead of standing still in the
 		// "outmatched" branch of aiEngageHero (allies idled there until they were hit)
-		const bool outmatched = getHpPercent() < 0.5f && !_isControlled &&
-								enemyCombatPoint > friendCombatPoint + 3000;
+		const bool outmatched = aiShouldBackOff();
 		if (checkRetri() || outmatched)
 		{
 			if (isInBaseHealZone())

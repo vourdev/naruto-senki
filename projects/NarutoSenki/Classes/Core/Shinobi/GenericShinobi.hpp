@@ -138,8 +138,20 @@ protected:
 	virtual float aiSupportRange() { return 220.0f; }
 	/** Melee distance the hero walks to before using melee skills. */
 	virtual float aiMeleeRange() { return 96.0f; }
-	/** Distance at which the hero starts engaging an enemy hero. */
-	virtual float aiSightRange() { return 128.0f; }
+	/** Distance at which the hero starts engaging an enemy hero instead of farming the lane.
+	 *  Was a flat 128 px: a COM let an enemy hero stand just outside it and kept farming or idling
+	 *  (Training has no lane at all, so it simply waited). Training chases anywhere in sight. */
+	virtual float aiSightRange()
+	{
+		if (isTrainingMode())
+			return static_cast<float>(kAttackRange);
+		switch (ai::getLevel())
+		{
+		case ai::Easy: return 128.0f;
+		case ai::Normal: return 192.0f;
+		default: return 256.0f;
+		}
+	}
 	/** Distance the hero tries to hold before casting. */
 	virtual float aiApproachRange()
 	{
@@ -417,7 +429,7 @@ protected:
 
 		const float dx = abs(sp.x);
 
-		if (enemyCombatPoint > friendCombatPoint && abs(enemyCombatPoint - friendCombatPoint) > 3000 && !_isHealing && !_isControlled)
+		if (aiShouldBackOff() && !_isHealing && !_isControlled)
 		{
 			if (aiTryRanged(sp))
 				return true;
