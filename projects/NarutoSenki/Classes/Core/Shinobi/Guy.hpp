@@ -192,7 +192,7 @@ public:
 			if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
 			{
 				auto hud = getGameLayer()->getHudLayer();
-				hud->setGearAvatar("MG_avatar.png");
+				hud->setGearAvatar("MG");
 				hud->setSkillIcon(1, "MG_skill1_1.png");
 				hud->setSkillIcon(2, "MG_skill2_1.png");
 				hud->setSkillIcon(3, "MG_skill3_1.png");
@@ -407,7 +407,7 @@ private:
 		if (isPlayer() && getGameLayer() && getGameLayer()->getHudLayer())
 		{
 			auto hud = getGameLayer()->getHudLayer();
-			hud->setGearAvatar("Guy_avatar.png");
+			hud->setGearAvatar("Guy");
 			hud->setSkillIcon(1, "Guy_skill1.png");
 			hud->setSkillIcon(2, "Guy_skill2.png");
 			hud->setSkillIcon(3, "Guy_skill3.png");

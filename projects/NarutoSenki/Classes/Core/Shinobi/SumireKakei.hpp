@@ -1,12 +1,91 @@
 #pragma once
 #include "GenericShinobi.hpp"
+#include "Kuchiyose/SumireKakeiNue.hpp"
 
 /**
  * Sumire Kakei — imported from the "Sumire Kakei" pack (Tsunade slot) via `narsen import`.
- * Own class for player and COM; AI follows the data-driven GenericShinobi profile.
- * skill03 summons a Nue clone (setClone); skill05 ends with cBuff 18 (BeastNue stance,
- * skill10-12: idle/walk/nAttack arrays) plus the Gozu Tenou effect Mon.
+ * skill03 summons the Nue (setClone, Kuchiyose SumireKakeiNue, half Sumire's max HP, one alive).
+ * skill05 ends with cBuff 18 (duration = its attackRangeY): Sumire turns into the beast Nue, the
+ * skill10/11/12 actions becoming Idle -> skillSPC1, Walk -> skillSPC2, nAttack -> skillSPC3.
  */
 class SumireKakei : public GenericShinobi
 {
+public:
+	void setID(const string &name, Role role, Group group) override
+	{
+		unschedule(schedule_selector(CharacterBase::resumeAction));
+		GenericShinobi::setID(name, role, group);
+	}
+
+	void dead() override
+	{
+		unschedule(schedule_selector(CharacterBase::resumeAction));
+		GenericShinobi::dead();
+	}
+
+	void attack(ABType type) override
+	{
+		if (type == NAttack && _skillChangeBuffValue == 18 && !_spcAttackType3.empty())
+		{
+			if (_state != State::IDLE && _state != State::WALK)
+				return;
+			if (isPlayer() && !getGameLayer()->getSkillFinish() && !_isOnlySkillLocked)
+				return;
+			_attackValue = getSpcAttackValue3() ? getSpcAttackValue3() : getNAttackValue();
+			_attackType = _spcAttackType3;
+			_attackRangeX = _spcAttackRangeX3;
+			_attackRangeY = _spcAttackRangeY3;
+			nAttack();
+			return;
+		}
+		GenericShinobi::attack(type);
+	}
+
+	void changeAction() override
+	{
+		if (_skillChangeBuffValue != 18)
+			return;
+		if (skillSPC1Array)
+			setIdleAction(createAnimation(skillSPC1Array, 5, true, false));
+		if (skillSPC2Array)
+			setWalkAction(createAnimation(skillSPC2Array, 10, true, false));
+		if (skillSPC3Array)
+			setNAttackAction(createAnimation(skillSPC3Array, 10, false, true));
+	}
+
+	void setActionResume() override
+	{
+		unschedule(schedule_selector(CharacterBase::resumeAction));
+		restoreBaseActions();
+	}
+
+	void resumeAction(float dt) override
+	{
+		restoreBaseActions();
+		CharacterBase::resumeAction(dt);
+	}
+
+	Hero *createClone(int cloneTime) override
+	{
+		replaceSummon(SummonEnum::SumireKakeiNue);
+		auto clone = createCloneHero<SumireKakeiNue>(SummonEnum::SumireKakeiNue);
+		_monsterArray.push_back(clone);
+		return clone;
+	}
+
+	void initSummon(Hero *summon) override
+	{
+		const uint32_t hp = getMaxHP() / 2;
+		summon->setMaxHPValue(hp, false);
+		summon->setHPValue(hp, false);
+	}
+
+private:
+	void restoreBaseActions()
+	{
+		_skillChangeBuffValue = 0;
+		setIdleAction(createAnimation(idleArray, 5, true, false));
+		setWalkAction(createAnimation(walkArray, 10, true, false));
+		setNAttackAction(createAnimation(nattackArray, 10, false, true));
+	}
 };

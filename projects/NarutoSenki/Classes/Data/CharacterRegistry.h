@@ -267,6 +267,7 @@ public:
 			{"SumireKakei", true},
 			{"Fukasaku", true},
 			{"Akatsuchi", true},
+			{"HimawariTBV", true},
 			{"KabutoSageMode", false},
 			// Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
 			{"NarutoKuramaLink", true},

@@ -194,6 +194,7 @@ HeroDisplayConfig.Entries = {
     Tsubaki        = { kanji = '铁椿',       name = 'KUROGANE TSUBAKI' },
     Urashiki       = { kanji = '大筒木浦式', name = 'OTSUTSUKI URASHIKI' },
     BorutoTBV      = { kanji = '漩涡博人',   name = 'UZUMAKI BORUTO' },
+    HimawariTBV    = { kanji = '漩涡向日葵', name = 'UZUMAKI HIMAWARI' },
     Code           = { kanji = '考德',       name = 'CODE' },
     Dummy          = { kanji = '木桩傀儡',   name = 'DUMMY' },
 }

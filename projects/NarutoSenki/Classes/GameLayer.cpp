@@ -1381,13 +1381,14 @@ void GameLayer::resumeFromPause()
 		return;
 	}
 
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM"))
-	{
-		SimpleAudioEngine::sharedEngine()->resumeBackgroundMusic();
-	}
+	nswos::options::applyMatchBgm(nswos::options::isBgmEnabled());
 	if (nswos::options::isVoiceEnabled())
 	{
 		SimpleAudioEngine::sharedEngine()->resumeAllEffects();
+	}
+	else
+	{
+		SimpleAudioEngine::sharedEngine()->stopAllEffects();
 	}
 
 	Director::sharedDirector()->popScene();
@@ -1558,8 +1559,7 @@ void GameLayer::cleanupMatchResources(bool endAudioEngine)
 	_KonohaFlogArray.clear();
 	_AkatsukiFlogArray.clear();
 
-	removeSprites("UI.plist");
-	removeSprites("Map.plist");
+	removeSprites("UI/HUD.plist");
 
 	if (endAudioEngine)
 	{

@@ -26,4 +26,7 @@ namespace SummonEnum
 	mk_const(PainKadal);
 	mk_const(PainDevaPath);
 	mk_const(PainChikusudoNaraka);
+
+	// SumireKakei
+	mk_const(SumireKakeiNue);
 } // namespace SummonEnum

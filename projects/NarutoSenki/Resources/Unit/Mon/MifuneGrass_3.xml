@@ -7,7 +7,7 @@
             <p type="attackRangeX">56</p>
             <p type="attackRangeY">65</p>
             <p type="cd">224</p>
-        </data>
+        <p type="behaviour">ScreenOverlay</p></data>
         <frame>
             <f>mifxmain5fynl_001</f>
         </frame>
@@ -36,7 +36,7 @@
         <data>
             <p type="attackType">aAttack</p>
             <p type="attackValue">1000</p>
-            <p type="attackRangeX">-260</p>
+            <p type="attackRangeX">260</p>
             <p type="attackRangeY">132</p>
             <p type="cd">0</p>
         </data>

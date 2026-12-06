@@ -108,6 +108,7 @@ HEROES = {
     "Tenten": "one_form",
     "Fukasaku": "one_form",
     "Akatsuchi": "one_form",
+    "HimawariTBV": "one_form",
     # three forms: weak early, strong late (first two forms are stock)
     "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm
 }
@@ -144,6 +145,8 @@ SLOT_CLONE_SUMMONS = {"PainChikusudo": {
     "skill02": "Kuchiyose/PainBadak/PainBadak.xml",
     "skill04": "Kuchiyose/PainKadal/PainKadal.xml",
     "skill05": "Kuchiyose/PainKepiting/PainKepiting.xml",
+}, "SumireKakei": {
+    "skill03": "Kuchiyose/SumireKakeiNue/SumireKakeiNue.xml",
 }}
 # `setSpawn <Unit>,<s>` (CharacterBase::setSpawnHero) copies the master's nAttack value like setClone:
 # the unit's nAttack hits x master nAttack value x swings during <s> (0 = until killed: the skill's cd).
@@ -157,7 +160,7 @@ BEAST_MODE = {"OugaYatsume": {"skill": "skill03", "nattack": "skill09",
 # Buff-transform forms (e.g. ShindenSasuke skill05 cBuff 18): damage = skill11 hits x swings during attackRangeY s.
 # Heroes with a 4-button HUD (skill05 unused/hidden; skill03 carries their main special).
 FOUR_SKILL_HEROES = frozenset(["NagatoKid"])
-BUFF_TRANSFORM_ATTACK = {"Hamura": "skill12", "Kakashi": "skill11",
+BUFF_TRANSFORM_ATTACK = {"Hamura": "skill12",
                          "NarutoKuramaLink": "skill12", "Deepa": "skill12"}
 SWING_INTERVAL = 1.5
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form

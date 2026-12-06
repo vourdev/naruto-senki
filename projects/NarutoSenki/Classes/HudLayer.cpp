@@ -107,8 +107,6 @@ HudLayer::HudLayer()
 	_vsLabel = nullptr;
 	gameClock = nullptr;
 	pauseNenu = nullptr;
-	texUI = nullptr;
-	uiBatch = nullptr;
 	miniLayer = nullptr;
 	_joyStick = nullptr;
 
@@ -160,7 +158,7 @@ bool HudLayer::init()
 {
 	RETURN_FALSE_IF(!Layer::init());
 
-	addSprites("UI.plist");
+	addSprites("UI/HUD.plist");
 	registerCustomHeroUISprites();
 	static const char *kKillBannerFiles[] = {
 		"defeat_bg.png", "destroy_bg.png", "defeat.png", "defeat2.png",
@@ -176,10 +174,6 @@ bool HudLayer::init()
 	addSprites("UI/Ultimate/SkillAura.plist");
 	addSingleSprite("UI/Ultimate/cut_mask.png", "ult_cut_mask.png");
 	addSingleSprite("UI/Ultimate/lockEX.png", "ult_lockEX.png");
-	if (!getSpriteFrame("Itachi_CutIn.png") && FileUtils::sharedFileUtils()->isFileExist("Ougis2.plist"))
-	{
-		addSprites("Ougis2.plist");
-	}
 	nswos::overrideFrames();
 
 	// HUD buttons: prefer full-res HD assets when present, falling back to legacy 1x frames
@@ -200,11 +194,6 @@ bool HudLayer::init()
 			SpriteFrame::createWithTexture(tex, CCRect(0, 0, size.width, size.height)), name.c_str());
 	}
 
-	texUI = TextureCache::sharedTextureCache()->addImage("UI.png");
-	// TODO: Remove batch node when upgrading to cocos2d-x V4
-	uiBatch = SpriteBatchNode::createWithTexture(texUI);
-	addChild(uiBatch);
-
 	return true;
 }
 
@@ -220,36 +209,17 @@ void HudLayer::JoyStickUpdate(Vec2 direction)
 
 void HudLayer::initGearButton(const string &charName)
 {
-	// Hero head (aligned with the status panel) when the hero has one, else the old avatar
 	if (FileUtils::sharedFileUtils()->isFileExist(nswos::path("hero/head/" + charName)))
 	{
 		applyGearImage(Sprite::create(nswos::path("hero/head/" + charName).c_str()), true);
 		return;
 	}
-
-	SpriteFrame *frame = nullptr;
-	const char *suffixes[] = {
-		"_avatar.png", "_avator.png", "_avatar", "_avator",
-		"_select_s.png", "_small.png", "_select.png"
-	};
-	for (auto suffix : suffixes)
+	if (FileUtils::sharedFileUtils()->isFileExist(nswos::path("hero/head/Naruto")))
 	{
-		frame = getSpriteFrame(charName + suffix);
-		if (frame) break;
-	}
-
-	if (!frame)
-	{
-		CCLOGERROR("Not found %s avatar/avator sprite, using fallback", charName.c_str());
-		frame = getSpriteFrame("Naruto_avatar.png");
-	}
-
-	if (!frame)
-	{
-		CCLOGERROR("No avatar sprite frame available");
+		applyGearImage(Sprite::create(nswos::path("hero/head/Naruto").c_str()), true);
 		return;
 	}
-	applyGearImage(Sprite::createWithSpriteFrame(frame), false);
+	CCLOGERROR("No NSWOS hero/head art available for %s", charName.c_str());
 }
 
 void HudLayer::applyGearImage(Sprite *image, bool isHead)
@@ -281,16 +251,11 @@ void HudLayer::setGearAvatar(const string &frameName)
 {
 	if (!gearMenuSprite)
 		return;
-	// "<Hero>_avatar.png" -> head art of <Hero> when there is one
 	auto hero = frameName.substr(0, frameName.find("_av"));
 	if (FileUtils::sharedFileUtils()->isFileExist(nswos::path("hero/head/" + hero)))
 	{
 		applyGearImage(Sprite::create(nswos::path("hero/head/" + hero).c_str()), true);
-		return;
 	}
-	auto frame = getSpriteFrame(frameName);
-	if (frame)
-		applyGearImage(Sprite::createWithSpriteFrame(frame), false);
 }
 
 void HudLayer::setSkillIcon(int index, const string &frameName)
@@ -1234,7 +1199,17 @@ void HudLayer::refreshBuffIndicators()
 			}
 		}
 		if (!iconFrame)
-			iconFrame = getSpriteFrame(player->getName() + "_avatar.png");
+		{
+			const string fallbackSlain = nswos::path("hero/slain/Naruto");
+			if (FileUtils::sharedFileUtils()->isFileExist(fallbackSlain))
+			{
+				if (auto tex = TextureCache::sharedTextureCache()->addImage(fallbackSlain.c_str()))
+				{
+					const CCSize sz = tex->getContentSize();
+					iconFrame = SpriteFrame::createWithTexture(tex, CCRect(0, 0, sz.width, sz.height));
+				}
+			}
+		}
 
 		auto stencil = Sprite::createWithSpriteFrameName("skill_freeze.png");
 		const CCSize stencilSize = stencil->getContentSize();

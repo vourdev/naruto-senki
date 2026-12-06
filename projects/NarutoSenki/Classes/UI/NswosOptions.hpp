@@ -60,6 +60,21 @@ inline void applyFpsSetting()
 	Director::sharedDirector()->setAnimationInterval(1.0 / static_cast<double>(getFpsCap()));
 }
 
+inline void applyMatchBgm(bool enabled)
+{
+	auto *engine = SimpleAudioEngine::sharedEngine();
+	if (enabled)
+	{
+		engine->resumeBackgroundMusic();
+		if (!engine->isBackgroundMusicPlaying())
+			engine->playBackgroundMusic(BATTLE_MUSIC, true);
+	}
+	else
+	{
+		engine->stopBackgroundMusic();
+	}
+}
+
 inline void applyStartupSettings()
 {
 	ensureDefaults();
@@ -140,14 +155,21 @@ private:
 								else
 									SimpleAudioEngine::sharedEngine()->stopBackgroundMusic();
 							}
+							else
+							{
+								applyMatchBgm(next);
+							}
 						}});
 		rows.push_back({"Voice",
 						[]() { return isVoiceEnabled(); },
 						[]() { return isVoiceEnabled() ? "ON" : "OFF"; },
 						[]() {
 							auto ud = UserDefault::sharedUserDefault();
-							ud->setBoolForKey(kVoiceKey, !isVoiceEnabled());
+							const bool next = !isVoiceEnabled();
+							ud->setBoolForKey(kVoiceKey, next);
 							ud->flush();
+							if (!next)
+								SimpleAudioEngine::sharedEngine()->stopAllEffects();
 						}});
 		rows.push_back({"Anti-Aliasing",
 						[]() { return isAntiAliasEnabled(); },

@@ -21,7 +21,7 @@ function OnlineSelectLayer:ctor()
     self.pageLayers = {}
     self.pageButtons = {}
 
-    tools.addSprites('UI.plist', 'Ougis.plist', 'Map.plist')
+    tools.addSprites('UI/HUD.plist')
     tools.registerCustomHeroUISprites()
 
     OnlineUi.chrome(self, 'ONLINE SELECT', function()
@@ -240,11 +240,10 @@ function OnlineSelectLayer:previewHero(hero)
         sp = nswos.sprite(key, 0.34)
         sp:setAnchorPoint(0.5, 0)
         sp:setPosition(self._leftX, -u(18))
-    elseif display.newSpriteFrame(hero .. '_half.png') then
-        sp = display.newSprite('#' .. hero .. '_half.png')
+    elseif NswosAssets.ratio['hero/half/Naruto'] then
+        sp = nswos.sprite('hero/half/Naruto', 0.34)
         sp:setAnchorPoint(0.5, 0)
-        sp:setScale(math.min(1.2, 230 / math.max(1, sp:getContentSize().height)))
-        sp:setPosition(self._leftX, 0)
+        sp:setPosition(self._leftX, -u(18))
     end
     if sp then self._previewHolder:addChild(sp) end
 

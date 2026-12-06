@@ -186,6 +186,7 @@ public:
 			{"Tsubaki", "KUROGANE TSUBAKI"},
 			{"Urashiki", "OTSUTSUKI URASHIKI"},
 			{"BorutoTBV", "UZUMAKI BORUTO"},
+			{"HimawariTBV", "UZUMAKI HIMAWARI"},
 			{"Code", "CODE"},
 			{"Cee", "CEE"},
 			{"Mizuki", "MIZUKI"},

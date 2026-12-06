@@ -47,7 +47,7 @@ def official_ring() -> Image.Image:
                 px[x, y] = px[x, y][:3] + (int(px[x, y][3] * k),)
         return icon
 
-    f = L.read_sheet(RES / "UI.plist")["Jiraiya_skill3"]
+    f = L.read_sheet(RES / "UI" / "HUD.plist")["Jiraiya_skill3"]
     small = Image.new("RGBA", (f.src_w, f.src_h))
     small.alpha_composite(f.img, (int(f.place_x), int(f.place_y)))
     icon = small.resize((S, S), Image.Resampling.LANCZOS)

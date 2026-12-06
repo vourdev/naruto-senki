@@ -19,48 +19,6 @@ HasSlainTemplate *HasSlainTemplate::create(const EventData &data)
 	return nullptr;
 }
 
-SpriteFrame *HasSlainTemplate::resolvePortraitFrame(const std::string &unitId, const std::string &fallbackUnit, bool &isAvatar)
-{
-	isAvatar = false;
-	auto tryUnitFrames = [&](const std::string &id) -> SpriteFrame * {
-		if (id.empty())
-			return nullptr;
-		// Check exact unitId across both avatar and rp BEFORE falling back to canonical base,
-		// so distinct forms (e.g. MinatoEdoKcm, ETMadara, RikudoNaruto) keep their own appearance.
-		if (auto frame = getSpriteFrame(id + "_avatar.png"))
-		{
-			isAvatar = true;
-			return frame;
-		}
-		if (auto frame = getSpriteFrame(id + "_rp.png"))
-			return frame;
-		std::string base = CharacterDisplayMeta::resolveCanonicalBase(id);
-		if (!base.empty() && base != id)
-		{
-			if (auto frame = getSpriteFrame(base + "_avatar.png"))
-			{
-				isAvatar = true;
-				return frame;
-			}
-			if (auto frame = getSpriteFrame(base + "_rp.png"))
-				return frame;
-		}
-		return nullptr;
-	};
-
-	if (auto frame = tryUnitFrames(unitId))
-		return frame;
-	if (auto frame = tryUnitFrames(fallbackUnit))
-		return frame;
-
-	if (auto frame = getSpriteFrame("Naruto_avatar.png"))
-	{
-		isAvatar = true;
-		return frame;
-	}
-	return getSpriteFrame("Naruto_rp.png");
-}
-
 static Sprite *resolveCenteredSlainSprite(const std::string &unitId, const std::string &fallbackUnit)
 {
 	auto tryPath = [](const std::string &id) -> Sprite * {
@@ -84,14 +42,12 @@ static Sprite *resolveCenteredSlainSprite(const std::string &unitId, const std::
 				return sp;
 		}
 	}
-	return nullptr;
+	return tryPath("Naruto");
 }
 
 Node *HasSlainTemplate::createCircularPortrait(const std::string &unitId, const std::string &fallbackUnit, float targetSize)
 {
 	Sprite *slainSprite = resolveCenteredSlainSprite(unitId, fallbackUnit);
-	bool isAvatar = false;
-	SpriteFrame *portraitFrame = slainSprite ? nullptr : resolvePortraitFrame(unitId, fallbackUnit, isAvatar);
 	SpriteFrame *ringFrame = getSpriteFrame("killbanner_rp_ring.png");
 	SpriteFrame *maskFrame = getSpriteFrame("killbanner_rp_mask.png");
 
@@ -101,15 +57,14 @@ Node *HasSlainTemplate::createCircularPortrait(const std::string &unitId, const 
 
 	if (!ringFrame || !maskFrame)
 	{
-		Sprite *fallbackSprite = slainSprite ? slainSprite : (portraitFrame ? Sprite::createWithSpriteFrame(portraitFrame) : nullptr);
-		if (fallbackSprite)
+		if (slainSprite)
 		{
-			const CCSize sz = fallbackSprite->getContentSize();
+			const CCSize sz = slainSprite->getContentSize();
 			const float maxDim = std::max(sz.width, sz.height);
 			if (maxDim > 0.0f)
-				fallbackSprite->setScale(targetSize / maxDim);
-			fallbackSprite->setPosition(Vec2(targetSize * 0.5f, targetSize * 0.5f));
-			container->addChild(fallbackSprite, 1);
+				slainSprite->setScale(targetSize / maxDim);
+			slainSprite->setPosition(Vec2(targetSize * 0.5f, targetSize * 0.5f));
+			container->addChild(slainSprite, 1);
 		}
 		return container;
 	}
@@ -123,7 +78,7 @@ Node *HasSlainTemplate::createCircularPortrait(const std::string &unitId, const 
 	inner->setPosition(Vec2(targetSize * 0.5f, targetSize * 0.5f));
 	inner->setScale(innerScale);
 
-	// Solid charcoal circle matches the _rp.png interior so no portrait corner can look transparent
+	// Solid charcoal circle matches the portrait disc interior so no corner can look transparent
 	auto darkBacking = Sprite::createWithSpriteFrame(maskFrame);
 	darkBacking->setColor(ccc3(49, 50, 50));
 	darkBacking->setPosition(Vec2(kRingCanvas * 0.5f, kRingCanvas * 0.5f));
@@ -144,26 +99,6 @@ Node *HasSlainTemplate::createCircularPortrait(const std::string &unitId, const 
 			slainSprite->setScale(132.0f / coverDim);
 		slainSprite->setPosition(Vec2(kRingCanvas * 0.5f, kRingCanvas * 0.5f));
 		clipper->addChild(slainSprite, 1);
-	}
-	else if (portraitFrame)
-	{
-		auto sp = Sprite::createWithSpriteFrame(portraitFrame);
-		const CCSize sz = sp->getContentSize();
-		if (isAvatar && sz.width >= 70.0f && sz.height >= 60.0f)
-		{
-			// 100x88 avatars have a bottom-left HUD arc cutout; zooming 1.82x centered at (60,63)
-			// keeps the head/face centered inside the 120px inner disc and pushes the arc outside the ring.
-			sp->setScale(1.82f);
-			sp->setPosition(Vec2(60.0f, 63.0f));
-		}
-		else
-		{
-			const float maxDim = std::max(sz.width, sz.height);
-			if (maxDim > 0.0f)
-				sp->setScale(124.0f / maxDim);
-			sp->setPosition(Vec2(kRingCanvas * 0.5f, kRingCanvas * 0.5f));
-		}
-		clipper->addChild(sp, 1);
 	}
 	inner->addChild(clipper, 1);
 

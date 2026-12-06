@@ -181,7 +181,7 @@ def main() -> int:
         small = OUT / "hud" / f"smallgear_{i:02d}.png"
         small_icon(i).save(small, optimize=True)
         print("[GEAR_UI]", small.relative_to(PROJECT))
-        if i >= 12:
+        if i >= 12 and (RES / "Gears").is_dir():
             legacy_small_icon(i).save(RES / "Gears" / f"gear_{i:02d}.png", optimize=True)
     return 0
 

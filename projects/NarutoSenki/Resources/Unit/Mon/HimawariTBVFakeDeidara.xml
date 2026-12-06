@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">HimawariTBVFakeDeidara</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>HimawariTBV_Duar_Move_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>HimawariTBV_Duar_Move_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">125</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/HimawariTBV/explosion1.ogg</e>
+			<e type="setSound">Audio/HimawariTBV/explosion1.ogg</e>
+			<f>HimawariTBV_Duar_Move_01</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>HimawariTBV_Duar_Move_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>HimawariTBV_Duar_Move_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>HimawariTBV_Duar_Move_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>HimawariTBV_Duar_Move_05</f>
+			<f>HimawariTBV_Duar_Move_06</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>HimawariTBV_Duar_Move_07</f>
+			<f>HimawariTBV_Duar_Move_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>HimawariTBV_Duar_Move_09</f>
+			<f>HimawariTBV_Duar_Move_10</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>HimawariTBV_Duar_Move_11</f>
+			<f>HimawariTBV_Duar_Move_12</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>HimawariTBV_Duar_Move_13</f>
+			<f>HimawariTBV_Duar_Move_14</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>HimawariTBV_Duar_Move_15</f>
+			<f>HimawariTBV_Duar_Move_16</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>HimawariTBV_Duar_Move_17</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

@@ -179,30 +179,8 @@ static inline void registerCustomHeroUISprites()
 		{
 			addSingleSprite(format("UI/{}_skill{}.png", h, s), format("{}_skill{}.png", h, s));
 		}
-		// Legacy UI files are optional under the current UI; register only when present on disk.
-		addSingleSpriteIfExists(format("Select/{}_select.png", h), format("{}_select.png", h));
-		if (hero.hasSelectMenu)
-		{
-			addSingleSpriteIfExists(format("Select/{}_font.png", h), format("{}_font.png", h));
-		}
-		addSingleSpriteIfExists(format("Select/{}_half.png", h), format("{}_half.png", h));
-		addSingleSpriteIfExists(format("UI/{}_avatar.png", h), format("{}_avatar.png", h));
-		addSingleSpriteIfExists(format("Ougis/{}_CutIn.png", h), format("{}_CutIn.png", h));
-		addSingleSpriteIfExists(format("Result/{}_small.png", h), format("{}_small.png", h));
-		addSingleSpriteIfExists(format("Report/{}_rp.png", h), format("{}_rp.png", h));
-		addSingleSpriteIfExists(format("Record/{}_full.png", h), format("{}_full.png", h));
-		for (int s = 1; s <= 5; ++s)
-		{
-			addSingleSpriteIfExists(format("Record/{}_label{}.png", h, s), format("{}_label{}.png", h, s));
-		}
 	}
 	addSingleSpriteIfExists("UI/NSWOS/hud/skull.png", "skull.png");
-	for (int s = 1; s <= 5; ++s)
-	{
-		addSingleSpriteIfExists(format("Record/Sasori_label{}.png", s), format("Sasori_label{}.png", s));
-	}
-	addSingleSpriteIfExists("Report/Dummy_rp.png", "Dummy_rp.png");
-	addSingleSpriteIfExists("UI/MG_avatar.png", "MG_avatar.png");
 	addSingleSprite("UI/MG_skill1_1.png", "MG_skill1_1.png");
 	addSingleSprite("UI/MG_skill2_1.png", "MG_skill2_1.png");
 	addSingleSprite("UI/MG_skill3_1.png", "MG_skill3_1.png");
@@ -217,31 +195,14 @@ static inline void registerCustomHeroUISprites()
 	addSingleSprite("UI/NagatoKid_skill2_1.png", "NagatoKid_skill2_1.png");
 	addSingleSprite("UI/Hagoromo_skill6.png", "Hagoromo_skill6.png");
 	addSingleSprite("UI/Hagoromo_skill7.png", "Hagoromo_skill7.png");
-	addSingleSpriteIfExists("Ougis/MG_CutIn.png", "MG_CutIn.png");
-	addSingleSpriteIfExists("Result/MG_small.png", "MG_small.png");
-	addSingleSpriteIfExists("Report/MG_rp.png", "MG_rp.png");
 	for (int i = 1; i <= 5; ++i)
 	{
 		addSingleSprite(format("UI/ImmortalSasuke_skill{}.png", i), format("ImmortalSasuke_skill{}.png", i));
 		addSingleSprite(format("UI/SasukeImmortal_skill{}.png", i), format("SasukeImmortal_skill{}.png", i));
 	}
-	addSingleSpriteIfExists("UI/ImmortalSasuke_avatar.png", "ImmortalSasuke_avatar.png");
-	// SageJiraiya (Jiraiya's transform) has the same kit as the atlas JiraiyaSage: its art, own names
 	for (int i = 1; i <= 5; ++i)
 		addSingleSprite(format("UI/SageJiraiya_skill{}.png", i), format("SageJiraiya_skill{}.png", i));
-	addSingleSpriteIfExists("UI/SageJiraiya_avatar.png", "SageJiraiya_avatar.png");
-	addSingleSpriteIfExists("Ougis/SageJiraiya_CutIn.png", "SageJiraiya_CutIn.png");
-	addSingleSpriteIfExists("Select/MinatoHokage_select.png", "MinatoHokage_select.png");
-	addSingleSpriteIfExists("Select/MinatoHokage_half.png", "MinatoHokage_half.png");
-	addSingleSpriteIfExists("Select/MinatoHokage_font.png", "MinatoHokage_font.png");
-	addSingleSpriteIfExists("UI/MinatoHokage_avatar.png", "MinatoHokage_avatar.png");
-	addSingleSpriteIfExists("UI/MinatoHokage_avatar.png", "MinatoHokage_avator.png");
-	addSingleSpriteIfExists("Ougis/MinatoHokage_CutIn.png", "MinatoHokage_CutIn.png");
-	addSingleSpriteIfExists("Result/MinatoHokage_small.png", "MinatoHokage_small.png");
-	addSingleSpriteIfExists("Report/MinatoHokage_rp.png", "MinatoHokage_rp.png");
-	addSingleSpriteIfExists("Report/MinatoHokage_rpf.png", "MinatoHokage_rpf.png");
-	addSingleSpriteIfExists("Record/MinatoHokage_full.png", "Record/MinatoHokage_full.png");
-	// forms / units / stock replacements with HD UI/{h}_skill{i}.png overriding UI.plist frames
+	// forms / units / stock replacements with HD UI/{h}_skill{i}.png overriding UI/HUD.plist frames
 	for (auto h : {"Naruto", "SageNaruto", "RikudoNaruto", "RockLee", "Lee",
 				   "Deidara", "Itachi", "MinatoHokage", "Guy", "Hiruzen", "Tobirama", "Jiraiya",
 				   "Choji", "Fuu", "Hinata", "Kankuro", "Karin", "Kiba", "Nagato",
@@ -258,31 +219,6 @@ static inline void registerCustomHeroUISprites()
 			}
 		}
 	}
-	// stock heroes whose kit was replaced by a pack with another costume (V5: Kiba/Hinata War,
-	// Nagato Edo Tensei; V7: Pain Tendo): loose UI art made from their new portraits overrides the
-	// atlas frames (Select.plist ships its own Pain_font.png plate: the loose V7 one wins)
-	for (const string h : {"Kiba", "Hinata", "Nagato", "Pain", "Neji", "Karin"})
-	{
-		// {folder, suffix}: <folder>/<hero><suffix> overrides frame <hero><suffix>
-		for (const auto &pair : {std::pair<const char *, const char *>{"Select/", "_select.png"},
-								 {"Select/", "_half.png"},
-								 {"Select/", "_font.png"},
-								 {"UI/", "_avatar.png"},
-								 {"Ougis/", "_CutIn.png"},
-								 {"Record/", "_full.png"},
-								 {"Result/", "_small.png"},
-								 {"Report/", "_rp.png"},
-								 {"Report/", "_rpf.png"}})
-		{
-			const string frame = h + pair.second;
-			const string p = string(pair.first) + frame;
-			if (FileUtils::sharedFileUtils()->isFileExist(p))
-				addSingleSprite(p, frame);
-		}
-	}
-	addSingleSpriteIfExists("UI/SasukeImmortal_avatar.png", "SasukeImmortal_avatar.png");
-	addSingleSpriteIfExists("Select/page_extra_off.png", "page_extra_off.png");
-	addSingleSpriteIfExists("Select/page_extra_on.png", "page_extra_on.png");
 	addSingleSpriteIfExists("UI/option_btn.png", "option_btn.png");
 	for (int g = 9; g <= 11; ++g)
 	{
