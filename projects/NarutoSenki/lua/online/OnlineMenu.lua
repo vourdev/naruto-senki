@@ -45,7 +45,7 @@ function OnlineMenu:ctor(message)
 
     -- Clean descriptive caption pills beneath both mode cards
     local captions = {
-        {x = display.cx - halfOffset, text = 'LAN / Hotspot PvP  (1v1 - 5v5)', col = nswos.COLORS.text},
+        {x = display.cx - halfOffset, text = 'LAN / Hotspot PvP  (2v2 - 4v4)', col = nswos.COLORS.text},
         {x = display.cx + halfOffset, text = 'Global Matchmaking  -  Coming Soon', col = nswos.COLORS.muted},
     }
     for _, c in ipairs(captions) do

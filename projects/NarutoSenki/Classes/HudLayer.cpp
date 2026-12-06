@@ -1183,10 +1183,12 @@ void HudLayer::refreshBuffIndicators()
 		slotNode->setAnchorPoint(Vec2(0.0f, 1.0f));
 		slotNode->setPosition(Vec2(col * kSpacingX, -row * kSpacingY));
 
+		// an empty iconFrame means the source has no art: keep the plain dark slot instead of
+		// borrowing the player's own skill icon / portrait
 		SpriteFrame *iconFrame = !buff.iconFrame.empty() ? getSpriteFrame(buff.iconFrame) : nullptr;
-		if (!iconFrame)
+		if (!iconFrame && !buff.iconFrame.empty())
 			iconFrame = getSpriteFrame(player->getName() + "_skill1.png");
-		if (!iconFrame)
+		if (!iconFrame && !buff.iconFrame.empty())
 		{
 			const string slainPath = nswos::path("hero/slain/" + player->getName());
 			if (FileUtils::sharedFileUtils()->isFileExist(slainPath))
@@ -1198,7 +1200,7 @@ void HudLayer::refreshBuffIndicators()
 				}
 			}
 		}
-		if (!iconFrame)
+		if (!iconFrame && !buff.iconFrame.empty())
 		{
 			const string fallbackSlain = nswos::path("hero/slain/Naruto");
 			if (FileUtils::sharedFileUtils()->isFileExist(fallbackSlain))

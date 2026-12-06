@@ -2849,7 +2849,11 @@ std::string CharacterBase::resolveBuffIconFrame(int skillSlot) const
 			return frameName;
 	}
 
-	return "skill1.png";
+	// no skill icons (summons, towers...): the caster's HasSlain portrait, else no icon at all
+	const std::string slainFrame = casterName + "_buff_slain.png";
+	if (!getSpriteFrame(slainFrame))
+		addSingleSprite("UI/NSWOS/hero/slain/" + casterName + ".png", slainFrame);
+	return getSpriteFrame(slainFrame) ? slainFrame : std::string();
 }
 
 void CharacterBase::setBuff(int buffValue)

@@ -1,5 +1,5 @@
 --
--- Online Battle room (lobby): 10-player roster (2x5 cards), 1v1..5v5 mode
+-- Online Battle room (lobby): 8-player roster (2x4 cards), 2v2..4v4 mode
 -- selector, shared NswosStageSelect map picker, and START -> OnlineSelectLayer.
 --
 require 'online.OnlineSelectLayer'
@@ -8,9 +8,11 @@ RoomLayer = class('RoomLayer', function() return display.newLayer() end)
 
 local u = nswos.u
 local SLOT_COLORS = {
-    ccc3(230, 80, 70), ccc3(80, 150, 240), ccc3(90, 200, 110), ccc3(240, 200, 70), ccc3(190, 110, 230),
-    ccc3(240, 130, 70), ccc3(70, 205, 210), ccc3(150, 220, 90), ccc3(235, 130, 195), ccc3(220, 220, 220),
+    ccc3(230, 80, 70), ccc3(80, 150, 240), ccc3(90, 200, 110), ccc3(240, 200, 70),
+    ccc3(190, 110, 230), ccc3(70, 205, 210), ccc3(150, 220, 90), ccc3(235, 130, 195),
 }
+local MAX_PLAYERS = #SLOT_COLORS -- Classes/Online/Proto/Messages.h kMaxPlayers
+local ROWS = MAX_PLAYERS / 2
 
 function RoomLayer:ctor()
     self._rev = -1
@@ -38,17 +40,17 @@ function RoomLayer:ctor()
     self._hint:setPosition(display.cx, display.height - u(54))
     self:addChild(self._hint, 5)
 
-    -- Left column: 1P..10P compact 2-column x 5-row roster using ornate bars
+    -- Left column: 1P..8P compact 2-column x 4-row roster using ornate bars
     local leftCx, topY, pitch = display.cx - u(142), u(224), u(34)
-    local rosterCap = OnlineUi.label('PLAYERS (MAX 10)', nswos.TYPE.caption, nswos.COLORS.gold)
+    local rosterCap = OnlineUi.label('PLAYERS (MAX ' .. MAX_PLAYERS .. ')', nswos.TYPE.caption, nswos.COLORS.gold)
     rosterCap:setPosition(leftCx, u(248))
     self:addChild(rosterCap, 5)
 
     self._rows = {}
     local colW = u(122)
-    for i = 1, 10 do
-        local col = (i <= 5) and 0 or 1
-        local rowIdx = (i <= 5) and (i - 1) or (i - 6)
+    for i = 1, MAX_PLAYERS do
+        local col = (i <= ROWS) and 0 or 1
+        local rowIdx = (i <= ROWS) and (i - 1) or (i - ROWS - 1)
         local cx = leftCx + (col == 0 and -u(63) or u(63))
         local y = topY - rowIdx * pitch
         local bg = OnlineUi.panel('record/stat_bg', colW, u(29))
@@ -73,7 +75,7 @@ function RoomLayer:ctor()
         self._rows[i] = {name = name, badge = badge, bg = bg}
     end
 
-    -- Right column: ornate card_bg holding MODE (1v1..5v5) + STAGE
+    -- Right column: ornate card_bg holding MODE (2v2..4v4) + STAGE
     local rightX = display.cx + u(142)
     local panel = OnlineUi.panel('record/card_bg', u(242), u(206))
     panel:setPosition(rightX, u(156))
@@ -249,7 +251,7 @@ function RoomLayer:refresh()
         self._hint:setString('Waiting for host to press START')
     end
 
-    for i = 1, 10 do
+    for i = 1, MAX_PLAYERS do
         local row, slot = self._rows[i], lobby.slots[i]
         if slot then
             local me = slot.id == lobby.myId

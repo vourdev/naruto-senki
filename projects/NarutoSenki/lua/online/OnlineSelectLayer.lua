@@ -4,6 +4,7 @@
 -- 30-second countdown; auto-assigns unpicked slots on timeout and launches LoadLayer on GoBattle.
 --
 OnlineSelectLayer = class('OnlineSelectLayer', function() return display.newLayer() end)
+OnlineSelectLayer.MAX_SLOTS = 8 -- Classes/Online/Proto/Messages.h kMaxSlots (4 VS 4)
 
 local u = nswos.u
 
@@ -65,7 +66,7 @@ function OnlineSelectLayer:ctor()
         return n
     end
     local rowMenuItems = {}
-    for i = 1, 10 do
+    for i = 1, OnlineSelectLayer.MAX_SLOTS do
         local y = u(240) - (i - 1) * u(16.5)
         local item = CCMenuItemSprite:create(
             makeSlotPlate('record/stat_bg'),
@@ -435,7 +436,7 @@ function OnlineSelectLayer:refresh(force)
     local used = {}
     local mine
     local hasComSlots = false
-    for i = 1, 10 do
+    for i = 1, OnlineSelectLayer.MAX_SLOTS do
         local row = self._slotRows[i]
         local slot = ss.slots[i]
         if slot then

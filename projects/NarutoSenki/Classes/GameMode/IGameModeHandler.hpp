@@ -28,7 +28,7 @@ enum GameMode : uint32_t
 	Training,
 	// Musou wave survival
 	Musou,
-	// Online Battle (1v1..5v5 synced over LAN/Hotspot UDP)
+	// Online Battle (2v2..4v4 synced over LAN/Hotspot UDP)
 	Online,
 
 	__Internal_Max_Length
