@@ -134,16 +134,95 @@ void BattleRuntimeSystem::updateGameTime(GameLayer *layer) const
 	layer->setTotalTime(layer->getTotalTime() + 1);
 }
 
+static bool isAliveSpectateCandidate(CharacterBase *player, Hero *hero)
+{
+	if (!player || !hero || hero == player)
+		return false;
+	if (hero->isClone() || hero->isSummon() || hero->isKugutsu() || hero->isGuardian() ||
+		hero->getName() == "Dummy" || hero->getName() == "Dummy1" || hero->getName() == "Dummy2")
+		return false;
+	return hero->isPlayerOrCom() &&
+		   hero->getGroup() == player->getGroup() &&
+		   hero->getState() != State::DEAD;
+}
+
+Hero *GameLayer::resolveSpectateTarget()
+{
+	extern GameMode s_GameMode;
+	if (!currentPlayer || s_GameMode == GameMode::Training || currentPlayer->getState() != State::DEAD)
+	{
+		_spectateTarget = nullptr;
+		return nullptr;
+	}
+	if (isAliveSpectateCandidate(currentPlayer, _spectateTarget))
+		return _spectateTarget;
+
+	_spectateTarget = nullptr;
+	for (auto hero : _CharacterArray)
+	{
+		if (isAliveSpectateCandidate(currentPlayer, hero))
+		{
+			_spectateTarget = hero;
+			_cameraPanOffset = Vec2(0, 0);
+			break;
+		}
+	}
+	return _spectateTarget;
+}
+
+void GameLayer::cycleSpectateTarget()
+{
+	extern GameMode s_GameMode;
+	if (!currentPlayer || s_GameMode == GameMode::Training || currentPlayer->getState() != State::DEAD)
+	{
+		_spectateTarget = nullptr;
+		return;
+	}
+	std::vector<Hero *> candidates;
+	for (auto hero : _CharacterArray)
+	{
+		if (isAliveSpectateCandidate(currentPlayer, hero))
+			candidates.push_back(hero);
+	}
+	if (candidates.empty())
+	{
+		_spectateTarget = nullptr;
+		return;
+	}
+	size_t nextIdx = 0;
+	for (size_t i = 0; i < candidates.size(); ++i)
+	{
+		if (candidates[i] == _spectateTarget)
+		{
+			nextIdx = (i + 1) % candidates.size();
+			break;
+		}
+	}
+	_spectateTarget = candidates[nextIdx];
+	_cameraPanOffset = Vec2(0, 0);
+}
+
 void BattleRuntimeSystem::updateViewPoint(GameLayer *layer) const
 {
 	if (!layer || !layer->currentPlayer)
 		return;
+
+	Hero *spectateTarget = nullptr;
+	if (!layer->ougisChar && !layer->controlChar)
+		spectateTarget = layer->resolveSpectateTarget();
+	else if (layer->_spectateTarget)
+		layer->_spectateTarget = nullptr;
+
+	if (layer->_hudLayer)
+		layer->_hudLayer->updateSpectatorBanner();
 
 	Vec2 playerPoint;
 	if (layer->ougisChar)
 		playerPoint = layer->ougisChar->getPosition();
 	else if (layer->controlChar)
 		playerPoint = layer->controlChar->getPosition();
+	else if (spectateTarget)
+		playerPoint = spectateTarget->getPosition();
 	else
 		playerPoint = layer->currentPlayer->getPosition();
 
@@ -809,8 +888,10 @@ void GameLayer::updateGameTime(float dt)
 
 static bool isHudOverlayTouch(const Vec2 &loc)
 {
-	// Status bar / avatar / gear menu (top-left) and minimap / score / auto toggle (top-right)
+	// Status bar / avatar / gear menu (top-left), top-center scoreboard bar, and minimap / auto toggle (top-right)
 	if (loc.x <= 125.0f && loc.y >= winSize.height - 95.0f)
+		return true;
+	if (std::abs(loc.x - winSize.width * 0.5f) <= 64.0f && loc.y >= winSize.height - 34.0f)
 		return true;
 	if (loc.x >= winSize.width - 170.0f && loc.y >= winSize.height - 65.0f)
 		return true;
@@ -873,6 +954,8 @@ void GameLayer::ccTouchesBegan(CCSet *pTouches, CCEvent *pEvent)
 {
 	if (!_isStarted || _isPause || _isGear || ougisChar || _hasPanTouch || !pTouches || pTouches->count() == 0)
 		return;
+	if (_hudLayer && _hudLayer->isScoreboardModalOpen())
+		return;
 	for (auto it = pTouches->begin(); it != pTouches->end(); ++it)
 	{
 		auto touch = static_cast<Touch *>(*it);
@@ -914,7 +997,8 @@ void GameLayer::ccTouchesMoved(CCSet *pTouches, CCEvent *pEvent)
 	Vec2 delta = loc - _lastPanTouch;
 	_lastPanTouch = loc;
 
-	Vec2 basePos = controlChar ? controlChar->getPosition() : currentPlayer->getPosition();
+	Vec2 basePos = controlChar ? controlChar->getPosition()
+							   : (_spectateTarget ? _spectateTarget->getPosition() : currentPlayer->getPosition());
 	float minX = 0.0f, maxX = 0.0f, minY = 0.0f, maxY = 0.0f;
 	computeCameraBounds(this, minX, maxX, minY, maxY);
 

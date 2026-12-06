@@ -446,3 +446,24 @@ class BrandingTest(unittest.TestCase):
                 if p.is_file() and "blacksoul" in p.read_text(errors="ignore").lower():
                     hits.append(str(p.relative_to(L.PROJECT_ROOT)))
         self.assertEqual(hits, [])
+
+
+class SpectatorAndScoreboardTest(unittest.TestCase):
+    def test_spectator_and_scoreboard_contracts_present(self):
+        gl_h = (L.PROJECT_ROOT / "Classes" / "GameLayer.h").read_text()
+        gl_cpp = (L.PROJECT_ROOT / "Classes" / "GameLayer.cpp").read_text()
+        hud_h = (L.PROJECT_ROOT / "Classes" / "HudLayer.h").read_text()
+        hud_cpp = (L.PROJECT_ROOT / "Classes" / "HudLayer.cpp").read_text()
+
+        self.assertIn("Hero *_spectateTarget", gl_h)
+        self.assertIn("Hero *resolveSpectateTarget()", gl_h)
+        self.assertIn("void cycleSpectateTarget()", gl_h)
+        self.assertIn("GameMode::Training", gl_cpp)
+        self.assertIn("State::DEAD", gl_cpp)
+
+        for sig in ("updateSpectatorBanner", "onSpectatorSwitch",
+                    "onScoreboardTapped", "openScoreboardModal",
+                    "closeScoreboardModal", "refreshScoreboardModal"):
+            self.assertIn(sig, hud_h)
+            self.assertIn(sig, hud_cpp)
+        self.assertIn("unschedule(schedule_selector(HudLayer::refreshScoreboardModal))", hud_cpp)

@@ -7,6 +7,7 @@
 #include "GameMode/GameModeImpl.h"
 #include "UI/HasSlainTemplate.h"
 #include "UI/OugisCutInTemplate.h"
+#include "Data/CharacterDisplayMeta.h"
 #include <algorithm>
 
 MiniIcon::MiniIcon()
@@ -146,6 +147,8 @@ void HudLayer::onEnter()
 
 void HudLayer::onExit()
 {
+	unschedule(schedule_selector(HudLayer::refreshScoreboardModal));
+	closeScoreboardModal();
 	Layer::onExit();
 	if (getGameLayer()->_isExiting)
 	{
@@ -423,6 +426,21 @@ void HudLayer::initHeroInterface()
 	_vsLabel->setPosition(Vec2(winWidth / 2, _killScoreY + 0.8f));
 	addChild(_vsLabel, 5000);
 	updateKillScoreLayout();
+
+	// Tap-to-open Live Scoreboard on the top-center score bar
+	auto scoreBtn = MenuItem::create(this, menu_selector(HudLayer::onScoreboardTapped));
+	if (scoreBtn)
+	{
+		const CCSize bgSz = killBg->boundingBox().size;
+		scoreBtn->setContentSize(CCSize(MAX(bgSz.width + 12.0f, 112.0f), MAX(bgSz.height + 6.0f, 30.0f)));
+		scoreBtn->setAnchorPoint(Vec2(0.5f, 0.5f));
+		scoreBtn->setPosition(killBg->getPosition());
+		_scoreMenu = Menu::create(scoreBtn, nullptr);
+		_scoreMenu->setPosition(Vec2(0, 0));
+		_scoreMenu->setTouchPriority(5);
+		addChild(_scoreMenu, 5001);
+	}
+	initSpectatorBanner();
 
 	auto currentPlayer = getGameLayer()->currentPlayer;
 	auto currCharName = currentPlayer->getName();
@@ -1624,6 +1642,7 @@ void HudLayer::attackButtonRelease()
 
 void HudLayer::pauseButtonClick(Ref *sender)
 {
+	closeScoreboardModal();
 	getGameLayer()->onPause();
 }
 
@@ -1631,6 +1650,7 @@ void HudLayer::gearButtonClick(Ref *sender)
 {
 	if (!_isAllButtonLocked)
 	{
+		closeScoreboardModal();
 		getGameLayer()->onGear();
 	}
 }
@@ -2243,4 +2263,371 @@ void HudLayer::onPracticeAddGold(Ref *sender)
 		if (coinLabel)
 			coinLabel->setString(to_cstr(player->getCoin()));
 	}
+}
+
+void HudLayer::initSpectatorBanner()
+{
+	if (_spectatorMenu)
+		return;
+
+	constexpr float kPillW = 228.0f;
+	constexpr float kPillH = 22.0f;
+
+	auto makePillState = [&](bool pressed) -> Node * {
+		auto n = Node::create();
+		n->setContentSize(CCSize(kPillW, kPillH));
+		if (auto bg = nswos::panelSized(kPillW, kPillH))
+		{
+			bg->setAnchorPoint(Vec2(0.0f, 0.0f));
+			bg->setPosition(Vec2(0.0f, 0.0f));
+			bg->setOpacity(pressed ? 245 : 220);
+			n->addChild(bg, 0);
+		}
+		return n;
+	};
+
+	auto normal = makePillState(false);
+	auto selected = makePillState(true);
+	selected->setScale(0.97f);
+	_spectatorItem = MenuItemSprite::create(normal, selected, nullptr, this, menu_selector(HudLayer::onSpectatorSwitch));
+	if (!_spectatorItem)
+		return;
+	_spectatorItem->setAnchorPoint(Vec2(0.5f, 0.5f));
+	_spectatorItem->setPosition(Vec2(winSize.width * 0.5f, 22.0f));
+
+	_spectatorLabel = CCLabelBMFont::create("", nswos::kFont);
+	_spectatorLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 1.05f));
+	_spectatorLabel->setColor(nswos::kColorCyan);
+	_spectatorLabel->setPosition(Vec2(kPillW * 0.5f, kPillH * 0.5f + 0.5f));
+	_spectatorItem->addChild(_spectatorLabel, 2);
+
+	_spectatorMenu = Menu::create(_spectatorItem, nullptr);
+	_spectatorMenu->setPosition(Vec2(0, 0));
+	_spectatorMenu->setTouchPriority(5);
+	_spectatorMenu->setVisible(false);
+	addChild(_spectatorMenu, 450);
+}
+
+void HudLayer::updateSpectatorBanner()
+{
+	if (!_spectatorMenu || !_spectatorLabel)
+		return;
+
+	auto gl = getGameLayer();
+	Hero *target = gl ? gl->_spectateTarget : nullptr;
+	if (!target || !gl->currentPlayer || gl->currentPlayer->getState() != State::DEAD ||
+		ougisLayer != nullptr || _scoreboardModal != nullptr)
+	{
+		if (_spectatorMenu->isVisible())
+		{
+			_spectatorMenu->setVisible(false);
+			_lastSpectateHero.clear();
+		}
+		return;
+	}
+
+	int aliveCount = 0;
+	for (auto h : gl->_CharacterArray)
+	{
+		if (!h || h == gl->currentPlayer || h->isClone() || h->isSummon() || h->isKugutsu() || h->isGuardian() ||
+			h->getName() == "Dummy" || h->getName() == "Dummy1" || h->getName() == "Dummy2")
+			continue;
+		if (h->isPlayerOrCom() && h->getGroup() == gl->currentPlayer->getGroup() && h->getState() != State::DEAD)
+			aliveCount++;
+	}
+	const bool multiple = aliveCount > 1;
+	const std::string &heroName = target->getName();
+	if (!_spectatorMenu->isVisible() || heroName != _lastSpectateHero || multiple != _lastSpectateMultiple)
+	{
+		_lastSpectateHero = heroName;
+		_lastSpectateMultiple = multiple;
+		std::string disp = CharacterDisplayMeta::getBaseDisplayName(heroName);
+		if (disp.empty())
+			disp = heroName;
+		_spectatorLabel->setString(multiple
+			? format("Spectating: {} | Tap to Switch", disp).c_str()
+			: format("Spectating: {}", disp).c_str());
+	}
+	_spectatorMenu->setVisible(true);
+}
+
+void HudLayer::onSpectatorSwitch(Ref *sender)
+{
+	if (!getGameLayer())
+		return;
+	nswos::playUiSfx(nswos::UiSfx::Click);
+	getGameLayer()->cycleSpectateTarget();
+	updateSpectatorBanner();
+}
+
+void HudLayer::onScoreboardTapped(Ref *sender)
+{
+	auto gl = getGameLayer();
+	if (!gl || gl->_isPause || gl->_isGear || ougisLayer)
+		return;
+	nswos::playUiSfx(nswos::UiSfx::Click);
+	if (_scoreboardModal)
+		closeScoreboardModal();
+	else
+		openScoreboardModal();
+}
+
+void HudLayer::openScoreboardModal()
+{
+	if (_scoreboardModal || !getGameLayer())
+		return;
+
+	_scoreboardModal = Layer::create();
+	addChild(_scoreboardModal, 4900);
+
+	// Dimmed backdrop that closes on tap outside the modal panel
+	auto dim = LayerColor::create(ccc4(0, 0, 0, 145), winSize.width, winSize.height);
+	dim->setPosition(Vec2(0, 0));
+	_scoreboardModal->addChild(dim, 0);
+
+	auto outsideItem = MenuItem::create(this, menu_selector(HudLayer::onScoreboardTapped));
+	outsideItem->setContentSize(winSize);
+	outsideItem->setAnchorPoint(Vec2(0, 0));
+	outsideItem->setPosition(Vec2(0, 0));
+	auto outsideMenu = Menu::create(outsideItem, nullptr);
+	outsideMenu->setPosition(Vec2(0, 0));
+	outsideMenu->setTouchPriority(-20);
+	_scoreboardModal->addChild(outsideMenu, 1);
+
+	const float modalW = MIN(winSize.width - 24.0f, 472.0f);
+	const float modalH = MIN(winSize.height - 24.0f, 272.0f);
+	const float leftX = (winSize.width - modalW) * 0.5f;
+	const float botY = (winSize.height - modalH) * 0.5f;
+
+	// Absorb taps inside the modal panel so they don't close the dialog or pan the camera
+	auto absorbItem = MenuItem::create(nullptr, nullptr);
+	absorbItem->setContentSize(CCSize(modalW, modalH));
+	absorbItem->setAnchorPoint(Vec2(0.5f, 0.5f));
+	absorbItem->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.5f));
+	auto absorbMenu = Menu::create(absorbItem, nullptr);
+	absorbMenu->setPosition(Vec2(0, 0));
+	absorbMenu->setTouchPriority(-24);
+	_scoreboardModal->addChild(absorbMenu, 2);
+
+	if (auto panelBg = nswos::panelSized(modalW, modalH))
+	{
+		panelBg->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.5f));
+		panelBg->setOpacity(242);
+		_scoreboardModal->addChild(panelBg, 3);
+	}
+
+	const float headerY = botY + modalH - 18.0f;
+	auto titleLbl = CCLabelBMFont::create("SCOREBOARD", nswos::kFont);
+	titleLbl->setAnchorPoint(Vec2(0.0f, 0.5f));
+	titleLbl->setScale(nswos::textScale(nswos::kFont, nswos::type::Body * 1.08f));
+	titleLbl->setColor(nswos::kColorWarmGold);
+	titleLbl->setPosition(Vec2(leftX + 14.0f, headerY));
+	_scoreboardModal->addChild(titleLbl, 5);
+
+	_scoreboardHeaderScore = CCLabelBMFont::create("", nswos::kFont);
+	_scoreboardHeaderScore->setScale(nswos::textScale(nswos::kFont, nswos::type::Body * 1.05f));
+	_scoreboardHeaderScore->setColor(nswos::kColorText);
+	_scoreboardHeaderScore->setPosition(Vec2(winSize.width * 0.5f, headerY));
+	_scoreboardModal->addChild(_scoreboardHeaderScore, 5);
+
+	_scoreboardTitleClock = CCLabelBMFont::create("00:00", nswos::kFont);
+	_scoreboardTitleClock->setAnchorPoint(Vec2(1.0f, 0.5f));
+	_scoreboardTitleClock->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 1.08f));
+	_scoreboardTitleClock->setColor(nswos::kColorMuted);
+	_scoreboardTitleClock->setPosition(Vec2(leftX + modalW - 44.0f, headerY));
+	_scoreboardModal->addChild(_scoreboardTitleClock, 5);
+
+	auto closeLbl = CCLabelBMFont::create("[X]", nswos::kFont);
+	closeLbl->setColor(nswos::kColorText);
+	closeLbl->setScale(nswos::textScale(nswos::kFont, nswos::type::Body));
+	auto closeItem = MenuItemLabel::create(closeLbl, this, menu_selector(HudLayer::onScoreboardTapped));
+	closeItem->setAnchorPoint(Vec2(1.0f, 0.5f));
+	closeItem->setPosition(Vec2(leftX + modalW - 12.0f, headerY));
+	auto closeMenu = Menu::create(closeItem, nullptr);
+	closeMenu->setPosition(Vec2(0, 0));
+	closeMenu->setTouchPriority(-25);
+	_scoreboardModal->addChild(closeMenu, 6);
+
+	auto topDiv = LayerColor::create(ccc4(185, 195, 210, 72), modalW - 24.0f, 1.0f);
+	topDiv->setPosition(Vec2(leftX + 12.0f, botY + modalH - 31.0f));
+	_scoreboardModal->addChild(topDiv, 4);
+
+	auto midDiv = LayerColor::create(ccc4(185, 195, 210, 48), 1.0f, modalH - 46.0f);
+	midDiv->setPosition(Vec2(winSize.width * 0.5f, botY + 11.0f));
+	_scoreboardModal->addChild(midDiv, 4);
+
+	_scoreboardRowsLayer = Node::create();
+	_scoreboardModal->addChild(_scoreboardRowsLayer, 5);
+
+	rebuildScoreboardRows();
+	updateSpectatorBanner();
+	schedule(schedule_selector(HudLayer::refreshScoreboardModal), 0.5f);
+}
+
+void HudLayer::closeScoreboardModal()
+{
+	unschedule(schedule_selector(HudLayer::refreshScoreboardModal));
+	if (_scoreboardModal)
+	{
+		_scoreboardModal->removeFromParent();
+		_scoreboardModal = nullptr;
+	}
+	_scoreboardRowsLayer = nullptr;
+	_scoreboardTitleClock = nullptr;
+	_scoreboardHeaderScore = nullptr;
+	updateSpectatorBanner();
+}
+
+void HudLayer::refreshScoreboardModal(float dt)
+{
+	if (!_scoreboardModal)
+	{
+		unschedule(schedule_selector(HudLayer::refreshScoreboardModal));
+		return;
+	}
+	rebuildScoreboardRows();
+}
+
+void HudLayer::rebuildScoreboardRows()
+{
+	if (!_scoreboardModal || !_scoreboardRowsLayer || !getGameLayer())
+		return;
+	_scoreboardRowsLayer->removeAllChildren();
+
+	auto gl = getGameLayer();
+	if (_scoreboardTitleClock && gameClock)
+		_scoreboardTitleClock->setString(gameClock->getString());
+	if (_scoreboardHeaderScore && KonoLabel && AkaLabel)
+	{
+		_scoreboardHeaderScore->setString(
+			format("KONOHA {}  -  {} AKATSUKI", KonoLabel->getString(), AkaLabel->getString()).c_str());
+	}
+
+	std::vector<Hero *> konoha;
+	std::vector<Hero *> akatsuki;
+	for (auto hero : gl->_CharacterArray)
+	{
+		if (!hero || hero->isClone() || hero->isSummon() || hero->isKugutsu() || hero->isGuardian() ||
+			hero->getName() == "Dummy" || hero->getName() == "Dummy1" || hero->getName() == "Dummy2")
+			continue;
+		if (hero->isKonohaGroup())
+			konoha.push_back(hero);
+		else
+			akatsuki.push_back(hero);
+	}
+
+	const float modalW = MIN(winSize.width - 24.0f, 472.0f);
+	const float modalH = MIN(winSize.height - 24.0f, 272.0f);
+	const float leftX = (winSize.width - modalW) * 0.5f;
+	const float botY = (winSize.height - modalH) * 0.5f;
+	const float colW = (modalW - 32.0f) * 0.5f;
+	const float contentTop = botY + modalH - 42.0f;
+
+	auto drawColumn = [&](const std::vector<Hero *> &team, float colLeft, bool isKonoha) {
+		auto hdr = CCLabelBMFont::create(isKonoha ? "KONOHA" : "AKATSUKI", nswos::kFont);
+		hdr->setAnchorPoint(Vec2(0.0f, 0.5f));
+		hdr->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 1.1f));
+		hdr->setColor(isKonoha ? nswos::kColorCyan : nswos::kCrimson);
+		hdr->setPosition(Vec2(colLeft + 4.0f, contentTop));
+		_scoreboardRowsLayer->addChild(hdr);
+
+		auto subHdr = CCLabelBMFont::create("K / D / F   ITEMS", nswos::kFont);
+		subHdr->setAnchorPoint(Vec2(1.0f, 0.5f));
+		subHdr->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 0.85f));
+		subHdr->setColor(nswos::kColorMuted);
+		subHdr->setPosition(Vec2(colLeft + colW - 4.0f, contentTop));
+		_scoreboardRowsLayer->addChild(subHdr);
+
+		const float rowH = 44.0f;
+		const float rowGap = 5.0f;
+		const float firstRowTop = contentTop - 13.0f;
+		for (size_t i = 0; i < team.size() && i < 4; ++i)
+		{
+			Hero *hero = team[i];
+			const float ryTop = firstRowTop - static_cast<float>(i) * (rowH + rowGap);
+			const float ryBot = ryTop - rowH;
+			const float ryMid = (ryTop + ryBot) * 0.5f;
+			const bool isMe = (hero == gl->currentPlayer);
+
+			auto rowBg = LayerColor::create(
+				isMe ? ccc4(28, 42, 60, 195) : ccc4(16, 20, 28, 175),
+				colW, rowH);
+			rowBg->setPosition(Vec2(colLeft, ryBot));
+			_scoreboardRowsLayer->addChild(rowBg, 0);
+
+			// Small portrait icon
+			const string smallRel = nswos::path("result/small/" + hero->getName());
+			Sprite *avatar = nullptr;
+			if (FileUtils::sharedFileUtils()->isFileExist(smallRel))
+				avatar = Sprite::create(smallRel.c_str());
+			if (!avatar)
+				avatar = Sprite::create(nswos::path("result/small/Naruto").c_str());
+			if (avatar && avatar->getContentSize().width > 0)
+			{
+				const float avSz = 28.0f;
+				avatar->setScale(avSz / MAX(avatar->getContentSize().width, avatar->getContentSize().height));
+				avatar->setPosition(Vec2(colLeft + 18.0f, ryMid));
+				_scoreboardRowsLayer->addChild(avatar, 1);
+			}
+
+			// Name + (YOU) / [DEAD]
+			std::string disp = CharacterDisplayMeta::getBaseDisplayName(hero->getName());
+			if (disp.empty())
+				disp = hero->getName();
+			if (disp.size() > 14)
+				disp = disp.substr(0, 14);
+			if (isMe)
+				disp += " (YOU)";
+			else if (hero->getState() == State::DEAD)
+				disp += " [DEAD]";
+
+			auto nameLbl = CCLabelBMFont::create(disp.c_str(), nswos::kFont);
+			nameLbl->setAnchorPoint(Vec2(0.0f, 0.5f));
+			nameLbl->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 0.96f));
+			nameLbl->setColor(isMe ? nswos::kColorWarmGold : nswos::kColorText);
+			nameLbl->setPosition(Vec2(colLeft + 38.0f, ryTop - 11.0f));
+			_scoreboardRowsLayer->addChild(nameLbl, 1);
+
+			// Stat row: K, D, F icons + values
+			const float statY = ryBot + 12.0f;
+			auto addStat = [&](const char *iconKey, uint32_t val, float xPos) {
+				if (auto ic = Sprite::create(nswos::path(iconKey).c_str()))
+				{
+					if (ic->getContentSize().height > 0)
+					{
+						ic->setScale(10.0f / ic->getContentSize().height);
+						ic->setPosition(Vec2(xPos, statY));
+						_scoreboardRowsLayer->addChild(ic, 1);
+					}
+				}
+				auto valLbl = CCLabelBMFont::create(to_cstr(val), nswos::kFont);
+				valLbl->setAnchorPoint(Vec2(0.0f, 0.5f));
+				valLbl->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 0.92f));
+				valLbl->setColor(nswos::kColorText);
+				valLbl->setPosition(Vec2(xPos + 7.5f, statY));
+				_scoreboardRowsLayer->addChild(valLbl, 1);
+			};
+			addStat("result/kill_icon", hero->getKillNum(), colLeft + 43.0f);
+			addStat("result/dead_icon", hero->_deadNum, colLeft + 76.0f);
+			addStat("result/frog_icon", hero->_flogNum, colLeft + 109.0f);
+
+			// Up to 6 bought gear icons
+			int gIdx = 0;
+			const float gearStartX = colLeft + colW - 10.0f;
+			const auto &gears = hero->getGearArray();
+			for (auto it = gears.rbegin(); it != gears.rend() && gIdx < 6; ++it, ++gIdx)
+			{
+				auto gearIcon = Sprite::createWithSpriteFrameName(format("gear_{:02d}.png", (int)(*it)).c_str());
+				if (gearIcon && gearIcon->getContentSize().width > 0)
+				{
+					gearIcon->setScale(12.0f / gearIcon->getContentSize().width);
+					gearIcon->setPosition(Vec2(gearStartX - gIdx * 13.5f, statY));
+					_scoreboardRowsLayer->addChild(gearIcon, 1);
+				}
+			}
+		}
+	};
+
+	drawColumn(konoha, leftX + 10.0f, true);
+	drawColumn(akatsuki, winSize.width * 0.5f + 6.0f, false);
 }
