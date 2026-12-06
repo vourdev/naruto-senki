@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Standardized Blacksoul Hero UI Asset Generator.
+"""Standardized Kenshin Hero UI Asset Generator.
 
-Generates all required Naruto Senki Blacksoul UI PNG assets from clean input
+Generates all required Naruto Senki Kenshin UI PNG assets from clean input
 artworks (1 main portrait, optional CutIn, optional Record, optional skill row/list)
 with automatic background cleanup, face-centered tight framing for tilted or
 asymmetrical poses, exact canvas dimensions, metallic frames, and an inspection
@@ -1432,7 +1432,7 @@ def generate_hero_ui(
     preview_path: Optional[Path],
     select_mask_ref: Optional[Path],
 ) -> list[Path]:
-    """Generate standardized Blacksoul UI asset tree under out_dir."""
+    """Generate standardized Kenshin UI asset tree under out_dir."""
     main_clean = clean_foreground(load_rgba(main_path), "--main")
     face_source = clean_foreground(load_rgba(headshot_path), "--headshot") if headshot_path else main_clean
     face_box = detect_face_box(face_source, override=face_override)
@@ -1487,7 +1487,7 @@ def generate_hero_ui(
 
 def build_parser() -> argparse.ArgumentParser:
     """Construct CLI argument parser."""
-    p = argparse.ArgumentParser(description="Generate standardized Blacksoul hero UI assets.")
+    p = argparse.ArgumentParser(description="Generate standardized Kenshin hero UI assets.")
     p.add_argument("--hero", required=True, help="Exact character name prefix (e.g. Onoki, Naruto)")
     p.add_argument("--main", required=True, type=Path, help="Main portrait image (PNG/JPG)")
     p.add_argument("--cutin", type=Path, default=None, help="CutIn burst portrait (defaults to --main)")

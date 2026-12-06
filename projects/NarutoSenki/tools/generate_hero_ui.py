@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Blacksoul-style UI generator for imported characters.
+Kenshin-style UI generator for imported characters.
 
 For every hero it writes:
   Resources/UI/<Hero>_skill1..5.png   round skill-button icons

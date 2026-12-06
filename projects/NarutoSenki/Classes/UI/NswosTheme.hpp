@@ -8,7 +8,7 @@
 
 // Front-end theme (title, main menu, options, credits).
 //
-// The UI art is laid out on a 640x352 design; BlackSoul uses 570x320 (fixed height), so every
+// The UI art is laid out on a 640x352 design; Kenshin uses 570x320 (fixed height), so every
 // art coordinate is multiplied by K. Art lives in Resources/UI/NSWOS/<key>.png and is
 // produced by tools/build_nswos_ui.py, which also writes the stored/raw ratio of each asset
 // to UI/NswosAssets.h. Call sites only state the art's reference scale (scale("menu/menu_bg", 0.40)).
@@ -59,7 +59,7 @@ static inline float textScale(const char *font, float heightUnits)
 	return heightUnits / lineHeight;
 }
 
-/** Art design units -> BlackSoul design units. */
+/** Art design units -> Kenshin design units. */
 static inline float u(float nswosUnits) { return nswosUnits * K; }
 
 static inline string path(const string &key) { return "UI/NSWOS/" + key + ".png"; }
@@ -367,9 +367,9 @@ static inline Layer *createConfirmDialog(const char *line1Text, const char *line
 }
 
 /**
- * Re-register BlackSoul frames (pause, confirm dialogs, gear shop, result) with the new art,
+ * Re-register Kenshin frames (pause, confirm dialogs, gear shop, result) with the new art,
  * same names and sizes (tools/nswos_overrides.py). addSpriteFrame replaces an existing entry,
- * so call this after the BlackSoul atlases are loaded (it is cheap and idempotent).
+ * so call this after the Kenshin atlases are loaded (it is cheap and idempotent).
  */
 static inline void overrideFrames()
 {

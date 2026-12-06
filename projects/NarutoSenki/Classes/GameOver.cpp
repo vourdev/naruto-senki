@@ -21,7 +21,7 @@ GameOver::~GameOver()
 
 bool GameOver::init(RenderTexture *snapshoot)
 {
-	nswos::overrideFrames(); // new art for this screen's BlackSoul frames
+	nswos::overrideFrames(); // new art for this screen's Kenshin frames
 	RETURN_FALSE_IF(!Layer::init());
 
 	SimpleAudioEngine::sharedEngine()->stopAllEffects();

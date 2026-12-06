@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Replace the BlackSoul frog minions (Unit/Flog) with the 1.0.2 ninja minions from the ported pack.
+"""Replace the Kenshin frog minions (Unit/Flog) with the 1.0.2 ninja minions from the ported pack.
 
 The ported pack ships the same six Flog units (KotetsuFlog, IzumoFlog, KakashiFlog, PainFlog,
 FemalePainFlog, ObitoFlog) with human ninja art and longer animations. For each unit:
-  - frames are read with import_lib.read_sheet (pivot from `offset`), renamed to the BlackSoul
+  - frames are read with import_lib.read_sheet (pivot from `offset`), renamed to the Kenshin
     key format (no '.png') and re-packed into Unit/Flog/<Name>.png/.plist (format 2);
     the old <Name>.pvr.ccz is removed;
   - the pack XML is converted to engine tags; the frame lists and delays come from the pack,
-    the stats stay BlackSoul's (attackValue, ranges, cd), except the Idle attackRangeY which the
+    the stats stay Kenshin's (attackValue, ranges, cd), except the Idle attackRangeY which the
     engine uses as the unit height (HP bar position) and is set from the pack's idle frame.
 
 Run:  python3 tools/import_nswos_flogs.py      (from projects/NarutoSenki)
@@ -38,15 +38,15 @@ def data_of(action: ET.Element) -> ET.Element | None:
 def convert(name: str) -> int:
     frames = L.read_sheet(SRC / f"{name}.plist")
     nswos = ET.fromstring(L.legacy_to_engine_xml((SRC / f"{name}.xml").read_text(encoding="utf-8")))
-    blacksoul = ET.parse(DST / f"{name}.xml").getroot()
+    kenshin = ET.parse(DST / f"{name}.xml").getroot()
 
-    bs_actions = {a.get("name"): a for a in blacksoul.findall("action")}
+    bs_actions = {a.get("name"): a for a in kenshin.findall("action")}
     for action in nswos.findall("action"):
         for f in action.iter("f"):
             f.text = L.strip_png((f.text or "").strip())
             if f.text not in frames:
                 raise SystemExit(f"[NSWOS_FLOGS] {name}: frame {f.text} missing from the NSWOS sheet")
-        # stats stay BlackSoul's
+        # stats stay Kenshin's
         old = data_of(action)
         bs = bs_actions.get(action.get("name"))
         if old is not None and bs is not None and data_of(bs) is not None:

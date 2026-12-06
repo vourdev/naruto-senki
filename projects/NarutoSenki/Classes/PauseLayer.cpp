@@ -41,7 +41,7 @@ static constexpr float kHudScaleStep = 0.1f;
 
 bool PauseLayer::init(RenderTexture *snapshoot)
 {
-	nswos::overrideFrames(); // UI art for this screen's BlackSoul frames
+	nswos::overrideFrames(); // UI art for this screen's Kenshin frames
 	if (!Layer::init())
 		return false;
 

@@ -190,7 +190,7 @@ def cmd_install(args) -> int:
 
 def cmd_test(args) -> int:
     """Launch the game and monitor logcat for errors."""
-    pkg = "com.blacksoul.narutosenki"
+    pkg = "com.kenshin.narutosenki"
     activity = f"{pkg}/.NarutoSenki"
 
     if shutil.which("adb") is None:
@@ -385,7 +385,7 @@ def cmd_extract_sprites(args) -> int:
 
 
 def cmd_make_hero_ui(args) -> int:
-    """Generate standardized Blacksoul hero UI assets from input artwork."""
+    """Generate standardized Kenshin hero UI assets from input artwork."""
     ui_script = Path(__file__).resolve().parent / "make_hero_ui.py"
     if not ui_script.is_file():
         print(f"[NARSEN_ERR] Script make_hero_ui.py not found at {ui_script}")

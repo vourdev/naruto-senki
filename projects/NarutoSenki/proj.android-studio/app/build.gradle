@@ -15,7 +15,7 @@ android {
     buildToolsVersion "31.0.0"
 
     defaultConfig {
-        applicationId "com.blacksoul.narutosenki"
+        applicationId "com.kenshin.narutosenki"
         minSdkVersion 21
         //noinspection ExpiredTargetSdkVersion
         targetSdkVersion 31

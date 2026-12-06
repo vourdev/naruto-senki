@@ -419,3 +419,30 @@ class StanceKitTests(unittest.TestCase):
         for hero in ("Hashirama", "PainRoninSamurai", "Rasa", "Pakura", "RoshiEdo", "Mifune", "Utakata"):
             self.assertNotIn((hero, "stance-no-change"), bad, hero)
             self.assertNotIn((hero, "stance-duration"), bad, hero)
+
+
+class BrandingTest(unittest.TestCase):
+    def test_android_package_and_jni_are_kenshin_and_app_name_is_nswos(self):
+        android = L.PROJECT_ROOT / "proj.android-studio" / "app"
+        self.assertIn('applicationId "com.kenshin.narutosenki"', (android / "build.gradle").read_text())
+        self.assertIn('package="com.kenshin.narutosenki"', (android / "AndroidManifest.xml").read_text())
+        java_new = android / "src" / "com" / "kenshin" / "narutosenki" / "NarutoSenki.java"
+        java_old = android / "src" / "com" / "blacksoul" / "narutosenki" / "NarutoSenki.java"
+        self.assertTrue(java_new.exists(), "NarutoSenki.java must live under com/kenshin/narutosenki")
+        self.assertFalse(java_old.exists(), "legacy com/blacksoul/narutosenki directory must be removed")
+        self.assertIn("package com.kenshin.narutosenki;", java_new.read_text())
+        jni = (L.PROJECT_ROOT / "Classes" / "Online" / "OnlineService.cpp").read_text()
+        self.assertIn("com/kenshin/narutosenki/NarutoSenki", jni)
+        self.assertNotIn("com/blacksoul/narutosenki", jni)
+        self.assertIn('com.kenshin.narutosenki', (L.PROJECT_ROOT / "tools" / "narsen.py").read_text())
+        self.assertIn('com.kenshin.narutosenki', (L.PROJECT_ROOT / "tools" / "quick_training.sh").read_text())
+        for rel in ("res/values/strings.xml", "res/values-en/strings.xml"):
+            self.assertIn('<string name="app_name">NSWOS</string>', (android / rel).read_text())
+
+    def test_no_blacksoul_wording_left_in_runtime_sources(self):
+        hits = []
+        for sub in ("Classes", "lua"):
+            for p in (L.PROJECT_ROOT / sub).rglob("*"):
+                if p.is_file() and "blacksoul" in p.read_text(errors="ignore").lower():
+                    hits.append(str(p.relative_to(L.PROJECT_ROOT)))
+        self.assertEqual(hits, [])

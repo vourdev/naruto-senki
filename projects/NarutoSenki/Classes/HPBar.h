@@ -16,7 +16,7 @@ public:
 	void setBottomFrame(SpriteFrame *frame);
 	// on-screen width of the plate (centre the bar over a unit with it)
 	float getDisplayWidth() const;
-	// registers the new art under the BlackSoul hpBar / flogBar frame names (idempotent)
+	// registers the new art under the Kenshin hpBar / flogBar frame names (idempotent)
 	static void registerNswosFrames();
 
 	PROP(CharacterBase *, _delegate, Delegate);

@@ -226,7 +226,7 @@ static inline void registerCustomHeroUISprites()
 		addSingleSpriteIfExists(format("Gears/gearDetail_{:02d}.png", g), format("gearDetail_{:02d}.png", g));
 	}
 	// every small gear icon (result screen, Training inspector, HUD fallback) uses the new
-	// art instead of the 34 px Blacksoul icons from Gears.plist
+	// art instead of the 34 px Kenshin icons from Gears.plist
 	for (int g = 0; g <= 14; ++g)
 	{
 		const string path = format("UI/NSWOS/hud/smallgear_{:02d}.png", g);

@@ -1,6 +1,6 @@
-# Naruto Senki by Blacksoul
+# Naruto Senki by Kenshin
 
-**Naruto Senki by Blacksoul** adalah modifikasi penuh dari game legendaris *Naruto Senki* (Cocos2d-x 2.2.6 Engine). Project ini mengintegrasikan seluruh aset dari NSVK (Kuroza Menshi), rebranding total, standarisasi bahasa Inggris, mode 100% offline, pembukaan seluruh skill (*Unlock All Skills*), optimalisasi launcher icon modern, dan perbaikan shader OpenGL ES 3.0 untuk Android modern (API 21 - 34+).
+**NSWOS (Kenshin Edition)** adalah modifikasi penuh dari game legendaris *Naruto Senki* (Cocos2d-x 2.2.6 Engine). Project ini mengintegrasikan seluruh aset dari NSVK (Kuroza Menshi), rebranding total, standarisasi bahasa Inggris, mode 100% offline, pembukaan seluruh skill (*Unlock All Skills*), optimalisasi launcher icon modern, dan perbaikan shader OpenGL ES 3.0 untuk Android modern (API 21 - 34+).
 
 ---
 
@@ -10,7 +10,7 @@ Struktur direktori telah dirapikan agar memudahkan tracking, pengembangan, dan m
 
 ```
 NARSEN/
-├── NarutoSenki-by-Blacksoul.apk     # File APK final siap main (160 MB, Dual-Arch 64-bit & 32-bit)
+├── NarutoSenki-by-Kenshin.apk     # File APK final siap main (160 MB, Dual-Arch 64-bit & 32-bit)
 ├── README.md                        # Dokumentasi utama project
 │
 ├── NarutoSenki-Blacksoul/           # Source code utama (Cocos2d-x C++, Lua, & Android Studio)
@@ -48,8 +48,8 @@ NARSEN/
 
 | Fitur / Komponen | Keterangan |
 | :--- | :--- |
-| **Nama Aplikasi** | **Naruto Senki by Blacksoul** |
-| **Package Name** | `com.blacksoul.narutosenki` |
+| **Nama Aplikasi** | **NSWOS (Kenshin Edition)** |
+| **Package Name** | `com.kenshin.narutosenki` |
 | **Konektivitas** | **100% Fully Offline** (Izin `android.permission.INTERNET` & menu Network dihapus) |
 | **Mode Permainan** | **9 Game Modes Terbuka Penuh** (1v1, 3v3 Classic, 4v4 Team Battle, HardCore 4v4, Boss 3v1, Clone 3v3, 2v2 Tower Survival, Random Deathmatch, dan Training Dummy Mode) |
 | **Bahasa Game** | **100% Bahasa Inggris Standar** (`locales: en` di `strings.xml` & `GameModeLayer`) |
@@ -57,7 +57,7 @@ NARSEN/
 | **Roster Karakter** | **66 Karakter (4 Halaman Penuh)** di menu seleksi dengan kartu HD dari NSVK & NSV2 |
 | **Sistem Skill** | **Unlock All Skills** (Ougis 1 dan Ougis 2 langsung aktif sejak Level 1) |
 | **Launcher Icon** | Ikon adaptive modern dengan safe-zone padding & legacy icon (`narsen-icon.png`) |
-| **Splash Intro** | Logo Blacksoul (`blacksoul.jpeg`) menggantikan splash lama `zakume.png` |
+| **Splash Intro** | Logo Kenshin (`blacksoul.jpeg`) menggantikan splash lama `zakume.png` |
 | **Dekripsi Sprite NSVK** | Pemecahan algoritma multi-chunk continuous XOR keystream tanpa header pada chunk lanjutan (268 PNG tervalidasi 100% CRC32) |
 | **Shader Fix** | Patch OpenGL ES 3.0 pada `CCGLProgram.cpp` agar render grafis tidak hitam di HP/emulator modern |
 | **Arsitektur CPU** | **64-bit (`arm64-v8a`)** & **32-bit (`armeabi-v7a`)** |
@@ -92,10 +92,10 @@ Output APK akan otomatis ter-generate di:
 
 ### 2. Menginstal ke HP / Emulator
 ```bash
-adb install -r /Users/zero/Projects/NARSEN/NarutoSenki-by-Blacksoul.apk
+adb install -r /Users/zero/Projects/NARSEN/NarutoSenki-by-Kenshin.apk
 ```
 
 ### 3. Menjalankan Game via ADB
 ```bash
-adb shell am start -n com.blacksoul.narutosenki/com.blacksoul.narutosenki.NarutoSenki
+adb shell am start -n com.kenshin.narutosenki/com.kenshin.narutosenki.NarutoSenki
 ```

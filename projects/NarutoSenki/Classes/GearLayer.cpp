@@ -237,7 +237,7 @@ bool GearLayer::isInList(const Vec2 &p) const
 
 bool GearLayer::init(RenderTexture *snapshoot)
 {
-	nswos::overrideFrames(); // new art for this screen's BlackSoul frames
+	nswos::overrideFrames(); // new art for this screen's Kenshin frames
 	RETURN_FALSE_IF(!Layer::init());
 
 	SimpleAudioEngine::sharedEngine()->stopAllEffects();

@@ -134,7 +134,7 @@ function GameScene:onFinish()
     end
 
     self:performWithDelay(function()
-        -- the logo is the cheat button (7 taps), as on the old BlackSoul title
+        -- the logo is the cheat button (7 taps), as on the old Kenshin title
         local logo = nswos.imageItem('title/logo', 0.86, handler(self, GameScene.onLogoClick), 'title/logo')
         logo:setOpacity(0)
         logo:runAction(CCFadeIn:create(0.8))

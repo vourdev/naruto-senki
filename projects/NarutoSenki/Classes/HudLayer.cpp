@@ -1909,7 +1909,7 @@ void HudLayer::applyCustomHudLayout()
 	syncSkillRings();
 }
 
-// Black bevel ring over the BlackSoul skill icons; follows the button position and scale
+// Black bevel ring over the Kenshin skill icons; follows the button position and scale
 void HudLayer::syncSkillRings()
 {
 	for (auto btn : {skill1Button, skill2Button, skill3Button, skill4Button, skill5Button})

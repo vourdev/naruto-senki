@@ -1,7 +1,7 @@
 --
 -- Front-end theme helpers (Lua mirror of Classes/UI/NswosTheme.hpp).
 --
--- The reference UI is laid out on a 640x352 design; BlackSoul uses 570x320 (fixed height), so every
+-- The reference UI is laid out on a 640x352 design; Kenshin uses 570x320 (fixed height), so every
 -- source coordinate goes through nswos.u(). Art lives in Resources/UI/NSWOS/<key>.png and is
 -- built by tools/build_nswos_ui.py, which also generates lua/ui/NswosAssets.lua (the
 -- stored/raw ratio of each asset). Call sites only state the source scale.
@@ -135,7 +135,7 @@ function nswos.textScale(font, heightUnits)
     return heightUnits / lineHeight
 end
 
---- Source (640x352) design units -> BlackSoul design units
+--- Source (640x352) design units -> Kenshin design units
 function nswos.u(v) return v * nswos.K end
 
 function nswos.path(key) return 'UI/NSWOS/' .. key .. '.png' end
@@ -206,7 +206,7 @@ function nswos.leaf(parent, key, nswosScale, x, y, delay, duration, distance)
     return leaf
 end
 
---- re-register BlackSoul frames with the new UI art (Lua mirror of nswos::overrideFrames)
+--- re-register Kenshin frames with the new UI art (Lua mirror of nswos::overrideFrames)
 function nswos.overrideFrames()
     local cache = CCSpriteFrameCache:sharedSpriteFrameCache()
     for _, name in ipairs(NswosAssets.frames or {}) do
