@@ -117,6 +117,8 @@ MANIFEST: dict[str, tuple[Path, float, float]] = {
     "select/button_bg": (SL / "UI" / "startMenu" / "button_bg.png", 0.14, DENSITY),
     "hero/sel/None": (S1 / "SelectButton" / "None.png", 0.27, DENSITY),
     **{f"load/tips_{i}": (S1 / "Background" / f"tips_{i}.png", 0.465, 1.5) for i in range(1, 7)},
+    # user loading art 7..11: 16:9 sources kept at the stock 1896 px width so they share the stock ratio
+    **{f"load/tips_{i}": (WORKSPACE / "raw_assets" / "branding" / "loading_tips" / f"tips_{i}.png", 0.465, 1.5) for i in range(7, 12)},
     # stage select (layout from the reference screenshots)
     "map/bg": (N1 / "Standalone_PNG" / "Maps" / "Select" / "mapSelect_bg.png", 0.40, DENSITY),
     "map/name_bg": (N1 / "Standalone_PNG" / "Maps" / "Select" / "mapName_bg.png", 0.40, DENSITY),

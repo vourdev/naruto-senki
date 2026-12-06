@@ -94,7 +94,7 @@ void LoadLayer::preloadIMG()
 	// zooms in from 1.365 to 0.465 (full screen), an English tip at the bottom, the Tomoe
 	// spinner bottom-right.
 	setRand();
-	const int tipIdx = rand() % 6 + 1;
+	const int tipIdx = rand() % 11 + 1; // load/tips_1..11 (7..11: 736x414 art, own ratio)
 	auto tipsImage = nswos::sprite(format("load/tips_{}", tipIdx), 1.365f);
 	tipsImage->setPosition(Vec2(winSize.width / 2, winSize.height / 2));
 	tipsImage->runAction(ScaleTo::create(1.6f, nswos::scale(format("load/tips_{}", tipIdx), 0.465f)));
