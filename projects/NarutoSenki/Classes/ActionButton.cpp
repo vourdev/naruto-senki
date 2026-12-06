@@ -1,6 +1,7 @@
 #include "ActionButton.h"
 #include "CharacterBase.h"
 #include "HudLayer.h"
+#include "UI/NswosTheme.hpp"
 #include "Utils/Cocos2dxHelper.hpp"
 #include "GameMode/IGameModeHandler.hpp"
 
@@ -62,6 +63,20 @@ bool ActionButton::init(const string &szImage)
 
 	return true;
 }
+
+namespace
+{
+// Ougi readiness: a soft breathing pulse instead of the old FadeOut loop that snapped back to
+// full opacity every 0.5 s.
+void runSoftPulse(Node *n, float half = 0.6f)
+{
+	if (!n)
+		return;
+	n->stopAllActions();
+	n->setOpacity(255);
+	n->runAction(RepeatForever::create(Sequence::create(FadeTo::create(half, 90), FadeTo::create(half, 255), nullptr)));
+}
+} // namespace
 
 void ActionButton::draw()
 {
@@ -641,8 +656,7 @@ void ActionButton::setProgressMark()
 	proressblinkSprite->setPosition(getPosition());
 	proressblinkSprite->setPosition(Vec2(proressmarkSprite->getContentSize().width / 2, proressmarkSprite->getContentSize().height / 2));
 
-	auto fd = FadeOut::create(0.2f);
-	proressblinkSprite->runAction(RepeatForever::create(fd));
+	runSoftPulse(proressblinkSprite, 0.4f);
 	clipper->addChild(proressblinkSprite, 50);
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_LINUX || CC_TARGET_PLATFORM == CC_PLATFORM_WIN32 || CC_TARGET_PLATFORM == CC_PLATFORM_MAC)
@@ -671,14 +685,13 @@ void ActionButton::setProgressMark()
 	_delegate->addChild(progressPointSprite, -25);
 	fitNewOverlay(progressPointSprite);
 
-	auto fd2 = FadeOut::create(0.5f);
 	proressblinkMask = Sprite::createWithSpriteFrameName("icon_bg6.png");
 	proressblinkMask->setPosition(getPosition());
 	proressblinkMask->setAnchorPoint(Vec2(0, 0));
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_LINUX || CC_TARGET_PLATFORM == CC_PLATFORM_WIN32 || CC_TARGET_PLATFORM == CC_PLATFORM_MAC)
 	proressblinkMask->setScale(0.8f);
 #endif
-	proressblinkMask->runAction(RepeatForever::create(fd2));
+runSoftPulse(proressblinkMask);
 
 	_delegate->addChild(proressblinkMask, 200);
 	fitNewOverlay(proressblinkMask);
@@ -712,9 +725,7 @@ void ActionButton::setProgressMark()
 		{
 			if (_delegate->skill4Button->proressblinkMask && !_delegate->skill4Button->_isLock)
 			{
-				_delegate->skill4Button->proressblinkMask->stopAllActions();
-				auto fd3 = FadeOut::create(0.5f);
-				_delegate->skill4Button->proressblinkMask->runAction(RepeatForever::create(fd3));
+				runSoftPulse(_delegate->skill4Button->proressblinkMask);
 			}
 		}
 	}
@@ -757,8 +768,7 @@ void ActionButton::updateProgressMark()
 				if (wasHidden || proressblinkMask->numberOfRunningActions() == 0)
 				{
 					proressblinkMask->stopAllActions();
-					auto fd = FadeOut::create(0.5f);
-					proressblinkMask->runAction(RepeatForever::create(fd));
+					runSoftPulse(proressblinkMask);
 				}
 
 				if (_delegate->skill5Button)
@@ -767,8 +777,7 @@ void ActionButton::updateProgressMark()
 					if (m5 && !_delegate->skill5Button->_isLock && m5->isVisible() && m5->numberOfRunningActions() == 0)
 					{
 						m5->stopAllActions();
-						auto fd2 = FadeOut::create(0.5f);
-						m5->runAction(RepeatForever::create(fd2));
+						runSoftPulse(m5);
 					}
 				}
 			}
@@ -818,8 +827,7 @@ void ActionButton::updateProgressMark()
 				if (wasHidden || proressblinkMask->numberOfRunningActions() == 0)
 				{
 					proressblinkMask->stopAllActions();
-					auto fd = FadeOut::create(0.5f);
-					proressblinkMask->runAction(RepeatForever::create(fd));
+					runSoftPulse(proressblinkMask);
 				}
 
 				if (_delegate->skill4Button)
@@ -828,8 +836,7 @@ void ActionButton::updateProgressMark()
 					if (m4 && !_delegate->skill4Button->_isLock && m4->isVisible() && m4->numberOfRunningActions() == 0)
 					{
 						m4->stopAllActions();
-						auto fd2 = FadeOut::create(0.5f);
-						m4->runAction(RepeatForever::create(fd2));
+						runSoftPulse(m4);
 					}
 				}
 			}
@@ -977,6 +984,8 @@ void ActionButton::clearOugisMark()
 
 void ActionButton::syncOugisOverlays()
 {
+	if (_abType == OUGIS1 || _abType == OUGIS2)
+		syncOugiReadiness();
 	if (!auraSkillSprite)
 		return;
 	const CCSize btnSize = getContentSize();
@@ -988,6 +997,53 @@ void ActionButton::syncOugisOverlays()
 	const bool ready = _delegate && (_abType == OUGIS1 || _abType == OUGIS2) &&
 					   _delegate->getOugisEnable(_abType == OUGIS2) && !_isLock;
 	auraSkillSprite->setVisible(ready);
+}
+
+void ActionButton::syncOugiReadiness()
+{
+	auto gl = getGameLayer();
+	if (!_delegate || !gl || !gl->currentPlayer)
+		return;
+	const bool isOugi2 = _abType == OUGIS2;
+	const bool ready = !_isLock && _delegate->getOugisEnable(isOugi2);
+
+	// dim the icon until the ougi can be cast (setLock keeps its own darker grey)
+	if (!_isLock)
+		setColor(ready ? ccWHITE : ccc3(150, 150, 150));
+
+	// one short flash when it becomes ready
+	if (ready && !_ougiWasReady && getParent())
+	{
+		if (auto flash = Sprite::createWithSpriteFrameName("icon_bg6.png"))
+		{
+			flash->setAnchorPoint(Vec2(0.5f, 0.5f));
+			const CCSize sz = getContentSize();
+			flash->setPosition(getPosition() + Vec2(sz.width, sz.height) * (getScale() * 0.5f));
+			flash->setScale(getScale() * sz.width / MAX(1.0f, flash->getContentSize().width));
+			_delegate->addChild(flash, 210);
+			flash->runAction(Sequence::create(
+				Spawn::create(ScaleBy::create(0.3f, 1.25f), FadeOut::create(0.3f), nullptr),
+				RemoveSelf::create(), nullptr));
+		}
+	}
+	_ougiWasReady = ready;
+
+	// stack badge: how many casts the chakra covers
+	const int ckr = isOugi2 ? static_cast<int>(gl->currentPlayer->getCKR2()) : static_cast<int>(gl->currentPlayer->getCKR());
+	const int per = isOugi2 ? 25000 : 15000;
+	const int stacks = MIN(isOugi2 ? 2 : 3, ckr / per);
+	if (!_ougiStackLabel)
+	{
+		_ougiStackLabel = CCLabelBMFont::create("", nswos::kFont);
+		_ougiStackLabel->setColor(nswos::kColorWarmGold);
+		_ougiStackLabel->setAnchorPoint(Vec2(1.0f, 1.0f));
+		_delegate->addChild(_ougiStackLabel, 215);
+	}
+	_ougiStackLabel->setString(stacks >= 2 ? format("x{}", stacks).c_str() : "");
+	_ougiStackLabel->setVisible(ready && stacks >= 2 && isVisible());
+	const CCSize sz = getContentSize();
+	_ougiStackLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Body * 1.05f) * getScale() / MAX(0.01f, _ovlBaseScale > 0 ? _ovlBaseScale : getScale()));
+	_ougiStackLabel->setPosition(getPosition() + Vec2(sz.width * getScale() * 1.02f, sz.height * getScale() * 1.0f));
 }
 
 void ActionButton::fitNewOverlay(Node *node)

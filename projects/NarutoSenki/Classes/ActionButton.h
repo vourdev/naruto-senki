@@ -17,6 +17,8 @@ public:
 	Sprite *progressPointSprite;
 	Sprite *proressblinkMask;
 	Sprite *auraSkillSprite;
+	CCLabelBMFont *_ougiStackLabel = nullptr; // "x2"/"x3" when chakra covers more than one cast
+	bool _ougiWasReady = false;
 	const char *_cost;
 	ClippingNode *clipper;
 	bool _isLock;
@@ -56,6 +58,7 @@ public:
 	void unLock();
 	void clearOugisMark();
 	void syncOugisOverlays();
+	void syncOugiReadiness();
 	// Re-anchor every overlay drawn as a HudLayer sibling (cooldown mark/label, gear sign, ougi
 	// lock + LV label, progress/blink, aura) after the button was moved or rescaled.
 	void syncOverlays();
