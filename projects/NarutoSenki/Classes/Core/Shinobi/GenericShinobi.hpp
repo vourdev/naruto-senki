@@ -60,9 +60,9 @@ protected:
 	/** Cast skill N and trace the reason (debug builds: adb logcat | grep NARSEN_AI). */
 	void aiCastSkill(int skill, const char *reason)
 	{
-		if (isCom())
-			CCLOG("[NARSEN_AI] %s uses skill%d (%s)", getName().c_str(), skill, reason);
+		_aiCastReason = reason; // logged once, by CharacterBase::attack
 		attack(aiButton(skill));
+		_aiCastReason = nullptr;
 	}
 
 	/** Open a stance/beast form once, when an enemy is close and no stance is running. */

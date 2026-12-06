@@ -90,6 +90,7 @@ public:
 
 	bool				_isFlipped;
 	bool				_isHitOne;
+	const char			*_aiCastReason = nullptr; // COM AI reason for the next [NARSEN_AI] cast log
 	bool				_isCatchOne;
 	bool				_isHealing;
 	bool				_isRestoreScheduled;

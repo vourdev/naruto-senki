@@ -4500,9 +4500,14 @@ void CharacterBase::attack(ABType type)
 	// Debug builds only: trace COM skill use to verify each character's AI in gameplay
 	// (adb logcat | grep NARSEN_AI). Stripped from release (COCOS2D_DEBUG=0).
 	if (isCom() && type != NAttack)
-		CCLOG("[NARSEN_AI] %s uses %s", getName().c_str(),
-			  type == SKILL1 ? "skill1" : type == SKILL2 ? "skill2" : type == SKILL3 ? "skill3" :
-			  type == OUGIS1 ? "ougi1" : type == OUGIS2 ? "ougi2" : "other");
+	{
+		const char *slot = type == SKILL1 ? "skill1" : type == SKILL2 ? "skill2" : type == SKILL3 ? "skill3" :
+						   type == OUGIS1 ? "ougi1" : type == OUGIS2 ? "ougi2" : "other";
+		if (_aiCastReason)
+			CCLOG("[NARSEN_AI] %s uses %s (%s)", getName().c_str(), slot, _aiCastReason);
+		else
+			CCLOG("[NARSEN_AI] %s uses %s", getName().c_str(), slot);
+	}
 
 	if (isHudDriven() && type == NAttack)
 	{
