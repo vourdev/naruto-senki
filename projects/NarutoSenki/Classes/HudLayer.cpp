@@ -1674,18 +1674,23 @@ bool HudLayer::getSkillFinish()
 bool HudLayer::getOugisEnable(bool isCKR2)
 {
 	extern GameMode s_GameMode;
+	auto player = getGameLayer() ? getGameLayer()->currentPlayer : nullptr;
+	if (!player)
+		return false;
 	if (s_GameMode == GameMode::Training)
 		return true;
 
 	if (!isCKR2)
 	{
-		uint32_t ckr = getGameLayer()->currentPlayer->getCKR();
-		return ckr >= 15000;
+		if (player->getLV() < 2 && !player->_isCanOugis1)
+			return false;
+		return player->getCKR() >= 15000;
 	}
 	else
 	{
-		uint32_t ckr2 = getGameLayer()->currentPlayer->getCKR2();
-		return ckr2 >= 25000;
+		if (player->getLV() < 4 && !player->_isCanOugis2)
+			return false;
+		return player->getCKR2() >= 25000;
 	}
 }
 
@@ -1824,6 +1829,25 @@ void HudLayer::updateSkillButtons()
 	updateOugiButtonInfo(4);
 	updateOugiButtonInfo(5);
 	updateSpecialSkillButtons();
+
+	// Keep active skill 4 & 5 lock/readiness overlays synchronized across transforms
+	// and form resets without firing spurious unlock flashes.
+	if (skill4Button)
+	{
+		if (skill4Button->_isLock && !player->_isOnlySkillLocked)
+			skill4Button->unLock();
+		skill4Button->resetOugiTransitionState();
+		setCKRLose(false);
+		skill4Button->syncOugisOverlays();
+	}
+	if (skill5Button)
+	{
+		if (skill5Button->_isLock && !player->_isOnlySkillLocked)
+			skill5Button->unLock();
+		skill5Button->resetOugiTransitionState();
+		setCKRLose(true);
+		skill5Button->syncOugisOverlays();
+	}
 }
 
 void HudLayer::updateSpecialSkillButtons()
@@ -2455,6 +2479,9 @@ void HudLayer::openScoreboardModal()
 		_scoreboardModal->addChild(panelBg, 3);
 	}
 
+	constexpr float kCloseSz = 22.0f;
+	const float closeX = frame.inRight - kCloseSz * 0.5f + 4.0f;
+
 	const float headerY = frame.inTop - 8.0f;
 	auto titleLbl = CCLabelBMFont::create("SCOREBOARD", nswos::kFont);
 	titleLbl->setAnchorPoint(Vec2(0.0f, 0.5f));
@@ -2473,12 +2500,10 @@ void HudLayer::openScoreboardModal()
 	_scoreboardTitleClock->setAnchorPoint(Vec2(1.0f, 0.5f));
 	_scoreboardTitleClock->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 1.08f));
 	_scoreboardTitleClock->setColor(nswos::kColorMuted);
-	_scoreboardTitleClock->setPosition(Vec2(frame.inRight, headerY));
+	_scoreboardTitleClock->setPosition(Vec2(closeX - kCloseSz * 0.5f - 8.0f, headerY));
 	_scoreboardModal->addChild(_scoreboardTitleClock, 5);
 
-	// close button: NSWOS gold-framed icon plate with an X, sitting on the panel's top-right
-	// corner (the only element allowed over the frame)
-	constexpr float kCloseSz = 26.0f;
+	// close button: NSWOS icon plate tucked cleanly inside the panel's top-right inner bezel
 	auto makeCloseFace = [&](bool pressed) -> Node * {
 		auto plate = Sprite::create(nswos::path("buttons/icon").c_str());
 		if (!plate)
@@ -2491,8 +2516,8 @@ void HudLayer::openScoreboardModal()
 		x->setColor(pressed ? nswos::kColorText : nswos::kColorWarmGold);
 		x->setPosition(Vec2(plate->getContentSize().width * 0.5f, plate->getContentSize().height * 0.5f));
 		// the plate is stretched non-uniformly; undo it on the glyph
-		x->setScaleX(nswos::textScale(nswos::kFont, nswos::type::Body * 1.1f) / MAX(0.01f, plate->getScaleX()));
-		x->setScaleY(nswos::textScale(nswos::kFont, nswos::type::Body * 1.1f) / MAX(0.01f, plate->getScaleY()));
+		x->setScaleX(nswos::textScale(nswos::kFont, nswos::type::Body * 1.0f) / MAX(0.01f, plate->getScaleX()));
+		x->setScaleY(nswos::textScale(nswos::kFont, nswos::type::Body * 1.0f) / MAX(0.01f, plate->getScaleY()));
 		plate->addChild(x);
 		auto holder = Node::create();
 		holder->setContentSize(CCSize(kCloseSz, kCloseSz));
@@ -2504,7 +2529,7 @@ void HudLayer::openScoreboardModal()
 											  menu_selector(HudLayer::onScoreboardTapped));
 	closeItem->setContentSize(CCSize(kCloseSz, kCloseSz));
 	closeItem->setAnchorPoint(Vec2(0.5f, 0.5f));
-	closeItem->setPosition(Vec2(frame.right - 14.0f * (frame.w / 493.0f), frame.top - 10.0f * (frame.h / 200.0f)));
+	closeItem->setPosition(Vec2(closeX, headerY));
 	auto closeMenu = Menu::create(closeItem, nullptr);
 	closeMenu->setPosition(Vec2(0, 0));
 	closeMenu->setTouchPriority(-135);
@@ -2599,7 +2624,14 @@ void HudLayer::rebuildScoreboardRows()
 		hdr->setPosition(Vec2(colLeft + 4.0f, contentTop));
 		_scoreboardRowsLayer->addChild(hdr);
 
-		// column titles sit over the values they label (stats at fixed fractions of the row)
+		const float avSz = MIN(rowH - 10.0f, 34.0f);
+		const float textLeft = colLeft + 6.0f + avSz + 7.0f;
+		const float textMaxW = MAX(40.0f, colW - (textLeft - colLeft) - 6.0f);
+		const float kX = MAX(colLeft + 74.0f, textLeft + textMaxW * 0.14f);
+		const float dX = kX + MAX(28.0f, textMaxW * 0.16f);
+		const float fX = dX + MAX(28.0f, textMaxW * 0.16f);
+
+		// column titles sit cleanly over the bottom stat values without crowding the team title
 		auto colTitle = [&](const char *text, float x, Vec2 anchor) {
 			auto t = CCLabelBMFont::create(text, nswos::kFont);
 			t->setAnchorPoint(anchor);
@@ -2608,9 +2640,9 @@ void HudLayer::rebuildScoreboardRows()
 			t->setPosition(Vec2(x, contentTop));
 			_scoreboardRowsLayer->addChild(t);
 		};
-		colTitle("K", colLeft + colW * 0.46f, Vec2(0.5f, 0.5f));
-		colTitle("D", colLeft + colW * 0.56f, Vec2(0.5f, 0.5f));
-		colTitle("F", colLeft + colW * 0.66f, Vec2(0.5f, 0.5f));
+		colTitle("K", kX - 2.0f, Vec2(0.5f, 0.5f));
+		colTitle("D", dX - 2.0f, Vec2(0.5f, 0.5f));
+		colTitle("F", fX - 2.0f, Vec2(0.5f, 0.5f));
 		colTitle("ITEMS", colLeft + colW - 6.0f, Vec2(1.0f, 0.5f));
 
 		const float firstRowTop = rowsTop;
@@ -2637,65 +2669,67 @@ void HudLayer::rebuildScoreboardRows()
 				avatar = Sprite::create(nswos::path("result/small/Naruto").c_str());
 			if (avatar && avatar->getContentSize().width > 0)
 			{
-				const float avSz = rowH - 12.0f;
 				avatar->setScale(avSz / MAX(avatar->getContentSize().width, avatar->getContentSize().height));
 				avatar->setPosition(Vec2(colLeft + 6.0f + avSz * 0.5f, ryMid));
 				_scoreboardRowsLayer->addChild(avatar, 1);
 			}
 
-			// Name + (YOU) / [DEAD]
+			// Top line inside row card: full Hero name + (YOU) / [DEAD], scaled to textMaxW
 			std::string disp = CharacterDisplayMeta::getBaseDisplayName(hero->getName());
 			if (disp.empty())
 				disp = hero->getName();
-			if (disp.size() > 12)
-				disp = disp.substr(0, 12);
 			if (isMe)
 				disp += " (YOU)";
 			else if (hero->getState() == State::DEAD)
 				disp += " [DEAD]";
 
+			const float yName = ryMid + rowH * 0.21f;
+			const float yStat = ryMid - rowH * 0.21f;
+
 			auto nameLbl = CCLabelBMFont::create(disp.c_str(), nswos::kFont);
 			nameLbl->setAnchorPoint(Vec2(0.0f, 0.5f));
-			nameLbl->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 0.96f));
+			const float baseNameScale = nswos::textScale(nswos::kFont, nswos::type::Caption * 0.94f);
+			const float rawNameW = MAX(1.0f, nameLbl->getContentSize().width);
+			nameLbl->setScale(MIN(baseNameScale, textMaxW / rawNameW));
 			nameLbl->setColor(isMe ? nswos::kColorWarmGold : nswos::kColorText);
-			nameLbl->setPosition(Vec2(colLeft + rowH + 2.0f, ryMid));
+			nameLbl->setPosition(Vec2(textLeft, yName));
 			_scoreboardRowsLayer->addChild(nameLbl, 1);
 
-			// Stat row: K, D, F icons + values
-			const float statY = ryMid;
+			// Bottom line inside row card: K, D, F icons + values and bought gear icons
 			auto addStat = [&](const char *iconKey, uint32_t val, float xPos) {
 				if (auto ic = Sprite::create(nswos::path(iconKey).c_str()))
 				{
 					if (ic->getContentSize().height > 0)
 					{
-						ic->setScale(10.0f / ic->getContentSize().height);
-						ic->setPosition(Vec2(xPos - 7.0f, statY));
+						ic->setScale(9.5f / ic->getContentSize().height);
+						ic->setPosition(Vec2(xPos - 7.0f, yStat));
 						_scoreboardRowsLayer->addChild(ic, 1);
 					}
 				}
 				auto valLbl = CCLabelBMFont::create(to_cstr(val), nswos::kFont);
 				valLbl->setAnchorPoint(Vec2(0.0f, 0.5f));
-				valLbl->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 0.92f));
+				valLbl->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 0.90f));
 				valLbl->setColor(nswos::kColorText);
-				valLbl->setPosition(Vec2(xPos + 1.0f, statY));
+				valLbl->setPosition(Vec2(xPos + 0.5f, yStat));
 				_scoreboardRowsLayer->addChild(valLbl, 1);
 			};
-			addStat("result/kill_icon", hero->getKillNum(), colLeft + colW * 0.46f);
-			addStat("result/dead_icon", hero->_deadNum, colLeft + colW * 0.56f);
-			addStat("result/frog_icon", hero->_flogNum, colLeft + colW * 0.66f);
+			addStat("result/kill_icon", hero->getKillNum(), kX);
+			addStat("result/dead_icon", hero->_deadNum, dX);
+			addStat("result/frog_icon", hero->_flogNum, fX);
 
-			// Up to 6 bought gear icons
+			// Up to 6 bought gear icons right-aligned on the bottom line
 			int gIdx = 0;
 			const float gearStartX = colLeft + colW - 12.0f;
-			const float gearStep = MIN(13.5f, (colW * 0.22f) / 6.0f);
+			const float gearSpaceW = MAX(42.0f, (colLeft + colW - 10.0f) - (fX + 18.0f));
+			const float gearStep = MIN(13.5f, gearSpaceW / 6.0f);
 			const auto &gears = hero->getGearArray();
 			for (auto it = gears.rbegin(); it != gears.rend() && gIdx < 6; ++it, ++gIdx)
 			{
 				auto gearIcon = Sprite::createWithSpriteFrameName(format("gear_{:02d}.png", (int)(*it)).c_str());
 				if (gearIcon && gearIcon->getContentSize().width > 0)
 				{
-					gearIcon->setScale(12.0f / gearIcon->getContentSize().width);
-					gearIcon->setPosition(Vec2(gearStartX - gIdx * gearStep, statY));
+					gearIcon->setScale(11.5f / gearIcon->getContentSize().width);
+					gearIcon->setPosition(Vec2(gearStartX - gIdx * gearStep, yStat));
 					_scoreboardRowsLayer->addChild(gearIcon, 1);
 				}
 			}
