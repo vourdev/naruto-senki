@@ -9,17 +9,17 @@ function JoinLayer:ctor()
     OnlineUi.chrome(self, 'JOIN ROOM', function() online_backToOnlineMenu() end)
     self._code = ''
 
-    -- Ornate crimson/gold container card (spacious width for manual IP fallback row)
-    local panel = OnlineUi.panel('record/info_box', u(368), u(206))
+    -- Clean NSWOS dark slate container panel (zero ornate gold border)
+    local panel = OnlineUi.darkPanel(u(346), u(196), 235)
     panel:setPosition(display.cx, u(136))
     self:addChild(panel, 3)
 
-    local caption = OnlineUi.label('ROOM CODE', nswos.TYPE.caption * 1.05, nswos.COLORS.gold)
-    caption:setPosition(display.cx, u(216))
+    local caption = OnlineUi.label('ROOM CODE', nswos.TYPE.caption * 1.05, nswos.COLORS.muted)
+    caption:setPosition(display.cx, u(212))
     self:addChild(caption, 5)
 
     local codeField
-    codeField = OnlineUi.addEditBox(self, 5, display.cx, u(190), 124, 'e.g. K7QX', 4, function(text)
+    codeField = OnlineUi.addEditBox(self, 5, display.cx, u(188), 124, 'e.g. K7QX', 4, function(text)
         local upper = string.upper(string.gsub(text or '', '[%s%-]', ''))
         if upper ~= text then codeField.setText(upper) end
         self._code = upper
@@ -32,20 +32,19 @@ function JoinLayer:ctor()
     self:addChild(searchMenu, 5)
     self._searchMenu = searchMenu
 
-    local statusBg = OnlineUi.panel('record/tip_bg', u(312), u(18))
-    statusBg:setOpacity(175)
-    statusBg:setPosition(display.cx, u(106))
-    self:addChild(statusBg, 4)
+    local div = OnlineUi.divider(u(290))
+    div:setPosition(display.cx, u(119))
+    self:addChild(div, 4)
 
-    self._status = OnlineUi.label('Enter the 4-letter code shown on the host phone', nswos.TYPE.caption * 0.98, nswos.COLORS.text)
-    self._status:setPosition(display.cx, u(106))
+    self._status = OnlineUi.label('Enter the 4-letter code shown on the host phone', nswos.TYPE.caption * 0.96, nswos.COLORS.text)
+    self._status:setPosition(display.cx, u(102))
     self:addChild(self._status, 5)
 
-    -- manual IP, shown cleanly inside lower panel once discovery fails
+    -- manual IP fallback row inside the lower panel
     self._ipField = OnlineUi.addEditBox(self, 5, display.cx - u(54), u(64), 162, 'Host IP e.g. 192.168.43.1', 15, nil)
     self._ipField.setVisible(false)
 
-    local connect = OnlineUi.button('CONNECT', 102, function() self:joinByIp() end, 'secondary', 30)
+    local connect = OnlineUi.button('CONNECT', 102, function() self:joinByIp() end, 'secondary', 28)
     self._ipMenu = ui.newMenu({connect})
     self._ipMenu:setPosition(display.cx + u(100), u(64))
     self._ipMenu:setVisible(false)

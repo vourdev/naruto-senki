@@ -10,22 +10,22 @@ OnlineMenu = class('OnlineMenu', function() return display.newLayer() end)
 local u = nswos.u
 
 function OnlineMenu:ctor(message)
-    OnlineUi.chrome(self, 'ONLINE BATTLE', function() online_backToStartMenu() end)
+    -- Match offline Mode Select (GameModeLayer): mode/bg + fog, leaf back button top-left,
+    -- clean tall illustrated cards centered with zero top header plaque or cluttered footer bars.
+    self:addChild(nswos.cover('mode/bg'), -5)
+    nswos.addFogs(self, -4, -3)
 
-    -- Mode subtitle bar under ornate gold divider
-    local subBar = OnlineUi.panel('record/tip_bg', u(260), u(18))
-    subBar:setOpacity(205)
-    subBar:setPosition(display.cx, display.height - u(58))
-    self:addChild(subBar, 4)
-    local subLbl = OnlineUi.label('SELECT ONLINE GAME MODE', nswos.TYPE.caption, nswos.COLORS.gold)
-    subLbl:setPosition(display.cx, display.height - u(58))
-    self:addChild(subLbl, 5)
+    local back = ui.newMenu({nswos.imageItem('menu/back_btn', 0.12, function()
+        nswos.playUiSfx('cancel')
+        online_backToStartMenu()
+    end)})
+    back:setPosition(u(24), display.height - u(18))
+    self:addChild(back, 10)
 
-    -- Mode cards side by side: WIFI BATTLE (left, highlighted) vs CLASSIC (right, Coming Soon)
-    local cardScale = 0.36
+    local cardScale = 194.0 / 496.0
     local cardPad = u(46)
     local halfOffset = (328 * nswos.scale('online/card_wifi', cardScale) + cardPad) * 0.5
-    local cardY = u(156)
+    local cardY = display.cy - 2
 
     OnlineUi.addCardGlow(self, 4, display.cx - halfOffset, cardY, cardScale)
 
@@ -43,40 +43,37 @@ function OnlineMenu:ctor(message)
     cardsMenu:setPosition(display.cx, cardY)
     self:addChild(cardsMenu, 5)
 
-    -- Clean descriptive caption pills beneath both mode cards
-    local captions = {
-        {x = display.cx - halfOffset, text = 'LAN / Hotspot PvP  (2v2 - 4v4)', col = nswos.COLORS.text},
-        {x = display.cx + halfOffset, text = 'Global Matchmaking  -  Coming Soon', col = nswos.COLORS.muted},
-    }
-    for _, c in ipairs(captions) do
-        local bg = OnlineUi.panel('record/tip_bg', u(168), u(17))
-        bg:setOpacity(200)
-        bg:setPosition(c.x, u(56))
-        self:addChild(bg, 4)
-        local lbl = OnlineUi.label(c.text, nswos.TYPE.caption * 0.88, c.col)
-        lbl:setPosition(c.x, u(56))
-        self:addChild(lbl, 5)
-    end
-
-    -- Feedback / Coming Soon notice bar at bottom
-    local tipBg = OnlineUi.panel('record/tip_bg', u(380), u(20))
-    tipBg:setPosition(display.cx, u(22))
-    self:addChild(tipBg, 4)
-    self._hint = OnlineUi.label('Choose Wi-Fi Battle to host or join a local room', nswos.TYPE.caption, nswos.COLORS.muted)
-    self._hint:setPosition(display.cx, u(22))
-    self:addChild(self._hint, 5)
+    self._toastBg = OnlineUi.darkPanel(u(320), u(24), 232)
+    self._toastBg:setPosition(display.cx, u(28))
+    self._toastBg:setVisible(false)
+    self:addChild(self._toastBg, 8)
+    self._hint = OnlineUi.label('', nswos.TYPE.caption, nswos.COLORS.text)
+    self._hint:setPosition(display.cx, u(28))
+    self._hint:setVisible(false)
+    self:addChild(self._hint, 9)
 
     if message and message ~= '' then self:showMessage(message) end
 end
 
 function OnlineMenu:showMessage(text)
     nswos.playUiSfx('error')
-    self._hint:setColor(ccc3(255, 195, 115))
+    self._toastBg:setVisible(true)
+    self._toastBg:stopAllActions()
+    self._toastBg:setOpacity(232)
+    self._hint:setVisible(true)
+    self._hint:setOpacity(255)
+    self._hint:setColor(ccc3(246, 242, 232))
     self._hint:setString(text)
     self._hint:stopAllActions()
+    self._toastBg:runAction(transition.sequence({
+        CCDelayTime:create(2.2),
+        CCFadeOut:create(0.35),
+        CCHide:create(),
+    }))
     self._hint:runAction(transition.sequence({
-        CCScaleTo:create(0.08, nswos.textScale(nswos.FONT, nswos.TYPE.caption) * 1.07),
-        CCScaleTo:create(0.10, nswos.textScale(nswos.FONT, nswos.TYPE.caption)),
+        CCDelayTime:create(2.2),
+        CCFadeOut:create(0.35),
+        CCHide:create(),
     }))
 end
 

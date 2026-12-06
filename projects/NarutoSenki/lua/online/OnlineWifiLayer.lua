@@ -12,18 +12,18 @@ local u = nswos.u
 function OnlineWifiLayer:ctor(message)
     OnlineUi.chrome(self, 'WI-FI BATTLE', function() online_backToModeMenu() end)
 
-    -- Player identity section inside a clean subtle top plaque
-    local nameCardBg = OnlineUi.panel('record/stat_bg', u(220), u(54))
-    nameCardBg:setOpacity(175)
-    nameCardBg:setPosition(display.cx, u(256))
+    -- Clean dark NSWOS container for player identity (no ornate gold box)
+    local nameCardBg = OnlineUi.darkPanel(u(276), u(48), 225)
+    nameCardBg:setPosition(display.cx, u(262))
     self:addChild(nameCardBg, 3)
 
-    local nameCaption = OnlineUi.label('YOUR NINJA NAME', nswos.TYPE.caption, nswos.COLORS.gold)
-    nameCaption:setPosition(display.cx, u(273))
+    local nameCaption = OnlineUi.label('NINJA NAME', nswos.TYPE.caption, nswos.COLORS.muted)
+    nameCaption:setAnchorPoint(1, 0.5)
+    nameCaption:setPosition(display.cx - u(52), u(262))
     self:addChild(nameCaption, 5)
 
     local nameField
-    nameField = OnlineUi.addEditBox(self, 5, display.cx, u(250), 156, 'Player', 12, function(text)
+    nameField = OnlineUi.addEditBox(self, 5, display.cx + u(38), u(262), 144, 'Player', 12, function(text)
         online.setPlayerName(text)
         nameField.setText(online.playerName())
     end)
@@ -34,7 +34,7 @@ function OnlineWifiLayer:ctor(message)
     local cardPad = u(42)
     local halfOffset = (328 * nswos.scale('online/card_create', cardScale) + cardPad) * 0.5
     local leftX, rightX = display.cx - halfOffset, display.cx + halfOffset
-    local cardY = u(132)
+    local cardY = u(138)
 
     local createCard = OnlineUi.makeCard('online/card_create', nil, cardScale, function()
         if online.host(online.playerName()) then
@@ -52,31 +52,27 @@ function OnlineWifiLayer:ctor(message)
     cardsMenu:setPosition(display.cx, cardY)
     self:addChild(cardsMenu, 5)
 
-    -- Subtle descriptor pills directly under each card
+    -- Minimalist caption labels beneath cards (zero boxed tip frames)
     local subItems = {
         {x = leftX, text = 'Host LAN room & share code'},
         {x = rightX, text = 'Enter 4-letter host code'},
     }
     for _, sub in ipairs(subItems) do
-        local subBg = OnlineUi.panel('record/tip_bg', u(150), u(16))
-        subBg:setOpacity(195)
-        subBg:setPosition(sub.x, u(44))
-        self:addChild(subBg, 4)
-        local subLbl = OnlineUi.label(sub.text, nswos.TYPE.caption * 0.88, nswos.COLORS.muted)
+        local subLbl = OnlineUi.label(sub.text, nswos.TYPE.caption * 0.9, nswos.COLORS.muted)
         subLbl:setPosition(sub.x, u(44))
         self:addChild(subLbl, 5)
     end
 
-    -- Footer tip bar
-    local tipBg = OnlineUi.panel('record/tip_bg', u(356), u(19))
-    tipBg:setPosition(display.cx, u(18))
-    self:addChild(tipBg, 4)
-    local hint = OnlineUi.label('All phones must be on the same Wi-Fi or mobile hotspot', nswos.TYPE.caption * 0.92, nswos.COLORS.muted)
-    hint:setPosition(display.cx, u(18))
+    local div = OnlineUi.divider(u(340))
+    div:setPosition(display.cx, u(29))
+    self:addChild(div, 4)
+
+    local hint = OnlineUi.label('All phones must be on the same Wi-Fi or mobile hotspot', nswos.TYPE.caption * 0.9, nswos.COLORS.muted)
+    hint:setPosition(display.cx, u(17))
     self:addChild(hint, 5)
 
-    self._message = OnlineUi.label('', nswos.TYPE.body, ccc3(255, 150, 120))
-    self._message:setPosition(display.cx, u(218))
+    self._message = OnlineUi.label('', nswos.TYPE.body, ccc3(255, 145, 120))
+    self._message:setPosition(display.cx, u(224))
     self:addChild(self._message, 6)
     if message and message ~= '' then self:showMessage(message) end
 end
