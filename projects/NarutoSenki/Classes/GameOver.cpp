@@ -73,7 +73,7 @@ void GameOver::listResult()
 	const float panelTop = panelBot + panelH;
 	const float s = panelW / 690.0f; // raw gameover_bg.png is 690x269
 
-	constexpr const char *kResultFont = "Fonts/nswos_serif.fnt";
+	constexpr const char *kResultFont = nswos::kFont;
 
 	// Top-left spiral back button (no top header bar or close button)
 	auto backItem = nswos::imageItem("menu/back_btn", "menu/back_btn", 0.12f, this, menu_selector(GameOver::onBackToMenu));

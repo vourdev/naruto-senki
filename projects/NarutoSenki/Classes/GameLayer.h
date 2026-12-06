@@ -136,6 +136,8 @@ public:
 	void onPause();
 	void resumeFromPause();
 	void onGear();
+	void closeGear(); // pops the shop scene, or removes the online shop overlay
+	void releaseLocalInput();
 	void playGameOpeningAnimation(float dt);
 	void onGameStart(float dt);
 	void onGameOver(bool isWin);
@@ -206,6 +208,7 @@ public:
 	bool _isPause;
 	bool _isAutoMode = false;
 	GearLayer *_gearLayer = nullptr;
+	bool _gearIsOverlay = false; // online: shop drawn over the running match
 	PauseLayer *_pauseLayer = nullptr;
 
 	bool isAutoMode() const { return _isAutoMode; }

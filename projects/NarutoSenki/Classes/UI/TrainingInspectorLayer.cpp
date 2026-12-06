@@ -464,8 +464,8 @@ void TrainingInspectorLayer::setupUI()
 	_dialogNode->addChild(_gearTagLabel, 10);
 
 	// Serif description text wrapped to the right panel width
-	const float descScale = nswos::textScale(nswos::kFontSerif, 10.5f);
-	_gearDescLabel = CCLabelBMFont::create("", nswos::kFontSerif, 244.0f, kCCTextAlignmentLeft);
+	const float descScale = nswos::textScale(nswos::kFont, 10.5f);
+	_gearDescLabel = CCLabelBMFont::create("", nswos::kFont, 244.0f, kCCTextAlignmentLeft);
 	_gearDescLabel->setScale(descScale);
 	_gearDescLabel->setColor(ccc3(226, 224, 218));
 	_gearDescLabel->setAnchorPoint(Vec2(0, 1.0f));

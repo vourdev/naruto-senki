@@ -1085,7 +1085,7 @@ void GameLayer::removeOugisMark(int type)
 		btn->ougismarkSprite = nullptr;
 	}
 	btn->_isMarkVisable = false;
-	if (!btn->clipper)
+	if (!btn->hasProgressMark())
 	{
 		btn->setProgressMark();
 		btn->updateProgressMark();
@@ -1406,17 +1406,7 @@ void GameLayer::onPause()
 	{
 		// Online pause is local to this player only: do NOT pushScene (which would halt
 		// GameLayer::update, match timers, and network snapshots for the whole room).
-		_onlineJoyX = 0;
-		_onlineJoyY = 0;
-		if (_hudLayer && _hudLayer->_joyStick)
-			_hudLayer->_joyStick->resetPosition();
-		_isAttackButtonRelease = true;
-		if (currentPlayer)
-		{
-			currentPlayer->_isAttackButtonRelease = true;
-			if (currentPlayer->getState() == State::WALK)
-				currentPlayer->idle();
-		}
+		releaseLocalInput();
 
 		Scene *f = dynamic_cast<Scene *>(getParent());
 		if (!f)
@@ -1482,6 +1472,39 @@ void GameLayer::resumeFromPause()
 	_isPause = false;
 }
 
+void GameLayer::releaseLocalInput()
+{
+	_onlineJoyX = 0;
+	_onlineJoyY = 0;
+	if (_hudLayer && _hudLayer->_joyStick)
+		_hudLayer->_joyStick->resetPosition();
+	_isAttackButtonRelease = true;
+	if (currentPlayer)
+	{
+		currentPlayer->_isAttackButtonRelease = true;
+		if (currentPlayer->getState() == State::WALK)
+			currentPlayer->idle();
+	}
+}
+
+void GameLayer::closeGear()
+{
+	if (!_isGear)
+		return;
+	_isGear = false;
+	if (_gearIsOverlay)
+	{
+		_gearIsOverlay = false;
+		auto *layer = _gearLayer;
+		_gearLayer = nullptr;
+		if (layer)
+			layer->removeFromParentAndCleanup(true);
+		return;
+	}
+	_gearLayer = nullptr;
+	Director::sharedDirector()->popScene();
+}
+
 void GameLayer::onGear()
 {
 	extern GameMode s_GameMode;
@@ -1490,6 +1513,28 @@ void GameLayer::onGear()
 	if (_isGear || _isPause || _isExiting || (_hudLayer && _hudLayer->ougisLayer))
 		return;
 	_isGear = true;
+
+	if (_isOnlineGame)
+	{
+		// Like the online pause: the shop is an overlay for this player only. pushScene would stop
+		// GameLayer::update and, on the host, the simulation and snapshots of the whole room.
+		releaseLocalInput();
+		Scene *f = dynamic_cast<Scene *>(getParent());
+		if (!f)
+			f = Director::sharedDirector()->getRunningScene();
+		GearLayer *layer = GearLayer::create(nullptr);
+		if (f && layer)
+		{
+			_gearLayer = layer;
+			_gearIsOverlay = true;
+			f->addChild(layer, 9000);
+		}
+		else
+		{
+			_isGear = false;
+		}
+		return;
+	}
 
 	RenderTexture *snapshoot = RenderTexture::create(winSize.width, winSize.height);
 	Scene *f = dynamic_cast<Scene *>(getParent());
@@ -1570,11 +1615,7 @@ void GameLayer::onGameOver(bool isWin)
 		}
 	}
 	if (_isGear)
-	{
-		_isGear = false;
-		_gearLayer = nullptr;
-		Director::sharedDirector()->popScene();
-	}
+		closeGear();
 
 	RenderTexture *snapshoot = RenderTexture::create(winSize.width, winSize.height);
 	Scene *f = dynamic_cast<Scene *>(getParent());
@@ -1606,6 +1647,8 @@ void GameLayer::cleanupMatchResources(bool endAudioEngine)
 		_pauseLayer = nullptr;
 		_isPause = false;
 	}
+	if (_gearIsOverlay)
+		closeGear();
 	CCNotificationCenter::sharedNotificationCenter()->purgeNotificationCenter();
 
 	unscheduleUpdate();
@@ -2291,8 +2334,7 @@ void GameLayer::keyEventHandle(GLFWwindow *window, int key, int scancode, int ke
 			}
 			else if (_gLayer->_isGear)
 			{
-				Director::sharedDirector()->popScene();
-				_gLayer->_isGear = false;
+				_gLayer->closeGear();
 			}
 			else
 			{
@@ -2305,8 +2347,7 @@ void GameLayer::keyEventHandle(GLFWwindow *window, int key, int scancode, int ke
 		{
 			if (_gLayer->_isGear)
 			{
-				Director::sharedDirector()->popScene();
-				_gLayer->_isGear = false;
+				_gLayer->closeGear();
 			}
 			else
 			{
@@ -2497,8 +2538,7 @@ void GameLayer::keyEventHandle(int key, int keyState)
 		{
 			if (_gLayer->_isGear)
 			{
-				Director::sharedDirector()->popScene();
-				_gLayer->_isGear = false;
+				_gLayer->closeGear();
 			}
 			else
 			{
@@ -2510,7 +2550,7 @@ void GameLayer::keyEventHandle(int key, int keyState)
 		if (keyState && _gLayer->_isStarted)
 		{
 			if (_gLayer->_isPause) { _gLayer->resumeFromPause(); }
-			else if (_gLayer->_isGear) { Director::sharedDirector()->popScene(); _gLayer->_isGear = false; }
+			else if (_gLayer->_isGear) { _gLayer->closeGear(); }
 			else { _gLayer->onPause(); }
 		}
 		break;

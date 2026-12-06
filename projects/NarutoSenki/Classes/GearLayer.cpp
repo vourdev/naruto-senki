@@ -4,6 +4,27 @@
 #include "HudLayer.h"
 #include "Core/Hero.hpp"
 
+namespace
+{
+// Online shop overlay: swallows touches that would reach the HUD controls under it.
+class ShopTouchBlocker : public Layer
+{
+public:
+	CREATE_FUNC(ShopTouchBlocker);
+	void onEnter() override
+	{
+		Layer::onEnter();
+		Director::sharedDirector()->getTouchDispatcher()->addTargetedDelegate(this, -60, true);
+	}
+	void onExit() override
+	{
+		Director::sharedDirector()->getTouchDispatcher()->removeDelegate(this);
+		Layer::onExit();
+	}
+	bool ccTouchBegan(Touch *, Event *) override { return isVisible(); }
+};
+} // namespace
+
 bool GearButton::init(const char *szImage)
 {
 	RETURN_FALSE_IF(!Sprite::init());
@@ -19,7 +40,10 @@ bool GearButton::init(const char *szImage)
 void GearButton::onEnter()
 {
 	Sprite::onEnter();
-	Director::sharedDirector()->getTouchDispatcher()->addTargetedDelegate(this, -1, false);
+	// online the shop is an overlay over the live HUD (see GameLayer::onGear): stay above the
+	// overlay's touch blocker (-60) and the HUD controls (-50)
+	const bool overlay = getGameLayer() && getGameLayer()->isOnlineGame();
+	Director::sharedDirector()->getTouchDispatcher()->addTargetedDelegate(this, overlay ? -72 : -1, false);
 }
 
 void GearButton::onExit()
@@ -174,7 +198,8 @@ bool ScrewLayer::init()
 void ScrewLayer::onEnter()
 {
 	Layer::onEnter();
-	Director::sharedDirector()->getTouchDispatcher()->addTargetedDelegate(this, 0, false);
+	const bool overlay = getGameLayer() && getGameLayer()->isOnlineGame();
+	Director::sharedDirector()->getTouchDispatcher()->addTargetedDelegate(this, overlay ? -71 : 0, false);
 }
 
 void ScrewLayer::onExit()
@@ -240,15 +265,25 @@ bool GearLayer::init(RenderTexture *snapshoot)
 	nswos::overrideFrames(); // new art for this screen's Kenshin frames
 	RETURN_FALSE_IF(!Layer::init());
 
-	SimpleAudioEngine::sharedEngine()->stopAllEffects();
+	// online (no snapshot): an overlay over the running match, which keeps playing
+	const bool overlay = !snapshoot || !snapshoot->getSprite();
+	if (!overlay)
+		SimpleAudioEngine::sharedEngine()->stopAllEffects();
 	nswos::playUiSfx(nswos::UiSfx::PopupOpen);
 
-	Texture2D *bgTexture = snapshoot->getSprite()->getTexture();
-	Sprite *bg = Sprite::createWithTexture(bgTexture);
-	bg->setAnchorPoint(Vec2(0, 0));
-	bg->setFlipY(true);
-	addChild(bg, 0);
-	addChild(LayerColor::create(ccc4(0, 0, 0, 110), winSize.width, winSize.height), 1);
+	if (!overlay)
+	{
+		Texture2D *bgTexture = snapshoot->getSprite()->getTexture();
+		Sprite *bg = Sprite::createWithTexture(bgTexture);
+		bg->setAnchorPoint(Vec2(0, 0));
+		bg->setFlipY(true);
+		addChild(bg, 0);
+	}
+	else if (auto *blocker = ShopTouchBlocker::create())
+	{
+		addChild(blocker, 0);
+	}
+	addChild(LayerColor::create(ccc4(0, 0, 0, overlay ? 140 : 110), winSize.width, winSize.height), 1);
 
 	// Shop (gear_bg art): list on the left, detail column on the right,
 	// 3 equipped slots and the gold box along the bottom, back leaf top-left
@@ -375,10 +410,9 @@ void GearLayer::confirmPurchase()
 void GearLayer::onResume(Ref *sender)
 {
 	nswos::playUiSfx(nswos::UiSfx::PopupClose);
-	getGameLayer()->getHudLayer()->updateGears();
-	Director::sharedDirector()->popScene();
-
-	getGameLayer()->_isGear = false;
+	auto *gl = getGameLayer();
+	gl->getHudLayer()->updateGears();
+	gl->closeGear(); // may release this layer: nothing after this
 }
 
 void GearLayer::onGearBuy(Ref *sender)

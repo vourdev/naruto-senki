@@ -174,7 +174,6 @@ bool HudLayer::init()
 		addSingleSprite(format("UI/KillBanner/{}", fn), format("killbanner_{}", fn));
 	}
 	addSprites("UI/Ultimate/Ultimate.plist");
-	addSprites("UI/Ultimate/SkillAura.plist");
 	addSingleSprite("UI/Ultimate/cut_mask.png", "ult_cut_mask.png");
 	addSingleSprite("UI/Ultimate/lockEX.png", "ult_lockEX.png");
 	nswos::overrideFrames();
@@ -936,7 +935,7 @@ void HudLayer::setCKRLose(bool isCRK2)
 		btn->ougismarkSprite->setVisible(false);
 	btn->_isMarkVisable = false;
 
-	if (!btn->clipper)
+	if (!btn->hasProgressMark())
 		btn->setProgressMark();
 	btn->updateProgressMark();
 }
@@ -1366,7 +1365,8 @@ void HudLayer::onBuffSlotTapped(const std::string &key)
 	const int rows = static_cast<int>((buffs.size() - 1) / kColsPerRow) + 1;
 	// The card hugs its text: header and body are built first, then the panel is sized to
 	// the wider of the two (was a fixed 212 wide card for one-word buffs too).
-	constexpr float kPad = 11.0f, kMinW = 96.0f, kMaxW = 260.0f, kBodyScale = 0.23f;
+	constexpr float kPad = 11.0f, kMinW = 96.0f, kMaxW = 260.0f;
+	const float kBodyScale = nswos::textScale(nswos::kFont, nswos::type::Caption * 1.05f);
 
 	std::string timePart = (found->timed && found->duration > 0.0f)
 		? format("{}s", static_cast<int>(ceilf(MAX(0.1f, found->remaining))))
@@ -1379,9 +1379,9 @@ void HudLayer::onBuffSlotTapped(const std::string &key)
 
 	const std::string descStr = found->detail.empty() ? "Active buff effect." : found->detail;
 	// measure unwrapped first: a label created with a wrap width may report that width
-	_buffTooltipBody = CCLabelBMFont::create(descStr.c_str(), Fonts::Default);
+	_buffTooltipBody = CCLabelBMFont::create(descStr.c_str(), nswos::kFont);
 	if (_buffTooltipBody->getContentSize().width * kBodyScale > kMaxW - 2 * kPad)
-		_buffTooltipBody = CCLabelBMFont::create(descStr.c_str(), Fonts::Default, (kMaxW - 2 * kPad) / kBodyScale, kCCTextAlignmentLeft);
+		_buffTooltipBody = CCLabelBMFont::create(descStr.c_str(), nswos::kFont, (kMaxW - 2 * kPad) / kBodyScale, kCCTextAlignmentLeft);
 	_buffTooltipBody->setAnchorPoint(Vec2(0.0f, 1.0f));
 	_buffTooltipBody->setColor(nswos::kColorText);
 	_buffTooltipBody->setScale(kBodyScale);
@@ -2385,21 +2385,28 @@ void HudLayer::onScoreboardTapped(Ref *sender)
 
 namespace
 {
-// Scoreboard panel geometry, shared by the modal chrome and the rows (proportional to the screen;
-// the options/panel art has a bevel, so content keeps kSbPad inside it).
+// Scoreboard panel geometry, shared by the modal chrome and the rows (proportional to the screen).
+// The options/panel art (493x200) is stretched to the frame: a transparent shadow margin and a
+// grey bevel take ~22 texels on each side, so everything is laid out inside `in*`.
 struct ScoreboardFrame
 {
-	float w, h, left, bot, top;
+	float w, h, left, bot, top, right;
+	float inLeft, inRight, inTop, inBot; // content area inside the bevel
 };
-constexpr float kSbPad = 16.0f;
 ScoreboardFrame scoreboardFrame(const CCSize &win)
 {
 	ScoreboardFrame f;
 	f.w = MIN(win.width * 0.86f, 620.0f);
-	f.h = MIN(win.height * 0.84f, 300.0f);
+	f.h = MIN(win.height * 0.86f, 300.0f);
 	f.left = (win.width - f.w) * 0.5f;
 	f.bot = (win.height - f.h) * 0.5f;
 	f.top = f.bot + f.h;
+	f.right = f.left + f.w;
+	const float sx = f.w / 493.0f, sy = f.h / 200.0f;
+	f.inLeft = f.left + 24.0f * sx + 8.0f;
+	f.inRight = f.right - 24.0f * sx - 8.0f;
+	f.inTop = f.top - 18.0f * sy - 8.0f;
+	f.inBot = f.bot + 22.0f * sy + 8.0f;
 	return f;
 }
 } // namespace
@@ -2430,8 +2437,6 @@ void HudLayer::openScoreboardModal()
 	const ScoreboardFrame frame = scoreboardFrame(winSize);
 	const float modalW = frame.w;
 	const float modalH = frame.h;
-	const float leftX = frame.left;
-	const float botY = frame.bot;
 
 	// Absorb taps inside the modal panel so they don't close the dialog or pan the camera
 	auto absorbItem = MenuItem::create(nullptr, nullptr);
@@ -2450,12 +2455,12 @@ void HudLayer::openScoreboardModal()
 		_scoreboardModal->addChild(panelBg, 3);
 	}
 
-	const float headerY = frame.top - kSbPad - 9.0f;
+	const float headerY = frame.inTop - 8.0f;
 	auto titleLbl = CCLabelBMFont::create("SCOREBOARD", nswos::kFont);
 	titleLbl->setAnchorPoint(Vec2(0.0f, 0.5f));
 	titleLbl->setScale(nswos::textScale(nswos::kFont, nswos::type::Body * 1.08f));
 	titleLbl->setColor(nswos::kColorWarmGold);
-	titleLbl->setPosition(Vec2(leftX + kSbPad + 4.0f, headerY));
+	titleLbl->setPosition(Vec2(frame.inLeft, headerY));
 	_scoreboardModal->addChild(titleLbl, 5);
 
 	_scoreboardHeaderScore = CCLabelBMFont::create("", nswos::kFont);
@@ -2468,39 +2473,50 @@ void HudLayer::openScoreboardModal()
 	_scoreboardTitleClock->setAnchorPoint(Vec2(1.0f, 0.5f));
 	_scoreboardTitleClock->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 1.08f));
 	_scoreboardTitleClock->setColor(nswos::kColorMuted);
-	_scoreboardTitleClock->setPosition(Vec2(leftX + modalW - kSbPad - 34.0f, headerY));
+	_scoreboardTitleClock->setPosition(Vec2(frame.inRight, headerY));
 	_scoreboardModal->addChild(_scoreboardTitleClock, 5);
 
-	// close button: small dark plate with an X
-	auto makeCloseFace = [](bool pressed) -> Node * {
-		auto plate = nswos::panelSized(24.0f, 20.0f);
+	// close button: NSWOS gold-framed icon plate with an X, sitting on the panel's top-right
+	// corner (the only element allowed over the frame)
+	constexpr float kCloseSz = 26.0f;
+	auto makeCloseFace = [&](bool pressed) -> Node * {
+		auto plate = Sprite::create(nswos::path("buttons/icon").c_str());
 		if (!plate)
 			return Node::create();
+		plate->setScaleX(kCloseSz / plate->getContentSize().width);
+		plate->setScaleY(kCloseSz / plate->getContentSize().height);
+		if (pressed)
+			plate->setColor(ccc3(200, 200, 200));
 		auto x = CCLabelBMFont::create("X", nswos::kFont);
-		x->setColor(pressed ? nswos::kColorWarmGold : nswos::kColorText);
+		x->setColor(pressed ? nswos::kColorText : nswos::kColorWarmGold);
 		x->setPosition(Vec2(plate->getContentSize().width * 0.5f, plate->getContentSize().height * 0.5f));
 		// the plate is stretched non-uniformly; undo it on the glyph
-		x->setScaleX(nswos::textScale(nswos::kFont, nswos::type::Body) / MAX(0.01f, plate->getScaleX()));
-		x->setScaleY(nswos::textScale(nswos::kFont, nswos::type::Body) / MAX(0.01f, plate->getScaleY()));
+		x->setScaleX(nswos::textScale(nswos::kFont, nswos::type::Body * 1.1f) / MAX(0.01f, plate->getScaleX()));
+		x->setScaleY(nswos::textScale(nswos::kFont, nswos::type::Body * 1.1f) / MAX(0.01f, plate->getScaleY()));
 		plate->addChild(x);
-		return plate;
+		auto holder = Node::create();
+		holder->setContentSize(CCSize(kCloseSz, kCloseSz));
+		plate->setAnchorPoint(Vec2(0, 0));
+		holder->addChild(plate);
+		return holder;
 	};
 	auto closeItem = CCMenuItemSprite::create(makeCloseFace(false), makeCloseFace(true), this,
 											  menu_selector(HudLayer::onScoreboardTapped));
-	closeItem->setContentSize(CCSize(24.0f, 20.0f));
+	closeItem->setContentSize(CCSize(kCloseSz, kCloseSz));
 	closeItem->setAnchorPoint(Vec2(0.5f, 0.5f));
-	closeItem->setPosition(Vec2(leftX + modalW - kSbPad - 12.0f, headerY));
+	closeItem->setPosition(Vec2(frame.right - 14.0f * (frame.w / 493.0f), frame.top - 10.0f * (frame.h / 200.0f)));
 	auto closeMenu = Menu::create(closeItem, nullptr);
 	closeMenu->setPosition(Vec2(0, 0));
 	closeMenu->setTouchPriority(-135);
 	_scoreboardModal->addChild(closeMenu, 6);
 
-	auto topDiv = LayerColor::create(ccc4(185, 195, 210, 72), modalW - 2 * kSbPad, 1.0f);
-	topDiv->setPosition(Vec2(leftX + kSbPad, headerY - 14.0f));
+	const float dividerY = headerY - 13.0f;
+	auto topDiv = LayerColor::create(ccc4(185, 195, 210, 72), frame.inRight - frame.inLeft, 1.0f);
+	topDiv->setPosition(Vec2(frame.inLeft, dividerY));
 	_scoreboardModal->addChild(topDiv, 4);
 
-	auto midDiv = LayerColor::create(ccc4(185, 195, 210, 48), 1.0f, (headerY - 20.0f) - (botY + kSbPad));
-	midDiv->setPosition(Vec2(winSize.width * 0.5f, botY + kSbPad));
+	auto midDiv = LayerColor::create(ccc4(185, 195, 210, 48), 1.0f, (dividerY - 6.0f) - frame.inBot);
+	midDiv->setPosition(Vec2(winSize.width * 0.5f, frame.inBot));
 	_scoreboardModal->addChild(midDiv, 4);
 
 	_scoreboardRowsLayer = Node::create();
@@ -2567,13 +2583,13 @@ void HudLayer::rebuildScoreboardRows()
 	}
 
 	const ScoreboardFrame frame = scoreboardFrame(winSize);
-	const float leftX = frame.left;
-	const float colW = (frame.w - 2 * kSbPad - 12.0f) * 0.5f;
-	const float contentTop = frame.top - kSbPad - 9.0f - 28.0f; // team header line under the title divider
-	// rows fill the space down to the panel bevel (4 rows max: modes are up to 4 VS 4)
-	const float rowGap = 5.0f;
-	const float rowsTop = contentTop - 12.0f;
-	const float rowH = MIN(46.0f, ((rowsTop - (frame.bot + kSbPad)) - 3 * rowGap) / 4.0f);
+	constexpr float kColGap = 14.0f; // each column keeps half of it from the centre divider
+	const float colW = (frame.inRight - frame.inLeft - kColGap) * 0.5f;
+	const float contentTop = frame.inTop - 8.0f - 13.0f - 13.0f; // team header line under the title divider
+	// rows fill the space down to the inner edge (4 rows max: modes are up to 4 VS 4)
+	const float rowGap = 4.0f;
+	const float rowsTop = contentTop - 10.0f;
+	const float rowH = MIN(46.0f, ((rowsTop - frame.inBot) - 3 * rowGap) / 4.0f);
 
 	auto drawColumn = [&](const std::vector<Hero *> &team, float colLeft, bool isKonoha) {
 		auto hdr = CCLabelBMFont::create(isKonoha ? "KONOHA" : "AKATSUKI", nswos::kFont);
@@ -2592,9 +2608,9 @@ void HudLayer::rebuildScoreboardRows()
 			t->setPosition(Vec2(x, contentTop));
 			_scoreboardRowsLayer->addChild(t);
 		};
-		colTitle("K", colLeft + colW * 0.50f, Vec2(0.5f, 0.5f));
-		colTitle("D", colLeft + colW * 0.60f, Vec2(0.5f, 0.5f));
-		colTitle("F", colLeft + colW * 0.70f, Vec2(0.5f, 0.5f));
+		colTitle("K", colLeft + colW * 0.46f, Vec2(0.5f, 0.5f));
+		colTitle("D", colLeft + colW * 0.56f, Vec2(0.5f, 0.5f));
+		colTitle("F", colLeft + colW * 0.66f, Vec2(0.5f, 0.5f));
 		colTitle("ITEMS", colLeft + colW - 6.0f, Vec2(1.0f, 0.5f));
 
 		const float firstRowTop = rowsTop;
@@ -2664,9 +2680,9 @@ void HudLayer::rebuildScoreboardRows()
 				valLbl->setPosition(Vec2(xPos + 1.0f, statY));
 				_scoreboardRowsLayer->addChild(valLbl, 1);
 			};
-			addStat("result/kill_icon", hero->getKillNum(), colLeft + colW * 0.50f);
-			addStat("result/dead_icon", hero->_deadNum, colLeft + colW * 0.60f);
-			addStat("result/frog_icon", hero->_flogNum, colLeft + colW * 0.70f);
+			addStat("result/kill_icon", hero->getKillNum(), colLeft + colW * 0.46f);
+			addStat("result/dead_icon", hero->_deadNum, colLeft + colW * 0.56f);
+			addStat("result/frog_icon", hero->_flogNum, colLeft + colW * 0.66f);
 
 			// Up to 6 bought gear icons
 			int gIdx = 0;
@@ -2686,6 +2702,6 @@ void HudLayer::rebuildScoreboardRows()
 		}
 	};
 
-	drawColumn(konoha, leftX + kSbPad, true);
-	drawColumn(akatsuki, winSize.width * 0.5f + 6.0f, false);
+	drawColumn(konoha, frame.inLeft, true);
+	drawColumn(akatsuki, frame.inRight - colW, false);
 }
