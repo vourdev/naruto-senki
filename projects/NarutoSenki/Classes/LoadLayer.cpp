@@ -111,6 +111,11 @@ void LoadLayer::preloadIMG()
 		"Tips : Don't get hit by enemy attacks too often to preserve your life",
 		"Tips : Use combo moves for stronger attacks",
 		"Tips : Keep an eye on the mini-map to stay aware of enemy movements",
+		"Tips : Fill your chakra bar to unleash a powerful Ougi",
+		"Tips : Retreat to your base to restore health when you are low",
+		"Tips : Some ninja can transform into a stronger form, use it wisely",
+		"Tips : Turn on AUTO to let your ninja fight on its own",
+		"Tips : Practice your combos in Training before a real battle",
 	};
 	auto tip = CCLabelBMFont::create(kTips[rand() % (sizeof(kTips) / sizeof(kTips[0]))], nswos::kFont);
 	tip->setScale(0.335f * nswos::K);
