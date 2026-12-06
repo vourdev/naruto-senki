@@ -51,10 +51,11 @@ public:
 	PROP_UInt(_timeCount, TimeCount);
 
 	void setLock();
-	void unLock();
+	void unLock(bool suppressFlash = false);
 	void clearOugisMark();
 	void syncOugisOverlays();
 	void syncOugiReadiness();
+	void resetOugiTransitionState();
 	// Re-anchor every overlay drawn as a HudLayer sibling (cooldown mark/label, gear sign, ougi
 	// lock + LV label, progress/blink, aura) after the button was moved or rescaled.
 	void syncOverlays();

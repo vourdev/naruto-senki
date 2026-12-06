@@ -659,6 +659,11 @@ void ActionButton::setProgressMark()
 
 void ActionButton::updateProgressMark()
 {
+	if (_hdIconSprite)
+	{
+		_hdIconSprite->setColor(getColor());
+		_hdIconSprite->setOpacity(getOpacity());
+	}
 	syncOugisOverlays();
 }
 
@@ -693,20 +698,32 @@ void ActionButton::setLock()
 		markSprite->stopAllActions();
 		markSprite->setPercentage(100);
 	}
+	if (_hdIconSprite)
+	{
+		_hdIconSprite->setColor(getColor());
+		_hdIconSprite->setOpacity(getOpacity());
+	}
 	syncOugisOverlays();
 }
 
-void ActionButton::unLock()
+void ActionButton::unLock(bool suppressFlash)
 {
 	_isLock = false;
 	setColor(ccWHITE);
+	if (_hdIconSprite)
+		_hdIconSprite->setColor(ccWHITE);
 	if (markSprite)
 	{
 		markSprite->stopAllActions();
 		markSprite->setPercentage(0);
 	}
 
-	if (_abType == OUGIS1 || _abType == OUGIS2)
+	if (suppressFlash)
+	{
+		resetOugiTransitionState();
+		syncOugisOverlays();
+	}
+	else if (_abType == OUGIS1 || _abType == OUGIS2)
 	{
 		updateProgressMark();
 	}
@@ -771,6 +788,17 @@ void ActionButton::clearOugisMark()
 	}
 }
 
+void ActionButton::resetOugiTransitionState()
+{
+	if (_abType == OUGIS1 || _abType == OUGIS2)
+	{
+		auto gl = getGameLayer();
+		const bool isOugi2 = (_abType == OUGIS2);
+		const bool ready = !_isLock && _delegate && gl && gl->currentPlayer && _delegate->getOugisEnable(isOugi2);
+		_ougiWasReady = ready && isVisible() && hasProgressMark();
+	}
+}
+
 void ActionButton::syncOugisOverlays()
 {
 	if (_abType == OUGIS1 || _abType == OUGIS2)
@@ -791,9 +819,11 @@ void ActionButton::syncOugiReadiness()
 	const Vec2 centre = getPosition() + Vec2(sz.width, sz.height) * (getScale() * 0.5f);
 	const float k = getScale() * sz.width / 176.0f;
 
-	// dim the icon until the ougi can be cast (setLock keeps its own darker grey)
+	// dim the icon distinctly while charging so ready vs charging reads at a glance
 	if (!_isLock)
-		setColor(ready || !hasProgressMark() ? ccWHITE : ccc3(150, 150, 150));
+		setColor(ready || !hasProgressMark() ? ccWHITE : ccc3(115, 115, 115));
+	if (_hdIconSprite)
+		_hdIconSprite->setColor(getColor());
 
 	if (_ougiAura)
 	{
@@ -876,6 +906,11 @@ void ActionButton::syncOverlays()
 	}
 	_ovlPos = getPosition();
 	_ovlScale = getScale();
+	if (_hdIconSprite)
+	{
+		_hdIconSprite->setColor(getColor());
+		_hdIconSprite->setOpacity(getOpacity());
+	}
 	syncOugisOverlays();
 }
 

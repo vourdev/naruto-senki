@@ -14,14 +14,17 @@
 			<e type="setBullet">Konan_Mon0</e>
 			<f>Konan_Idle_03</f>
 			<f>Konan_Idle_04</f>
+			<f>Konan_Idle_03</f>
+			<f>Konan_Idle_02</f>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
 			<f>Konan_Walk_01</f>
 			<e type="setBullet">Konan_Mon0_1</e>
-			<f>Konan_Walk_01</f>
-			<f>Konan_Walk_01</f>
+			<f>Konan_Walk_02</f>
+			<f>Konan_Walk_03</f>
+			<f>Konan_Walk_04</f>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -132,14 +135,14 @@
 		</data>
 		<frame>
 			<e type="setSound">Audio/Konan/skill2.ogg</e>
-			<f>Konan_NAttack_11</f>
-			<f>Konan_NAttack_10</f>
-			<e type="setBullet">Konan_Mon0</e>
+			<f>Konan_Skill03_01</f>
 			<f>Konan_NAttack_08</f>
-			<e type="setMon">Konan_Mon2</e>
+			<e type="setBullet">Konan_Mon0</e>
 			<f>Konan_NAttack_09</f>
+			<e type="setMon">Konan_Mon2</e>
 			<f>Konan_NAttack_10</f>
-			<f>Konan_NAttack_11</f>
+			<f>Konan_NAttack_09</f>
+			<f>Konan_NAttack_08</f>
 		</frame>
 	</action>
 	<action name="skill03">
@@ -155,8 +158,8 @@
 			<f>Konan_Skill03_01</f>
 			<f>Konan_Skill03_02</f>
 			<e type="setBullet">Konan_Mon0</e>
-			<f>Konan_Skill03_03</f> 
-           <e type="setFlipped">10</e>
+			<f>Konan_Skill03_03</f>
+			<e type="setFlipped">10</e>
 			<e type="setBullet">Konan_Mon3</e>
 			<e type="setFlipped">10</e>
 			<e type="setBullet">Konan_Mon3</e>
@@ -219,16 +222,21 @@
 		</data>
 		<frame>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>Konan_NAttack_11</f>
+			<f>Konan_Skill03_01</f>
+			<f>Konan_Skill03_02</f>
 			<e type="setBullet">Konan_Mon0</e>
-			<f>Konan_NAttack_10</f>
+			<f>Konan_Skill03_03</f>
+			<f>Konan_Skill03_04</f>
 			<e type="setOugis">10</e>
-			<f>Konan_NAttack_08</f>
+			<f>Konan_Skill01_01</f>
+			<f>Konan_Skill01_02</f>
 			<e type="setMon">KonanPaperRain</e>
-			<f>Konan_NAttack_09</f>
+			<f>Konan_Skill01_03</f>
 			<e type="setBullet">Konan_Mon0</e>
-			<f>Konan_NAttack_10</f>
-			<f>Konan_NAttack_11</f>
+			<f>Konan_Skill01_04</f>
+			<f>Konan_Skill01_03</f>
+			<f>Konan_Skill01_02</f>
+			<f>Konan_Skill01_01</f>
 		</frame>
 	</action>
 </unit>

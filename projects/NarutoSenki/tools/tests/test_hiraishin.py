@@ -28,8 +28,8 @@ class HiraishinKunaiTest(unittest.TestCase):
         body = re.search(r"void CharacterBase::changeAction2\(\)\s*\{(.*?)\n\}", cpp, re.S).group(1)
         first = body.split("else if")[0]
         throwers = kunai_throwers()
-        self.assertTrue(throwers)
         uses_family = "isHiraishinUser()" in first
+        self.assertTrue(uses_family)
         helper = (PROJECT / "Classes" / "CharacterBase.h").read_text(encoding="utf-8")
         for hero in throwers:
             with self.subTest(hero=hero):

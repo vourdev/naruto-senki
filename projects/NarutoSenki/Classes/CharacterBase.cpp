@@ -4473,11 +4473,14 @@ void CharacterBase::setTransform()
 	if (isPlayer())
 	{
 		getGameLayer()->setHPLose(getHpPercent());
-		getGameLayer()->setCKRLose(false);
-		getGameLayer()->setCKRLose(true);
 		if (getGameLayer()->getHudLayer())
 		{
 			getGameLayer()->getHudLayer()->updateSkillButtons();
+		}
+		else
+		{
+			getGameLayer()->setCKRLose(false);
+			getGameLayer()->setCKRLose(true);
 		}
 	}
 }
