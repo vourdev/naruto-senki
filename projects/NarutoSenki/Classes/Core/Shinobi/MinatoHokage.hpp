@@ -3,6 +3,14 @@
 
 class MinatoHokage : public Hero
 {
+	// MinatoEdoKcm skill frames are 430-690 px canvases with the strike on the front side only
+	float getAttackReach(bool front) override
+	{
+		if (getName() == HeroEnum::MinatoEdoKcm && _state != State::NATTACK)
+			return getDrawnAttackReach(front);
+		return Hero::getAttackReach(front);
+	}
+
 	void perform() override
 	{
 		_mainTarget = nullptr;
