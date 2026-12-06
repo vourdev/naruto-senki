@@ -1833,9 +1833,12 @@ void HudLayer::updateSkillButtons()
 	// Clear stale locks only when HUD ownership transfers between different units,
 	// preserving intentional mode/kit locks (1v1, Lee, Kankuro) and avoiding false flashes.
 	const bool ownerChanged = (_skillButtonOwner != nullptr && _skillButtonOwner != player);
+	auto *heroPlayer = dynamic_cast<Hero *>(player);
+	const bool enableSkill4 = !heroPlayer || heroPlayer->isEnableSkill04();
+	const bool enableSkill5 = !heroPlayer || heroPlayer->isEnableSkill05();
 	if (skill4Button)
 	{
-		if (ownerChanged && skill4Button->_isLock && !player->_isOnlySkillLocked && player->isEnableSkill04())
+		if (ownerChanged && skill4Button->_isLock && !player->_isOnlySkillLocked && enableSkill4)
 			skill4Button->unLock(true);
 		skill4Button->resetOugiTransitionState();
 		setCKRLose(false);
@@ -1843,7 +1846,7 @@ void HudLayer::updateSkillButtons()
 	}
 	if (skill5Button)
 	{
-		if (ownerChanged && skill5Button->_isLock && !player->_isOnlySkillLocked && player->isEnableSkill05())
+		if (ownerChanged && skill5Button->_isLock && !player->_isOnlySkillLocked && enableSkill5)
 			skill5Button->unLock(true);
 		skill5Button->resetOugiTransitionState();
 		setCKRLose(true);

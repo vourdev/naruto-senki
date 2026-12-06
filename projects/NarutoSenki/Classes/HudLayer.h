@@ -10,6 +10,7 @@ constexpr float kHudMarginBottom = 10.0f;
 #define DESKTOP_UI_SCALE 0.8f
 #define DESKTOP_UI_MASK_SCALE 0.8f + 0.04f
 
+class CharacterBase;
 class Hero;
 
 class MiniIcon : public Sprite
@@ -242,7 +243,7 @@ private:
 	CCLabelBMFont *_scoreboardHeaderScore = nullptr;
 
 	bool _isInitPlayerHud = false;
-	Hero *_skillButtonOwner = nullptr;
+	CharacterBase *_skillButtonOwner = nullptr;
 	vector<ReportData> _reportListArray;
 	vector<MiniIcon *> _towerIconArray;
 };
