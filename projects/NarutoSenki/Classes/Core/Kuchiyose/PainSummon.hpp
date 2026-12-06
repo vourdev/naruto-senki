@@ -10,6 +10,7 @@
  */
 class PainSummon : public Hero
 {
+protected:
 	void perform() override
 	{
 		if (_master == nullptr)

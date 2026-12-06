@@ -296,7 +296,7 @@
 			<e type="setSound">Audio/SumireKakei/sumireNue02.ogg</e>
 			<e type="setBullet">SumireKakeiAsapSumire</e>
 			<f>SumireKakei_Skill03_06</f>
-			<e type="setClone">15</e>
+			<e type="setClone">12</e>
 			<f>SumireKakei_Skill03_07</f>
 			<e type="setSound">Audio/SumireKakei/NueF1.ogg</e>
 		</frame>

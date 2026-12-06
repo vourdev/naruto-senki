@@ -439,6 +439,7 @@ SLAIN_TUNE = {
     "Chiyo": (0.85, 0, 0),
     "Cee": (0.7, 0, 4), "Mizuki": (0.7, 0, 4), "Aoba": (0.7, 0, 4), "Raido": (0.7, 0, 4),
     "Motoi": (0.7, 0, 4), "PainRoninSamurai": (0.7, 0, 4), "Rin": (0.83, 0, 0),
+    "HimawariTBV": (0.80, 0, 2),
 }
 
 

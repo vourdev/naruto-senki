@@ -35,7 +35,7 @@
 			<key>frame</key>
 			<string>{{1030,537},{181,269}}</string>
 			<key>offset</key>
-			<string>{9,97.5}</string>
+			<string>{9,32.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -48,7 +48,7 @@
 			<key>frame</key>
 			<string>{{1819,269},{165,274}}</string>
 			<key>offset</key>
-			<string>{31,93}</string>
+			<string>{31,28}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>

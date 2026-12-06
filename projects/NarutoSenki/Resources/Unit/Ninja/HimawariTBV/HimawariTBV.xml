@@ -1,0 +1,573 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">HimawariTBV</p>
+			<p type="attackValue">5500</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">76</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>HimawariTBV_Idle_01</f>
+			<f>HimawariTBV_Idle_02</f>
+			<f>HimawariTBV_Idle_03</f>
+			<f>HimawariTBV_Idle_03</f>
+			<f>HimawariTBV_Idle_02</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>HimawariTBV_Walk_01</f>
+			<f>HimawariTBV_Walk_02</f>
+			<e type="setSound">Audio/HimawariTBV/step3.ogg</e>
+			<f>HimawariTBV_Walk_03</f>
+			<f>HimawariTBV_Walk_04</f>
+			<f>HimawariTBV_Walk_05</f>
+			<e type="setSound">Audio/HimawariTBV/step3.ogg</e>
+			<f>HimawariTBV_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>HimawariTBV_Hurt_01</f>
+			<f>HimawariTBV_Hurt_02</f>
+			<e type="setSound">Audio/HimawariTBV/hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>HimawariTBV_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>HimawariTBV_KnockDown_01</f>
+			<f>HimawariTBV_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>HimawariTBV_KnockDown_03</f>
+			<f>HimawariTBV_KnockDown_03</f>
+			<f>HimawariTBV_KnockDown_04</f>
+			<f>HimawariTBV_KnockDown_04</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>HimawariTBV_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>HimawariTBV_Float_01</f>
+			<e type="setSound">Audio/HimawariTBV/hurt.ogg</e>
+			<e type="setDelay">10</e>
+			<f>HimawariTBV_Float_01</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>HimawariTBV_KnockDown_01</f>
+			<f>HimawariTBV_KnockDown_02</f>
+			<e type="setSound">Audio/HimawariTBV/die.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">90</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>HimawariTBV_NAttack_01</f>
+			<e type="setDelay">5</e>
+			<e type="setMove">12</e>
+			<f>HimawariTBV_NAttack_02</f>
+			<e type="setSound">Audio/HimawariTBV/hit1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/HimawariTBV/combo1.ogg</e>
+			<f>HimawariTBV_NAttack_03</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_NAttack_04</f>
+			<e type="setDelay">5</e>
+			<f>HimawariTBV_NAttack_05</f>
+			<e type="setSound">Audio/HimawariTBV/hit2.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/HimawariTBV/combo2.ogg</e>
+			<f>HimawariTBV_NAttack_06</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_NAttack_07</f>
+			<e type="setDelay">5</e>
+			<f>HimawariTBV_NAttack_08</f>
+			<e type="setSound">Audio/HimawariTBV/hit3.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/HimawariTBV/combo3.ogg</e>
+			<f>HimawariTBV_NAttack_08</f>
+			<f>HimawariTBV_NAttack_09</f>
+			<e type="setDelay">3</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">540</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
+			<p type="combatPoint">1620</p>
+		</data>
+		<frame>
+			<f>HimawariTBV_CHGKICK_01</f>
+			<e type="setDelay">10</e>
+			<e type="setSound">Audio/HimawariTBV/efxjump2.ogg</e>
+			<e type="setChargeB">80</e>
+			<f>HimawariTBV_FlyKick_01</f>
+			<e type="setSound">Audio/HimawariTBV/damage_o2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/HimawariTBV/hea.ogg</e>
+			<e type="setChargeB">80</e>
+			<f>HimawariTBV_FlyKick_02</f>
+			<e type="setChargeB">80</e>
+			<f>HimawariTBV_FlyKick_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">80</e>
+			<f>HimawariTBV_FlyKick_01</f>
+			<e type="setChargeB">80</e>
+			<f>HimawariTBV_FlyKick_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">80</e>
+			<f>HimawariTBV_FlyKick_03</f>
+			<e type="setChargeB">80</e>
+			<f>HimawariTBV_FlyKick_04</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">281</p>
+			<p type="attackRangeX">56</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+			<p type="combatPoint">2250</p>
+		</data>
+		<frame>
+			<f>HimawariTBV_JknChg_01</f>
+			<e type="setSound">Audio/HimawariTBV/baiyan.ogg</e>
+			<e type="setBullet">HimawariTBVByakuganEye</e>
+			<e type="setDelay">30</e>
+			<e type="setChargeB">80</e>
+			<f>HimawariTBV_Jkn_01</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/HimawariTBV/blading_sfx.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/HimawariTBV/chg.ogg</e>
+			<f>HimawariTBV_Jkn_02</f>
+			<e type="setDelay">-5</e>
+			<f>HimawariTBV_Jkn_03</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/HimawariTBV/blading_sfx.ogg</e>
+			<f>HimawariTBV_Jkn_04</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>HimawariTBV_Jkn_05</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/HimawariTBV/blading_sfx.ogg</e>
+			<f>HimawariTBV_Jkn_06</f>
+			<e type="setDelay">-5</e>
+			<e type="setChargeB">80</e>
+			<f>HimawariTBV_Jkn_01</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/HimawariTBV/blading_sfx.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>HimawariTBV_Jkn_02</f>
+			<e type="setDelay">-5</e>
+			<f>HimawariTBV_Jkn_03</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/HimawariTBV/blading_sfx.ogg</e>
+			<f>HimawariTBV_Jkn_04</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>HimawariTBV_Jkn_05</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/HimawariTBV/blading_sfx.ogg</e>
+			<f>HimawariTBV_Jkn_06</f>
+			<e type="setDelay">-5</e>
+			<e type="setChargeB">80</e>
+			<f>HimawariTBV_Jkn_01</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/HimawariTBV/blading_sfx.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>HimawariTBV_Jkn_02</f>
+			<e type="setDelay">-5</e>
+			<f>HimawariTBV_Jkn_03</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/HimawariTBV/blading_sfx.ogg</e>
+			<f>HimawariTBV_Jkn_04</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>HimawariTBV_Jkn_05</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/HimawariTBV/blading_sfx.ogg</e>
+			<f>HimawariTBV_Jkn_06</f>
+			<e type="setDelay">-5</e>
+			<e type="setChargeB">80</e>
+			<f>HimawariTBV_Jkn_01</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/HimawariTBV/blading_sfx.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>HimawariTBV_Jkn_02</f>
+			<e type="setDelay">-5</e>
+			<f>HimawariTBV_Jkn_03</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/HimawariTBV/blading_sfx.ogg</e>
+			<f>HimawariTBV_Jkn_04</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>HimawariTBV_Jkn_05</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/HimawariTBV/blading_sfx.ogg</e>
+			<f>HimawariTBV_Jkn_06</f>
+			<e type="setDelay">-5</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">600</p>
+			<p type="attackRangeX">56</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">20</p>
+			<p type="combatPoint">3000</p>
+		</data>
+		<frame>
+			<f>HimawariTBV_CHGKICK_01</f>
+			<e type="setDelay">20</e>
+			<e type="setSound">Audio/HimawariTBV/efxjump2.ogg</e>
+			<e type="setCharge">350</e>
+			<f>HimawariTBV_ComKick01_01</f>
+			<e type="setSound">Audio/HimawariTBV/skil.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/HimawariTBV/rock_hit.ogg</e>
+			<e type="setDelay">0</e>
+			<f>HimawariTBV_ComKick01_02</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setDelay">0</e>
+			<e type="setChargeB">350</e>
+			<f>HimawariTBV_ComKick01_03</f>
+			<e type="setDelay">0</e>
+			<f>HimawariTBV_ComKick01_04</f>
+			<e type="setDelay">0</e>
+			<e type="setFlipped">10</e>
+			<e type="setCharge">200</e>
+			<f>HimawariTBV_ComKick02_01</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/HimawariTBV/rock_hit.ogg</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_ComKick02_02</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_ComKick02_03</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_ComKick02_04</f>
+			<e type="setDelay">3</e>
+			<e type="setChargeB">0</e>
+			<f>HimawariTBV_ComKick03_01</f>
+			<e type="setDelay">0</e>
+			<f>HimawariTBV_ComKick03_02</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/HimawariTBV/rock_hit2.ogg</e>
+			<e type="setDelay">0</e>
+			<f>HimawariTBV_ComKick03_03</f>
+			<e type="setDelay">0</e>
+			<f>HimawariTBV_ComKick03_04</f>
+			<e type="setDelay">0</e>
+			<f>HimawariTBV_ComKick03_05</f>
+			<e type="setDelay">0</e>
+			<f>HimawariTBV_ComKick03_06</f>
+			<e type="setDelay">0</e>
+			<f>HimawariTBV_Down_01</f>
+			<e type="setSound">Audio/HimawariTBV/landing2.ogg</e>
+			<e type="setDelay">0</e>
+			<f>HimawariTBV_Down_02</f>
+			<e type="setDelay">0</e>
+			<f>HimawariTBV_Down_03</f>
+			<e type="setDelay">0</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1100</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">3300</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/HimawariTBV/lock.ogg</e>
+			<f>HimawariTBV_Lock_01</f>
+			<e type="setSound">Audio/HimawariTBV/baiyan.ogg</e>
+			<e type="setBullet">HimawariTBVByakuganEye</e>
+			<e type="setDelay">30</e>
+			<f>HimawariTBV_TksuChg_01</f>
+			<e type="setBullet">HimawariTBVWaver</e>
+			<e type="setChargeB">390</e>
+			<f>HimawariTBV_Tksu_01</f>
+			<e type="setSound">Audio/HimawariTBV/hit.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/HimawariTBV/hyper_punch.ogg</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_Tksu_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_Tksu_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_Tksu_04</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_Tksu_05</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_Tksu_06</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_Tksu_07</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">74</p>
+			<p type="attackRangeX">72</p>
+			<p type="attackRangeY">56</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">7040</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/HimawariTBV/02.ogg</e>
+			<f>HimawariTBV_Skill05_01</f>
+			<e type="setDelay">10</e>
+			<e type="setSound">Audio/HimawariTBV/chain.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/HimawariTBV/biju.ogg</e>
+			<f>HimawariTBV_Trans_01</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_Trans_02</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_Trans_03</f>
+			<e type="setDelay">10</e>
+			<f>HimawariTBV_Trans_04</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_Trans_05</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_Trans_06</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_Trans_07</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_kyubiCKRStance_01</f>
+			<f>HimawariTBV_kyubiCKRStance_01</f>
+			<f>HimawariTBV_kyubiCKRStance_01</f>
+			<f>HimawariTBV_kyubiCKRStance_02</f>
+			<f>HimawariTBV_kyubiCKRStance_03</f>
+			<e type="setOugis">10</e>
+			<f>HimawariTBV_kyubiCKRCHG_01</f>
+			<e type="setDelay">3</e>
+			<e type="setCharge">400</e>
+			<f>HimawariTBV_kyubiCKRCLAW01_01</f>
+			<e type="setMove">190</e>
+			<f>HimawariTBV_kyubiCKRCLAW01_02</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/HimawariTBV/blade_damage.ogg</e>
+			<e type="setMove">50</e>
+			<f>HimawariTBV_kyubiCKRCLAW01_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>HimawariTBV_kyubiCKRCLAW01_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>HimawariTBV_kyubiCKRCLAW01_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>HimawariTBV_kyubiCKRCLAW01_06</f>
+			<e type="setFlipped">10</e>
+			<f>HimawariTBV_kyubiCKRCHG_01</f>
+			<e type="setMove">180</e>
+			<f>HimawariTBV_kyubiCKRCLAW01_01</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/HimawariTBV/blade_damage.ogg</e>
+			<e type="setMove">50</e>
+			<f>HimawariTBV_kyubiCKRCLAW01_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>HimawariTBV_kyubiCKRCLAW01_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>HimawariTBV_kyubiCKRCLAW01_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>HimawariTBV_kyubiCKRCLAW01_05</f>
+			<f>HimawariTBV_kyubiCKRCLAW01_06</f>
+			<e type="setFlipped">10</e>
+			<f>HimawariTBV_kyubiCKRCHG_01</f>
+			<e type="setMove">180</e>
+			<f>HimawariTBV_kyubiCKRCLAW02_01</f>
+			<e type="setSound">Audio/HimawariTBV/blade_damage.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setMove">70</e>
+			<f>HimawariTBV_kyubiCKRCLAW02_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>HimawariTBV_kyubiCKRCLAW02_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>HimawariTBV_kyubiCKRCLAW02_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setFlipped">10</e>
+			<f>HimawariTBV_kyubiCKRCHG_01</f>
+			<e type="setMove">180</e>
+			<f>HimawariTBV_kyubiCKRCLAW02_01</f>
+			<e type="setSound">Audio/HimawariTBV/blade_damage.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setMove">70</e>
+			<f>HimawariTBV_kyubiCKRCLAW02_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>HimawariTBV_kyubiCKRCLAW02_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>HimawariTBV_kyubiCKRCLAW02_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setFlipped">10</e>
+			<f>HimawariTBV_kyubiCKRCHG_01</f>
+			<e type="setMove">180</e>
+			<f>HimawariTBV_kyubiCKRCLAW02_01</f>
+			<e type="setSound">Audio/HimawariTBV/blade_damage.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setMove">70</e>
+			<f>HimawariTBV_kyubiCKRCLAW02_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>HimawariTBV_kyubiCKRCLAW02_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>HimawariTBV_kyubiCKRCLAW02_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setFlipped">10</e>
+			<f>HimawariTBV_kyubiCKRCHG_01</f>
+			<f>Hiraishin_Effect_01</f>
+			<e type="setSound">Audio/HimawariTBV/ping.ogg</e>
+			<f>Hiraishin_Effect_02</f>
+			<f>Hiraishin_Effect_03</f>
+			<f>HimawariTBV_kyubiCKRNol_01</f>
+			<e type="setDelay">0</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>HimawariTBV_kyubiUlti_01</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/HimawariTBV/blade_damage3.ogg</e>
+			<f>HimawariTBV_kyubiUlti_02</f>
+			<f>HimawariTBV_kyubiUlti_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/HimawariTBV/blade_damage3.ogg</e>
+			<f>HimawariTBV_kyubiUlti_04</f>
+			<f>HimawariTBV_kyubiUlti_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/HimawariTBV/blade_damage3.ogg</e>
+			<f>HimawariTBV_kyubiUlti_06</f>
+			<f>HimawariTBV_kyubiUlti_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/HimawariTBV/blade_damage3.ogg</e>
+			<f>HimawariTBV_kyubiUlti_08</f>
+			<f>HimawariTBV_kyubiUlti_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/HimawariTBV/blade_damage3.ogg</e>
+			<f>HimawariTBV_kyubiUlti_02</f>
+			<f>HimawariTBV_kyubiUlti_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/HimawariTBV/blade_damage3.ogg</e>
+			<f>HimawariTBV_kyubiUlti_04</f>
+			<e type="setSound">Audio/HimawariTBV/biju_mode.ogg</e>
+			<f>HimawariTBV_kyubiUlti_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/HimawariTBV/blade_damage3.ogg</e>
+			<f>HimawariTBV_kyubiUlti_06</f>
+			<f>HimawariTBV_kyubiUlti_07</f>
+			<e type="setSound">Audio/HimawariTBV/blade_damage3.ogg</e>
+			<f>HimawariTBV_kyubiUlti_08</f>
+			<f>HimawariTBV_kyubiUltiBom_01</f>
+			<e type="setMon">HimawariTBVFakeDeidara</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/HimawariTBV/blast.ogg</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_kyubiUltiBom_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_kyubiUltiBom_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_kyubiUltiBom_04</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_kyubiUltiBom_05</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_kyubiUltiBom_06</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_kyubiUltiBom_07</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_kyubiCKRCHG_01</f>
+			<e type="setDelay">30</e>
+			<f>HimawariTBV_BidamCHG_01</f>
+			<e type="setSound">Audio/HimawariTBV/charge2.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_BidamCHG_02</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_BidamCHG_03</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_BidamCHG_04</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_BidamCHG_05</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_BidamCHG_06</f>
+			<e type="setDelay">20</e>
+			<f>HimawariTBV_BidamCHG_07</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_BidamATK_01</f>
+			<e type="setSound">Audio/HimawariTBV/bijudama.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_BidamATK_02</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_BidamATK_03</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_BidamATK_04</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_BidamATK_05</f>
+			<e type="setSound">Audio/HimawariTBV/bombs.ogg</e>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_BidamATK_06</f>
+			<e type="setDelay">3</e>
+			<f>HimawariTBV_BidamATK_07</f>
+			<e type="setDelay">3</e>
+			<e type="setMon">HimawariTBVTsukuyomi</e>
+			<f>HimawariTBV_BidamATK_08</f>
+			<e type="setDelay">12</e>
+			<f>HimawariTBV_KnockDown_03</f>
+			<f>HimawariTBV_KnockDown_03</f>
+			<f>HimawariTBV_KnockDown_04</f>
+			<f>HimawariTBV_KnockDown_04</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<frame />
+	</action>
+	<action name="skill11">
+		<frame />
+	</action>
+	<action name="skill12">
+		<frame />
+	</action>
+</unit>

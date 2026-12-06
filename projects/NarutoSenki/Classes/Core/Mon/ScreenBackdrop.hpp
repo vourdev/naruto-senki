@@ -33,12 +33,20 @@ public:
 		pickReference();
 		follow(0);
 		attack(NAttack); // setDetonation at the end removes it
-		getGameLayer()->addChild(this, kMapOrder + 2);
-		if (s_active++ == 0)
-			setTowersBehind(true);
-		_counted = true;
+		getGameLayer()->addChild(this, isForeground() ? 100 : kMapOrder + 2);
+		if (!isForeground())
+		{
+			if (s_active++ == 0)
+				setTowersBehind(true);
+			_counted = true;
+		}
 		schedule(schedule_selector(ScreenBackdrop::follow), 0.0f);
 	}
+
+protected:
+	virtual bool isForeground() const { return false; }
+
+public:
 
 	void onExit() override
 	{
@@ -122,4 +130,14 @@ private:
 
 	CCSize _refSize;
 	Vec2 _refCentre;
+};
+
+/** Full-screen foreground camera-locked overlay (drawn above units/ground without moving towers). */
+class ScreenOverlay : public ScreenBackdrop
+{
+public:
+	CREATE_FUNC(ScreenOverlay);
+
+protected:
+	bool isForeground() const override { return true; }
 };

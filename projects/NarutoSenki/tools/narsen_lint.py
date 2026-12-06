@@ -67,7 +67,7 @@ KNOWN_EVENTS = {
 # Sheets every battle keeps resident (GameLayer / HudLayer / LoadLayer).
 GLOBAL_SHEETS = [
     "Effects/SkillEffect.plist", "Effects/DamageEffect.plist", "Effects/Shadows.plist",
-    "UI.plist", "UI/hpBar/hpBar.plist", "UI/hpBar/flogBar.plist",
+    "UI/HUD.plist", "UI/hpBar/hpBar.plist", "UI/hpBar/flogBar.plist",
 ]
 
 # Extra sheets LoadLayer::perloadCharIMG loads for a hero (mirror of its name branches).
@@ -105,6 +105,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "ImmortalSasuke": [("deferred", "SasukeRinnegan")],
     "Kiba": [_kuchiyose("Akamaru")],
     "OugaYatsume": [_kuchiyose("OugaYatsumeDog")],
+    "SumireKakei": [_kuchiyose("SumireKakeiNue")],
     "Sasori": [_kugutsu("ThirdKazekage")],
     "MinatoHokage": [_ninja("MinatoEdoKcm"), ("shards", "MinatoEdoKcm", "", "")],
     "Guy": [("plist", "Unit/Ninja/Guy/MGRed.plist"), ("shards", "MGRed", "", "Guy"),
@@ -126,7 +127,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
 PRELOAD_EXTRAS["HokageMinato"] = PRELOAD_EXTRAS["MinatoHokage"]
 
 # Sheets holding UI art for original heroes (frames named {Hero}_avatar.png etc.).
-UI_ATLASES = ["UI.plist", "Ougis.plist"]
+UI_ATLASES = ["UI/HUD.plist"]
 
 NSWOS_CUTIN_ALIASES = {
     "YugitoEdo": "Yugito",
@@ -1392,18 +1393,9 @@ class Linter:
                 if err:
                     report.add(u, "ui-head-bounds", "error", err)
             slain_rel = f"UI/NSWOS/hero/slain/{u}.png"
-            has_slain = self.loader.case.exists(slain_rel) and png_size(self.res / slain_rel) is None if False else (
-                self.loader.case.exists(slain_rel) and png_size(self.res / slain_rel) is not None
-            )
-            has_frame = (
-                self.loader.case.exists(f"UI/{u}_avatar.png")
-                or self.loader.case.exists(f"Report/{u}_rp.png")
-                or norm_frame(f"{u}_avatar") in ui
-                or norm_frame(f"{u}_rp") in ui
-            )
-            if not (has_slain or has_frame):
+            if not (self.loader.case.exists(slain_rel) and png_size(self.res / slain_rel) is not None):
                 report.add(u, "ui-slain-missing", "error",
-                           f"reachable unit missing HasSlain portrait ({slain_rel}, {u}_avatar.png, or {u}_rp.png)")
+                           f"reachable unit missing NSWOS HasSlain portrait ({slain_rel})")
         if self.check_registry and self.res.resolve() == RESOURCES_DIR.resolve():
             uf_path = Path(__file__).resolve().parent / "user_hero_faces.json"
             branding = PROJECT_ROOT.parent.parent.parent / "raw_assets" / "branding"

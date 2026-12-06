@@ -61,13 +61,21 @@ def render_portrait(art: Image.Image, ex: float, ey: float, s: float, scale_mult
     return layer
 
 
-DEFAULT_SCALE_MULT = {"MG": 1.12}
+DEFAULT_SCALE_MULT = {"MG": 1.12, "HimawariTBV": 1.32}
+CUTIN_SRC_OVERRIDE = {
+    "MinatoHokage": (481.0, 240.0, 3.1, "MinatoHokage_EdoCutIn.png"),
+    "MinatoEdoKcm": (2172.0, 445.0, 5.9, "MinatoEdoKcm_CutInSrc.png"),
+}
 
 
 def build(hero: str, scale_mult: float | None = None) -> Path:
-    faces = json.loads((TOOLS_DIR / "user_hero_faces.json").read_text(encoding="utf-8"))
-    ex, ey, s = faces[hero][:3]
-    art = Image.open(USER_HEROES / f"{hero}.png")
+    if hero in CUTIN_SRC_OVERRIDE:
+        ex, ey, s, fname = CUTIN_SRC_OVERRIDE[hero]
+        art = Image.open(USER_HEROES / fname)
+    else:
+        faces = json.loads((TOOLS_DIR / "user_hero_faces.json").read_text(encoding="utf-8"))
+        ex, ey, s = faces[hero][:3]
+        art = Image.open(USER_HEROES / f"{hero}.png")
     sm = DEFAULT_SCALE_MULT.get(hero, 1.0) if scale_mult is None else scale_mult
     layer = render_portrait(art, ex, ey, s, scale_mult=sm)
     dst = OUT / f"{hero}_CutIn.png"

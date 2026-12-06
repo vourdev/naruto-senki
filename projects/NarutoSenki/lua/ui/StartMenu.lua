@@ -66,9 +66,7 @@ function StartMenu:init()
 end
 
 function enterSelectLayer(gameMode, enableCustomSelect)
-    tools.addSprites('UI.plist')
-    tools.addSprites('Ougis.plist')
-    tools.addSprites('Map.plist')
+    tools.addSprites('UI/HUD.plist')
 
     _G.mode = gameMode
     _G.enableCustomSelect = enableCustomSelect
