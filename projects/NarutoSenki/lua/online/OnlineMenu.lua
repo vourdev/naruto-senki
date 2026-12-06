@@ -92,7 +92,7 @@ function enterOnlineMenu(message)
     director.replaceSceneWithBrush(OnlineUi.newScene(OnlineMenu.new()), 1.0)
 end
 
--- back from RoomLayer / JoinLayer / OnlineSelectLayer -> Wi-Fi Battle hub
+-- back from RoomLayer / OnlineSelectLayer -> Wi-Fi Battle lobby
 function online_backToOnlineMenu(message)
     online.leave()
     director.replaceSceneWithFade(OnlineUi.newScene(OnlineWifiLayer.new(message)), 0.4)
