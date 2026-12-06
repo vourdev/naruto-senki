@@ -37,9 +37,12 @@ private:
 	void refreshHudSelection();
 
 	CCLabelBMFont *ai_label = nullptr;
+	CCLabelBMFont *musicLabel = nullptr;
+	CCLabelBMFont *voiceLabel = nullptr;
 
 	void setMainPauseVisible(bool visible);
 	bool toggleComAiState();
+	void refreshAudioLabels();
 
 	void onResume(Ref *sender);
 	void onBackToSelect(Ref *sender);
@@ -48,6 +51,8 @@ private:
 	void onOptions(Ref *sender);
 	void onOptionsClose();
 	void onToggleAI(Ref *sender);
+	void onToggleMusic(Ref *sender);
+	void onToggleVoice(Ref *sender);
 	void onCustomHud(Ref *sender);
 	void onHudReset(Ref *sender);
 	void onHudSave(Ref *sender);

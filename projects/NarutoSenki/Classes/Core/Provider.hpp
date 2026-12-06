@@ -52,6 +52,7 @@
 #include "Shinobi/Shibai.hpp"
 #include "Shinobi/Tsubaki.hpp"
 #include "Shinobi/Urashiki.hpp"
+#include "Shinobi/HimawariTBV.hpp"
 #include "Kuchiyose/PainBanteng.hpp"
 #include "Kuchiyose/PainBadak.hpp"
 #include "Kuchiyose/PainKepiting.hpp"
@@ -351,6 +352,7 @@ public:
 		is("OugaYatsumeDog")				ptr = new OugaYatsumeDog();
 		is("SumireKakeiNue")				ptr = new SumireKakeiNue();
 		is("Matsuri")						ptr = new Matsuri();
+		is("HimawariTBV")					ptr = new HimawariTBV();
 		is("KillerBee")						ptr = new KillerBee();
 		else if (name == "NarutoHokage" || name == "NarutoBaryon") ptr = new NarutoHokage();
 		else if (name == "Momoshiki" || name == "MomoshikiImmortal") ptr = new Momoshiki();

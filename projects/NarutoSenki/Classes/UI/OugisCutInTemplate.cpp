@@ -100,36 +100,6 @@ SpriteFrame *OugisCutInTemplate::resolveFallbackFrame(const std::string &heroNam
 		return nullptr;
 	};
 
-	auto tryHalf = [](const std::string &id) -> SpriteFrame * {
-		if (id.empty())
-			return nullptr;
-		const std::string key = format("{}_half.png", id);
-		if (auto frame = getSpriteFrame(key))
-			return frame;
-		const std::string path = format("Select/{}_half.png", id);
-		if (FileUtils::sharedFileUtils()->isFileExist(path))
-		{
-			addSingleSprite(path, key);
-			return getSpriteFrame(key);
-		}
-		return nullptr;
-	};
-
-	auto tryCutIn = [](const std::string &id) -> SpriteFrame * {
-		if (id.empty())
-			return nullptr;
-		const std::string key = format("{}_CutIn.png", id);
-		if (auto frame = getSpriteFrame(key))
-			return frame;
-		const std::string path = format("Ougis/{}_CutIn.png", id);
-		if (FileUtils::sharedFileUtils()->isFileExist(path))
-		{
-			addSingleSprite(path, key);
-			return getSpriteFrame(key);
-		}
-		return nullptr;
-	};
-
 	for (const auto &cand : candidates)
 	{
 		if (auto frame = tryNswosHalf(cand))
@@ -138,25 +108,12 @@ SpriteFrame *OugisCutInTemplate::resolveFallbackFrame(const std::string &heroNam
 			return frame;
 		}
 	}
-	for (const auto &cand : candidates)
-	{
-		if (auto frame = tryCutIn(cand))
-			return frame;
-	}
-	for (const auto &cand : candidates)
-	{
-		if (auto frame = tryHalf(cand))
-		{
-			isHalfPortrait = true;
-			return frame;
-		}
-	}
-	if (auto frame = tryHalf("Naruto"))
+	if (auto frame = tryNswosHalf("Naruto"))
 	{
 		isHalfPortrait = true;
 		return frame;
 	}
-	return tryCutIn("Naruto");
+	return nullptr;
 }
 
 bool OugisCutInTemplate::initWithData(const std::string &heroName, Group casterGroup, bool isAllySide)

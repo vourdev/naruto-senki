@@ -591,9 +591,11 @@ void LoadLayer::setLoadingAnimation(const char *player, int index)
 		loadingAvator = Sprite::createWithSpriteFrame(walkFrame);
 	else
 	{
-		auto avFrame = getSpriteFrame(format("{}_avatar.png", player));
-		if (!avFrame) avFrame = getSpriteFrame("Naruto_avatar.png");
-		if (avFrame) loadingAvator = Sprite::createWithSpriteFrame(avFrame);
+		const string slainPath = nswos::path("hero/slain/" + string(player));
+		if (FileUtils::sharedFileUtils()->isFileExist(slainPath))
+			loadingAvator = Sprite::create(slainPath.c_str());
+		else if (FileUtils::sharedFileUtils()->isFileExist(nswos::path("hero/slain/Naruto")))
+			loadingAvator = Sprite::create(nswos::path("hero/slain/Naruto").c_str());
 	}
 	if (!loadingAvator)
 		return;

@@ -2849,7 +2849,7 @@ std::string CharacterBase::resolveBuffIconFrame(int skillSlot) const
 			return frameName;
 	}
 
-	return casterName + "_avatar.png";
+	return "skill1.png";
 }
 
 void CharacterBase::setBuff(int buffValue)

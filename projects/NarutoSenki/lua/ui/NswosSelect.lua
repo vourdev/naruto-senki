@@ -144,17 +144,10 @@ function SelectLayer:showPreview(hero, animated)
         image = nswos.sprite(key, 0.358)
         image:setAnchorPoint(0.514, 0)
         image:setPosition(leftX, -u(20))
-    elseif hero and display.newSpriteFrame(hero .. '_half.png') then
-        -- no half art: the BlackSoul bust, sized like the half figure with soft bottom fade
-        image = display.newSprite('#' .. hero .. '_half.png')
-        image:setAnchorPoint(0.5, 0)
-        local sc = math.min(1.25, 245 / image:getContentSize().height)
-        image:setScale(sc)
-        image:setPosition(leftX, 0)
-        local fade = CCLayerGradient:create(ccc4(16, 10, 10, 235), ccc4(16, 10, 10, 0), CCPoint(0, 1))
-        fade:setContentSize(CCSize(image:getContentSize().width, 28 / sc))
-        fade:setPosition(0, 0)
-        image:addChild(fade, 1)
+    elseif NswosAssets.ratio['hero/half/Naruto'] then
+        image = nswos.sprite('hero/half/Naruto', 0.358)
+        image:setAnchorPoint(0.514, 0)
+        image:setPosition(leftX, -u(20))
     else
         image = display.newSprite()
     end

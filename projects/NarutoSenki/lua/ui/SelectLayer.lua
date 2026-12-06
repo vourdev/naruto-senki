@@ -43,7 +43,7 @@ function SelectLayer:init()
     self._playerSelect = nil
     self.selectHero = nil
 
-    tools.addSprites('UI.plist', 'Ougis.plist', 'Map.plist')
+    tools.addSprites('UI/HUD.plist')
     tools.registerCustomHeroUISprites()
 
     -- if CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID then

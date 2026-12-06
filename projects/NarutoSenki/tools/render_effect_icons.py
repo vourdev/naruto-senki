@@ -103,7 +103,7 @@ def apply_all() -> list[Path]:
     save_icon("SasukeRinnegan", 5, render_from_frame(cache, "SasukeRinnegan", "SasukeRinnegan_G05_Skill05_07", (0.46, 0.14, 1.0, 0.88), bg_rgb=(12, 16, 34), ring=ring))
 
     # 4. MinatoHokage (override UI.plist S1,S2,S4,S5; copy clean S3 seal)
-    ui_sheet = I.read_sheet(RES / "UI.plist")
+    ui_sheet = I.read_sheet(RES / "UI" / "HUD.plist")
     if "MinatoHokage_skill3" in ui_sheet and ui_sheet["MinatoHokage_skill3"].img is not None:
         fi = ui_sheet["MinatoHokage_skill3"]
         s3 = Image.new("RGBA", (fi.src_w, fi.src_h), (0, 0, 0, 0))
@@ -184,7 +184,7 @@ def apply_all() -> list[Path]:
     save_icon("Jiraiya", 2, render_from_frame(cache, "Jiraiya", "Jiraiya_Skill02_09", (0.42, 0.14, 1.0, 0.72), bg_rgb=(18, 22, 28), ring=ring))
     save_icon("Jiraiya", 3, render_from_frame(cache, "Jiraiya", "Jiraiya_Skill03_06", (0.34, 0.0, 1.0, 1.0), bg_rgb=(36, 12, 6), ring=ring))
     save_icon("Jiraiya", 4, render_from_frame(cache, "Jiraiya", "Jiraiya_Skill04_11", (0.62, 0.25, 1.0, 0.72), bg_rgb=(34, 14, 6), ring=ring))
-    j4 = I.read_sheet(RES / "UI.plist")["Jiraiya_skill4"]
+    j4 = I.read_sheet(RES / "UI" / "HUD.plist")["Jiraiya_skill4"]
     j5_im = Image.new("RGBA", (int(j4.src_w), int(j4.src_h)), (0, 0, 0, 0))
     j5_im.alpha_composite(j4.img.convert("RGBA"), (int(round(j4.place_x)), int(round(j4.place_y))))
     save_icon("Jiraiya", 5, j5_im)

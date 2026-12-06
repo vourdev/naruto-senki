@@ -68,7 +68,7 @@ function tools.registerCustomHeroUISprites()
                     'Sarada', 'Kushina', 'Pakura', 'Hanzo', 'Haku', 'KabutoSageMode',
                     'Deepa', 'Inojin', 'Jura', 'Shibai', 'Tsubaki', 'Urashiki', 'BorutoTBV', 'Code',
                     'Cee', 'Mizuki', 'Aoba', 'Raido', 'Motoi', 'PainRoninSamurai',
-                    'Rin', 'Raikage3', 'Rasa', 'ObitoWar', 'MetalLee', 'SumireKakei', 'Akatsuchi', 'Fukasaku'}
+                    'Rin', 'Raikage3', 'Rasa', 'ObitoWar', 'MetalLee', 'SumireKakei', 'Akatsuchi', 'Fukasaku', 'HimawariTBV'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,
@@ -83,35 +83,9 @@ function tools.registerCustomHeroUISprites()
         for s = 1, 5 do
             addIfExists(string.format('UI/%s_skill%d.png', h, s), string.format('%s_skill%d.png', h, s))
         end
-        addIfExists(string.format('Select/%s_select.png', h), string.format('%s_select.png', h))
-        if not noSelectMenu[h] then
-            addIfExists(string.format('Select/%s_font.png', h), string.format('%s_font.png', h))
-        end
-        addIfExists(string.format('Select/%s_half.png', h), string.format('%s_half.png', h))
-        addIfExists(string.format('UI/%s_avatar.png', h), string.format('%s_avatar.png', h))
-        addIfExists(string.format('Ougis/%s_CutIn.png', h), string.format('%s_CutIn.png', h))
-        addIfExists(string.format('Result/%s_small.png', h), string.format('%s_small.png', h))
-        addIfExists(string.format('Report/%s_rp.png', h), string.format('%s_rp.png', h))
-        addIfExists(string.format('Record/%s_full.png', h), string.format('%s_full.png', h))
-        for s = 1, 5 do
-            addIfExists(string.format('Record/%s_label%d.png', h, s), string.format('%s_label%d.png', h, s))
-        end
-    end
-    for s = 1, 5 do
-        addIfExists(string.format('Record/Sasori_label%d.png', s), string.format('Sasori_label%d.png', s))
     end
     tools.addSingleSprite('UI/SasukeImmortal_skill1.png', 'SasukeImmortal_skill1.png')
     tools.addSingleSprite('UI/ImmortalSasuke_skill1.png', 'ImmortalSasuke_skill1.png')
-    addIfExists('Select/MinatoHokage_select.png', 'MinatoHokage_select.png')
-    addIfExists('Select/MinatoHokage_half.png', 'MinatoHokage_half.png')
-    addIfExists('Select/MinatoHokage_font.png', 'MinatoHokage_font.png')
-    addIfExists('UI/MinatoHokage_avatar.png', 'MinatoHokage_avatar.png')
-    addIfExists('UI/MinatoHokage_avatar.png', 'MinatoHokage_avator.png')
-    addIfExists('Ougis/MinatoHokage_CutIn.png', 'MinatoHokage_CutIn.png')
-    addIfExists('Result/MinatoHokage_small.png', 'MinatoHokage_small.png')
-    addIfExists('Report/MinatoHokage_rp.png', 'MinatoHokage_rp.png')
-    addIfExists('Report/MinatoHokage_rpf.png', 'MinatoHokage_rpf.png')
-    addIfExists('Record/MinatoHokage_full.png', 'Record/MinatoHokage_full.png')
     for _, h in ipairs({'Naruto', 'SageNaruto', 'RikudoNaruto', 'RockLee', 'Lee',
                         'Deidara', 'Itachi', 'MinatoHokage', 'Guy', 'Hiruzen', 'Tobirama', 'Jiraiya',
                         'Choji', 'Fuu', 'Hinata', 'Kankuro', 'Karin', 'Kiba', 'Nagato',
@@ -124,33 +98,13 @@ function tools.registerCustomHeroUISprites()
             end
         end
     end
-    -- stock heroes whose kit was replaced by a pack (mirror of Cocos2dxHelper.hpp
-    -- registerCustomHeroUISprites): loose UI art overrides their atlas frames, e.g. the V7
-    -- Select/Pain_font.png plate over the one in Select.plist
-    for _, h in ipairs({'Kiba', 'Hinata', 'Nagato', 'Pain', 'Neji', 'Karin'}) do
-        for _, fs in ipairs({{'Select/', '_select.png'}, {'Select/', '_half.png'}, {'Select/', '_font.png'},
-                             {'UI/', '_avatar.png'}, {'Ougis/', '_CutIn.png'}, {'Record/', '_full.png'},
-                             {'Result/', '_small.png'}, {'Report/', '_rp.png'}, {'Report/', '_rpf.png'}}) do
-            local frame = h .. fs[2]
-            local p = fs[1] .. frame
-            if tools.fileExists(p) then
-                tools.addSingleSprite(p, frame)
-            end
-        end
-    end
     addIfExists('UI/NSWOS/select/None_select.png', 'None_select.png')
     addIfExists('UI/NSWOS/select/Black_select.png', 'Black_select.png')
     for i = 1, 6 do
         addIfExists(string.format('UI/NSWOS/record/skill_blink%d.png', i), string.format('skill_blink%d.png', i))
     end
-    addIfExists('Report/Dummy_rp.png', 'Dummy_rp.png')
-    addIfExists('Select/unknown_half.png', 'unknown_half.png')
-    addIfExists('Select/left_arrow.png', 'left_arrow.png')
-    addIfExists('Select/right_arrow.png', 'right_arrow.png')
-    addIfExists('Select/undo.png', 'undo.png')
     addIfExists('Maps/selector_map.png', 'selector_map.png')
     addIfExists('Maps/map_seal.png', 'map_seal.png')
-    addIfExists('UI/MG_avatar.png', 'MG_avatar.png')
     tools.addSingleSprite('UI/MG_skill1_1.png', 'MG_skill1_1.png')
     tools.addSingleSprite('UI/MG_skill2_1.png', 'MG_skill2_1.png')
     tools.addSingleSprite('UI/MG_skill3_1.png', 'MG_skill3_1.png')
@@ -160,9 +114,6 @@ function tools.registerCustomHeroUISprites()
     tools.addSingleSprite('UI/Mifune_skill3_1.png', 'Mifune_skill3_1.png')
     tools.addSingleSprite('UI/Hagoromo_skill6.png', 'Hagoromo_skill6.png')
     tools.addSingleSprite('UI/Hagoromo_skill7.png', 'Hagoromo_skill7.png')
-    addIfExists('Ougis/MG_CutIn.png', 'MG_CutIn.png')
-    addIfExists('Result/MG_small.png', 'MG_small.png')
-    addIfExists('Report/MG_rp.png', 'MG_rp.png')
 end
 
 function tools.is_c_type(userdata, cType)

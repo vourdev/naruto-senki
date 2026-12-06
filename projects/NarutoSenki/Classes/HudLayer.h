@@ -106,9 +106,6 @@ public:
 	Layer *miniLayer;
 	JoyStick *_joyStick;
 
-	Texture2D *texUI;
-	SpriteBatchNode *uiBatch;
-
 	void setHPLose(float percent);
 	void setCKRLose(bool isCRK2);
 	void setEXPLose();

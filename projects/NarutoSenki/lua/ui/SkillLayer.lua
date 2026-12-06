@@ -197,20 +197,18 @@ function SkillLayer:initInterface()
                 return
             end
         end
-        local imgPath
-        if table.has(useFull2ImageList, hero) and winNum >= 100 then
-            imgPath = '#' .. hero .. '_full2.png'
-        else
-            imgPath = '#' .. hero .. '_full.png'
-        end
-        local sp = display.newSprite(imgPath)
-        if sp then
-            sp:setAnchorPoint(0.5, 0)
-            sp:setPosition(L.cardCX, portraitBot)
-            local fullH = math.max(1, sp:getContentSize().height)
-            sp:setScale(math.min(1.15, (portH + 18) / fullH))
-            self._portraitClipper:addChild(sp, 1)
-            self._heroFull = sp
+        local fallbackKey = 'hero/half/Naruto'
+        if NswosAssets and NswosAssets.ratio and NswosAssets.ratio[fallbackKey] then
+            local sp = nswos.sprite(fallbackKey, 1.0)
+            if sp then
+                local sz = sp:getContentSize()
+                sp:setAnchorPoint(0.5, 1)
+                sp:setPosition(L.cardCX, L.cardTop - 22)
+                local targetH = portH * 1.48
+                sp:setScale(math.min(targetH / math.max(1, sz.height), (CARD_W - 12) / math.max(1, sz.width * 0.72)))
+                self._portraitClipper:addChild(sp, 1)
+                self._heroFull = sp
+            end
         end
     end
     self._applyCardPortrait = applyCardPortrait

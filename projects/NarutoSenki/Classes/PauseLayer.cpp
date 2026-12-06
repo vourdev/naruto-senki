@@ -91,28 +91,38 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 		return item;
 	};
 
-	std::vector<MenuItem *> items;
-	items.push_back(makePauseItem("Resume", menu_selector(PauseLayer::onResume)));
+	std::vector<MenuItem *> verticalItems;
+	verticalItems.push_back(makePauseItem("Resume", menu_selector(PauseLayer::onResume)));
 	if (hasSelectRow)
-		items.push_back(makePauseItem("Return to Character Selection", menu_selector(PauseLayer::onBackToSelect)));
-	items.push_back(makePauseItem("Return to Main Menu", menu_selector(PauseLayer::onBackToMenu)));
-	items.push_back(makePauseItem("Options", menu_selector(PauseLayer::onOptions)));
-	items.push_back(makePauseItem("Custom HUD", menu_selector(PauseLayer::onCustomHud)));
+		verticalItems.push_back(makePauseItem("Return to Character Selection", menu_selector(PauseLayer::onBackToSelect)));
+	verticalItems.push_back(makePauseItem("Return to Main Menu", menu_selector(PauseLayer::onBackToMenu)));
+	verticalItems.push_back(makePauseItem("Options", menu_selector(PauseLayer::onOptions)));
+	verticalItems.push_back(makePauseItem("Custom HUD", menu_selector(PauseLayer::onCustomHud)));
 
+	musicLabel = CCLabelBMFont::create("Music : ON", kPauseFont);
+	auto musicBtn = CCMenuItemLabel::create(musicLabel, this, menu_selector(PauseLayer::onToggleMusic));
+	musicBtn->setScale(itemScale);
+
+	voiceLabel = CCLabelBMFont::create("Voice : ON", kPauseFont);
+	auto voiceBtn = CCMenuItemLabel::create(voiceLabel, this, menu_selector(PauseLayer::onToggleVoice));
+	voiceBtn->setScale(itemScale);
+	refreshAudioLabels();
+
+	MenuItem *aiBtn = nullptr;
 	if (hasAiRow)
 	{
 		auto training = dynamic_cast<ModeTraining *>(getGameModeHandler());
 		bool isAI = training ? training->dummyAIEnabled : false;
 		ai_label = CCLabelBMFont::create(isAI ? "COM AI : ON" : "COM AI : OFF", kPauseFont);
 		ai_label->setColor(isAI ? ccc3(255, 160, 120) : ccc3(220, 220, 220));
-		auto ai_btn = CCMenuItemLabel::create(ai_label, this, menu_selector(PauseLayer::onToggleAI));
-		ai_btn->setScale(itemScale);
-		items.push_back(ai_btn);
+		aiBtn = CCMenuItemLabel::create(ai_label, this, menu_selector(PauseLayer::onToggleAI));
+		aiBtn->setScale(itemScale);
 	}
 
-	const float pitch = items.size() >= 6 ? 25.0f : (items.size() == 5 ? 26.0f : 28.0f);
-	const float panelW = hasSelectRow ? 296.0f : 250.0f;
-	const float panelH = static_cast<float>(items.size()) * pitch + 28.0f;
+	const size_t rowCount = verticalItems.size() + 1 + (hasAiRow ? 1 : 0);
+	const float pitch = rowCount >= 7 ? 23.0f : (rowCount == 6 ? 24.5f : 26.0f);
+	const float panelW = hasSelectRow ? 296.0f : 256.0f;
+	const float panelH = static_cast<float>(rowCount) * pitch + 28.0f;
 	menu_bar_b = nswos::panelSized(panelW, panelH);
 	if (menu_bar_b)
 	{
@@ -123,11 +133,25 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 	pauseTitle = nullptr;
 
 	CCArray *menuArray = CCArray::create();
-	const float halfSpan = (static_cast<float>(items.size()) - 1.0f) * 0.5f;
-	for (size_t i = 0; i < items.size(); ++i)
+	const float halfSpan = (static_cast<float>(rowCount) - 1.0f) * 0.5f;
+	for (size_t i = 0; i < verticalItems.size(); ++i)
 	{
-		items[i]->setPosition(Vec2(cx, cy + (halfSpan - static_cast<float>(i)) * pitch));
-		menuArray->addObject(items[i]);
+		verticalItems[i]->setPosition(Vec2(cx, cy + (halfSpan - static_cast<float>(i)) * pitch));
+		menuArray->addObject(verticalItems[i]);
+	}
+
+	const float audioY = cy + (halfSpan - static_cast<float>(verticalItems.size())) * pitch;
+	constexpr float kAudioColOffset = 58.0f;
+	musicBtn->setPosition(Vec2(cx - kAudioColOffset, audioY));
+	voiceBtn->setPosition(Vec2(cx + kAudioColOffset, audioY));
+	menuArray->addObject(musicBtn);
+	menuArray->addObject(voiceBtn);
+
+	if (aiBtn)
+	{
+		const float aiY = cy + (halfSpan - static_cast<float>(verticalItems.size() + 1)) * pitch;
+		aiBtn->setPosition(Vec2(cx, aiY));
+		menuArray->addObject(aiBtn);
 	}
 	pauseMenu = Menu::createWithArray(menuArray);
 	pauseMenu->setPosition(Vec2(0, 0));
@@ -155,13 +179,14 @@ void PauseLayer::onResume(Ref *sender)
 		}
 	}
 
-	if (nswos::options::isBgmEnabled())
-	{
-		SimpleAudioEngine::sharedEngine()->resumeBackgroundMusic();
-	}
+	nswos::options::applyMatchBgm(nswos::options::isBgmEnabled());
 	if (nswos::options::isVoiceEnabled())
 	{
 		SimpleAudioEngine::sharedEngine()->resumeAllEffects();
+	}
+	else
+	{
+		SimpleAudioEngine::sharedEngine()->stopAllEffects();
 	}
 	nswos::playUiSfx(nswos::UiSfx::PopupClose);
 
@@ -305,6 +330,45 @@ void PauseLayer::onToggleAI(Ref *sender)
 	}
 }
 
+void PauseLayer::refreshAudioLabels()
+{
+	if (musicLabel)
+	{
+		const bool on = nswos::options::isBgmEnabled();
+		musicLabel->setString(on ? "Music : ON" : "Music : OFF");
+		musicLabel->setColor(on ? ccc3(245, 245, 245) : ccc3(160, 160, 160));
+	}
+	if (voiceLabel)
+	{
+		const bool on = nswos::options::isVoiceEnabled();
+		voiceLabel->setString(on ? "Voice : ON" : "Voice : OFF");
+		voiceLabel->setColor(on ? ccc3(245, 245, 245) : ccc3(160, 160, 160));
+	}
+}
+
+void PauseLayer::onToggleMusic(Ref *sender)
+{
+	auto ud = UserDefault::sharedUserDefault();
+	const bool next = !nswos::options::isBgmEnabled();
+	ud->setBoolForKey(nswos::options::kMusicKey, next);
+	ud->flush();
+	nswos::options::applyMatchBgm(next);
+	nswos::playUiSfx(nswos::UiSfx::Click);
+	refreshAudioLabels();
+}
+
+void PauseLayer::onToggleVoice(Ref *sender)
+{
+	auto ud = UserDefault::sharedUserDefault();
+	const bool next = !nswos::options::isVoiceEnabled();
+	ud->setBoolForKey(nswos::options::kVoiceKey, next);
+	ud->flush();
+	if (!next)
+		SimpleAudioEngine::sharedEngine()->stopAllEffects();
+	nswos::playUiSfx(nswos::UiSfx::Click);
+	refreshAudioLabels();
+}
+
 void PauseLayer::onOptionsClose()
 {
 	if (optionsLayer)
@@ -312,6 +376,7 @@ void PauseLayer::onOptionsClose()
 		optionsLayer->removeFromParent();
 		optionsLayer = nullptr;
 	}
+	refreshAudioLabels();
 	setMainPauseVisible(true);
 }
 
@@ -350,13 +415,14 @@ void PauseLayer::onCustomHud(Ref *sender)
 
 	auto hud = getGameLayer()->getHudLayer();
 
-	// 2. Non-draggable reference HUD chrome (status bar & minimap) for context parity
-	auto refStatusBg = Sprite::createWithSpriteFrameName("status_bar_bg.png");
-	if (refStatusBg)
+	// 2. Non-draggable reference HUD chrome (NSWOS status panel, head portrait, HP/EXP bars & minimap)
+	const float hudPanelScale = nswos::scale("hud/panel", HudLayer::kHudPanelScale);
+	const float panelK = HudLayer::kHudPanelScale * nswos::K;
+	if (auto refPanel = nswos::sprite("hud/panel", HudLayer::kHudPanelScale))
 	{
-		refStatusBg->setAnchorPoint(Vec2(0, 0));
-		refStatusBg->setPosition(Vec2(0, winSize.height - refStatusBg->getContentSize().height));
-		hudEditorLayer->addChild(refStatusBg, 3);
+		refPanel->setAnchorPoint(Vec2(0, 1));
+		refPanel->setPosition(Vec2(0, winSize.height));
+		hudEditorLayer->addChild(refPanel, 3);
 	}
 	if (hud && hud->gearMenuSprite && hud->gearMenuSprite->getNormalImage())
 	{
@@ -364,13 +430,26 @@ void PauseLayer::onCustomHud(Ref *sender)
 		if (imgNode && imgNode->displayFrame())
 		{
 			auto refAvatar = Sprite::createWithSpriteFrame(imgNode->displayFrame());
-			refAvatar->setAnchorPoint(Vec2(0, 0));
-			refAvatar->setPosition(Vec2(0, winSize.height - refAvatar->getContentSize().height));
+			refAvatar->setAnchorPoint(Vec2(0, 1));
+			refAvatar->setScale(hudPanelScale);
+			refAvatar->setPosition(Vec2(0, winSize.height));
 			hudEditorLayer->addChild(refAvatar, 4);
 		}
 	}
-	auto refMinimap = Sprite::createWithSpriteFrameName("minimap_bg.png");
-	if (refMinimap)
+	auto addRefBar = [&](const char *key, float x0, float x1, float yc, float h) {
+		if (auto bar = nswos::sprite(key, 1.0f))
+		{
+			bar->setAnchorPoint(Vec2(0, 0.5f));
+			bar->setPosition(Vec2(x0 * panelK, winSize.height - yc * panelK));
+			bar->setScaleX((x1 - x0) * panelK / bar->getContentSize().width);
+			bar->setScaleY(h * panelK / bar->getContentSize().height);
+			hudEditorLayer->addChild(bar, 5);
+		}
+	};
+	addRefBar("hud/hpbar", 288, 706, 88.5f, 13);
+	addRefBar("hud/expbar", 252, 596, 122.5f, 13);
+
+	if (auto refMinimap = nswos::sprite("hud/minimap", 0.42f))
 	{
 		refMinimap->setAnchorPoint(Vec2(1, 1));
 		refMinimap->setPosition(Vec2(winSize.width, winSize.height));
@@ -430,9 +509,9 @@ void PauseLayer::onCustomHud(Ref *sender)
 	};
 
 	const char *fallbackFrames[kHudItemCount] = {
-		"JoyStickBg.png", "n_attack.png",
+		"nswos_JoyStickBg.png", "nswos_n_attack.png",
 		"Naruto_skill1.png", "Naruto_skill2.png", "Naruto_skill3.png", "Naruto_skill4.png", "Naruto_skill5.png",
-		"item1.png", "item2.png", "item3.png", "item4.png"
+		"nswos_item1.png", "nswos_item2.png", "nswos_item3.png", "nswos_item4.png"
 	};
 
 	hudHandles.clear();

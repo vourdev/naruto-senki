@@ -224,7 +224,7 @@ void TrainingInspectorLayer::setupUI()
 	auto target = getTarget();
 	string targetName = target ? target->getName() : "Naruto";
 
-	// Avatar sprite resolution (new UI art first, legacy fallbacks if present)
+	// Avatar sprite resolution (NSWOS UI only)
 	const string nswosSlain = format("UI/NSWOS/hero/slain/{}.png", targetName);
 	if (FileUtils::sharedFileUtils()->isFileExist(nswosSlain))
 		_targetAvatar = Sprite::create(nswosSlain.c_str());
@@ -234,20 +234,6 @@ void TrainingInspectorLayer::setupUI()
 		if (FileUtils::sharedFileUtils()->isFileExist(nswosSmall))
 			_targetAvatar = Sprite::create(nswosSmall.c_str());
 	}
-	if (!_targetAvatar)
-		_targetAvatar = Sprite::createWithSpriteFrameName(format("{}_avatar.png", targetName).c_str());
-	if (!_targetAvatar)
-		_targetAvatar = Sprite::createWithSpriteFrameName(format("{}_avator.png", targetName).c_str());
-	if (!_targetAvatar)
-		_targetAvatar = Sprite::createWithSpriteFrameName(format("{}_rp.png", targetName).c_str());
-	if (!_targetAvatar)
-		_targetAvatar = Sprite::create(format("Report/{}_rp.png", targetName).c_str());
-	if (!_targetAvatar)
-		_targetAvatar = Sprite::create(format("UI/{}_avatar.png", targetName).c_str());
-	if (!_targetAvatar)
-		_targetAvatar = Sprite::create(format("UI/{}_avator.png", targetName).c_str());
-	if (!_targetAvatar)
-		_targetAvatar = Sprite::createWithSpriteFrameName("Naruto_avatar.png");
 	if (!_targetAvatar)
 		_targetAvatar = Sprite::create("UI/NSWOS/hero/slain/Naruto.png");
 
@@ -1008,8 +994,6 @@ void TrainingInspectorLayer::populateComPickerPage(bool popIn)
 		Sprite *icon = Sprite::create(nswos::path("hero/sel/" + heroName).c_str());
 		if (!icon)
 			icon = Sprite::create(nswos::path("result/small/" + heroName).c_str());
-		if (!icon)
-			icon = Sprite::createWithSpriteFrameName(format("{}_avatar.png", heroName).c_str());
 		if (icon)
 		{
 			const float maxDim = std::max(icon->getContentSize().width, icon->getContentSize().height);

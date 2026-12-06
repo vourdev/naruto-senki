@@ -75,6 +75,7 @@ namespace HeroEnum
 	mk_const(Tsubaki);
 	mk_const(Urashiki);
 	mk_const(BorutoTBV);
+	mk_const(HimawariTBV);
 
 	// Pain Chikusudo summons (V7 "Chikusudo")
 	mk_const(PainBanteng);

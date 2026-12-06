@@ -38,7 +38,7 @@
         <data>
             <p type="attackType">aAttack</p>
             <p type="attackValue">210</p>
-            <p type="attackRangeX">-200</p>
+            <p type="attackRangeX">200</p>
             <p type="attackRangeY">42</p>
             <p type="cd">0</p>
         </data>

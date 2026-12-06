@@ -583,8 +583,9 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Haku": 0.50,
         "NarutoHokage": 0.62,
         "UzumakiAshina": 0.50,
-        "ObitoZetsu": 0.56,
+        "ObitoZetsu": 0.48,
         "Kawaki": 0.50,
+        "KawakiAdult": 0.72,
         "Hanzo": 0.52,
         "SasukeRinnegan": 0.50,
         "Jura": 0.62,
@@ -599,6 +600,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "SumireKakei": 0.65,
         "Fukasaku": 1.0,
         "Akatsuchi": 1.0,
+        "HimawariTBV": 0.62,
     }
     # Per-hero placement tweaks on the 1226x886 canvas to match MadaraEMS / MadaraUchiha SoT framing
     HALF_ART_OVERRIDE = {"MinatoHokage": H.USER_HEROES / "MinatoHokage_EdoTensei.png"}
@@ -616,6 +618,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "SumireKakei": {"target_h": 780, "fade_bottom": 60},
         "Fukasaku": {"target_h": 720, "fade_bottom": 60},
         "Akatsuchi": {"target_h": 760, "fade_bottom": 60},
+        "HimawariTBV": {"target_h": 780, "fade_bottom": 60},
     }
     # Official HeroHalf art zoomed about its bbox (scale, top y on the 1226x886 canvas): the figure is
     # small next to the Madara SoT once the detail card crops the canvas to x 163..1063.
@@ -855,11 +858,15 @@ def main() -> int:
     if missing:
         print("[NSWOS_UI] missing sources:\n  " + "\n  ".join(missing))
         return 1
-    # HUD head/slain art and legacy-sheet diamonds/halfs may be pre-built when legacy plists are absent; keep them if unregenerated.
+    # Preserve pre-built hero portraits and standalone NSWOS functional sprites across OUT_DIR rebuilds.
     preserved: dict[str, Path] = {}
-    for sub in ("hero/head", "hero/slain", "hero/sel", "hero/half", "result/small"):
+    for sub in ("hero/head", "hero/slain", "hero/sel", "hero/half", "result/small", "record", "select"):
         for png in sorted((OUT_DIR / sub).glob("*.png")):
+            if sub in ("record", "select") and png.stem not in ("Black_select", "None_select") and not png.stem.startswith("skill_blink"):
+                continue
             preserved[f"{sub}/{png.stem}"] = png
+    if (OUT_DIR / "hud" / "skull.png").exists():
+        preserved["hud/skull"] = OUT_DIR / "hud" / "skull.png"
     stash = Path(tempfile.mkdtemp(prefix="nswos_keep_"))
     for key, src in preserved.items():
         shutil.copy2(src, stash / f"{key.replace('/', '__')}.png")
@@ -886,7 +893,8 @@ def main() -> int:
         dst = OUT_DIR / f"{key}.png"
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(stash / f"{key.replace('/', '__')}.png", dst)
-        ratios[key] = 1.0
+        if key.startswith(("hero/", "result/small")):
+            ratios[key] = 1.0
         kept.append(key)
     shutil.rmtree(stash, ignore_errors=True)
     if kept:

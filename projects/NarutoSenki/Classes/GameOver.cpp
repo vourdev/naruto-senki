@@ -142,23 +142,11 @@ void GameOver::listResult()
 
 	// Center clipped player portrait (head may rise above top edge, bottom stays cleanly inside panel)
 	Sprite *half = Sprite::create(nswos::path("hero/half/" + playerUiName).c_str());
-	bool isNswosHalf = (half != nullptr);
 	if (!half)
-	{
-		auto halfFrame = getSpriteFrame(format("{}_half.png", playerUiName));
-		if (!halfFrame)
-			halfFrame = getSpriteFrame("Naruto_half.png");
-		half = halfFrame ? Sprite::createWithSpriteFrame(halfFrame) : Sprite::create();
-	}
-	if (!isNswosHalf)
-	{
-		auto portraitConfig = CharacterRegistry::getGameOverOffset(playerUiName, currPlayer->getName());
-		if (portraitConfig.flipX)
-			half->setFlipX(true);
-	}
+		half = Sprite::create(nswos::path("hero/half/Naruto").c_str());
 	if (half && half->getContentSize().height > 0)
 	{
-		const float targetHalfH = isNswosHalf ? (panelH * 1.18f) : (panelH * 1.02f);
+		const float targetHalfH = panelH * 1.18f;
 		half->setScale(targetHalfH / half->getContentSize().height);
 		half->setAnchorPoint(Vec2(0.5f, 0.0f));
 		half->setPosition(Vec2(panelLeft + 340.0f * s, panelBot + 2.0f));

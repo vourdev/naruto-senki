@@ -30,9 +30,26 @@ bool JoyStick::init()
 			addChild(_hdBgSprite, 0);
 		}
 	}
+	else if (nswosBg)
+	{
+		initWithSpriteFrameName("nswos_JoyStickBg.png");
+	}
 	else
 	{
-		initWithSpriteFrameName(nswosBg ? "nswos_JoyStickBg.png" : "JoyStickBg.png");
+		setContentSize(bgDesignSize);
+		_hdBgSprite = Sprite::create("UI/NSWOS/hud/joy_bg.png");
+		if (_hdBgSprite)
+		{
+			const CCSize bsz = _hdBgSprite->getContentSize();
+			if (bsz.width > 0.0f && bsz.height > 0.0f)
+			{
+				_hdBgSprite->setScaleX(bgDesignSize.width / bsz.width);
+				_hdBgSprite->setScaleY(bgDesignSize.height / bsz.height);
+			}
+			_hdBgSprite->setAnchorPoint(Vec2(0.5f, 0.5f));
+			_hdBgSprite->setPosition(Vec2(bgDesignSize.width * 0.5f, bgDesignSize.height * 0.5f));
+			addChild(_hdBgSprite, 0);
+		}
 	}
 	setAnchorPoint(Vec2(0, 0));
 
@@ -42,7 +59,7 @@ bool JoyStick::init()
 	}
 	else
 	{
-		_joyStickControl = Sprite::createWithSpriteFrameName("JoyStick.png");
+		_joyStickControl = Sprite::create("UI/NSWOS/hud/joy.png");
 	}
 	_joyStickControl->setAnchorPoint(Vec2(0, 0));
 	const CCSize ksz = _joyStickControl->getContentSize();

@@ -104,9 +104,9 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,-1},{31,78}}</string>
+			<string>{{0,-1},{31,78}}</string>
 			<key>sourceSize</key>
-			<string>{39,76}</string>
+			<string>{35,76}</string>
 		</dict>
 		<key>Temari_TemariWar_Float_001</key>
 		<dict>
@@ -130,9 +130,9 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{29,-1},{66,50}}</string>
+			<string>{{12,-1},{66,50}}</string>
 			<key>sourceSize</key>
-			<string>{112,48}</string>
+			<string>{78,48}</string>
 		</dict>
 		<key>Temari_TemariWar_Float_003</key>
 		<dict>
@@ -143,9 +143,9 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{33,-1},{74,27}}</string>
+			<string>{{10,-1},{74,27}}</string>
 			<key>sourceSize</key>
-			<string>{130,25}</string>
+			<string>{84,25}</string>
 		</dict>
 		<key>Temari_TemariWar_Hurt_01</key>
 		<dict>
@@ -234,9 +234,9 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{29,-1},{66,50}}</string>
+			<string>{{12,-1},{66,50}}</string>
 			<key>sourceSize</key>
-			<string>{112,48}</string>
+			<string>{78,48}</string>
 		</dict>
 		<key>Temari_TemariWar_KnockDown_002</key>
 		<dict>
@@ -247,9 +247,9 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{33,-1},{74,27}}</string>
+			<string>{{10,-1},{74,27}}</string>
 			<key>sourceSize</key>
-			<string>{130,25}</string>
+			<string>{84,25}</string>
 		</dict>
 		<key>Temari_TemariWar_KnockDown_003</key>
 		<dict>
@@ -260,9 +260,9 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{39,-1},{72,42}}</string>
+			<string>{{34,-1},{72,42}}</string>
 			<key>sourceSize</key>
-			<string>{116,40}</string>
+			<string>{106,40}</string>
 		</dict>
 		<key>Temari_TemariWar_KnockDown_004</key>
 		<dict>
@@ -273,9 +273,9 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{24,-1},{58,50}}</string>
+			<string>{{16,-1},{58,50}}</string>
 			<key>sourceSize</key>
-			<string>{90,48}</string>
+			<string>{74,48}</string>
 		</dict>
 		<key>Temari_TemariWar_KnockDown_005</key>
 		<dict>
@@ -286,9 +286,9 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{4,-1},{44,61}}</string>
+			<string>{{0,-1},{44,61}}</string>
 			<key>sourceSize</key>
-			<string>{52,59}</string>
+			<string>{44,59}</string>
 		</dict>
 		<key>Temari_TemariWar_NAttack_001</key>
 		<dict>
@@ -659,7 +659,7 @@
 			<key>frame</key>
 			<string>{{1747,1201},{215,260}}</string>
 			<key>offset</key>
-			<string>{20,95}</string>
+			<string>{20,30}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -672,7 +672,7 @@
 			<key>frame</key>
 			<string>{{1750,773},{198,273}}</string>
 			<key>offset</key>
-			<string>{11.5,97.5}</string>
+			<string>{11.5,32.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -737,7 +737,7 @@
 			<key>frame</key>
 			<string>{{886,1848},{219,163}}</string>
 			<key>offset</key>
-			<string>{5,38}</string>
+			<string>{5,-27}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -750,7 +750,7 @@
 			<key>frame</key>
 			<string>{{659,1848},{225,161}}</string>
 			<key>offset</key>
-			<string>{-2,37}</string>
+			<string>{-2,-28}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -776,7 +776,7 @@
 			<key>frame</key>
 			<string>{{1750,1},{248,266}}</string>
 			<key>offset</key>
-			<string>{40,100}</string>
+			<string>{40,35}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -789,7 +789,7 @@
 			<key>frame</key>
 			<string>{{1610,269},{252,254}}</string>
 			<key>offset</key>
-			<string>{40,100}</string>
+			<string>{40,35}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -802,7 +802,7 @@
 			<key>frame</key>
 			<string>{{1750,525},{230,246}}</string>
 			<key>offset</key>
-			<string>{40,100}</string>
+			<string>{40,35}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>

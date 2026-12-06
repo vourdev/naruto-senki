@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -32,7 +32,7 @@
 	<action name="Hurt">
 		<frame>
 			<f>ShindenSasuke_Hurt_01</f>
-			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setSound">Audio/ShindenSasuke/hurt.ogg</e>
 			<f>ShindenSasuke_Hurt_02</f>
 			<f>ShindenSasuke_Hurt_03</f>
 		</frame>
@@ -63,7 +63,7 @@
 	<action name="Dead">
 		<frame>
 			<f>ShindenSasuke_KnockDown_02</f>
-			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setSound">Audio/ShindenSasuke/dead.ogg</e>
 		</frame>
 	</action>
 	<action name="nAttack">

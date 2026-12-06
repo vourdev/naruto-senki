@@ -49,6 +49,5 @@ private:
 	Sprite *_victimSlash = nullptr;
 
 	bool initWithEvent(const EventData &data);
-	static SpriteFrame *resolvePortraitFrame(const std::string &unitId, const std::string &fallbackUnit, bool &isAvatar);
 	static Node *createCircularPortrait(const std::string &unitId, const std::string &fallbackUnit, float targetSize);
 };
