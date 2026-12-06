@@ -2440,7 +2440,7 @@ void HudLayer::openScoreboardModal()
 	auto closeLbl = CCLabelBMFont::create("[X]", nswos::kFont);
 	closeLbl->setColor(nswos::kColorText);
 	closeLbl->setScale(nswos::textScale(nswos::kFont, nswos::type::Body));
-	auto closeItem = MenuItemLabel::create(closeLbl, this, menu_selector(HudLayer::onScoreboardTapped));
+	auto closeItem = CCMenuItemLabel::create(closeLbl, this, menu_selector(HudLayer::onScoreboardTapped));
 	closeItem->setAnchorPoint(Vec2(1.0f, 0.5f));
 	closeItem->setPosition(Vec2(leftX + modalW - 12.0f, headerY));
 	auto closeMenu = Menu::create(closeItem, nullptr);
