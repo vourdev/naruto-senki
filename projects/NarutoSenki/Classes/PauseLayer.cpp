@@ -83,7 +83,7 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 	const bool hasAiRow = false;
 
 	constexpr const char *kPauseFont = nswos::kFont;
-	const float itemScale = nswos::textScale(kPauseFont, nswos::type::Heading);
+	const float itemScale = nswos::textScale(kPauseFont, nswos::type::Body * 1.12f);
 	auto makePauseItem = [&](const char *title, SEL_MenuHandler sel) -> CCMenuItemLabel * {
 		auto lbl = CCLabelBMFont::create(title, kPauseFont);
 		lbl->setColor(ccc3(245, 245, 245));
@@ -97,7 +97,6 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 	if (hasSelectRow)
 		verticalItems.push_back(makePauseItem("Return to Character Selection", menu_selector(PauseLayer::onBackToSelect)));
 	verticalItems.push_back(makePauseItem("Return to Main Menu", menu_selector(PauseLayer::onBackToMenu)));
-	verticalItems.push_back(makePauseItem("Options", menu_selector(PauseLayer::onOptions)));
 	verticalItems.push_back(makePauseItem("Custom HUD", menu_selector(PauseLayer::onCustomHud)));
 
 	musicLabel = CCLabelBMFont::create("Music : ON", kPauseFont);
@@ -109,21 +108,10 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 	voiceBtn->setScale(itemScale);
 	refreshAudioLabels();
 
-	MenuItem *aiBtn = nullptr;
-	if (hasAiRow)
-	{
-		auto training = dynamic_cast<ModeTraining *>(getGameModeHandler());
-		bool isAI = training ? training->dummyAIEnabled : false;
-		ai_label = CCLabelBMFont::create(isAI ? "COM AI : ON" : "COM AI : OFF", kPauseFont);
-		ai_label->setColor(isAI ? ccc3(255, 160, 120) : ccc3(220, 220, 220));
-		aiBtn = CCMenuItemLabel::create(ai_label, this, menu_selector(PauseLayer::onToggleAI));
-		aiBtn->setScale(itemScale);
-	}
-
-	const size_t rowCount = verticalItems.size() + 1 + (hasAiRow ? 1 : 0);
-	const float pitch = rowCount >= 7 ? 23.0f : (rowCount == 6 ? 24.5f : 26.0f);
-	const float panelW = hasSelectRow ? 296.0f : 256.0f;
-	const float panelH = static_cast<float>(rowCount) * pitch + 28.0f;
+	const size_t rowCount = verticalItems.size() + 1;
+	const float pitch = rowCount >= 5 ? 21.0f : 23.0f;
+	const float panelW = hasSelectRow ? 268.0f : 234.0f;
+	const float panelH = static_cast<float>(rowCount) * pitch + 24.0f;
 	menu_bar_b = nswos::panelSized(panelW, panelH);
 	if (menu_bar_b)
 	{
@@ -142,18 +130,11 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 	}
 
 	const float audioY = cy + (halfSpan - static_cast<float>(verticalItems.size())) * pitch;
-	constexpr float kAudioColOffset = 58.0f;
+	constexpr float kAudioColOffset = 52.0f;
 	musicBtn->setPosition(Vec2(cx - kAudioColOffset, audioY));
 	voiceBtn->setPosition(Vec2(cx + kAudioColOffset, audioY));
 	menuArray->addObject(musicBtn);
 	menuArray->addObject(voiceBtn);
-
-	if (aiBtn)
-	{
-		const float aiY = cy + (halfSpan - static_cast<float>(verticalItems.size() + 1)) * pitch;
-		aiBtn->setPosition(Vec2(cx, aiY));
-		menuArray->addObject(aiBtn);
-	}
 	pauseMenu = Menu::createWithArray(menuArray);
 	pauseMenu->setPosition(Vec2(0, 0));
 	addChild(pauseMenu, 4);
@@ -257,33 +238,6 @@ void PauseLayer::onCancel(Ref *sender)
 	}
 }
 
-void PauseLayer::onOptions(Ref *sender)
-{
-	if (optionsLayer)
-		return;
-
-	nswos::playUiSfx(nswos::UiSfx::PopupOpen);
-	setMainPauseVisible(false);
-
-	const bool isTraining = (s_GameMode == GameMode::Training);
-	auto training = isTraining ? dynamic_cast<ModeTraining *>(getGameModeHandler()) : nullptr;
-
-	nswos::options::OptionsConfig cfg;
-	cfg.inMatch = true;
-	cfg.showComAi = false; // Training COM AI toggle is the HUD button now
-	cfg.comAiEnabled = training ? training->dummyAIEnabled : false;
-	cfg.onToggleComAi = [this]() -> bool {
-		return toggleComAiState();
-	};
-	cfg.onClose = [this]() {
-		onOptionsClose();
-	};
-
-	optionsLayer = nswos::options::OptionsOverlay::create(cfg);
-	if (optionsLayer)
-		addChild(optionsLayer, 550);
-}
-
 bool PauseLayer::toggleComAiState()
 {
 	auto training = dynamic_cast<ModeTraining *>(getGameModeHandler());
@@ -323,12 +277,8 @@ bool PauseLayer::toggleComAiState()
 
 void PauseLayer::onToggleAI(Ref *sender)
 {
-	const bool enabled = toggleComAiState();
+	toggleComAiState();
 	nswos::playUiSfx(nswos::UiSfx::Click);
-	if (auto overlay = dynamic_cast<nswos::options::OptionsOverlay *>(optionsLayer))
-	{
-		overlay->refreshComAi(enabled);
-	}
 }
 
 void PauseLayer::refreshAudioLabels()
@@ -368,17 +318,6 @@ void PauseLayer::onToggleVoice(Ref *sender)
 		SimpleAudioEngine::sharedEngine()->stopAllEffects();
 	nswos::playUiSfx(nswos::UiSfx::Click);
 	refreshAudioLabels();
-}
-
-void PauseLayer::onOptionsClose()
-{
-	if (optionsLayer)
-	{
-		optionsLayer->removeFromParent();
-		optionsLayer = nullptr;
-	}
-	refreshAudioLabels();
-	setMainPauseVisible(true);
 }
 
 void PauseLayer::onCustomHud(Ref *sender)

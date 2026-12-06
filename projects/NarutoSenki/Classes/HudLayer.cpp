@@ -1346,48 +1346,43 @@ void HudLayer::onBuffSlotTapped(const std::string &key)
 
 	constexpr int kColsPerRow = 6;
 	const int rows = static_cast<int>((buffs.size() - 1) / kColsPerRow) + 1;
-	const float cardW = 204.0f;
-	const float cardH = 44.0f;
+	const float cardW = 212.0f;
+	const float cardH = 46.0f;
 	const float cardX = 6.0f;
 	const float cardY = winSize.height - (118.0f + rows * 38.0f + 4.0f) - cardH;
 
 	_buffTooltipNode = Node::create();
 	_buffTooltipNode->setPosition(Vec2(cardX, cardY));
 
-	auto bg = CCDrawNode::create();
-	CCPoint boxPts[4] = {
-		Vec2(0.0f, 0.0f),
-		Vec2(cardW, 0.0f),
-		Vec2(cardW, cardH),
-		Vec2(0.0f, cardH)
-	};
-	bg->drawPolygon(boxPts, 4, ccc4f(0.06f, 0.07f, 0.11f, 0.94f), 1.0f, ccc4f(0.92f, 0.72f, 0.28f, 0.90f));
-	CCPoint arrowPts[3] = {
-		Vec2(9.0f, cardH - 16.0f),
-		Vec2(17.0f, cardH - 16.0f),
-		Vec2(13.0f, cardH - 8.5f)
-	};
-	bg->drawPolygon(arrowPts, 3, ccc4f(1.0f, 0.78f, 0.28f, 1.0f), 0.0f, ccc4f(1.0f, 0.78f, 0.28f, 1.0f));
-	_buffTooltipNode->addChild(bg, 0);
+	if (auto panelBg = nswos::panelSized(cardW, cardH))
+	{
+		panelBg->setAnchorPoint(Vec2(0.0f, 0.0f));
+		panelBg->setPosition(Vec2(0.0f, 0.0f));
+		panelBg->setOpacity(238);
+		_buffTooltipNode->addChild(panelBg, 0);
+	}
+	auto divider = LayerColor::create(ccc4(185, 195, 210, 75), cardW - 20.0f, 1.0f);
+	divider->setPosition(Vec2(10.0f, cardH - 19.0f));
+	_buffTooltipNode->addChild(divider, 1);
 
 	std::string timePart = (found->timed && found->duration > 0.0f)
 		? format("{}s", static_cast<int>(ceilf(MAX(0.1f, found->remaining))))
 		: "ACTIVE";
 	const std::string tagStr = found->shortTag.empty() ? "BUFF+" : found->shortTag;
-	_buffTooltipHeader = CCLabelBMFont::create(format("{} ({})", tagStr, timePart).c_str(), Fonts::Default);
+	_buffTooltipHeader = CCLabelBMFont::create(format("{}  •  {}", tagStr, timePart).c_str(), nswos::kFont);
 	_buffTooltipHeader->setAnchorPoint(Vec2(0.0f, 0.5f));
-	_buffTooltipHeader->setColor(ccc3(255, 214, 102));
-	_buffTooltipHeader->setScale(0.28f);
-	_buffTooltipHeader->setPosition(Vec2(23.0f, cardH - 12.5f));
-	_buffTooltipNode->addChild(_buffTooltipHeader, 1);
+	_buffTooltipHeader->setColor(nswos::kColorCyan);
+	_buffTooltipHeader->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 1.12f));
+	_buffTooltipHeader->setPosition(Vec2(11.0f, cardH - 11.0f));
+	_buffTooltipNode->addChild(_buffTooltipHeader, 2);
 
 	const std::string descStr = found->detail.empty() ? "Active buff effect." : found->detail;
-	_buffTooltipBody = CCLabelBMFont::create(descStr.c_str(), Fonts::Default, (cardW - 20.0f) / 0.23f, kCCTextAlignmentLeft);
+	_buffTooltipBody = CCLabelBMFont::create(descStr.c_str(), Fonts::Default, (cardW - 22.0f) / 0.23f, kCCTextAlignmentLeft);
 	_buffTooltipBody->setAnchorPoint(Vec2(0.0f, 1.0f));
-	_buffTooltipBody->setColor(ccc3(236, 240, 246));
+	_buffTooltipBody->setColor(nswos::kColorText);
 	_buffTooltipBody->setScale(0.23f);
-	_buffTooltipBody->setPosition(Vec2(10.0f, cardH - 21.0f));
-	_buffTooltipNode->addChild(_buffTooltipBody, 1);
+	_buffTooltipBody->setPosition(Vec2(11.0f, cardH - 22.0f));
+	_buffTooltipNode->addChild(_buffTooltipBody, 2);
 
 	addChild(_buffTooltipNode, 455);
 }

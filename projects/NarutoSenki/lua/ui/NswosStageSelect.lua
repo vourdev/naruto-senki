@@ -102,9 +102,19 @@ function NswosStageSelect.create(opts)
     layer:addChild(frogR, 5)
 
     local selectedLabel = CCLabelBMFont:create('', 'Fonts/nswos_reggae.fnt')
-    selectedLabel:setScale(nswos.textScale('Fonts/nswos_serif.fnt', 9.5) * k)
-    selectedLabel:setPosition(display.cx, nameBar:getPositionY())
+    selectedLabel:setAnchorPoint(CCPoint(0.5, 0.5))
+    local baseLabelScale = nswos.textScale('Fonts/nswos_reggae.fnt', 11.2) * k
+    selectedLabel:setScale(baseLabelScale)
+    -- nswos_reggae glyphs have yoffset=18 in a 72px line, so +2.5*k centers them visually inside nameBar
+    selectedLabel:setPosition(display.cx, nameBar:getPositionY() + 2.5 * k)
     layer:addChild(selectedLabel, 6)
+
+    local function updateSelectedLabel(titleText)
+        selectedLabel:setString(titleText)
+        local rawW = math.max(1, selectedLabel:getContentSize().width)
+        local maxW = 316 * k
+        selectedLabel:setScale(math.min(baseLabelScale, maxW / rawW))
+    end
 
     local bigPreview = nswos.sprite('map/preview_1', 0.72)
     bigPreview:setPosition(display.cx, previewY)
@@ -144,7 +154,7 @@ function NswosStageSelect.create(opts)
             end
             bigPreview:setColor(mapId == 0 and ccc3(90, 90, 90) or ccc3(255, 255, 255))
         end
-        selectedLabel:setString(NswosStageSelect.formatName(mapId))
+        updateSelectedLabel(NswosStageSelect.formatName(mapId))
     end
 
     -- maps 1..30 fill rows 1..3, RANDOM (0) at slot 31, remaining slots are none.png
