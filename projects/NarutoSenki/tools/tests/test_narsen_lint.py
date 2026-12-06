@@ -466,4 +466,10 @@ class SpectatorAndScoreboardTest(unittest.TestCase):
                     "closeScoreboardModal", "refreshScoreboardModal"):
             self.assertIn(sig, hud_h)
             self.assertIn(sig, hud_cpp)
+        self.assertIn("isSpectatorBannerVisible", hud_h)
+        self.assertIn("isSpectatorBannerVisible", gl_cpp)
         self.assertIn("unschedule(schedule_selector(HudLayer::refreshScoreboardModal))", hud_cpp)
+        self.assertIn("playerGroup == Group::Konoha", hud_cpp)
+        self.assertIn("setTouchPriority(-130)", hud_cpp)
+        self.assertIn("setTouchPriority(-55)", hud_cpp)
+        self.assertNotIn("\u2022", hud_cpp)

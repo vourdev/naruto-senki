@@ -964,6 +964,9 @@ void GameLayer::ccTouchesBegan(CCSet *pTouches, CCEvent *pEvent)
 		Vec2 loc = touch->getLocation();
 		if (isHudOverlayTouch(loc))
 			continue;
+		if (_hudLayer && _hudLayer->isSpectatorBannerVisible() &&
+			std::abs(loc.x - winSize.width * 0.5f) <= 120.0f && loc.y <= 38.0f)
+			continue;
 		_panStartTouch = loc;
 		_lastPanTouch = loc;
 		_panTouchId = touch->getID();
@@ -1520,6 +1523,8 @@ void GameLayer::onGear()
 
 void GameLayer::onGameOver(bool isWin)
 {
+	if (_hudLayer)
+		_hudLayer->closeScoreboardModal();
 	if (_isOnlineGame)
 	{
 		if (_onlineMatchEnded)

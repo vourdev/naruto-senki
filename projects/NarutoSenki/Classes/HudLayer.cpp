@@ -1387,7 +1387,7 @@ void HudLayer::onBuffSlotTapped(const std::string &key)
 		? format("{}s", static_cast<int>(ceilf(MAX(0.1f, found->remaining))))
 		: "ACTIVE";
 	const std::string tagStr = found->shortTag.empty() ? "BUFF+" : found->shortTag;
-	_buffTooltipHeader = CCLabelBMFont::create(format("{}  •  {}", tagStr, timePart).c_str(), nswos::kFont);
+	_buffTooltipHeader = CCLabelBMFont::create(format("{}  |  {}", tagStr, timePart).c_str(), nswos::kFont);
 	_buffTooltipHeader->setAnchorPoint(Vec2(0.0f, 0.5f));
 	_buffTooltipHeader->setColor(nswos::kColorCyan);
 	_buffTooltipHeader->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 1.12f));
@@ -2303,7 +2303,7 @@ void HudLayer::initSpectatorBanner()
 
 	_spectatorMenu = Menu::create(_spectatorItem, nullptr);
 	_spectatorMenu->setPosition(Vec2(0, 0));
-	_spectatorMenu->setTouchPriority(5);
+	_spectatorMenu->setTouchPriority(-55);
 	_spectatorMenu->setVisible(false);
 	addChild(_spectatorMenu, 450);
 }
@@ -2391,7 +2391,7 @@ void HudLayer::openScoreboardModal()
 	outsideItem->setPosition(Vec2(0, 0));
 	auto outsideMenu = Menu::create(outsideItem, nullptr);
 	outsideMenu->setPosition(Vec2(0, 0));
-	outsideMenu->setTouchPriority(-20);
+	outsideMenu->setTouchPriority(-130);
 	_scoreboardModal->addChild(outsideMenu, 1);
 
 	const float modalW = MIN(winSize.width - 24.0f, 472.0f);
@@ -2406,7 +2406,7 @@ void HudLayer::openScoreboardModal()
 	absorbItem->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.5f));
 	auto absorbMenu = Menu::create(absorbItem, nullptr);
 	absorbMenu->setPosition(Vec2(0, 0));
-	absorbMenu->setTouchPriority(-24);
+	absorbMenu->setTouchPriority(-134);
 	_scoreboardModal->addChild(absorbMenu, 2);
 
 	if (auto panelBg = nswos::panelSized(modalW, modalH))
@@ -2445,7 +2445,7 @@ void HudLayer::openScoreboardModal()
 	closeItem->setPosition(Vec2(leftX + modalW - 12.0f, headerY));
 	auto closeMenu = Menu::create(closeItem, nullptr);
 	closeMenu->setPosition(Vec2(0, 0));
-	closeMenu->setTouchPriority(-25);
+	closeMenu->setTouchPriority(-135);
 	_scoreboardModal->addChild(closeMenu, 6);
 
 	auto topDiv = LayerColor::create(ccc4(185, 195, 210, 72), modalW - 24.0f, 1.0f);
@@ -2499,8 +2499,11 @@ void HudLayer::rebuildScoreboardRows()
 		_scoreboardTitleClock->setString(gameClock->getString());
 	if (_scoreboardHeaderScore && KonoLabel && AkaLabel)
 	{
+		const bool konohaSide = (gl->playerGroup == Group::Konoha);
+		const char *konoStr = konohaSide ? KonoLabel->getString() : AkaLabel->getString();
+		const char *akaStr = konohaSide ? AkaLabel->getString() : KonoLabel->getString();
 		_scoreboardHeaderScore->setString(
-			format("KONOHA {}  -  {} AKATSUKI", KonoLabel->getString(), AkaLabel->getString()).c_str());
+			format("KONOHA {}  -  {} AKATSUKI", konoStr, akaStr).c_str());
 	}
 
 	std::vector<Hero *> konoha;

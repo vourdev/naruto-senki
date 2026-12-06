@@ -197,6 +197,7 @@ public:
 	void closeScoreboardModal();
 	void refreshScoreboardModal(float dt);
 	bool isScoreboardModalOpen() const { return _scoreboardModal != nullptr; }
+	bool isSpectatorBannerVisible() const { return _spectatorMenu && _spectatorMenu->isVisible(); }
 
 	CREATE_FUNC(HudLayer);
 
