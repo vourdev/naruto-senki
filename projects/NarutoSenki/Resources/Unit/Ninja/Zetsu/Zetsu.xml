@@ -81,7 +81,6 @@
 
       </data>
       <frame>
-        <f>Zetsu_NAttack_05</f>
         <f>Zetsu_NAttack_01</f>
         <f>Zetsu_NAttack_02</f>
         <e type="setAttackBox">n_hit</e>
@@ -152,15 +151,12 @@
           <p type="cd">15</p>
         </data>
         <frame>
-            <e type="setSound">Audio/Zetsu/Zetsu_skill2.ogg</e>        	
+            <e type="setSound">Audio/Zetsu/Zetsu_skill2.ogg</e>
             <f>Zetsu_Skill03_01</f>
-            <f>Zetsu_Skill01_02</f>
-            <e type="setDelay">10</e>
             <f>Zetsu_Skill03_02</f>
             <f>Zetsu_Skill03_03</f>
             <f>Zetsu_Skill03_04</f>
             <e type="setDelay">20</e>
-            <f>Zetsu_Skill01_02</f>
             <e type="setMon">Zetsu1</e>
             <e type="setMon">Zetsu2</e>
             <e type="setMon">Zetsu3</e>
@@ -227,6 +223,7 @@
           <f>Zetsu_Skill04_12</f>
           <e type="setSkillEffect">smk</e>
           <e type="setMon">WhiteZetsu</e>
+          <e type="setCommand">setInvincible</e>
           <f>Zetsu_blank</f>
           <f>Zetsu_Skill04_13</f>
           <e type="setCommand">findTarget</e>
@@ -277,22 +274,31 @@
          <frame><e type="setCommand">setGainCKR</e><e type="setCommand">setGainCKR</e>
         <e type="setCommand">setInvincible</e>
         <e type="setSound">Audio/Zetsu/Zetsu_skill5.ogg</e>
-        <f>Zetsu_Skill01_01</f>
-        <f>Zetsu_Skill01_02</f>
+        <f>Zetsu_Skill03_01</f>
+        <f>Zetsu_Skill03_02</f>
         <e type="setMon">Narikitari</e>
-        <e type="setDelay">10</e>
-        <f>Zetsu_Skill01_02</f>
-        <f>Zetsu_Skill01_02</f>
-        <f>Zetsu_Skill01_02</f>
-        <f>Zetsu_Skill01_02</f>
-        <f>Zetsu_Skill01_02</f>
-        <f>Zetsu_Skill01_02</f>
-        <f>Zetsu_Skill01_02</f>
-        <e type="setDelay">200</e>
         <e type="setOugis">10</e>
-        <f>Zetsu_Skill01_02</f>
-        <f>Zetsu_Skill01_02</f>
-        <f>Zetsu_Skill01_02</f>
+        <f>Zetsu_Skill03_03</f>
+        <f>Zetsu_Skill03_04</f>
+        <e type="setSound">Audio/Effect/root_mokuton.ogg</e>
+        <f>Zetsu_Skill02_02</f>
+        <f>Zetsu_Skill02_03</f>
+        <f>Zetsu_Skill02_04</f>
+        <f>Zetsu_Skill02_05</f>
+        <f>Zetsu_Skill02_06</f>
+        <f>Zetsu_Skill02_07</f>
+        <f>Zetsu_Skill02_08</f>
+        <f>Zetsu_Skill02_09</f>
+        <f>Zetsu_Skill02_10</f>
+        <e type="setDelay">50</e>
+        <f>Zetsu_Skill02_08</f>
+        <f>Zetsu_Skill02_07</f>
+        <f>Zetsu_Skill02_06</f>
+        <f>Zetsu_Skill02_05</f>
+        <f>Zetsu_Skill02_04</f>
+        <f>Zetsu_Skill02_03</f>
+        <f>Zetsu_Skill02_02</f>
+        <f>Zetsu_Skill02_01</f>
         <e type="setCommand">reInvincible</e>
         </frame>
 
@@ -345,9 +351,9 @@
     <action name="skill12">
         <data>
             <p type="attackType">aAttack</p>
-            <p type="attackValue">0</p>
+            <p type="attackValue">1960</p>
             <p type="attackRangeX">40</p>
-            <p type="attackRangeY">38</p>
+            <p type="attackRangeY">48</p>
             <p type="cd">0</p>
         </data>
         <frame>
@@ -362,8 +368,6 @@
             <e type="setAttackBox">c_hit</e>
             <f>Zetsu_Skill02_19</f>
             <f>Zetsu_Skill02_20</f>
-            <f>Zetsu_Skill02_16</f>
-            <f>Zetsu_Skill02_15</f>
             <e type="setSound">Audio/Effect/root_mokuton.ogg</e>
             <f>Zetsu_Skill02_08</f>
             <f>Zetsu_Skill02_07</f>
@@ -372,6 +376,7 @@
             <f>Zetsu_Skill02_04</f>
             <f>Zetsu_Skill02_03</f>
             <f>Zetsu_Skill02_02</f>
+            <f>Zetsu_Skill02_01</f>
         </frame>
     </action>
 

@@ -1,6 +1,7 @@
 --
--- Online Battle: shared look (menu background, clouds/fog, ornate header plaque,
--- cards, recessed gold-rimmed edit boxes, buttons, typography). Only lua/online uses it.
+-- Online Battle: shared NSWOS chrome (clean dark slate panels, subtle dividers,
+-- matte inputs, illustrated cards, buttons, typography) without gold-border clutter.
+-- Only lua/online uses it.
 --
 OnlineUi = {}
 
@@ -66,22 +67,43 @@ function OnlineUi.panel(key, w, h)
     return sp
 end
 
--- background, fog, ornate header plaque + underline, and the back leaf (top-left)
-function OnlineUi.chrome(layer, title, onBack)
-    layer:addChild(nswos.cover('menu/menu_bg'), -5)
+--- Dark NSWOS metallic container panel (options/panel) stretched cleanly to design size `(w, h)`
+function OnlineUi.darkPanel(w, h, opacity)
+    local sp = OnlineUi.panel('options/panel', w, h)
+    if opacity then sp:setOpacity(opacity) end
+    return sp
+end
+
+--- Minimalist borderless dark matte surface (`CCLayerColor`) centered at position
+function OnlineUi.surface(w, h, alpha)
+    local layer = CCLayerColor:create(ccc4(14, 18, 24, alpha or 168), w, h)
+    layer:ignoreAnchorPointForPosition(false)
+    layer:setAnchorPoint(CCPoint(0.5, 0.5))
+    return layer
+end
+
+--- Thin NSWOS separator line
+function OnlineUi.divider(w)
+    local line = CCLayerColor:create(ccc4(190, 198, 212, 72), w, 1)
+    line:ignoreAnchorPointForPosition(false)
+    line:setAnchorPoint(CCPoint(0.5, 0.5))
+    return line
+end
+
+-- background, fog, clean header title + subtle NSWOS line divider, and back leaf (top-left)
+function OnlineUi.chrome(layer, title, onBack, opts)
+    opts = opts or {}
+    layer:addChild(nswos.cover(opts.bg or 'mode/bg'), -5)
     nswos.addFogs(layer, -4, -3)
-    local shade = CCLayerColor:create(ccc4(0, 0, 0, 88))
+    local shade = CCLayerColor:create(ccc4(0, 0, 0, opts.shadeAlpha or 96))
     layer:addChild(shade, -2)
 
-    local line = nswos.sprite('select/line', 0.465, display.cx, display.height - u(43))
+    local line = nswos.sprite('select/line', 0.465, display.cx, display.height - u(38))
+    line:setOpacity(175)
     layer:addChild(line, 4)
 
-    local plaque = OnlineUi.panel('record/stat_bg', u(246), u(30))
-    plaque:setPosition(display.cx, display.height - u(25))
-    layer:addChild(plaque, 4)
-
-    local t = OnlineUi.label(title, nswos.TYPE.heading * 1.12, nswos.COLORS.gold, nswos.FONT_SERIF)
-    t:setPosition(display.cx, display.height - u(25))
+    local t = OnlineUi.label(title, nswos.TYPE.heading * 1.12, nswos.COLORS.text, nswos.FONT_SERIF)
+    t:setPosition(display.cx, display.height - u(20))
     layer:addChild(t, 5)
 
     if onBack then
@@ -121,21 +143,22 @@ function OnlineUi.makeCard(key, caption, nswosScale, listener, opts)
             local lw = math.max(1, lbl:getContentSize().width)
             local targetScale = math.min(nswos.textScale(nswos.FONT, 13.5), (sz.width * 0.70) / lw)
             lbl:setScale(targetScale * inv)
-            lbl:setColor(selected and nswos.COLORS.gold or ccc3(250, 245, 232))
+            lbl:setColor(selected and ccc3(130, 215, 240) or ccc3(246, 242, 232))
             lbl:setPosition(sz.width * 0.5, sz.height * 0.10)
             sp:addChild(lbl, 2)
         end
 
         if opts.badge and opts.badge ~= '' then
             local badgeW, badgeH = 104 * inv, 22 * inv
-            local ribbon = OnlineUi.panel('buttons/danger', badgeW, badgeH)
+            local ribbon = OnlineUi.panel('buttons/tertiary', badgeW, badgeH)
+            ribbon:setOpacity(225)
             ribbon:setPosition(sz.width * 0.5, sz.height * 0.255)
             sp:addChild(ribbon, 3)
 
             local bl = CCLabelBMFont:create(opts.badge, nswos.FONT)
             local blw = math.max(1, bl:getContentSize().width)
             bl:setScale(math.min(nswos.textScale(nswos.FONT, 9.5), 80 / blw) * inv)
-            bl:setColor(nswos.COLORS.gold)
+            bl:setColor(ccc3(235, 232, 225))
             bl:setPosition(sz.width * 0.5, sz.height * 0.258)
             sp:addChild(bl, 4)
         end
@@ -179,28 +202,20 @@ function OnlineUi.addCardGlow(parent, z, x, y, nswosScale)
     return frame
 end
 
---- 9-sliced ornate recessed input field (scaled to match NswosAssets.ratio
--- with transparent CCEditBox backing so no black box ever clashes with the gold rim).
+--- Matte dark NSWOS input box framed gently inside options/panel (no gold rim)
 function OnlineUi.addEditBox(parent, z, x, y, innerWidth, placeholder, maxLen, onDone)
-    local frameW = innerWidth + 26
-    local frameH = 31
-    local ratio = NswosAssets.ratio['online/input_bg'] or 1
-    local texScale = 0.25 / ratio
-    local capX = math.floor(48 * ratio + 0.5)
-    local capY = math.floor(34 * ratio + 0.5)
-    local texW = math.floor(480 * ratio + 0.5)
-    local texH = math.floor(128 * ratio + 0.5)
-    local frame = display.newScale9Sprite(
-        nswos.path('online/input_bg'),
-        x, y,
-        CCSize(frameW / texScale, frameH / texScale),
-        CCRect(capX, capY, math.max(1, texW - capX * 2), math.max(1, texH - capY * 2))
-    )
-    frame:setScale(texScale)
+    local frameW = innerWidth + 20
+    local frameH = 29
+    local frame = OnlineUi.darkPanel(frameW, frameH, 225)
+    frame:setPosition(x, y)
     parent:addChild(frame, z)
 
+    local inset = OnlineUi.surface(innerWidth + 4, 22, 195)
+    inset:setPosition(x, y)
+    parent:addChild(inset, z)
+
     local plate = display.newScale9Sprite(nswos.path('online/input_inset'))
-    local box = CCEditBox:create(CCSize(innerWidth, 24), plate)
+    local box = CCEditBox:create(CCSize(innerWidth, 22), plate)
     box:registerScriptEditBoxHandler(function(event)
         if (event == 'ended' or event == 'return') and onDone then onDone(box:getText(), box) end
     end)
@@ -208,8 +223,8 @@ function OnlineUi.addEditBox(parent, z, x, y, innerWidth, placeholder, maxLen, o
     box:setMaxLength(maxLen)
     box:setFontSize(13)
     box:setPlaceholderFontSize(11)
-    box:setFontColor(ccc3(252, 246, 232))
-    box:setPlaceholderFontColor(ccc3(160, 148, 128))
+    box:setFontColor(ccc3(246, 242, 232))
+    box:setPlaceholderFontColor(ccc3(145, 152, 165))
     box:setReturnType(kKeyboardReturnTypeDone)
     box:setPosition(x, y)
     parent:addChild(box, z + 1)
@@ -221,6 +236,7 @@ function OnlineUi.addEditBox(parent, z, x, y, innerWidth, placeholder, maxLen, o
         setText = function(t) box:setText(t) end,
         setVisible = function(v)
             frame:setVisible(v)
+            inset:setVisible(v)
             box:setVisible(v)
         end,
     }

@@ -4,7 +4,7 @@
 Each 1.0.2 tileset is 3072x480 (96x15 tiles of 32x32), which exceeds the
 2048px GPU / narsen_lint texture limit. This script repacks tiles 1:1 losslessly
 into 1536x960 (48x30 tiles = 1440 tiles) in row-major GID order, updates the
-tileset header in 1..30.tmx, and removes legacy BlackSoul 1..23 map files.
+tileset header in 1..30.tmx, and removes legacy Kenshin 1..23 map files.
 
 Run: python3 tools/import_nswos_maps.py   (from projects/NarutoSenki)
 """

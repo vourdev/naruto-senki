@@ -5,7 +5,7 @@
 			<p type="attackType">Pakura</p>
 			<p type="attackValue">5000</p>
 			<p type="attackRangeX">63</p>
-			<p type="attackRangeY">70</p>
+			<p type="attackRangeY">98</p>
 			<p type="cd">224</p>
 		</data>
 		<frame>
@@ -21,8 +21,6 @@
 			<f>Pakura_Walk_02</f>
 			<f>Pakura_Walk_03</f>
 			<f>Pakura_Walk_04</f>
-			<f>Pakura_Walk_05</f>
-			<f>Pakura_Walk_06</f>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -142,10 +140,12 @@
 			<p type="cd">10</p>
 		</data>
 		<frame>
-			<f>Pakura_Skill02_15</f>
+			<f>Pakura_Skill03_01</f>
+			<f>Pakura_Skill03_02</f>
 			<e type="setSound">Audio/Pakura/Kuchi.ogg</e>
-			<f>Pakura_Skill02_16</f>
+			<f>Pakura_NAttack_01</f>
 			<e type="setTrap">PakuraKageBom</e>
+			<f>Pakura_Skill02_16</f>
 			<f>Pakura_Skill02_17</f>
 		</frame>
 	</action>
@@ -158,6 +158,7 @@
 			<p type="cd">10</p>
 		</data>
 		<frame>
+			<f>Pakura_Skill02_01</f>
 			<f>Pakura_Skill02_02</f>
 			<f>Pakura_Skill02_03</f>
 			<e type="setSound">Audio/Pakura/Sek.ogg</e>
@@ -177,7 +178,7 @@
 			<f>Pakura_Skill02_12</f>
 			<f>Pakura_Skill02_13</f>
 			<f>Pakura_Skill02_14</f>
-			<f>Pakura_Skill02_01</f>
+			<f>Pakura_Skill02_15</f>
 			<e type="setBullet">PakuraOnce</e>
 			<e type="setSound">Audio/Pakura/Ciu.ogg</e>
 			<f>Pakura_Skill02_16</f>
@@ -190,33 +191,33 @@
 			<e type="setSound">Audio/Pakura/I.ogg</e>
 			<e type="setBullet">PakuraThe</e>
 			<f>Pakura_Skill02_17</f>
-			<f>Pakura_Lari_01</f>
+			<f>Pakura_Walk_01</f>
 			<e type="setBullet">PakuraPoor</e>
 			<e type="setBullet">PakuraAril</e>
 			<e type="setSound">Audio/Pakura/C.ogg</e>
 			<e type="setBullet">PakuraRan</e>
 			<e type="setMove">25</e>
-			<f>Pakura_Lari_02</f>
+			<f>Pakura_Walk_02</f>
 			<e type="setBullet">PakuraTrough</e>
 			<e type="setSound">Audio/Pakura/I.ogg</e>
 			<e type="setMove">25</e>
-			<f>Pakura_Lari_03</f>
+			<f>Pakura_Walk_03</f>
 			<e type="setBullet">PakuraThe2</e>
 			<e type="setBullet">PakuraUpik</e>
 			<e type="setSound">Audio/Pakura/Ciu.ogg</e>
 			<e type="setBullet">Pakuraand</e>
 			<e type="setMove">25</e>
-			<f>Pakura_Lari_04</f>
+			<f>Pakura_Walk_04</f>
 			<e type="setBullet">PakuraPrince</e>
 			<e type="setSound">Audio/Pakura/I.ogg</e>
 			<e type="setMove">25</e>
-			<f>Pakura_Lari_01</f>
+			<f>Pakura_Walk_01</f>
 			<e type="setBullet">PakuraFirgi</e>
 			<e type="setMove">25</e>
-			<f>Pakura_Lari_02</f>
+			<f>Pakura_Walk_02</f>
 			<e type="setBullet">PakuraParty</e>
 			<e type="setMove">25</e>
-			<f>Pakura_Lari_03</f>
+			<f>Pakura_Walk_03</f>
 			<e type="setBullet">PakuraEnd</e>
 			<e type="setMove">25</e>
 		</frame>
@@ -234,7 +235,8 @@
 			<e type="setSound">Audio/Pakura/Gaen.ogg</e>
 			<f>Pakura_Skill03_02</f>
 			<e type="setSound">Audio/Pakura/Jutsu.ogg</e>
-			<e type="setDelay">10</e>
+			<e type="setDelay">5</e>
+			<f>Pakura_NAttack_01</f>
 			<e type="setBuff">17</e>
 		</frame>
 	</action>
@@ -261,10 +263,9 @@
 			<f>Pakura_Skill04_05</f>
 			<f>Pakura_Skill04_06</f>
 			<f>Pakura_Skill04_07</f>
-			<f>Pakura_Skill04_08</f>
+			<f>Pakura_Skill04_04</f>
 			<e type="setSound">Audio/Pakura/Haat.ogg</e>
-			<f>Pakura_Skill04_09</f>
-			<f>Pakura_Skill04_10</f>
+			<f>Pakura_Idle_01</f>
 		</frame>
 	</action>
 	<action name="skill05">

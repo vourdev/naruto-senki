@@ -14,7 +14,7 @@ NswosSelect = {
     GROUP_GAP = 0,             -- uniform column gap across all 8 columns
 }
 
--- diamond size and center-to-center pitch in BlackSoul design units
+-- diamond size and center-to-center pitch in Kenshin design units
 function NswosSelect.cell()
     return 176 * NswosSelect.SEL_SCALE * nswos.K, u(46)
 end

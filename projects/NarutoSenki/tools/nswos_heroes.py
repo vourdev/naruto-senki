@@ -1,7 +1,7 @@
 """Per-hero select art (diamond button, team icon, full-body preview).
 
 Heroes with ported 1.0.2 art (tools/nswos_hero_map.json) use it directly. For the others the
-diamond/team icons are built from the hero's BlackSoul `_half` art inside the UI frames:
+diamond/team icons are built from the hero's Kenshin `_half` art inside the UI frames:
 the face is located by matching the eyes/nose patch of the hero's HUD avatar (same artwork,
 standardised framing: eyes at y~34, face centre x~53.5) against the half portrait.
 Faces that cannot be matched reliably get a manual entry in FACE_OVERRIDES.
@@ -64,7 +64,7 @@ def _sheet(name: str):
 
 
 def bs_frame(frame: str, loose_dirs: tuple[str, ...]) -> Image.Image | None:
-    """A BlackSoul UI frame: loose file first (it overrides atlas frames in game), then atlases."""
+    """A Kenshin UI frame: loose file first (it overrides atlas frames in game), then atlases."""
     for d in loose_dirs:
         p = RESOURCES / d / f"{frame}.png"
         if p.exists():
@@ -291,7 +291,7 @@ def user_hero_face(hero: str) -> tuple[Image.Image, tuple[float, float, float, f
 def head_canvas(hero: str) -> Image.Image | None:
     if hero in FORM_BASE and nswos_art(hero, "HeroHead") is None and user_hero_face(hero) is None and bs_frame(f"{hero}_half", ("Select",)) is None:
         return head_canvas(FORM_BASE[hero])
-    """HeroHead art when the hero has one, else the face of the user/BlackSoul half portrait
+    """HeroHead art when the hero has one, else the face of the user/Kenshin half portrait
     cut out into the same canvas region (fading out towards the HP bars)."""
     p = nswos_art(hero, "HeroHead")
     if p is not None:
@@ -439,7 +439,7 @@ SLAIN_TUNE = {
     "Chiyo": (0.85, 0, 0),
     "Cee": (0.7, 0, 4), "Mizuki": (0.7, 0, 4), "Aoba": (0.7, 0, 4), "Raido": (0.7, 0, 4),
     "Motoi": (0.7, 0, 4), "PainRoninSamurai": (0.7, 0, 4), "Rin": (0.83, 0, 0),
-    "HimawariTBV": (0.80, 0, 2),
+    "HimawariTBV": (0.80, 0, 2), "Pakura": (0.83, 0, 2),
 }
 
 

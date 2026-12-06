@@ -20,8 +20,8 @@ fi
 echo "=== [NARSEN] Fast Launching Training Mode ==="
 
 # 1. Bring app to foreground / restart clean
-$ADB shell am force-stop com.blacksoul.narutosenki >/dev/null 2>&1
-$ADB shell am start -n com.blacksoul.narutosenki/.NarutoSenki >/dev/null 2>&1
+$ADB shell am force-stop com.kenshin.narutosenki >/dev/null 2>&1
+$ADB shell am start -n com.kenshin.narutosenki/.NarutoSenki >/dev/null 2>&1
 
 echo "Waiting for engine initialization..."
 for i in {1..20}; do

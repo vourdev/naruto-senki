@@ -488,6 +488,11 @@ public:
 			}
 			idle();
 			clearRebornIndicator();
+			if (isPlayer() && getGameLayer())
+			{
+				getGameLayer()->_spectateTarget = nullptr;
+				getGameLayer()->resetCameraPanOffset();
+			}
 			if (isNotPlayer())
 			{
 				if (isDummyAIDisabled())

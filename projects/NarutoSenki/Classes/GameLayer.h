@@ -154,6 +154,10 @@ public:
 
 	CharacterBase *ougisChar;
 	CharacterBase *controlChar;
+	Hero *_spectateTarget = nullptr;
+	Hero *resolveSpectateTarget();
+	void cycleSpectateTarget();
+	void resetCameraPanOffset() { _cameraPanOffset = Vec2(0, 0); }
 	Layer *blend;
 
 	void cleanupMatchResources(bool endAudioEngine);

@@ -27,20 +27,17 @@ function OnlineSelectLayer:ctor()
 
     OnlineUi.chrome(self, 'ONLINE SELECT', function()
         online_backToOnlineMenu('You left the match setup.')
-    end)
+    end, { bg = 'select/bg', shadeAlpha = 64 })
 
     -- 30s countdown badge top-right
-    self._timerLbl = OnlineUi.label('30s', nswos.TYPE.heading, nswos.COLORS.gold)
+    self._timerLbl = OnlineUi.label('30s', nswos.TYPE.heading, nswos.COLORS.text)
     self._timerLbl:setAnchorPoint(1, 0.5)
     self._timerLbl:setPosition(display.width - u(22), display.height - u(18))
     self:addChild(self._timerLbl, 10)
 
-    -- Target-slot banner under header (guides host COM selection vs own pick)
-    local targetBg = OnlineUi.panel('record/tip_bg', u(310), u(18))
-    targetBg:setPosition(display.cx, display.height - u(52))
-    self:addChild(targetBg, 4)
-    self._targetNote = OnlineUi.label('Picking your hero...', nswos.TYPE.caption, nswos.COLORS.gold)
-    self._targetNote:setPosition(display.cx, display.height - u(52))
+    -- Target-slot prompt cleanly below divider (no gold tip frame)
+    self._targetNote = OnlineUi.label('Picking your hero...', nswos.TYPE.caption, ccc3(130, 215, 240))
+    self._targetNote:setPosition(display.cx, display.height - u(49))
     self:addChild(self._targetNote, 5)
 
     -- Left 1P preview container + Right Konoha/Akatsuki 2-team live assignment list
@@ -50,27 +47,34 @@ function OnlineSelectLayer:ctor()
     self:addChild(self._previewHolder, 2)
     self._heroName = nil
 
-    -- Right-side live team list (up to 10 slots split Konoha top, Akatsuki bottom)
-    local listTitle = OnlineUi.label('LINEUP', nswos.TYPE.caption, nswos.COLORS.gold)
-    listTitle:setPosition(rightX, u(256))
+    -- Right-side live team list (single clean NSWOS dark panel enclosing matte row strips)
+    local lineupBg = OnlineUi.darkPanel(u(144), u(204), 220)
+    lineupBg:setPosition(rightX, u(168))
+    self:addChild(lineupBg, 4)
+
+    local listTitle = OnlineUi.label('LINEUP', nswos.TYPE.caption, nswos.COLORS.muted)
+    listTitle:setPosition(rightX, u(259))
     self:addChild(listTitle, 6)
+    local listDiv = OnlineUi.divider(u(122))
+    listDiv:setPosition(rightX, u(250))
+    self:addChild(listDiv, 5)
 
     self._slotRows = {}
     self._slotMenuItems = {}
-    local function makeSlotPlate(key)
+    local function makeSlotPlate(alpha)
         local n = display.newNode()
-        n:setContentSize(CCSize(u(132), u(15)))
-        local sp = OnlineUi.panel(key, u(132), u(15))
-        sp:setPosition(u(66), u(7.5))
+        n:setContentSize(CCSize(u(130), u(14)))
+        local sp = OnlineUi.surface(u(130), u(14), alpha)
+        sp:setPosition(u(65), u(7))
         n:addChild(sp)
         return n
     end
     local rowMenuItems = {}
     for i = 1, OnlineSelectLayer.MAX_SLOTS do
-        local y = u(240) - (i - 1) * u(16.5)
+        local y = u(238) - (i - 1) * u(16.5)
         local item = CCMenuItemSprite:create(
-            makeSlotPlate('record/stat_bg'),
-            makeSlotPlate('buttons/secondary')
+            makeSlotPlate(135),
+            makeSlotPlate(205)
         )
         local rowIdx = i
         item:registerScriptTapHandler(function() self:onSlotRowClicked(rowIdx) end)
@@ -457,8 +461,8 @@ function OnlineSelectLayer:refresh(force)
             if #htxt > 10 then htxt = string.sub(htxt, 1, 9) .. '.' end
             if slot.ready and slot.hero ~= '' then htxt = htxt .. ' [R]' end
             row.st:setString(htxt)
-            row.st:setColor((slot.slot == self._targetSlot) and nswos.COLORS.gold or ccc3(235, 230, 220))
-            row.item:setColor((slot.slot == self._targetSlot) and ccc3(255, 215, 120) or ccc3(255, 255, 255))
+            row.st:setColor((slot.slot == self._targetSlot) and ccc3(130, 215, 240) or ccc3(235, 230, 220))
+            row.item:setColor((slot.slot == self._targetSlot) and ccc3(165, 225, 250) or ccc3(255, 255, 255))
         else
             row.item:setVisible(false)
             row.lbl:setVisible(false)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Normalize and pack the 1.0.2 Ultimate Cut-In & skill aura assets for Blacksoul."""
+"""Normalize and pack the 1.0.2 Ultimate Cut-In & skill aura assets for Kenshin."""
 
 from __future__ import annotations
 

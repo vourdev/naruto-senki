@@ -17,7 +17,6 @@ private:
 	Sprite *menu_bar_t = nullptr;
 	CCLabelBMFont *pauseTitle = nullptr;
 	Sprite *surrender_text = nullptr;
-	Layer *optionsLayer = nullptr;
 
 	Layer *hudEditorLayer = nullptr;
 	int selectedHandleIdx = -1;
@@ -48,8 +47,6 @@ private:
 	void onBackToSelect(Ref *sender);
 	void onLeftToSelect(Ref *sender);
 	void onBackToMenu(Ref *sender);
-	void onOptions(Ref *sender);
-	void onOptionsClose();
 	void onToggleAI(Ref *sender);
 	void onToggleMusic(Ref *sender);
 	void onToggleVoice(Ref *sender);

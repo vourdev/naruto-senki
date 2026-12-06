@@ -4,7 +4,7 @@
 
 void HPBar::registerNswosFrames()
 {
-	// already registered when the level plate has the new art size (BlackSoul's is 58 px wide)
+	// already registered when the level plate has the new art size (Kenshin's is 58 px wide)
 	auto current = SpriteFrameCache::sharedSpriteFrameCache()->spriteFrameByName("hp_bottom1.png");
 	if (current && current->getOriginalSize().width > 200)
 		return;

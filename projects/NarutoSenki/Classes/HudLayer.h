@@ -190,11 +190,23 @@ public:
 	void onPracticeResetPos(Ref *sender);
 	void onPracticeAddGold(Ref *sender);
 
+	void updateSpectatorBanner();
+	void onSpectatorSwitch(Ref *sender);
+	void onScoreboardTapped(Ref *sender);
+	void openScoreboardModal();
+	void closeScoreboardModal();
+	void refreshScoreboardModal(float dt);
+	bool isScoreboardModalOpen() const { return _scoreboardModal != nullptr; }
+	bool isSpectatorBannerVisible() const { return _spectatorMenu && _spectatorMenu->isVisible(); }
+
 	CREATE_FUNC(HudLayer);
 
 private:
 	void onEnter();
 	void onExit();
+
+	void initSpectatorBanner();
+	void rebuildScoreboardRows();
 
 	struct BuffSlotUI
 	{
@@ -216,6 +228,18 @@ private:
 	CCLabelBMFont *_buffTooltipBody = nullptr;
 	std::string _buffTooltipKey;
 	float _buffTooltipTTL = 0.0f;
+
+	Menu *_spectatorMenu = nullptr;
+	MenuItemSprite *_spectatorItem = nullptr;
+	CCLabelBMFont *_spectatorLabel = nullptr;
+	std::string _lastSpectateHero;
+	bool _lastSpectateMultiple = false;
+
+	Menu *_scoreMenu = nullptr;
+	Layer *_scoreboardModal = nullptr;
+	Node *_scoreboardRowsLayer = nullptr;
+	CCLabelBMFont *_scoreboardTitleClock = nullptr;
+	CCLabelBMFont *_scoreboardHeaderScore = nullptr;
 
 	bool _isInitPlayerHud = false;
 	vector<ReportData> _reportListArray;

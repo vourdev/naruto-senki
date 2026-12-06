@@ -41,7 +41,7 @@ void OnlineService::setMulticastLock(bool on)
 {
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
 	JniMethodInfo t;
-	if (JniHelper::getStaticMethodInfo(t, "com/blacksoul/narutosenki/NarutoSenki", "setMulticastLock", "(Z)V"))
+	if (JniHelper::getStaticMethodInfo(t, "com/kenshin/narutosenki/NarutoSenki", "setMulticastLock", "(Z)V"))
 	{
 		t.env->CallStaticVoidMethod(t.classID, t.methodID, jboolean(on));
 		t.env->DeleteLocalRef(t.classID);
@@ -56,7 +56,7 @@ static uint32_t wifiGateway()
 {
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
 	JniMethodInfo t;
-	if (JniHelper::getStaticMethodInfo(t, "com/blacksoul/narutosenki/NarutoSenki", "getWifiGateway", "()I"))
+	if (JniHelper::getStaticMethodInfo(t, "com/kenshin/narutosenki/NarutoSenki", "getWifiGateway", "()I"))
 	{
 		const uint32_t g = uint32_t(t.env->CallStaticIntMethod(t.classID, t.methodID));
 		t.env->DeleteLocalRef(t.classID);

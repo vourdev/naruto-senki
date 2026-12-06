@@ -3,7 +3,7 @@
 
 The battle maps 1..30 are ported too (tools/import_nswos_maps.py); each map has its own
 tower art with the same number. Only the frames the engine uses are kept ('tower', 'htower'),
-renamed to BlackSoul's key format (no '.png'), so Unit/Tower/TowerData.xml keeps working.
+renamed to Kenshin's key format (no '.png'), so Unit/Tower/TowerData.xml keeps working.
 GameLayer::initTower loads Unit/Tower/Tower<mapId>.plist when it exists.
 
 Run:  python3 tools/import_nswos_towers.py      (from projects/NarutoSenki)

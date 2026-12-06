@@ -8,7 +8,7 @@ bool CreditsLayer::init()
 	RETURN_FALSE_IF(!Layer::init());
 
 	// Credits (layout from the reference lua/ui/CreditsMenu.lua): menu background, fog,
-	// gold leaf back button. The reference bakes its own credits into credits_bg, so the BlackSoul
+	// gold leaf back button. The reference bakes its own credits into credits_bg, so the Kenshin
 	// credit text (Menu.plist) is kept on top of the plain menu background.
 	addChild(nswos::cover("menu/menu_bg"), -5);
 	nswos::addFogs(this, -4, -3);

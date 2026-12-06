@@ -1,7 +1,7 @@
-"""UI art for BlackSoul UI frames that layouts address by name and size.
+"""UI art for Kenshin UI frames that layouts address by name and size.
 
 Pause, options, confirm dialogs, gear shop, result screen and training popup place their
-sprites from the BlackSoul frame sizes, so the new art is fitted into a canvas of exactly the
+sprites from the Kenshin frame sizes, so the new art is fitted into a canvas of exactly the
 original size:
   - atlas frames  -> Resources/UI/NSWOS/frames/<frame>.png, re-registered under the same frame
                      name at runtime (nswos::overrideFrames, list in Classes/UI/NswosFrames.h);
@@ -341,7 +341,7 @@ def build() -> list[str]:
     sizes = frame_sizes()
     for name, make in FRAME_OVERRIDES.items():
         if name not in sizes:
-            print(f"[NSWOS_UI] frame {name} not found in BlackSoul atlases, skipped")
+            print(f"[NSWOS_UI] frame {name} not found in Kenshin atlases, skipped")
             continue
         make(sizes[name]).save(OUT / f"{name}.png", optimize=True)
         names.append(name)

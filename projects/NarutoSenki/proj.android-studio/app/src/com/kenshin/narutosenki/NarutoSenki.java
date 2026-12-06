@@ -1,4 +1,4 @@
-package com.blacksoul.narutosenki;
+package com.kenshin.narutosenki;
 
 import android.content.Context;
 import android.net.wifi.WifiManager;

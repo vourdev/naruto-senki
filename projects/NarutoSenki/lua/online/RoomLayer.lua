@@ -32,57 +32,61 @@ function RoomLayer:ctor()
         online_backToOnlineMenu()
     end)
 
-    -- Share code + IP in a subtle tip pill under the header
-    local hintBg = OnlineUi.panel('record/tip_bg', u(292), u(18))
-    hintBg:setPosition(display.cx, display.height - u(54))
-    self:addChild(hintBg, 4)
+    -- Share code + IP cleanly below divider
     self._hint = OnlineUi.label('', nswos.TYPE.caption, nswos.COLORS.muted)
-    self._hint:setPosition(display.cx, display.height - u(54))
+    self._hint:setPosition(display.cx, display.height - u(52))
     self:addChild(self._hint, 5)
 
-    -- Left column: 1P..8P compact 2-column x 4-row roster using ornate bars
-    local leftCx, topY, pitch = display.cx - u(142), u(224), u(34)
-    local rosterCap = OnlineUi.label('PLAYERS (MAX ' .. MAX_PLAYERS .. ')', nswos.TYPE.caption, nswos.COLORS.gold)
-    rosterCap:setPosition(leftCx, u(248))
+    -- Left column: 1P..8P compact 2x4 roster inside a single dark NSWOS panel
+    local leftCx, topY, pitch = display.cx - u(138), u(204), u(32)
+    local rosterPanel = OnlineUi.darkPanel(u(264), u(182), 232)
+    rosterPanel:setPosition(leftCx, u(156))
+    self:addChild(rosterPanel, 3)
+
+    local rosterCap = OnlineUi.label('PLAYERS (MAX ' .. MAX_PLAYERS .. ')', nswos.TYPE.caption, nswos.COLORS.muted)
+    rosterCap:setPosition(leftCx, u(232))
     self:addChild(rosterCap, 5)
+    local rosterDiv = OnlineUi.divider(u(236))
+    rosterDiv:setPosition(leftCx, u(221))
+    self:addChild(rosterDiv, 4)
 
     self._rows = {}
-    local colW = u(122)
+    local colW = u(116)
     for i = 1, MAX_PLAYERS do
         local col = (i <= ROWS) and 0 or 1
         local rowIdx = (i <= ROWS) and (i - 1) or (i - ROWS - 1)
-        local cx = leftCx + (col == 0 and -u(63) or u(63))
+        local cx = leftCx + (col == 0 and -u(60) or u(60))
         local y = topY - rowIdx * pitch
-        local bg = OnlineUi.panel('record/stat_bg', colW, u(29))
+        local bg = OnlineUi.surface(colW, u(26), 165)
         bg:setPosition(cx, y)
         self:addChild(bg, 4)
 
         local tag = OnlineUi.label(i .. 'P', nswos.TYPE.caption * 0.88, SLOT_COLORS[i])
         tag:setAnchorPoint(0, 0.5)
-        tag:setPosition(cx - u(52), y)
+        tag:setPosition(cx - u(50), y)
         self:addChild(tag, 5)
 
         local name = OnlineUi.label('-', nswos.TYPE.caption * 0.92, nswos.COLORS.muted)
         name:setAnchorPoint(0, 0.5)
-        name:setPosition(cx - u(28), y)
+        name:setPosition(cx - u(26), y)
         self:addChild(name, 5)
 
-        local badge = OnlineUi.label('', nswos.TYPE.caption * 0.78, nswos.COLORS.gold)
+        local badge = OnlineUi.label('', nswos.TYPE.caption * 0.78, ccc3(130, 215, 240))
         badge:setAnchorPoint(1, 0.5)
-        badge:setPosition(cx + u(50), y)
+        badge:setPosition(cx + u(48), y)
         self:addChild(badge, 5)
 
         self._rows[i] = {name = name, badge = badge, bg = bg}
     end
 
-    -- Right column: ornate card_bg holding MODE (2v2..4v4) + STAGE
-    local rightX = display.cx + u(142)
-    local panel = OnlineUi.panel('record/card_bg', u(242), u(206))
+    -- Right column: single clean NSWOS dark panel holding MODE (2v2..4v4) + STAGE
+    local rightX = display.cx + u(140)
+    local panel = OnlineUi.darkPanel(u(246), u(182), 232)
     panel:setPosition(rightX, u(156))
     self:addChild(panel, 3)
 
-    local modeCaption = OnlineUi.label('MODE (MIN 2v2)', nswos.TYPE.caption, nswos.COLORS.gold)
-    modeCaption:setPosition(rightX, u(228))
+    local modeCaption = OnlineUi.label('MODE (MIN 2v2)', nswos.TYPE.caption, nswos.COLORS.muted)
+    modeCaption:setPosition(rightX, u(232))
     self:addChild(modeCaption, 5)
 
     self._modeItems = {}
@@ -92,7 +96,7 @@ function RoomLayer:ctor()
     local btnW, btnPitch = 48, 52
     for idx, m in ipairs(OnlineUi.MODES) do
         local mx = rightX + (idx - (modeCount + 1) / 2) * btnPitch
-        local my = u(204)
+        local my = u(207)
 
         local item = OnlineUi.button(m.caption, btnW, function() self:pickMode(m.id) end, 'secondary', 24)
         item:setPosition(mx, my)
@@ -105,7 +109,7 @@ function RoomLayer:ctor()
         local activeLbl = CCLabelBMFont:create(m.caption, nswos.FONT)
         local lw = math.max(1, activeLbl:getContentSize().width)
         activeLbl:setScale(math.min(nswos.textScale(nswos.FONT, nswos.TYPE.button * 0.85), (btnW * 0.78) / lw))
-        activeLbl:setColor(ccc3(255, 244, 210))
+        activeLbl:setColor(ccc3(252, 246, 232))
         activeNode:addChild(activeLbl, 2)
         activeNode:setVisible(false)
         self:addChild(activeNode, 6)
@@ -115,32 +119,33 @@ function RoomLayer:ctor()
     self._modeMenu:setPosition(0, 0)
     self:addChild(self._modeMenu, 5)
 
-    local mapCaption = OnlineUi.label('STAGE', nswos.TYPE.caption, nswos.COLORS.gold)
-    mapCaption:setPosition(rightX, u(178))
+    local modeDiv = OnlineUi.divider(u(214))
+    modeDiv:setPosition(rightX, u(188))
+    self:addChild(modeDiv, 4)
+
+    local mapCaption = OnlineUi.label('STAGE', nswos.TYPE.caption, nswos.COLORS.muted)
+    mapCaption:setPosition(rightX, u(177))
     self:addChild(mapCaption, 5)
 
-    local stageBezel = CCLayerColor:create(nswos.COLORS.rim, u(152), u(66))
-    stageBezel:setPosition(rightX - u(76), u(140) - u(33))
+    local stageBezel = CCLayerColor:create(ccc4(185, 195, 210, 75), u(150), u(64))
+    stageBezel:setPosition(rightX - u(75), u(140) - u(32))
     self:addChild(stageBezel, 4)
 
     self._mapHolder = display.newNode()
     self._mapHolder:setPosition(rightX, u(140))
     self:addChild(self._mapHolder, 5)
 
-    local mapNameBg = OnlineUi.panel('record/tip_bg', u(198), u(18))
-    mapNameBg:setPosition(rightX, u(98))
-    self:addChild(mapNameBg, 4)
-    self._mapName = OnlineUi.label('', nswos.TYPE.caption * 1.05, nswos.COLORS.text)
-    self._mapName:setPosition(rightX, u(98))
+    self._mapName = OnlineUi.label('', nswos.TYPE.caption * 1.02, nswos.COLORS.text)
+    self._mapName:setPosition(rightX, u(99))
     self:addChild(self._mapName, 5)
 
-    local chooseStage = OnlineUi.button('CHOOSE STAGE', 132, function() self:openStagePicker() end, 'primary', 24)
+    local chooseStage = OnlineUi.button('CHOOSE STAGE', 132, function() self:openStagePicker() end, 'secondary', 23)
     self._stageMenu = ui.newMenu({chooseStage})
-    self._stageMenu:setPosition(rightX, u(73))
+    self._stageMenu:setPosition(rightX, u(77))
     self:addChild(self._stageMenu, 6)
 
     self._guestStageNote = OnlineUi.label('Host chooses the stage', nswos.TYPE.caption, nswos.COLORS.muted)
-    self._guestStageNote:setPosition(rightX, u(73))
+    self._guestStageNote:setPosition(rightX, u(77))
     self._guestStageNote:setVisible(false)
     self:addChild(self._guestStageNote, 5)
 
@@ -258,25 +263,25 @@ function RoomLayer:refresh()
             local disp = slot.name
             if #disp > 9 then disp = string.sub(disp, 1, 8) .. '.' end
             row.name:setString(disp)
-            row.name:setColor(me and nswos.COLORS.gold or nswos.COLORS.text)
+            row.name:setColor(me and ccc3(130, 215, 240) or nswos.COLORS.text)
             if not slot.connected then
                 row.badge:setString('LAG')
                 row.badge:setColor(ccc3(255, 110, 90))
             elseif slot.isHost then
                 row.badge:setString('HOST')
-                row.badge:setColor(nswos.COLORS.gold)
+                row.badge:setColor(ccc3(180, 215, 235))
             elseif me then
                 row.badge:setString('YOU')
                 row.badge:setColor(ccc3(120, 230, 140))
             else
                 row.badge:setString('')
             end
-            row.bg:setColor(me and ccc3(255, 240, 210) or ccc3(255, 255, 255))
+            row.bg:setColor(me and ccc3(24, 34, 48) or ccc3(16, 20, 28))
         else
             row.name:setString('- open -')
             row.name:setColor(nswos.COLORS.muted)
             row.badge:setString('')
-            row.bg:setColor(ccc3(210, 210, 210))
+            row.bg:setColor(ccc3(12, 15, 20))
         end
     end
 
@@ -313,7 +318,7 @@ function RoomLayer:refresh()
     icon:setScaleY(iconH / icon:getContentSize().height)
     if lobby.map == 0 then
         icon:setColor(ccc3(90, 90, 90))
-        local q = OnlineUi.label('RANDOM', nswos.TYPE.body, nswos.COLORS.gold)
+        local q = OnlineUi.label('RANDOM', nswos.TYPE.body, nswos.COLORS.text)
         q:setPosition(icon:getContentSize().width / 2, icon:getContentSize().height / 2)
         icon:addChild(q)
     end

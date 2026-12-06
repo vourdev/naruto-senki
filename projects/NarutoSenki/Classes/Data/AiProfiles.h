@@ -188,7 +188,7 @@ enum Flags : unsigned int
 		{"Yamato", {{0, 17u}, {120, 1u}, {0, 256u}, {0, 1089u}, {32, 65u}}},
 		{"YugitoEdo", {{20, 1u}, {20, 1u}, {32, 17u}, {32, 69u}, {32, 65u}}},
 		{"Zabuza", {{16, 2049u}, {32, 1u}, {48, 1u}, {48, 17u}, {32, 85u}}},
-		{"Zetsu", {{35, 1u}, {0, 1025u}, {0, 256u}, {38, 21u}, {32, 65u}}},
+		{"Zetsu", {{35, 1u}, {0, 1025u}, {0, 256u}, {38, 85u}, {32, 65u}}},
 	};
 	static constexpr int kEntryCount = sizeof(kEntries) / sizeof(kEntries[0]);
 } // namespace AiProfiles

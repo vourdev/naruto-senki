@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Normalize imported hero UI PNGs to the Blacksoul dimension standard without distortion.
+"""Normalize imported hero UI PNGs to the Kenshin dimension standard without distortion.
 
 Rules (see AGENTS.md / docs/HERO_UI_STANDARD.md):
   avatar  100x88  -> aspect-preserving fit, centered (no crop, no stretch)
