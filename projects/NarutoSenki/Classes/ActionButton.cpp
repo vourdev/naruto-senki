@@ -68,7 +68,7 @@ namespace
 {
 // Ougi readiness: a soft breathing pulse instead of the old FadeOut loop that snapped back to
 // full opacity every 0.5 s.
-void runSoftPulse(Node *n, float half = 0.6f)
+void runSoftPulse(Sprite *n, float half = 0.6f)
 {
 	if (!n)
 		return;
@@ -1023,7 +1023,7 @@ void ActionButton::syncOugiReadiness()
 			_delegate->addChild(flash, 210);
 			flash->runAction(Sequence::create(
 				Spawn::create(ScaleBy::create(0.3f, 1.25f), FadeOut::create(0.3f), nullptr),
-				RemoveSelf::create(), nullptr));
+				CCRemoveSelf::create(), nullptr));
 		}
 	}
 	_ougiWasReady = ready;
