@@ -401,3 +401,21 @@ class OnlineHookTest(unittest.TestCase):
 
     def test_repo_has_no_online_hook_violations(self):
         self.assertEqual(L.online_hook_violations(L.PROJECT_ROOT), [])
+
+
+class StanceKitTests(unittest.TestCase):
+    """Phase 0 of docs/plans/2026-12-06-com-ai-upgrade.md: buff stances must apply and be timed."""
+
+    def test_change_action_is_found_through_class_inheritance(self):
+        self.assertTrue(L.class_has_override("ImmortalSasuke", "changeAction"))  # : Sasuke
+        self.assertTrue(L.class_has_override("Sasori", "changeAction"))          # : Kankuro
+        self.assertTrue(L.class_has_override("Hashirama", "changeAction"))       # : StanceShinobi
+        self.assertFalse(L.class_has_override("GenericShinobi", "noSuchHook"))
+
+    def test_known_stance_kits_are_fixed(self):
+        issues = L.Report()
+        L.Linter(L.RESOURCES_DIR).lint_stance_kits(issues)
+        bad = {(i.hero, i.code) for i in issues.issues}
+        for hero in ("Hashirama", "PainRoninSamurai", "Rasa", "Pakura", "RoshiEdo", "Mifune", "Utakata"):
+            self.assertNotIn((hero, "stance-no-change"), bad, hero)
+            self.assertNotIn((hero, "stance-duration"), bad, hero)

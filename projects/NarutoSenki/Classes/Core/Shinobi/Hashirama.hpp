@@ -1,15 +1,20 @@
 #pragma once
-#include "GenericShinobi.hpp"
+#include "StanceShinobi.hpp"
 
 /**
- * Hashirama — own class (player and COM). AI: data-driven GenericShinobi profile built from the
- * current form's XML (support skills cast from range, ranged skills from their reach, melee kit
- * otherwise). Override the GenericShinobi hooks here when the kit needs special handling.
+ * Hashirama — own class (player and COM).
  *
  * Kit (Resources/Unit/Ninja/Hashirama/Hashirama.xml):
- *   Hashirama: skill01: cAttack reach 190 cd 10; skill02: aAttack reach 216 cd 15; skill03: spBuff reach 0 cd 25 [setBuff]; skill04: aAttack reach 216 cd 1; skill05: aAttack reach 232 cd 1 [setTransform]
- *   SageHashirama (transform): skill01: Summon reach 64 cd 10 [setMon]; skill02: cAttack reach 210 cd 15; skill03: aAttack reach 0 cd 25; skill04: aAttack reach 0 cd 1; skill05: aAttack reach 0 cd 1
+ *   Hashirama: skill01: cAttack reach 190 cd 10; skill02: aAttack reach 216 cd 15;
+ *     skill03: cBuff 17 reach 0, 25 s [wood-style stance]; skill04: aAttack reach 216 cd 1;
+ *     skill05: aAttack reach 232 cd 1 [setTransform]
+ *   SageHashirama (transform): skill01 Summon reach 64; skill02 cAttack reach 210;
+ *     skill03/04/05 aAttack.
+ *
+ * skill03 shipped as attackType "spBuff", which CharacterBase::setBuff has no branch for, so the
+ * buff (and its skill10/11/12 art: 1-frame stance idle, 6-frame walk, aAttack) did nothing. It is
+ * now cBuff 17: the stance actions become Idle/Walk/nAttack for attackRangeY (25 s = its cd).
  */
-class Hashirama : public GenericShinobi
+class Hashirama : public StanceShinobi
 {
 };

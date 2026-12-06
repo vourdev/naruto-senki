@@ -761,6 +761,31 @@ def parse_unit_xml(path: Path, hero: str, report: Report, label: str) -> list[Ac
     return actions
 
 
+def class_has_override(cls: str, method: str, seen: set[str] | None = None) -> bool:
+    """True when class `cls` (or a class it includes) overrides `method`.
+
+    Heroes share implementations through small bases (ImmortalSasuke : Sasuke,
+    Sasori : Kankuro, Hashirama : StanceShinobi), so a plain text search of the unit's own header
+    would report a working stance as missing.
+    """
+    seen = seen or set()
+    if cls in seen:
+        return False
+    seen.add(cls)
+    for sub in ("Shinobi", "Kuchiyose"):
+        header = CLASSES_DIR / "Core" / sub / f"{cls}.hpp"
+        if not header.exists():
+            continue
+        text = _read(header)
+        if re.search(rf"\b{method}\s*\(", text):
+            return True
+        for inc in re.findall(r'#include\s+"([^/"]+\.hpp)"', text):
+            if class_has_override(inc[: -len(".hpp")], method, seen):
+                return True
+        return False
+    return False
+
+
 def check_data_layout(hero, label, act: Action, report: Report):
     keys = [k for k, _ in act.data]
     for pos, (got, want) in enumerate(zip(keys, DATA_KEYS)):
@@ -1347,6 +1372,7 @@ class Linter:
         self.lint_lua_api(report)
         self.lint_classes(report)
         self.lint_mon_classes(report)
+        self.lint_stance_kits(report)
         self.lint_reachable_portraits(report)
 
     @staticmethod
@@ -1506,6 +1532,78 @@ class Linter:
                     report.add(unit, "class", "error", f"class header Core/Guardian/{cls}.hpp missing")
             elif not any((CLASSES_DIR / "Core" / d / f"{cls}.hpp").exists() for d in ("Shinobi", "Kuchiyose")):
                 report.add(unit, "class", "error", f"class header Core/Shinobi/{cls}.hpp missing")
+
+    def lint_stance_kits(self, report: Report):
+        """Stance kits (`*Buff` skill with setBuff 17/18 + positional actions 17-19) must apply
+        their buff art and must not outlive their own cooldown.
+
+        A pack ships the buffed idle/walk/nAttack as actions 17-19 (engine: skillSPC1..3). When the
+        class has no changeAction() override those frames are never played (the buff is invisible),
+        and CharacterBase::setBuff reads the duration from the skill's attackRangeY: 0 ends the
+        stance on the next tick, a value above the cd keeps the stance running when it can be cast
+        again. Both were real bugs (Hashirama skill03, PainRoninSamurai skill03).
+        """
+        classes = provider_classes()
+        roster = {h for h in select_heroes_lua() if h != "None"} | set(transform_map().values())
+        for hero in sorted(roster):
+            path = self.res / "Unit" / "Ninja" / hero / f"{hero}.xml"
+            try:
+                actions = list(ET.parse(path).getroot())
+            except (OSError, ET.ParseError):
+                continue  # xml-missing / xml-parse already reported by lint_hero
+            if len(actions) < 18:
+                continue  # no stance actions (17-19) at all
+            mapped = classes.get(hero, set())
+            own = class_name(hero)
+            if own in mapped:
+                cls = own
+            else:
+                # a selectable unit may also be created as a Clone (Naruto -> NarutoClone); the
+                # stance logic lives in the player/COM class, not the clone one
+                cls = next(iter(sorted(c for c in mapped if not c.endswith("Clone"))), None)
+            has_change_action = bool(cls) and class_has_override(cls, "changeAction")
+            for act in actions[8:13]:
+                data = {}
+                events = []
+                frames = 0
+                for node in act:
+                    if node.tag == "frame":
+                        for fe in node:
+                            if fe.tag == "f":
+                                frames += 1
+                            elif fe.attrib:
+                                events.append((next(iter(fe.attrib.values())), (fe.text or "").strip()))
+                    else:
+                        for de in node:
+                            if de.attrib:
+                                data[next(iter(de.attrib.values()))] = (de.text or "").strip()
+                if not data.get("attackType", "").endswith("Buff"):
+                    continue
+                buffs = [v for k, v in events if k == "setBuff"]
+                if not any(b in ("17", "18") for b in buffs):
+                    continue
+                stance = [a for a in actions[17:20]
+                          if any(n.tag == "frame" and any(f.tag == "f" for f in n) for n in a)]
+                if not stance:
+                    continue
+                name = act.get("name", "?")
+                if not has_change_action:
+                    report.add(hero, "stance-no-change", "error",
+                               f"{name}: setBuff {buffs[0]} stance art (actions 17-19) but {cls or 'class'} "
+                               f"has no changeAction() override -> the stance never plays")
+                try:
+                    stay = float(int(float(data.get("attackRangeY", "0") or 0)))
+                    cd = float(int(float(data.get("cd", "0") or 0)))
+                except ValueError:
+                    stay, cd = 0.0, 0.0
+                # Ougis are chakra-gated with cd 1 by design: their stance can last longer.
+                timed = act in actions[8:11]
+                if stay <= 0:
+                    report.add(hero, "stance-duration", "error",
+                               f"{name}: setBuff {buffs[0]} duration (attackRangeY) is 0 -> stance ends immediately")
+                elif timed and cd >= 5 and stay > cd:
+                    report.add(hero, "stance-duration", "error",
+                               f"{name}: setBuff {buffs[0]} duration {stay:g}s > cd {cd:g}s -> stance outlives its cooldown")
 
     def lint_lua_api(self, report: Report):
         """The engine is cocos2d-x 2.2 with tolua bindings: cocos2d-x 3 style calls

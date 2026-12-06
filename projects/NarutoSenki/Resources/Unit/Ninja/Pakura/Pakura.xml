@@ -226,7 +226,7 @@
 			<p type="attackType">cBuff</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
+			<p type="attackRangeY">15</p>
 			<p type="cd">15</p>
 		</data>
 		<frame>

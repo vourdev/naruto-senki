@@ -19,3 +19,45 @@ hero = "Sasori"
 code = "texture-size"
 match = "ThirdKazekage.png"
 reason = "Kugutsu sheets have no shard loader (mk_kugutsu_plist loads one file). 2130x1717 loads on GPUs with >=4096 max texture; repack into a single <=2048 sheet when touched."
+
+[[allow]]
+hero = "Kiba"
+code = "stance-duration"
+match = "skill01: setBuff 17"
+reason = "Engine-timed dismount: CharacterBase::setBuff special-cases Kiba (and OugaYatsume) so buff 17 lasts until the beast dies; attackRangeY 0 is intentional."
+
+[[allow]]
+hero = "OugaYatsume"
+code = "stance-duration"
+match = "skill01: setBuff 17"
+reason = "Engine-timed dismount: CharacterBase::setBuff special-cases Kiba (and OugaYatsume) so buff 17 lasts until the beast dies; attackRangeY 0 is intentional."
+
+[[allow]]
+hero = "MinatoHokage"
+code = "stance-duration"
+match = "skill01: setBuff 17"
+reason = "Hiraishin stance: CharacterBase::setBuff leaves buff 17 untimed for isHiraishinUser(); the skill ends it with setActionResume."
+
+[[allow]]
+hero = "RockLee"
+code = "stance-duration"
+match = "skill01: setBuff 17"
+reason = "Stock Lee/RockLee stance: CharacterBase::setBuff excludes them from the auto-resume list, the stance ends with setActionResume."
+
+[[allow]]
+hero = "Suigetsu"
+code = "stance-duration"
+match = "skill03: setBuff 17"
+reason = "Stock water-form stance: CharacterBase::setBuff excludes Suigetsu from auto-resume and skill03 ends it with setActionResume."
+
+[[allow]]
+hero = "Sasori"
+code = "stance-duration"
+match = "skill01: setBuff 17"
+reason = "Pre-existing stock kit (Sasori : Kankuro). Duration 0 ends the puppet stance on the next tick; left for a dedicated stock-hero pass so AI work does not change his gameplay."
+
+[[allow]]
+hero = "Zetsu"
+code = "stance-duration"
+match = "skill03: setBuff 17"
+reason = "Pre-existing stock kit. Duration 0 ends the stance on the next tick; left for a dedicated stock-hero pass so AI work does not change his gameplay."
