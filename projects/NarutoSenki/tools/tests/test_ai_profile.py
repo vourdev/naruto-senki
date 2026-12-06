@@ -44,8 +44,8 @@ class AiProfileTests(unittest.TestCase):
 
     def test_projectile_travel_is_part_of_the_reach(self):
         rows = dict(ai_profile.profiles())
-        # Temari's ougi are thrown far past their swing box (>= 300 px travel).
-        self.assertGreaterEqual(rows["Temari"][3][0], 300)
+        # Kaguya's long-range projectile reaches far past her swing box (>= 300 px travel).
+        self.assertGreaterEqual(rows["Kaguya"][1][0], 300)
         # Hashirama's melee kit never claims a projectile range.
         self.assertLess(rows["Hashirama"][0][0], 300)
 

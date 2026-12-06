@@ -66,13 +66,15 @@ CUTIN_SRC_OVERRIDE = {
     "Itachi": (195.0, 120.0, 2.05, "Itachi_EdoCutIn.png"),
     "MinatoHokage": (481.0, 240.0, 3.1, "MinatoHokage_EdoCutIn.png"),
     "MinatoEdoKcm": (2172.0, 445.0, 5.9, "MinatoEdoKcm_CutInSrc.png"),
+    "Tenten": (245.0, 165.0, 2.68, str(PROJECT_ROOT / "Resources" / "UI" / "NSWOS" / "hero" / "half" / "Tenten.png")),
 }
 
 
 def build(hero: str, scale_mult: float | None = None) -> Path:
     if hero in CUTIN_SRC_OVERRIDE:
         ex, ey, s, fname = CUTIN_SRC_OVERRIDE[hero]
-        art = Image.open(USER_HEROES / fname)
+        src_path = Path(fname)
+        art = Image.open(src_path if src_path.is_absolute() else USER_HEROES / fname)
     else:
         faces = json.loads((TOOLS_DIR / "user_hero_faces.json").read_text(encoding="utf-8"))
         ex, ey, s = faces[hero][:3]

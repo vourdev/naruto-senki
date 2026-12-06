@@ -61,7 +61,7 @@ HEROES = {
     "PainShurado": "one_form",
     # V8 sprite pack batch (Konan's kit was replaced by the "Konan Akatsuki" pack in the same batch)
     "Fugaku": "one_form", "Gengetsu": "one_form", "KinkakuGinkaku": "one_form",
-    "KashinKoji": "one_form", "Konan": "one_form",
+    "KashinKoji": "one_form",
     # V9 sprite pack batch + ported Neji & Karin kit replacements
     "RikudoSennin": "one_form", "UzumakiAshina": "one_form", "UzumakiMito": "one_form",
     "Neji": "one_form", "Karin": "one_form",
@@ -104,7 +104,6 @@ HEROES = {
     "OugaYatsume": "one_form",
     "Matsuri": "one_form",
     "KillerBee": "one_form",
-    "Temari": "one_form",
     "Tenten": "one_form",
     "Fukasaku": "one_form",
     "Akatsuchi": "one_form",
@@ -119,10 +118,10 @@ NOT_ON_CURVE = frozenset([
     "DanzoAwakened", "Darui", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
     "Hidan", "Ibiki", "Ino", "Iruka", "Izuna",
     "Jirobo", "Jugo", "Juzo", "Kaguya",
-    "Kidomaru", "Kimimaro", "Kushimaru", "Lee", "Menma", "Mifune",
+    "Kidomaru", "Kimimaro", "Konan", "Kushimaru", "Lee", "Menma", "Mifune",
     "MinatoHokage", "Naruto", "Omoi", "Orochimaru",
     "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
-    "Sakura", "Sasori", "Shikamaru", "Shino", "Suigetsu", "Tayuya",
+    "Sakura", "Sasori", "Shikamaru", "Shino", "Suigetsu", "Tayuya", "Temari",
     "Torune", "Tsunade", "Utakata", "Zabuza", "Zetsu"
 ])
 

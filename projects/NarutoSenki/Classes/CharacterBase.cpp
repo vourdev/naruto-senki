@@ -490,7 +490,7 @@ void CharacterBase::updateHpBarPosition(float dt)
 	if (_hpBar)
 	{
 		_hpBar->setPositionX(getContentSize().width / 2 - _hpBar->getDisplayWidth() / 2);
-		_hpBar->setPositionY(getHeight());
+		_hpBar->setPositionY(getHpBarPositionY());
 	}
 }
 
@@ -4446,7 +4446,7 @@ void CharacterBase::setTransform()
 
 	if (_hpBar)
 	{
-		_hpBar->setPositionY(getHeight());
+		_hpBar->setPositionY(getHpBarPositionY());
 	}
 
 	if (isGearCD)

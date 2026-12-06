@@ -111,7 +111,7 @@ private:
 			   if (thiz->_hpBar)
 			   {
 				   thiz->setHPValue(thiz->getMaxHP());
-				   thiz->_hpBar->setPositionY(thiz->getHeight());
+				   thiz->_hpBar->setPositionY(thiz->getHpBarPositionY());
 			   }
 		   });
 		on(Command::findTarget, [](CharacterBase *thiz)

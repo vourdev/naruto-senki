@@ -68,7 +68,7 @@ class Konan : public Hero
 
 					return;
 				}
-				else if (aiShouldBackOff() && !_isHealing && !_isControlled)
+				else if (enemyCombatPoint > friendCombatPoint && abs(enemyCombatPoint - friendCombatPoint) > 3000 && !_isHealing && !_isControlled)
 				{
 					if (abs(sp.x) < 160)
 						stepBack2();
@@ -172,5 +172,52 @@ class Konan : public Hero
 		}
 
 		checkHealingState();
+	}
+
+	void changeAction() override
+	{
+		_isAllAttackLocked = true;
+		_isArmored = true;
+
+		_attackType = _spcAttackType2;
+		_attackValue = getSpcAttackValue2();
+		_attackRangeX = _spcAttackRangeX2;
+		_attackRangeY = _spcAttackRangeY2;
+
+		setWalkSpeed(320);
+		_originSpeed = 320;
+
+		setIdleAction(createAnimation(skillSPC1Array, 5, true, false));
+		setWalkAction(createAnimation(skillSPC2Array, 10, true, false));
+		if (_hpBar)
+		{
+			_hpBar->setPositionY(90);
+		}
+		lockOugisButtons();
+	}
+
+	void resumeAction(float dt) override
+	{
+		_isAllAttackLocked = false;
+		_isArmored = false;
+		setWalkSpeed(224);
+		_originSpeed = 224;
+
+		unlockOugisButtons();
+
+		setIdleAction(createAnimation(idleArray, 5, true, false));
+		setWalkAction(createAnimation(walkArray, 10, true, false));
+
+		if (_state != State::DEAD)
+		{
+			_state = State::WALK;
+			idle();
+		}
+
+		if (_hpBar)
+		{
+			_hpBar->setPositionY(getHeight());
+		}
+		CharacterBase::resumeAction(dt);
 	}
 };

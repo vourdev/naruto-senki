@@ -7,7 +7,7 @@
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">11</p>
 			<p type="cd">224</p>
-			<p type="behaviour">JibakuEX</p>
+			<p type="behaviour">ScreenBackdrop</p>
 		</data>
 		<frame>
 			<f>MinatoHokage_Hitam_01</f>
@@ -43,7 +43,7 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">400</p>
+			<p type="attackValue">0</p>
 			<p type="attackRangeX">280</p>
 			<p type="attackRangeY">128</p>
 			<p type="cd">0</p>

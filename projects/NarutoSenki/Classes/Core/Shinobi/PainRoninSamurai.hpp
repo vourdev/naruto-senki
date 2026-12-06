@@ -14,4 +14,7 @@
  */
 class PainRoninSamurai : public StanceShinobi
 {
+public:
+	// Raise HP bar clear of his tall samurai conical hat across base and stance forms.
+	float getHpBarHeightOffset() const override { return 18.0f; }
 };

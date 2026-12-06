@@ -4,11 +4,16 @@
 class MinatoHokage : public StanceShinobi
 {
 public:
-	// MinatoEdoKcm skill frames are 430-690 px canvases with the strike on the front side only
+	// Both MinatoHokage (KCM stance & skills) and MinatoEdoKcm use wide asymmetric canvases;
+	// measure reach from the drawn sprite extent and keep NATTACK/stance basic combos melee-ranged.
 	float getAttackReach(bool front) override
 	{
-		if (getName() == HeroEnum::MinatoEdoKcm && _state != State::NATTACK)
-			return getDrawnAttackReach(front);
-		return StanceShinobi::getAttackReach(front);
+		const float drawn = getDrawnAttackReach(front);
+		if (_state == State::NATTACK)
+		{
+			const float cap = front ? 105.0f : 42.0f;
+			return MIN(drawn, cap);
+		}
+		return drawn;
 	}
 };

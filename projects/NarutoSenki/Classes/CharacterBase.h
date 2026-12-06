@@ -587,6 +587,8 @@ public:
 	CharacterBase *getMonMaster() const { return _master; }
 	// UI
 	void updateHpBar();
+	virtual float getHpBarHeightOffset() const { return 0.0f; }
+	float getHpBarPositionY() { return getHeight() + getHpBarHeightOffset(); }
 	void updateDataByLVOnly();
 	virtual bool canCancelNAttackOnRelease() const { return true; }
 

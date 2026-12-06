@@ -54,7 +54,8 @@ class MinatoKitTests(unittest.TestCase):
         hpp = MINATO_HPP.read_text(encoding="utf-8")
         self.assertIn("class MinatoHokage : public StanceShinobi", hpp)
         self.assertIn("getAttackReach(bool front) override", hpp)
-        self.assertIn("HeroEnum::MinatoEdoKcm", hpp)
+        self.assertIn("getDrawnAttackReach(front)", hpp)
+        self.assertIn("State::NATTACK", hpp)
 
         char_base = CHAR_BASE_H.read_text(encoding="utf-8")
         hiraishin_block = char_base.split("bool\t\t\t\tisHiraishinUser()", 1)[1].split("}", 1)[0]
@@ -62,6 +63,23 @@ class MinatoKitTests(unittest.TestCase):
 
         hero_hpp = HERO_HPP.read_text(encoding="utf-8")
         self.assertNotIn('name == "MinatoHokage"', hero_hpp)
+
+    def test_shiki_fujin_backdrop_fullscreen_and_tight_hitboxes(self) -> None:
+        jibaku = REPO_ROOT / "Resources" / "Unit" / "Mon" / "MinatoHokageJibakuEX.xml"
+        jroot = ET.parse(jibaku).getroot()
+        beh = jroot.find("./action[@name='Idle']/data/p[@type='behaviour']")
+        self.assertIsNotNone(beh)
+        self.assertEqual(beh.text, "ScreenBackdrop")
+
+        root = ET.parse(MINATO_XML).getroot()
+        s12 = root.find("./action[@name='skill12']")
+        charges = [int(e.text) for e in s12.findall("./frame/e[@type='setChargeB']")]
+        self.assertEqual(charges, [], "buffed nAttack must not lunge across the lane with setChargeB")
+
+        kcm_root = ET.parse(REPO_ROOT / "Resources" / "Unit" / "Ninja" / "MinatoEdoKcm" / "MinatoEdoKcm.xml").getroot()
+        for slot in ("skill01", "skill02", "skill03", "skill04", "skill05"):
+            rx = int(kcm_root.find(f"./action[@name='{slot}']/data/p[@type='attackRangeX']").text)
+            self.assertEqual(rx, 0, f"MinatoEdoKcm {slot} should match drawn frame without extra rx bloat")
 
 
 if __name__ == "__main__":

@@ -82,8 +82,8 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">100</p>
-			<p type="attackRangeX">16</p>
+			<p type="attackValue">75</p>
+			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">16</p>
 			<p type="cd">0</p>
 		</data>
@@ -148,8 +148,8 @@
 	<action name="skill02">
 		<data>
 			<p type="attackType">abAttack</p>
-			<p type="attackValue">345</p>
-			<p type="attackRangeX">16</p>
+			<p type="attackValue">265</p>
+			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">24</p>
 			<p type="cd">15</p>
 		</data>
@@ -190,9 +190,9 @@
 	<action name="skill03">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">320</p>
-			<p type="attackRangeX">160</p>
-			<p type="attackRangeY">64</p>
+			<p type="attackValue">220</p>
+			<p type="attackRangeX">24</p>
+			<p type="attackRangeY">42</p>
 			<p type="cd">25</p>
 		</data>
 		<frame>
@@ -232,9 +232,9 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">242</p>
-			<p type="attackRangeX">48</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">190</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">36</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
@@ -350,9 +350,9 @@
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">880</p>
-			<p type="attackRangeX">48</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">680</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">36</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>

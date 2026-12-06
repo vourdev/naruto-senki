@@ -352,7 +352,7 @@ public:
 		}
 		// the plate shows the level circle from level 1
 		_hpBar->setBottomFrame(getSpriteFrame("hp_bottom{}.png", MAX(1, (int)_level)));
-		_hpBar->setPositionY(getHeight());
+		_hpBar->setPositionY(getHpBarPositionY());
 		_hpBar->setDelegate(this);
 		addChild(_hpBar);
 		changeHPbar();

@@ -15,6 +15,15 @@
  */
 class ObitoRikudou : public GenericShinobi
 {
+public:
+	// Cap wide effect canvases so ObitoRikudou & ObitoZetsu cannot strike off-screen or far behind.
+	float getAttackReach(bool front) override
+	{
+		const float drawn = getDrawnAttackReach(front);
+		if (_state == State::NATTACK)
+			return MIN(drawn, front ? 115.0f : 42.0f);
+		return MIN(drawn, front ? 240.0f : 72.0f);
+	}
 
 protected:
 	/** Transform into ObitoZetsu when engaged and still healthy (never while retreating). */
