@@ -38,6 +38,20 @@ single modern lobby panel in the existing NSWOS style.
    element (z above AUTO 5000, toasts 5100, ougi/cut-in excluded), panel proportional to
    the screen, title row not overlapping the HUD head panel, `[X]` as a proper close
    button, K/D/F and ITEMS headers aligned with their value columns.
+6. **Ougi (skill 4/5) readiness** (`Classes/ActionButton.cpp` `updateProgressMark`, today a
+   `FadeOut`-loop blink mask that snaps back, icon equally bright either way):
+   ```
+    not ready              ready                    ready x2
+    ╭─────╮               ╭═════╮  gold ring        ╭═════╮
+    │ ░░░ │ dimmed icon   ║ ███ ║  smooth pulse     ║ ███ ║ [x2]
+    ╰──◔──╯ chakra arc    ╰═════╯  (1.2 s sine)     ╰═════╯
+   ```
+   - Not ready: icon ~55 % brightness, ring arc filled by chakra progress.
+   - Ready: full-colour icon + soft breathing gold ring replacing the snap blink.
+   - Becoming ready: one short flash, no sound.
+   - Ougi 1 stacks (15 000 chakra each, up to 45 000): `x2` / `x3` badge.
+   - Level locks (LV2/LV4) unchanged. Everything follows Custom HUD position/scale
+     (`syncOverlays`).
 
 ## Non-goals
 - No change to online protocol, lobby rules, or Classic (still "coming soon").
