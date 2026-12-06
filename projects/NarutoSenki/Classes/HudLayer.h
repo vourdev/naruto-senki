@@ -152,6 +152,7 @@ public:
 	void initAutoModeButton();
 	void onAutoModeToggle(Ref *sender);
 	void updateAutoButtonState(bool enabled, bool showBanner);
+	void updateComAiButtonState(bool enabled, bool showBanner);
 	void notifySkillUsed(ABType type);
 	void notifyGearUsed(GearType type);
 	void reduceClosestSkillCD(int ms);
@@ -205,6 +206,9 @@ private:
 	CCLabelTTF *_practiceAiLabel = nullptr;
 	Menu *_autoMenu = nullptr;
 	MenuItemSprite *_autoMenuItem = nullptr;
+	bool _autoIsComAi = false; // Training: the AUTO slot is the COM AI ON/OFF toggle
+	void setTopToggleFace(bool enabled);
+	void showTopToggleToast(const char *text, bool enabled);
 	Node *_buffContainer = nullptr;
 	std::vector<BuffSlotUI> _buffSlots;
 	Node *_buffTooltipNode = nullptr;

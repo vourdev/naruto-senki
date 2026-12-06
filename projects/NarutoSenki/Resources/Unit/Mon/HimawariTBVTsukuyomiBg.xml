@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">HimawariTBVTsukuyomiBg</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">ScreenBackdrop</p>
+			<p type="backdropInset">172,172,120,90</p>
+		</data>
+		<frame>
+			<f>HimawariTBV_Bombard_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>HimawariTBV_Bombard_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">300</p>
+			<p type="cd">0</p>
+			<p type="combatPoint">5000</p>
+		</data>
+		<frame>
+			<f>HimawariTBV_Bombard_01</f>
+			<f>HimawariTBV_Bombard_02</f>
+			<f>HimawariTBV_Bombard_03</f>
+			<f>HimawariTBV_Bombard_04</f>
+			<f>HimawariTBV_Bombard_05</f>
+			<f>HimawariTBV_Bombard_06</f>
+			<f>HimawariTBV_Bombard_07</f>
+			<f>HimawariTBV_Bombard_08</f>
+			<f>HimawariTBV_Bombard_09</f>
+			<f>HimawariTBV_Bombard_10</f>
+			<f>HimawariTBV_Bombard_11</f>
+			<f>HimawariTBV_Bombard_12</f>
+			<f>HimawariTBV_Bombard_13</f>
+			<f>HimawariTBV_Bombard_14</f>
+			<f>HimawariTBV_Bombard_15</f>
+			<f>HimawariTBV_Bombard_16</f>
+			<f>HimawariTBV_Bombard_17</f>
+			<f>HimawariTBV_Bombard_18</f>
+			<f>HimawariTBV_Bombard_19</f>
+			<f>HimawariTBV_Bombard_20</f>
+			<f>HimawariTBV_Bombard_21</f>
+			<f>HimawariTBV_Bombard_22</f>
+			<f>HimawariTBV_Bombard_23</f>
+			<f>HimawariTBV_Bombard_24</f>
+			<f>HimawariTBV_Bombard_25</f>
+			<f>HimawariTBV_Bombard_25</f>
+			<f>HimawariTBV_Bombard_25</f>
+			<f>HimawariTBV_Bombard_25</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

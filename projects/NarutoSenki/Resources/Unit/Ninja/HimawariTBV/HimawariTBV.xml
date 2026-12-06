@@ -539,6 +539,7 @@
 			<e type="setDelay">3</e>
 			<f>HimawariTBV_BidamATK_07</f>
 			<e type="setDelay">3</e>
+			<e type="setMon">HimawariTBVTsukuyomiBg</e>
 			<e type="setMon">HimawariTBVTsukuyomi</e>
 			<f>HimawariTBV_BidamATK_08</f>
 			<e type="setDelay">12</e>
