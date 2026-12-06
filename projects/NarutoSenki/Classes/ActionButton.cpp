@@ -16,19 +16,12 @@ ActionButton::ActionButton()
 	_isMarkVisable = true;
 	_isLock = false;
 	_isColdChanged = false;
-	clipper = nullptr;
 	_cost = nullptr;
 	_gearType = GearType::None;
 	cdLabel = nullptr;
 	lockLabel1 = nullptr;
 	lockLabel2 = nullptr;
 
-	proressblinkSprite = nullptr;
-	proressmarkSprite = nullptr;
-	proressblinkSprite = nullptr;
-	progressPointSprite = nullptr;
-	proressblinkMask = nullptr;
-	auraSkillSprite = nullptr;
 	gearSign = nullptr;
 	gearIcon = nullptr;
 	_hdIconSprite = nullptr;
@@ -63,20 +56,6 @@ bool ActionButton::init(const string &szImage)
 
 	return true;
 }
-
-namespace
-{
-// Ougi readiness: a soft breathing pulse instead of the old FadeOut loop that snapped back to
-// full opacity every 0.5 s.
-void runSoftPulse(Sprite *n, float half = 0.6f)
-{
-	if (!n)
-		return;
-	n->stopAllActions();
-	n->setOpacity(255);
-	n->runAction(RepeatForever::create(Sequence::create(FadeTo::create(half, 90), FadeTo::create(half, 255), nullptr)));
-}
-} // namespace
 
 void ActionButton::draw()
 {
@@ -602,17 +581,17 @@ void ActionButton::setOugisMark()
 						  : 1.0f;
 	if (_abType == OUGIS1)
 	{
-		lockLabel1 = CCLabelBMFont::create("LV2", Fonts::Default);
+		lockLabel1 = CCLabelBMFont::create("LV2", nswos::kFont);
 	}
 	else
 	{
-		lockLabel1 = CCLabelBMFont::create("LV4", Fonts::Default);
+		lockLabel1 = CCLabelBMFont::create("LV4", nswos::kFont);
 	}
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_LINUX || CC_TARGET_PLATFORM == CC_PLATFORM_WIN32 || CC_TARGET_PLATFORM == CC_PLATFORM_MAC)
 	ougismarkSprite->setScale(lockScale * DESKTOP_UI_SCALE);
 
-	lockLabel1->setScale(0.3f);
+	lockLabel1->setScale(0.38f);
 	lockLabel1->setPosition(Vec2(getPositionX() + getContentSize().width * getScale() / 2,
 								 getPositionY() + getContentSize().height * getScale() / 2));
 #else
@@ -620,7 +599,7 @@ void ActionButton::setOugisMark()
 	{
 		ougismarkSprite->setScale(lockScale);
 	}
-	lockLabel1->setScale(0.4f);
+	lockLabel1->setScale(0.5f);
 	lockLabel1->setPosition(Vec2(getPositionX() + getContentSize().width / 2,
 								 getPositionY() + getContentSize().height / 2));
 #endif
@@ -629,232 +608,57 @@ void ActionButton::setOugisMark()
 	fitNewOverlay(lockLabel1);
 }
 
+bool ActionButton::hasProgressMark() const
+{
+	return _ougiRing != nullptr;
+}
+
 void ActionButton::setProgressMark()
 {
-	// Called both from removeOugisMark and from the setCKRLose unlock animation: build the
-	// overlay once, a second call would orphan a blinking copy on the HUD.
-	if (clipper)
+	// Ougi readiness overlays, built once (removeOugisMark and the unlock animation both call
+	// this): a radial chakra ring over the button while chakra fills towards the next cast, and a
+	// circular chakra aura behind it once the ougi can be cast (art: tools/make_ougi_fx.py).
+	if (_ougiRing || !_delegate)
 		return;
 
-	clipper = ClippingNode::create();
-	auto stencil = Sprite::createWithSpriteFrameName("icon_bg1.png");
-	stencil->setAnchorPoint(Vec2(0, 0));
-	clipper->setStencil(stencil);
-
-	proressmarkSprite = Sprite::createWithSpriteFrameName("icon_bg2.png");
-
-	clipper->setPosition(getPosition());
-	clipper->addChild(proressmarkSprite);
-
-	proressmarkSprite->setPosition(Vec2(proressmarkSprite->getContentSize().width / 2, proressmarkSprite->getContentSize().height / 2));
-	// 50,120,180
-
-	_delegate->addChild(clipper, -50);
-	fitNewOverlay(clipper);
-
-	proressblinkSprite = Sprite::createWithSpriteFrameName("icon_bg3.png");
-	proressblinkSprite->setPosition(getPosition());
-	proressblinkSprite->setPosition(Vec2(proressmarkSprite->getContentSize().width / 2, proressmarkSprite->getContentSize().height / 2));
-
-	runSoftPulse(proressblinkSprite, 0.4f);
-	clipper->addChild(proressblinkSprite, 50);
-
-#if (CC_TARGET_PLATFORM == CC_PLATFORM_LINUX || CC_TARGET_PLATFORM == CC_PLATFORM_WIN32 || CC_TARGET_PLATFORM == CC_PLATFORM_MAC)
-	clipper->setScale(0.8f);
-#endif
-
-	if (_abType == OUGIS1)
+	if (auto ringSprite = Sprite::create("UI/ougi_ring.png"))
 	{
-		progressPointSprite = Sprite::createWithSpriteFrameName("icon_bg4.png");
-		proressmarkSprite->setRotation(-50);
-		proressblinkSprite->setRotation(-50);
-		progressPointSprite->setPosition(getPosition());
-	}
-	else
-	{
-		progressPointSprite = Sprite::createWithSpriteFrameName("icon_bg5.png");
-		proressmarkSprite->setRotation(-85);
-		proressblinkSprite->setRotation(-85);
-		progressPointSprite->setPosition(Vec2(getPositionX() + 1, getPositionY()));
+		_ougiRing = ProgressTimer::create(ringSprite);
+		_ougiRing->setType(kCCProgressTimerTypeRadial);
+		_ougiRing->setAnchorPoint(Vec2(0.5f, 0.5f));
+		_ougiRing->setPercentage(0);
+		_delegate->addChild(_ougiRing, 505);
 	}
 
-	progressPointSprite->setAnchorPoint(Vec2(0, 0));
-#if (CC_TARGET_PLATFORM == CC_PLATFORM_LINUX || CC_TARGET_PLATFORM == CC_PLATFORM_WIN32 || CC_TARGET_PLATFORM == CC_PLATFORM_MAC)
-	progressPointSprite->setScale(0.8f);
-#endif
-	_delegate->addChild(progressPointSprite, -25);
-	fitNewOverlay(progressPointSprite);
-
-	proressblinkMask = Sprite::createWithSpriteFrameName("icon_bg6.png");
-	proressblinkMask->setPosition(getPosition());
-	proressblinkMask->setAnchorPoint(Vec2(0, 0));
-#if (CC_TARGET_PLATFORM == CC_PLATFORM_LINUX || CC_TARGET_PLATFORM == CC_PLATFORM_WIN32 || CC_TARGET_PLATFORM == CC_PLATFORM_MAC)
-	proressblinkMask->setScale(0.8f);
-#endif
-runSoftPulse(proressblinkMask);
-
-	_delegate->addChild(proressblinkMask, 200);
-	fitNewOverlay(proressblinkMask);
-
-	if (!auraSkillSprite)
+	_ougiAura = Node::create();
+	const ccBlendFunc additive = {GL_SRC_ALPHA, GL_ONE};
+	for (int i = 0; i < 2; ++i)
 	{
-		Vector<SpriteFrame *> auraFrames;
-		for (int i = 1; i <= 18; ++i)
+		auto flame = Sprite::create("UI/ougi_aura.png");
+		if (!flame)
+			continue;
+		flame->setBlendFunc(additive);
+		const bool second = (i == 1);
+		if (second)
 		{
-			if (auto f = getSpriteFrame("nswos_ult_auraSkill_{:02d}.png", i))
-				auraFrames.pushBack(f);
+			flame->setFlipX(true);
+			flame->setRotation(137.0f);
 		}
-		if (!auraFrames.empty())
-		{
-			auraSkillSprite = Sprite::createWithSpriteFrame(auraFrames.at(0));
-			auraSkillSprite->setAnchorPoint(Vec2(0.5f, 0.36f));
-			auto anim = Animation::createWithSpriteFrames(auraFrames, 0.055f);
-			auraSkillSprite->runAction(RepeatForever::create(Animate::create(anim)));
-			_delegate->addChild(auraSkillSprite, -10);
-			syncOugisOverlays();
-		}
+		// two copies turning opposite ways at different speeds read as living chakra flames
+		flame->runAction(RepeatForever::create(RotateBy::create(second ? 4.6f : 7.0f, second ? -360.0f : 360.0f)));
+		flame->runAction(RepeatForever::create(Sequence::create(
+			Spawn::create(FadeTo::create(0.55f, second ? 150 : 200), ScaleTo::create(0.55f, 1.05f), nullptr),
+			Spawn::create(FadeTo::create(0.55f, 255), ScaleTo::create(0.55f, 1.0f), nullptr), nullptr)));
+		_ougiAura->addChild(flame);
 	}
-	else
-	{
-		syncOugisOverlays();
-	}
+	// behind the button (buttons sit at z 10), above the battlefield
+	_delegate->addChild(_ougiAura, 5);
 
-	if (_abType == OUGIS2)
-	{
-		if (_delegate->skill4Button)
-		{
-			if (_delegate->skill4Button->proressblinkMask && !_delegate->skill4Button->_isLock)
-			{
-				runSoftPulse(_delegate->skill4Button->proressblinkMask);
-			}
-		}
-	}
+	updateProgressMark();
 }
 
 void ActionButton::updateProgressMark()
 {
-	// NOTE: Using uint32_t will get wrong results.
-	// uint32_t ckr = 100;
-	// float result = -1    * ckr; //=> 4294967196
-	// float result = -1.0f * ckr; //=> -100
-	int ckr = getGameLayer()->currentPlayer->getCKR();
-	int ckr2 = getGameLayer()->currentPlayer->getCKR2();
-
-	if (_abType == OUGIS1)
-	{
-		if (ckr < 15000)
-		{
-			if (proressblinkSprite)
-				proressblinkSprite->setRotation(0);
-
-			if (proressmarkSprite)
-				proressmarkSprite->setRotation(-1.0f * ((ckr / 15000.0f) * 50));
-
-			if (proressblinkMask)
-				proressblinkMask->setVisible(false);
-		}
-		else if (ckr < 30000)
-		{
-			if (proressblinkSprite)
-				proressblinkSprite->setRotation(-50);
-
-			if (proressmarkSprite)
-				proressmarkSprite->setRotation(-1.0f * (((ckr - 15000) / 15000.0f) * 70 + 50));
-
-			if (proressblinkMask && !_isLock)
-			{
-				const bool wasHidden = !proressblinkMask->isVisible();
-				proressblinkMask->setVisible(true);
-				if (wasHidden || proressblinkMask->numberOfRunningActions() == 0)
-				{
-					proressblinkMask->stopAllActions();
-					runSoftPulse(proressblinkMask);
-				}
-
-				if (_delegate->skill5Button)
-				{
-					auto *m5 = _delegate->skill5Button->proressblinkMask;
-					if (m5 && !_delegate->skill5Button->_isLock && m5->isVisible() && m5->numberOfRunningActions() == 0)
-					{
-						m5->stopAllActions();
-						runSoftPulse(m5);
-					}
-				}
-			}
-		}
-		else if (ckr < 45000)
-		{
-			if (proressblinkSprite)
-				proressblinkSprite->setRotation(-120);
-
-			if (proressmarkSprite)
-				proressmarkSprite->setRotation(-1.0f * (((ckr - 30000) / 15000.0f) * 60 + 120));
-		}
-		else
-		{
-			if (proressmarkSprite)
-				proressmarkSprite->setRotation(-180);
-
-			if (proressblinkSprite)
-				proressblinkSprite->setRotation(-180);
-		}
-	}
-	else
-	{
-		if (ckr2 < 25000)
-		{
-			if (proressblinkSprite)
-				proressblinkSprite->setRotation(0);
-
-			if (proressmarkSprite)
-				proressmarkSprite->setRotation(-1.0f * ((ckr2 / 25000.0f) * 85));
-
-			if (proressblinkMask)
-				proressblinkMask->setVisible(false);
-		}
-		else if (ckr2 < 50000)
-		{
-			if (proressblinkSprite)
-				proressblinkSprite->setRotation(-85);
-
-			if (proressmarkSprite)
-				proressmarkSprite->setRotation(-1.0f * (((ckr2 - 25000) / 25000.0f) * 90 + 90));
-
-			if (proressblinkMask && !_isLock)
-			{
-				const bool wasHidden = !proressblinkMask->isVisible();
-				proressblinkMask->setVisible(true);
-				if (wasHidden || proressblinkMask->numberOfRunningActions() == 0)
-				{
-					proressblinkMask->stopAllActions();
-					runSoftPulse(proressblinkMask);
-				}
-
-				if (_delegate->skill4Button)
-				{
-					auto *m4 = _delegate->skill4Button->proressblinkMask;
-					if (m4 && !_delegate->skill4Button->_isLock && m4->isVisible() && m4->numberOfRunningActions() == 0)
-					{
-						m4->stopAllActions();
-						runSoftPulse(m4);
-					}
-				}
-			}
-		}
-		else
-		{
-			if (proressmarkSprite)
-				proressmarkSprite->setRotation(-180);
-
-			if (proressblinkSprite)
-				proressblinkSprite->setRotation(-180);
-		}
-	}
-	if (_isLock && proressblinkMask)
-	{
-		proressblinkMask->stopAllActions();
-		proressblinkMask->setVisible(false);
-	}
 	syncOugisOverlays();
 }
 
@@ -888,11 +692,6 @@ void ActionButton::setLock()
 	{
 		markSprite->stopAllActions();
 		markSprite->setPercentage(100);
-	}
-	if (proressblinkMask)
-	{
-		proressblinkMask->stopAllActions();
-		proressblinkMask->setVisible(false);
 	}
 	syncOugisOverlays();
 }
@@ -960,25 +759,15 @@ void ActionButton::clearOugisMark()
 		lockLabel1 = nullptr;
 	}
 
-	if (clipper)
+	if (_ougiRing)
 	{
-		clipper->removeFromParent();
-		clipper = nullptr;
+		_ougiRing->removeFromParent();
+		_ougiRing = nullptr;
 	}
-	if (progressPointSprite)
+	if (_ougiAura)
 	{
-		progressPointSprite->removeFromParent();
-		progressPointSprite = nullptr;
-	}
-	if (proressblinkMask)
-	{
-		proressblinkMask->removeFromParent();
-		proressblinkMask = nullptr;
-	}
-	if (auraSkillSprite)
-	{
-		auraSkillSprite->removeFromParent();
-		auraSkillSprite = nullptr;
+		_ougiAura->removeFromParent();
+		_ougiAura = nullptr;
 	}
 }
 
@@ -986,17 +775,6 @@ void ActionButton::syncOugisOverlays()
 {
 	if (_abType == OUGIS1 || _abType == OUGIS2)
 		syncOugiReadiness();
-	if (!auraSkillSprite)
-		return;
-	const CCSize btnSize = getContentSize();
-	const float btnScale = getScale();
-	auraSkillSprite->setPosition(Vec2(
-		getPositionX() + btnSize.width * btnScale * 0.5f,
-		getPositionY() + btnSize.height * btnScale * 0.5f));
-	auraSkillSprite->setScale(0.68f * btnScale);
-	const bool ready = _delegate && (_abType == OUGIS1 || _abType == OUGIS2) &&
-					   _delegate->getOugisEnable(_abType == OUGIS2) && !_isLock;
-	auraSkillSprite->setVisible(ready);
 }
 
 void ActionButton::syncOugiReadiness()
@@ -1006,44 +784,51 @@ void ActionButton::syncOugiReadiness()
 		return;
 	const bool isOugi2 = _abType == OUGIS2;
 	const bool ready = !_isLock && _delegate->getOugisEnable(isOugi2);
+	const bool shown = isVisible() && hasProgressMark();
+
+	// both overlays are centred on the round icon; 1 texel of the art = 1 px of the 176 px icon
+	const CCSize sz = getContentSize();
+	const Vec2 centre = getPosition() + Vec2(sz.width, sz.height) * (getScale() * 0.5f);
+	const float k = getScale() * sz.width / 176.0f;
 
 	// dim the icon until the ougi can be cast (setLock keeps its own darker grey)
 	if (!_isLock)
-		setColor(ready ? ccWHITE : ccc3(150, 150, 150));
+		setColor(ready || !hasProgressMark() ? ccWHITE : ccc3(150, 150, 150));
 
-	// one short flash when it becomes ready
-	if (ready && !_ougiWasReady && getParent())
+	if (_ougiAura)
 	{
-		if (auto flash = Sprite::createWithSpriteFrameName("icon_bg6.png"))
+		_ougiAura->setPosition(centre);
+		_ougiAura->setScale(k);
+		_ougiAura->setVisible(shown && ready);
+	}
+
+	if (_ougiRing)
+	{
+		// chakra still needed for the next cast
+		const float per = isOugi2 ? 25000.0f : 15000.0f;
+		const float ckr = isOugi2 ? static_cast<float>(gl->currentPlayer->getCKR2())
+								  : static_cast<float>(gl->currentPlayer->getCKR());
+		_ougiRing->setPosition(centre);
+		_ougiRing->setScale(k);
+		_ougiRing->setPercentage(clampf(ckr / per * 100.0f, 0.0f, 100.0f));
+		_ougiRing->setVisible(shown && !ready && !_isLock);
+	}
+
+	// one ring flash when it becomes ready
+	if (shown && ready && !_ougiWasReady && getParent())
+	{
+		if (auto flash = Sprite::create("UI/ougi_ring.png"))
 		{
-			flash->setAnchorPoint(Vec2(0.5f, 0.5f));
-			const CCSize sz = getContentSize();
-			flash->setPosition(getPosition() + Vec2(sz.width, sz.height) * (getScale() * 0.5f));
-			flash->setScale(getScale() * sz.width / MAX(1.0f, flash->getContentSize().width));
-			_delegate->addChild(flash, 210);
+			flash->setBlendFunc({GL_SRC_ALPHA, GL_ONE});
+			flash->setPosition(centre);
+			flash->setScale(k);
+			_delegate->addChild(flash, 506);
 			flash->runAction(Sequence::create(
-				Spawn::create(ScaleBy::create(0.3f, 1.25f), FadeOut::create(0.3f), nullptr),
+				Spawn::create(ScaleTo::create(0.35f, k * 1.35f), FadeOut::create(0.35f), nullptr),
 				CCRemoveSelf::create(), nullptr));
 		}
 	}
-	_ougiWasReady = ready;
-
-	// stack badge: how many casts the chakra covers
-	const int ckr = isOugi2 ? static_cast<int>(gl->currentPlayer->getCKR2()) : static_cast<int>(gl->currentPlayer->getCKR());
-	const int per = isOugi2 ? 25000 : 15000;
-	const int stacks = MIN(isOugi2 ? 2 : 3, ckr / per);
-	if (!_ougiStackLabel)
-	{
-		_ougiStackLabel = CCLabelBMFont::create("", nswos::kFont);
-		_ougiStackLabel->setColor(nswos::kColorWarmGold);
-		_ougiStackLabel->setAnchorPoint(Vec2(1.0f, 1.0f));
-		_delegate->addChild(_ougiStackLabel, 215);
-	}
-	_ougiStackLabel->setString(stacks >= 2 ? format("x{}", stacks).c_str() : "");
-	_ougiStackLabel->setVisible(ready && stacks >= 2 && isVisible());
-	const CCSize sz = getContentSize();
-	_ougiStackLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Body * 1.05f) * getScale() / MAX(0.01f, _ovlBaseScale > 0 ? _ovlBaseScale : getScale()));
-	_ougiStackLabel->setPosition(getPosition() + Vec2(sz.width * getScale() * 1.02f, sz.height * getScale() * 1.0f));
+	_ougiWasReady = ready && shown;
 }
 
 void ActionButton::fitNewOverlay(Node *node)
@@ -1081,8 +866,7 @@ void ActionButton::syncOverlays()
 		return;
 	}
 	const float r = getScale() / _ovlScale;
-	Node *nodes[] = {markSprite, gearSign, ougismarkSprite, lockLabel1, cdLabel,
-					 clipper, progressPointSprite, proressblinkMask};
+	Node *nodes[] = {markSprite, gearSign, ougismarkSprite, lockLabel1, cdLabel};
 	for (Node *n : nodes)
 	{
 		if (!n || !n->getParent())

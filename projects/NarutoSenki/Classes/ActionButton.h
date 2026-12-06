@@ -12,15 +12,10 @@ public:
 	float _clickTime;
 	ProgressTimer *markSprite;
 	Sprite *ougismarkSprite;
-	Sprite *proressmarkSprite;
-	Sprite *proressblinkSprite;
-	Sprite *progressPointSprite;
-	Sprite *proressblinkMask;
-	Sprite *auraSkillSprite;
-	CCLabelBMFont *_ougiStackLabel = nullptr; // "x2"/"x3" when chakra covers more than one cast
+	ProgressTimer *_ougiRing = nullptr; // ougi: chakra gathered towards the next cast
+	Node *_ougiAura = nullptr;          // ougi: circular chakra aura while it can be cast
 	bool _ougiWasReady = false;
 	const char *_cost;
-	ClippingNode *clipper;
 	bool _isLock;
 
 	bool _isColdChanged;
@@ -33,6 +28,7 @@ public:
 	void setMarkSprite(const char *mark);
 	void setOugisMark();
 	void setProgressMark();
+	bool hasProgressMark() const;
 	void updateProgressMark();
 	void reset();
 
