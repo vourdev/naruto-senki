@@ -38,6 +38,17 @@ class Tayuya : public GenericShinobi
 		CharacterBase::resumeAction(dt);
 	}
 
+
+protected:
+	/** Curse Tune stance first (ranged flute nAttack), then the two summons, then the generic kit. */
+	bool aiEngageHero() override
+	{
+		if (aiOpenStance(1, 220.0f))
+			return true;
+		if (aiCastIfReady(2, "summon", 240.0f) || aiCastIfReady(3, "summon", 240.0f))
+			return true;
+		return GenericShinobi::aiEngageHero();
+	}
 private:
 	void restoreBaseActions()
 	{

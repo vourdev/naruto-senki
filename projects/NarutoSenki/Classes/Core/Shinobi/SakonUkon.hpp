@@ -11,4 +11,13 @@
  */
 class SakonUkon : public GenericShinobi
 {
+
+protected:
+	/** Keep the brother summon up before closing in. */
+	bool aiEngageHero() override
+	{
+		if (aiCastIfReady(2, "summon", 240.0f))
+			return true;
+		return GenericShinobi::aiEngageHero();
+	}
 };

@@ -11,4 +11,16 @@
  */
 class Kidomaru : public GenericShinobi
 {
+
+protected:
+	/** Summon the spiders first, then fight from behind them. */
+	bool aiEngageHero() override
+	{
+		Vec2 sp = getDistanceToTarget();
+		if (abs(sp.x) >= 120.0f && aiCastIfReady(1, "summon", 320.0f))
+			return true;
+		if (abs(sp.x) >= 120.0f && aiCastIfReady(2, "summon", 320.0f))
+			return true;
+		return GenericShinobi::aiEngageHero();
+	}
 };

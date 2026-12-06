@@ -57,6 +57,40 @@ protected:
 		_aiProfileResolved = true;
 	}
 
+	/** Cast skill N and trace the reason (debug builds: adb logcat | grep NARSEN_AI). */
+	void aiCastSkill(int skill, const char *reason)
+	{
+		if (isCom())
+			CCLOG("[NARSEN_AI] %s uses skill%d (%s)", getName().c_str(), skill, reason);
+		attack(aiButton(skill));
+	}
+
+	/** Open a stance/beast form once, when an enemy is close and no stance is running. */
+	bool aiOpenStance(int skill, float maxDx = 200.0f)
+	{
+		if (_skillChangeBuffValue || !isFreeState() || !_mainTarget || !aiIsStanceSkill(skill))
+			return false;
+		Vec2 sp = getDistanceToTarget();
+		if (!aiCanCast(skill) || abs(sp.x) > maxDx || abs(sp.y) > 64)
+			return false;
+		changeSide(sp);
+		aiCastSkill(skill, "stance");
+		return true;
+	}
+
+	/** Summon/transform kits use this to cast a specific skill before the generic rotation. */
+	bool aiCastIfReady(int skill, const char *reason, float maxDx)
+	{
+		if (!isFreeState() || !_mainTarget)
+			return false;
+		Vec2 sp = getDistanceToTarget();
+		if (!aiCanCast(skill) || abs(sp.x) > maxDx || abs(sp.y) > 80)
+			return false;
+		changeSide(sp);
+		aiCastSkill(skill, reason);
+		return true;
+	}
+
 	// ---- profile lookup (Classes/Data/AiProfiles.h) ----
 
 	static const AiProfiles::Entry *findAiProfile(const string &unit)
@@ -210,13 +244,13 @@ protected:
 	}
 
 	/** Heal / invulnerability skill when the hero is hurt. */
-	int aiDefensiveSkill()
+	int aiDefensiveSkill(bool ougiIncoming)
 	{
 		for (int s = 3; s >= 1; --s)
 		{
-			if (!aiCanCast(s) || aiIsStanceSkill(s))
+			if (!aiCanCast(s) || aiIsStanceSkill(s) || aiFlag(s, AiProfiles::kUtility))
 				continue;
-			if (aiFlag(s, AiProfiles::kHeal) || aiFlag(s, AiProfiles::kInvuln))
+			if (aiFlag(s, AiProfiles::kHeal) || (ougiIncoming && aiFlag(s, AiProfiles::kInvuln)))
 				return s;
 		}
 		return 0;
@@ -228,7 +262,8 @@ protected:
 		const float dx = abs(sp.x);
 		for (int s = 5; s >= 1; --s)
 		{
-			if (!aiIsSupportSkill(s) && !aiIsStanceSkill(s) && !aiFlag(s, AiProfiles::kSummon) && !aiFlag(s, AiProfiles::kHeal))
+			if (!aiIsSupportSkill(s) && !aiIsStanceSkill(s) && !aiFlag(s, AiProfiles::kSummon) &&
+				!aiFlag(s, AiProfiles::kHeal) && !aiFlag(s, AiProfiles::kTransform))
 				continue;
 			if (!aiCanCast(s))
 				continue;
@@ -238,11 +273,18 @@ protected:
 				continue;
 			if (s <= 2 && aiSkipForReaction())
 				continue;
-			float reach = aiIsStanceSkill(s) ? aiMeleeRange() + 24.0f : aiSupportRange();
+			// Transform only into a fight it can win: engaged, healthy, not retreating.
+			if (aiFlag(s, AiProfiles::kTransform) && (getHpPercent() < 0.5f || dx > 240.0f))
+				continue;
+			float reach = aiSupportRange();
+			if (aiIsStanceSkill(s) || aiFlag(s, AiProfiles::kBuffWithDamage))
+				reach = aiMeleeRange() + kRangeSlack;
 			if (dx > reach || abs(sp.y) > 64)
 				continue;
 			changeSide(sp);
-			attack(aiButton(s));
+			aiCastSkill(s, aiFlag(s, AiProfiles::kTransform) ? "transform"
+						: aiIsStanceSkill(s) ? "stance"
+						: aiFlag(s, AiProfiles::kSummon) ? "summon" : "support");
 			return true;
 		}
 		return false;
@@ -254,7 +296,7 @@ protected:
 		const float dx = abs(sp.x);
 		for (int s = 5; s >= 1; --s)
 		{
-			if (!aiCanCast(s) || !aiIsRangedSkill(s) || aiIsStanceSkill(s))
+			if (!aiCanCast(s) || !aiIsRangedSkill(s) || aiIsStanceSkill(s) || aiFlag(s, AiProfiles::kUtility))
 				continue;
 			if (aiSkipForReaction())
 				continue;
@@ -263,7 +305,7 @@ protected:
 			if (dx > limit || abs(sp.y) > 56)
 				continue;
 			changeSide(sp);
-			attack(aiButton(s));
+			aiCastSkill(s, "ranged");
 			return true;
 		}
 		return false;
@@ -272,16 +314,21 @@ protected:
 	/** Teleport / dash skill when the target is out of melee. */
 	bool aiTryGapCloser(const Vec2 &sp)
 	{
-		if (abs(sp.x) <= aiMeleeRange())
+		if (!_mainTarget || shouldAvoidEnemyTower(_mainTarget))
+			return false;
+		const float dx = abs(sp.x);
+		const bool chase = _mainTarget->getHpPercent() < 0.3f && dx < 300.0f;
+		const bool engage = dx >= 150.0f && dx <= 260.0f;
+		if (!chase && !engage)
 			return false;
 		for (int s = 5; s >= 1; --s)
 		{
-			if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kGapCloser))
+			if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kGapCloser) || aiFlag(s, AiProfiles::kUtility))
 				continue;
 			if (aiSkipForReaction())
 				continue;
 			changeSide(sp);
-			attack(aiButton(s));
+			aiCastSkill(s, "gap");
 			return true;
 		}
 		return false;
@@ -293,7 +340,10 @@ protected:
 		const float dx = abs(sp.x);
 		for (int s = 5; s >= 4; --s)
 		{
-			if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kDamage) || !aiOugiWindow(s))
+			if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kDamage) || aiFlag(s, AiProfiles::kUtility) || !aiOugiWindow(s))
+				continue;
+			// never spend ougi 2 on a target that is about to die anyway
+			if (s == 5 && _mainTarget->getHpPercent() <= 0.25f)
 				continue;
 			if (aiSkipForReaction())
 				continue;
@@ -305,21 +355,22 @@ protected:
 			if (checkMove(32, 32))
 				return true;
 			changeSide(sp);
-			attack(aiButton(s));
+			aiCastSkill(s, "ougi");
 			return true;
 		}
 		return false;
 	}
 
 	/** Melee rotation: combo starters first, then skill 3 > 2 > 1. */
-	bool aiTryMelee(const Vec2 &sp)
+	bool aiTryMelee(const Vec2 &sp, const char *reason = "melee")
 	{
 		const float dx = abs(sp.x);
 		for (int pass = 0; pass < 2; ++pass)
 		{
 			for (int s = 3; s >= 1; --s)
 			{
-				if (!aiCanCast(s) || aiIsSupportSkill(s) || aiIsStanceSkill(s) || aiIsRangedSkill(s))
+				if (!aiCanCast(s) || aiIsSupportSkill(s) || aiIsStanceSkill(s) || aiIsRangedSkill(s) ||
+					aiFlag(s, AiProfiles::kUtility) || !aiFlag(s, AiProfiles::kDamage))
 					continue;
 				if (pass == 0 && !aiIsComboStarter(s))
 					continue;
@@ -333,7 +384,7 @@ protected:
 				if (dx > static_cast<float>(reach) + 8.0f || abs(sp.y) > 40)
 					continue;
 				changeSide(sp);
-				attack(aiButton(s));
+				aiCastSkill(s, reason);
 				return true;
 			}
 		}
@@ -366,15 +417,29 @@ protected:
 		const bool hard = ai::getLevel() >= ai::Hard;
 		if (getHpPercent() < (hard ? 0.55f : 0.4f))
 		{
-			int defensive = aiDefensiveSkill();
+			int defensive = aiDefensiveSkill(hard);
 			if (defensive)
 			{
 				changeSide(sp);
-				attack(aiButton(defensive));
+				aiCastSkill(defensive, "defend");
 				return true;
 			}
 		}
-		if (hard && getHpPercent() < 0.7f && isThreatenedByEnemyOugi(220.0f) && stepBack2())
+		if (hard && isThreatenedByEnemyOugi(240.0f))
+		{
+			int defensive = aiDefensiveSkill(true);
+			if (defensive)
+			{
+				changeSide(sp);
+				aiCastSkill(defensive, "defend");
+				return true;
+			}
+			if (getHpPercent() < 0.7f && stepBack2())
+				return true;
+		}
+
+		// A pull/launch/stun just connected: follow with the strongest ready melee skill.
+		if (_isHitOne && aiTryMelee(sp, "combo"))
 			return true;
 
 		if (aiTrySupport(sp))
@@ -426,7 +491,8 @@ protected:
 				{
 					for (int s = 3; s >= 1; --s)
 					{
-						if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kAoE) || aiIsSupportSkill(s) || aiIsStanceSkill(s))
+						if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kAoE) || aiIsSupportSkill(s) ||
+							aiIsStanceSkill(s) || aiFlag(s, AiProfiles::kUtility) || !aiFlag(s, AiProfiles::kDamage))
 							continue;
 						if (abs(sp.x) <= static_cast<float>(aiReach(s)))
 						{

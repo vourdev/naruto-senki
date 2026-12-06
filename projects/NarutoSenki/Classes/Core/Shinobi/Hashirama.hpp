@@ -17,4 +17,13 @@
  */
 class Hashirama : public StanceShinobi
 {
+
+protected:
+	/** Wood-style stance at mid range, then fight with the stance nAttack; Sage transform is generic. */
+	bool aiEngageHero() override
+	{
+		if (aiOpenStance(3, 260.0f))
+			return true;
+		return StanceShinobi::aiEngageHero();
+	}
 };

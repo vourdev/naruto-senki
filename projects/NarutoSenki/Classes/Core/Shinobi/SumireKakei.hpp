@@ -80,6 +80,17 @@ public:
 		summon->setHPValue(hp, false);
 	}
 
+
+protected:
+	/** Summon Nue before engaging, then turn into the beast form while the fight is healthy. */
+	bool aiEngageHero() override
+	{
+		if (!_skillChangeBuffValue && aiCastIfReady(3, "summon", 280.0f))
+			return true;
+		if (!_skillChangeBuffValue && getHpPercent() > 0.4f && aiOpenStance(5, 300.0f))
+			return true;
+		return GenericShinobi::aiEngageHero();
+	}
 private:
 	void restoreBaseActions()
 	{

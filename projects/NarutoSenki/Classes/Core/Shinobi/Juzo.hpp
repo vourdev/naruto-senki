@@ -69,6 +69,15 @@ class Juzo : public GenericShinobi
 		CharacterBase::resumeAction(dt);
 	}
 
+
+protected:
+	/** Berserk stance (ougi 2) before the melee trade. */
+	bool aiEngageHero() override
+	{
+		if (aiOpenStance(5, 220.0f))
+			return true;
+		return GenericShinobi::aiEngageHero();
+	}
 private:
 	void restoreBaseActions()
 	{
