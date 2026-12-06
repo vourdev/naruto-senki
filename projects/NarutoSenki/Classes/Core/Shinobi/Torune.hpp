@@ -42,6 +42,15 @@ class Torune : public GenericShinobi
 		CharacterBase::resumeAction(dt);
 	}
 
+
+protected:
+	/** Rinkaichu poison stance before the melee trade. */
+	bool aiEngageHero() override
+	{
+		if (aiOpenStance(3, 220.0f))
+			return true;
+		return GenericShinobi::aiEngageHero();
+	}
 private:
 	void restoreBaseActions()
 	{

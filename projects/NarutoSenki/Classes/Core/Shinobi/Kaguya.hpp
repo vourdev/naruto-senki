@@ -11,4 +11,15 @@
  */
 class Kaguya : public GenericShinobi
 {
+
+protected:
+	/** Dimensional teleport to engage from 120-260 px; otherwise the generic profile. */
+	bool aiEngageHero() override
+	{
+		Vec2 sp = getDistanceToTarget();
+		if (isFreeState() && _mainTarget && abs(sp.x) >= 120.0f && abs(sp.x) <= 260.0f &&
+			aiFlag(2, AiProfiles::kGapCloser) && aiCastIfReady(2, "gap", 260.0f))
+			return true;
+		return GenericShinobi::aiEngageHero();
+	}
 };

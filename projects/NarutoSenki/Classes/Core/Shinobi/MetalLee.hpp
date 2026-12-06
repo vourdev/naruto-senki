@@ -63,6 +63,15 @@ public:
 		CharacterBase::resumeAction(dt);
 	}
 
+
+protected:
+	/** Open the gates before the fight, then fight inside the stance (nAttack = skillSPC3). */
+	bool aiEngageHero() override
+	{
+		if (aiOpenStance(3, 240.0f))
+			return true;
+		return GenericShinobi::aiEngageHero();
+	}
 private:
 	void restoreBaseActions()
 	{

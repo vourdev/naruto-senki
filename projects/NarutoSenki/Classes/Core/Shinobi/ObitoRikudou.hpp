@@ -15,4 +15,13 @@
  */
 class ObitoRikudou : public GenericShinobi
 {
+
+protected:
+	/** Transform into ObitoZetsu when engaged and still healthy (never while retreating). */
+	bool aiEngageHero() override
+	{
+		if (aiFlag(5, AiProfiles::kTransform) && getHpPercent() > 0.5f && aiCastIfReady(5, "transform", 220.0f))
+			return true;
+		return GenericShinobi::aiEngageHero();
+	}
 };

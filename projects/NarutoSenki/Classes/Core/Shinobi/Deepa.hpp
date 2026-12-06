@@ -68,6 +68,15 @@ public:
 		CharacterBase::resumeAction(dt);
 	}
 
+
+protected:
+	/** Carbon armour (ougi 2 stance) as soon as an enemy is close. */
+	bool aiEngageHero() override
+	{
+		if (aiOpenStance(5, 220.0f))
+			return true;
+		return GenericShinobi::aiEngageHero();
+	}
 private:
 	void restoreBaseActions()
 	{

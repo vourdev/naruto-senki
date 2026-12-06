@@ -167,14 +167,13 @@
 	</action>
 	<action name="skill04">
 		<data>
-			<p type="attackType">cBuff</p>
+			<p type="attackType">aAttack</p>
 			<p type="attackValue">410</p>
 			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">6</p>
+			<p type="attackRangeY">64</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
-			<e type="setBuff">17</e>
 			<f>Rasa_Skill10_01</f>
 			<e type="setBullet">RasaSandSRK</e>
 			<e type="setDelay">50</e>

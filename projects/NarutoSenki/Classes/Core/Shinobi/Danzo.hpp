@@ -38,6 +38,15 @@ class Danzo : public GenericShinobi
 		CharacterBase::resumeAction(dt);
 	}
 
+
+protected:
+	/** Stance in melee range, transform into DanzoAwakened while winning. */
+	bool aiEngageHero() override
+	{
+		if (aiOpenStance(3, 220.0f))
+			return true;
+		return GenericShinobi::aiEngageHero();
+	}
 private:
 	void restoreBaseActions()
 	{

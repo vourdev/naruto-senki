@@ -61,4 +61,18 @@ class PainChikusudo : public GenericShinobi
 		summon->setMaxHPValue(hp, false);
 		summon->setHPValue(hp, false);
 	}
+
+protected:
+	/** Rotate the four species summons (skill01/02/04/05) while the enemy is at mid range. */
+	bool aiEngageHero() override
+	{
+		Vec2 sp = getDistanceToTarget();
+		if (isFreeState() && _mainTarget && abs(sp.x) >= 96.0f && abs(sp.x) <= 280.0f)
+		{
+			for (int s = 1; s <= 5; ++s)
+				if (aiFlag(s, AiProfiles::kSummon) && !aiIsStanceSkill(s) && aiCastIfReady(s, "summon", 280.0f))
+					return true;
+		}
+		return GenericShinobi::aiEngageHero();
+	}
 };

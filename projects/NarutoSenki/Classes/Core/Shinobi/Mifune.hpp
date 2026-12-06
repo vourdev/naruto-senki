@@ -91,6 +91,15 @@ class Mifune : public GenericShinobi
 		CharacterBase::resumeAction(dt);
 	}
 
+
+protected:
+	/** Iai stance (skill01 or skill03) before closing in. */
+	bool aiEngageHero() override
+	{
+		if (aiOpenStance(1, 200.0f) || aiOpenStance(3, 200.0f))
+			return true;
+		return GenericShinobi::aiEngageHero();
+	}
 private:
 	void restoreBaseActions()
 	{

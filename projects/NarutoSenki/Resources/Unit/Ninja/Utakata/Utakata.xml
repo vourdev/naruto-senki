@@ -261,7 +261,7 @@
             <p type="attackType">cBuff</p>
             <p type="attackValue">350</p>
             <p type="attackRangeX">16</p>
-            <p type="attackRangeY">32</p>
+            <p type="attackRangeY">28</p>
             <p type="cd">28</p>
             <p type="combatPoint">2460</p>
         </data>
