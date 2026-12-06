@@ -177,7 +177,7 @@ public:
 		if (name == "Kakashi")
 		{
 		}
-		else if (name == "MinatoHokage" || name == "HokageMinato")
+		else if (name == "HokageMinato")
 		{
 			_sAttack1isDouble = true;
 		}
