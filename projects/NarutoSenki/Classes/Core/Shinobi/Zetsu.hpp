@@ -50,7 +50,7 @@ protected:
 		if (_skillChangeBuffValue == 17)
 		{
 			setTempAttackValue1(getNAttackValue());
-			setNAttackValue(_spcAttackValue3 ? _spcAttackValue3 : 1960);
+			setNAttackValue(getSpcAttackValue3() ? getSpcAttackValue3() : 1960);
 
 			_isOnlySkillLocked = true;
 			_nAttackRangeX = _spcAttackRangeX3 ? _spcAttackRangeX3 : 40;
