@@ -63,6 +63,7 @@ def render_portrait(art: Image.Image, ex: float, ey: float, s: float, scale_mult
 
 DEFAULT_SCALE_MULT = {"MG": 1.12, "HimawariTBV": 1.32}
 CUTIN_SRC_OVERRIDE = {
+    "Itachi": (195.0, 120.0, 2.05, "Itachi_EdoCutIn.png"),
     "MinatoHokage": (481.0, 240.0, 3.1, "MinatoHokage_EdoCutIn.png"),
     "MinatoEdoKcm": (2172.0, 445.0, 5.9, "MinatoEdoKcm_CutInSrc.png"),
 }

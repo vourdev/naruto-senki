@@ -2971,6 +2971,7 @@ void CharacterBase::setBuff(int buffValue)
 				getName() != HeroEnum::Chiyo &&
 				getName() != HeroEnum::Hiruzen &&
 				getName() != HeroEnum::Suigetsu &&
+				getName() != HeroEnum::Zetsu &&
 				getName() != HeroEnum::Jugo &&
 				getName() != KugutsuEnum::Parents &&
 				getName() != HeroEnum::Lee &&
@@ -4963,6 +4964,7 @@ void CharacterBase::walk(Vec2 direction)
 		if (_state == State::NATTACK &&
 			_isOnlySkillLocked &&
 			(getName() == HeroEnum::Suigetsu ||
+			 getName() == HeroEnum::Zetsu ||
 			 getName() == HeroEnum::Jugo ||
 			 getName() == HeroEnum::Hiruzen))
 		{
