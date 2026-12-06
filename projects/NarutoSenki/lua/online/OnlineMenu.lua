@@ -22,7 +22,11 @@ function OnlineMenu:ctor(message)
     back:setPosition(u(24), display.height - u(18))
     self:addChild(back, 10)
 
-    local cardScale = 194.0 / 496.0
+    -- Same on-screen card height as the offline Mode Select (GameModeLayer.cpp: 194 * k points,
+    -- k fits 4 cards); nswos.scale multiplies by K, so divide it back out.
+    local k = math.min(1, (display.width - 80) / (3 * 143.6 + 194 * 328 / 496))
+    local cardH = 194 * k
+    local cardScale = cardH / (496 * nswos.K)
     local cardPad = u(46)
     local halfOffset = (328 * nswos.scale('online/card_wifi', cardScale) + cardPad) * 0.5
     local cardY = display.cy - 2
