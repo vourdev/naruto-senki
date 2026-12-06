@@ -242,6 +242,7 @@ private:
 	CCLabelBMFont *_scoreboardHeaderScore = nullptr;
 
 	bool _isInitPlayerHud = false;
+	Hero *_skillButtonOwner = nullptr;
 	vector<ReportData> _reportListArray;
 	vector<MiniIcon *> _towerIconArray;
 };

@@ -1,6 +1,6 @@
 --
 -- Online Battle: Wi-Fi Battle lobby. One screen: ninja name on top, a CREATE ROOM panel (host)
--- and a JOIN ROOM panel (NSWOS gold-frame panels with emblem medallions) with the 4-character
+-- and a JOIN ROOM panel (NSWOS dark charcoal-slate cards with silver double bevel) with the 4-character
 -- room code typed into letter boxes; the manual host-IP row appears inside the join panel when
 -- discovery finds nothing.
 -- Reached from OnlineMenu ("WIFI BATTLE") or when returning from a room/match.

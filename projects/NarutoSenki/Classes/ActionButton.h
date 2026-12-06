@@ -51,7 +51,7 @@ public:
 	PROP_UInt(_timeCount, TimeCount);
 
 	void setLock();
-	void unLock();
+	void unLock(bool suppressFlash = false);
 	void clearOugisMark();
 	void syncOugisOverlays();
 	void syncOugiReadiness();

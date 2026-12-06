@@ -706,17 +706,24 @@ void ActionButton::setLock()
 	syncOugisOverlays();
 }
 
-void ActionButton::unLock()
+void ActionButton::unLock(bool suppressFlash)
 {
 	_isLock = false;
 	setColor(ccWHITE);
+	if (_hdIconSprite)
+		_hdIconSprite->setColor(ccWHITE);
 	if (markSprite)
 	{
 		markSprite->stopAllActions();
 		markSprite->setPercentage(0);
 	}
 
-	if (_abType == OUGIS1 || _abType == OUGIS2)
+	if (suppressFlash)
+	{
+		resetOugiTransitionState();
+		syncOugisOverlays();
+	}
+	else if (_abType == OUGIS1 || _abType == OUGIS2)
 	{
 		updateProgressMark();
 	}
@@ -899,10 +906,6 @@ void ActionButton::syncOverlays()
 	}
 	_ovlPos = getPosition();
 	_ovlScale = getScale();
-	if (auto *frame = displayIconFrame())
-	{
-		// keep child color aligned after frame change or lock toggles
-	}
 	if (_hdIconSprite)
 	{
 		_hdIconSprite->setColor(getColor());

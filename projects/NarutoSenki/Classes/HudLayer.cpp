@@ -1830,24 +1830,26 @@ void HudLayer::updateSkillButtons()
 	updateOugiButtonInfo(5);
 	updateSpecialSkillButtons();
 
-	// Keep active skill 4 & 5 lock/readiness overlays synchronized across transforms
-	// and form resets without firing spurious unlock flashes.
+	// Clear stale locks only when HUD ownership transfers between different units,
+	// preserving intentional mode/kit locks (1v1, Lee, Kankuro) and avoiding false flashes.
+	const bool ownerChanged = (_skillButtonOwner != nullptr && _skillButtonOwner != player);
 	if (skill4Button)
 	{
-		if (skill4Button->_isLock && !player->_isOnlySkillLocked)
-			skill4Button->unLock();
+		if (ownerChanged && skill4Button->_isLock && !player->_isOnlySkillLocked && player->isEnableSkill04())
+			skill4Button->unLock(true);
 		skill4Button->resetOugiTransitionState();
 		setCKRLose(false);
 		skill4Button->syncOugisOverlays();
 	}
 	if (skill5Button)
 	{
-		if (skill5Button->_isLock && !player->_isOnlySkillLocked)
-			skill5Button->unLock();
+		if (ownerChanged && skill5Button->_isLock && !player->_isOnlySkillLocked && player->isEnableSkill05())
+			skill5Button->unLock(true);
 		skill5Button->resetOugiTransitionState();
 		setCKRLose(true);
 		skill5Button->syncOugisOverlays();
 	}
+	_skillButtonOwner = player;
 }
 
 void HudLayer::updateSpecialSkillButtons()
@@ -2627,9 +2629,10 @@ void HudLayer::rebuildScoreboardRows()
 		const float avSz = MIN(rowH - 10.0f, 34.0f);
 		const float textLeft = colLeft + 6.0f + avSz + 7.0f;
 		const float textMaxW = MAX(40.0f, colW - (textLeft - colLeft) - 6.0f);
-		const float kX = MAX(colLeft + 74.0f, textLeft + textMaxW * 0.14f);
-		const float dX = kX + MAX(28.0f, textMaxW * 0.16f);
-		const float fX = dX + MAX(28.0f, textMaxW * 0.16f);
+		const float statPitch = clampf(textMaxW * 0.16f, 20.0f, 30.0f);
+		const float kX = textLeft + 10.0f;
+		const float dX = kX + statPitch;
+		const float fX = dX + statPitch;
 
 		// column titles sit cleanly over the bottom stat values without crowding the team title
 		auto colTitle = [&](const char *text, float x, Vec2 anchor) {
@@ -2719,9 +2722,9 @@ void HudLayer::rebuildScoreboardRows()
 
 			// Up to 6 bought gear icons right-aligned on the bottom line
 			int gIdx = 0;
-			const float gearStartX = colLeft + colW - 12.0f;
-			const float gearSpaceW = MAX(42.0f, (colLeft + colW - 10.0f) - (fX + 18.0f));
-			const float gearStep = MIN(13.5f, gearSpaceW / 6.0f);
+			const float gearStartX = colLeft + colW - 11.0f;
+			const float availGearW = MAX(24.0f, gearStartX - (fX + 16.0f));
+			const float gearStep = MIN(13.5f, availGearW / 6.0f);
 			const auto &gears = hero->getGearArray();
 			for (auto it = gears.rbegin(); it != gears.rend() && gIdx < 6; ++it, ++gIdx)
 			{
