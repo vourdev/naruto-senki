@@ -85,7 +85,7 @@ class Chiyo : public Hero
 					attack(SKILL1);
 					return;
 				}
-				else if (enemyCombatPoint > friendCombatPoint && abs(enemyCombatPoint - friendCombatPoint) > 5000 && !_isHealing && !_isControlled)
+				else if (aiShouldBackOff() && !_isHealing && !_isControlled)
 				{
 					if (abs(sp.x) < 160)
 						stepBack2();

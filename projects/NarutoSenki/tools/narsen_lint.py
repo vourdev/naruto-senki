@@ -779,8 +779,10 @@ def class_has_override(cls: str, method: str, seen: set[str] | None = None) -> b
         text = _read(header)
         if re.search(rf"\b{method}\s*\(", text):
             return True
-        for inc in re.findall(r'#include\s+"([^/"]+\.hpp)"', text):
-            if class_has_override(inc[: -len(".hpp")], method, seen):
+        for inc in re.findall(r'#include\s+"([^"]+\.hpp)"', text):
+            # includes are written both flat ("Sasuke.hpp") and path-qualified
+            # ("Core/Shinobi/GenericShinobi.hpp"); the class is the file stem either way
+            if class_has_override(inc.rsplit("/", 1)[-1][: -len(".hpp")], method, seen):
                 return True
         return False
     return False

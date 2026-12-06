@@ -46,7 +46,7 @@ class Gaara : public Hero
 					attack(SKILL2);
 					return;
 				}
-				else if (enemyCombatPoint > friendCombatPoint && abs(enemyCombatPoint - friendCombatPoint) > 3000 && !_isHealing && !_isControlled && !_isArmored)
+				else if (aiShouldBackOff() && !_isHealing && !_isControlled && !_isArmored)
 				{
 					if (abs(sp.x) < 160)
 						stepBack2();

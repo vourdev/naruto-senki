@@ -251,7 +251,7 @@ public:
 					attack(OUGIS2);
 					return;
 				}
-				else if (enemyCombatPoint > friendCombatPoint && abs(enemyCombatPoint - friendCombatPoint) > 3000 && !_isHealing && !_isArmored && !_isControlled)
+				else if (aiShouldBackOff() && !_isHealing && !_isArmored && !_isControlled)
 				{
 					if (abs(sp.x) < 160)
 						stepBack2();

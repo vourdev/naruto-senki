@@ -40,7 +40,7 @@
 	</action>
 	<action name="KnockDown">
 		<frame>
-			<f>Sai_KnockDown_01</f>
+			<f>Sai_KnockDown_02</f>
 			<f>Sai_KnockDown_02</f>
 			<e type="setDelay">10</e>
 			<f>Sai_KnockDown_03</f>
@@ -60,7 +60,7 @@
 	</action>
 	<action name="Dead">
 		<frame>
-			<f>Sai_KnockDown_01</f>
+			<f>Sai_KnockDown_02</f>
 			<f>Sai_KnockDown_02</f>
 			<f>Sai_KnockDown_03</f>
 			<e type="setSound">Audio/Sai/sai_dead.ogg</e>
@@ -192,18 +192,18 @@
 		<frame>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<e type="setCommand">setInvincible</e>
-			<f>Sai_Skill05_001</f>
+			<f>Sai_Skill02_01</f>
 			<e type="setOugis">10</e>
 			<e type="setDelay">10</e>
-			<f>Sai_Skill05_002</f>
+			<f>Sai_Skill02_02</f>
 			<e type="setMove">16</e>
 			<e type="setDelay">10</e>
-			<f>Sai_Skill05_003</f>
+			<f>Sai_Skill02_02</f>
 			<e type="setAttackBox">o2_hit</e>
 			<e type="setDSound">Audio/Effect/damage_o.ogg</e>
-			<f>Sai_Skill05_004</f>
-			<f>Sai_Skill05_005</f>
-			<f>Sai_Skill05_006</f>
+			<f>Sai_Skill02_05</f>
+			<f>Sai_Skill02_05</f>
+			<f>Sai_Skill02_05</f>
 			<f>Sai_Skill05_007</f>
 			<f>Sai_Skill05_008</f>
 			<e type="setSound">Audio/Sai/sai_skill5.ogg</e>

@@ -60,9 +60,9 @@ protected:
 	/** Cast skill N and trace the reason (debug builds: adb logcat | grep NARSEN_AI). */
 	void aiCastSkill(int skill, const char *reason)
 	{
-		if (isCom())
-			CCLOG("[NARSEN_AI] %s uses skill%d (%s)", getName().c_str(), skill, reason);
+		_aiCastReason = reason; // logged once, by CharacterBase::attack
 		attack(aiButton(skill));
+		_aiCastReason = nullptr;
 	}
 
 	/** Open a stance/beast form once, when an enemy is close and no stance is running. */
@@ -138,8 +138,20 @@ protected:
 	virtual float aiSupportRange() { return 220.0f; }
 	/** Melee distance the hero walks to before using melee skills. */
 	virtual float aiMeleeRange() { return 96.0f; }
-	/** Distance at which the hero starts engaging an enemy hero. */
-	virtual float aiSightRange() { return 128.0f; }
+	/** Distance at which the hero starts engaging an enemy hero instead of farming the lane.
+	 *  Was a flat 128 px: a COM let an enemy hero stand just outside it and kept farming or idling
+	 *  (Training has no lane at all, so it simply waited). Training chases anywhere in sight. */
+	virtual float aiSightRange()
+	{
+		if (isTrainingMode())
+			return static_cast<float>(kAttackRange);
+		switch (ai::getLevel())
+		{
+		case ai::Easy: return 128.0f;
+		case ai::Normal: return 192.0f;
+		default: return 256.0f;
+		}
+	}
 	/** Distance the hero tries to hold before casting. */
 	virtual float aiApproachRange()
 	{
@@ -309,6 +321,9 @@ protected:
 		{
 			if (!aiCanCast(s) || !aiIsRangedSkill(s) || aiIsStanceSkill(s) || !aiDealsDamage(s))
 				continue;
+			// ougi stay reserved for the kill window (aiTryOugi), never as a ranged poke
+			if (s >= 4 && !aiOugiWindow(s))
+				continue;
 			if (aiSkipForReaction())
 				continue;
 			float reach = static_cast<float>(aiReach(s));
@@ -335,6 +350,9 @@ protected:
 		for (int s = 5; s >= 1; --s)
 		{
 			if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kGapCloser))
+				continue;
+			// a teleport ougi is still an ougi: only inside the kill window
+			if (s >= 4 && !aiOugiWindow(s))
 				continue;
 			if (aiSkipForReaction())
 				continue;
@@ -411,7 +429,7 @@ protected:
 
 		const float dx = abs(sp.x);
 
-		if (enemyCombatPoint > friendCombatPoint && abs(enemyCombatPoint - friendCombatPoint) > 3000 && !_isHealing && !_isControlled)
+		if (aiShouldBackOff() && !_isHealing && !_isControlled)
 		{
 			if (aiTryRanged(sp))
 				return true;

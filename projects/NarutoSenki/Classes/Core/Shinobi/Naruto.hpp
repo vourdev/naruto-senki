@@ -78,7 +78,7 @@ class Naruto : public Hero
 					attack(SKILL2);
 					return;
 				}
-				else if (s_GameMode != GameMode::Training && enemyCombatPoint > friendCombatPoint && abs(enemyCombatPoint - friendCombatPoint) > 3000 && !_isHealing && !_isArmored && !_isControlled)
+				else if (s_GameMode != GameMode::Training && aiShouldBackOff() && !_isHealing && !_isArmored && !_isControlled)
 				{
 					if (abs(sp.x) < 160)
 						stepBack2();
@@ -277,7 +277,7 @@ class Naruto : public Hero
 					attack(SKILL3);
 					return;
 				}
-				else if (s_GameMode != GameMode::Training && enemyCombatPoint > friendCombatPoint && abs(enemyCombatPoint - friendCombatPoint) > 3000 && !_isHealing && !_isArmored && !_isControlled)
+				else if (s_GameMode != GameMode::Training && aiShouldBackOff() && !_isHealing && !_isArmored && !_isControlled)
 				{
 					if (abs(sp.x) < 160)
 						stepBack2();
@@ -470,7 +470,7 @@ class Naruto : public Hero
 				{
 					useGear(GearType::Gear03);
 				}
-				else if (s_GameMode != GameMode::Training && enemyCombatPoint > friendCombatPoint && abs(enemyCombatPoint - friendCombatPoint) > 3000 && !_isHealing && !_isArmored && !_isControlled)
+				else if (s_GameMode != GameMode::Training && aiShouldBackOff() && !_isHealing && !_isArmored && !_isControlled)
 				{
 					if (abs(sp.x) < 160)
 						stepBack2();

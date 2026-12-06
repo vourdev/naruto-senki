@@ -20,7 +20,7 @@ inline int clampLevel(int level) { return level < Easy ? Easy : (level > Hard ? 
 
 inline int getLevel()
 {
-	return clampLevel(UserDefault::sharedUserDefault()->getIntegerForKey(kLevelKey, Normal));
+	return clampLevel(UserDefault::sharedUserDefault()->getIntegerForKey(kLevelKey, Hard));
 }
 
 inline void setLevel(int level)
