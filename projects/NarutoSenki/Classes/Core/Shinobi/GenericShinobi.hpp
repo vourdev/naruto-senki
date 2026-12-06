@@ -309,6 +309,9 @@ protected:
 		{
 			if (!aiCanCast(s) || !aiIsRangedSkill(s) || aiIsStanceSkill(s) || !aiDealsDamage(s))
 				continue;
+			// ougi stay reserved for the kill window (aiTryOugi), never as a ranged poke
+			if (s >= 4 && !aiOugiWindow(s))
+				continue;
 			if (aiSkipForReaction())
 				continue;
 			float reach = static_cast<float>(aiReach(s));
@@ -335,6 +338,9 @@ protected:
 		for (int s = 5; s >= 1; --s)
 		{
 			if (!aiCanCast(s) || !aiFlag(s, AiProfiles::kGapCloser))
+				continue;
+			// a teleport ougi is still an ougi: only inside the kill window
+			if (s >= 4 && !aiOugiWindow(s))
 				continue;
 			if (aiSkipForReaction())
 				continue;
