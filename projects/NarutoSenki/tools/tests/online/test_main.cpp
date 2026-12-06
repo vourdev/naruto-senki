@@ -361,7 +361,7 @@ TEST(finder_ignores_other_codes_and_times_out)
 
 TEST(lobby_mode_rules)
 {
-	// Host chooses mode (minimum 2v2); 1v1 is rejected, capacity overflows bump mode up,
+	// Host chooses mode (2v2..4v4); 1v1 is rejected, the room is full at 8 players,
 	// and leaving preserves the host's chosen mode.
 	Lobby l;
 	CHECK_EQ(l.addPlayer("H", true), 0);
@@ -383,17 +383,14 @@ TEST(lobby_mode_rules)
 	l.addPlayer("G", false);
 	CHECK_EQ(l.snapshot().mode, ModeFourVsFour); // 8 players fit 4v4
 	CHECK(!l.setMode(ModeDeathmatch, 5));        // 8 players cannot shrink into 2v2
-	l.addPlayer("I", false);
-	CHECK_EQ(l.snapshot().mode, ModeFiveVsFive); // 9 players auto-bomp 4v4 -> 5v5
-	CHECK(l.addPlayer("J", false) != kNoPlayer);
-	CHECK_EQ(l.snapshot().slots.size(), 10u);
-	CHECK_EQ(l.addPlayer("K", false), 255);
+	CHECK_EQ(l.snapshot().slots.size(), size_t(kMaxPlayers));
+	CHECK_EQ(l.addPlayer("I", false), kNoPlayer); // 4 VS 4 is the largest mode: room full at 8
 	const uint32_t rev = l.snapshot().rev;
 	l.removePlayer(2);
 	l.removePlayer(3);
 	CHECK(l.snapshot().rev > rev);
-	CHECK_EQ(l.snapshot().mode, ModeFiveVsFive); // preserves host mode on leave
-	CHECK(l.setMode(ModeFourVsFour, 5));         // now 8 players: host may shrink to 4v4
+	CHECK_EQ(l.snapshot().mode, ModeFourVsFour); // preserves host mode on leave
+	CHECK(l.setMode(ModeClassic, 5));            // now 6 players: host may shrink to 3v3
 	CHECK_EQ(l.addPlayer("L", false), 2);        // lowest free id is reused
 }
 
@@ -475,10 +472,10 @@ TEST(join_rejected_when_full)
 {
 	Rig rig(20);
 	CHECK(rig.host.start("Host", 1, rig.opts));
-	for (int i = 0; i < 9; ++i)
+	for (int i = 0; i < kMaxPlayers - 1; ++i)
 		rig.addClient("P" + std::to_string(i));
 	rig.step(1.8);
-	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 10u);
+	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), size_t(kMaxPlayers));
 	auto &late = rig.addClient("Late");
 	rig.step(1.5);
 	std::vector<ClientEvent> ev;
@@ -487,7 +484,7 @@ TEST(join_rejected_when_full)
 	for (auto &e : ev)
 		rejectedFull = rejectedFull || (e.type == ClientEvent::Rejected && e.reason == uint8_t(RejectReason::Full));
 	CHECK(rejectedFull);
-	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), 10u);
+	CHECK_EQ(rig.host.lobby().snapshot().slots.size(), size_t(kMaxPlayers));
 }
 
 TEST(join_rejected_on_version_mismatch)
@@ -685,18 +682,18 @@ TEST(stage2_messages_roundtrip_and_snapshot_fits_mtu)
 {
 	GoBattle gb;
 	gb.seed = 0x12345678u;
-	gb.mode = ModeFiveVsFive;
-	gb.teamSize = 5;
+	gb.mode = ModeFourVsFour;
+	gb.teamSize = kMaxTeamSize;
 	gb.mapId = 12;
 	gb.enemyGuardian = true;
 	gb.teamGuardian = true;
-	for (uint8_t i = 0; i < 10; ++i)
+	for (uint8_t i = 0; i < kMaxSlots; ++i)
 		gb.lineup.push_back({i, i < 4 ? i : kNoPlayer, uint8_t(i % 2), "N" + std::to_string(i), "NarutoKuramaLink", true});
 	auto gBytes = toBytes(gb);
 	GoBattle gb2;
 	CHECK(fromBytes(gBytes, gb2));
-	CHECK_EQ(gb2.lineup.size(), 10u);
-	CHECK_EQ(gb2.teamSize, 5);
+	CHECK_EQ(gb2.lineup.size(), size_t(kMaxSlots));
+	CHECK_EQ(gb2.teamSize, kMaxTeamSize);
 	CHECK(gb2.enemyGuardian && gb2.teamGuardian);
 
 	BattleSnapshot snap;
@@ -704,7 +701,7 @@ TEST(stage2_messages_roundtrip_and_snapshot_fits_mtu)
 	snap.gameSeconds = 325;
 	snap.konohaKills = 14;
 	snap.akatsukiKills = 9;
-	for (uint8_t i = 0; i < 10; ++i)
+	for (uint8_t i = 0; i < kMaxSlots; ++i)
 	{
 		HeroSnap h;
 		h.slotIndex = i;
@@ -730,7 +727,7 @@ TEST(stage2_messages_roundtrip_and_snapshot_fits_mtu)
 	CHECK(sBytes.size() < kMaxPacket - 32);
 	BattleSnapshot snap2;
 	CHECK(fromBytes(sBytes, snap2));
-	CHECK_EQ(snap2.heroes.size(), 10u);
+	CHECK_EQ(snap2.heroes.size(), size_t(kMaxSlots));
 	CHECK_EQ(snap2.towers.size(), 6u);
 	CHECK_EQ(snap2.flogs.size(), 12u);
 	CHECK_EQ(snap2.konohaKills, 14);
@@ -848,7 +845,7 @@ static BattleSnapshot worstCaseSnapshot(size_t flogCount, size_t unitCount)
 	snap.gameSeconds = 65535;
 	snap.konohaKills = 999;
 	snap.akatsukiKills = 999;
-	for (uint8_t i = 0; i < 10; ++i)
+	for (uint8_t i = 0; i < kMaxSlots; ++i)
 	{
 		HeroSnap h;
 		h.slotIndex = i;
@@ -920,7 +917,7 @@ TEST(snapshot_worst_case_splits_under_mtu_and_reassembles)
 		if (asm1.add(part, frame) == SnapshotAssembler::Result::Complete)
 			++completes;
 	}
-	CHECK_EQ(heroes, 10u);
+	CHECK_EQ(heroes, size_t(kMaxSlots));
 	CHECK_EQ(towers, 16u);
 	CHECK_EQ(flogs, 120u);
 	CHECK_EQ(units, 40u);

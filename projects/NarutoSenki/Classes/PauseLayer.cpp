@@ -79,7 +79,8 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 
 	// Pause dialog: glossy dark notif_bg panel with centered serif menu rows
 	const bool hasSelectRow = !isOnline;
-	const bool hasAiRow = (s_GameMode == GameMode::Training);
+	// Training COM AI ON/OFF lives on the HUD (same spot as AUTO ON/OFF in versus modes)
+	const bool hasAiRow = false;
 
 	constexpr const char *kPauseFont = nswos::kFont;
 	const float itemScale = nswos::textScale(kPauseFont, nswos::type::Heading);
@@ -269,7 +270,7 @@ void PauseLayer::onOptions(Ref *sender)
 
 	nswos::options::OptionsConfig cfg;
 	cfg.inMatch = true;
-	cfg.showComAi = isTraining && training != nullptr;
+	cfg.showComAi = false; // Training COM AI toggle is the HUD button now
 	cfg.comAiEnabled = training ? training->dummyAIEnabled : false;
 	cfg.onToggleComAi = [this]() -> bool {
 		return toggleComAiState();

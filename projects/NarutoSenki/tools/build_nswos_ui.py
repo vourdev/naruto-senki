@@ -888,7 +888,11 @@ def main() -> int:
     ratios.update(build_heroes())
     kept = []
     for key, src in preserved.items():
-        if key in ratios:
+        # Calibrated hero portraits already in Resources are not reproducible from the sources (hand
+        # tuning, user renders, glass passes): a full rebuild only ADDS portraits for new heroes.
+        # Re-render an existing hero on purpose with --heroes <Hero>.
+        portrait = key.startswith(("hero/", "result/small"))
+        if key in ratios and not portrait:
             continue
         dst = OUT_DIR / f"{key}.png"
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -898,7 +902,7 @@ def main() -> int:
         kept.append(key)
     shutil.rmtree(stash, ignore_errors=True)
     if kept:
-        print(f"[NSWOS_UI] kept {len(kept)} hand-made portrait(s): " + ", ".join(k.split('/', 2)[-1] for k in kept))
+        print(f"[NSWOS_UI] kept {len(kept)} existing portrait(s)/sprite(s) (use --heroes to re-render a hero)")
     ratios.update(build_hud())
     ratios.update(build_record_box())
     ratios.update(build_shop())

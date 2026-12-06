@@ -432,6 +432,7 @@ void HudLayer::initHeroInterface()
 	if (s_GameMode == GameMode::Training)
 	{
 		initPracticeOptionButton();
+		initAutoModeButton(); // COM AI ON/OFF in the AUTO slot
 	}
 	else if (!getGameLayer() || !getGameLayer()->isOnlineGame())
 	{
@@ -1183,10 +1184,12 @@ void HudLayer::refreshBuffIndicators()
 		slotNode->setAnchorPoint(Vec2(0.0f, 1.0f));
 		slotNode->setPosition(Vec2(col * kSpacingX, -row * kSpacingY));
 
+		// an empty iconFrame means the source has no art: keep the plain dark slot instead of
+		// borrowing the player's own skill icon / portrait
 		SpriteFrame *iconFrame = !buff.iconFrame.empty() ? getSpriteFrame(buff.iconFrame) : nullptr;
-		if (!iconFrame)
+		if (!iconFrame && !buff.iconFrame.empty())
 			iconFrame = getSpriteFrame(player->getName() + "_skill1.png");
-		if (!iconFrame)
+		if (!iconFrame && !buff.iconFrame.empty())
 		{
 			const string slainPath = nswos::path("hero/slain/" + player->getName());
 			if (FileUtils::sharedFileUtils()->isFileExist(slainPath))
@@ -1198,7 +1201,7 @@ void HudLayer::refreshBuffIndicators()
 				}
 			}
 		}
-		if (!iconFrame)
+		if (!iconFrame && !buff.iconFrame.empty())
 		{
 			const string fallbackSlain = nswos::path("hero/slain/Naruto");
 			if (FileUtils::sharedFileUtils()->isFileExist(fallbackSlain))
@@ -1934,11 +1937,13 @@ bool HudLayer::isManualInputBlocked() const
 void HudLayer::initAutoModeButton()
 {
 	extern GameMode s_GameMode;
-	if (s_GameMode == GameMode::Training)
-		return;
+	// Training has no AUTO: the same top-bar button toggles the dummy COM AI instead
+	_autoIsComAi = (s_GameMode == GameMode::Training);
 
 	addSingleSprite("UI/auto_btn_off.png", "auto_btn_off.png");
 	addSingleSprite("UI/auto_btn_on.png", "auto_btn_on.png");
+	addSingleSprite("UI/com_ai_btn_off.png", "com_ai_btn_off.png");
+	addSingleSprite("UI/com_ai_btn_on.png", "com_ai_btn_on.png");
 
 	auto makeFace = [](const char *frameName, bool pressedTint) -> Sprite * {
 		auto frame = getSpriteFrame(frameName);
@@ -1952,8 +1957,9 @@ void HudLayer::initAutoModeButton()
 		return sp;
 	};
 
-	auto normalFace = makeFace("auto_btn_off.png", false);
-	auto selectedFace = makeFace("auto_btn_off.png", true);
+	const char *offFrame = _autoIsComAi ? "com_ai_btn_off.png" : "auto_btn_off.png";
+	auto normalFace = makeFace(offFrame, false);
+	auto selectedFace = makeFace(offFrame, true);
 	if (!normalFace)
 		return;
 
@@ -1978,17 +1984,73 @@ void HudLayer::initAutoModeButton()
 	_autoMenu->setPosition(Vec2(winSize.width - 156.0f, winSize.height - 16.0f));
 	addChild(_autoMenu, 5000);
 
-	updateAutoButtonState(getGameLayer() && getGameLayer()->isAutoMode(), false);
+	if (_autoIsComAi)
+	{
+		auto training = dynamic_cast<ModeTraining *>(getGameModeHandler());
+		updateComAiButtonState(training && training->dummyAIEnabled, false);
+	}
+	else
+		updateAutoButtonState(getGameLayer() && getGameLayer()->isAutoMode(), false);
 }
 
 void HudLayer::onAutoModeToggle(Ref *sender)
 {
+	if (_autoIsComAi)
+	{
+		onPracticeToggleAI(sender);
+		return;
+	}
 	if (getGameLayer())
 		getGameLayer()->toggleAutoMode();
 }
 
+void HudLayer::setTopToggleFace(bool enabled)
+{
+	if (!_autoMenuItem)
+		return;
+	const char *frameName = _autoIsComAi ? (enabled ? "com_ai_btn_on.png" : "com_ai_btn_off.png")
+										 : (enabled ? "auto_btn_on.png" : "auto_btn_off.png");
+	auto frame = getSpriteFrame(frameName);
+	if (!frame)
+		return;
+	auto norm = Sprite::createWithSpriteFrame(frame);
+	norm->setScale(0.5f);
+	auto sel = Sprite::createWithSpriteFrame(frame);
+	sel->setScale(0.5f);
+	sel->setColor(ccc3(210, 210, 210));
+	_autoMenuItem->setNormalImage(norm);
+	_autoMenuItem->setSelectedImage(sel);
+}
+
+void HudLayer::updateComAiButtonState(bool enabled, bool showBanner)
+{
+	setTopToggleFace(enabled);
+	if (showBanner)
+		showTopToggleToast(enabled ? "COM AI: ON" : "COM AI: OFF", enabled);
+}
+
+void HudLayer::showTopToggleToast(const char *text, bool enabled)
+{
+	constexpr int kAutoToastTag = 9411;
+	removeChildByTag(kAutoToastTag, true);
+
+	auto toast = CCLabelBMFont::create(text, nswos::kFont);
+	toast->setScale(0.46f * nswos::K);
+	toast->setColor(enabled ? ccc3(160, 240, 170) : ccc3(235, 195, 120));
+	toast->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.72f));
+	toast->setTag(kAutoToastTag);
+	addChild(toast, 5100);
+	toast->runAction(newSequence(
+		DelayTime::create(0.75f),
+		FadeOut::create(0.35f),
+		CallFunc::create([toast]() { toast->removeFromParent(); })
+	));
+}
+
 void HudLayer::updateAutoButtonState(bool enabled, bool showBanner)
 {
+	if (_autoIsComAi)
+		return; // Training: the top-bar button shows COM AI, not AUTO
 	if (_autoMenuItem)
 	{
 		const char *frameName = enabled ? "auto_btn_on.png" : "auto_btn_off.png";
@@ -2019,22 +2081,7 @@ void HudLayer::updateAutoButtonState(bool enabled, bool showBanner)
 	if (item4Button) item4Button->setOpacity(controlOpacity);
 
 	if (showBanner)
-	{
-		constexpr int kAutoToastTag = 9411;
-		removeChildByTag(kAutoToastTag, true);
-
-		auto toast = CCLabelBMFont::create(enabled ? "AUTO MODE: ON" : "AUTO MODE: OFF", nswos::kFont);
-		toast->setScale(0.46f * nswos::K);
-		toast->setColor(enabled ? ccc3(160, 240, 170) : ccc3(235, 195, 120));
-		toast->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.72f));
-		toast->setTag(kAutoToastTag);
-		addChild(toast, 5100);
-		toast->runAction(newSequence(
-			DelayTime::create(0.75f),
-			FadeOut::create(0.35f),
-			CallFunc::create([toast]() { toast->removeFromParent(); })
-		));
-	}
+		showTopToggleToast(enabled ? "AUTO MODE: ON" : "AUTO MODE: OFF", enabled);
 }
 
 void HudLayer::notifySkillUsed(ABType type)
@@ -2141,6 +2188,7 @@ void HudLayer::onPracticeToggleAI(Ref *sender)
 	if (!training)
 		return;
 	training->dummyAIEnabled = !training->dummyAIEnabled;
+	updateComAiButtonState(training->dummyAIEnabled, true);
 	if (_practiceAiLabel)
 	{
 		_practiceAiLabel->setString(training->dummyAIEnabled ? "[AI:ON]" : "[AI:OFF]");

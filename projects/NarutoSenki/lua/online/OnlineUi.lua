@@ -14,7 +14,6 @@ OnlineUi.MODES = {
     {id = 6, caption = '2v2'},
     {id = 1, caption = '3v3'},
     {id = 2, caption = '4v4'},
-    {id = 10, caption = '5v5'},
 }
 
 function OnlineUi.teamSize(mode)
@@ -22,7 +21,6 @@ function OnlineUi.teamSize(mode)
     if mode == 6 then return 2 end
     if mode == 1 then return 3 end
     if mode == 2 then return 4 end
-    if mode == 10 then return 5 end
     return 0
 end
 
@@ -32,7 +30,7 @@ function OnlineUi.modeAllowed(mode, players)
 end
 
 function OnlineUi.rejectText(reason)
-    if reason == 1 then return 'Room is full (10 players).' end
+    if reason == 1 then return 'Room is full (8 players).' end
     if reason == 2 then return 'Different game version. Update both phones.' end
     if reason == 3 then return 'Wrong room code.' end
     if reason == 4 then return 'The battle has already started.' end

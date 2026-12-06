@@ -49,6 +49,7 @@
 			<p type="combatPoint">5000</p>
 		</data>
 		<frame>
+			<e type="setCommand">setInvisible</e>
 			<f>HimawariTBV_Bombard_01</f>
 			<e type="setSound">Audio/HimawariTBV/explosion1.ogg</e>
 			<e type="setAttackBox">c_hit</e>

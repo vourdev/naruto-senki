@@ -9,14 +9,15 @@
 namespace online
 {
 constexpr uint32_t kMagic = 0x424F534E; // "NSOB" little-endian
-constexpr uint8_t kProtocolVersion = 5; // 3: split snapshots, unit snaps, nAttackSeq, Kicked, Surrender
+constexpr uint8_t kProtocolVersion = 6; // 3: split snapshots, unit snaps, nAttackSeq, Kicked, Surrender
 										// 4: UnitSnap carries the unit name and its current action + replay counter
 										// 5: DamageBatch synced damage popups
+										// 6: max 8 players / 4 VS 4 (5 VS 5 removed)
 constexpr uint16_t kDiscoveryPort = 47800;
 constexpr uint16_t kGamePort = 47801;
-constexpr uint8_t kMaxPlayers = 10;
-constexpr uint8_t kMaxTeamSize = 5;
-constexpr uint8_t kMaxSlots = kMaxTeamSize * 2; // 10 total combatants (Konoha + Akatsuki)
+constexpr uint8_t kMaxPlayers = 8;  // largest mode is 4 VS 4
+constexpr uint8_t kMaxTeamSize = 4;
+constexpr uint8_t kMaxSlots = kMaxTeamSize * 2; // 8 total combatants (Konoha + Akatsuki)
 constexpr size_t kMaxPacket = 1200;
 constexpr size_t kHeaderSize = 15;									// encoded PacketHeader
 constexpr size_t kMaxPayload = kMaxPacket - kHeaderSize;			// largest body that fits one datagram
@@ -144,7 +145,7 @@ struct LobbySlot
 struct LobbyState
 {
 	uint32_t rev = 0;
-	uint8_t mode = 6; // OnlineMode: 6=2v2 (min), 1=3v3, 2=4v4, 10=5v5
+	uint8_t mode = 6; // OnlineMode: 6=2v2 (min), 1=3v3, 2=4v4 (max)
 	uint8_t mapId = 1;
 	std::vector<LobbySlot> slots;
 };

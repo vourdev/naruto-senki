@@ -278,7 +278,9 @@ protected:
 				continue;
 			if (!aiCanCast(s))
 				continue;
-			if (aiIsStanceSkill(s) && _skillChangeBuffValue)
+			// A running stance/beast form replaces the kit (Sumire disables 1-4, MetalLee swaps
+			// nAttack): casting support again would be ignored and stall the AI for that tick.
+			if (_skillChangeBuffValue)
 				continue;
 			if (s >= 4 && !aiOugiWindow(s))
 				continue;

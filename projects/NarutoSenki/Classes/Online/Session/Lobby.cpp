@@ -69,9 +69,7 @@ uint8_t Lobby::autoMode(size_t players)
 		return ModeDeathmatch; // 2 VS 2 (minimum)
 	if (players <= 6)
 		return ModeClassic; // 3 VS 3
-	if (players <= 8)
-		return ModeFourVsFour; // 4 VS 4
-	return ModeFiveVsFive; // 5 VS 5
+	return ModeFourVsFour; // 4 VS 4 (kMaxPlayers = 8)
 }
 
 void Lobby::setSlotConnected(uint8_t id, bool connected)

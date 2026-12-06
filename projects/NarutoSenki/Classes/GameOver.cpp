@@ -1,5 +1,6 @@
 #include "GameOver.h"
 #include "UI/NswosTheme.hpp"
+#include "Utils/Diagnostics.hpp"
 #include "GameLayer.h"
 #include "Core/Hero.hpp"
 #include "GameMode/GameModeImpl.h"
@@ -37,7 +38,11 @@ bool GameOver::init(RenderTexture *snapshoot)
 
 	result_bg = nswos::sprite("result/bg", 0.76f);
 	if (!result_bg)
-		result_bg = Sprite::createWithSpriteFrameName("gameover_bg.png");
+	{
+		// the legacy gameover_bg frame was removed with the legacy UI; an empty node keeps the layout
+		Diagnostics::logMissingTexture("GameOver", nswos::path("result/bg").c_str());
+		result_bg = Sprite::create();
+	}
 	const float targetScale = result_bg->getScale();
 	result_bg->setScale(targetScale * 0.5f);
 	result_bg->setPosition(Vec2(winSize.width / 2, winSize.height / 2));
@@ -107,20 +112,27 @@ void GameOver::listResult()
 			akatsukiHeroes.push_back(hero);
 	}
 
-	const int maxTeam = clamp((int)std::max(konohaHeroes.size(), akatsukiHeroes.size()), 1, 5);
-	const string listKey = format("result/list_{}", maxTeam);
-	auto list_bg = Sprite::create(nswos::path(listKey).c_str());
-	if (!list_bg)
-		list_bg = Sprite::createWithSpriteFrameName("list_bg.png");
+	// every mode, offline and online, is at most 4 VS 4 (result/list_1..4)
+	const int maxTeam = clamp((int)std::max(konohaHeroes.size(), akatsukiHeroes.size()), 1, 4);
+	const string listPath = nswos::path(format("result/list_{}", maxTeam));
+	auto list_bg = Sprite::create(listPath.c_str());
 	const float listLeft = panelLeft + 4.0f * s;
 	const float listBot = panelBot + 4.0f * s;
 	const float listW = 239.0f * s;
 	const float listH = 237.0f * s;
-	list_bg->setAnchorPoint(Vec2(0, 0));
-	list_bg->setScaleX(listW / list_bg->getContentSize().width);
-	list_bg->setScaleY(listH / list_bg->getContentSize().height);
-	list_bg->setPosition(Vec2(listLeft, listBot));
-	addChild(list_bg, 5);
+	if (list_bg && list_bg->getContentSize().width > 0 && list_bg->getContentSize().height > 0)
+	{
+		list_bg->setAnchorPoint(Vec2(0, 0));
+		list_bg->setScaleX(listW / list_bg->getContentSize().width);
+		list_bg->setScaleY(listH / list_bg->getContentSize().height);
+		list_bg->setPosition(Vec2(listLeft, listBot));
+		addChild(list_bg, 5);
+	}
+	else
+	{
+		// rows still draw at their fixed positions; only the frame art is missing
+		Diagnostics::logMissingTexture("GameOver", listPath.c_str());
+	}
 
 	// Header icons (Kill / Dead / Frog) aligned above the scoreboard columns
 	const float colKillX = listLeft + 58.0f * s;
@@ -195,20 +207,18 @@ void GameOver::listResult()
 	uint32_t konohaKill = 0;
 	uint32_t akatsukiKill = 0;
 
-	// Exact top-down row centers in raw listBg_mode1..4 (239x237) and list_5 (239x237)
+	// Exact top-down row centers in raw listBg_mode1..4 (239x237)
 	auto rowCenterY = [&](bool konoha, int idx) -> float {
 		float yTop = 32.0f;
-		if (maxTeam == 5)
-			yTop = (konoha ? 27.0f : 136.0f) + idx * 19.5f;
-		else if (maxTeam == 4)
+		if (maxTeam == 4)
 			yTop = (konoha ? 32.0f : 140.0f) + idx * 25.0f;
 		else
 			yTop = (konoha ? 32.0f : 147.0f) + idx * 31.0f;
 		return listBot + (237.0f - yTop) * s;
 	};
 
-	const float rowFontScale = nswos::textScale(kResultFont, maxTeam == 5 ? 8.0f : (maxTeam == 4 ? 9.5f : 10.5f));
-	const float gearTarget = (maxTeam == 5 ? 11.0f : (maxTeam == 4 ? 13.0f : 14.0f)) * s;
+	const float rowFontScale = nswos::textScale(kResultFont, maxTeam == 4 ? 9.5f : 10.5f);
+	const float gearTarget = (maxTeam == 4 ? 13.0f : 14.0f) * s;
 	const float gearXs[3] = {listLeft + 161.5f * s, listLeft + 180.5f * s, listLeft + 199.5f * s};
 
 	auto populateRows = [&](const std::vector<CharacterBase *> &heroes, bool isKonoha) {
@@ -239,7 +249,7 @@ void GameOver::listResult()
 			}
 			if (avatar)
 			{
-				const float avTarget = (maxTeam == 5 ? 16.5f : (maxTeam == 4 ? 20.5f : 25.5f)) * s;
+				const float avTarget = (maxTeam == 4 ? 20.5f : 25.5f) * s;
 				avatar->setScale(avTarget / std::max(avatar->getContentSize().width, avatar->getContentSize().height));
 				avatar->setPosition(Vec2(listLeft + 21.0f * s, ry));
 				addChild(avatar, 7);

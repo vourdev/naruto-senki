@@ -6,14 +6,13 @@
 
 namespace online
 {
-// GameMode values used online (matches enum GameMode for 1..4v4, 10 = Online/5v5)
+// GameMode values used online (match enum GameMode); the largest mode is 4 VS 4
 enum OnlineMode : uint8_t
 {
 	ModeOneVsOne = 0,
 	ModeClassic = 1,
 	ModeFourVsFour = 2,
 	ModeDeathmatch = 6,	 // 2 VS 2
-	ModeFiveVsFive = 10, // 5 VS 5
 };
 
 constexpr uint8_t kMaxMapId = 30; // map 0 = random
@@ -27,7 +26,6 @@ inline uint8_t teamSizeForOnlineMode(uint8_t mode)
 	case ModeDeathmatch: return 2;
 	case ModeClassic: return 3;
 	case ModeFourVsFour: return 4;
-	case ModeFiveVsFive: return 5;
 	default: return 0;
 	}
 }
