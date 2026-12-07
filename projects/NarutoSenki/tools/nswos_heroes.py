@@ -288,6 +288,15 @@ def user_hero_face(hero: str) -> tuple[Image.Image, tuple[float, float, float, f
     return im, (ex, ey, s, 1.0)
 
 
+def _clip_head_protrusions(hero: str, img: Image.Image) -> Image.Image:
+    """Trim weapon tips above the head for tight HUD/slain portraits while leaving full-body art intact."""
+    if hero != "Suigetsu":
+        return img
+    arr = np.asarray(img.convert("RGBA")).copy()
+    arr[:138, :166, 3] = 0
+    return Image.fromarray(arr, "RGBA")
+
+
 def head_canvas(hero: str) -> Image.Image | None:
     if hero in FORM_BASE and nswos_art(hero, "HeroHead") is None and user_hero_face(hero) is None and bs_frame(f"{hero}_half", ("Select",)) is None:
         return head_canvas(FORM_BASE[hero])
@@ -299,6 +308,7 @@ def head_canvas(hero: str) -> Image.Image | None:
     user_res = user_hero_face(hero)
     if user_res is not None:
         half, face = user_res
+        half = _clip_head_protrusions(hero, half)
     else:
         half = bs_frame(f"{hero}_half", ("Select",))
         if half is None:
@@ -428,7 +438,8 @@ def _slain_circle_mask(sz: int = 144) -> Image.Image:
 # Per-hero (zoom multiplier, dx, dy) on top of the official slain framing, for art whose
 # calibrated face size/position differs from the ImmortalSasuke/Madara badges.
 SLAIN_TUNE = {
-    "Tayuya": (0.9, -40, 40), "Kushimaru": (0.9, -25, 20), "Suigetsu": (1.0, -24, 12),
+    "Tayuya": (0.9, -40, 40), "Kushimaru": (0.9, -25, 20), "Suigetsu": (0.72, 0, 2),
+    "SaradaAdult": (0.78, 0, 2), "Hizashi": (0.80, -4, 4),
     "Sarada": (0.7, 0, 0), "Inojin": (0.65, 0, 0), "Darui": (0.75, 0, 10), "Ibiki": (0.65, 0, 6),
     "Ao": (0.8, 0, 0), "Hashirama": (0.85, 0, 0), "KinkakuGinkaku": (0.85, -25, 0),
     "Chojuro": (0.75, -15, 0), "SasukeRinnegan": (0.85, 0, 0),
@@ -488,9 +499,9 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
             out.paste(rs, (round(target_eyes[0] - ex * k), round(target_eyes[1] - ey * k)), rs)
             return out
 
-    # 1. Calibrated m1 diamond eye annotations
+    # 1. Calibrated m1 diamond eye annotations (skip Suigetsu so slain uses consistent branding art)
     d_faces = D.load_diamond_faces()
-    if hero in d_faces:
+    if hero != "Suigetsu" and hero in d_faces:
         src = D.diamond_source(hero)
         if src is not None:
             ex, ey, s = d_faces[hero]
@@ -521,6 +532,7 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
     ures = user_hero_face(hero)
     if ures is not None:
         half, (ex, ey, s, _) = ures
+        half = _clip_head_protrusions(hero, half)
         k = off_k * (DIAMOND_SCALE / s)
         rw, rh = max(1, round(half.width * k)), max(1, round(half.height * k))
         rs = half.resize((rw, rh), Image.Resampling.LANCZOS)

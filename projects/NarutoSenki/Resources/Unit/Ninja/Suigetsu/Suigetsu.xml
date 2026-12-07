@@ -114,7 +114,7 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">406</p>
-			<p type="attackRangeX">32</p>
+			<p type="attackRangeX">8</p>
 			<p type="attackRangeY">16</p>
 			<p type="cd">10</p>
 		</data>
@@ -163,7 +163,7 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">750</p>
-			<p type="attackRangeX">16</p>
+			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">10</p>
 		</data>
@@ -197,7 +197,7 @@
 		<data>
 			<p type="attackType">cBuff</p>
 			<p type="attackValue">200</p>
-			<p type="attackRangeX">32</p>
+			<p type="attackRangeX">8</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">30</p>
 		</data>
@@ -238,8 +238,8 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">367</p>
-			<p type="attackRangeX">32</p>
-			<p type="attackRangeY">64</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
@@ -304,7 +304,7 @@
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">469</p>
-			<p type="attackRangeX">64</p>
+			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
 		</data>

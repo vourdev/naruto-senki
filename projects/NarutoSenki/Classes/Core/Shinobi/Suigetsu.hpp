@@ -160,6 +160,16 @@ public:
 		checkHealingState();
 	}
 
+public:
+	float getAttackReach(bool front) override
+	{
+		const float drawn = getDrawnAttackReach(front);
+		if (_state == State::NATTACK)
+			return MIN(drawn, front ? (_inWaterStance ? 140.0f : 120.0f) : 40.0f);
+		return MIN(drawn, front ? 190.0f : 72.0f);
+	}
+
+protected:
 	bool aiCanCast(int skill) override
 	{
 		if (_inWaterStance)
@@ -178,7 +188,7 @@ public:
 
 		_isOnlySkillLocked = true;
 
-		_nAttackRangeX = 16;
+		_nAttackRangeX = 0;
 		_nAttackRangeY = 48;
 
 		_isArmored = true;
@@ -206,7 +216,7 @@ public:
 		unlockAllSkillButtons();
 		removeActiveBuff("cBuff");
 
-		_nAttackRangeX = 16;
+		_nAttackRangeX = 0;
 		_nAttackRangeY = 48;
 
 		if (idleArray)

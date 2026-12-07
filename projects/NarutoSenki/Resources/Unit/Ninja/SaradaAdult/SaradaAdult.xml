@@ -607,7 +607,6 @@
 			<f>SaradaAdult_skill05_11</f>
 			<f>SaradaAdult_skill05_12</f>
 			<e type="setAttackBox">s_hit</e>
-			<e type="setMon">SaradaAdultSaradaScr</e>
 			<f>SaradaAdult_skill05_13</f>
 			<e type="setSound">Audio/SaradaAdult/woos0.ogg</e>
 			<f>SaradaAdult_skill05_14</f>

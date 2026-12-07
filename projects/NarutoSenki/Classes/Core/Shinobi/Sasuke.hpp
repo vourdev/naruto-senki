@@ -41,7 +41,7 @@ protected:
 	float getAttackExtentHalfWidth() override
 	{
 		if (getName() == HeroEnum::SasukeRinnegan && _state == State::NATTACK)
-			return 22.0f;
+			return (_skillChangeBuffValue == 17) ? 60.0f : 22.0f;
 		return Hero::getAttackExtentHalfWidth();
 	}
 

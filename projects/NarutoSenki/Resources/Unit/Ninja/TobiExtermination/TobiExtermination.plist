@@ -69,6 +69,19 @@
 			<key>sourceSize</key>
 			<string>{232,269}</string>
 		</dict>
+		<key>TobiExtermination_KnockDown_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1948,1982},{80,57}}</string>
+			<key>offset</key>
+			<string>{1,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{6,-1},{80,57}}</string>
+			<key>sourceSize</key>
+			<string>{90,55}</string>
+		</dict>
 		<key>TobiExtermination_KnockDown_03</key>
 		<dict>
 			<key>frame</key>
@@ -98,7 +111,7 @@
 		<key>TobiExtermination_N3T_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2016,914},{30,32}}</string>
+			<string>{{2016,872},{30,32}}</string>
 			<key>offset</key>
 			<string>{-1.5,-24.5}</string>
 			<key>rotated</key>
@@ -215,7 +228,7 @@
 		<key>TobiExtermination_Skill01_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1755,1370},{257,175}}</string>
+			<string>{{1755,1604},{257,175}}</string>
 			<key>offset</key>
 			<string>{69.5,-45}</string>
 			<key>rotated</key>
@@ -225,23 +238,10 @@
 			<key>sourceSize</key>
 			<string>{306,203}</string>
 		</dict>
-		<key>TobiExtermination_Skill01_14</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1754,1711},{245,175}}</string>
-			<key>offset</key>
-			<string>{75.5,-45}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{106,59},{245,175}}</string>
-			<key>sourceSize</key>
-			<string>{306,203}</string>
-		</dict>
 		<key>TobiExtermination_Skill01_18</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1755,1009},{282,188}}</string>
+			<string>{{1755,1243},{282,188}}</string>
 			<key>offset</key>
 			<string>{67,-50.5}</string>
 			<key>rotated</key>
@@ -254,7 +254,7 @@
 		<key>TobiExtermination_Skill01_19</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1755,1199},{289,169}}</string>
+			<string>{{1755,1433},{289,169}}</string>
 			<key>offset</key>
 			<string>{66.5,-48}</string>
 			<key>rotated</key>
@@ -264,408 +264,44 @@
 			<key>sourceSize</key>
 			<string>{306,203}</string>
 		</dict>
-		<key>TobiExtermination_Skill01_20</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1755,1547},{267,162}}</string>
-			<key>offset</key>
-			<string>{76.5,-43.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{96,64},{267,162}}</string>
-			<key>sourceSize</key>
-			<string>{306,203}</string>
-		</dict>
-		<key>TobiExtermination_Skill01_21</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1754,1888},{217,158}}</string>
-			<key>offset</key>
-			<string>{68.5,-41.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{113,64},{217,158}}</string>
-			<key>sourceSize</key>
-			<string>{306,203}</string>
-		</dict>
-		<key>TobiExtermination_Skill02_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1973,1888},{73,113}}</string>
-			<key>offset</key>
-			<string>{4,-16}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{40,25},{73,113}}</string>
-			<key>sourceSize</key>
-			<string>{145,131}</string>
-		</dict>
-		<key>TobiExtermination_Skill03_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{38,75}</string>
-		</dict>
-		<key>TobiExtermination_Skill03_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2001,1799},{38,61}}</string>
-			<key>offset</key>
-			<string>{0,-7.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,14},{38,61}}</string>
-			<key>sourceSize</key>
-			<string>{36,74}</string>
-		</dict>
-		<key>TobiExtermination_Skill03_34</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2001,1711},{44,86}}</string>
-			<key>offset</key>
-			<string>{-0.5,-176.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{166,350},{44,86}}</string>
-			<key>sourceSize</key>
-			<string>{377,433}</string>
-		</dict>
-		<key>TobiExtermination_Skill04_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{36,75}</string>
-		</dict>
-		<key>TobiExtermination_Skill04_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{36,75}</string>
-		</dict>
-		<key>TobiExtermination_Skill04_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{39,74}</string>
-		</dict>
-		<key>TobiExtermination_Skill04_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{40,75}</string>
-		</dict>
-		<key>TobiExtermination_Skill04_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2016,872},{28,40}}</string>
-			<key>offset</key>
-			<string>{-6,-20.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,40},{28,40}}</string>
-			<key>sourceSize</key>
-			<string>{38,79}</string>
-		</dict>
-		<key>TobiExtermination_Skill04_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{36,73}</string>
-		</dict>
-		<key>TobiExtermination_Skill04_11</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{57,74}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{36,75}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{36,75}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{41,52}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2043,332},{4,4}}</string>
-			<key>offset</key>
-			<string>{-27,-26.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,52},{4,4}}</string>
-			<key>sourceSize</key>
-			<string>{56,55}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2024,1433},{19,16}}</string>
-			<key>offset</key>
-			<string>{23,31}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{48,2},{19,16}}</string>
-			<key>sourceSize</key>
-			<string>{69,82}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2014,1409},{33,22}}</string>
-			<key>offset</key>
-			<string>{-11,-17}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{3,54},{33,22}}</string>
-			<key>sourceSize</key>
-			<string>{61,96}</string>
-		</dict>
 		<key>TobiExtermination_Skill05_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{1754,1781},{192,230}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-36.5,-72}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{19,72},{192,230}}</string>
 			<key>sourceSize</key>
-			<string>{73,96}</string>
+			<string>{303,230}</string>
 		</dict>
-		<key>TobiExtermination_Skill05_11</key>
+		<key>TobiExtermination_Skill05_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2001,1862},{24,22}}</string>
+			<string>{{1948,1781},{75,199}}</string>
 			<key>offset</key>
-			<string>{25.5,-17}</string>
+			<string>{133,-54.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{50,54},{24,22}}</string>
+			<string>{{247,70},{75,199}}</string>
 			<key>sourceSize</key>
-			<string>{73,96}</string>
+			<string>{303,230}</string>
 		</dict>
-		<key>TobiExtermination_Skill05_15</key>
+		<key>TobiExtermination_Skill05_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{1755,1009},{271,232}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{33,-71}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{49,70},{271,232}}</string>
 			<key>sourceSize</key>
-			<string>{74,108}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_16</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2014,1370},{32,37}}</string>
-			<key>offset</key>
-			<string>{-19.5,-3}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,33},{32,37}}</string>
-			<key>sourceSize</key>
-			<string>{69,97}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_19</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{59,87}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_20</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{79,62}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_21</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2027,1862},{15,23}}</string>
-			<key>offset</key>
-			<string>{32,-2.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{63,5},{15,23}}</string>
-			<key>sourceSize</key>
-			<string>{77,28}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_22</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1200,2017},{40,30}}</string>
-			<key>offset</key>
-			<string>{-24,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{40,30}}</string>
-			<key>sourceSize</key>
-			<string>{86,28}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_23</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1097,2042},{76,4}}</string>
-			<key>offset</key>
-			<string>{-1,-32}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,71},{76,4}}</string>
-			<key>sourceSize</key>
-			<string>{76,82}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_24</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2024,1451},{14,20}}</string>
-			<key>offset</key>
-			<string>{23,-25}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{45,51},{14,20}}</string>
-			<key>sourceSize</key>
-			<string>{58,72}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_25</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2040,1451},{7,6}}</string>
-			<key>offset</key>
-			<string>{-27,-35.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,70},{7,6}}</string>
-			<key>sourceSize</key>
-			<string>{59,75}</string>
-		</dict>
-		<key>TobiExtermination_Skill05_26</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{35,75}</string>
+			<string>{303,230}</string>
 		</dict>
 		<key>TobiExtermination_Slash2Tobi_01</key>
 		<dict>
