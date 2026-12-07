@@ -431,16 +431,17 @@ SLAIN_TUNE = {
     "Tayuya": (0.9, -40, 40), "Kushimaru": (0.9, -25, 20), "Suigetsu": (1.0, -24, 12),
     "Sarada": (0.7, 0, 0), "Inojin": (0.65, 0, 0), "Darui": (0.75, 0, 10), "Ibiki": (0.65, 0, 6),
     "Ao": (0.8, 0, 0), "Hashirama": (0.85, 0, 0), "KinkakuGinkaku": (0.85, -25, 0),
-    "Zetsu": (1.0, -10, -10), "Chojuro": (0.75, -15, 0), "SasukeRinnegan": (0.85, 0, 0),
-    "DanzoAwakened": (0.7, 0, 6), "KawakiAdult": (0.55, 0, 4), "Kawaki": (0.75, 0, 0),
-    "Hidan": (0.85, 0, 0), "Jura": (0.8, 0, 0), "Danzo": (0.85, 0, 0), "Muu": (0.85, 0, 0),
+    "Chojuro": (0.75, -15, 0), "SasukeRinnegan": (0.85, 0, 0),
+    "DanzoAwakened": (0.56, 0, 4), "KawakiAdult": (0.50, 12, 2), "Kawaki": (0.75, 0, 0),
+    "Hidan": (0.85, 0, 0), "Jura": (0.8, 0, 0), "Danzo": (0.78, 8, 4), "Muu": (0.85, 0, 0),
     "NarutoBaryon": (0.8, 0, 0), "NarutoHokage": (0.75, 0, 0), "PainShurado": (0.8, 0, 0),
     "Torune": (0.8, 0, 0), "Zabuza": (0.85, 0, 0), "Genma": (0.75, 0, 0), "MinatoEdoKcm": (0.8, 0, 0),
-    "Chiyo": (0.85, 0, 0),
+    "Chiyo": (0.85, 0, 0), "Zetsu": (1.02, 0, -2), "Nagato": (0.72, -12, 8), "NagatoKid": (0.70, 2, 2),
+    "Shisui": (0.90, -10, 4), "Pain": (0.78, -16, -6), "MomoshikiImmortal": (0.80, -12, 6),
     "Cee": (0.7, 0, 4), "Mizuki": (0.7, 0, 4), "Aoba": (0.7, 0, 4), "Raido": (0.7, 0, 4),
     "Motoi": (0.7, 0, 4), "PainRoninSamurai": (0.7, 0, 4), "Rin": (0.83, 0, 0),
     "HimawariTBV": (0.80, 0, 2), "Pakura": (0.83, 0, 2),
-    "Asuma": (0.94, 0, 0), "ShindenSasuke": (0.88, 0, 0),
+    "Asuma": (0.94, 0, 0), "ShindenSasuke": (0.88, 0, 0), "KabutoSageMode": (0.86, 0, 2),
 }
 
 
@@ -475,6 +476,7 @@ def _slain_portrait_raw(hero: str) -> Image.Image | None:
     special_specs = {
         "Itachi": (WORKSPACE / "raw_assets" / "ninja_storm_connections_extracted" / "Sliced_Sprites" / "Unit" / "Record" / "ItachiEdo_full.png", 218.0, 66.0, 0.92),
         "ETMadara": (PROJECT_ROOT / "Resources" / "Ougis" / "ETMadara_CutIn.png", 106.0, 86.0, 0.98),
+        "ObitoWar": (N1_UI / "HeroHalf" / "Tobi.png", 605.0, 204.0, 0.58),
     }
     if hero in special_specs:
         sp_path, ex, ey, k = special_specs[hero]

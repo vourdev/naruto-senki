@@ -2,6 +2,39 @@
 #include "HudLayer.h"
 #include "UI/NswosOptions.hpp"
 
+namespace
+{
+CharacterBase *resolveKillCredit(CharacterBase *slayer)
+{
+	if (!slayer)
+		return nullptr;
+
+	CharacterBase *cur = slayer;
+	for (int depth = 0; depth < 8 && cur; ++depth)
+	{
+		const std::string &name = cur->getName();
+		const bool skipSecMaster = (name == SkillEnum::KageHand ||
+									name == SkillEnum::KageHands ||
+									name == SkillEnum::FakeItachi);
+		CharacterBase *next = nullptr;
+		if (!skipSecMaster && cur->getSecMaster() && cur->getSecMaster() != cur)
+			next = cur->getSecMaster();
+		else if (cur->getMaster() && cur->getMaster() != cur)
+			next = cur->getMaster();
+
+		if (next)
+		{
+			cur = next;
+			continue;
+		}
+		break;
+	}
+	if (cur && cur->getController())
+		cur = cur->getController();
+	return cur;
+}
+} // namespace
+
 void HPBar::registerNswosFrames()
 {
 	// already registered when the level plate has the new art size (Kenshin's is 58 px wide)
@@ -127,33 +160,12 @@ void HPBar::loseHP(float percent)
 	if (percent <= 0)
 	{
 		CharacterBase *_slayer = _delegate->_slayer;
-		CharacterBase *currentSlayer;
+		CharacterBase *currentSlayer = resolveKillCredit(_slayer);
+		if (!currentSlayer && !_delegate->_isControlled)
+			return;
 
 		if (_delegate->isFlog())
 		{
-			if (_slayer->getSecMaster() &&
-				_slayer->getName() != SkillEnum::KageHand &&
-				_slayer->getName() != SkillEnum::KageHands)
-			{
-				if (_slayer->getSecMaster()->getController())
-					currentSlayer = _slayer->getSecMaster()->getController();
-				else
-					currentSlayer = _slayer->getSecMaster();
-			}
-			else if (_slayer->getMaster())
-			{
-				if (_slayer->getMaster()->getController())
-					currentSlayer = _slayer->getMaster()->getController();
-				else
-					currentSlayer = _slayer->getMaster();
-			}
-			else
-			{
-				if (_slayer->getController())
-					currentSlayer = _slayer->getController();
-				else
-					currentSlayer = _slayer;
-			}
 
 			if (currentSlayer->getLV() != 6)
 			{
@@ -202,30 +214,6 @@ void HPBar::loseHP(float percent)
 		}
 		else if (_delegate->isTower())
 		{
-			if (_slayer->getSecMaster() &&
-				_slayer->getName() != SkillEnum::KageHand &&
-				_slayer->getName() != SkillEnum::KageHands &&
-				_slayer->getName() != SummonEnum::SmallSlug)
-			{
-				if (_slayer->getSecMaster()->getController())
-					currentSlayer = _slayer->getSecMaster()->getController();
-				else
-					currentSlayer = _slayer->getSecMaster();
-			}
-			else if (_slayer->getMaster())
-			{
-				if (_slayer->getMaster()->getController())
-					currentSlayer = _slayer->getMaster()->getController();
-				else
-					currentSlayer = _slayer->getMaster();
-			}
-			else
-			{
-				if (_slayer->getController())
-					currentSlayer = _slayer->getController();
-				else
-					currentSlayer = _slayer;
-			}
 
 			if ((currentSlayer->isNotFlog()))
 			{
@@ -340,31 +328,6 @@ void HPBar::loseHP(float percent)
 			{
 				_delegate->_isSuicide = true;
 				currentSlayer = _delegate->getController();
-			}
-			else if (_slayer->getSecMaster() &&
-					 _slayer->getName() != SkillEnum::KageHand &&
-					 _slayer->getName() != SkillEnum::KageHands &&
-					 _slayer->getName() != SummonEnum::SmallSlug &&
-					 _slayer->getName() != SkillEnum::FakeItachi)
-			{
-				if (_slayer->getSecMaster()->getController())
-					currentSlayer = _slayer->getSecMaster()->getController();
-				else
-					currentSlayer = _slayer->getSecMaster();
-			}
-			else if (_slayer->getMaster())
-			{
-				if (_slayer->getMaster()->getController())
-					currentSlayer = _slayer->getMaster()->getController();
-				else
-					currentSlayer = _slayer->getMaster();
-			}
-			else
-			{
-				if (_slayer->getController())
-					currentSlayer = _slayer->getController();
-				else
-					currentSlayer = _slayer;
 			}
 
 			if (currentSlayer->isNotFlog())

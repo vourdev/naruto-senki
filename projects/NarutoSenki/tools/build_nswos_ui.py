@@ -131,6 +131,7 @@ MANIFEST: dict[str, tuple[Path, float, float]] = {
     **{f"map/preview_{i}": (N1 / "Standalone_PNG" / "Maps" / "Select" / f"map{i}_preview.png", 0.72, 1.5) for i in range(1, 31)},
     **{f"map/icon_{i}": (N1 / "Standalone_PNG" / "Maps" / "Select" / f"map{i}_icon.png", 0.25, DENSITY) for i in range(1, 31)},
     # battle result / record screen
+    "ingame/gamestart": (S1 / "InGame" / "gamestart.png", 0.44, DENSITY),
     "result/bg": (S1 / "InGame" / "gameover_bg.png", 0.76, DENSITY),
     **{f"result/list_{m}": (S1 / "InGame" / f"listBg_mode{m}.png", 0.76, DENSITY) for m in range(1, 5)},
     "result/kill_icon": (S1 / "InGame" / "totalKill_icon.png", 0.45, DENSITY),
@@ -608,6 +609,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "HimawariTBV": 0.62,
         "Asuma": 1.0,
         "ShindenSasuke": 0.50,
+        "KabutoSageMode": 0.56,
     }
     # Per-hero placement tweaks on the 1226x886 canvas to match MadaraEMS / MadaraUchiha SoT framing
     HALF_ART_OVERRIDE = {"MinatoHokage": H.USER_HEROES / "MinatoHokage_EdoTensei.png"}
@@ -628,6 +630,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "HimawariTBV": {"target_h": 780, "fade_bottom": 60},
         "Asuma": {"target_h": 820},
         "ShindenSasuke": {"target_h": 835},
+        "KabutoSageMode": {"target_h": 845},
     }
     # Official HeroHalf art zoomed about its bbox (scale, top y on the 1226x886 canvas): the figure is
     # small next to the Madara SoT once the detail card crops the canvas to x 163..1063.

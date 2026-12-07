@@ -278,6 +278,42 @@ void HudLayer::setSkillIcon(int index, const string &frameName)
 
 void HudLayer::playGameOpeningAnimation()
 {
+	if (openingSprite)
+	{
+		openingSprite->removeFromParent();
+		openingSprite = nullptr;
+	}
+
+	// NSWOS InGame Battle Start banner (gamestart.png) + self-cleaning 1.12s animation synced with voice.
+	openingSprite = nswos::sprite("ingame/gamestart", 0.44f);
+	if (openingSprite)
+	{
+		constexpr int kNswosOpeningTag = 9001;
+		const float targetScale = openingSprite->getScale();
+		openingSprite->setTag(kNswosOpeningTag);
+		openingSprite->setScale(targetScale * 1.45f);
+		openingSprite->setOpacity(0);
+		openingSprite->setPosition(Vec2(winSize.width * 0.5f, winSize.height * 0.52f));
+		addChild(openingSprite, 5000);
+
+		auto enter = Spawn::createWithTwoActions(
+			CCEaseBackOut::create(ScaleTo::create(0.16f, targetScale)),
+			FadeIn::create(0.12f));
+		auto hold = DelayTime::create(0.64f);
+		auto exit = Spawn::createWithTwoActions(
+			ScaleTo::create(0.32f, targetScale * 1.08f),
+			FadeOut::create(0.32f));
+		auto cleanup = CallFunc::create([this]() {
+			if (openingSprite)
+			{
+				openingSprite->removeFromParent();
+				openingSprite = nullptr;
+			}
+		});
+		openingSprite->runAction(newSequence(enter, hold, exit, cleanup));
+		return;
+	}
+
 	Vector<SpriteFrame *> spriteFrames;
 	int i = 1;
 	while (i < kComCount)

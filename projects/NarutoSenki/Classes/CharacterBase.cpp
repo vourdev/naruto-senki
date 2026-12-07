@@ -3528,7 +3528,7 @@ void CharacterBase::setBulletGroup(float dt)
 		bullet->setID("HugeSRK", Role::Bullet, _group);
 		rangeX = 76;
 
-		bullet->_master = this;
+		bullet->_master = _master ? _master : this;
 		bullet->setScale(0.8f);
 
 		if (_isFlipped)

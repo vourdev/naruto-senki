@@ -89,6 +89,8 @@ void LoadLayer::preloadIMG()
 
 	KTools::prepareFileOGG("Effect");
 	KTools::prepareFileOGG("Ougis");
+	SimpleAudioEngine::sharedEngine()->preloadEffect(BATTLE_START_SOUND);
+	SimpleAudioEngine::sharedEngine()->preloadEffect(BATTLE_START1_SOUND);
 
 	// Loading screen (reference SelectLayer:onTips): a random cinematic tips image
 	// zooms in from 1.365 to 0.465 (full screen), an English tip at the bottom, the Tomoe

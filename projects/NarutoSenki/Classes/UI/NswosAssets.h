@@ -697,6 +697,7 @@ static constexpr Entry kEntries[] = {
 	{"hud/smallgear_13", 1.000000f},
 	{"hud/smallgear_14", 1.000000f},
 	{"hud/time_bg", 1.000000f},
+	{"ingame/gamestart", 1.000000f},
 	{"load/tips_1", 0.633966f},
 	{"load/tips_2", 0.633966f},
 	{"load/tips_3", 0.633966f},

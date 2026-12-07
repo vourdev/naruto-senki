@@ -19,6 +19,33 @@ HasSlainTemplate *HasSlainTemplate::create(const EventData &data)
 	return nullptr;
 }
 
+static std::string resolveSummonOwnerId(const std::string &unitId)
+{
+	static const std::unordered_map<std::string, const char *> kSummonOwners = {
+		{"Akamaru", "Kiba"},
+		{"Centipede", "Deidara"},
+		{"Karasu", "Kankuro"},
+		{"Kurama", "Naruto"},
+		{"OugaYatsumeDog", "OugaYatsume"},
+		{"PainBadak", "PainChikusudo"},
+		{"PainBanteng", "PainChikusudo"},
+		{"PainChikusudoNaraka", "PainChikusudo"},
+		{"PainDevaPath", "PainChikusudo"},
+		{"PainKadal", "PainChikusudo"},
+		{"PainKepiting", "PainChikusudo"},
+		{"Parents", "Chiyo"},
+		{"Sanshouuo", "Kankuro"},
+		{"Saso", "Kankuro"},
+		{"Slug", "Tsunade"},
+		{"SmallSlug", "Tsunade"},
+		{"SumireKakeiNue", "SumireKakei"},
+		{"SumireKakeiNueSmallSlug", "SumireKakei"},
+		{"ThirdKazekage", "Sasori"},
+	};
+	auto it = kSummonOwners.find(unitId);
+	return (it != kSummonOwners.end()) ? it->second : unitId;
+}
+
 static Sprite *resolveCenteredSlainSprite(const std::string &unitId, const std::string &fallbackUnit)
 {
 	auto tryPath = [](const std::string &id) -> Sprite * {
@@ -118,7 +145,7 @@ bool HasSlainTemplate::initWithEvent(const EventData &data)
 	const auto &style = getStyle();
 	const bool isTower = data.isTowerDestroy || data.targetId == kRoleTower;
 
-	Node *killerBadge = createCircularPortrait(data.killerId, "Naruto", style.portraitSize);
+	Node *killerBadge = createCircularPortrait(resolveSummonOwnerId(data.killerId), "Naruto", style.portraitSize);
 
 	SpriteFrame *verbFrame = getSpriteFrame(isTower ? "killbanner_destroy.png" : "killbanner_defeat.png");
 	Sprite *verbSprite = verbFrame ? Sprite::createWithSpriteFrame(verbFrame) : Sprite::create();

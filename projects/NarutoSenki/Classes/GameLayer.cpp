@@ -68,8 +68,11 @@ void BattleRuntimeSystem::onGameStart(GameLayer *layer, bool skipInitFlogs, floa
 		return;
 
 	layer->_isStarted = true;
-	layer->getHudLayer()->openingSprite->removeFromParent();
-	layer->getHudLayer()->openingSprite = nullptr;
+	if (auto *opening = layer->getHudLayer()->openingSprite; opening && opening->getTag() != 9001)
+	{
+		opening->removeFromParent();
+		layer->getHudLayer()->openingSprite = nullptr;
+	}
 	layer->schedule(schedule_selector(GameLayer::checkBackgroundMusic), 2.0f);
 	if (!layer->isOnlineGame() || online::OnlineService::get()->isHost())
 	{
@@ -697,7 +700,7 @@ void GameLayer::playGameOpeningAnimation(float dt)
 	setRand();
 	if (nswos::options::isVoiceEnabled())
 	{
-		auto path = random(2) == 0 ? "Audio/Menu/battle_start1.ogg" : "Audio/Menu/battle_start.ogg";
+		auto path = random(2) == 0 ? BATTLE_START1_SOUND : BATTLE_START_SOUND;
 		SimpleAudioEngine::sharedEngine()->playEffect(path);
 	}
 

@@ -685,6 +685,7 @@ NswosAssets = { K = 0.909091, ratio = {
     ['hud/smallgear_13'] = 1.000000,
     ['hud/smallgear_14'] = 1.000000,
     ['hud/time_bg'] = 1.000000,
+    ['ingame/gamestart'] = 1.000000,
     ['load/tips_1'] = 0.633966,
     ['load/tips_2'] = 0.633966,
     ['load/tips_3'] = 0.633966,
