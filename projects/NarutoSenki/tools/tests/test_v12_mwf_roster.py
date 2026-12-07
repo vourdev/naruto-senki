@@ -123,7 +123,7 @@ class V12MwfRosterTests(unittest.TestCase):
                 )
 
         audio_list = ET.parse(AUDIO_ROOT / "list.xml").getroot()
-        srcs = {node.attrib.get("src") for node in audio_list.findall(".//audio")}
+        srcs = {node.attrib.get("src") for node in audio_list.findall(".//path")}
         for unit in ("Eida", "EidaDaemon", "Mamushi", "Namida", "Raikage3", "Toneri"):
             self.assertIn(unit, srcs, f"{unit} missing from Audio/list.xml")
 
