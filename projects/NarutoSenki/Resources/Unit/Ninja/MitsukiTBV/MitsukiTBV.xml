@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MitsukiTBV</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">100</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>MitsukiTBV_Idle_01</f>
+			<f>MitsukiTBV_Idle_02</f>
+			<f>MitsukiTBV_Idle_03</f>
+			<f>MitsukiTBV_Idle_02</f>
+			<f>MitsukiTBV_Idle_01</f>
+			<f>MitsukiTBV_Idle_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<e type="setMove">2</e>
+			<f>MitsukiTBV_Walk_01</f>
+			<e type="setMove">2</e>
+			<f>MitsukiTBV_Walk_02</f>
+			<e type="setSound">Audio/MitsukiTBV/Step.ogg</e>
+			<e type="setMove">2</e>
+			<f>MitsukiTBV_Walk_03</f>
+			<e type="setMove">2</e>
+			<f>MitsukiTBV_Walk_04</f>
+			<e type="setMove">2</e>
+			<f>MitsukiTBV_Walk_05</f>
+			<e type="setSound">Audio/MitsukiTBV/Step.ogg</e>
+			<e type="setMove">2</e>
+			<f>MitsukiTBV_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>MitsukiTBV_Hurt_01</f>
+			<f>MitsukiTBV_Hurt_02</f>
+			<e type="setSound">Audio/MitsukiTBV/MitsukiHurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>MitsukiTBV_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>MitsukiTBV_Knock_01</f>
+			<f>MitsukiTBV_Knock_02</f>
+			<e type="setDelay">60</e>
+			<f>MitsukiTBV_Knock_03</f>
+			<f>MitsukiTBV_Knock_03</f>
+			<f>MitsukiTBV_Knock_04</f>
+			<f>MitsukiTBV_Knock_04</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>MitsukiTBV_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>MitsukiTBV_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>MitsukiTBV_Float_01</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>MitsukiTBV_Knock_01</f>
+			<f>MitsukiTBV_Knock_02</f>
+			<e type="setSound">Audio/MitsukiTBV/Gaara_dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">70</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MitsukiTBV_NAttack_01</f>
+			<e type="setDelay">10</e>
+			<f>MitsukiTBV_NAttack_02</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>MitsukiTBV_NAttack_03</f>
+			<f>MitsukiTBV_NAttack_04</f>
+			<f>MitsukiTBV_NAttack_05</f>
+			<f>MitsukiTBV_NAttack_06</f>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>MitsukiTBV_NAttack_07</f>
+			<f>MitsukiTBV_NAttack_08</f>
+			<f>MitsukiTBV_NAttack_09</f>
+			<f>MitsukiTBV_NAttack_10</f>
+			<e type="setDelay">10</e>
+			<f>MitsukiTBV_NAttack_11</f>
+			<e type="setSound">Audio/MitsukiTBV/MitsukiSnake.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>MitsukiTBV_NAttack_12</f>
+			<f>MitsukiTBV_NAttack_13</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>MitsukiTBV_NAttack_12</f>
+			<f>MitsukiTBV_NAttack_11</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>MitsukiTBV_NAttack_14</f>
+			<e type="setDelay">10</e>
+			<e type="setMove">8</e>
+			<f>MitsukiTBV_NAttack_15</f>
+			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>MitsukiTBV_NAttack_16</f>
+			<f>MitsukiTBV_NAttack_17</f>
+			<f>MitsukiTBV_NAttack_18</f>
+			<f>MitsukiTBV_NAttack_19</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">210</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/MitsukiTBV/SegelTangan.ogg</e>
+			<f>MitsukiTBV_SegelTangan_01</f>
+			<e type="setSound">Audio/MitsukiTBV/MitsukiToppa.ogg</e>
+			<f>MitsukiTBV_SegelTangan_02</f>
+			<f>MitsukiTBV_SegelTangan_03</f>
+			<f>MitsukiTBV_SegelTangan_02</f>
+			<f>MitsukiTBV_SegelTangan_04</f>
+			<e type="setSound">Audio/MitsukiTBV/ToppaEfx.ogg</e>
+			<f>MitsukiTBV_Toppa_01</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>MitsukiTBV_Toppa_02</f>
+			<f>MitsukiTBV_Toppa_03</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>MitsukiTBV_Toppa_04</f>
+			<f>MitsukiTBV_Toppa_05</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/MitsukiTBV/ToppaEfx.ogg</e>
+			<f>MitsukiTBV_Toppa_06</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>MitsukiTBV_Toppa_07</f>
+			<f>MitsukiTBV_Toppa_08</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>MitsukiTBV_Toppa_09</f>
+			<f>MitsukiTBV_Toppa_10</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>MitsukiTBV_Toppa_11</f>
+			<f>MitsukiTBV_Toppa_11</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">235</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/MitsukiTBV/SegelTangan.ogg</e>
+			<f>MitsukiTBV_SegelTangan_01</f>
+			<e type="setSound">Audio/MitsukiTBV/HebiMikazuchi.ogg</e>
+			<f>MitsukiTBV_SegelTangan_02</f>
+			<f>MitsukiTBV_SegelTangan_03</f>
+			<f>MitsukiTBV_SegelTangan_02</f>
+			<f>MitsukiTBV_SegelTangan_04</f>
+			<f>MitsukiTBV_SegelTangan_04</f>
+			<f>MitsukiTBV_HebiMikazuchi_10</f>
+			<f>MitsukiTBV_HebiMikazuchi_01</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/MitsukiTBV/snake.ogg</e>
+			<e type="setDelay">2</e>
+			<f>MitsukiTBV_HebiMikazuchi_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>MitsukiTBV_HebiMikazuchi_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>MitsukiTBV_HebiMikazuchi_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>MitsukiTBV_HebiMikazuchi_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>MitsukiTBV_HebiMikazuchi_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>MitsukiTBV_HebiMikazuchi_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>MitsukiTBV_HebiMikazuchi_08</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setDelay">2</e>
+			<f>MitsukiTBV_HebiMikazuchi_09</f>
+			<f>MitsukiTBV_HebiMikazuchi_10</f>
+			<e type="setDelay">20</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">310</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>MitsukiTBV_Kick_01</f>
+			<e type="setDelay">10</e>
+			<e type="setCharge">280</e>
+			<f>MitsukiTBV_Kick_02</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">bl_hit</e>
+			<e type="setSound">Audio/MitsukiTBV/rock_hit2.ogg</e>
+			<f>MitsukiTBV_Kick_03</f>
+			<f>MitsukiTBV_Kick_04</f>
+			<f>MitsukiTBV_Kick_05</f>
+			<f>MitsukiTBV_Kick_06</f>
+			<f>MitsukiTBV_Kick_07</f>
+             
+             
+--air
+  <e type="setMon">MitsukiTBVSandWave</e>
+			<e type="setJump">true</e>
+			<e type="setSound">Audio/MitsukiTBV/EfxJump2.ogg</e>
+			<f>MitsukiTBV_Kamaitachi_01</f>
+			<f>MitsukiTBV_Kamaitachi_02</f>
+			<f>MitsukiTBV_Kamaitachi_03</f>
+			<f>MitsukiTBV_Kamaitachi_04</f>
+			<e type="setSound">Audio/MitsukiTBV/MitsukiKamaitachi.ogg</e>
+			<f>MitsukiTBV_Kamaitachi_05</f>
+			<e type="stopJump">120</e>
+			<f>MitsukiTBV_Kamaitachi_05</f>
+			<f>MitsukiTBV_Kamaitachi_02</f>
+			<e type="setDelay">20</e>
+			<f>MitsukiTBV_Kamaitachi_06</f>
+			<e type="setSound">Audio/MitsukiTBV/landing2.ogg</e>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">370</p>
+			<p type="attackRangeX">25</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+
+
+--hit1
+      <f>MitsukiTBV_Slash1_01</f>
+			<e type="setDelay">10</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setSkillEffect">Hiraishin2</e>
+			<e type="setCommand">setTransport</e>
+			<f>MitsukiTBV_Slash1_02</f>
+			<e type="setSound">Audio/MitsukiTBV/rock_hit.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Slash1_03</f>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Slash1_04</f>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Slash1_05</f>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Slash1_06</f>
+			<e type="setDelay">1</e>
+   
+   
+--hit2
+  
+      <f>MitsukiTBV_Slash2_01</f>
+			<e type="setDelay">10</e>
+			<f>MitsukiTBV_Slash2_02</f>
+			<e type="setDelay">1</e>
+			<e type="setCharge">280</e>
+			<f>MitsukiTBV_Slash2_03</f>
+			<e type="setSound">Audio/MitsukiTBV/rock_hit.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setDelay">0</e>
+			<e type="setChargeB">60</e>
+			<f>MitsukiTBV_Slash2_04</f>
+			<e type="setDelay">0</e>
+			<f>MitsukiTBV_Slash2_05</f>
+			<e type="setDelay">0</e>
+			<f>MitsukiTBV_Slash2_06</f>
+			<e type="setDelay">0</e>
+			<e type="setChargeB">60</e>
+			<f>MitsukiTBV_Slash2_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">0</e>
+			<f>MitsukiTBV_Slash2_08</f>
+			<e type="setDelay">0</e>
+			<f>MitsukiTBV_Slash2_09</f>
+			<e type="setDelay">0</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>MitsukiTBV_Slash2_10</f>
+			<e type="setDelay">0</e> 
+
+   
+   
+--summon   
+   
+        <f>MitsukiTBV_Summon_01</f>
+			<e type="setSound">Audio/MitsukiTBV/hit01.ogg</e>
+			<e type="setDelay">20</e>
+			<f>MitsukiTBV_Summon_02</f>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Summon_03</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/MitsukiTBV/BugPillar.ogg</e>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Summon_04</f>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Summon_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Summon_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/MitsukiTBV/mon2.ogg</e>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Summon_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Summon_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Summon_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Summon_10</f>
+			<e type="setSound">Audio/MitsukiTBV/BugPillar2.ogg</e>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Summon_11</f>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Summon_12</f>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Summon_13</f>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Summon_14</f>
+			<e type="setDelay">1</e>
+			<f>MitsukiTBV_Summon_15</f>
+			<e type="setDelay">1</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">12</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+
+--Trans
+   
+        <f>MitsukiTBV_Transform_01</f>
+			<e type="setSound">Audio/MitsukiTBV/MitsukiTransBom.ogg</e>
+			<f>MitsukiTBV_Transform_02</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>MitsukiTBV_Transform_03</f>
+			<f>MitsukiTBV_Transform_04</f>
+			<e type="setSound">Audio/MitsukiTBV/AuraGate.ogg</e>
+			<f>MitsukiTBV_Transform_05</f>
+			<f>MitsukiTBV_Transform_06</f>
+			<f>MitsukiTBV_Transform_07</f>
+			<f>MitsukiTBV_Transform_08</f>
+			<f>MitsukiTBV_Transform_09</f>
+			<f>MitsukiTBV_Transform_10</f>
+			<f>MitsukiTBV_Transform_11</f>
+			<e type="setOugis">10</e>
+			<f>MitsukiTBV_Transform_11</f>
+			<f>MitsukiTBV_SageGaara_Chg_01</f>
+			<e type="setSound">Audio/MitsukiTBV/mitsukiFuton.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>MitsukiTBV_SageGaara_Chg_02</f>
+			<e type="setSound">Audio/MitsukiTBV/OrochiIkazuchi.ogg</e>
+			<f>MitsukiTBV_SageGaara_Chg_03</f>
+			<f>MitsukiTBV_SageGaara_Chg_04</f>
+			<f>MitsukiTBV_SageGaara_Chg_05</f>
+			<f>MitsukiTBV_SageGaara_Chg_06</f>
+			<f>MitsukiTBV_SageGaara_Ulti_01</f>
+			<e type="setSound">Audio/MitsukiTBV/MitsukiGrapHand.ogg</e>
+			<e type="setDelay">3</e>
+			<e type="setMon">MitsukiTBVBugTomado</e>
+			<f>MitsukiTBV_SageGaara_Ulti_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>MitsukiTBV_SageGaara_Ulti_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>MitsukiTBV_SageGaara_Ulti_04</f>
+			<e type="setSound">Audio/MitsukiTBV/mitsukiFuton.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">3</e>
+			<f>MitsukiTBV_SageGaara_Ulti_05</f>
+			<e type="setDelay">3</e>
+			<f>MitsukiTBV_SageGaara_Ulti_06</f>
+			<e type="setDelay">3</e>
+			<f>MitsukiTBV_SageGaara_Ulti_07</f>
+			<e type="setDelay">3</e>
+			<f>MitsukiTBV_SageGaara_Ulti_08</f>
+			<e type="setDelay">3</e>
+			<e type="setDelay">3</e>
+			<e type="setBuff">17</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setBullet">MitsukiTBVSageMitsukiAura</e>
+			<e type="setSound">Audio/MitsukiTBV/AuraGate.ogg</e>
+			<f>MitsukiTBV_SageGaara_Idle_01</f>
+			<f>MitsukiTBV_SageGaara_Idle_02</f>
+			<f>MitsukiTBV_SageGaara_Idle_03</f>
+			<f>MitsukiTBV_SageGaara_Idle_01</f>
+			<f>MitsukiTBV_SageGaara_Idle_02</f>
+			<f>MitsukiTBV_SageGaara_Idle_03</f>
+		</frame>
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setBullet">MitsukiTBVSageMitsukiAura</e>
+			<e type="setSound">Audio/MitsukiTBV/AuraGate.ogg</e>
+			<e type="setMove">6</e>
+			<f>MitsukiTBV_SageGaara_Walk_01</f>
+			<e type="setMove">6</e>
+			<f>MitsukiTBV_SageGaara_Walk_02</f>
+			<e type="setMove">6</e>
+			<f>MitsukiTBV_SageGaara_Walk_03</f>
+			<e type="setMove">6</e>
+			<f>MitsukiTBV_SageGaara_Walk_01</f>
+			<e type="setMove">6</e>
+			<f>MitsukiTBV_SageGaara_Walk_02</f>
+			<e type="setMove">6</e>
+			<f>MitsukiTBV_SageGaara_Walk_03</f>
+		</frame>
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setBullet">MitsukiTBVSageMitsukiAura</e>
+			<f>MitsukiTBV_SageGaara_Atk_01</f>
+			<e type="setSound">Audio/MitsukiTBV/hit3.ogg</e>
+			<f>MitsukiTBV_SageGaara_Atk_02</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>MitsukiTBV_SageGaara_Atk_03</f>
+			<f>MitsukiTBV_SageGaara_Atk_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MitsukiTBV_SageGaara_Atk_05</f>
+			<f>MitsukiTBV_SageGaara_Atk_06</f>
+			<e type="setBullet">MitsukiTBVSageMitsukiAura</e>
+			<f>MitsukiTBV_SageGaara_Atk_07</f>
+			<e type="setMove">8</e>
+			<e type="setSound">Audio/MitsukiTBV/hit01.ogg</e>
+			<f>MitsukiTBV_SageGaara_Atk_08</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>MitsukiTBV_SageGaara_Atk_09</f>
+			<f>MitsukiTBV_SageGaara_Atk_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MitsukiTBV_SageGaara_Atk_11</f>
+			<f>MitsukiTBV_SageGaara_Atk_12</f>
+			<f>MitsukiTBV_SageGaara_Atk_13</f>
+		</frame>
+	</action>
+</unit>

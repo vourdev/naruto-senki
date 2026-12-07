@@ -382,6 +382,7 @@
 			<f>Mitsuki_TransBom_06</f>
 			<e type="setAttackBox">f_hit</e>
 			<e type="setDelay">20</e>
+			<e type="setTransform">40</e>
 		</frame>
 	</action>
 </unit>

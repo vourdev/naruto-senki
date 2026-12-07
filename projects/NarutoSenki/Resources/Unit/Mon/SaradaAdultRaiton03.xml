@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">SaradaAdultRaiton03</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">900</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>SaradaAdult_skill01Ex2_22</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<f>SaradaAdult_skill01Ex2_23</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<f>SaradaAdult_skill01Ex2_24</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<f>SaradaAdult_skill01Ex2_25</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<f>SaradaAdult_skill01Ex2_22</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<f>SaradaAdult_skill01Ex2_23</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<f>SaradaAdult_skill01Ex2_24</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<f>SaradaAdult_skill01Ex2_25</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<f>SaradaAdult_skill01Ex2_22</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<f>SaradaAdult_skill01Ex2_23</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<f>SaradaAdult_skill01Ex2_24</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<f>SaradaAdult_skill01Ex2_25</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+			<e type="setCommand">setDead</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>SaradaAdult_skill01Ex2_22</f>
+			<f>SaradaAdult_skill01Ex2_23</f>
+			<f>SaradaAdult_skill01Ex2_24</f>
+			<f>SaradaAdult_skill01Ex2_25</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>SaradaAdult_skill01Ex2_26</f>
+			<e type="setSound">Audio/SaradaAdult/Chidori2.ogg</e>
+			<f>SaradaAdult_skill01Ex2_27</f>
+			<f>SaradaAdult_skill01Ex2_28</f>
+			<f>SaradaAdult_skill01Ex2_29</f>
+			<f>SaradaAdult_skill01Ex2_30</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>SaradaAdult_skill01Ex2_26</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/SaradaAdult/Chidori2.ogg</e>
+			<f>SaradaAdult_skill01Ex2_27</f>
+			<f>SaradaAdult_skill01Ex2_28</f>
+			<f>SaradaAdult_skill01Ex2_29</f>
+			<f>SaradaAdult_skill01Ex2_30</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
