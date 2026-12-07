@@ -1,8 +1,9 @@
 #pragma once
 #include "Hero.hpp"
 
-class Parents : public Hero
+class GuardianPuppet : public Hero
 {
+public:
 	void perform() override
 	{
 		if (notFindHero(kAttackRange - 32, true))
@@ -158,4 +159,8 @@ class Parents : public Hero
 
 		Hero::dealloc();
 	}
+};
+
+class Parents : public GuardianPuppet
+{
 };

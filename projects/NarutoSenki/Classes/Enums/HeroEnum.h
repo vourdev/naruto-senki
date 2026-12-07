@@ -1,5 +1,6 @@
 #pragma once
 #include "Enums/Enums.hpp"
+#include <string>
 
 namespace HeroEnum
 {
@@ -216,6 +217,16 @@ namespace HeroEnum
 	mk_const(SaradaAdult);
 	mk_const(MitsukiTBV);
 	mk_const(Delta);
+
+	// V12 batch
+	mk_const(Eida);
+	mk_const(Mamushi);
+	mk_const(Namida);
+
+	inline bool isGuardianMaster(const std::string &name)
+	{
+		return name == Chiyo || name == Eida;
+	}
 
 	// v1.27 official batch characters
 	mk_const(Danzo);
