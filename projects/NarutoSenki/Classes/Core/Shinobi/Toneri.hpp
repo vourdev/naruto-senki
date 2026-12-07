@@ -2,13 +2,19 @@
 #include "GenericShinobi.hpp"
 
 /**
- * Toneri — own class (player and COM). AI: data-driven GenericShinobi profile built from the
- * current form's XML (support skills cast from range, ranged skills from their reach, melee kit
- * otherwise). Override the GenericShinobi hooks here when the kit needs special handling.
- *
- * Kit (Resources/Unit/Ninja/Toneri/Toneri.xml):
- *   Toneri: skill01: fAttack reach 32 cd 10; skill02: fAttack reach 60 cd 10; skill03: cAttack reach 30 cd 20; skill04: cAttack reach 32 cd 1; skill05: cAttack reach 52 cd 1
+ * Toneri — Tenseigan Chakra Mode (MWF Kushina replacement via `narsen import --replace`).
+ * Own class (player & COM); caps wide Silver/Golden Wheel VFX canvases to visible strike reach.
  */
 class Toneri : public GenericShinobi
 {
+public:
+	float getAttackReach(bool front) override
+	{
+		const float drawn = getDrawnAttackReach(front);
+		if (_state == State::NATTACK)
+			return MIN(drawn, front ? 80.0f : 36.0f);
+		if (_state == State::OATTACK || _state == State::O2ATTACK)
+			return MIN(drawn, front ? 320.0f : 80.0f);
+		return MIN(drawn, front ? 210.0f : 72.0f);
+	}
 };

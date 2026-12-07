@@ -1,0 +1,455 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Mamushi</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">70</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Mamushi_Idle_01</f>
+			<f>Mamushi_Idle_01</f>
+			<f>Mamushi_Idle_02</f>
+			<f>Mamushi_Idle_02</f>
+			<f>Mamushi_Idle_03</f>
+			<f>Mamushi_Idle_03</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Mamushi_Walk_01</f>
+			<e type="setDelay">5</e>
+			<f>Mamushi_Walk_02</f>
+			<e type="setSound">Audio/Mamushi/fx_walk.ogg</e>
+			<e type="setDelay">5</e>
+			<f>Mamushi_Walk_03</f>
+			<e type="setDelay">5</e>
+			<f>Mamushi_Walk_04</f>
+			<e type="setDelay">5</e>
+			<f>Mamushi_Walk_05</f>
+			<e type="setSound">Audio/Mamushi/fx_walk.ogg</e>
+			<e type="setDelay">5</e>
+			<f>Mamushi_Walk_06</f>
+			<e type="setDelay">5</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Mamushi_Hurt_01</f>
+			<f>Mamushi_Hurt_01</f>
+			<e type="setSound">Audio/Mamushi/dead1.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Mamushi_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Mamushi_Knock_01</f>
+			<e type="setDelay">10</e>
+			<f>Mamushi_Knock_02</f>
+			<e type="setDelay">60</e>
+			<f>Mamushi_Knock_03</f>
+			<e type="setDelay">20</e>
+			<f>Mamushi_Knock_04</f>
+			<e type="setDelay">20</e>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Mamushi_AirHurt_01</f>
+			<e type="setDelay">10</e>
+			<f>Mamushi_AirHurt_01</f>
+			<e type="setDelay">10</e>
+			<f>Mamushi_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Mamushi_Knock_01</f>
+			<f>Mamushi_Knock_02</f>
+			<e type="setSound">Audio/Mamushi/die.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">140</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Mamushi_NAttack_01</f>
+			<f>Mamushi_NAttack_02</f>
+			<f>Mamushi_NAttack_03</f>
+			<e type="setSound">Audio/Mamushi/bladedamagemd00.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Mamushi_NAttack_04</f>
+			<f>Mamushi_NAttack_05</f>
+			<f>Mamushi_NAttack_06</f>
+			<f>Mamushi_NAttack_07</f>
+			<e type="setDelay">10</e>
+			<e type="setMove">16</e>
+			<e type="setSound">Audio/Mamushi/hit.ogg</e>
+			<f>Mamushi_NAttack_08</f>
+			<e type="setSound">Audio/Mamushi/bladedamagemd02.ogg</e>
+			<e type="setDelay">10</e>
+			<f>Mamushi_NAttack_09</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Mamushi_NAttack_10</f>
+			<f>Mamushi_NAttack_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Mamushi_NAttack_12</f>
+			<f>Mamushi_NAttack_13</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">406</p>
+			<p type="attackRangeX">24</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
+			<p type="combatPoint">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Mamushi/01.ogg</e>
+			<f>Mamushi_Skill01_01</f>
+			<e type="setSound">Audio/Mamushi/cyborgtranshand2.ogg</e>
+			<e type="setDelay">20</e>
+			<f>Mamushi_Skill01_01</f>
+			<e type="setBullet">MamushiBlt01</e>
+			<e type="setDelay">20</e>
+			<e type="setBullet">MamushiBlt02</e>
+			<f>Mamushi_Skill01_02</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Mamushi_Skill01_03</f>
+			<f>Mamushi_Skill01_04</f>
+			<f>Mamushi_Skill01_01</f>
+			<e type="setSound">Audio/Mamushi/bug4.ogg</e>
+			<e type="setBullet">MamushiBlt01</e>
+			<e type="setDelay">20</e>
+			<e type="setBullet">MamushiBlt02</e>
+			<f>Mamushi_Skill01_02</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Mamushi_Skill01_03</f>
+			<f>Mamushi_Skill01_04</f>
+			<f>Mamushi_Skill01_01</f>
+			<e type="setBullet">MamushiBlt01</e>
+			<e type="setDelay">20</e>
+			<e type="setBullet">MamushiBlt02</e>
+			<f>Mamushi_Skill01_02</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Mamushi_Skill01_03</f>
+			<f>Mamushi_Skill01_04</f>
+			<f>Mamushi_Skill01_01</f>
+			<e type="setBullet">MamushiBlt01</e>
+			<e type="setDelay">20</e>
+			<e type="setBullet">MamushiBlt02</e>
+			<f>Mamushi_Skill01_02</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Mamushi_Skill01_03</f>
+			<f>Mamushi_Skill01_04</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">281</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+			<p type="combatPoint">1680</p>
+		</data>
+		<frame>
+			<f>Mamushi_Skill02_01</f>
+			<f>Mamushi_Skill02_02</f>
+			<e type="setSound">Audio/Mamushi/cyborgtranshand.ogg</e>
+			<f>Mamushi_Skill02_03</f>
+			<f>Mamushi_Skill02_04</f>
+			<f>Mamushi_Skill02_05</f>
+			<e type="setChargeB">60</e>
+			<f>Mamushi_Skill02_06</f>
+			<e type="setSound">Audio/Mamushi/eye.ogg</e>
+			<e type="setCharge">280</e>
+			<f>Mamushi_Skill02_07</f>
+			<e type="setSound">Audio/Mamushi/bug6.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Mamushi/bor0.ogg</e>
+			<f>Mamushi_Skill02_08</f>
+			<f>Mamushi_Skill02_09</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Mamushi_Skill02_10</f>
+			<e type="setChargeB">120</e>
+			<f>Mamushi_Skill02_07</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Mamushi/bor0.ogg</e>
+			<f>Mamushi_Skill02_08</f>
+			<f>Mamushi_Skill02_09</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Mamushi_Skill02_10</f>
+			<e type="setChargeB">120</e>
+			<f>Mamushi_Skill02_07</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Mamushi/bor0.ogg</e>
+			<f>Mamushi_Skill02_08</f>
+			<f>Mamushi_Skill02_09</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Mamushi_Skill02_10</f>
+			<e type="setChargeB">120</e>
+			<f>Mamushi_Skill02_07</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Mamushi/bor0.ogg</e>
+			<f>Mamushi_Skill02_08</f>
+			<f>Mamushi_Skill02_09</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Mamushi_Skill02_10</f>
+			<f>Mamushi_Skill02_11</f>
+			<f>Mamushi_Skill02_12</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">hsBuff</p>
+			<p type="attackValue">1600</p>
+			<p type="attackRangeX">30</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">25</p>
+			<p type="combatPoint">0</p>
+		</data>
+		<frame>
+			<f>Mamushi_Skill03_01</f>
+			<e type="setMon">MamushiAkar</e>
+			<e type="setDelay">30</e>
+			<f>Mamushi_Skill03_02</f>
+			<e type="setSound">Audio/Effect/break_sound2.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setSound">Audio/Mamushi/bug5.ogg</e>
+			<f>Mamushi_Skill03_03</f>
+			<f>Mamushi_Skill03_04</f>
+			<f>Mamushi_Skill03_05</f>
+			<f>Mamushi_Skill03_06</f>
+			<f>Mamushi_Skill03_07</f>
+			<e type="setDelay">50</e>
+			<e type="setDelay">20</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">412</p>
+			<p type="attackRangeX">26</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">3786</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Mamushi_Skill04_01</f>
+			<e type="setSound">Audio/Mamushi/cyborgtranshand2.ogg</e>
+			<e type="setDelay">10</e>
+			<f>Mamushi_Skill04_02</f>
+			<e type="setDelay">10</e>
+			<e type="setChargeB">60</e>
+			<f>Mamushi_Skill04_03</f>
+			<e type="setSound">Audio/Mamushi/dash.ogg</e>
+			<e type="setCharge">280</e>
+			<f>Mamushi_Skill04_04</f>
+			<e type="setSound">Audio/Mamushi/hit0.ogg</e>
+			<e type="setSound">Audio/Effect/dash.ogg</e>
+			<f>Mamushi_Skill04_05</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Mamushi/rock_hit.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_06</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_07</f>
+			<e type="setDelay">2</e>
+			
+-addl			
+		  <e type="setChargeB">80</e>
+			<e type="setSound">Audio/Effect/dash.ogg</e>
+			<f>Mamushi_Skill04_05</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Mamushi/rock_hit.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_06</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_07</f>
+			<e type="setDelay">2</e>
+			<e type="setChargeB">80</e>
+			<e type="setSound">Audio/Effect/dash.ogg</e>
+			<f>Mamushi_Skill04_05</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Mamushi/rock_hit.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_06</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_07</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_08</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_09</f>
+			<e type="setDelay">2</e>
+			<e type="setCharge">90</e>
+			<e type="setSound">Audio/Mamushi/efxjump2.ogg</e>
+			<f>Mamushi_Skill04_10</f>
+			<e type="setMove">9</e>
+			<f>Mamushi_Skill04_11</f>
+			<e type="setMove">9</e>
+			<f>Mamushi_Skill04_12</f>
+			<e type="setMove">9</e>
+			<f>Mamushi_Skill04_11</f>
+			<e type="setMove">9</e>
+			<f>Mamushi_Skill04_12</f>
+			<e type="setMove">9</e>
+			<e type="setSound">Audio/Effect/dash.ogg</e>
+			<f>Mamushi_Skill04_13</f>
+			<e type="setSound">Audio/Mamushi/005.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Mamushi/duar.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_14</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_15</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_16</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_17</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_18</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_19</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_20</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_21</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_22</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill04_23</f>
+			<e type="setDelay">2</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">416</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">7200</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Mamushi_Skill05_Teleport_01</f>
+			<e type="setCommand">setInvincible</e>
+			<f>Mamushi_Skill05_Teleport_02</f>
+			<e type="setMon">MamushiCakarX</e>
+			<e type="setDelay">50</e>
+			
+	--800		
+			
+			
+	<f>Mamushi_Skill05_Teleport_06</f>
+			<f>Mamushi_Skill05_Teleport_03</f>
+			<f>Mamushi_Skill05_Teleport_04</f>
+			<f>Mamushi_Skill05_Teleport_05</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Mamushi_Skill05_Teleport_05</f>
+			<e type="setSound">Audio/Mamushi/codeclawefx.ogg</e>
+			<f>Mamushi_Skill05_Teleport_04</f>
+			<f>Mamushi_Skill05_Teleport_03</f>
+			<f>Mamushi_Skill05_Teleport_06</f>
+			<e type="setSound">Audio/Mamushi/bug0.ogg</e>
+			<f>Mamushi_Skill05_Jump_01</f>
+			<e type="setSound">Audio/Mamushi/efxjump2.ogg</e>
+			<f>Mamushi_Skill05_Jump_02</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setMove">-9</e>
+			<f>Mamushi_Skill05_Jump_03</f>
+			<e type="setMove">-9</e>
+			<f>Mamushi_Skill05_Jump_04</f>
+			<e type="setMove">-9</e>
+			<f>Mamushi_Skill05_Jump_03</f>
+			<e type="setMove">-9</e>
+			<f>Mamushi_Skill05_Jump_04</f>
+			<e type="setMove">-9</e>
+			<f>Mamushi_Skill05_01</f>
+			<e type="setSound">Audio/Effect/charge2.ogg</e>
+			<f>Mamushi_Skill05_02</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Mamushi_Skill05_03</f>
+			<f>Mamushi_Skill05_04</f>
+			<f>Mamushi_Skill05_05</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Mamushi_Skill05_06</f>
+			<f>Mamushi_Skill05_07</f>
+			<f>Mamushi_Skill05_08</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Mamushi_Skill05_09</f>
+			<e type="setOugis">10</e>
+			<f>Mamushi_Skill05_09</f>
+			<f>Mamushi_Skill05_10</f>
+			<e type="setSound">Audio/Mamushi/bijudama.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Mamushi_Skill05_11</f>
+			<f>Mamushi_Skill05_12</f>
+			<e type="setSound">Audio/Mamushi/boom2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_15</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_16</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_17</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_18</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_19</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_20</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_21</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_22</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_23</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_24</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_25</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_26</f>
+			<e type="setDelay">2</e>
+			<f>Mamushi_Skill05_27</f>
+			<e type="setDelay">2</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

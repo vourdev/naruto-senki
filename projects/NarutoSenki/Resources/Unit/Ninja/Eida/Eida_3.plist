@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>frames</key>
+	<dict>
+		<key>Eida_Omnipotence_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{795,1},{792,440}}</string>
+			<key>offset</key>
+			<string>{0,-109}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,169},{792,440}}</string>
+			<key>sourceSize</key>
+			<string>{790,560}</string>
+		</dict>
+		<key>Eida_Omnipotence_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1},{792,494}}</string>
+			<key>offset</key>
+			<string>{0,-109}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,142},{792,494}}</string>
+			<key>sourceSize</key>
+			<string>{790,560}</string>
+		</dict>
+	</dict>
+	<key>metadata</key>
+	<dict>
+		<key>format</key>
+		<integer>2</integer>
+		<key>realTextureFileName</key>
+		<string>Eida_3.png</string>
+		<key>size</key>
+		<string>{1589,497}</string>
+		<key>textureFileName</key>
+		<string>Eida_3.png</string>
+	</dict>
+</dict>
+</plist>

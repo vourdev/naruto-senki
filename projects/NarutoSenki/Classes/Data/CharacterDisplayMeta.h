@@ -202,6 +202,10 @@ public:
 			{"TobiExtermination", "TOBI EXTERMINATION"},
 			{"Hizashi", "HYUGA HIZASHI"},
 			{"Delta", "DELTA"},
+			// V12 batch
+			{"Eida", "EIDA"},
+			{"Mamushi", "MAMUSHI"},
+			{"Namida", "SUZUMENO NAMIDA"},
 			// Special entities & NPCs
 			{"Dummy", "DUMMY"},
 			{"Tower", "TOWER"},

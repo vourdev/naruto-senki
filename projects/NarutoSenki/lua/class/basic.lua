@@ -35,12 +35,12 @@ ns.CharactersLayout = {
     -- Page 5: Underrated
     'RikudoSennin', 'Menma',        'UzumakiAshina', 'UzumakiMito', 'Kushina',      'Dankato',      'Hanzo',        'Pakura',
     'Gengetsu',     'KinkakuGinkaku', 'Mangetsu',   'Kushimaru',    'Muu',          'Fugaku',       'Toneri',       'Shibai',
-    'ObitoWar',     'PainRoninSamurai', 'TobiExtermination', _None,       _None,          _None,          _None,          _None,
+    'ObitoWar',     'PainRoninSamurai', 'TobiExtermination', 'Namida', _None,       _None,          _None,          _None,
 
     -- Page 6: Extra (new era, Otsutsuki, Kara)
     'Borushiki',    'Sarada',       'Mitsuki',      'Kawaki',       'KonohamaruAdult', 'NarutoHokage', 'ShindenSasuke', 'Matsuri',
-    'Kaguya',       'Hagoromo',     'Ashura',       'Isshiki',      'Hamura',       'Momoshiki',    'Urashiki',     _None,
-    'KashinKoji',   'Code',         'Deepa',        'Jura',         'OugaYatsume',  'Delta',        'HimawariTBV',  _None,
+    'Kaguya',       'Hagoromo',     'Ashura',       'Isshiki',      'Hamura',       'Momoshiki',    'Urashiki',     'Mamushi',
+    'KashinKoji',   'Code',         'Deepa',        'Jura',         'OugaYatsume',  'Delta',        'HimawariTBV',  'Eida',
 }
 
 -- Centralized section & label metadata per page for SelectLayer UI
@@ -105,7 +105,8 @@ ns.RosterPages = {
         isExtra = true,
         sections = {
             { row = 0, col = 0, cols = 8, label = 'NEW ERA' },
-            { row = 1, col = 0, cols = 8, label = 'OTSUTSUKI' },
+            { row = 1, col = 0, cols = 7, label = 'OTSUTSUKI' },
+            { row = 1, col = 7, cols = 1, label = 'SHINJU' },
             { row = 2, col = 0, cols = 6, label = 'KARA & SHINJU' },
             { row = 2, col = 6, cols = 2, label = 'TWO BLUE VORTEX' },
         },

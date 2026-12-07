@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NamidaSRK</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">49</p>
+			<p type="attackRangeY">47</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Namida_NamidaSRK_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+      </frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">66</p>
+			<p type="attackRangeX">5</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setChargeB">50</e>
+			<e type="setSound">Audio/Namida/shurikenwalk.ogg</e>
+			<f>Namida_NamidaSRK_01</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">50</e>
+			<f>Namida_NamidaSRK_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">50</e>
+			<f>Namida_NamidaSRK_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">50</e>
+			<f>Namida_NamidaSRK_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">50</e>
+			<f>Namida_NamidaSRK_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">50</e>
+			<f>Namida_NamidaSRK_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">50</e>
+			<f>Namida_NamidaSRK_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">50</e>
+			<e type="setChargeB">50</e>
+			<f>Namida_NamidaSRK_01</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">50</e>
+			<f>Namida_NamidaSRK_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">50</e>
+			<f>Namida_NamidaSRK_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">50</e>
+			<f>Namida_NamidaSRK_04</f>
+			<e type="setChargeB">50</e>
+			<f>Namida_NamidaSRK_05</f>
+			<e type="setChargeB">50</e>
+			<f>Namida_NamidaSRK_06</f>
+			<e type="setChargeB">50</e>
+			<f>Namida_NamidaSRK_07</f>
+			<e type="setChargeB">50</e>
+		</frame>
+	</action>
+</unit>

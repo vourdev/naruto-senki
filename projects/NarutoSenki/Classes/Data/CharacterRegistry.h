@@ -289,7 +289,11 @@ public:
 			{"Hizashi", true},
 			{"SaradaAdult", false},
 			{"MitsukiTBV", false},
-			{"Delta", true}};
+			{"Delta", true},
+			// V12 batch
+			{"Eida", true},
+			{"Mamushi", true},
+			{"Namida", true}};
 		return kCustomHeroes;
 	}
 };

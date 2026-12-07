@@ -1,8 +1,9 @@
 #pragma once
 #include "Hero.hpp"
 
-class Parents : public Hero
+class GuardianPuppet : public Hero
 {
+public:
 	void perform() override
 	{
 		if (notFindHero(kAttackRange - 32, true))
@@ -103,10 +104,13 @@ class Parents : public Hero
 			idle();
 	}
 
+protected:
+	virtual int riderAttackValue() const { return 2460; }
+
 	void changeAction() override
 	{
 		setTempAttackValue1(getNAttackValue());
-		setNAttackValue(2460);
+		setNAttackValue(riderAttackValue());
 
 		_isOnlySkillLocked = true;
 
@@ -158,4 +162,8 @@ class Parents : public Hero
 
 		Hero::dealloc();
 	}
+};
+
+class Parents : public GuardianPuppet
+{
 };

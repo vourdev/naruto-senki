@@ -4,824 +4,629 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>Raikage3_Float_01</key>
+		<key>Raikage3_AirHurt_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1962,503},{85,74}}</string>
+			<string>{{1961,1399},{85,74}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{0.5,-16.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{85,74}}</string>
+			<string>{{18,28},{85,74}}</string>
 			<key>sourceSize</key>
-			<string>{83,72}</string>
+			<string>{120,97}</string>
 		</dict>
-		<key>Raikage3_Float_02</key>
+		<key>Raikage3_Hurt_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1846,827},{74,85}}</string>
+			<string>{{1996,354},{50,77}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{0,-13}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{74,85}}</string>
+			<string>{{35,23},{50,77}}</string>
 			<key>sourceSize</key>
-			<string>{72,83}</string>
-		</dict>
-		<key>Raikage3_Float_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1846,1011},{74,85}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{74,85}}</string>
-			<key>sourceSize</key>
-			<string>{72,83}</string>
-		</dict>
-		<key>Raikage3_Idle_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1987,1732},{60,81}}</string>
-			<key>offset</key>
-			<string>{6,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{5,-1},{60,81}}</string>
-			<key>sourceSize</key>
-			<string>{58,79}</string>
-		</dict>
-		<key>Raikage3_Idle_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1987,1815},{60,81}}</string>
-			<key>offset</key>
-			<string>{6,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{5,-1},{60,81}}</string>
-			<key>sourceSize</key>
-			<string>{58,79}</string>
+			<string>{120,97}</string>
 		</dict>
 		<key>Raikage3_KnockDown_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1247,1989},{92,52}}</string>
+			<string>{{1235,640},{103,35}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{0.5,-45}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{92,52}}</string>
+			<string>{{9,76},{103,35}}</string>
 			<key>sourceSize</key>
-			<string>{90,50}</string>
-		</dict>
-		<key>Raikage3_KnockDown_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1846,1100},{103,35}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{103,35}}</string>
-			<key>sourceSize</key>
-			<string>{101,33}</string>
+			<string>{120,97}</string>
 		</dict>
 		<key>Raikage3_KnockDown_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1341,1989},{80,54}}</string>
+			<string>{{1996,433},{42,63}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{3,-23}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{80,54}}</string>
+			<string>{{42,40},{42,63}}</string>
 			<key>sourceSize</key>
-			<string>{78,52}</string>
+			<string>{120,97}</string>
 		</dict>
-		<key>Raikage3_KnockDown_04</key>
+		<key>Raikage3_Nattack_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1278,1149},{42,63}}</string>
+			<string>{{1951,1685},{88,89}}</string>
 			<key>offset</key>
-			<string>{6,0}</string>
+			<string>{10,-210.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{5,-1},{42,63}}</string>
+			<string>{{216,416},{88,89}}</string>
 			<key>sourceSize</key>
-			<string>{40,61}</string>
+			<string>{500,500}</string>
 		</dict>
-		<key>Raikage3_KnockDown_05</key>
+		<key>Raikage3_Nattack_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{375,1979},{64,60}}</string>
+			<string>{{1961,1306},{70,91}}</string>
 			<key>offset</key>
-			<string>{5.5,0}</string>
+			<string>{-2,-211.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{4,-1},{64,60}}</string>
+			<string>{{213,416},{70,91}}</string>
 			<key>sourceSize</key>
-			<string>{62,58}</string>
+			<string>{500,500}</string>
 		</dict>
-		<key>Raikage3_Lpt01</key>
+		<key>Raikage3_Nattack_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1935,918},{89,85}}</string>
+			<string>{{1961,286},{70,66}}</string>
 			<key>offset</key>
-			<string>{80,15}</string>
+			<string>{-3,-226}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{79,-16},{89,85}}</string>
+			<string>{{212,443},{70,66}}</string>
 			<key>sourceSize</key>
-			<string>{87,83}</string>
+			<string>{500,500}</string>
 		</dict>
-		<key>Raikage3_Lpt02</key>
+		<key>Raikage3_Nattack_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1151,1754},{143,139}}</string>
+			<string>{{1961,1475},{58,106}}</string>
 			<key>offset</key>
-			<string>{110,-7}</string>
+			<string>{3,-128}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{109,6},{143,139}}</string>
+			<string>{{224,325},{58,106}}</string>
 			<key>sourceSize</key>
-			<string>{141,137}</string>
+			<string>{500,500}</string>
 		</dict>
-		<key>Raikage3_Lpt03</key>
+		<key>Raikage3_Skill01_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1859,1},{183,189}}</string>
+			<string>{{822,1898},{405,134}}</string>
 			<key>offset</key>
-			<string>{130,-30}</string>
+			<string>{129.5,-197}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{129,29},{183,189}}</string>
+			<string>{{177,330},{405,134}}</string>
 			<key>sourceSize</key>
-			<string>{181,187}</string>
+			<string>{500,400}</string>
 		</dict>
-		<key>Raikage3_Lpt09</key>
+		<key>Raikage3_Skill01_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{1229,1898},{405,124}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{129.5,-202}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
+			<string>{{177,340},{405,124}}</string>
 			<key>sourceSize</key>
-			<string>{1,1}</string>
-		</dict>
-		<key>Raikage3_Lstrkcs01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{751,947},{104,92}}</string>
-			<key>offset</key>
-			<string>{0,7}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-8},{104,92}}</string>
-			<key>sourceSize</key>
-			<string>{102,90}</string>
-		</dict>
-		<key>Raikage3_Lstrkcs02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{751,1041},{103,90}}</string>
-			<key>offset</key>
-			<string>{0,8}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-9},{103,90}}</string>
-			<key>sourceSize</key>
-			<string>{101,88}</string>
-		</dict>
-		<key>Raikage3_Lstrkcs03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1859,284},{93,97}}</string>
-			<key>offset</key>
-			<string>{0,4}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-5},{93,97}}</string>
-			<key>sourceSize</key>
-			<string>{91,95}</string>
-		</dict>
-		<key>Raikage3_Lstrkcs04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1859,383},{93,96}}</string>
-			<key>offset</key>
-			<string>{0,5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-6},{93,96}}</string>
-			<key>sourceSize</key>
-			<string>{91,94}</string>
-		</dict>
-		<key>Raikage3_Lstrkcs05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1925,717},{87,93}}</string>
-			<key>offset</key>
-			<string>{0,6}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-7},{87,93}}</string>
-			<key>sourceSize</key>
-			<string>{85,91}</string>
-		</dict>
-		<key>Raikage3_Lstrkcs06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1182,1149},{94,105}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{94,105}}</string>
-			<key>sourceSize</key>
-			<string>{92,103}</string>
-		</dict>
-		<key>Raikage3_Lstrkcs07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1859,192},{102,90}}</string>
-			<key>offset</key>
-			<string>{0,8}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-9},{102,90}}</string>
-			<key>sourceSize</key>
-			<string>{100,88}</string>
-		</dict>
-		<key>Raikage3_Lstrkcs08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1859,481},{101,88}}</string>
-			<key>offset</key>
-			<string>{0,9}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-10},{101,88}}</string>
-			<key>sourceSize</key>
-			<string>{99,86}</string>
-		</dict>
-		<key>Raikage3_Lstrkcs09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1846,918},{87,91}}</string>
-			<key>offset</key>
-			<string>{0,7}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-8},{87,91}}</string>
-			<key>sourceSize</key>
-			<string>{85,89}</string>
-		</dict>
-		<key>Raikage3_Lstrkcs10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{0,0}}</string>
-			<key>sourceSize</key>
-			<string>{1,1}</string>
-		</dict>
-		<key>Raikage3_NAttack_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1247,1895},{67,83}}</string>
-			<key>offset</key>
-			<string>{11.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{10,-1},{67,83}}</string>
-			<key>sourceSize</key>
-			<string>{65,81}</string>
-		</dict>
-		<key>Raikage3_NAttack_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1987,1898},{54,89}}</string>
-			<key>offset</key>
-			<string>{5.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{4,-1},{54,89}}</string>
-			<key>sourceSize</key>
-			<string>{52,87}</string>
-		</dict>
-		<key>Raikage3_NAttack_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1963,192},{80,80}}</string>
-			<key>offset</key>
-			<string>{14,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{13,-1},{80,80}}</string>
-			<key>sourceSize</key>
-			<string>{78,78}</string>
-		</dict>
-		<key>Raikage3_Skill01_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1860},{304,187}}</string>
-			<key>offset</key>
-			<string>{-14.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-16,-1},{304,187}}</string>
-			<key>sourceSize</key>
-			<string>{302,185}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill01_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{307,1860},{309,117}}</string>
+			<string>{{1636,1898},{399,118}}</string>
 			<key>offset</key>
-			<string>{15,0}</string>
+			<string>{131.5,-199}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{14,-1},{309,117}}</string>
+			<string>{{182,340},{399,118}}</string>
 			<key>sourceSize</key>
-			<string>{307,115}</string>
+			<string>{500,400}</string>
+		</dict>
+		<key>Raikage3_Skill02_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1951,1601},{96,82}}</string>
+			<key>offset</key>
+			<string>{-15,-168}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{187,327},{96,82}}</string>
+			<key>sourceSize</key>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill02_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{441,1979},{64,60}}</string>
+			<string>{{1,1898},{419,148}}</string>
 			<key>offset</key>
-			<string>{5.5,0}</string>
+			<string>{-102.5,-147}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{4,-1},{64,60}}</string>
+			<string>{{-62,273},{419,148}}</string>
 			<key>sourceSize</key>
-			<string>{62,58}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill02_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{307,1979},{66,66}}</string>
+			<string>{{422,1898},{398,147}}</string>
 			<key>offset</key>
-			<string>{7,0}</string>
+			<string>{-114,-147.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{6,-1},{66,66}}</string>
+			<string>{{-63,274},{398,147}}</string>
 			<key>sourceSize</key>
-			<string>{64,64}</string>
+			<string>{500,400}</string>
 		</dict>
-		<key>Raikage3_Skill02_05</key>
+		<key>Raikage3_Skill04_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1846,579},{192,136}}</string>
+			<string>{{1951,1776},{65,111}}</string>
 			<key>offset</key>
-			<string>{-28.5,5}</string>
+			<string>{-93.5,-24.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-30,-6},{192,136}}</string>
+			<string>{{124,169},{65,111}}</string>
 			<key>sourceSize</key>
-			<string>{190,134}</string>
-		</dict>
-		<key>Raikage3_Skill02_11</key>
-		<dict>
-			<key>frame</key>
-			<string>{{618,1860},{45,108}}</string>
-			<key>offset</key>
-			<string>{-2,15}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-3,-16},{45,108}}</string>
-			<key>sourceSize</key>
-			<string>{43,106}</string>
-		</dict>
-		<key>Raikage3_Skill02_12</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1935,1005},{77,93}}</string>
-			<key>offset</key>
-			<string>{5.5,10}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{4,-11},{77,93}}</string>
-			<key>sourceSize</key>
-			<string>{75,91}</string>
-		</dict>
-		<key>Raikage3_Skill03_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1322,1594},{663,383}}</string>
-			<key>offset</key>
-			<string>{26,-70}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{25,69},{663,383}}</string>
-			<key>sourceSize</key>
-			<string>{661,381}</string>
-		</dict>
-		<key>Raikage3_Skill03_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{507,1979},{64,60}}</string>
-			<key>offset</key>
-			<string>{5.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{4,-1},{64,60}}</string>
-			<key>sourceSize</key>
-			<string>{62,58}</string>
-		</dict>
-		<key>Raikage3_Skill04_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{573,1979},{64,60}}</string>
-			<key>offset</key>
-			<string>{5.5,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{4,-1},{64,60}}</string>
-			<key>sourceSize</key>
-			<string>{62,58}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1925,812},{77,104}}</string>
+			<string>{{1,707},{390,299}}</string>
 			<key>offset</key>
-			<string>{10.5,75}</string>
+			<string>{-14,-123.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{10,-76},{77,104}}</string>
+			<string>{{41,174},{390,299}}</string>
 			<key>sourceSize</key>
-			<string>{75,102}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1846,717},{77,108}}</string>
+			<string>{{785,1287},{390,294}}</string>
 			<key>offset</key>
-			<string>{10.5,100}</string>
+			<string>{-14,-123}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{10,-101},{77,108}}</string>
+			<string>{{41,176},{390,294}}</string>
 			<key>sourceSize</key>
-			<string>{75,106}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1962,389},{77,112}}</string>
+			<string>{{1569,1306},{390,293}}</string>
 			<key>offset</key>
-			<string>{10.5,125}</string>
+			<string>{-14,-123.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{10,-126},{77,112}}</string>
+			<string>{{41,177},{390,293}}</string>
 			<key>sourceSize</key>
-			<string>{75,110}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1987,1100},{58,114}}</string>
+			<string>{{1,1603},{390,293}}</string>
 			<key>offset</key>
-			<string>{-3,125}</string>
+			<string>{-14,-123.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-4,-126},{58,114}}</string>
+			<string>{{41,177},{390,293}}</string>
 			<key>sourceSize</key>
-			<string>{56,112}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1987,1216},{58,110}}</string>
+			<string>{{393,1601},{390,293}}</string>
 			<key>offset</key>
-			<string>{-3,100}</string>
+			<string>{-14,-123.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-4,-101},{58,110}}</string>
+			<string>{{41,177},{390,293}}</string>
 			<key>sourceSize</key>
-			<string>{56,108}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1987,1328},{58,106}}</string>
+			<string>{{785,1601},{390,293}}</string>
 			<key>offset</key>
-			<string>{-3,75}</string>
+			<string>{-14,-123.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-4,-76},{58,106}}</string>
+			<string>{{41,177},{390,293}}</string>
 			<key>sourceSize</key>
-			<string>{56,104}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1987,1436},{59,100}}</string>
+			<string>{{393,1293},{390,294}}</string>
 			<key>offset</key>
-			<string>{-3,50}</string>
+			<string>{-14,-123}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-4,-51},{59,100}}</string>
+			<string>{{41,176},{390,294}}</string>
 			<key>sourceSize</key>
-			<string>{57,98}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1987,1538},{58,95}}</string>
+			<string>{{1,1307},{390,294}}</string>
 			<key>offset</key>
-			<string>{-3,25}</string>
+			<string>{-14,-123}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-4,-26},{58,95}}</string>
+			<string>{{41,176},{390,294}}</string>
 			<key>sourceSize</key>
-			<string>{56,93}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{667,1256},{653,496}}</string>
+			<string>{{1177,1287},{390,294}}</string>
 			<key>offset</key>
-			<string>{4.5,-95}</string>
+			<string>{-14,-123}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{4,94},{653,496}}</string>
+			<string>{{41,176},{390,294}}</string>
 			<key>sourceSize</key>
-			<string>{651,494}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1256},{664,602}}</string>
+			<string>{{808,990},{406,295}}</string>
 			<key>offset</key>
-			<string>{-1,-95}</string>
+			<string>{-22,-122.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-2,94},{664,602}}</string>
+			<string>{{25,175},{406,295}}</string>
 			<key>sourceSize</key>
-			<string>{662,600}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,638},{748,616}}</string>
+			<string>{{393,367},{419,317}}</string>
 			<key>offset</key>
-			<string>{27,-95}</string>
+			<string>{-28.5,-111.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{26,94},{748,616}}</string>
+			<string>{{12,153},{419,317}}</string>
 			<key>sourceSize</key>
-			<string>{746,614}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_15</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1},{882,635}}</string>
+			<string>{{1,369},{390,336}}</string>
 			<key>offset</key>
-			<string>{10,-95}</string>
+			<string>{-14,-102}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{9,94},{882,635}}</string>
+			<string>{{41,134},{390,336}}</string>
 			<key>sourceSize</key>
-			<string>{880,633}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{885,579},{959,568}}</string>
+			<string>{{1216,991},{400,294}}</string>
 			<key>offset</key>
-			<string>{0.5,-94}</string>
+			<string>{-19,-123}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,93},{959,568}}</string>
+			<string>{{31,176},{400,294}}</string>
 			<key>sourceSize</key>
-			<string>{957,566}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{885,1},{972,576}}</string>
+			<string>{{1,1},{390,366}}</string>
 			<key>offset</key>
-			<string>{-6,-94}</string>
+			<string>{-14,-87}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-7,93},{972,576}}</string>
+			<string>{{41,104},{390,366}}</string>
 			<key>sourceSize</key>
-			<string>{970,574}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_18</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1322,1149},{659,443}}</string>
+			<string>{{393,1},{390,364}}</string>
 			<key>offset</key>
-			<string>{-1.5,-92}</string>
+			<string>{-14,-88}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-2,91},{659,443}}</string>
+			<string>{{41,106},{390,364}}</string>
 			<key>sourceSize</key>
-			<string>{657,441}</string>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill04_19</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1987,1635},{58,95}}</string>
+			<string>{{1569,1},{390,357}}</string>
 			<key>offset</key>
-			<string>{-3,0}</string>
+			<string>{-14,-91.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-4,-1},{58,95}}</string>
+			<string>{{41,113},{390,357}}</string>
 			<key>sourceSize</key>
-			<string>{56,93}</string>
+			<string>{500,400}</string>
 		</dict>
-		<key>Raikage3_Skill05_01</key>
+		<key>Raikage3_Skill04_20</key>
 		<dict>
 			<key>frame</key>
-			<string>{{751,1149},{104,102}}</string>
+			<string>{{785,1},{390,364}}</string>
 			<key>offset</key>
-			<string>{2.5,0}</string>
+			<string>{-14,-88}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,-1},{104,102}}</string>
+			<string>{{41,106},{390,364}}</string>
 			<key>sourceSize</key>
-			<string>{102,100}</string>
+			<string>{500,400}</string>
 		</dict>
-		<key>Raikage3_Skill05_02</key>
+		<key>Raikage3_Skill04_21</key>
 		<dict>
 			<key>frame</key>
-			<string>{{967,1149},{103,100}}</string>
+			<string>{{1656,683},{390,322}}</string>
 			<key>offset</key>
-			<string>{3,0}</string>
+			<string>{-14,-109}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,-1},{103,100}}</string>
+			<string>{{41,148},{390,322}}</string>
 			<key>sourceSize</key>
-			<string>{101,98}</string>
+			<string>{500,400}</string>
 		</dict>
-		<key>Raikage3_Skill05_03</key>
+		<key>Raikage3_Skill04_22</key>
 		<dict>
 			<key>frame</key>
-			<string>{{751,638},{93,107}}</string>
+			<string>{{1177,1},{390,364}}</string>
 			<key>offset</key>
-			<string>{8,0}</string>
+			<string>{-14,-88}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,-1},{93,107}}</string>
+			<string>{{41,106},{390,364}}</string>
 			<key>sourceSize</key>
-			<string>{91,105}</string>
+			<string>{500,400}</string>
 		</dict>
-		<key>Raikage3_Skill05_04</key>
+		<key>Raikage3_Skill04_23</key>
 		<dict>
 			<key>frame</key>
-			<string>{{751,747},{93,106}}</string>
+			<string>{{393,992},{390,299}}</string>
 			<key>offset</key>
-			<string>{8,0}</string>
+			<string>{-14,-126.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,-1},{93,106}}</string>
+			<string>{{41,177},{390,299}}</string>
 			<key>sourceSize</key>
-			<string>{91,104}</string>
+			<string>{500,400}</string>
 		</dict>
-		<key>Raikage3_Skill05_05</key>
+		<key>Raikage3_Skill04_24</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1954,284},{87,103}}</string>
+			<string>{{1,1008},{390,297}}</string>
 			<key>offset</key>
-			<string>{1,0}</string>
+			<string>{-14,-125.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,-1},{87,103}}</string>
+			<string>{{41,177},{390,297}}</string>
 			<key>sourceSize</key>
-			<string>{85,101}</string>
+			<string>{500,400}</string>
 		</dict>
-		<key>Raikage3_Skill05_06</key>
+		<key>Raikage3_Skill04_25</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1151,1895},{94,115}}</string>
+			<string>{{1618,1007},{390,297}}</string>
 			<key>offset</key>
-			<string>{2.5,0}</string>
+			<string>{-14,-125.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,-1},{94,115}}</string>
+			<string>{{41,177},{390,297}}</string>
 			<key>sourceSize</key>
-			<string>{92,113}</string>
+			<string>{500,400}</string>
+		</dict>
+		<key>Raikage3_Skill04_26</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1177,1583},{389,293}}</string>
+			<key>offset</key>
+			<string>{-13.5,-123.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{42,177},{389,293}}</string>
+			<key>sourceSize</key>
+			<string>{500,400}</string>
 		</dict>
 		<key>Raikage3_Skill05_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1072,1149},{108,92}}</string>
+			<string>{{1235,367},{318,271}}</string>
 			<key>offset</key>
-			<string>{20,0}</string>
+			<string>{5,-76.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{19,-1},{108,92}}</string>
+			<string>{{252,103},{318,271}}</string>
 			<key>sourceSize</key>
-			<string>{106,90}</string>
+			<string>{812,324}</string>
 		</dict>
-		<key>Raikage3_Skill05_08</key>
+		<key>Raikage3_Skill05_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{751,855},{108,90}}</string>
+			<string>{{1961,1},{66,121}}</string>
 			<key>offset</key>
-			<string>{20,0}</string>
+			<string>{9,-134.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{19,-1},{108,90}}</string>
+			<string>{{382,236},{66,121}}</string>
 			<key>sourceSize</key>
-			<string>{106,88}</string>
+			<string>{812,324}</string>
 		</dict>
-		<key>Raikage3_Skill05_09</key>
+		<key>Raikage3_Skill05_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{857,1149},{108,97}}</string>
+			<string>{{1569,360},{425,321}}</string>
 			<key>offset</key>
-			<string>{20,0}</string>
+			<string>{-149.5,-82.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{19,-1},{108,97}}</string>
+			<string>{{44,84},{425,321}}</string>
 			<key>sourceSize</key>
-			<string>{106,95}</string>
+			<string>{812,324}</string>
 		</dict>
-		<key>Raikage3_Skill05_10</key>
+		<key>Raikage3_Skill05_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{667,1754},{482,282}}</string>
+			<string>{{814,367},{419,317}}</string>
 			<key>offset</key>
-			<string>{-25,-60}</string>
+			<string>{-146.5,-81.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-26,59},{482,282}}</string>
+			<string>{{50,85},{419,317}}</string>
 			<key>sourceSize</key>
-			<string>{480,280}</string>
+			<string>{812,324}</string>
+		</dict>
+		<key>Raikage3_Skill05_18</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1235,683},{419,306}}</string>
+			<key>offset</key>
+			<string>{-146.5,-87}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{50,96},{419,306}}</string>
+			<key>sourceSize</key>
+			<string>{812,324}</string>
+		</dict>
+		<key>Raikage3_Skill05_19</key>
+		<dict>
+			<key>frame</key>
+			<string>{{393,686},{413,304}}</string>
+			<key>offset</key>
+			<string>{-143.5,-86}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{56,96},{413,304}}</string>
+			<key>sourceSize</key>
+			<string>{812,324}</string>
+		</dict>
+		<key>Raikage3_Skill05_20</key>
+		<dict>
+			<key>frame</key>
+			<string>{{808,686},{403,302}}</string>
+			<key>offset</key>
+			<string>{-138.5,-85}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{66,96},{403,302}}</string>
+			<key>sourceSize</key>
+			<string>{812,324}</string>
+		</dict>
+		<key>Raikage3_Skill05_22</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1568,1601},{381,295}}</string>
+			<key>offset</key>
+			<string>{-127.5,-71.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{88,86},{381,295}}</string>
+			<key>sourceSize</key>
+			<string>{812,324}</string>
+		</dict>
+		<key>Raikage3_Walk_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1961,124},{84,79}}</string>
+			<key>offset</key>
+			<string>{-6,-3}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{2,5},{84,79}}</string>
+			<key>sourceSize</key>
+			<string>{100,83}</string>
+		</dict>
+		<key>Raikage3_Walk_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1961,205},{84,79}}</string>
+			<key>offset</key>
+			<string>{-6,-3}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{2,5},{84,79}}</string>
+			<key>sourceSize</key>
+			<string>{100,83}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>

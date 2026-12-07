@@ -933,11 +933,11 @@ void CharacterBase::acceptAttack(Ref *object)
 											}
 										}
 										else if (attacker->_master->getName() == HeroEnum::Itachi ||
-												 attacker->_master->getName() == HeroEnum::Chiyo)
+												 HeroEnum::isGuardianMaster(attacker->_master->getName()))
 										{
 											bool underAttack = false;
 
-											if (attacker->_master->getName() == HeroEnum::Chiyo)
+											if (HeroEnum::isGuardianMaster(attacker->_master->getName()))
 											{
 												underAttack = hardHurt(2000, false, false, true, false);
 											}
@@ -1491,11 +1491,11 @@ void CharacterBase::setDamage(CharacterBase *attacker, const string &effectType,
 				if (hasArmor)
 					decreaseRating += 0.25f;
 
-				if (getName() == HeroEnum::Chiyo)
+				if (HeroEnum::isGuardianMaster(getName()))
 				{
 					for (auto mo : _monsterArray)
 					{
-						if (mo->getName() == KugutsuEnum::Parents && !mo->_skillChangeBuffValue && mo->_state != State::SATTACK)
+						if (KugutsuEnum::isGuardianCompanion(mo->getName()) && !mo->_skillChangeBuffValue && mo->_state != State::SATTACK)
 						{
 							Vec2 sp = mo->getPosition() - getPosition();
 							if (sp.x <= 48)
@@ -1814,7 +1814,7 @@ void CharacterBase::setItem(ABType type)
 		return;
 
 	if (getName() == HeroEnum::Kankuro ||
-		getName() == HeroEnum::Chiyo ||
+		HeroEnum::isGuardianMaster(getName()) ||
 		getName() == HeroEnum::Kiba ||
 		getName() == HeroEnum::OugaYatsume)
 	{
@@ -2733,7 +2733,7 @@ static void describeActiveBuff(const std::string &key,
 	{
 		if (heroName == HeroEnum::Lee || heroName == HeroEnum::RockLee)
 			assign("GATE+", "Eight Gates: Basic Attack & Move Speed boosted.", BuffCategory::SpeedUp);
-		else if (heroName == HeroEnum::Kankuro || heroName == HeroEnum::Chiyo)
+		else if (heroName == HeroEnum::Kankuro || HeroEnum::isGuardianMaster(heroName))
 			assign("STANCE", "Puppet Stance: Ranged basic attacks active.", BuffCategory::Special);
 		else if (heroName == HeroEnum::Tsunade)
 			assign("PWR+", "Chakra Strength: Basic Attacks heavily boosted.", BuffCategory::AttackUp);
@@ -2981,12 +2981,12 @@ void CharacterBase::setBuff(int buffValue)
 		{
 			if (isNotGuardian() &&
 				getName() != HeroEnum::Kankuro &&
-				getName() != HeroEnum::Chiyo &&
+				!HeroEnum::isGuardianMaster(getName()) &&
 				getName() != HeroEnum::Hiruzen &&
 				getName() != HeroEnum::Suigetsu &&
 				getName() != HeroEnum::Zetsu &&
 				getName() != HeroEnum::Jugo &&
-				getName() != KugutsuEnum::Parents &&
+				!KugutsuEnum::isGuardianCompanion(getName()) &&
 				getName() != HeroEnum::Lee &&
 				getName() != HeroEnum::RockLee)
 			{
@@ -3291,13 +3291,13 @@ void CharacterBase::healBuff(float dt)
 			}
 		}
 	}
-	else if (getName() == HeroEnum::Chiyo)
+	else if (HeroEnum::isGuardianMaster(getName()))
 	{
 		for (auto hero : getGameLayer()->_CharacterArray)
 		{
 			if (getGroup() == hero->getGroup() &&
 				hero->isPlayerOrCom() &&
-				hero->getName() != HeroEnum::Chiyo)
+				hero->getName() != getName())
 			{
 				Vec2 sp = hero->getPosition() - getPosition();
 				if (abs(sp.x) <= kAttackRange)
@@ -4425,9 +4425,9 @@ void CharacterBase::setMonAttack(int skillNum)
 					}
 				}
 			}
-			else if (getName() == HeroEnum::Chiyo)
+			else if (HeroEnum::isGuardianMaster(getName()))
 			{
-				if (mo->getName() == KugutsuEnum::Parents)
+				if (KugutsuEnum::isGuardianCompanion(mo->getName()))
 				{
 					if (skillNum == 1 && !mo->_skillChangeBuffValue)
 					{
@@ -5057,7 +5057,7 @@ void CharacterBase::walk(Vec2 direction)
 		if (getName() == HeroEnum::Itachi ||
 			getName() == HeroEnum::ImmortalSasuke ||
 			getName() == HeroEnum::ShindenSasuke ||
-			getName() == HeroEnum::Chiyo)
+			HeroEnum::isGuardianMaster(getName()))
 		{
 			for (auto mo : _monsterArray)
 			{
@@ -5069,7 +5069,7 @@ void CharacterBase::walk(Vec2 direction)
 					if (mo->getName() == "ShindenSusano" && getContentSize().width > 0.0f)
 						mo->setPositionX(getContentSize().width * 0.5f);
 				}
-				else if (mo->getName() == KugutsuEnum::Parents)
+				else if (KugutsuEnum::isGuardianCompanion(mo->getName()))
 				{
 					if (mo->_state == State::IDLE)
 					{
@@ -5101,7 +5101,7 @@ bool CharacterBase::hurt()
 		for (auto hero : getGameLayer()->_CharacterArray)
 		{
 			if (getGroup() == hero->getGroup() &&
-				hero->getName() == HeroEnum::Chiyo &&
+				HeroEnum::isGuardianMaster(hero->getName()) &&
 				hero->_state != State::DEAD &&
 				hero->_buffStartTime)
 			{
@@ -5112,11 +5112,11 @@ bool CharacterBase::hurt()
 				}
 			}
 		}
-		if (getName() == HeroEnum::Chiyo)
+		if (HeroEnum::isGuardianMaster(getName()))
 		{
 			for (auto mo : _monsterArray)
 			{
-				if (mo->getName() == KugutsuEnum::Parents && !mo->_skillChangeBuffValue && mo->_state != State::SATTACK && mo->_state != State::DEAD)
+				if (KugutsuEnum::isGuardianCompanion(mo->getName()) && !mo->_skillChangeBuffValue && mo->_state != State::SATTACK && mo->_state != State::DEAD)
 				{
 					Vec2 sp = mo->getPosition() - getPosition();
 					if (sp.x <= 48)
@@ -5169,7 +5169,7 @@ bool CharacterBase::hardHurt(int delayTime, bool isHurtAction, bool isCatch, boo
 		for (auto hero : getGameLayer()->_CharacterArray)
 		{
 			if (getGroup() == hero->getGroup() &&
-				hero->getName() == HeroEnum::Chiyo &&
+				HeroEnum::isGuardianMaster(hero->getName()) &&
 				hero->_state != State::DEAD &&
 				hero->_buffStartTime)
 			{
@@ -5181,11 +5181,11 @@ bool CharacterBase::hardHurt(int delayTime, bool isHurtAction, bool isCatch, boo
 			}
 		}
 
-		if (getName() == HeroEnum::Chiyo)
+		if (HeroEnum::isGuardianMaster(getName()))
 		{
 			for (auto mo : _monsterArray)
 			{
-				if (mo->getName() == KugutsuEnum::Parents && !mo->_skillChangeBuffValue && mo->_state != State::SATTACK && mo->_state != State::DEAD)
+				if (KugutsuEnum::isGuardianCompanion(mo->getName()) && !mo->_skillChangeBuffValue && mo->_state != State::SATTACK && mo->_state != State::DEAD)
 				{
 					Vec2 sp = mo->getPosition() - getPosition();
 					if (sp.x <= 48)
@@ -5383,7 +5383,7 @@ void CharacterBase::floatUP(float floatHeight, bool isCancelSkill)
 		for (auto hero : getGameLayer()->_CharacterArray)
 		{
 			if (getGroup() == hero->getGroup() &&
-				hero->getName() == HeroEnum::Chiyo &&
+				HeroEnum::isGuardianMaster(hero->getName()) &&
 				hero->_state != State::DEAD &&
 				hero->_buffStartTime)
 			{
@@ -5395,11 +5395,11 @@ void CharacterBase::floatUP(float floatHeight, bool isCancelSkill)
 			}
 		}
 
-		if (getName() == HeroEnum::Chiyo)
+		if (HeroEnum::isGuardianMaster(getName()))
 		{
 			for (auto mo : _monsterArray)
 			{
-				if (mo->getName() == KugutsuEnum::Parents && !mo->_skillChangeBuffValue && mo->_state != State::SATTACK && mo->_state != State::DEAD)
+				if (KugutsuEnum::isGuardianCompanion(mo->getName()) && !mo->_skillChangeBuffValue && mo->_state != State::SATTACK && mo->_state != State::DEAD)
 				{
 					Vec2 sp = mo->getPosition() - getPosition();
 					if (sp.x <= 48)

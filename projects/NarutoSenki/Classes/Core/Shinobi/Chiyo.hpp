@@ -2,13 +2,19 @@
 #include "Hero.hpp"
 #include "Kuchiyose/Parents.hpp"
 
-class Chiyo : public Hero
+template <typename PuppetT>
+class GuardianMaster : public Hero
 {
+protected:
+	virtual const char *guardianMasterName() const = 0;
+	virtual const char *guardianCompanionName() const = 0;
+
+public:
 	void setID(const string &name, Role role, Group group) override
 	{
 		Hero::setID(name, role, group);
 
-		getGameLayer()->onHUDInitialized(BIND(Chiyo::tryLockSkillButton));
+		getGameLayer()->onHUDInitialized(std::bind(&GuardianMaster<PuppetT>::tryLockSkillButton, this));
 	}
 
 	void perform() override
@@ -29,7 +35,7 @@ class Chiyo : public Hero
 		{
 			for (auto mo : _monsterArray)
 			{
-				if (mo->getName() == KugutsuEnum::Parents)
+				if (mo->getName() == guardianCompanionName())
 				{
 					isFound1 = true;
 				}
@@ -51,7 +57,7 @@ class Chiyo : public Hero
 						if (getGroup() == hero->getGroup() &&
 							hero->isPlayerOrCom() &&
 							hero->getState() != State::DEAD &&
-							hero->getName() != HeroEnum::Chiyo)
+							hero->getName() != guardianMasterName())
 						{
 							Vec2 sp = hero->getPosition() - getPosition();
 							if (sp.x <= kAttackRange)
@@ -169,7 +175,7 @@ class Chiyo : public Hero
 
 	Hero *createClone(int cloneTime) override
 	{
-		auto clone = createKugutsuHero<Parents>(KugutsuEnum::Parents);
+		auto clone = createKugutsuHero<PuppetT>(guardianCompanionName());
 		clone->setPosition(Vec2(getPositionX(), getPositionY() - 3));
 		clone->_isArmored = true;
 		_monsterArray.push_back(clone);
@@ -185,4 +191,11 @@ private:
 			getGameLayer()->getHudLayer()->skill3Button->setLock();
 		}
 	}
+};
+
+class Chiyo : public GuardianMaster<Parents>
+{
+protected:
+	const char *guardianMasterName() const override { return HeroEnum::Chiyo; }
+	const char *guardianCompanionName() const override { return KugutsuEnum::Parents; }
 };
