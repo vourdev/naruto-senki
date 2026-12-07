@@ -606,6 +606,8 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Fukasaku": 1.0,
         "Akatsuchi": 1.0,
         "HimawariTBV": 0.62,
+        "Asuma": 1.0,
+        "ShindenSasuke": 0.50,
     }
     # Per-hero placement tweaks on the 1226x886 canvas to match MadaraEMS / MadaraUchiha SoT framing
     HALF_ART_OVERRIDE = {"MinatoHokage": H.USER_HEROES / "MinatoHokage_EdoTensei.png"}
@@ -624,6 +626,8 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Fukasaku": {"target_h": 720, "fade_bottom": 60},
         "Akatsuchi": {"target_h": 760, "fade_bottom": 60},
         "HimawariTBV": {"target_h": 780, "fade_bottom": 60},
+        "Asuma": {"target_h": 820},
+        "ShindenSasuke": {"target_h": 835},
     }
     # Official HeroHalf art zoomed about its bbox (scale, top y on the 1226x886 canvas): the figure is
     # small next to the Madara SoT once the detail card crops the canvas to x 163..1063.
