@@ -1365,6 +1365,16 @@ void GameLayer::attackButtonClick(ABType type)
 			// Optimistic local NAttack so joiners swing immediately at 60 FPS without waiting 1+ RTT.
 			if (type == NAttack && currentPlayer && currentPlayer->isFreeState())
 				currentPlayer->attack(NAttack);
+			// Skills/ougi are predicted the same way: the animation (and its effect) starts
+			// now instead of after a round trip. Damage stays host-authoritative, and a rejected
+			// cast is corrected by the next snapshot; the host's ActionCast for this slot is
+			// swallowed so the animation does not restart mid-swing.
+			else if (type != NAttack && currentPlayer && currentPlayer->isFreeState())
+			{
+				_onlinePredictedSkill = type;
+				_onlinePredictedAt = online::OnlineService::get()->nowSec();
+				currentPlayer->attack(type);
+			}
 		}
 		return;
 	}
@@ -2819,7 +2829,7 @@ void recordOnlineSmoothTarget(OnlineSyncState *sync, CharacterBase *unit, float 
 }
 
 void advanceOnlineSmoothBody(GameLayer *layer, CharacterBase *unit, const OnlineSmoothBody &b, float dt,
-							 double now, bool isLocalPlayer, bool localMoving, bool keepSkillLocal)
+							 double now, bool isLocalPlayer, bool localMoving, bool keepSkillLocal, float jitterMs)
 {
 	if (!unit || !b.active || unit->getState() == State::DEAD)
 		return;
@@ -2827,7 +2837,11 @@ void advanceOnlineSmoothBody(GameLayer *layer, CharacterBase *unit, const Online
 	const State cur = unit->getState();
 	const State snapState = static_cast<State>(b.state);
 	const bool allowExtrapolate = (snapState == State::WALK || snapState == State::FLOAT);
-	const float maxLead = isLocalPlayer ? 0.12f : 0.08f;
+	// Jitter measured by Ping/Pong decides how much we extrapolate and how far the local
+	// player may drift before a correction is blended in (24 px on a clean LAN, 72 px on a
+	// noisy hotspot instead of always waiting for the wide deadband).
+	const float maxLead = isLocalPlayer ? std::min(0.14f, std::max(0.04f, 0.04f + jitterMs * 0.0015f)) : 0.08f;
+	const float localDeadband = std::min(72.0f, std::max(24.0f, 24.0f + jitterMs * 1.5f));
 	const float lead = allowExtrapolate ? std::max(0.0f, std::min(static_cast<float>(now - b.lastRecvSec), maxLead)) : 0.0f;
 	const float predX = b.targetX + b.velX * lead;
 	const float predY = b.targetY + b.velY * lead;
@@ -2851,7 +2865,7 @@ void advanceOnlineSmoothBody(GameLayer *layer, CharacterBase *unit, const Online
 		// Keep local movement prediction crisp inside a generous deadband; gently correct larger drift.
 		if (err2 > 220.0f * 220.0f)
 			unit->setPosition(Vec2(b.targetX, b.targetY));
-		else if (err2 > 72.0f * 72.0f)
+		else if (err2 > localDeadband * localDeadband)
 		{
 			const float rate = (err2 > 140.0f * 140.0f) ? 10.0f : 3.5f;
 			const float alpha = 1.0f - std::exp(-rate * dt);
@@ -3196,6 +3210,10 @@ void GameLayer::broadcastOnlineSnapshot()
 {
 	online::BattleSnapshot snap;
 	snap.tick = ++_onlineSnapTick;
+	// Heroes and towers every tick (30 Hz); minions/summons every third tick (~10 Hz). They
+	// change little between ticks, and carrying them at 30 Hz tripled both airtime and the
+	// chance that a burst is dropped on a busy 2.4 GHz hotspot.
+	snap.world = (_onlineSnapTick % 3 == 0);
 	snap.gameSeconds = static_cast<uint16_t>(getTotalTime());
 	const uint16_t teamKills = (_hudLayer && _hudLayer->KonoLabel) ? to_int(_hudLayer->KonoLabel->getString()) : 0;
 	const uint16_t enemyKills = (_hudLayer && _hudLayer->AkaLabel) ? to_int(_hudLayer->AkaLabel->getString()) : 0;
@@ -3243,7 +3261,9 @@ void GameLayer::broadcastOnlineSnapshot()
 		snap.towers.push_back(ts);
 	}
 
-	// every live minion, every tick: the session splits the snapshot across datagrams
+	if (snap.world)
+	{
+	// every live minion: the session splits the snapshot across datagrams
 	auto appendFlogs = [&](const std::vector<Flog *> &arr, uint8_t grp) {
 		for (auto *flog : arr)
 		{
@@ -3289,6 +3309,8 @@ void GameLayer::broadcastOnlineSnapshot()
 		us.state = static_cast<uint8_t>(unit->getState());
 		us.flipX = unit->_isFlipped;
 		snap.units.push_back(us);
+	}
+
 	}
 
 	online::OnlineService::get()->broadcastSnapshot(snap);
@@ -3767,7 +3789,7 @@ void GameLayer::applyOnlineSnapshots()
 			header = &part;
 		applyOnlineFlogSnaps(part.flogs, part.tick);
 		applyOnlineUnitSnaps(part.units, part.tick);
-		if (res == online::SnapshotAssembler::Result::Complete)
+		if (res == online::SnapshotAssembler::Result::Complete && part.world)
 			sweepOnlineMissing(frame);
 	}
 	if (header)
@@ -3798,6 +3820,14 @@ bool GameLayer::processOnlineBattleEvents()
 			hero->_isFlipped = (ev.flags & 1) != 0;
 			hero->setFlipX(hero->_isFlipped);
 			const ABType ab = static_cast<ABType>(ev.arg1);
+			const double castNow = online::OnlineService::get()->nowSec();
+			const bool predictedLocal = hero == currentPlayer && ab == _onlinePredictedSkill &&
+										_onlinePredictedAt >= 0.0 && (castNow - _onlinePredictedAt) < 0.6;
+			if (predictedLocal)
+			{
+				_onlinePredictedSkill = NAttack;
+				_onlinePredictedAt = -1.0;
+			}
 			if (ab != NAttack)
 			{
 				hero->_onlineQueuedNAttack = false;
@@ -3817,14 +3847,17 @@ bool GameLayer::processOnlineBattleEvents()
 			hero->_isCanSkill1 = true;
 			hero->_isCanSkill2 = true;
 			hero->_isCanSkill3 = true;
-			if (hero->getState() != State::IDLE && hero->getState() != State::WALK &&
-				!(ab != NAttack && hero->getState() == State::NATTACK))
+			if (!predictedLocal)
 			{
-				hero->setState(State::IDLE);
+				if (hero->getState() != State::IDLE && hero->getState() != State::WALK &&
+					!(ab != NAttack && hero->getState() == State::NATTACK))
+				{
+					hero->setState(State::IDLE);
+				}
+				if (hero->isPlayer())
+					_isSkillFinish = true;
+				hero->attack(ab);
 			}
-			if (hero->isPlayer())
-				_isSkillFinish = true;
-			hero->attack(ab);
 		}
 		else if (kind == online::BattleEventKind::Transform)
 		{
@@ -3927,6 +3960,7 @@ void GameLayer::interpolateOnlineBodies(float dt)
 		return;
 	const float clampedDt = std::min(dt, 0.05f);
 	const double now = online::OnlineService::get()->nowSec();
+	const float jitterMs = static_cast<float>(online::OnlineService::get()->netJitterMs());
 	const bool localMoving = (_onlineJoyX != 0 || _onlineJoyY != 0 ||
 							  (currentPlayer && currentPlayer->getState() == State::WALK));
 
@@ -3936,7 +3970,7 @@ void GameLayer::interpolateOnlineBodies(float dt)
 			continue;
 		const auto it = _onlineSync->bodies.find(hero);
 		if (it != _onlineSync->bodies.end())
-			advanceOnlineSmoothBody(this, hero, it->second, clampedDt, now, hero == currentPlayer, localMoving, true);
+			advanceOnlineSmoothBody(this, hero, it->second, clampedDt, now, hero == currentPlayer, localMoving, true, jitterMs);
 	}
 
 	auto advanceFlogs = [&](const std::vector<Flog *> &arr) {
@@ -3946,7 +3980,7 @@ void GameLayer::interpolateOnlineBodies(float dt)
 				continue;
 			const auto it = _onlineSync->bodies.find(f);
 			if (it != _onlineSync->bodies.end())
-				advanceOnlineSmoothBody(this, f, it->second, clampedDt, now, false, false, false);
+				advanceOnlineSmoothBody(this, f, it->second, clampedDt, now, false, false, false, jitterMs);
 		}
 	};
 	advanceFlogs(_KonohaFlogArray);
@@ -3958,7 +3992,7 @@ void GameLayer::interpolateOnlineBodies(float dt)
 			continue;
 		const auto it = _onlineSync->bodies.find(u);
 		if (it != _onlineSync->bodies.end())
-			advanceOnlineSmoothBody(this, u, it->second, clampedDt, now, false, false, true);
+			advanceOnlineSmoothBody(this, u, it->second, clampedDt, now, false, false, true, jitterMs);
 	}
 }
 

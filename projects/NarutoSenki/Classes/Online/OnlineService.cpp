@@ -1,4 +1,5 @@
 #include "Online/OnlineService.h"
+#include "Online/Platform/WifiHostBridge.h"
 
 #include "Data/UnitDefines.h"
 #include "Online/Core/Log.h"
@@ -87,6 +88,22 @@ void OnlineService::startTicking()
 		return;
 	_ticking = true;
 	_now = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+	// One [NARSEN_NET] line every 2 s while a session runs: RTT/jitter/snapshot cadence and
+	// traffic, so a lag report can be tied to numbers instead of guesswork.
+	if ((_host || _client) && (_lastNetLog < 0.0 || _now - _lastNetLog >= 2.0))
+	{
+		_lastNetLog = _now;
+		if (_client)
+		{
+			log("stats client %s", _client->netStats().summary().c_str());
+			_client->resetNetWindow();
+		}
+		else
+		{
+			log("stats host %s", _host->netStats().summary().c_str());
+			_host->resetNetWindow();
+		}
+	}
 	setMulticastLock(true);
 	CCDirector::sharedDirector()->getScheduler()->scheduleUpdateForTarget(this, 0, false);
 }
@@ -102,7 +119,7 @@ void OnlineService::stopTicking()
 
 bool OnlineService::host(const std::string &name)
 {
-	leave();
+	resetSession();
 	_events.clear();
 	_exitMessage.clear();
 	_host.reset(new HostSession());
@@ -118,7 +135,7 @@ bool OnlineService::host(const std::string &name)
 
 bool OnlineService::join(const std::string &code, const std::string &name)
 {
-	leave();
+	resetSession();
 	_events.clear();
 	_exitMessage.clear();
 	_client.reset(new ClientSession());
@@ -140,7 +157,7 @@ bool OnlineService::joinIp(const std::string &ip, const std::string &code, const
 	uint32_t addr = 0;
 	if (!parseIpv4(ip, addr))
 		return false;
-	leave();
+	resetSession();
 	_events.clear();
 	_exitMessage.clear();
 	_client.reset(new ClientSession());
@@ -154,7 +171,7 @@ bool OnlineService::joinIp(const std::string &ip, const std::string &code, const
 	return true;
 }
 
-void OnlineService::leave()
+void OnlineService::resetSession()
 {
 	if (_host)
 		_host->stop(true);
@@ -168,6 +185,14 @@ void OnlineService::leave()
 	_matchBegun = false;
 	_goBattle = GoBattle();
 	stopTicking();
+}
+
+void OnlineService::leave()
+{
+	resetSession();
+	// Only release LocalOnlyHotspot when explicitly leaving the online session (back to
+	// mode/start menu or exiting after match over), not when transitioning host()->Room->Match.
+	wifi::stopHotspot();
 }
 
 bool OnlineService::setMode(uint8_t mode, uint8_t mapId) { return _host && _host->setMode(mode, mapId); }
@@ -368,6 +393,24 @@ std::vector<BattleEvent> OnlineService::pollBattleEvents()
 std::vector<DamageBatch> OnlineService::pollDamageBatches()
 {
 	return _client ? _client->pollDamageBatches() : std::vector<DamageBatch>{};
+}
+
+double OnlineService::netRttMs() const
+{
+	if (_client)
+		return _client->netStats().rttMs();
+	if (_host)
+		return _host->netStats().rttMs();
+	return 0.0;
+}
+
+double OnlineService::netJitterMs() const
+{
+	if (_client)
+		return _client->netStats().jitterMs();
+	if (_host)
+		return _host->netStats().jitterMs();
+	return 0.0;
 }
 
 void OnlineService::update(float)

@@ -51,6 +51,9 @@ LOCAL_SRC_FILES := narutosenki/main.cpp \
 		../../../Classes/Online/Session/ClientSession.cpp \
 		../../../Classes/Online/OnlineService.cpp \
 		../../../Classes/Online/OnlineBindings.cpp \
+		../../../Classes/Online/Platform/WifiHostBridge.cpp \
+		../../../Classes/Utils/QrCode.cpp \
+		../../../Classes/Utils/QrCodePng.cpp \
         ../../../../../external/sqlite3/src/sqlite3.c \
 
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/../../../Classes \

@@ -1,6 +1,7 @@
 // Joiner side of a room: finds host, joins lobby, relays Select/Loading/Battle state
 // and sends inputs / reliable actions cleanly.
 #pragma once
+#include "Online/Core/NetStats.h"
 #include "Online/Net/ReliableChannel.h"
 #include "Online/Net/UdpSocket.h"
 #include "Online/Session/Discovery.h"
@@ -8,6 +9,7 @@
 #include "Online/Session/SessionOptions.h"
 
 #include <deque>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -66,6 +68,8 @@ public:
 	const GoBattle &goBattleConfig() const { return _goBattle; }
 	uint8_t myId() const { return _myId; }
 	const NetAddr &hostAddr() const { return _host; }
+	const NetStats &netStats() const { return _net; }
+	void resetNetWindow() { _net.resetWindow(); }
 
 	std::vector<BattleSnapshot> pollSnapshots();
 	std::vector<BattleEvent> pollBattleEvents();
@@ -96,6 +100,10 @@ private:
 	std::string _code, _name;
 	uint32_t _clientId = 0;
 	double _now = 0, _requestStarted = 0, _lastRequest = -1, _lastHeard = 0, _lastBeat = -1;
+	double _lastPing = -1;
+	uint32_t _pingNonce = 0;
+	std::map<uint32_t, double> _pings;
+	NetStats _net;
 	LobbyState _lobby;
 	StartMatch _startMatch;
 	SelectState _selectState;

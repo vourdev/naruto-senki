@@ -39,4 +39,8 @@
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <!-- Wi-Fi Battle hotspot (LocalOnlyHotspot) + reading the joined SSID/band. Runtime
+         permission on Android 6+; targetSdk 31 so ACCESS_FINE_LOCATION is the one required. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 </manifest> 

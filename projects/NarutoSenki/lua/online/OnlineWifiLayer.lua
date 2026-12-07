@@ -86,22 +86,33 @@ function OnlineWifiLayer:ctor(message)
     -- CREATE ROOM panel
     local atL, innerW = addPanel(self, leftX, 'online/panel_create', 'CREATE ROOM')
     self._innerW = innerW
-    local hint1 = OnlineUi.label('Host a room on this phone', nswos.TYPE.caption, nswos.COLORS.text)
+    local hint1 = OnlineUi.label('Host here, or start a hotspot', nswos.TYPE.caption, nswos.COLORS.text)
     fitWidth(hint1, hint1:getScale(), innerW)
-    hint1:setPosition(leftX, atL(0.44))
+    hint1:setPosition(leftX, atL(0.39))
     self:addChild(hint1, 6)
     local hint2 = OnlineUi.label('then share the room code', nswos.TYPE.caption, nswos.COLORS.muted)
     fitWidth(hint2, hint2:getScale(), innerW)
-    hint2:setPosition(leftX, atL(0.51))
+    hint2:setPosition(leftX, atL(0.45))
     self:addChild(hint2, 6)
+    -- Mode A: which Wi-Fi this phone is on. 5 GHz has far less airtime contention than 2.4.
+    self._netLabel = OnlineUi.label('', nswos.TYPE.caption * 0.85, nswos.COLORS.muted)
+    self._netLabel:setPosition(leftX, atL(0.515))
+    self._netLabelScale = self._netLabel:getScale()
+    self:addChild(self._netLabel, 6)
     self._hostStatus = OnlineUi.label('', nswos.TYPE.caption * 0.95, COLOR_ERR)
-    self._hostStatus:setPosition(leftX, atL(0.65))
+    self._hostStatus:setPosition(leftX, atL(0.58))
     self._hostStatusScale = self._hostStatus:getScale()
     self:addChild(self._hostStatus, 6)
-    local host = OnlineUi.button('HOST', math.min(130, innerW), function() self:hostRoom() end)
+    local host = OnlineUi.button('HOST', math.min(126, innerW * 0.86), function() self:hostRoom() end, 'primary', 26)
     local hostMenu = ui.newMenu({host})
-    hostMenu:setPosition(leftX, atL(0.84))
+    hostMenu:setPosition(leftX, atL(0.695))
     self:addChild(hostMenu, 6)
+    -- Mode B: Android LocalOnlyHotspot; the QR joins joiners to this phone's Wi-Fi.
+    local hotspot = OnlineUi.button('HOTSPOT + QR', math.min(138, innerW * 0.92), function() self:startHotspot() end, 'secondary', 24)
+    local hotspotMenu = ui.newMenu({hotspot})
+    hotspotMenu:setPosition(leftX, atL(0.865))
+    self:addChild(hotspotMenu, 6)
+    self._hotspotMenu = hotspotMenu
 
     -- JOIN ROOM panel
     local atR = addPanel(self, rightX, 'online/panel_join', 'JOIN ROOM')
@@ -110,6 +121,11 @@ function OnlineWifiLayer:ctor(message)
     self._statusScale = self._status:getScale()
     self._status:setPosition(rightX, atR(0.57))
     self:addChild(self._status, 6)
+
+    local joinHint = OnlineUi.label("Scan the host's QR with the camera, then type the code", nswos.TYPE.caption * 0.78, nswos.COLORS.muted)
+    fitWidth(joinHint, joinHint:getScale(), innerW)
+    joinHint:setPosition(rightX, atR(0.38))
+    self:addChild(joinHint, 6)
 
     -- manual host IP row, shown when discovery finds nothing
     local ipInner = innerW - 20 - 4 - 46 - 20
@@ -135,6 +151,10 @@ function OnlineWifiLayer:ctor(message)
 
     self._transitionDone = false
     self._elapsed = 0
+    self._netAt = 0
+    self._hotspotStarting = false
+    self._hotspot = nil
+    self._enteringRoom = false
     if self.setNodeEventEnabled then
         self:setNodeEventEnabled(true)
     end
@@ -229,6 +249,7 @@ end
 function OnlineWifiLayer:hostRoom()
     self._hostStatus:setString('')
     if online.host(online.playerName()) then
+        self._enteringRoom = true
         self:unscheduleUpdate()
         director.replaceSceneWithFade(OnlineUi.newScene(RoomLayer.new()), 0.4)
     else
@@ -259,20 +280,160 @@ function OnlineWifiLayer:joinByIp()
     self:setStatus('Connecting to ' .. ip .. '...', COLOR_OK)
 end
 
+-- Mode A readout: SSID + band, warning when the link is 2.4 GHz.
+function OnlineWifiLayer:refreshNetwork()
+    if not (online.networkInfo) then return end
+    local info = online.networkInfo()
+    if not info then return end
+    local ssid = info.ssid or ''
+    local text, color
+    if ssid == '' then
+        text = 'Wi-Fi: not connected'
+        color = COLOR_ERR
+    elseif info.is5g then
+        text = 'Wi-Fi: ' .. ssid .. '  (5 GHz)'
+        color = COLOR_OK
+    else
+        text = 'Wi-Fi: ' .. ssid .. '  (2.4 GHz - use 5 GHz for less lag)'
+        color = nswos.COLORS.warmGold
+    end
+    self._netLabel:setString(text)
+    self._netLabel:setColor(color)
+    fitWidth(self._netLabel, self._netLabelScale, self._innerW)
+end
+
+-- Mode B: ask for the location permission Android requires, then start the hotspot.
+function OnlineWifiLayer:startHotspot()
+    if not (online.startHotspot) then
+        self:showMessage('Hotspot needs the Android build')
+        return
+    end
+    if online.networkPermission and online.networkPermission() ~= 'granted' then
+        if online.requestNetworkPermissions then online.requestNetworkPermissions() end
+        self:showMessage('Allow location for the hotspot, then tap again')
+        return
+    end
+    local info = online.startHotspot() or {}
+    self._hotspot = info
+    if info.state == 'denied' then
+        self:showMessage('Allow location (Android needs it for the hotspot)')
+        return
+    elseif info.state == 'failed' then
+        self:showMessage('Hotspot unavailable: ' .. (info.error or '?') .. '. Use same Wi-Fi.')
+        return
+    end
+    self._hotspotStarting = true
+    self:showMessage('')
+    self:setStatus('Starting hotspot...', COLOR_OK)
+end
+
+function OnlineWifiLayer:hideHotspotPanel()
+    if self._qrPanel then
+        self._qrPanel:removeFromParentAndCleanup(true)
+        self._qrPanel = nil
+    end
+end
+
+-- Full-screen card with the Wi-Fi QR + SSID/passphrase + HOST ROOM.
+function OnlineWifiLayer:showHotspotPanel(info)
+    if self._qrPanel then return end
+    local win = CCDirector:sharedDirector():getWinSize()
+    local layer = CCLayerColor:create(ccc4(0, 0, 0, 195), win.width, win.height)
+    layer:setPosition(0, 0)
+    layer:setTouchEnabled(true)
+    layer:registerScriptTouchHandler(function() return true end, false, -1000, false)
+    self:addChild(layer, 30)
+    self._qrPanel = layer
+
+    local cardW, cardH = 340, 294
+    local card = OnlineUi.darkPanel(cardW, cardH, 245)
+    card:setPosition(display.cx, display.cy)
+    layer:addChild(card, 1)
+
+    local title = OnlineUi.label('HOTSPOT READY', nswos.TYPE.heading, nswos.COLORS.text)
+    title:setPosition(display.cx, display.cy + cardH / 2 - 20)
+    layer:addChild(title, 2)
+
+    local qrPath = online.hotspotQr and online.hotspotQr() or ''
+    if qrPath ~= '' then
+        local qr = display.newSprite(qrPath)
+        local side = 112
+        qr:setScale(side / qr:getContentSize().width)
+        qr:setPosition(display.cx, display.cy + 46)
+        layer:addChild(qr, 2)
+    else
+        local noQr = OnlineUi.label('QR unavailable - type the details below', nswos.TYPE.caption, COLOR_ERR)
+        noQr:setPosition(display.cx, display.cy + 46)
+        layer:addChild(noQr, 2)
+    end
+
+    local ssid = OnlineUi.label('Wi-Fi: ' .. (info.ssid or '?'), nswos.TYPE.caption, nswos.COLORS.text)
+    fitWidth(ssid, ssid:getScale(), cardW - 28)
+    ssid:setPosition(display.cx, display.cy - 24)
+    layer:addChild(ssid, 2)
+    local pass = OnlineUi.label('Password: ' .. (info.pass or '?'), nswos.TYPE.caption, nswos.COLORS.text)
+    fitWidth(pass, pass:getScale(), cardW - 28)
+    pass:setPosition(display.cx, display.cy - 40)
+    layer:addChild(pass, 2)
+    local band = (info.band ~= '' and info.band ~= '?') and info.band or 'auto'
+    local note = OnlineUi.label('Band: ' .. band .. ' - scan with the camera, choose Stay connected', nswos.TYPE.caption * 0.85, nswos.COLORS.muted)
+    fitWidth(note, note:getScale(), cardW - 28)
+    note:setPosition(display.cx, display.cy - 58)
+    layer:addChild(note, 2)
+
+    local hostBtn = OnlineUi.button('HOST ROOM', 120, function()
+        self:hideHotspotPanel()
+        self:hostRoom()
+    end, 'primary', 26)
+    local stopBtn = OnlineUi.button('STOP', 84, function()
+        if online.stopHotspot then online.stopHotspot() end
+        self._hotspot = nil
+        self:hideHotspotPanel()
+        self:setStatus('Hotspot stopped', nswos.COLORS.muted)
+    end, 'danger', 26)
+    local menu = ui.newMenu({hostBtn, stopBtn})
+    menu:alignItemsHorizontallyWithPadding(u(14))
+    menu:setPosition(display.cx, display.cy - 102)
+    layer:addChild(menu, 2)
+end
+
 function OnlineWifiLayer:onEnterTransitionFinish()
     self._transitionDone = true
 end
 
 function OnlineWifiLayer:onExit()
     self:unscheduleUpdate()
+    self:hideHotspotPanel()
+    -- Hosting keeps the hotspot alive across the scene change; everything else (back to the
+    -- mode menu) releases it so the phone stops broadcasting.
+    if not self._enteringRoom and online.stopHotspot then online.stopHotspot() end
 end
 
 function OnlineWifiLayer:poll(dt)
     self._elapsed = (self._elapsed or 0) + (dt or 0.016)
     if (not self._transitionDone and self._elapsed < 1.50) or (online.isTransitioning and online.isTransitioning()) then return end
+
+    if self._elapsed - (self._netAt or 0) >= 1.0 then
+        self._netAt = self._elapsed
+        self:refreshNetwork()
+        if self._hotspotStarting and online.hotspotInfo then
+            local info = online.hotspotInfo() or {}
+            self._hotspot = info
+            if info.state == 'ready' then
+                self._hotspotStarting = false
+                self:setStatus('Hotspot ready - let them scan the QR', COLOR_OK)
+                self:showHotspotPanel(info)
+            elseif info.state == 'failed' or info.state == 'denied' then
+                self._hotspotStarting = false
+                self:showMessage('Hotspot: ' .. (info.error or info.state))
+            end
+        end
+    end
+
     for _, ev in ipairs(online.poll()) do
         if ev.type == 'joined' then
             -- stop polling: events that arrive during the fade belong to RoomLayer (e.g. hostLost)
+            self._enteringRoom = true
             self:unscheduleUpdate()
             director.replaceSceneWithFade(OnlineUi.newScene(RoomLayer.new()), 0.4)
             return

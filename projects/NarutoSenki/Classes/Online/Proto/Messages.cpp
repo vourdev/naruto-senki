@@ -416,6 +416,7 @@ bool encode(const BattleSnapshot &m, ByteWriter &w)
 		return false; // callers split with splitSnapshot(); never silently cut entries here
 	w.varint(m.tick);
 	w.u8(uint8_t((m.part & 0x0F) | ((m.partCount & 0x0F) << 4)));
+	w.u8(m.world ? 1 : 0);
 	w.u16(m.gameSeconds);
 	w.u16(m.konohaKills);
 	w.u16(m.akatsukiKills);
@@ -436,13 +437,14 @@ bool encode(const BattleSnapshot &m, ByteWriter &w)
 
 bool decode(ByteReader &r, BattleSnapshot &m)
 {
-	uint8_t partInfo = 0, hn = 0;
-	if (!(r.varint(m.tick) && r.u8(partInfo) && r.u16(m.gameSeconds) && r.u16(m.konohaKills) &&
+	uint8_t partInfo = 0, hn = 0, worldFlag = 1;
+	if (!(r.varint(m.tick) && r.u8(partInfo) && r.u8(worldFlag) && r.u16(m.gameSeconds) && r.u16(m.konohaKills) &&
 		  r.u16(m.akatsukiKills) && r.u8(hn)) ||
 		hn > kMaxSlots)
 		return false;
 	m.part = partInfo & 0x0F;
 	m.partCount = partInfo >> 4;
+	m.world = worldFlag != 0;
 	if (m.partCount == 0 || m.partCount > kMaxSnapshotParts || m.part >= m.partCount)
 		return false;
 	m.heroes.clear();
@@ -513,6 +515,7 @@ std::vector<BattleSnapshot> splitSnapshot(const BattleSnapshot &full, size_t bud
 		p.gameSeconds = full.gameSeconds;
 		p.konohaKills = full.konohaKills;
 		p.akatsukiKills = full.akatsukiKills;
+		p.world = full.world;
 		parts.push_back(std::move(p));
 		return parts.back();
 	};
@@ -635,5 +638,26 @@ bool decode(ByteReader &r, DamageBatch &m)
 		if (!decode(r, m.popups[i]))
 			return false;
 	return true;
+}
+bool encode(const Ping &m, ByteWriter &w)
+{
+	w.u32(m.nonce);
+	return true;
+}
+
+bool decode(ByteReader &r, Ping &m)
+{
+	return r.u32(m.nonce);
+}
+
+bool encode(const Pong &m, ByteWriter &w)
+{
+	w.u32(m.nonce);
+	return true;
+}
+
+bool decode(ByteReader &r, Pong &m)
+{
+	return r.u32(m.nonce);
 }
 } // namespace online

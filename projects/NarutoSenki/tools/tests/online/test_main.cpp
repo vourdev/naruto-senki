@@ -14,6 +14,7 @@
 #include "Online/Battle/RemoteController.h"
 #include "Online/Battle/SnapshotAssembler.h"
 #include "Online/Battle/UnitMirror.h"
+#include "Utils/QrCode.h"
 
 #include <memory>
 #include <random>
@@ -1365,6 +1366,175 @@ TEST(damage_batch_roundtrip)
 	CHECK_EQ(out.popups[1].style, uint8_t(2 | 0x04));
 	CHECK_EQ(out.popups[1].attackerSlot, 255u);
 	CHECK_EQ(out.popups[1].targetSlot, 255u);
+}
+
+TEST(wifi_qr_payload_escapes_and_uses_wpa)
+{
+	CHECK_EQ(qr::wifiPayload("NARSen;5G", "pa:ss"),
+			 std::string("WIFI:T:WPA;S:NARSen\\;5G;P:pa\\:ss;H:false;;"));
+	CHECK_EQ(qr::wifiPayload("Open", ""), std::string("WIFI:T:nopass;S:Open;;"));
+}
+
+TEST(wifi_qr_encode_has_valid_finders_and_format)
+{
+	std::vector<uint8_t> mod;
+	int n = 0;
+	CHECK(qr::encode("WIFI:T:WPA;S:NARSEN-1234;P:abcdefghij;H:false;;", mod, n));
+	CHECK_EQ(n, 33); // version 4 for this payload
+	CHECK_EQ(int(mod.size()), n * n);
+	CHECK(mod[3 * n + 3]);   // finder centre dark
+	CHECK(!mod[1 * n + 1]);  // light ring inside the finder
+	CHECK(mod[0 * n + 1]); // top border of the finder is dark
+
+	// The top-left format copy must decode to ECC level M with a valid BCH remainder.
+	int bits = 0;
+	for (int i = 0; i <= 5; ++i) bits |= (mod[i * n + 8] & 1) << i;
+	bits |= (mod[7 * n + 8] & 1) << 6;
+	bits |= (mod[8 * n + 8] & 1) << 7;
+	bits |= (mod[8 * n + 7] & 1) << 8;
+	for (int i = 9; i < 15; ++i) bits |= (mod[8 * n + (14 - i)] & 1) << i;
+	const int format = bits ^ 0x5412;
+	const int data = (format >> 10) & 0x1F;
+	CHECK_EQ(data >> 3, 0); // ecc bits for level M
+	int rem = data;
+	for (int i = 0; i < 10; ++i) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
+	CHECK_EQ(format & 0x3FF, rem & 0x3FF);
+}
+
+TEST(wifi_qr_rejects_text_too_long)
+{
+	std::vector<uint8_t> mod;
+	int n = 0;
+	CHECK(!qr::encode(std::string(400, 'a'), mod, n));
+	CHECK(mod.empty());
+	CHECK_EQ(n, 0);
+}
+
+namespace
+{
+uint8_t qrGfMul(uint8_t x, uint8_t y)
+{
+	int z = 0;
+	for (int i = 7; i >= 0; --i)
+	{
+		z = (z << 1) ^ ((z >> 7) * 0x11D);
+		z ^= ((y >> i) & 1) * x;
+	}
+	return uint8_t(z);
+}
+
+std::vector<uint8_t> qrRsDivisor(int degree)
+{
+	std::vector<uint8_t> result(size_t(degree), 0);
+	result[size_t(degree) - 1] = 1;
+	uint8_t root = 1;
+	for (int i = 0; i < degree; ++i)
+	{
+		for (int j = 0; j < degree; ++j)
+		{
+			result[size_t(j)] = qrGfMul(result[size_t(j)], root);
+			if (j + 1 < degree)
+				result[size_t(j)] ^= result[size_t(j) + 1];
+		}
+		root = qrGfMul(root, 0x02);
+	}
+	return result;
+}
+
+std::vector<uint8_t> qrRsRemainder(const std::vector<uint8_t> &data, const std::vector<uint8_t> &divisor)
+{
+	std::vector<uint8_t> result(divisor.size(), 0);
+	for (uint8_t b : data)
+	{
+		const uint8_t factor = uint8_t(b ^ result[0]);
+		result.erase(result.begin());
+		result.push_back(0);
+		for (size_t i = 0; i < divisor.size(); ++i)
+			result[i] ^= qrGfMul(divisor[i], factor);
+	}
+	return result;
+}
+} // namespace
+
+TEST(wifi_qr_codewords_keep_every_ecc_byte)
+{
+	// Regression: the block interleave used to skip each block's first ECC byte, which left
+	// the symbol undecodable even though the finders and format bits looked right.
+	std::vector<uint8_t> mod;
+	int n = 0;
+	CHECK(qr::encode("HELLO", mod, n));
+	CHECK_EQ(n, 21);
+
+	int mask = 0;
+	{
+		int bits = 0;
+		for (int i = 0; i <= 5; ++i) bits |= (mod[i * n + 8] & 1) << i;
+		bits |= (mod[7 * n + 8] & 1) << 6;
+		bits |= (mod[8 * n + 8] & 1) << 7;
+		bits |= (mod[8 * n + 7] & 1) << 8;
+		for (int i = 9; i < 15; ++i) bits |= (mod[8 * n + (14 - i)] & 1) << i;
+		mask = ((bits ^ 0x5412) >> 10) & 7;
+	}
+
+	std::vector<uint8_t> fn(size_t(n) * n, 0);
+	auto mark = [&](int x, int y) {
+		if (x >= 0 && y >= 0 && x < n && y < n) fn[size_t(y) * n + size_t(x)] = 1;
+	};
+	const int finders[3][2] = {{3, 3}, {n - 4, 3}, {3, n - 4}};
+	for (auto &c : finders)
+		for (int dy = -4; dy <= 4; ++dy)
+			for (int dx = -4; dx <= 4; ++dx) mark(c[0] + dx, c[1] + dy);
+	for (int i = 0; i < n; ++i) { mark(6, i); mark(i, 6); }
+	for (int i = 0; i <= 5; ++i) mark(8, i);
+	mark(8, 7); mark(8, 8); mark(7, 8);
+	for (int i = 9; i < 15; ++i) mark(14 - i, 8);
+	for (int i = 0; i < 8; ++i) mark(n - 1 - i, 8);
+	for (int i = 8; i < 15; ++i) mark(8, n - 15 + i);
+	mark(8, n - 8);
+
+	auto maskBit = [](int m, int x, int y) {
+		switch (m)
+		{
+		case 0: return (x + y) % 2 == 0;
+		case 1: return y % 2 == 0;
+		case 2: return x % 3 == 0;
+		case 3: return (x + y) % 3 == 0;
+		case 4: return (x / 3 + y / 2) % 2 == 0;
+		case 5: return (x * y) % 2 + (x * y) % 3 == 0;
+		case 6: return ((x * y) % 2 + (x * y) % 3) % 2 == 0;
+		default: return ((x + y) % 2 + (x * y) % 3) % 2 == 0;
+		}
+	};
+
+	std::vector<uint8_t> bits;
+	for (int right = n - 1; right >= 1; right -= 2)
+	{
+		if (right == 6) right = 5;
+		for (int vert = 0; vert < n; ++vert)
+		{
+			for (int j = 0; j < 2; ++j)
+			{
+				const int x = right - j;
+				const bool upward = ((right + 1) & 2) == 0;
+				const int y = upward ? n - 1 - vert : vert;
+				if (!fn[size_t(y) * n + size_t(x)])
+					bits.push_back(uint8_t(mod[size_t(y) * n + size_t(x)] ^ (maskBit(mask, x, y) ? 1 : 0)));
+			}
+		}
+	}
+	std::vector<uint8_t> cw;
+	for (size_t i = 0; i + 7 < bits.size(); i += 8)
+	{
+		uint8_t b = 0;
+		for (int k = 0; k < 8; ++k) b = uint8_t((b << 1) | bits[i + size_t(k)]);
+		cw.push_back(b);
+	}
+	CHECK_EQ(cw.size(), 26u); // v1-M: 16 data + 10 ECC
+	CHECK_EQ(cw[0], 0x40);    // 0100 mode + length 5 + 'H'
+	CHECK_EQ(cw[6], 0xF0);
+	const std::vector<uint8_t> data(cw.begin(), cw.begin() + 16);
+	const std::vector<uint8_t> ecc(cw.begin() + 16, cw.end());
+	CHECK(qrRsRemainder(data, qrRsDivisor(10)) == ecc);
 }
 
 int main()

@@ -21,6 +21,8 @@ class OnlineCoreTest(unittest.TestCase):
         sources = sorted((PROJECT / "tools" / "tests" / "online").glob("*.cpp"))
         for d in CORE_DIRS:
             sources += sorted((PROJECT / "Classes" / "Online" / d).glob("*.cpp"))
+        # Dependency-free QR encoder used by the Wi-Fi hotspot lobby.
+        sources.append(PROJECT / "Classes" / "Utils" / "QrCode.cpp")
         with tempfile.TemporaryDirectory() as tmp:
             exe = Path(tmp) / "online_tests"
             build = subprocess.run(

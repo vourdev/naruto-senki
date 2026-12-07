@@ -4,9 +4,14 @@
 #include "LoadLayer.h"
 #include "Online/Core/Log.h"
 #include "Online/OnlineService.h"
+#include "Online/Platform/WifiHostBridge.h"
 #include "StartMenu.h"
 #include "UI/NswosOptions.hpp"
 #include "cocos2d.h"
+
+#include <cstdlib>
+#include <string>
+#include <vector>
 
 USING_NS_CC;
 
@@ -306,6 +311,86 @@ int l_setPlayerName(lua_State *L)
 	return 0;
 }
 
+std::vector<std::string> splitPacked(const std::string &packed)
+{
+	std::vector<std::string> out;
+	size_t start = 0;
+	while (true)
+	{
+		const size_t bar = packed.find('|', start);
+		out.push_back(packed.substr(start, bar == std::string::npos ? std::string::npos : bar - start));
+		if (bar == std::string::npos)
+			break;
+		start = bar + 1;
+	}
+	while (out.size() < 5)
+		out.push_back(std::string());
+	return out;
+}
+
+void pushHotspotInfo(lua_State *L, const std::string &packed)
+{
+	const std::vector<std::string> f = splitPacked(packed);
+	lua_newtable(L);
+	lua_pushstring(L, f[0].c_str()); lua_setfield(L, -2, "ssid");
+	lua_pushstring(L, f[1].c_str()); lua_setfield(L, -2, "pass");
+	lua_pushstring(L, f[2].c_str()); lua_setfield(L, -2, "band");
+	lua_pushstring(L, f[3].c_str()); lua_setfield(L, -2, "state");
+	lua_pushstring(L, f[4].c_str()); lua_setfield(L, -2, "error");
+}
+
+void pushNetworkInfo(lua_State *L, const std::string &packed)
+{
+	const std::vector<std::string> f = splitPacked(packed);
+	lua_newtable(L);
+	lua_pushstring(L, f[0].c_str()); lua_setfield(L, -2, "ssid");
+	lua_pushnumber(L, atof(f[1].c_str())); lua_setfield(L, -2, "freq");
+	lua_pushboolean(L, f[2] == "1"); lua_setfield(L, -2, "is5g");
+	lua_pushstring(L, f[3].c_str()); lua_setfield(L, -2, "ip");
+}
+
+int l_startHotspot(lua_State *L)
+{
+	pushHotspotInfo(L, wifi::startHotspot());
+	return 1;
+}
+
+int l_stopHotspot(lua_State *L)
+{
+	pushHotspotInfo(L, wifi::stopHotspot());
+	return 1;
+}
+
+int l_hotspotInfo(lua_State *L)
+{
+	pushHotspotInfo(L, wifi::hotspotInfo());
+	return 1;
+}
+
+int l_networkInfo(lua_State *L)
+{
+	pushNetworkInfo(L, wifi::networkInfo());
+	return 1;
+}
+
+int l_requestNetworkPermissions(lua_State *L)
+{
+	lua_pushboolean(L, wifi::requestPermissions());
+	return 1;
+}
+
+int l_networkPermission(lua_State *L)
+{
+	lua_pushstring(L, wifi::permissionState().c_str());
+	return 1;
+}
+
+int l_hotspotQr(lua_State *L)
+{
+	lua_pushstring(L, wifi::writeHotspotQr().c_str());
+	return 1;
+}
+
 const luaL_Reg kFuncs[] = {
 	{"host", l_host},
 	{"join", l_join},
@@ -324,6 +409,13 @@ const luaL_Reg kFuncs[] = {
 	{"isHost", l_isHost},
 	{"active", l_active},
 	{"localIp", l_localIp},
+	{"startHotspot", l_startHotspot},
+	{"stopHotspot", l_stopHotspot},
+	{"hotspotInfo", l_hotspotInfo},
+	{"networkInfo", l_networkInfo},
+	{"requestNetworkPermissions", l_requestNetworkPermissions},
+	{"networkPermission", l_networkPermission},
+	{"hotspotQr", l_hotspotQr},
 	{"playerName", l_playerName},
 	{"setPlayerName", l_setPlayerName},
 	{"isTransitioning", l_isTransitioning},

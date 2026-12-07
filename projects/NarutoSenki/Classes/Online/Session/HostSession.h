@@ -2,6 +2,7 @@
 // barrier + authoritative Battle relay, and drops/converts silent peers.
 #pragma once
 #include "Online/Battle/RemoteController.h"
+#include "Online/Core/NetStats.h"
 #include "Online/Net/ReliableChannel.h"
 #include "Online/Net/UdpSocket.h"
 #include "Online/Session/Discovery.h"
@@ -142,10 +143,13 @@ private:
 	std::vector<ClientActionQueued> _clientActions;
 	bool _matchEndSent = false;
 	size_t _snapshotsTruncated = 0;
+	NetStats _net;
 	size_t _oversizeDrops = 0;
 
 public:
 	// diagnostics for tests / logs
+	const NetStats &netStats() const { return _net; }
+	void resetNetWindow() { _net.resetWindow(); }
 	size_t snapshotsTruncated() const { return _snapshotsTruncated; }
 	size_t oversizeDrops() const { return _oversizeDrops; }
 	// Builds the datagrams broadcastSnapshot() sends for `snap` (header included).

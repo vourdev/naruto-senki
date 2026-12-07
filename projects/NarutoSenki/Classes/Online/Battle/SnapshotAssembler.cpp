@@ -6,6 +6,7 @@ void SnapshotAssembler::reset()
 {
 	_hasTick = false;
 	_done = false;
+	_world = true;
 	_tick = 0;
 	_partCount = 0;
 	_gotMask = 0;
@@ -27,6 +28,7 @@ SnapshotAssembler::Result SnapshotAssembler::add(const BattleSnapshot &part, Sna
 		_gotMask = 0;
 		_frame = SnapshotFrame();
 		_frame.tick = part.tick;
+		_world = part.world;
 	}
 	else if (part.tick != _tick || _done || part.partCount != _partCount)
 	{
@@ -46,6 +48,7 @@ SnapshotAssembler::Result SnapshotAssembler::add(const BattleSnapshot &part, Sna
 	if (_gotMask != full)
 		return Result::Partial;
 	_done = true;
+	_frame.world = _world;
 	out = _frame;
 	return Result::Complete;
 }

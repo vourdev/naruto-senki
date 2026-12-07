@@ -136,12 +136,12 @@
 			<e type="setCommand">setInvincible</e>
 			<e type="setSound">Audio/SasukeRinnegan/srg.mp3</e>
 			<f>SasukeRinnegan_G01_G01_G01_Skill03_001</f>
-			<e type="setSkillEffect">rinnegan</e>
 			<f>SasukeRinnegan_G01_G01_G01_Skill03_002</f>
 			<e type="setSound">Audio/SasukeRinnegan/EffectPiuw.mp3</e>
 			<f>SasukeRinnegan_G01_G01_G01_Skill03_003</f>
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setSwap</e>
+			<e type="setMon">SasukeRinneganRinneEye</e>
 			<e type="setBuff">17</e>
 			<f>SasukeRinnegan_G01_G01_G01_Skill03_004</f>
 			<e type="setCommand">reInvincible</e>

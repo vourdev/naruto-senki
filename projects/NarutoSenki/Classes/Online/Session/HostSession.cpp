@@ -178,7 +178,11 @@ void HostSession::broadcastSnapshot(const BattleSnapshot &snap)
 		if (!encode(part, w))
 			continue;
 		for (auto &kv : _peers)
-			sendPacket(kv.first, kv.second.channel.wrapUnreliable(MsgType::BattleSnapshot, w.data()));
+		{
+			if (!sendPacket(kv.first, kv.second.channel.wrapUnreliable(MsgType::BattleSnapshot, w.data())))
+				continue;
+			_net.noteSent(w.data().size());
+		}
 	}
 }
 
@@ -628,6 +632,18 @@ void HostSession::handlePacket(const NetAddr &from, const uint8_t *data, size_t 
 			ClientLoaded cl;
 			if (fromBytes(m.payload, cl) && cl.ok)
 				notifyLoaded(peer.id);
+			break;
+		}
+		case MsgType::Ping:
+		{
+			Ping ping;
+			if (fromBytes(m.payload, ping))
+			{
+				Pong pong;
+				pong.nonce = ping.nonce;
+				sendPacket(from, _peers[from].channel.wrapUnreliable(MsgType::Pong, toBytes(pong)));
+				flushOutgoing();
+			}
 			break;
 		}
 		case MsgType::PlayerInput:

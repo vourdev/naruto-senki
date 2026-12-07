@@ -15,6 +15,7 @@ dan **bagaimana mengerjakan tugas umum** tanpa harus membaca seluruh repo lebih 
 | memahami atau menyetel AI COM / AUTO | [AI_COM.md](AI_COM.md) |
 | tahu tool apa yang dipakai untuk apa | [TOOLS.md](TOOLS.md) |
 | build, cek, test, pasang ke HP, rilis | [BUILD_AND_TEST.md](BUILD_AND_TEST.md) |
+| menyambungkan Wi-Fi Battle (router 5 GHz, hotspot + QR, UDP) | [ONLINE_NETWORK.md](ONLINE_NETWORK.md) |
 
 ## Orientasi 5 menit
 

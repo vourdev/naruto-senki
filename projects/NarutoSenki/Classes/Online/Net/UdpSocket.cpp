@@ -70,6 +70,15 @@ bool UdpSocket::open(uint16_t port, bool broadcast, bool reuse)
 		return false;
 	}
 	int one = 1;
+	// Keep bursty 30 Hz snapshots out of a tiny default socket buffer and ask the
+	// stack for low delay (Wi-Fi still decides, but this helps on loaded devices).
+	int big = 256 * 1024;
+	setsockopt(_fd, SOL_SOCKET, SO_RCVBUF, &big, sizeof(big));
+	setsockopt(_fd, SOL_SOCKET, SO_SNDBUF, &big, sizeof(big));
+#ifdef IP_TOS
+	int lowDelay = 0x10; // IPTOS_LOWDELAY
+	setsockopt(_fd, IPPROTO_IP, IP_TOS, &lowDelay, sizeof(lowDelay));
+#endif
 	if (broadcast)
 		setsockopt(_fd, SOL_SOCKET, SO_BROADCAST, &one, sizeof(one));
 	if (reuse)

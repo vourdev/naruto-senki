@@ -12,6 +12,7 @@ namespace online
 struct SnapshotFrame
 {
 	uint32_t tick = 0;
+	bool world = true; // the completed tick carried the minion/unit lists
 	std::vector<uint16_t> flogIds; // every minion alive on the host at `tick`
 	std::vector<uint16_t> unitIds; // every guardian/clone/summon alive on the host at `tick`
 };
@@ -35,6 +36,7 @@ public:
 private:
 	bool _hasTick = false;
 	bool _done = false;
+	bool _world = true;
 	uint32_t _tick = 0;
 	uint8_t _partCount = 0;
 	uint16_t _gotMask = 0;

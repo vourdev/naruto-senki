@@ -316,11 +316,26 @@ void ClientSession::update(double now)
 				_events.push_back({ClientEvent::BeginMatch});
 				break;
 			}
+			case MsgType::Pong:
+			{
+				Pong pong;
+				if (fromBytes(m.payload, pong))
+				{
+					auto sent = _pings.find(pong.nonce);
+					if (sent != _pings.end())
+					{
+						_net.noteRtt((now - sent->second) * 1000.0);
+						_pings.erase(sent);
+					}
+				}
+				break;
+			}
 			case MsgType::BattleSnapshot:
 			{
 				BattleSnapshot snap;
 				if (fromBytes(m.payload, snap))
 				{
+					_net.noteSnapshot(snap.tick, snap.partCount, m.payload.size(), now);
 					_snapshots.push_back(std::move(snap));
 					while (_snapshots.size() > kMaxQueuedSnapshots)
 						_snapshots.pop_front();
@@ -390,6 +405,16 @@ void ClientSession::update(double now)
 	{
 		_lastBeat = now;
 		packets.push_back(_channel.wrapUnreliable(MsgType::Heartbeat, {}));
+	}
+	if (_phase == Phase::Joined && (_lastPing < 0 || now - _lastPing >= 1.0))
+	{
+		_lastPing = now;
+		Ping ping;
+		ping.nonce = ++_pingNonce;
+		_pings[ping.nonce] = now;
+		while (_pings.size() > 16)
+			_pings.erase(_pings.begin());
+		packets.push_back(_channel.wrapUnreliable(MsgType::Ping, toBytes(ping)));
 	}
 	for (auto &p : packets)
 		_socket.sendTo(_host, p.data(), p.size());

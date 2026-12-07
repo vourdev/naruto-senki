@@ -301,6 +301,8 @@ private:
 	uint16_t _onlineSyncedKKills = 0xFFFF;
 	uint16_t _onlineSyncedAKills = 0xFFFF;
 	uint32_t _onlineSnapTick = 0;
+	ABType _onlinePredictedSkill = NAttack; // joiner: locally predicted skill awaiting host confirm
+	double _onlinePredictedAt = -1.0;
 	uint16_t _onlineNextUnitId = 1;
 	// online-only state lives in GameLayer.cpp (isolation rule: no online types in headers)
 	std::unique_ptr<OnlineSyncState> _onlineSync;

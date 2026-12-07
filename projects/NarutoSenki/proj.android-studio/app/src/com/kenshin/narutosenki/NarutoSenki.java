@@ -102,6 +102,13 @@ public class NarutoSenki extends Cocos2dxActivity{
 				| View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
 	}
 
+	// Wi-Fi Battle: LocalOnlyHotspot needs ACCESS_FINE_LOCATION at runtime on Android 8-12.
+	@Override
+	public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+		super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+		WifiHostBridge.onRequestPermissionsResult(requestCode);
+	}
+
 	public Cocos2dxGLSurfaceView onCreateGLSurfaceView() {
 		return new LuaGLSurfaceView(this);
 	}

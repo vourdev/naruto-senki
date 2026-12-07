@@ -9,10 +9,11 @@
 namespace online
 {
 constexpr uint32_t kMagic = 0x424F534E; // "NSOB" little-endian
-constexpr uint8_t kProtocolVersion = 6; // 3: split snapshots, unit snaps, nAttackSeq, Kicked, Surrender
+constexpr uint8_t kProtocolVersion = 7; // 3: split snapshots, unit snaps, nAttackSeq, Kicked, Surrender
 										// 4: UnitSnap carries the unit name and its current action + replay counter
 										// 5: DamageBatch synced damage popups
 										// 6: max 8 players / 4 VS 4 (5 VS 5 removed)
+									// 7: Ping/Pong net stats + world tick flag (minions/units at 10 Hz)
 constexpr uint16_t kDiscoveryPort = 47800;
 constexpr uint16_t kGamePort = 47801;
 constexpr uint8_t kMaxPlayers = 8;  // largest mode is 4 VS 4
@@ -53,6 +54,8 @@ enum class MsgType : uint8_t
 	LeaveBattle = 21,
 	Kicked = 22,	  // host -> joiner: you were removed (KickReason)
 	DamageBatch = 23, // host -> joiners: floating damage popups for a tick
+	Ping = 24,		  // joiner -> host: RTT probe (nonce echoed by Pong)
+	Pong = 25,		  // host -> joiner: echo of Ping
 };
 
 enum class Channel : uint8_t
@@ -125,6 +128,16 @@ enum class KickReason : uint8_t
 struct Kicked
 {
 	uint8_t reason = 0;
+};
+
+struct Ping
+{
+	uint32_t nonce = 0;
+};
+
+struct Pong
+{
+	uint32_t nonce = 0;
 };
 
 // Reason carried by ClientEvent::HostLost
@@ -340,6 +353,7 @@ struct BattleSnapshot
 	uint32_t tick = 0;
 	uint8_t part = 0;
 	uint8_t partCount = 1;
+	bool world = true; // false: this tick carries heroes/towers only (world runs at 10 Hz)
 	uint16_t gameSeconds = 0;
 	uint16_t konohaKills = 0;
 	uint16_t akatsukiKills = 0;
@@ -454,6 +468,10 @@ bool encode(const DamagePopup &m, ByteWriter &w);
 bool decode(ByteReader &r, DamagePopup &m);
 bool encode(const DamageBatch &m, ByteWriter &w);
 bool decode(ByteReader &r, DamageBatch &m);
+bool encode(const Ping &m, ByteWriter &w);
+bool decode(ByteReader &r, Ping &m);
+bool encode(const Pong &m, ByteWriter &w);
+bool decode(ByteReader &r, Pong &m);
 
 template <typename T>
 std::vector<uint8_t> toBytes(const T &m)

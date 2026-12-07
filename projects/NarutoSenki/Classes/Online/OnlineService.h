@@ -70,6 +70,8 @@ public:
 	std::vector<DamageBatch> pollDamageBatches();
 
 	double nowSec() const { return _now; }
+	double netRttMs() const;
+	double netJitterMs() const;
 	// Why the last session ended on its own (host left, kicked, ...); empty if it did not.
 	const std::string &exitMessage() const { return _exitMessage; }
 	static constexpr size_t kMaxQueuedEvents = 256;
@@ -81,6 +83,7 @@ public:
 	void update(float) override;
 
 private:
+	void resetSession();
 	void startTicking();
 	void stopTicking();
 	static void setMulticastLock(bool on);
@@ -96,6 +99,7 @@ private:
 	bool _hasGoBattle = false;
 	bool _matchBegun = false;
 	double _now = 0;
+	double _lastNetLog = -1.0;
 	bool _ticking = false;
 };
 } // namespace online
