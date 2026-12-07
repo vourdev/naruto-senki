@@ -628,5 +628,41 @@
     148.0,
     2.9,
     "heroes"
+  ],
+  "PainBreakArmor": [
+    266.0,
+    248.0,
+    4.1,
+    "heroes"
+  ],
+  "TobiExtermination": [
+    352.0,
+    240.0,
+    4.85,
+    "heroes"
+  ],
+  "Hizashi": [
+    352.0,
+    94.0,
+    2.35,
+    "heroes"
+  ],
+  "SaradaAdult": [
+    247.0,
+    128.0,
+    2.85,
+    "heroes"
+  ],
+  "MitsukiTBV": [
+    146.5,
+    74.0,
+    1.82,
+    "heroes"
+  ],
+  "Delta": [
+    346.0,
+    149.0,
+    3.45,
+    "heroes"
   ]
 }

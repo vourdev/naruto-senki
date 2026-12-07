@@ -610,6 +610,12 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Asuma": 1.0,
         "ShindenSasuke": 0.50,
         "KabutoSageMode": 0.56,
+        "PainBreakArmor": 1.0,
+        "TobiExtermination": 1.0,
+        "Hizashi": 0.62,
+        "SaradaAdult": 0.72,
+        "MitsukiTBV": 0.62,
+        "Delta": 0.54,
     }
     # Per-hero placement tweaks on the 1226x886 canvas to match MadaraEMS / MadaraUchiha SoT framing
     HALF_ART_OVERRIDE = {"MinatoHokage": H.USER_HEROES / "MinatoHokage_EdoTensei.png"}
@@ -631,6 +637,12 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Asuma": {"target_h": 820},
         "ShindenSasuke": {"target_h": 835},
         "KabutoSageMode": {"target_h": 845},
+        "PainBreakArmor": {"target_h": 820, "fade_bottom": 40},
+        "TobiExtermination": {"target_h": 820, "fade_bottom": 55},
+        "Hizashi": {"target_h": 820, "off_x": -55, "fade_bottom": 50},
+        "SaradaAdult": {"target_h": 815, "fade_bottom": 45},
+        "MitsukiTBV": {"target_h": 820, "fade_bottom": 50},
+        "Delta": {"target_h": 820, "fade_bottom": 50},
     }
     # Official HeroHalf art zoomed about its bbox (scale, top y on the 1226x886 canvas): the figure is
     # small next to the Madara SoT once the detail card crops the canvas to x 163..1063.
@@ -752,12 +764,12 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                 out_sm.parent.mkdir(parents=True, exist_ok=True)
                 sm.save(out_sm, optimize=True)
                 ratios[f"result/small/{unit}"] = 1.0
-        if only_heroes is not None:
-            return ratios
         # HUD heads and 144x144 HasSlain circle portraits across all reachable units + form aliases
         extra_forms = ("ETMadara", "MG", "HokageMinato", "SasukeImmortal", "NarutoSage", "NarutoRikudo", "JiraiyaSage")
         head_targets = list(dict.fromkeys([*H.reachable_all_units(), *extra_forms]))
         for unit in head_targets:
+            if only_heroes is not None and unit not in only_heroes:
+                continue
             head = H.head_canvas(unit)
             if head is None:
                 print(f"[NSWOS_UI] {unit}: no head art, HUD keeps the avatar")
