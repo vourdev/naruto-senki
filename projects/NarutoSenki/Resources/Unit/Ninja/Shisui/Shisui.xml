@@ -3,9 +3,9 @@
 	<action name="Idle">
 		<data>
 			<p type="attackType">Shisui</p>
-			<p type="attackValue">6500</p>
-			<p type="attackRangeX">40</p>
-			<p type="attackRangeY">75</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">74</p>
 			<p type="cd">224</p>
 		</data>
 		<frame>
@@ -13,20 +13,17 @@
 			<f>Shisui_Idle_02</f>
 			<f>Shisui_Idle_03</f>
 			<f>Shisui_Idle_04</f>
-			<f>Shisui_Idle_05</f>
-			<f>Shisui_Idle_06</f>
-			<f>Shisui_Idle_07</f>
-			<f>Shisui_Idle_08</f>
-			<f>Shisui_Idle_09</f>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
 			<f>Shisui_Walk_01</f>
 			<f>Shisui_Walk_02</f>
+			<e type="setSound">Audio/Shisui/Walk.ogg</e>
 			<f>Shisui_Walk_03</f>
 			<f>Shisui_Walk_04</f>
 			<f>Shisui_Walk_05</f>
+			<e type="setSound">Audio/Shisui/Walk.ogg</e>
 			<f>Shisui_Walk_06</f>
 		</frame>
 	</action>
@@ -47,394 +44,507 @@
 			<f>Shisui_KnockDown_01</f>
 			<e type="setDelay">10</e>
 			<f>Shisui_KnockDown_02</f>
-			<e type="setDelay">10</e>
-			<f>Shisui_KnockDown_03</f>
 			<e type="setDelay">60</e>
+			<f>Shisui_KnockDown_03</f>
 			<f>Shisui_KnockDown_04</f>
 			<f>Shisui_KnockDown_05</f>
-			<f>Shisui_KnockDown_07</f>
-			<f>Shisui_Knockdown_08</f>
-			<f>Shisui_KnockDown_09</f>
 		</frame>
 	</action>
 	<action name="Float">
 		<frame>
 			<f>Shisui_Float_01</f>
-			<e type="setDelay">10</e>
 			<f>Shisui_Float_02</f>
+			<f>Shisui_Float_03</f>
 		</frame>
 	</action>
 	<action name="Dead">
 		<frame>
 			<f>Shisui_KnockDown_01</f>
 			<f>Shisui_KnockDown_02</f>
-			<f>Shisui_KnockDown_03</f>
-			<e type="setSound">Audio/Shisui/dead.ogg</e>
 		</frame>
 	</action>
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">60</p>
+			<p type="attackValue">120</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">16</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
 			<f>Shisui_NAttack_01</f>
+			<e type="setDelay">10</e>
 			<f>Shisui_NAttack_02</f>
-			<e type="setSound">Audio/Shisui/combo1.ogg</e>
-			<e type="setAttackBox">n_hit</e>
-			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setSound">Audio/Shisui/NAttack_03.ogg</e>
+			<e type="setAttackBox">o_hit</e>
 			<f>Shisui_NAttack_03</f>
-			<e type="setDelay">3</e>
+			<e type="setMove">8</e>
 			<f>Shisui_NAttack_04</f>
 			<f>Shisui_NAttack_05</f>
-			<e type="setSound">Audio/Shisui/combo2.ogg</e>
 			<f>Shisui_NAttack_06</f>
-			<e type="setSound">Audio/Effect/combo2.ogg</e>
-			<e type="setAttackBox">n_hit</e>
 			<f>Shisui_NAttack_07</f>
-			<e type="setDelay">3</e>
+			<e type="setMove">16</e>
 			<f>Shisui_NAttack_08</f>
+			<e type="setSound">Audio/Shisui/NAttack_03.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
 			<f>Shisui_NAttack_09</f>
 			<f>Shisui_NAttack_10</f>
-			<e type="setMove">8</e>
-			<e type="setSound">Audio/Shisui/combo.ogg</e>
 			<f>Shisui_NAttack_11</f>
-			<e type="setAttackBox">l_hit</e>
 			<f>Shisui_NAttack_12</f>
-			<e type="setDelay">10</e>
+			<f>Shisui_NAttack_13</f>
+			<f>Shisui_NAttack_14</f>
+			<e type="setSound">Audio/Shisui/NAttack_04.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Shisui_NAttack_15</f>
+			<f>Shisui_NAttack_16</f>
+			<f>Shisui_NAttack_17</f>
+			<f>Shisui_NAttack_18</f>
 		</frame>
 	</action>
 	<action name="skill01">
 		<data>
-			<p type="attackType">cAttack</p>
-			<p type="attackValue">812</p>
-			<p type="attackRangeX">25</p>
-			<p type="attackRangeY">25</p>
-			<p type="cd">10</p>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">860</p>
+			<p type="attackRangeX">42</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">5</p>
 		</data>
 		<frame>
-			<f>Shisui_NAttack_01</f>
-			<e type="setSound">Audio/Shisui/combo.ogg</e>
 			<f>Shisui_Skill01_01</f>
-			<e type="setAttackBox">o2_hit</e>
-			<e type="setSound">Audio/Shisui/hit.ogg</e>
 			<f>Shisui_Skill01_02</f>
 			<f>Shisui_Skill01_03</f>
 			<f>Shisui_Skill01_04</f>
-			<f>Shisui_NAttack_03</f>
-			<f>Shisui_NAttack_04</f>
+			<e type="setDelay">-5</e>
 			<f>Shisui_Skill01_05</f>
-			<e type="setSound">Audio/Shisui/dash.ogg</e>
-			<e type="setChargeB">375</e>
-			<f>Shisui_Skill01_06</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Skill01_07</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Skill01_08</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Skill01_09</f>
-			<e type="setFlipped">10</e>
-			<f>Shisui_Skill01_05</f>
-			<e type="setSound">Audio/Shisui/fireslash2.ogg</e>
-			<f>Shisui_Skill03_14</f>
-			<e type="setSound">Audio/Shisui/swing2.ogg</e>
+			<e type="setSound">Audio/Shisui/11.ogg</e>
 			<e type="setAttackBox">f_hit</e>
-			<f>Shisui_Skill03_15</f>
-			<f>Shisui_Skill03_16</f>
-			<f>Shisui_Skill03_17</f>
-			<e type="setDelay">10</e>
+			<f>Shisui_Skill01_06</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Shisui_Skill01_07</f>
+			<f>Shisui_Skill01_08</f>
+			<f>Shisui_Skill01_09</f>
+			<f>Shisui_Skill01_10</f>
+			<f>Shisui_Skill01_11</f>
+			<f>Shisui_Skill01_12</f>
+			<f>Shisui_Skill01_13</f>
+			<e type="setDelay">-5</e>
+			<f>Shisui_Skill01_14</f>
+			<e type="setSound">Audio/Shisui/11.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Shisui_Skill01_15</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Shisui_Skill01_16</f>
+			<f>Shisui_Skill01_17</f>
+			<f>Shisui_Skill01_18</f>
+			<f>Shisui_Skill01_19</f>
+			<f>Shisui_Skill01_20</f>
+			<f>Shisui_Skill01_21</f>
+			<f>Shisui_Skill01_22</f>
+			<e type="setSound">Audio/Shisui/Slash.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shisui_Skill01_23</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill01_24</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill01_25</f>
+			<f>Shisui_Skill01_26</f>
+			<f>Shisui_Skill01_27</f>
+			<f>Shisui_Skill01_28</f>
+			<f>Shisui_Skill01_29</f>
+			<f>Shisui_Skill01_30</f>
+			<f>Shisui_Skill01_31</f>
+			<e type="setSound">Audio/Shisui/NAttack_02.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Shisui_Skill01_32</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Shisui_Skill01_33</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Shisui_Skill01_34</f>
+			<f>Shisui_Skill01_35</f>
+			<f>Shisui_Skill01_36</f>
+			<f>Shisui_Skill01_37</f>
+			<f>Shisui_Skill01_38</f>
+			<e type="setSound">Audio/Shisui/14.ogg</e>
+			<f>Shisui_Skill01_39</f>
+			<f>Shisui_Skill01_40</f>
+			<e type="setSound">Audio/Shisui/Goukakyou.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shisui_Skill01_41</f>
+			<f>Shisui_Skill01_42</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shisui_Skill01_43</f>
+			<f>Shisui_Skill01_44</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shisui_Skill01_45</f>
+			<f>Shisui_Skill01_46</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shisui_Skill01_47</f>
+			<f>Shisui_Skill01_48</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shisui_Skill01_49</f>
+			<f>Shisui_Skill01_50</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shisui_Skill01_51</f>
+			<f>Shisui_Skill01_52</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shisui_Skill01_53</f>
+			<f>Shisui_Skill01_54</f>
+			<f>Shisui_Skill01_55</f>
+			<f>Shisui_Skill01_56</f>
 		</frame>
 	</action>
 	<action name="skill02">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">600</p>
+			<p type="attackValue">540</p>
 			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">32</p>
-			<p type="cd">15</p>
+			<p type="cd">5</p>
 		</data>
 		<frame>
 			<f>Shisui_Skill02_01</f>
-			<f>Shisui_Skill02_08</f>
-			<e type="setCommand">findTarget</e>
-			<e type="setCommand">setTransport</e>
+			<f>Shisui_Skill02_02</f>
+			<e type="setSound">Audio/Shisui/Effect04.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>Shisui_Skill02_03</f>
-			<e type="setSound">Audio/Shisui/swing2.ogg</e>
-			<e type="setAttackBox">f2_hit</e>
-			<e type="setSound">Audio/Shisui/swing1.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>Shisui_Skill02_04</f>
-			<e type="setMove">5</e>
-			<e type="setSound">Audio/Shisui/firestyle_fireballjutsu.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>Shisui_Skill02_05</f>
-			<e type="setMove">5</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>Shisui_Skill02_06</f>
-			<e type="setMove">5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">10</e>
 			<f>Shisui_Skill02_07</f>
-			<e type="setDelay">7</e>
-			<f>Shisui_Skill02_08_01</f>
-			<e type="setCommand">findTarget</e>
-			<e type="setCommand">setTransport</e>
-			<f>Shisui_Skill02_08_02</f>
+			<f>Shisui_Skill02_08</f>
 			<f>Shisui_Skill02_09</f>
-			<e type="setDelay">12</e>
 			<f>Shisui_Skill02_10</f>
 			<f>Shisui_Skill02_11</f>
-			<f>Shisui_Skill02_12</f>
-			<f>Shisui_Skill02_13</f>
+			<e type="setSound">Audio/Shisui/11.ogg</e>
 			<e type="setAttackBox">f_hit</e>
-			<e type="setSound">Audio/Shisui/katon.ogg</e>
+			<e type="setMove">-10</e>
+			<f>Shisui_Skill02_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setMove">-10</e>
+			<f>Shisui_Skill02_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setMove">-10</e>
 			<f>Shisui_Skill02_14</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setMove">-10</e>
 			<f>Shisui_Skill02_15</f>
-			<e type="setAttackBox">ac_hit</e>
 			<f>Shisui_Skill02_16</f>
 			<f>Shisui_Skill02_17</f>
-			<f>Shisui_Skill02_09</f>
-			<e type="setDelay">12</e>
-			<f>Shisui_Skill02_08_02</f>
-			<e type="setCommand">setTransport</e>
-			<f>Shisui_Skill02_08</f>
-			<f>Shisui_Skill02_01</f>
+			<e type="setDelay">20</e>
+			<f>Shisui_Shunshin_Slash01_01</f>
+			<f>Shisui_Shunshin_Slash01_02</f>
+			<f>Shisui_Shunshin_Slash01_03</f>
+			<e type="setSound">Audio/Shisui/S5.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Shisui_Shunshin_Slash01_04</f>
+			<f>Shisui_Shunshin_Slash01_05</f>
+			<e type="setDelay">-4</e>
+			<f>Shisui_Shunshin_Slash01_06</f>
+			<f>Shisui_Shunshin_Slash01_07</f>
+			<e type="setSound">Audio/Shisui/S5.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Shisui_Shunshin_Slash01_08</f>
+			<f>Shisui_Shunshin_Slash01_09</f>
+			<f>Shisui_Shunshin_Slash01_10</f>
+			<f>Shisui_Shunshin_Slash01_11</f>
+			<e type="setSound">Audio/Shisui/S5.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Shisui_Shunshin_Slash01_12</f>
+			<f>Shisui_Shunshin_Slash01_13</f>
+			<f>Shisui_Shunshin_Slash01_14</f>
+			<e type="setSound">Audio/Shisui/S5.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Shisui_Shunshin_Slash01_15</f>
+			<f>Shisui_Shunshin_Slash01_16</f>
+			<f>Shisui_Shunshin_Slash01_17</f>
+			<f>Shisui_Shunshin_Slash01_18</f>
+			<e type="setSound">Audio/Shisui/S5.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>Shisui_Shunshin_Slash01_19</f>
+			<f>Shisui_Shunshin_Slash01_20</f>
+			<f>Shisui_Shunshin_Slash01_21</f>
+			<f>Shisui_Shunshin_Slash01_22</f>
+			<f>Shisui_Shunshin_Slash01_23</f>
+			<f>Shisui_Shunshin_Slash01_24</f>
+			<f>Shisui_Shunshin_Slash01_25</f>
+			<f>Shisui_Shunshin_Slash01_26</f>
 		</frame>
 	</action>
 	<action name="skill03">
 		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">267</p>
-			<p type="attackRangeX">32</p>
-			<p type="attackRangeY">32</p>
-			<p type="cd">20</p>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">260</p>
+			<p type="attackRangeX">56</p>
+			<p type="attackRangeY">35</p>
+			<p type="cd">1</p>
 		</data>
 		<frame>
-			<f>Shisui_Skill03_01</f>
-			<e type="setSound">Audio/Shisui/fireslash.ogg</e>
-			<f>Shisui_Skill03_02</f>
-			<e type="setSound">Audio/Shisui/swing.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>Shisui_Skill03_03</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Shisui_Skill03_04</f>
-			<f>Shisui_Skill03_05</f>
+			<f>Shisui_NAttack_01</f>
 			<e type="setDelay">10</e>
+			<f>Shisui_NAttack_02</f>
+			<e type="setSound">Audio/Shisui/NAttack_03.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Shisui_NAttack_03</f>
+			<e type="setBullet">ShisuiRight</e>
+			<e type="setMove">8</e>
+			<f>Shisui_NAttack_04</f>
+			<f>Shisui_NAttack_05</f>
+			<f>Shisui_NAttack_06</f>
+			<f>Shisui_NAttack_07</f>
+			<e type="setMove">16</e>
+			<f>Shisui_NAttack_08</f>
+			<e type="setSound">Audio/Shisui/NAttack_03.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Shisui_NAttack_09</f>
+			<e type="setBullet">ShisuiLeft</e>
+			<f>Shisui_NAttack_10</f>
+			<f>Shisui_NAttack_11</f>
+			<f>Shisui_NAttack_12</f>
+			<f>Shisui_NAttack_13</f>
+			<f>Shisui_NAttack_14</f>
+			<e type="setSound">Audio/Shisui/NAttack_04.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Shisui_NAttack_15</f>
+			<e type="setBullet">ShisuiMid</e>
+			<f>Shisui_NAttack_16</f>
+			<f>Shisui_NAttack_17</f>
+			<f>Shisui_NAttack_18</f>
+			<f>Shisui_Skill01_38</f>
+			<f>Shisui_Skill01_39</f>
+			<f>Shisui_Skill03_01</f>
+			<f>Shisui_Skill03_02</f>
+			<e type="setSound">Audio/Shisui/katonap.ogg</e>
+			<f>Shisui_Skill03_03</f>
+			<f>Shisui_Skill03_04</f>
+			<e type="setDelay">-5</e>
+			<f>Shisui_Skill03_05</f>
 			<f>Shisui_Skill03_06</f>
-			<e type="setSound">Audio/Shisui/fireslash1.ogg</e>
+			<e type="setDelay">-5</e>
 			<f>Shisui_Skill03_07</f>
-			<e type="setSound">Audio/Shisui/swing1.ogg</e>
-			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">o_hit</e>
 			<f>Shisui_Skill03_08</f>
-			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Shisui/bom.ogg</e>
 			<f>Shisui_Skill03_09</f>
-			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">f_hit</e>
 			<f>Shisui_Skill03_10</f>
-			<e type="setAttackBox">c_hit</e>
 			<f>Shisui_Skill03_11</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>Shisui_Skill03_12</f>
 			<f>Shisui_Skill03_13</f>
-			<e type="setSound">Audio/Shisui/fireslash2.ogg</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Shisui_Skill03_14</f>
-			<e type="setSound">Audio/Shisui/swing2.ogg</e>
-			<e type="setAttackBox">o2_hit</e>
 			<f>Shisui_Skill03_15</f>
-			<f>Shisui_Skill03_16</f>
-			<f>Shisui_Skill03_17</f>
-			<e type="setDelay">7</e>
-			<f>Shisui_Skill01_05</f>
-			<e type="setSound">Audio/Shisui/move.ogg</e>
-			<f>Shisui_Skill03_18</f>
-			<e type="setMove">250</e>
-			<f>Shisui_Skill03_18</f>
-			<e type="setSound">Audio/Shisui/combo.ogg</e>
-			<f>Shisui_Skill03_19</f>
-			<e type="setSound">Audio/Shisui/slash.ogg</e>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Shisui_Skill03_20</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Shisui_Skill03_21</f>
-			<f>Shisui_Skill03_22</f>
-			<e type="setDelay">10</e>
 		</frame>
 	</action>
 	<action name="skill04">
 		<data>
-			<p type="attackType">acAttack</p>
-			<p type="attackValue">227</p>
-			<p type="attackRangeX">32</p>
+			<p type="attackType">fAttack</p>
+			<p type="attackValue">240</p>
+			<p type="attackRangeX">48</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>Shisui_Handseal_01</f>
-			<e type="setCommand">setInvincible</e>
-			<f>Shisui_Handseal_02</f>
-			<e type="setSound">Audio/Shisui/genjutsu.ogg</e>
-			<e type="setMon">ShisuiKageBom</e>
-			<f>Shisui_Handseal_02</f>
-			<f>Shisui_Handseal_02</f>
-			<f>Shisui_Handseal_02</f>
-			<f>Shisui_Handseal_02</f>
-			<f>Shisui_Handseal_02</f>
-			<f>Shisui_Handseal_02</f>
-			<f>Shisui_Handseal_02</f>
-			<f>Shisui_Handseal_02</f>
-			<e type="setSound">Audio/Shisui/ikuzo.ogg</e>
-			<f>Shisui_Handseal_02</f>
-			<f>Shisui_Handseal_03</f>
-			<f>Shisui_Skill01_05</f>
+			<f>Shisui_Skill02_01</f>
+			<f>Shisui_Skill02_02</f>
+			<e type="setSound">Audio/Shisui/Effect04.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shisui_Skill02_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shisui_Skill02_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shisui_Skill02_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shisui_Skill02_06</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">10</e>
-			<e type="setSound">Audio/Shisui/move.ogg</e>
 			<f>Shisui_Skill04_01</f>
-			<e type="setDelay">3</e>
-			<e type="setSound">Audio/Shisui/srinngg.ogg</e>
+			<e type="setSound">Audio/Shisui/Woey.ogg</e>
 			<f>Shisui_Skill04_02</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setSound">Audio/Shisui/firestyle_fireballjutsu.ogg</e>
 			<f>Shisui_Skill04_03</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setBullet">ShisuiPrimitip</e>
 			<f>Shisui_Skill04_04</f>
-			<e type="setAttackBox">ac_hit</e>
 			<f>Shisui_Skill04_05</f>
-			<e type="setAttackBox">ac_hit</e>
+			<f>Shisui_Skill04_06</f>
+			<f>Shisui_Skill04_06</f>
+			<f>Shisui_Skill04_06</f>
 			<f>Shisui_Skill04_06</f>
 			<f>Shisui_Skill04_07</f>
-			<e type="setDelay">16</e>
 			<f>Shisui_Skill04_08</f>
-			<e type="setDelay">3</e>
 			<f>Shisui_Skill04_09</f>
-			<e type="setDelay">3</e>
 			<f>Shisui_Skill04_10</f>
-			<e type="setDelay">3</e>
 			<f>Shisui_Skill04_11</f>
-			<e type="setAttackBox">f_hit</e>
-			<e type="setSound">Audio/Shisui/katon.ogg</e>
-			<e type="setDelay">3</e>
 			<f>Shisui_Skill04_12</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">3</e>
-			<f>Shisui_Skill04_13</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">3</e>
-			<f>Shisui_Skill04_14</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">3</e>
-			<f>Shisui_Skill04_15</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Skill04_16</f>
-			<e type="setDelay">16</e>
-			<e type="setSound">Audio/Shisui/move.ogg</e>
-			<f>Shisui_Skill04_17</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Skill04_18</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setSound">Audio/Shisui/srinngg.ogg</e>
-			<f>Shisui_Skill04_19</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Shisui_Skill04_20</f>
-			<e type="setSound">Audio/Shisui/dhlh.ogg</e>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Shisui_Skill04_21</f>
-			<f>Shisui_Skill04_22</f>
-			<e type="setFlipped">10</e>
-			<e type="setCommand">reInvincible</e>
-			<f>Shisui_Skill03_22</f>
-			<e type="setDelay">10</e>
+			<e type="setSound">Audio/Shisui/K3_5.ogg</e>
+			<e type="setMon">ShisuiJibaku</e>
+			<f>Shisui_Skill04_12</f>
+			<f>Shisui_Skill04_12</f>
+			<f>Shisui_Skill04_12</f>
+			<f>Shisui_Skill04_12</f>
+			<f>Shisui_Skill04_12</f>
+			<e type="setDelay">70</e>
+			<f>Shisui_Skill04_12</f>
+			<e type="setMon">ShisuiCaiDi</e>
+			<e type="setSound">Audio/Shisui/EffectSkill4_5.ogg</e>
+			<f>Shisui_Skill04_12</f>
+			<e type="setSound">Audio/Shisui/Skill04_03.ogg</e>
 		</frame>
 	</action>
 	<action name="skill05">
 		<data>
-			<p type="attackType">acAttack</p>
-			<p type="attackValue">880</p>
-			<p type="attackRangeX">48</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">760</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">15</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
+			<e type="setSound">Audio/Shisui/14.ogg</e>
+			<f>Shisui_Skill05_01</f>
 			<e type="setCommand">setInvincible</e>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>Shisui_Handseal_01</f>
-			<f>Shisui_Handseal_02</f>
+			<f>Shisui_Skill05_02</f>
+			<e type="setSound">Audio/Shisui/K3_3.ogg</e>
+			<f>Shisui_Skill05_03</f>
+			<f>Shisui_Skill05_04</f>
+			<f>Shisui_Skill05_05</f>
+			<e type="setSound">Audio/Shisui/K4.ogg</e>
+			<f>Shisui_Skill05_06</f>
 			<e type="setOugis">10</e>
-			<e type="setDelay">10</e>
-			<e type="setSound">Audio/Shisui/aaaaaaaaa.ogg</e>
-			<f>Shisui_Handseal_02</f>
-			<f>Shisui_Handseal_02</f>
-			<e type="setDelay">50</e>
-			<f>Shisui_Susanoo_01</f>
-			<e type="setDelay">3</e>
-			<e type="setSound">Audio/Shisui/sharinggan.ogg</e>
-			<f>Shisui_Susanoo_02</f>
-			<e type="setSound">Audio/Shisui/susanoo.ogg</e>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_03</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_04</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_05</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_06</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_07</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_08</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_09</f>
-			<e type="setDelay">3</e>
-			<e type="setSound">Audio/Shisui/susanooknife.ogg</e>
-			<f>Shisui_Susanoo_10</f>
-			<e type="setAttackBox">b_hit</e>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_11</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_12</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_13</f>
-			<e type="setAttackBox">a_hit</e>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_14</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_15</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_16</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_17</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_18</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_19</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_20</f>
-			<e type="setDelay">3</e>
-			<e type="setSound">Audio/Shisui/susanooslash.ogg</e>
-			<f>Shisui_Susanoo_21</f>
-			<e type="setAttackBox">f_hit</e>
-			<e type="setSound">Audio/Shisui/break.ogg</e>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_22</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_23</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_24</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_25</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_26</f>
-			<e type="setSound">Audio/Shisui/sharinggan1.ogg</e>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_27</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Susanoo_28</f>
-			<e type="setDelay">3</e>
-			<f>Shisui_Handseal_02</f>
-			<f>Shisui_Handseal_03</f>
+			<f>Shisui_Skill05_07</f>
+			<e type="setBuff">18</e>
 			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Shisui_Skill05_08</f>
+			<e type="setDelay">-5</e>
+			<f>Shisui_Skill05_09</f>
+			<e type="setDelay">-5</e>
+			<f>Shisui_Skill05_10</f>
+			<e type="setDelay">-5</e>
+			<f>Shisui_Skill05_11</f>
+			<e type="setDelay">-5</e>
+			<f>Shisui_Skill05_12</f>
+			<e type="setDelay">-5</e>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Shisui_WalkS_01</f>
+			<f>Shisui_WalkS_02</f>
+			<f>Shisui_WalkS_03</f>
+			<f>Shisui_WalkS_04</f>
+			<f>Shisui_WalkS_05</f>
+			<f>Shisui_WalkS_06</f>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">500</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Shisui_Skill05_13</f>
+			<f>Shisui_Skill05_14</f>
+			<f>Shisui_Skill05_15</f>
+			<f>Shisui_Skill05_16</f>
+			<f>Shisui_Skill05_17</f>
+			<f>Shisui_Skill05_18</f>
+			<e type="setSound">Audio/Shisui/K4_3.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Shisui_Skill05_19</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_20</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_21</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_22</f>
+			<f>Shisui_Skill05_23</f>
+			<f>Shisui_Skill05_17</f>
+			<f>Shisui_Skill05_18</f>
+			<e type="setSound">Audio/Shisui/K4_3.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Shisui_Skill05_19</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_20</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_21</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_22</f>
+			<f>Shisui_Skill05_23</f>
+			<f>Shisui_Skill05_24</f>
+			<f>Shisui_Skill05_25</f>
+			<f>Shisui_Skill05_26</f>
+			<e type="setSound">Audio/Shisui/JarumMeledak.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_27</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_28</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_29</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_26</f>
+			<e type="setSound">Audio/Shisui/JarumMeledak.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_27</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_28</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_29</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_26</f>
+			<e type="setSound">Audio/Shisui/JarumMeledak.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_27</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_28</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_29</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_26</f>
+			<e type="setSound">Audio/Shisui/JarumMeledak.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_27</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_28</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Shisui_Skill05_29</f>
+			<e type="setAttackBox">c_hit</e>
 		</frame>
 	</action>
 </unit>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ShisuiTuji</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Shisui_BlankWhite_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Shisui_BlankWhite_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Shisui_BlankWhite_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">reTransport</e>
+			<f>Shisui_BlankWhite_01</f>
+			<f>Shisui_BlankWhite_02</f>
+			<f>Shisui_BlankWhite_03</f>
+			<f>Shisui_BlankWhite_04</f>
+			<f>Shisui_BlankWhite_05</f>
+			<f>Shisui_map</f>
+			<e type="setDelay">180</e>
+			<f>Shisui_BlankWhite_05</f>
+			<f>Shisui_BlankWhite_06</f>
+			<f>Shisui_BlankWhite_07</f>
+			<f>Shisui_BlankWhite_08</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

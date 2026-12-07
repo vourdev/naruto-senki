@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ShisuiCaiDi</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Shisui_EXX01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Shisui_EXX01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Shisui_EXX01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1</p>
+			<p type="attackRangeX">900</p>
+			<p type="attackRangeY">320</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">reTransport</e>
+			<f>Shisui_EXX01</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shisui_EXX02</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shisui_EXX03</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shisui_EXX04</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shisui_EXX05</f>
+			<f>Shisui_EXX06</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shisui_EXX07</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shisui_EXX08</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shisui_EXX09</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shisui_EXX10</f>
+			<f>Shisui_EXX11</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shisui_EXX12</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shisui_EXX13</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shisui_EXX14</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>Shisui_EXX15</f>
+			<f>Shisui_BlankWhite_05</f>
+			<f>Shisui_BlankWhite_06</f>
+			<f>Shisui_BlankWhite_07</f>
+			<f>Shisui_BlankWhite_08</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

@@ -743,6 +743,7 @@
 			<f>Pain_Nagato_Skill05_39</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Pain_Nagato_Skill05_40</f>
+			<e type="setTransform">40</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">HizashiHasan</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Hasan</p>
+		</data>
+		<frame>
+			<f>Hizashi_Trigrams_Move_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Hizashi_Trigrams_Move_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">3000</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Hizashi/Hizashi_S5_91.ogg</e>
+			<f>Hizashi_Trigrams_Move_01</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_02</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_03</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_04</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_05</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_06</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_07</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_08</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_09</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_10</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_11</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_12</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_13</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_14</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_15</f>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_16</f>
+			<e type="setSound">Audio/Hizashi/Hizashi_S5_92.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Hizashi_Trigrams_Move_17</f>
+			<e type="setDelay">10</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
