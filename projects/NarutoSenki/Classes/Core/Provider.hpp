@@ -149,6 +149,9 @@
 #include "Shinobi/TobiExtermination.hpp"
 #include "Shinobi/Hizashi.hpp"
 #include "Shinobi/Delta.hpp"
+#include "Shinobi/Eida.hpp"
+#include "Shinobi/Mamushi.hpp"
+#include "Shinobi/Namida.hpp"
 
 // Bunshin
 #include "Shinobi/Bunshin/NarutoClone.hpp"
@@ -171,6 +174,7 @@
 #include "Kuchiyose/OugaYatsumeDog.hpp"
 #include "Kuchiyose/SumireKakeiNue.hpp"
 #include "Kuchiyose/Parents.hpp"
+#include "Kuchiyose/EidaDaemon.hpp"
 #include "Kuchiyose/Sanshouuo.hpp"
 #include "Kuchiyose/Saso.hpp"
 #include "Kuchiyose/Slug.hpp"
@@ -247,6 +251,10 @@ public:
 		// Ninja Pixel 4 batch
 		else if (name == "Sarada" || name == "SaradaAdult") ptr = new Sarada();
 		is("Delta") ptr = new Delta();
+		is("Eida") ptr = new Eida();
+		is("EidaDaemon") ptr = new EidaDaemon();
+		is("Mamushi") ptr = new Mamushi();
+		is("Namida") ptr = new Namida();
 		is("Kushina") ptr = new Kushina();
 		is("Pakura") ptr = new Pakura();
 		is("Hanzo") ptr = new Hanzo();

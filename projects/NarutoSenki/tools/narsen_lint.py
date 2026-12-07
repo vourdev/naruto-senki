@@ -94,6 +94,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "Jiraiya": [_ninja("SageJiraiya")],
     "Kankuro": [_kugutsu("Karasu"), _kugutsu("Sanshouuo"), _kugutsu("Saso")],
     "Chiyo": [_kugutsu("Parents")],
+    "Eida": [_kugutsu("EidaDaemon")],
     "Naruto": [_ninja("RikudoNaruto"), _ninja("SageNaruto"), _kuchiyose("Kurama")],
     "NarutoKuramaLink": [("deferred", "FinalNaruto"), ("deferred", "NarutoRikudou")],
     "Lee": [_ninja("RockLee")],

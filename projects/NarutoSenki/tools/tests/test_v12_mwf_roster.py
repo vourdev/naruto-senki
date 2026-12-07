@@ -73,14 +73,14 @@ class V12MwfRosterTests(unittest.TestCase):
 
         for rel in (
             UNIT_ROOT / "Ninja" / "Eida" / "Eida.xml",
-            UNIT_ROOT / "Kuchiyose" / "EidaDaemon" / "EidaDaemon.xml",
-            UNIT_ROOT / "Kuchiyose" / "EidaDaemon" / "EidaDaemon.plist",
+            UNIT_ROOT / "Kugutsu" / "EidaDaemon" / "EidaDaemon.xml",
+            UNIT_ROOT / "Kugutsu" / "EidaDaemon" / "EidaDaemon.plist",
             UNIT_ROOT / "Mon" / "EidaSanbao.xml",
             UNIT_ROOT / "Projectile" / "EidaDmnFx.xml",
         ):
             self.assertTrue(rel.is_file(), f"Missing Eida asset: {rel}")
 
-        daemon_plist = (UNIT_ROOT / "Kuchiyose" / "EidaDaemon" / "EidaDaemon.plist").read_text(encoding="utf-8")
+        daemon_plist = (UNIT_ROOT / "Kugutsu" / "EidaDaemon" / "EidaDaemon.plist").read_text(encoding="utf-8")
         dmnfx_xml = (UNIT_ROOT / "Projectile" / "EidaDmnFx.xml").read_text(encoding="utf-8")
         dmn_frames = re.findall(r"<f>([^<]+)</f>", dmnfx_xml)
         self.assertTrue(dmn_frames, "EidaDmnFx.xml has no frames")
@@ -90,7 +90,7 @@ class V12MwfRosterTests(unittest.TestCase):
     def test_v12_mwf_all_audio_ascii_ogg_and_cased(self) -> None:
         xml_paths = [
             UNIT_ROOT / "Ninja" / "Eida" / "Eida.xml",
-            UNIT_ROOT / "Kuchiyose" / "EidaDaemon" / "EidaDaemon.xml",
+            UNIT_ROOT / "Kugutsu" / "EidaDaemon" / "EidaDaemon.xml",
             UNIT_ROOT / "Mon" / "EidaSanbao.xml",
             UNIT_ROOT / "Projectile" / "EidaDmnFx.xml",
             UNIT_ROOT / "Ninja" / "Mamushi" / "Mamushi.xml",

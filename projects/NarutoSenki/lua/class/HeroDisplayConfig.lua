@@ -205,6 +205,10 @@ HeroDisplayConfig.Entries = {
     SaradaAdult    = { kanji = '宇智波佐良娜', name = 'UCHIHA SARADA' },
     MitsukiTBV     = { kanji = 'ミツキ',     name = 'MITSUKI TBV' },
     Delta          = { kanji = 'デルタ',     name = 'DELTA' },
+    -- V12 batch
+    Eida           = { kanji = 'エイダ',     name = 'EIDA' },
+    Mamushi        = { kanji = 'マムシ',     name = 'MAMUSHI' },
+    Namida         = { kanji = '雀乃なみだ', name = 'SUZUMENO NAMIDA' },
     Dummy          = { kanji = '木桩傀儡',   name = 'DUMMY' },
 }
 

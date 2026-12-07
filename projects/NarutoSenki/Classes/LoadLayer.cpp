@@ -245,6 +245,11 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		addSprites(mk_kugutsu_plist("Parents"));
 	}
+	else if (name == HeroEnum::Eida)
+	{
+		addSprites(mk_kugutsu_plist("EidaDaemon"));
+		KTools::prepareFileOGG(KugutsuEnum::EidaDaemon);
+	}
 	else if (name == HeroEnum::Naruto)
 	{
 		addSprites(mk_ninja_plist("RikudoNaruto"));
@@ -503,6 +508,11 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 	else if (name == HeroEnum::Sasori)
 	{
 		removeSprites(mk_kugutsu_plist("ThirdKazekage"));
+	}
+	else if (name == HeroEnum::Eida)
+	{
+		removeSprites(mk_kugutsu_plist("EidaDaemon"));
+		KTools::prepareFileOGG(KugutsuEnum::EidaDaemon, true);
 	}
 	else if (name == HeroEnum::MinatoHokage || name == HeroEnum::HokageMinato || name == HeroEnum::MinatoEdoKcm)
 	{

@@ -159,6 +159,10 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::TobiExtermination,
 	HeroEnum::Hizashi,
 	HeroEnum::Delta,
+	// V12 batch
+	HeroEnum::Eida,
+	HeroEnum::Mamushi,
+	HeroEnum::Namida,
 };
 
 constexpr size_t kHeroNum =  std::size(kHeroList);

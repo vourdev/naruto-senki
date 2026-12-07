@@ -34,6 +34,7 @@ static std::string resolveSummonOwnerId(const std::string &unitId)
 		{"PainKadal", "PainChikusudo"},
 		{"PainKepiting", "PainChikusudo"},
 		{"Parents", "Chiyo"},
+		{"EidaDaemon", "Eida"},
 		{"Sanshouuo", "Kankuro"},
 		{"Saso", "Kankuro"},
 		{"Slug", "Tsunade"},
