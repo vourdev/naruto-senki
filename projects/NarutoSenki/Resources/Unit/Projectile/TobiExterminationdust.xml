@@ -46,37 +46,26 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Dust2_01</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Dust2_02</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Dust2_03</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Dust2_04</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Dust2_05</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Dust2_06</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Dust2_07</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Dust2_08</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Dust2_09</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Dust2_10</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

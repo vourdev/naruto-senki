@@ -46,28 +46,20 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_2Hit_01</f>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_2Hit_02</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_2Hit_03</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_2Hit_04</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_2Hit_05</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_2Hit_06</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_2Hit_07</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

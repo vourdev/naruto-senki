@@ -24,19 +24,31 @@ public:
 		GenericShinobi::dead();
 	}
 
+	bool aiCanCast(int skill) override
+	{
+		if (_inSusanoo)
+			return false;
+		return GenericShinobi::aiCanCast(skill);
+	}
+
 	void attack(ABType type) override
 	{
-		if (type == NAttack && _skillChangeBuffValue == 18 && !_spcAttackType3.empty())
+		if (_inSusanoo)
 		{
-			if (_state != State::IDLE && _state != State::WALK)
+			if (type != NAttack)
 				return;
-			if (isPlayer() && !getGameLayer()->getSkillFinish() && !_isOnlySkillLocked)
-				return;
-			_attackValue = getSpcAttackValue3() ? getSpcAttackValue3() : getNAttackValue();
-			_attackType = _spcAttackType3;
-			_attackRangeX = _spcAttackRangeX3;
-			_attackRangeY = _spcAttackRangeY3;
-			nAttack();
+			if (_skillChangeBuffValue == 18 && !_spcAttackType3.empty())
+			{
+				if (_state != State::IDLE && _state != State::WALK)
+					return;
+				if (isPlayer() && !getGameLayer()->getSkillFinish() && !_isOnlySkillLocked)
+					return;
+				_attackValue = getSpcAttackValue3() ? getSpcAttackValue3() : getNAttackValue();
+				_attackType = _spcAttackType3;
+				_attackRangeX = _spcAttackRangeX3;
+				_attackRangeY = _spcAttackRangeY3;
+				nAttack();
+			}
 			return;
 		}
 		GenericShinobi::attack(type);
@@ -67,7 +79,7 @@ public:
 			_defense += 5000;
 			_isArmored = true;
 			_isOnlySkillLocked = true;
-			lockOugisButtons();
+			lockAllSkillButtons();
 			setBuffEffect("tBuff");
 			if (_hpBar)
 				_hpBar->setVisible(false);
@@ -159,7 +171,7 @@ private:
 			setNAttackAction(createAnimation(nattackArray, 10, false, true));
 
 		_isOnlySkillLocked = false;
-		unlockOugisButtons();
+		unlockAllSkillButtons();
 
 		if (hasTempAttackValue1())
 		{
@@ -172,6 +184,7 @@ private:
 		_nAttackRangeX = _baseNAttackRangeX;
 		_nAttackRangeY = _baseNAttackRangeY;
 		removeBuffEffect("sBuff");
+		removeActiveBuff("cBuff");
 		if (_hpBar)
 		{
 			_hpBar->setVisible(true);

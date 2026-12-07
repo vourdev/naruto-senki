@@ -49,7 +49,6 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setCommand">reTransport</e>
 			<f>Shisui_BlankWhite_01</f>
 			<f>Shisui_BlankWhite_02</f>
 			<f>Shisui_BlankWhite_03</f>

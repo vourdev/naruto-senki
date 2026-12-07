@@ -355,6 +355,7 @@
 			<p type="cd">1</p>
 		</data>
 		<frame>
+			<e type="setCommand">setInvincible</e>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<e type="setOugis">10</e>
 			<f>Mitsuki_Transform_01</f>

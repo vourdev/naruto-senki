@@ -113,7 +113,7 @@
 	<action name="skill01">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">500</p>
+			<p type="attackValue">406</p>
 			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">16</p>
 			<p type="cd">10</p>
@@ -162,7 +162,7 @@
 	<action name="skill02">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">550</p>
+			<p type="attackValue">750</p>
 			<p type="attackRangeX">16</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">10</p>
@@ -237,7 +237,7 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">700</p>
+			<p type="attackValue">367</p>
 			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">64</p>
 			<p type="cd">1</p>
@@ -303,7 +303,7 @@
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">1060</p>
+			<p type="attackValue">469</p>
 			<p type="attackRangeX">64</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
@@ -358,48 +358,48 @@
 			<e type="setOugis">10</e>
 			<e type="setChargeB">100</e>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setAttackBox">n_hit</e>
+			
 			<e type="setSound">Audio/Suigetsu/water2.ogg</e>
 			<f>Suigetsu_Skill05_38</f>
 			<e type="setChargeB">100</e>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setAttackBox">n_hit</e>
+			
 			<f>Suigetsu_Skill05_39</f>
 			<e type="setChargeB">100</e>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setAttackBox">n_hit</e>
+			
 			<f>Suigetsu_Skill05_40</f>
 			<e type="setChargeB">100</e>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setAttackBox">n_hit</e>
+			
 			<f>Suigetsu_Skill05_41</f>
 			<e type="setChargeB">100</e>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setAttackBox">n_hit</e>
+			
 			<f>Suigetsu_Skill05_37</f>
 			<e type="setChargeB">100</e>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setAttackBox">n_hit</e>
+			
 			<f>Suigetsu_Skill05_38</f>
 			<e type="setChargeB">100</e>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setAttackBox">n_hit</e>
+			
 			<f>Suigetsu_Skill05_39</f>
 			<e type="setChargeB">100</e>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setAttackBox">n_hit</e>
+			
 			<f>Suigetsu_Skill05_40</f>
 			<e type="setChargeB">100</e>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setAttackBox">n_hit</e>
+			
 			<f>Suigetsu_Skill05_41</f>
 			<e type="setChargeB">100</e>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setAttackBox">n_hit</e>
+			
 			<f>Suigetsu_Skill05_42</f>
 			<e type="setChargeB">100</e>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setAttackBox">n_hit</e>
+			
 			<f>Suigetsu_Skill05_43</f>
 			<f>Suigetsu_Skill05_35</f>
 			<f>Suigetsu_Skill05_34</f>
@@ -456,7 +456,7 @@
 	<action name="skill12">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">0</p>
+			<p type="attackValue">650</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">0</p>

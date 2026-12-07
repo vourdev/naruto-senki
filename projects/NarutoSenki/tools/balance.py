@@ -52,6 +52,7 @@ HEROES = {
     "Kakuzu": "one_form",
     # V5 kit replacements (Isshiki is listed above)
     "Shisui": "one_form",
+    "Suigetsu": "one_form",
     "TobiExtermination": "one_form",
     "Hizashi": "one_form",
     "Delta": "one_form",
@@ -124,7 +125,7 @@ NOT_ON_CURVE = frozenset([
     "Kidomaru", "Kimimaro", "Konan", "Kushimaru", "Lee", "Menma", "Mifune",
     "MinatoHokage", "Naruto", "Omoi", "Orochimaru",
     "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
-    "Sakura", "Sasori", "Shikamaru", "Shino", "Suigetsu", "Tayuya", "Temari",
+    "Sakura", "Sasori", "Shikamaru", "Shino", "Tayuya", "Temari",
     "Torune", "Tsunade", "Utakata", "Zabuza", "Zetsu"
 ])
 

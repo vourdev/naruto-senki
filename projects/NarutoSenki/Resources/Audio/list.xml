@@ -3708,4 +3708,7 @@
 	<path src="TobiExtermination">Audio\TobiExtermination\S3.ogg</path>
 	<path src="TobiExtermination">Audio\TobiExtermination\S4.ogg</path>
 	<path src="TobiExtermination">Audio\TobiExtermination\S5.ogg</path>
+	<path src="PainBreakArmor">Audio\Ougis\PainBreakArmor_ougis.ogg</path>
+	<path src="Intro">Audio\Intro\TobiExtermination.ogg</path>
+	<path src="Ougis">Audio\Ougis\TobiExtermination_ougis.ogg</path>
 </file>

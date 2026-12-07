@@ -41,7 +41,6 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setCommand">reTransport</e>
 			<e type="setJump">true</e>
 			<e type="setJump">false</e>
 			<e type="setJump">true</e>

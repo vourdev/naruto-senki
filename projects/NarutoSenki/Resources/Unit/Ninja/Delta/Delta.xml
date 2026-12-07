@@ -127,7 +127,6 @@
 			<e type="setDelay">2</e>
 			<f>Delta_Skill01_05</f>
 			<e type="setAttackBox">s_hit</e>
-			<e type="setCommand">setGainCKR</e>
 			<e type="setDelay">2</e>
 			<f>Delta_Skill01_06</f>
 			<e type="setDelay">2</e>
@@ -135,8 +134,6 @@
 			<e type="setDelay">2</e>
 			<f>Delta_Skill01_08</f>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setCommand">setGainCKR</e>
-			<e type="setCommand">setGainCKR</e>
 			<e type="setDelay">2</e>
 			<f>Delta_Skill01_09</f>
 			<e type="setDelay">2</e>
@@ -144,7 +141,6 @@
 			<e type="setDelay">2</e>
 			<f>Delta_Skill01_11</f>
 			<e type="setAttackBox">s_hit</e>
-			<e type="setCommand">setGainCKR</e>
 			<e type="setSound">Audio/Delta/Absor.ogg</e>
 			<e type="setDelay">2</e>
 			<f>Delta_Skill01_12</f>
@@ -153,8 +149,6 @@
 			<e type="setDelay">2</e>
 			<f>Delta_Skill01_14</f>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setCommand">setGainCKR</e>
-			<e type="setCommand">setGainCKR</e>
 			<e type="setDelay">2</e>
 			<f>Delta_Skill01_15</f>
 			<e type="setDelay">2</e>
@@ -162,7 +156,6 @@
 			<e type="setDelay">2</e>
 			<f>Delta_Skill01_17</f>
 			<e type="setAttackBox">s_hit</e>
-			<e type="setCommand">setGainCKR</e>
 			<e type="setDelay">2</e>
 			<f>Delta_Skill01_18</f>
 			<e type="setDelay">2</e>
@@ -170,8 +163,6 @@
 			<e type="setDelay">2</e>
 			<f>Delta_Skill01_20</f>
 			<e type="setAttackBox">s_hit</e>
-			<e type="setCommand">setGainCKR</e>
-			<e type="setCommand">setGainCKR</e>
 			<e type="setDelay">2</e>
 			<f>Delta_Skill01_21</f>
 			<e type="setDelay">2</e>
@@ -428,11 +419,8 @@
 			<f>Delta_Skill05_44</f>
 			<f>Delta_Skill05_45</f>
 			<f>Delta_KnockDown_03</f>
-			<e type="setCommand">setDead</e> 
- ❗
- --20x       
-        
-  <e type="setCommand">reInvincible</e>
+			<e type="setCommand">setDead</e>
+			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 </unit>

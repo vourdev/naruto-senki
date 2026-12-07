@@ -47,37 +47,23 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Slash5Tobi_01</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Slash5Tobi_02</f>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Slash5Tobi_03</f>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Slash5Tobi_04</f>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Slash5Tobi_05</f>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Slash5Tobi_06</f>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Slash5Tobi_07</f>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Slash5Tobi_08</f>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Slash5Tobi_09</f>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Slash5Tobi_10</f>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Slash5Tobi_11</f>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Slash5Tobi_12</f>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_Slash5Tobi_13</f>
-			<e type="setMove">-9.5</e>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

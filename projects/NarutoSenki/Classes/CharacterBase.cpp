@@ -6438,13 +6438,16 @@ bool CharacterBase::tryFollowUpTarget(CharacterBase *target, float chaseRange)
 
 	if (target->getDEF() < 5000 && !_isArmored)
 	{
-		if (safeOugi && gl && gl->_isOugis2Game)
+		if (safeOugi && gl && gl->_isOugis2Game && aiCanCast(5))
 			consider(OUGIS2, _isCanOugis2, getSAttackValue5(), _sAttackRangeX5, _sAttackType5);
-		if (safeOugi)
+		if (safeOugi && aiCanCast(4))
 			consider(OUGIS1, _isCanOugis1, getSAttackValue4(), _sAttackRangeX4, _sAttackType4);
-		consider(SKILL3, _isCanSkill3, getSAttackValue3(), _sAttackRangeX3, _sAttackType3);
-		consider(SKILL2, _isCanSkill2, getSAttackValue2(), _sAttackRangeX2, _sAttackType2);
-		consider(SKILL1, _isCanSkill1, getSAttackValue1(), _sAttackRangeX1, _sAttackType1);
+		if (aiCanCast(3))
+			consider(SKILL3, _isCanSkill3, getSAttackValue3(), _sAttackRangeX3, _sAttackType3);
+		if (aiCanCast(2))
+			consider(SKILL2, _isCanSkill2, getSAttackValue2(), _sAttackRangeX2, _sAttackType2);
+		if (aiCanCast(1))
+			consider(SKILL1, _isCanSkill1, getSAttackValue1(), _sAttackRangeX1, _sAttackType1);
 	}
 
 	if (bestDmg == 0)

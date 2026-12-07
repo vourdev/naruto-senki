@@ -387,7 +387,7 @@
 			<f>Shisui_Skill04_12</f>
 			<f>Shisui_Skill04_12</f>
 			<f>Shisui_Skill04_12</f>
-			<e type="setDelay">70</e>
+			<e type="setDelay">25</e>
 			<f>Shisui_Skill04_12</f>
 			<e type="setMon">ShisuiCaiDi</e>
 			<e type="setSound">Audio/Shisui/EffectSkill4_5.ogg</e>

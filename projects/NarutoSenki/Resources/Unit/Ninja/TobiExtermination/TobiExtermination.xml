@@ -32,7 +32,6 @@
 			<f>TobiExtermination_Idle_05</f>
 			<f>TobiExtermination_Idle_06</f>
 			<f>TobiExtermination_Idle_07</f>
-			<e type="setSound">Audio/TobiExtermination/kamui.ogg</e>
 			<f>TobiExtermination_Idle_08</f>
 			<e type="setDelay">-7</e>
 			<f>TobiExtermination_Idle_09</f>

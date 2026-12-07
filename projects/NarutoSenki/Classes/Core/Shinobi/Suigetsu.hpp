@@ -160,10 +160,21 @@ public:
 		checkHealingState();
 	}
 
+	bool aiCanCast(int skill) override
+	{
+		if (_inWaterStance)
+			return false;
+		return Hero::aiCanCast(skill);
+	}
+
 	void changeAction() override
 	{
+		if (_inWaterStance)
+			return;
+		_inWaterStance = true;
 		setTempAttackValue1(getNAttackValue());
-		setNAttackValue(1960);
+		_waterAttack = getSpcAttackValue3() ? getSpcAttackValue3() : getNAttackValue();
+		setNAttackValue(_waterAttack);
 
 		_isOnlySkillLocked = true;
 
@@ -172,11 +183,14 @@ public:
 
 		_isArmored = true;
 
-		setIdleAction(createAnimation(skillSPC1Array, 5, true, false));
-		setWalkAction(createAnimation(skillSPC2Array, 10, true, false));
-		setNAttackAction(createAnimation(skillSPC3Array, 10, false, true));
+		if (skillSPC1Array)
+			setIdleAction(createAnimation(skillSPC1Array, 5, true, false));
+		if (skillSPC2Array)
+			setWalkAction(createAnimation(skillSPC2Array, 10, true, false));
+		if (skillSPC3Array)
+			setNAttackAction(createAnimation(skillSPC3Array, 10, false, true));
 
-		lockOugisButtons();
+		lockAllSkillButtons();
 	}
 
 	void setActionResume() override
@@ -184,19 +198,29 @@ public:
 		_isArmored = false;
 		if (hasTempAttackValue1())
 		{
-			setNAttackValue(getTempAttackValue1());
+			int gained = MAX(0, (int)getNAttackValue() - _waterAttack);
+			setNAttackValue(getTempAttackValue1() + gained);
 			setTempAttackValue1(0);
 		}
 		_isOnlySkillLocked = false;
-		unlockOugisButtons();
+		unlockAllSkillButtons();
+		removeActiveBuff("cBuff");
 
 		_nAttackRangeX = 16;
 		_nAttackRangeY = 48;
 
-		setIdleAction(createAnimation(idleArray, 5, true, false));
-		setWalkAction(createAnimation(walkArray, 10, true, false));
-		setNAttackAction(createAnimation(nattackArray, 10, false, true));
+		if (idleArray)
+			setIdleAction(createAnimation(idleArray, 5, true, false));
+		if (walkArray)
+			setWalkAction(createAnimation(walkArray, 10, true, false));
+		if (nattackArray)
+			setNAttackAction(createAnimation(nattackArray, 10, false, true));
 
 		_skillChangeBuffValue = 0;
+		_inWaterStance = false;
 	}
+
+private:
+	int _waterAttack = 0;
+	bool _inWaterStance = false;
 };

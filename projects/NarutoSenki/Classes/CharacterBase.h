@@ -765,6 +765,7 @@ protected:
 	static bool isTargetSafeForOugi(CharacterBase *target);
 	bool hasFollowUpOpportunity(CharacterBase *target);
 	bool tryFollowUpTarget(CharacterBase *target, float chaseRange = 260.0f);
+	virtual bool aiCanCast(int skill) { return true; }
 	bool isTrainingMode() const;
 	bool isInBaseXRange(float konohaTiles, float akatsukiTiles)
 	{

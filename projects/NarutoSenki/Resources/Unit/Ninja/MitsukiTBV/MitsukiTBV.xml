@@ -364,10 +364,8 @@
 			<p type="cd">1</p>
 		</data>
 		<frame>
-
---Trans
-   
-        <f>MitsukiTBV_Transform_01</f>
+			<e type="setCommand">setInvincible</e>
+			<f>MitsukiTBV_Transform_01</f>
 			<e type="setSound">Audio/MitsukiTBV/MitsukiTransBom.ogg</e>
 			<f>MitsukiTBV_Transform_02</f>
 			<e type="setAttackBox">f_hit</e>
@@ -396,6 +394,7 @@
 			<e type="setSound">Audio/MitsukiTBV/MitsukiGrapHand.ogg</e>
 			<e type="setDelay">3</e>
 			<e type="setMon">MitsukiTBVBugTomado</e>
+			<e type="setBullet">MitsukiTBVSageMitsukiAura</e>
 			<f>MitsukiTBV_SageGaara_Ulti_02</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">3</e>
@@ -437,11 +436,9 @@
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">0</p>
-			<p type="cd">10</p>
+			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setBullet">MitsukiTBVSageMitsukiAura</e>
-			<e type="setSound">Audio/MitsukiTBV/AuraGate.ogg</e>
 			<f>MitsukiTBV_SageGaara_Idle_01</f>
 			<f>MitsukiTBV_SageGaara_Idle_02</f>
 			<f>MitsukiTBV_SageGaara_Idle_03</f>
@@ -456,11 +453,9 @@
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">0</p>
-			<p type="cd">10</p>
+			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setBullet">MitsukiTBVSageMitsukiAura</e>
-			<e type="setSound">Audio/MitsukiTBV/AuraGate.ogg</e>
 			<e type="setMove">6</e>
 			<f>MitsukiTBV_SageGaara_Walk_01</f>
 			<e type="setMove">6</e>
@@ -481,10 +476,9 @@
 			<p type="attackValue">210</p>
 			<p type="attackRangeX">10</p>
 			<p type="attackRangeY">48</p>
-			<p type="cd">10</p>
+			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setBullet">MitsukiTBVSageMitsukiAura</e>
 			<f>MitsukiTBV_SageGaara_Atk_01</f>
 			<e type="setSound">Audio/MitsukiTBV/hit3.ogg</e>
 			<f>MitsukiTBV_SageGaara_Atk_02</f>

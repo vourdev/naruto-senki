@@ -47,43 +47,30 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N2T_01</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N2T_02</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N2T_03</f>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N2T_04</f>
 			<e type="setAttackBox">n_hit</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N2T_05</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N2T_06</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N2T_07</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N2T_08</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N2T_09</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N2T_10</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N2T_11</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N2T_12</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N2T_13</f>
 			<e type="setDelay">-5</e>
 			<e type="setDetonation">0</e>

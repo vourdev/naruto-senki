@@ -42,30 +42,23 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">260</p>
+			<p type="attackValue">0</p>
 			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setMove">-9.5</e>
 			<f>Hizashi_Byakugan_Move_01</f>
-			<e type="setMove">-9.5</e>
 			<f>Hizashi_Byakugan_Move_02</f>
-			<e type="setMove">-9.5</e>
 			<f>Hizashi_Byakugan_Move_03</f>
-			<e type="setMove">-9.5</e>
 			<e type="setSound">Audio/Hizashi/Hizashi_S1_2.ogg</e>
 			<f>Hizashi_Byakugan_Move_04</f>
-			<e type="setMove">-9.5</e>
 			<f>Hizashi_Byakugan_Move_05</f>
-			<e type="setMove">-9.5</e>
 			<f>Hizashi_Byakugan_Move_06</f>
-			<e type="setMove">-9.5</e>
 			<f>Hizashi_Byakugan_Move_07</f>
-			<e type="setMove">-9.5</e>
 			<f>Hizashi_Blank_Move_01</f>
-			<e type="setDelay">360</e>
+			<e type="setDelay">10</e>
+			<e type="setDetonation">0</e>
 		</frame>
 	</action>
 </unit>

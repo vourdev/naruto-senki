@@ -37,7 +37,6 @@
 	</action>
 	<action name="Dead">
 		<frame>
-			<e type="setCommand">reTransport</e>
 			<e type="setChargeB">-10</e>
 			<f>SaradaAdult_Nol</f>
 			<e type="setSound">Audio/SaradaAdult/Sharingan.ogg</e>
@@ -63,7 +62,6 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setCommand">reTransport</e>
 			<e type="setSound">Audio/SaradaAdult/Sharingan.ogg</e>
 			<f>SaradaAdult_skill05_22</f>
 			<f>SaradaAdult_skill05_23</f>

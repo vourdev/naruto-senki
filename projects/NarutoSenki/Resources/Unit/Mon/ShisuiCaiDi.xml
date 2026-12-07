@@ -49,7 +49,6 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setCommand">reTransport</e>
 			<f>Shisui_EXX01</f>
 			<e type="setAttackBox">n_hit</e>
 			<f>Shisui_EXX02</f>

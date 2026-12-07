@@ -47,17 +47,12 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N3T_01</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N3T_02</f>
 			<e type="setDelay">-5</e>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N3T_03</f>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N3T_04</f>
-			<e type="setMove">-9.5</e>
 			<f>TobiExtermination_N3T_05</f>
 			<e type="setDetonation">0</e>
 		</frame>
