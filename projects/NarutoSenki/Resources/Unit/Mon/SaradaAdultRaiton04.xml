@@ -7,7 +7,7 @@
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">11</p>
 			<p type="cd">900</p>
-			<p type="behaviour">Effect</p>
+			<p type="behaviour">Snake</p>
 		</data>
 		<frame>
 			<f>SaradaAdult_skill01Ex3_22</f>

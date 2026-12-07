@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -64,7 +64,7 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">100</p>
+			<p type="attackValue">40</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">16</p>
 			<p type="cd">0</p>
@@ -132,10 +132,10 @@
 	<action name="skill01">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">456</p>
+			<p type="attackValue">182</p>
 			<p type="attackRangeX">11</p>
 			<p type="attackRangeY">15</p>
-			<p type="cd">1</p>
+			<p type="cd">10</p>
 		</data>
 		<frame>
 			<e type="setSound">Audio/PainBreakArmor/bsa.ogg</e>
@@ -145,7 +145,7 @@
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill01_03</f>
 			<e type="setAttackBox">ab_hit</e>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill01_04</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill01_05</f>
@@ -153,14 +153,14 @@
 			<f>PainBreakArmor_Skill01_06</f>
 			<e type="setSound">Audio/PainBreakArmor/k.ogg</e>
 			<f>PainBreakArmor_Skill01_07</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill01_08</f>
 			<f>PainBreakArmor_Skill01_09</f>
 			<f>PainBreakArmor_Skill01_10</f>
 			<e type="setMove">145</e>
 			<e type="setSound">Audio/PainBreakArmor/ss.ogg</e>
 			<f>PainBreakArmor_Skill01_11</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill01_12</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill01_13</f>
@@ -173,10 +173,10 @@
 	<action name="skill02">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">900</p>
+			<p type="attackValue">210</p>
 			<p type="attackRangeX">192</p>
 			<p type="attackRangeY">64</p>
-			<p type="cd">1</p>
+			<p type="cd">15</p>
 		</data>
 		<frame>
 			<f>PainBreakArmor_Skill02_01</f>
@@ -189,7 +189,7 @@
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill02_05</f>
 			<e type="setAttackBox">ab_hit</e>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill02_06</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill02_07</f>
@@ -201,12 +201,12 @@
 			<f>PainBreakArmor_Skill02_10</f>
 			<f>PainBreakArmor_Skill02_11</f>
 			<f>PainBreakArmor_Skill02_12</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill02_13</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill02_14</f>
 			<f>PainBreakArmor_Skill02_15</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill02_16</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill02_17</f>
@@ -216,10 +216,10 @@
 	<action name="skill03">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">320</p>
+			<p type="attackValue">448</p>
 			<p type="attackRangeX">160</p>
 			<p type="attackRangeY">64</p>
-			<p type="cd">1</p>
+			<p type="cd">20</p>
 		</data>
 		<frame>
 			<f>PainBreakArmor_Skill03_01</f>
@@ -229,7 +229,7 @@
 			<f>PainBreakArmor_Skill03_04</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill03_05</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill03_06</f>
 			<f>PainBreakArmor_Skill03_07</f>
 			<e type="setAttackBox">l_hit</e>
@@ -237,7 +237,7 @@
 			<f>PainBreakArmor_Skill03_09</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill03_10</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill03_11</f>
 			<f>PainBreakArmor_Skill03_12</f>
 			<e type="setAttackBox">l_hit</e>
@@ -249,7 +249,7 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">250</p>
+			<p type="attackValue">295</p>
 			<p type="attackRangeX">48</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
@@ -258,7 +258,7 @@
 			<f>PainBreakArmor_Skill04_01</f>
 			<e type="setSound">Audio/PainBreakArmor/cb.ogg</e>
 			<f>PainBreakArmor_Skill04_02</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill04_03</f>
 			<e type="setSound">Audio/PainBreakArmor/jmk.ogg</e>
 			<f>PainBreakArmor_Skill04_04</f>
@@ -277,13 +277,13 @@
 			<f>PainBreakArmor_Skill04_13</f>
 			<e type="setSound">Audio/PainBreakArmor/cbce.ogg</e>
 			<f>PainBreakArmor_Skill04_14</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill04_15</f>
 			<f>PainBreakArmor_Skill04_16</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill04_17</f>
 			<f>PainBreakArmor_Skill04_18</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill04_19</f>
 			<f>PainBreakArmor_Skill04_20</f>
 			<e type="setAttackBox">l_hit</e>
@@ -299,7 +299,7 @@
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill04_29</f>
 			<f>PainBreakArmor_Skill04_30</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill04_31</f>
 			<f>PainBreakArmor_Skill04_32</f>
 			<f>PainBreakArmor_Skill04_33</f>
@@ -315,7 +315,7 @@
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill04_40</f>
 			<f>PainBreakArmor_Skill04_41</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill04_42</f>
 			<f>PainBreakArmor_Skill04_43</f>
 			<f>PainBreakArmor_Skill04_44</f>
@@ -324,7 +324,7 @@
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">250</p>
+			<p type="attackValue">421</p>
 			<p type="attackRangeX">48</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
@@ -339,7 +339,7 @@
 			<f>PainBreakArmor_Skill05_04</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill05_05</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill05_06</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill05_07</f>
@@ -349,7 +349,7 @@
 			<f>PainBreakArmor_Skill05_10</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill05_11</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill05_12</f>
 			<f>PainBreakArmor_Skill05_13</f>
 			<e type="setAttackBox">l_hit</e>
@@ -358,7 +358,7 @@
 			<f>PainBreakArmor_Skill05_16</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill05_17</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill05_18</f>
 			<f>PainBreakArmor_Skill05_19</f>
 			<e type="setAttackBox">l_hit</e>
@@ -373,13 +373,13 @@
 			<f>PainBreakArmor_Skill05_25</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill05_26</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill05_27</f>
 			<f>PainBreakArmor_Skill05_28</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill05_29</f>
 			<f>PainBreakArmor_Skill05_30</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill05_31</f>
 			<f>PainBreakArmor_Skill05_32</f>
 			<e type="setAttackBox">l_hit</e>
@@ -395,18 +395,18 @@
 			<f>PainBreakArmor_Skill05_39</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill05_40</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill05_41</f>
 			<f>PainBreakArmor_Skill05_42</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill05_43</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill05_44</f>
 			<f>PainBreakArmor_Skill05_45</f>
 			<f>PainBreakArmor_Skill05_46</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill05_47</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>PainBreakArmor_Skill05_48</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainBreakArmor_Skill05_49</f>

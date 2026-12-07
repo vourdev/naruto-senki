@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -82,7 +82,7 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">80</p>
+			<p type="attackValue">25</p>
 			<p type="attackRangeX">10</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">0</p>
@@ -194,7 +194,6 @@
 			<e type="setDelay">-1</e>
 			<e type="setSound">Audio/Effect/blade.ogg</e>
 			<e type="setAttackBox">l_hit</e>
-			<e type="setAttackBox">l_hit</e>
 			<f>SaradaAdult_Natk_17</f>
 			<e type="setDelay">-1</e>
 			<f>SaradaAdult_Natk_18</f>
@@ -206,7 +205,6 @@
 			<e type="setSound">Audio/SaradaAdult/blade0.ogg</e>
 			<e type="setAttackBox">l_hit</e>
 			<e type="setSound">Audio/SaradaAdult/nAtk.ogg</e>
-			<e type="setAttackBox">l_hit</e>
 			<f>SaradaAdult_Natk_21</f>
 			<e type="setDelay">-1</e>
 			<f>SaradaAdult_Natk_22</f>
@@ -229,7 +227,6 @@
 			<e type="setDelay">-2</e>
 			<e type="setSound">Audio/Effect/blade.ogg</e>
 			<e type="setAttackBox">l_hit</e>
-			<e type="setAttackBox">l_hit</e>
 			<f>SaradaAdult_Natk_17</f>
 			<e type="setDelay">-1</e>
 			<f>SaradaAdult_Natk_18</f>
@@ -241,7 +238,6 @@
 			<e type="setSound">Audio/SaradaAdult/blade0.ogg</e>
 			<e type="setAttackBox">l_hit</e>
 			<e type="setSound">Audio/SaradaAdult/nAtk.ogg</e>
-			<e type="setAttackBox">l_hit</e>
 			<f>SaradaAdult_Natk_21</f>
 			<e type="setDelay">-1</e>
 			<f>SaradaAdult_Natk_22</f>
@@ -264,7 +260,6 @@
 			<e type="setDelay">-2</e>
 			<e type="setSound">Audio/Effect/blade.ogg</e>
 			<e type="setAttackBox">l_hit</e>
-			<e type="setAttackBox">l_hit</e>
 			<f>SaradaAdult_Natk_17</f>
 			<e type="setDelay">-1</e>
 			<f>SaradaAdult_Natk_18</f>
@@ -276,7 +271,6 @@
 			<e type="setSound">Audio/SaradaAdult/blade0.ogg</e>
 			<e type="setAttackBox">l_hit</e>
 			<e type="setSound">Audio/SaradaAdult/nAtk.ogg</e>
-			<e type="setAttackBox">l_hit</e>
 			<f>SaradaAdult_Natk_21</f>
 			<e type="setDelay">-1</e>
 			<f>SaradaAdult_Natk_22</f>
@@ -288,7 +282,7 @@
 	<action name="skill01">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">40</p>
+			<p type="attackValue">160</p>
 			<p type="attackRangeX">20</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">15</p>
@@ -365,20 +359,6 @@
 		  <f>SaradaAdult_skill02_17</f>
 			<e type="setSound">Audio/SaradaAdult/raitonsfx.ogg</e>
 			<e type="setAttackBox">f_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
 			<f>SaradaAdult_skill02_18</f>
 			<f>SaradaAdult_skill02_19</f>
 			<f>SaradaAdult_skill02_20</f>
@@ -390,7 +370,7 @@
 	<action name="skill02">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">120</p>
+			<p type="attackValue">530</p>
 			<p type="attackRangeX">10</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">15</p>
@@ -418,12 +398,6 @@
 			<f>SaradaAdult_skill01_09</f>
 			<f>SaradaAdult_skill01_10</f>
 			<e type="setAttackBox">b_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
 			<f>SaradaAdult_skill01_11</f>
 			<f>SaradaAdult_skill01_12</f>
 			<f>SaradaAdult_skill01_13</f>
@@ -465,7 +439,7 @@
 	<action name="skill03">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">325</p>
+			<p type="attackValue">840</p>
 			<p type="attackRangeX">20</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">25</p>
@@ -498,10 +472,6 @@
 			<f>SaradaAdult_skill03_10</f>
 			<f>SaradaAdult_skill03_11</f>
 			<e type="setAttackBox">f_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
 			<f>SaradaAdult_skill03_12</f>
 			<f>SaradaAdult_skill03_13</f>
 			<f>SaradaAdult_skill03_14</f>
@@ -511,7 +481,7 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">370</p>
+			<p type="attackValue">589</p>
 			<p type="attackRangeX">10</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
@@ -555,18 +525,15 @@
 			<e type="setDelay">3</e>
 			<f>SaradaAdult_skill04_16</f>
 			<e type="setAttackBox">ac_hit</e>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">3</e>
 			<f>SaradaAdult_skill04_17</f>
 			<e type="setDelay">3</e>
 			<f>SaradaAdult_skill04_18</f>
 			<e type="setAttackBox">ac_hit</e>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">3</e>
 			<f>SaradaAdult_skill04_19</f>
 			<e type="setDelay">3</e>
 			<f>SaradaAdult_skill04_20</f>
-			<e type="setAttackBox">ac_hit</e>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">3</e>
 			<f>SaradaAdult_skill04_21</f>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -107,10 +107,10 @@
 	<action name="skill01">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">25</p>
+			<p type="attackValue">418</p>
 			<p type="attackRangeX">50</p>
 			<p type="attackRangeY">48</p>
-			<p type="cd">30</p>
+			<p type="cd">18</p>
 		</data>
 		<frame>
 			<e type="setSound">Audio/Delta/A.ogg</e>
@@ -182,7 +182,7 @@
 	<action name="skill02">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">81</p>
+			<p type="attackValue">205</p>
 			<p type="attackRangeX">15</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">15</p>
@@ -232,15 +232,6 @@
 			<f>Delta_Skill02_16</f>
 			<f>Delta_Skill02_17</f>
 			<e type="setAttackBox">f_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
 			<f>Delta_Skill02_18</f>
 			<f>Delta_Skill02_19</f>
 			<f>Delta_Skill02_20</f>
@@ -254,7 +245,7 @@
 	<action name="skill03">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">260</p>
+			<p type="attackValue">300</p>
 			<p type="attackRangeX">15</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">25</p>
@@ -327,7 +318,7 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">720</p>
+			<p type="attackValue">1100</p>
 			<p type="attackRangeX">45</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
@@ -352,8 +343,6 @@
 			<f>Delta_Skill04_12</f>
 			<f>Delta_Skill04_13</f>
 			<e type="setAttackBox">f_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
 			<f>Delta_Skill04_14</f>
 			<f>Delta_Skill04_15</f>
 			<f>Delta_Skill04_16</f>
@@ -368,7 +357,7 @@
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">550</p>
+			<p type="attackValue">782</p>
 			<p type="attackRangeX">60</p>
 			<p type="attackRangeY">100</p>
 			<p type="cd">1</p>
@@ -424,17 +413,6 @@
 			<f>Delta_Skill05_33</f>
 			<e type="setAttackBox">f2_hit</e>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
-			<e type="setAttackBox">bl_hit</e>
 			<f>Delta_Skill05_34</f>
 			<f>Delta_Skill05_35</f>
 			<f>Delta_Skill05_36</f>

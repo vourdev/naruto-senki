@@ -52,11 +52,14 @@ HEROES = {
     "Kakuzu": "one_form",
     # V5 kit replacements (Isshiki is listed above)
     "Shisui": "one_form",
+    "AssassinObito": "one_form",
+    "Hizashi": "one_form",
+    "Delta": "one_form",
     "Hinata": "one_form",
     "Kiba": "one_form",
     # V7 Pain batch: Tendo replaces the old Pain kit, Nagato Edo Tensei is its own hero and the
     # three Paths are stand-alone one-form heroes (there is no Pain -> Nagato transform any more).
-    "Pain": "one_form", "Nagato": "one_form",
+    "Pain": "two_form_base", "PainBreakArmor": "two_form_final", "Nagato": "one_form",
     "PainChikusudo": "one_form", "PainNingendo": "one_form", "NagatoKid": "one_form",
     "PainShurado": "one_form",
     # V8 sprite pack batch (Konan's kit was replaced by the "Konan Akatsuki" pack in the same batch)
@@ -65,7 +68,7 @@ HEROES = {
     # V9 sprite pack batch + ported Neji & Karin kit replacements
     "RikudoSennin": "one_form", "UzumakiAshina": "one_form", "UzumakiMito": "one_form",
     "Neji": "one_form", "Karin": "one_form",
-    "Sarada": "one_form", "Kushina": "one_form", "Pakura": "one_form", "Hanzo": "one_form",
+    "Sarada": "two_form_base", "SaradaAdult": "two_form_final", "Kushina": "one_form", "Pakura": "one_form", "Hanzo": "one_form",
     "Deepa": "one_form", "Inojin": "one_form", "Jura": "one_form", "Shibai": "one_form",
     "Tsubaki": "one_form", "Urashiki": "one_form", "Code": "one_form",
     # Muu: imported from the kugutsu pack (Cee slot replaced)
@@ -100,7 +103,7 @@ HEROES = {
     "KonohamaruAdult": "one_form",
     # V6 Boruto-era packages
     "Kawaki": "two_form_base", "KawakiAdult": "two_form_final",
-    "Mitsuki": "one_form",
+    "Mitsuki": "two_form_base", "MitsukiTBV": "two_form_final",
     "OugaYatsume": "one_form",
     "Matsuri": "one_form",
     "KillerBee": "one_form",
@@ -160,7 +163,8 @@ BEAST_MODE = {"OugaYatsume": {"skill": "skill03", "nattack": "skill09",
 # Heroes with a 4-button HUD (skill05 unused/hidden; skill03 carries their main special).
 FOUR_SKILL_HEROES = frozenset(["NagatoKid"])
 BUFF_TRANSFORM_ATTACK = {"Hamura": "skill12",
-                         "NarutoKuramaLink": "skill12", "Deepa": "skill12"}
+                         "NarutoKuramaLink": "skill12", "Deepa": "skill12",
+                         "Shisui": "skill12", "MitsukiTBV": "skill12"}
 SWING_INTERVAL = 1.5
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
 TOLERANCE = 0.25          # within +-25% of the curve target
