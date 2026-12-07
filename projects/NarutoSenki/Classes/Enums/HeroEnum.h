@@ -211,7 +211,7 @@ namespace HeroEnum
 	mk_const(MetalLee);
 	mk_const(SumireKakei);
 	mk_const(PainBreakArmor);
-	mk_const(AssassinObito);
+	mk_const(TobiExtermination);
 	mk_const(Hizashi);
 	mk_const(SaradaAdult);
 	mk_const(MitsukiTBV);

@@ -199,7 +199,7 @@ public:
 			{"Rasa", "RASA"},
 			{"ObitoWar", "OBITO (WAR MASK)"},
 			{"KabutoSageMode", "KABUTO SAGE MODE"},
-			{"AssassinObito", "ASSASSIN OBITO"},
+			{"TobiExtermination", "TOBI EXTERMINATION"},
 			{"Hizashi", "HYUGA HIZASHI"},
 			{"Delta", "DELTA"},
 			// Special entities & NPCs

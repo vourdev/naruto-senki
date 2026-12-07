@@ -69,7 +69,7 @@ function tools.registerCustomHeroUISprites()
                     'Deepa', 'Inojin', 'Jura', 'Shibai', 'Tsubaki', 'Urashiki', 'BorutoTBV', 'Code',
                     'Cee', 'Mizuki', 'Aoba', 'Raido', 'Motoi', 'PainRoninSamurai',
                     'Rin', 'Raikage3', 'Rasa', 'ObitoWar', 'MetalLee', 'SumireKakei', 'Akatsuchi', 'Fukasaku', 'HimawariTBV',
-                    'PainBreakArmor', 'AssassinObito', 'Hizashi', 'SaradaAdult', 'MitsukiTBV', 'Delta'}
+                    'PainBreakArmor', 'TobiExtermination', 'Hizashi', 'SaradaAdult', 'MitsukiTBV', 'Delta'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,

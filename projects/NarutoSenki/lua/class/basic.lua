@@ -35,7 +35,7 @@ ns.CharactersLayout = {
     -- Page 5: Underrated
     'RikudoSennin', 'Menma',        'UzumakiAshina', 'UzumakiMito', 'Kushina',      'Dankato',      'Hanzo',        'Pakura',
     'Gengetsu',     'KinkakuGinkaku', 'Mangetsu',   'Kushimaru',    'Muu',          'Fugaku',       'Toneri',       'Shibai',
-    'ObitoWar',     'PainRoninSamurai', 'AssassinObito', _None,       _None,          _None,          _None,          _None,
+    'ObitoWar',     'PainRoninSamurai', 'TobiExtermination', _None,       _None,          _None,          _None,          _None,
 
     -- Page 6: Extra (new era, Otsutsuki, Kara)
     'Borushiki',    'Sarada',       'Mitsuki',      'Kawaki',       'KonohamaruAdult', 'NarutoHokage', 'ShindenSasuke', 'Matsuri',

@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">TobiExtermination</p>
+			<p type="attackValue">5500</p>
+			<p type="attackRangeX">47</p>
+			<p type="attackRangeY">78</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>TobiExtermination_Idle_01</f>
+			<f>TobiExtermination_Idle_02</f>
+			<f>TobiExtermination_Idle_03</f>
+			<f>TobiExtermination_Idle_04</f>
+			<f>TobiExtermination_Idle_05</f>
+			<f>TobiExtermination_Idle_06</f>
+			<f>TobiExtermination_Idle_07</f>
+			<f>TobiExtermination_Idle_08</f>
+			<f>TobiExtermination_Idle_01</f>
+			<f>TobiExtermination_Idle_02</f>
+			<f>TobiExtermination_Idle_03</f>
+			<f>TobiExtermination_Idle_04</f>
+			<f>TobiExtermination_Idle_05</f>
+			<f>TobiExtermination_Idle_06</f>
+			<f>TobiExtermination_Idle_07</f>
+			<f>TobiExtermination_Idle_08</f>
+			<f>TobiExtermination_Idle_01</f>
+			<f>TobiExtermination_Idle_02</f>
+			<f>TobiExtermination_Idle_03</f>
+			<f>TobiExtermination_Idle_04</f>
+			<f>TobiExtermination_Idle_05</f>
+			<f>TobiExtermination_Idle_06</f>
+			<f>TobiExtermination_Idle_07</f>
+			<e type="setSound">Audio/TobiExtermination/kamui.ogg</e>
+			<f>TobiExtermination_Idle_08</f>
+			<e type="setDelay">-7</e>
+			<f>TobiExtermination_Idle_09</f>
+			<e type="setDelay">-7</e>
+			<f>TobiExtermination_Idle_10</f>
+			<e type="setDelay">-7</e>
+			<f>TobiExtermination_Idle_11</f>
+			<e type="setDelay">-7</e>
+			<f>TobiExtermination_Idle_12</f>
+			<e type="setDelay">-7</e>
+			<f>TobiExtermination_Idle_13</f>
+			<e type="setDelay">-7</e>
+			<f>TobiExtermination_Idle_14</f>
+			<e type="setDelay">-7</e>
+			<f>TobiExtermination_Idle_15</f>
+			<e type="setDelay">-7</e>
+			<f>TobiExtermination_Idle_16</f>
+			<e type="setDelay">-7</e>
+			<f>TobiExtermination_Idle_17</f>
+			<e type="setDelay">-7</e>
+			<f>TobiExtermination_Idle_18</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>TobiExtermination_Walk_01</f>
+			<f>TobiExtermination_Walk_02</f>
+			<f>TobiExtermination_Walk_03</f>
+			<f>TobiExtermination_Walk_04</f>
+			<f>TobiExtermination_Walk_05</f>
+			<f>TobiExtermination_Walk_06</f>
+			<f>TobiExtermination_Walk_01</f>
+			<f>TobiExtermination_Walk_02</f>
+			<f>TobiExtermination_Walk_03</f>
+			<f>TobiExtermination_Walk_04</f>
+			<f>TobiExtermination_Walk_05</f>
+			<f>TobiExtermination_Walk_06</f>
+			<f>TobiExtermination_Walk_01</f>
+			<f>TobiExtermination_Walk_02</f>
+			<f>TobiExtermination_Walk_03</f>
+			<f>TobiExtermination_Walk_04</f>
+			<f>TobiExtermination_Walk_05</f>
+			<f>TobiExtermination_Walk_06</f>
+			<f>TobiExtermination_Walk_01</f>
+			<f>TobiExtermination_Walk_02</f>
+			<f>TobiExtermination_Walk_03</f>
+			<f>TobiExtermination_Walk_04</f>
+			<f>TobiExtermination_Walk_05</f>
+			<f>TobiExtermination_Walk_06</f>
+			<f>TobiExtermination_Walk_01</f>
+			<f>TobiExtermination_Walk_02</f>
+			<f>TobiExtermination_Walk_03</f>
+			<f>TobiExtermination_Walk_04</f>
+			<f>TobiExtermination_Walk_05</f>
+			<f>TobiExtermination_Walk_06</f>
+			<f>TobiExtermination_Walk_07</f>
+			<e type="setSound">Audio/TobiExtermination/kamui.ogg</e>
+			<e type="setMove">7</e>
+			<f>TobiExtermination_Walk_08</f>
+			<e type="setMove">7</e>
+			<f>TobiExtermination_Walk_09</f>
+			<e type="setMove">7</e>
+			<f>TobiExtermination_Walk_10</f>
+			<e type="setMove">7</e>
+			<f>TobiExtermination_Walk_11</f>
+			<e type="setMove">7</e>
+			<f>TobiExtermination_Walk_12</f>
+			<e type="setMove">7</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>TobiExtermination_Hurt_01</f>
+			<f>TobiExtermination_Hurt_02</f>
+			<e type="setSound">Audio/TobiExtermination/ioyu_190_6.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>TobiExtermination_AirHurt_01</f>
+			<f>TobiExtermination_AirHurt_02</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>TobiExtermination_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>TobiExtermination_KnockDown_02</f>
+			<f>TobiExtermination_KnockDown_03</f>
+			<e type="setDelay">60</e>
+			<f>TobiExtermination_KnockDown_04</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>TobiExtermination_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>TobiExtermination_Float_02</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>TobiExtermination_KnockDown_01</f>
+			<f>TobiExtermination_KnockDown_02</f>
+			<f>TobiExtermination_KnockDown_03</f>
+			<e type="setSound">Audio/TobiExtermination/Tobi_dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">120</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/TobiExtermination/NATTACK.ogg</e>
+			<f>TobiExtermination_NAttack_01</f>
+			<e type="setMove">15</e>
+			<f>TobiExtermination_NAttack_02</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_NAttack_03</f>
+			<e type="setBullet">TobiExterminationN1T</e>
+			<f>TobiExtermination_NAttack_04</f>
+			<e type="setBullet">TobiExterminationhit1</e>
+			<f>TobiExtermination_NAttack_05</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_NAttack_06</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_NAttack_07</f>
+			<e type="setMove">15</e>
+			<e type="setBullet">TobiExterminationN2T</e>
+			<f>TobiExtermination_NAttack_08</f>
+			<e type="setBullet">TobiExterminationhit2</e>
+			<f>TobiExtermination_NAttack_09</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_NAttack_10</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_NAttack_11</f>
+			<f>TobiExtermination_NAttack_12</f>
+			<f>TobiExtermination_NAttack_13</f>
+			<e type="setBullet">TobiExterminationN3T</e>
+			<f>TobiExtermination_NAttack_14</f>
+			<f>TobiExtermination_NAttack_15</f>
+			<f>TobiExtermination_NAttack_16</f>
+			<e type="setBullet">TobiExterminationdust</e>
+			<e type="setBullet">TobiExtermination2HIT</e>
+			<f>TobiExtermination_NAttack_17</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_NAttack_18</f>
+			<e type="setChargeB">540</e>
+			<f>TobiExtermination_NAttack_19</f>
+			<e type="setMove">20</e>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_NAttack_20</f>
+			<e type="setMove">15</e>
+			<f>TobiExtermination_NAttack_21</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">10</e>
+			<f>TobiExtermination_NAttack_22</f>
+			<e type="setMove">5</e>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_NAttack_23</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">3</e>
+			<f>TobiExtermination_NAttack_24</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">2</e>
+			<f>TobiExtermination_NAttack_25</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_NAttack_26</f>
+			<e type="setFlipped">10</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">84</p>
+			<p type="attackRangeX">42</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/TobiExtermination/S1.ogg</e>
+			<f>TobiExtermination_Skill01_01</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>TobiExtermination_Skill01_02</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>TobiExtermination_Skill01_03</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>TobiExtermination_Skill01_04</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill01_05</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>TobiExtermination_Skill01_06</f>
+			<e type="setDelay">-7</e>
+			<f>TobiExtermination_Skill01_07</f>
+			<e type="setDelay">-7</e>
+			<f>TobiExtermination_Skill01_08</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>TobiExtermination_Skill01_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill01_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill01_11</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill01_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">-2</e>
+			<f>TobiExtermination_Skill01_13</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill01_14</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">-2</e>
+			<f>TobiExtermination_Skill01_15</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill01_16</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>TobiExtermination_Skill01_17</f>
+			<e type="setDelay">-2</e>
+			<f>TobiExtermination_Skill01_18</f>
+			<e type="setBullet">TobiExtermination1ST</e>
+			<e type="setAttackBox">f2_hit</e>
+			<f>TobiExtermination_Skill01_19</f>
+			<f>TobiExtermination_Skill01_20</f>
+			<e type="setDelay">-2</e>
+			<f>TobiExtermination_Skill01_21</f>
+			<f>TobiExtermination_Skill01_22</f>
+			<f>TobiExtermination_Skill01_23</f>
+			<e type="setDelay">-2</e>
+			<f>TobiExtermination_Skill01_24</f>
+			<f>TobiExtermination_Skill01_25</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/TobiExtermination/S2.ogg</e>
+			<f>TobiExtermination_Skill02_01</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill02_02</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill02_03</f>
+			<f>TobiExtermination_Skill02_04</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill02_05</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill02_06</f>
+			<e type="setBullet">TobiExterminationSlash2Tobi</e>
+			<f>TobiExtermination_Skill02_07</f>
+			<e type="setChargeB">620</e>
+			<f>TobiExtermination_Skill02_08</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill02_09</f>
+			<e type="setMove">20</e>
+			<f>TobiExtermination_Skill02_10</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill02_11</f>
+			<f>TobiExtermination_Skill02_12</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill02_13</f>
+			<f>TobiExtermination_Skill02_14</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill02_15</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">143</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">50</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<f>TobiExtermination_Idle_18</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>TobiExtermination_Skill05_08</f>
+			<f>TobiExtermination_Skill03_01</f>
+			<e type="setSound">Audio/TobiExtermination/S3.ogg</e>
+			<e type="setFlipped">10</e>
+			<f>TobiExtermination_Skill03_02</f>
+			<f>TobiExtermination_Skill03_03</f>
+			<f>TobiExtermination_Skill03_04</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill03_05</f>
+			<e type="setCommand">reInvincible</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_06</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_07</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_08</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_09</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_10</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_11</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_12</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_13</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_14</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_15</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_16</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_17</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_18</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill03_19</f>
+			<f>TobiExtermination_Skill03_20</f>
+			<f>TobiExtermination_Skill03_21</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>TobiExtermination_Skill03_22</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill03_23</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill03_24</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill03_25</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill03_26</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill03_27</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill03_28</f>
+			<f>TobiExtermination_Skill03_29</f>
+			<f>TobiExtermination_Skill03_30</f>
+			<f>TobiExtermination_Skill03_31</f>
+			<f>TobiExtermination_Skill03_32</f>
+			<f>TobiExtermination_Skill03_33</f>
+			<f>TobiExtermination_Skill03_34</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">194</p>
+			<p type="attackRangeX">132</p>
+			<p type="attackRangeY">132</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>TobiExtermination_Idle_18</f>
+			<e type="setSound">Audio/TobiExtermination/S4.ogg</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>TobiExtermination_Skill05_08</f>
+			<f>TobiExtermination_Skill04_01</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>TobiExtermination_Skill04_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setCommand">setInvincible</e>
+			<f>TobiExtermination_Skill04_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_11</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_13</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_14</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_15</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_16</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_17</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill04_18</f>
+			<f>TobiExtermination_Skill04_19</f>
+			<f>TobiExtermination_Skill04_20</f>
+			<f>TobiExtermination_Skill04_21</f>
+			<f>TobiExtermination_Idle_11</f>
+			<e type="setDelay">-9</e>
+			<f>TobiExtermination_Idle_12</f>
+			<e type="setDelay">-9</e>
+			<f>TobiExtermination_Idle_13</f>
+			<e type="setDelay">-9</e>
+			<f>TobiExtermination_Idle_14</f>
+			<e type="setDelay">-9</e>
+			<f>TobiExtermination_Idle_15</f>
+			<e type="setDelay">-9</e>
+			<f>TobiExtermination_Idle_16</f>
+			<e type="setDelay">-9</e>
+			<f>TobiExtermination_Idle_17</f>
+			<e type="setDelay">-9</e>
+			<f>TobiExtermination_Idle_18</f>
+			<e type="setCommand">reInvincible</e>
+			<e type="setDelay">50</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">459</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setOugis">10</e>
+			<f>TobiExtermination_Skill05_01</f>
+			<f>TobiExtermination_Skill05_02</f>
+			<e type="setSound">Audio/TobiExtermination/S5.ogg</e>
+			<e type="setBullet">TobiExterminationntai</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>TobiExtermination_Skill05_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill05_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill05_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill05_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill05_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill05_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill05_09</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>TobiExtermination_Skill05_10</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill05_11</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill05_12</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill05_13</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill05_14</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill05_15</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill05_09</f>
+			<e type="setFlipped">10</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>TobiExtermination_Skill05_10</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill05_11</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill05_12</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill05_13</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill05_14</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill05_15</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>TobiExtermination_Skill05_16</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiExtermination_Skill05_17</f>
+			<e type="setDelay">-5</e>
+			<f>TobiExtermination_Skill05_18</f>
+			<e type="setDelay">30</e>
+			<f>TobiExtermination_Skill05_19</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setBullet">TobiExterminationSlash5Tobi</e>
+			<f>TobiExtermination_Skill05_20</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill05_21</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill05_22</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill05_23</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill05_24</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill05_25</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiExtermination_Skill05_26</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

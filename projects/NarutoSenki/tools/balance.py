@@ -52,7 +52,7 @@ HEROES = {
     "Kakuzu": "one_form",
     # V5 kit replacements (Isshiki is listed above)
     "Shisui": "one_form",
-    "AssassinObito": "one_form",
+    "TobiExtermination": "one_form",
     "Hizashi": "one_form",
     "Delta": "one_form",
     "Hinata": "one_form",

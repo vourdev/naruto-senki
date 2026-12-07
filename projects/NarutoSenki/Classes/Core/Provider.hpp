@@ -146,7 +146,7 @@
 #include "Shinobi/Code.hpp"
 #include "Shinobi/Matsuri.hpp"
 #include "Shinobi/KillerBee.hpp"
-#include "Shinobi/AssassinObito.hpp"
+#include "Shinobi/TobiExtermination.hpp"
 #include "Shinobi/Hizashi.hpp"
 #include "Shinobi/Delta.hpp"
 
@@ -228,7 +228,7 @@ public:
 		is("Neji") 							ptr = new Neji();
 		is("Orochimaru") 					ptr = new Orochimaru();
 		else if (name == "Pain" || name == "DevaPath" || name == "PainBreakArmor") ptr = new Pain();
-		is("AssassinObito") ptr = new AssassinObito();
+		is("TobiExtermination") ptr = new TobiExtermination();
 		is("Hizashi") ptr = new Hizashi();
 		is("Nagato") ptr = new Nagato();
 		is("PainChikusudo") ptr = new PainChikusudo();

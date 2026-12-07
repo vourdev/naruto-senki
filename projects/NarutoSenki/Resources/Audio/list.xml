@@ -3572,17 +3572,6 @@
 	<path src="PainBreakArmor">Audio\PainBreakArmor\stm.ogg</path>
 	<path src="PainBreakArmor">Audio\PainBreakArmor\shu.ogg</path>
 	<path src="PainBreakArmor">Audio\PainBreakArmor\st.ogg</path>
-	<path src="AssassinObito">Audio\AssassinObito\Tobi_dead.ogg</path>
-	<path src="AssassinObito">Audio\AssassinObito\Tobi_combo.ogg</path>
-	<path src="AssassinObito">Audio\AssassinObito\Tobi_Skill01.ogg</path>
-	<path src="AssassinObito">Audio\AssassinObito\Tobi_Skill02.ogg</path>
-	<path src="AssassinObito">Audio\AssassinObito\sharingan4.ogg</path>
-	<path src="AssassinObito">Audio\AssassinObito\Tobi_Skill03.ogg</path>
-	<path src="AssassinObito">Audio\AssassinObito\Effect_002.ogg</path>
-	<path src="AssassinObito">Audio\AssassinObito\Tobi_Skill05_1.ogg</path>
-	<path src="AssassinObito">Audio\AssassinObito\Tobi_Skill05_2.ogg</path>
-	<path src="Intro">Audio\Intro\AssassinObito.ogg</path>
-	<path src="Ougis">Audio\Ougis\AssassinObito_ougis.ogg</path>
 	<path src="Hizashi">Audio\Hizashi\Hizashi_S1_2.ogg</path>
 	<path src="Hizashi">Audio\Hizashi\Hizashi_S4_1.ogg</path>
 	<path src="Hizashi">Audio\Hizashi\Hizashi_S5_91.ogg</path>
@@ -3710,4 +3699,13 @@
 	<path src="Delta">Audio\Delta\BugPillar2.ogg</path>
 	<path src="Intro">Audio\Intro\Delta.ogg</path>
 	<path src="Ougis">Audio\Ougis\Delta_ougis.ogg</path>
+	<path src="TobiExtermination">Audio\TobiExtermination\kamui.ogg</path>
+	<path src="TobiExtermination">Audio\TobiExtermination\ioyu_190_6.ogg</path>
+	<path src="TobiExtermination">Audio\TobiExtermination\Tobi_dead.ogg</path>
+	<path src="TobiExtermination">Audio\TobiExtermination\NATTACK.ogg</path>
+	<path src="TobiExtermination">Audio\TobiExtermination\S1.ogg</path>
+	<path src="TobiExtermination">Audio\TobiExtermination\S2.ogg</path>
+	<path src="TobiExtermination">Audio\TobiExtermination\S3.ogg</path>
+	<path src="TobiExtermination">Audio\TobiExtermination\S4.ogg</path>
+	<path src="TobiExtermination">Audio\TobiExtermination\S5.ogg</path>
 </file>

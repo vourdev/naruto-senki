@@ -200,7 +200,7 @@ HeroDisplayConfig.Entries = {
     HimawariTBV    = { kanji = '漩涡向日葵', name = 'UZUMAKI HIMAWARI' },
     Code           = { kanji = '考德',       name = 'CODE' },
     PainBreakArmor = { kanji = '佩恩 天道',   name = 'PAIN TENDO' },
-    AssassinObito  = { kanji = '宇智波带土', name = 'ASSASSIN OBITO' },
+    TobiExtermination = { kanji = '宇智波带土', name = 'TOBI EXTERMINATION' },
     Hizashi        = { kanji = '日向日差',   name = 'HYUGA HIZASHI' },
     SaradaAdult    = { kanji = '宇智波佐良娜', name = 'UCHIHA SARADA' },
     MitsukiTBV     = { kanji = 'ミツキ',     name = 'MITSUKI TBV' },

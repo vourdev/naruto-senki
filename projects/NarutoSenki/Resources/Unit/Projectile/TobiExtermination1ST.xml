@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">TobiExtermination1ST</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>TobiExtermination_N4T_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>TobiExtermination_N4T_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">225</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">38</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setFlipped">10</e>
+			<f>TobiExtermination_N4T_01</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">9.5</e>
+			<f>TobiExtermination_N4T_02</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">9.5</e>
+			<f>TobiExtermination_N4T_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setMove">9.5</e>
+			<f>TobiExtermination_N4T_04</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setMove">9.5</e>
+			<f>TobiExtermination_N4T_05</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">9.5</e>
+			<f>TobiExtermination_N4T_06</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">9.5</e>
+			<f>TobiExtermination_N4T_07</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">9.5</e>
+			<f>TobiExtermination_N4T_08</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">9.5</e>
+			<f>TobiExtermination_N4T_09</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">9.5</e>
+			<f>TobiExtermination_N4T_10</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">9.5</e>
+			<f>TobiExtermination_N4T_11</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">9.5</e>
+			<f>TobiExtermination_N4T_12</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">9.5</e>
+			<f>TobiExtermination_N4T_13</f>
+			<e type="setDelay">-5</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

@@ -285,7 +285,7 @@ public:
 			{"FinalNaruto", false},
 			{"NarutoRikudou", false},
 			{"PainBreakArmor", false},
-			{"AssassinObito", true},
+			{"TobiExtermination", true},
 			{"Hizashi", true},
 			{"SaradaAdult", false},
 			{"MitsukiTBV", false},

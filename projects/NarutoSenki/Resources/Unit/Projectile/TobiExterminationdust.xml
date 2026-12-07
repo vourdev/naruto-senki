@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">TobiExterminationdust</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>TobiExtermination_Dust2_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">350</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">38</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">-9.5</e>
+			<f>TobiExtermination_Dust2_01</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">-9.5</e>
+			<f>TobiExtermination_Dust2_02</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">-9.5</e>
+			<f>TobiExtermination_Dust2_03</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">-9.5</e>
+			<f>TobiExtermination_Dust2_04</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">-9.5</e>
+			<f>TobiExtermination_Dust2_05</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">-9.5</e>
+			<f>TobiExtermination_Dust2_06</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">-9.5</e>
+			<f>TobiExtermination_Dust2_07</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">-9.5</e>
+			<f>TobiExtermination_Dust2_08</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">-9.5</e>
+			<f>TobiExtermination_Dust2_09</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">-9.5</e>
+			<f>TobiExtermination_Dust2_10</f>
+			<e type="setDelay">-5</e>
+			<e type="setMove">-9.5</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
