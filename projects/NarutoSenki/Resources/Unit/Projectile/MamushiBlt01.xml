@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -41,7 +41,7 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">110</p>
+			<p type="attackValue">0</p>
 			<p type="attackRangeX">5</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">0</p>

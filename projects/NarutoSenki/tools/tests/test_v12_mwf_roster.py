@@ -122,10 +122,41 @@ class V12MwfRosterTests(unittest.TestCase):
                     f"Missing or mismatched-case audio {val} referenced in {xml_path.name}",
                 )
 
+        for rel in (
+            AUDIO_ROOT / "Intro" / "Eida.ogg",
+            AUDIO_ROOT / "Intro" / "Mamushi.ogg",
+            AUDIO_ROOT / "Intro" / "Namida.ogg",
+            AUDIO_ROOT / "Intro" / "Raikage3.ogg",
+            AUDIO_ROOT / "Intro" / "Toneri.ogg",
+            AUDIO_ROOT / "Ougis" / "Eida_ougis.ogg",
+            AUDIO_ROOT / "Ougis" / "Mamushi_ougis.ogg",
+            AUDIO_ROOT / "Ougis" / "Namida_ougis.ogg",
+            AUDIO_ROOT / "Ougis" / "Raikage3_ougis.ogg",
+            AUDIO_ROOT / "Ougis" / "Toneri_ougis.ogg",
+        ):
+            self.assertTrue(rel.is_file(), f"Missing Intro/Ougis audio: {rel}")
+            self.assertEqual(rel.read_bytes()[:4], b"OggS", f"{rel} is not valid Ogg Vorbis (header={rel.read_bytes()[:4]!r})")
+
+        for unit in ("Eida", "EidaDaemon", "Mamushi", "Namida", "Raikage3", "Toneri"):
+            udir = AUDIO_ROOT / unit
+            self.assertTrue(udir.is_dir(), f"Missing Audio dir: {udir}")
+            for af in sorted(udir.iterdir()):
+                if af.is_file():
+                    self.assertEqual(af.suffix, ".ogg", f"Non-ogg file in Audio/{unit}: {af.name}")
+                    self.assertEqual(af.read_bytes()[:4], b"OggS", f"Fake ogg (not OggS) in Audio/{unit}: {af.name}")
+        for orphan in ("Lbscs.ogg", "Lsduar.ogg", "Lstrkcs.ogg", "Traikage_skill5.ogg"):
+            self.assertFalse((AUDIO_ROOT / "Raikage3" / orphan).exists(), f"Orphan Raikage3 clip left: {orphan}")
+
         audio_list = ET.parse(AUDIO_ROOT / "list.xml").getroot()
         srcs = {node.attrib.get("src") for node in audio_list.findall(".//path")}
         for unit in ("Eida", "EidaDaemon", "Mamushi", "Namida", "Raikage3", "Toneri"):
             self.assertIn(unit, srcs, f"{unit} missing from Audio/list.xml")
+        for node in audio_list.findall(".//path"):
+            src = node.attrib.get("src")
+            if src in ("Eida", "EidaDaemon", "Mamushi", "Namida", "Raikage3", "Toneri"):
+                rel_p = (node.text or "").strip().replace("\\", "/")
+                self.assertTrue(rel_p.endswith(".ogg"), f"list.xml non-ogg entry under {src}: {rel_p}")
+                self.assertTrue(_exact_case_exists(AUDIO_ROOT, rel_p.removeprefix("Audio/")), f"Dead list.xml entry {rel_p}")
 
     def test_v12_mwf_no_orphan_actions_or_subunits(self) -> None:
         namida = ET.parse(UNIT_ROOT / "Ninja" / "Namida" / "Namida.xml").getroot()
@@ -180,6 +211,38 @@ class V12MwfRosterTests(unittest.TestCase):
 
         diamonds = json.loads((TOOLS_ROOT / "select_diamond_faces.json").read_text(encoding="utf-8"))
         self.assertEqual(diamonds["Suigetsu"][3], "branding")
+
+    def test_nswos_assets_tables_include_v12_and_companion(self) -> None:
+        nswos_lua = (LUA_ROOT / "ui" / "NswosAssets.lua").read_text(encoding="utf-8")
+        nswos_h = (CLASSES_ROOT / "UI" / "NswosAssets.h").read_text(encoding="utf-8")
+        for hero in ("Eida", "Mamushi", "Namida"):
+            for kind in ("sel", "half", "head", "slain"):
+                key = f"hero/{kind}/{hero}"
+                self.assertIn(key, nswos_lua, f"{key} missing from NswosAssets.lua")
+                self.assertIn(key, nswos_h, f"{key} missing from NswosAssets.h")
+        for kind in ("head", "slain"):
+            key = f"hero/{kind}/EidaDaemon"
+            self.assertIn(key, nswos_lua, f"{key} missing from NswosAssets.lua")
+            self.assertIn(key, nswos_h, f"{key} missing from NswosAssets.h")
+
+    def test_v12_mwf_no_phantom_projectile_damage_and_eida_ougi_cd(self) -> None:
+        for proj in ("ToneriBullet2T", "ToneriWos3", "MamushiBlt01", "MamushiBlt02", "EidaDmnFx"):
+            root = ET.parse(UNIT_ROOT / "Projectile" / f"{proj}.xml").getroot()
+            na = root.find("./action[@name='nAttack']")
+            boxes = na.findall(".//e[@type='setAttackBox']")
+            av = int((na.find("./data/p[@type='attackValue']").text or "0").strip())
+            if not boxes:
+                self.assertEqual(av, 0, f"{proj}.xml has attackValue={av} with 0 setAttackBox")
+
+        eida_xml = ET.parse(UNIT_ROOT / "Ninja" / "Eida" / "Eida.xml").getroot()
+        for slot in ("skill04", "skill05"):
+            cd = int((eida_xml.find(f"./action[@name='{slot}']/data/p[@type='cd']").text or "0").strip())
+            self.assertEqual(cd, 1, f"Eida {slot} Ougi cd should be 1 (got {cd})")
+
+        daemon_hpp = (CLASSES_ROOT / "Core" / "Kuchiyose" / "EidaDaemon.hpp").read_text(encoding="utf-8")
+        self.assertIn("getAttackReach(bool front) override", daemon_hpp)
+        self.assertIn("getDrawnAttackReach(front)", daemon_hpp)
+        self.assertIn("riderAttackValue", daemon_hpp)
 
 
 if __name__ == "__main__":

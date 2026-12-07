@@ -104,10 +104,13 @@ public:
 			idle();
 	}
 
+protected:
+	virtual int riderAttackValue() const { return 2460; }
+
 	void changeAction() override
 	{
 		setTempAttackValue1(getNAttackValue());
-		setNAttackValue(2460);
+		setNAttackValue(riderAttackValue());
 
 		_isOnlySkillLocked = true;
 

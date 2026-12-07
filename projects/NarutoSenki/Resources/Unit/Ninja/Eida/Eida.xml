@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -164,7 +164,7 @@
 			<p type="attackValue">275</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">20</p>
-			<p type="cd">5</p>
+			<p type="cd">1</p>
 			<p type="combatPoint">0</p>
 		</data>
 		<frame>
@@ -218,7 +218,7 @@
 			<p type="attackValue">100</p>
 			<p type="attackRangeX">10</p>
 			<p type="attackRangeY">48</p>
-			<p type="cd">10</p>
+			<p type="cd">1</p>
 			<p type="combatPoint">0</p>
 		</data>
 		<frame>
