@@ -11,9 +11,14 @@ Usage: python3 tools/nswos_user_cutin.py <Hero> [<Hero> ...]
 from __future__ import annotations
 
 import json
+import math
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 TOOLS_DIR = Path(__file__).resolve().parent
@@ -23,6 +28,41 @@ USER_HEROES = PROJECT_ROOT.parent.parent.parent / "raw_assets" / "branding" / "h
 SIZE = (934, 720)
 EYES = (536.0, 256.0)   # eye centre in the official CutIns (2x HD)
 SCALE = 3.24             # CutIn px per avatar px (2x HD)
+
+
+def xbr_upscale_rgba(im: Image.Image, factor: int = 2, cas_strength: float = 0.25) -> Image.Image:
+    """Upscale 2D cel-shaded RGBA art by `factor` (2 or 3) using ffmpeg xBR + CAS without alpha halo."""
+    if factor <= 1 or shutil.which("ffmpeg") is None:
+        return im
+    im = im.convert("RGBA")
+    w, h = im.size
+    arr = np.array(im)
+    rgb = arr[:, :, :3].copy()
+    alpha = arr[:, :, 3]
+    mask = alpha > 0
+    for _ in range(5):
+        m_pad = np.pad(mask, 1, constant_values=False)
+        r_pad = np.pad(rgb, ((1, 1), (1, 1), (0, 0)), mode="edge")
+        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            fm = (~mask) & m_pad[1 + dy:1 + dy + h, 1 + dx:1 + dx + w]
+            rgb[fm] = r_pad[1 + dy:1 + dy + h, 1 + dx:1 + dx + w][fm]
+            mask = mask | fm
+    vf = f"xbr={factor}" + (f",cas=strength={cas_strength}" if cas_strength > 0 else "")
+    alp_vf = f"scale=iw*{factor}:ih*{factor}:flags=lanczos,unsharp=3:3:0.45:3:3:0.0"
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        ri, ro = td_path / "rgb_in.png", td_path / "rgb_out.png"
+        ai, ao = td_path / "alp_in.png", td_path / "alp_out.png"
+        Image.fromarray(rgb, "RGB").save(ri)
+        Image.fromarray(alpha, "L").save(ai)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ri), "-vf", vf, str(ro)], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ai), "-vf", alp_vf, str(ao)], check=True)
+        r_im = Image.open(ro).convert("RGB")
+        a_im = Image.open(ao).convert("L")
+        if a_im.size != r_im.size:
+            a_im = a_im.resize(r_im.size, Image.Resampling.LANCZOS)
+        r_im.putalpha(a_im)
+        return r_im
 
 
 def silhouette() -> Image.Image:
@@ -38,6 +78,15 @@ def render_portrait(art: Image.Image, ex: float, ey: float, s: float, scale_mult
         art = art.crop(art.getbbox())
     w0, h0 = art.size
     k = (SCALE * scale_mult) / s
+    # Pre-upscale small source art with edge-preserving xBR so zoomed portraits stay crisp
+    if k > 1.35 and max(w0, h0) <= 1024:
+        factor = 3 if k > 2.1 else 2
+        art = xbr_upscale_rgba(art, factor=factor, cas_strength=0.25)
+        w0, h0 = art.size
+        ex *= factor
+        ey *= factor
+        s *= factor
+        k = (SCALE * scale_mult) / s
     top_y = EYES[1] - ey * k
     bot_y = top_y + h0 * k
     if bot_y < SIZE[1]:
