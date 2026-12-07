@@ -44,11 +44,11 @@
 		<frame>
 			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_01</f>
 			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_02</f>
-			<e type="setDelay">10</e>
+			<e type="setDelay">50</e>
 			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_03</f>
-			<e type="setDelay">60</e>
 			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_04</f>
 			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_05</f>
+			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_06</f>
 		</frame>
 	</action>
 	<action name="Float">
@@ -64,7 +64,6 @@
 		<frame>
 			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_01</f>
 			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_02</f>
-			<f>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_03</f>
 			<e type="setSound">Audio/SasukeRinnegan/Dead.ogg</e>
 		</frame>
 	</action>
@@ -129,8 +128,8 @@
 			<p type="attackType">cBuff</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">500</p>
-			<p type="attackRangeY">6</p>
-			<p type="cd">8</p>
+			<p type="attackRangeY">10</p>
+			<p type="cd">12</p>
 		</data>
 		<frame>
 			<e type="setCommand">setInvincible</e>
@@ -424,7 +423,6 @@
 			<f>SasukeRinnegan_G12_G12_Enton_02</f>
 			<f>SasukeRinnegan_G12_G12_Enton_03</f>
 			<f>SasukeRinnegan_G12_G12_Enton_04</f>
-			<e type="setSound">Audio/SasukeRinnegan/Enton.ogg</e>
 			<e type="setAttackBox">n_hit</e>
 			<f>SasukeRinnegan_G12_G12_Enton_05</f>
 			<e type="setAttackBox">n_hit</e>
@@ -436,7 +434,6 @@
 			<f>SasukeRinnegan_G12_G12_Enton_09</f>
 			<f>SasukeRinnegan_G12_G12_Enton_10</f>
 			<f>SasukeRinnegan_G12_G12_Enton_11</f>
-			<e type="setSound">Audio/SasukeRinnegan/Enton.ogg</e>
 			<e type="setAttackBox">bl_hit</e>
 			<f>SasukeRinnegan_G12_G12_Enton_12</f>
 			<e type="setAttackBox">bl_hit</e>

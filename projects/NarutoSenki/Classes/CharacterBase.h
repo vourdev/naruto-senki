@@ -114,6 +114,8 @@ public:
 	Effect*				_speedItemEffect;
 	float				_buffStartTime;
 	float				_debuffStartTime;
+	float				_debuffDurationMs = 10000.0f;
+	int					_burnAttackerId = -1;
 	std::vector<ActiveBuff> _activeBuffs;
 	bool				_buffsDirty = false;
 	int					_currentActionSlot = 0;
@@ -513,6 +515,7 @@ public:
 	void				disableBuff(float dt);
 	void				healBuff(float dt);
 	void				dehealBuff(float dt);
+	void				applyBurn(CharacterBase *attacker, uint32_t dps, float durationSec);
 
 	void				upsertActiveBuff(const std::string &key, const std::string &iconFrame, float duration, bool timed = true,
 										 const std::string &shortTag = "", const std::string &detail = "",

@@ -147,32 +147,6 @@
 			<key>sourceSize</key>
 			<string>{713,355}</string>
 		</dict>
-		<key>SasukeRinnegan_GAirHurt_GAirHurt_AirHurt_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1638,364},{47,74}}</string>
-			<key>offset</key>
-			<string>{-4,-4.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,10},{47,74}}</string>
-			<key>sourceSize</key>
-			<string>{53,85}</string>
-		</dict>
-		<key>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1687,364},{47,74}}</string>
-			<key>offset</key>
-			<string>{-4,-4.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,10},{47,74}}</string>
-			<key>sourceSize</key>
-			<string>{53,85}</string>
-		</dict>
 		<key>SasukeRinnegan_GnAttack_GnAttack_NAttack_01</key>
 		<dict>
 			<key>frame</key>

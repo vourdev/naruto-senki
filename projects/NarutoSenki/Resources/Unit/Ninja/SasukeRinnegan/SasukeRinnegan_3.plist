@@ -433,32 +433,6 @@
 			<key>sourceSize</key>
 			<string>{352,167}</string>
 		</dict>
-		<key>SasukeRinnegan_GFloat_GFloat_Float_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1988,1},{47,74}}</string>
-			<key>offset</key>
-			<string>{-4,-4.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,10},{47,74}}</string>
-			<key>sourceSize</key>
-			<string>{53,85}</string>
-		</dict>
-		<key>SasukeRinnegan_GFloat_GFloat_Float_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1988,77},{47,74}}</string>
-			<key>offset</key>
-			<string>{-4,-4.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,10},{47,74}}</string>
-			<key>sourceSize</key>
-			<string>{53,85}</string>
-		</dict>
 		<key>SasukeRinnegan_GIdle_GIdle_Idle_01</key>
 		<dict>
 			<key>frame</key>
@@ -536,45 +510,6 @@
 			<string>{{1,1},{39,78}}</string>
 			<key>sourceSize</key>
 			<string>{41,78}</string>
-		</dict>
-		<key>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{782,1582},{47,74}}</string>
-			<key>offset</key>
-			<string>{-4,-4.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,10},{47,74}}</string>
-			<key>sourceSize</key>
-			<string>{53,85}</string>
-		</dict>
-		<key>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1921,1969},{47,74}}</string>
-			<key>offset</key>
-			<string>{-4,-4.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,10},{47,74}}</string>
-			<key>sourceSize</key>
-			<string>{53,85}</string>
-		</dict>
-		<key>SasukeRinnegan_GKnockDown_GKnockDown_KnockDown_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1970,1969},{47,74}}</string>
-			<key>offset</key>
-			<string>{-4,-4.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,10},{47,74}}</string>
-			<key>sourceSize</key>
-			<string>{53,85}</string>
 		</dict>
 		<key>SasukeRinnegan_Skill05_010</key>
 		<dict>

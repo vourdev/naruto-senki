@@ -165,6 +165,8 @@ CharacterBase::CharacterBase()
 
 	_buffStartTime = 0;
 	_debuffStartTime = 0;
+	_debuffDurationMs = 10000.0f;
+	_burnAttackerId = -1;
 	_heartEffect = nullptr;
 
 	_shadow = nullptr;
@@ -1019,7 +1021,18 @@ void CharacterBase::acceptAttack(Ref *object)
 					}
 
 					if (onHit(attacker))
+					{
 						setDamage(attacker);
+						if (attacker->getName() == HeroEnum::SasukeRinnegan &&
+							attacker->_skillChangeBuffValue == 17 &&
+							attacker->_state == State::NATTACK &&
+							(isPlayerOrCom() || isClone()) &&
+							!_isInvincible &&
+							_state != State::DEAD)
+						{
+							applyBurn(attacker, 200, 3.0f);
+						}
+					}
 				}
 			}
 		}
@@ -2977,6 +2990,7 @@ void CharacterBase::setBuff(int buffValue)
 				getName() != HeroEnum::Lee &&
 				getName() != HeroEnum::RockLee)
 			{
+				unschedule(schedule_selector(CharacterBase::resumeAction));
 				scheduleOnce(schedule_selector(CharacterBase::resumeAction), buffStayTime);
 			}
 		}
@@ -3151,6 +3165,8 @@ void CharacterBase::removeBuffEffect(const string &type)
 			_dehealBuffValue = 0;
 			_dehealBuffEffect = nullptr;
 			_debuffStartTime = 0;
+			_debuffDurationMs = 10000.0f;
+			_burnAttackerId = -1;
 		}
 	}
 }
@@ -3336,8 +3352,35 @@ void CharacterBase::healBuff(float dt)
 	}
 }
 
+void CharacterBase::applyBurn(CharacterBase *attacker, uint32_t dps, float durationSec)
+{
+	if (!attacker || _state == State::DEAD)
+		return;
+
+	_slayer = attacker;
+	_burnAttackerId = attacker->getCharId();
+
+	cc_timeval timeVal;
+	CCTime::gettimeofdayCocos2d(&timeVal, 0);
+	_debuffStartTime = timeVal.tv_sec * 1000 + timeVal.tv_usec / 1000;
+	_debuffDurationMs = durationSec * 1000.0f;
+	_dehealBuffValue = dps;
+
+	if (!_dehealBuffEffect)
+	{
+		setBuffEffect("dhBuff");
+		schedule(schedule_selector(CharacterBase::dehealBuff), 1);
+	}
+}
+
 void CharacterBase::dehealBuff(float dt)
 {
+	if (_state == State::DEAD)
+	{
+		unschedule(schedule_selector(CharacterBase::dehealBuff));
+		return;
+	}
+
 	cc_timeval timeVal;
 	CCTime::gettimeofdayCocos2d(&timeVal, 0);
 	float curTime = timeVal.tv_sec * 1000 + timeVal.tv_usec / 1000;
@@ -3345,20 +3388,33 @@ void CharacterBase::dehealBuff(float dt)
 	if (!_debuffStartTime)
 		_debuffStartTime = curTime;
 
-	if (_debuffStartTime && abs(_debuffStartTime - curTime) > 10000)
+	const float limitMs = _debuffDurationMs > 0.0f ? _debuffDurationMs : 10000.0f;
+	if (_debuffStartTime && abs(_debuffStartTime - curTime) > limitMs)
 	{
 		unschedule(schedule_selector(CharacterBase::dehealBuff));
 		setWalkSpeed(_originSpeed);
 		removeBuffEffect("dhBuff");
 		_dehealBuffValue = 0;
 		_debuffStartTime = 0;
+		_debuffDurationMs = 10000.0f;
+		_burnAttackerId = -1;
 		return;
 	}
 
 	for (auto hero : getGameLayer()->_CharacterArray)
 	{
-		if (hero->getName() == HeroEnum::Asuma)
+		if (_burnAttackerId != -1)
+		{
+			if (hero->getCharId() == _burnAttackerId)
+			{
+				_slayer = hero;
+				break;
+			}
+		}
+		else if (hero->getName() == HeroEnum::Asuma)
+		{
 			_slayer = hero;
+		}
 	}
 
 	if (getHP() <= _dehealBuffValue)

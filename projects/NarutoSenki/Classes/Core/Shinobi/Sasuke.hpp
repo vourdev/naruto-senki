@@ -1,5 +1,6 @@
 #pragma once
 #include "Hero.hpp"
+#include "UI/VoiceSetting.hpp"
 
 class Sasuke : public Hero
 {
@@ -58,6 +59,12 @@ protected:
 			_attackType = _spcAttackType3;
 			_attackRangeX = _spcAttackRangeX3;
 			_attackRangeY = _spcAttackRangeY3;
+			if (!_entonVoicePlayed)
+			{
+				_entonVoicePlayed = true;
+				if (nswos::options::isVoiceEnabled())
+					SimpleAudioEngine::sharedEngine()->playEffect("Audio/SasukeRinnegan/Enton.ogg");
+			}
 			nAttack();
 			return;
 		}
@@ -664,6 +671,7 @@ protected:
 	{
 		if (_skillChangeBuffValue == 17)
 		{
+			_entonVoicePlayed = false;
 			if (skillSPC3Array && skillSPC3Array->count() > 0)
 				setNAttackAction(createAnimation(skillSPC3Array, 10, false, true));
 		}
@@ -673,6 +681,7 @@ protected:
 	{
 		if (_skillChangeBuffValue == 17)
 		{
+			_entonVoicePlayed = false;
 			setNAttackAction(createAnimation(nattackArray, 10, false, true));
 		}
 		CharacterBase::resumeAction(dt);
@@ -685,12 +694,14 @@ protected:
 			unschedule(schedule_selector(CharacterBase::resumeAction));
 			setNAttackAction(createAnimation(nattackArray, 10, false, true));
 			_skillChangeBuffValue = 0;
+			_entonVoicePlayed = false;
 			removeActiveBuff("cBuff");
 		}
 	}
 
 protected:
 	bool _inSusanoo = false; // ShindenSasuke ougi 2 transform active
+	bool _entonVoicePlayed = false;
 
 private:
 	string _originNAttackType;
