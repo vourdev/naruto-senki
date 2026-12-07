@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MamushiBlt02</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">49</p>
+			<p type="attackRangeY">47</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Mamushi_Blt_03</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+      </frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">110</p>
+			<p type="attackRangeX">5</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Mamushi_Blt_03</f>
+			<e type="setMove">-9</e>
+			<f>Mamushi_Blt_03</f>
+			<e type="setMove">-9</e>
+			<e type="setSound">Audio/Mamushi/mizuwater.ogg</e>
+			<f>Mamushi_Blt_04</f>
+			<e type="setChargeB">80</e>
+			<f>Mamushi_Blt_04</f>
+			<e type="setChargeB">80</e>
+			<f>Mamushi_Blt_04</f>
+			<e type="setChargeB">80</e>
+			<f>Mamushi_Blt_04</f>
+			<e type="setChargeB">80</e>
+			<f>Mamushi_Blt_04</f>
+			<e type="setChargeB">80</e>
+			<f>Mamushi_Blt_04</f>
+			<e type="setChargeB">80</e>
+			<f>Mamushi_Blt_04</f>
+			<e type="setChargeB">80</e>
+			<f>Mamushi_Blt_04</f>
+			<e type="setChargeB">80</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

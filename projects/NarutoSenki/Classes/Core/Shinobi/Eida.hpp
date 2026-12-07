@@ -9,8 +9,8 @@ public:
 	{
 		const float drawn = getDrawnAttackReach(front);
 		if (_state == State::NATTACK)
-			return MIN(drawn, front ? 120.0f : 40.0f);
-		return MIN(drawn, front ? 180.0f : 72.0f);
+			return MIN(drawn, front ? 64.0f : 32.0f);
+		return MIN(drawn, front ? 160.0f : 64.0f);
 	}
 
 protected:

@@ -1,0 +1,461 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Namida</p>
+			<p type="attackValue">5000</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">100</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>Namida_Idle_01</f>
+			<f>Namida_Idle_01</f>
+			<f>Namida_Idle_02</f>
+			<f>Namida_Idle_03</f>
+			<f>Namida_Idle_04</f>
+			<f>Namida_Idle_03</f>
+			<f>Namida_Idle_02</f>
+			<f>Namida_Idle_03</f>
+			<f>Namida_Idle_04</f>
+			<f>Namida_Idle_03</f>
+			<f>Namida_Idle_02</f>
+			<f>Namida_Idle_03</f>
+			<f>Namida_Idle_04</f>
+			<f>Namida_Idle_03</f>
+			<f>Namida_Idle_02</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Namida_Walk_01</f>
+			<f>Namida_Walk_02</f>
+			<e type="setSound">Audio/Namida/step.ogg</e>
+			<f>Namida_Walk_03</f>
+			<f>Namida_Walk_04</f>
+			<f>Namida_Walk_05</f>
+			<e type="setSound">Audio/Namida/step.ogg</e>
+			<f>Namida_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Namida_Hurt_01</f>
+			<f>Namida_Hurt_01</f>
+			<f>Namida_Hurt_02</f>
+			<e type="setSound">Audio/Namida/hurt2.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Namida_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>Namida_KnockDown_01</f>
+			<f>Namida_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>Namida_KnockDown_03</f>
+			<f>Namida_KnockDown_03</f>
+			<f>Namida_KnockDown_04</f>
+			<f>Namida_KnockDown_04</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Namida_Float_01</f>
+			<e type="setSound">Audio/Namida/knock.ogg</e>
+			<f>Namida_Float_01</f>
+			<f>Namida_Float_01</f>
+			<f>Namida_Float_02</f>
+			<f>Namida_Float_02</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Namida_KnockDown_01</f>
+			<f>Namida_KnockDown_02</f>
+			<e type="setSound">Audio/Namida/die.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Namida_Skill01_01</f>
+			<f>Namida_Skill01_02</f>
+			<e type="setSound">Audio/Namida/hit01.ogg</e>
+			<e type="setBullet">NamidaKunai</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Namida_Skill01_03</f>
+			<f>Namida_Skill01_04</f>
+			<f>Namida_Skill01_04</f>
+			<f>Namida_NAttack_01</f>
+			<e type="setDelay">10</e>
+			<f>Namida_NAttack_02</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Namida_NAttack_03</f>
+			<f>Namida_NAttack_04</f>
+			<f>Namida_NAttack_05</f>
+			<f>Namida_NAttack_06</f>
+			<f>Namida_NAttack_07</f>
+			<e type="setDelay">10</e>
+			<e type="setMove">8</e>
+			<f>Namida_NAttack_08</f>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Namida_NAttack_09</f>
+			<f>Namida_NAttack_10</f>
+			<f>Namida_NAttack_11</f>
+			<f>Namida_NAttack_12</f>
+			<f>Namida_NAttack_13</f>
+			<e type="setDelay">10</e>
+			<e type="setMove">16</e>
+			<f>Namida_NAttack_14</f>
+			<e type="setSound">Audio/Namida/slash0.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Namida_NAttack_15</f>
+			<e type="setSound">Audio/Namida/hit04.ogg</e>
+			<f>Namida_NAttack_16</f>
+			<f>Namida_NAttack_17</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">150</p>
+			<p type="attackRangeX">24</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>Namida_Skill01_01</f>
+			<f>Namida_Skill01_02</f>
+			<e type="setSound">Audio/Namida/hit01.ogg</e>
+			<e type="setBullet">NamidaSRK</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Namida_Skill01_03</f>
+			<f>Namida_Skill01_04</f>
+			<f>Namida_Skill01_04</f>
+			<f>Namida_Skill01_05</f>
+			<f>Namida_Skill01_06</f>
+			<e type="setSound">Audio/Namida/hit02.ogg</e>
+			<e type="setBullet">NamidaSRK</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Namida_Skill01_07</f>
+			<f>Namida_Skill01_08</f>
+			<f>Namida_Skill01_08</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">160</p>
+			<p type="attackRangeX">30</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Namida/suiton.ogg</e>
+			<f>Namida_Skill02_01</f>
+			<f>Namida_Skill02_02</f>
+			<f>Namida_Skill02_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Namida/water.ogg</e>
+			<f>Namida_Skill02_04</f>
+			<f>Namida_Skill02_05</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Namida_Skill02_06</f>
+			<f>Namida_Skill02_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Namida_Skill02_08</f>
+			<f>Namida_Skill02_05</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Namida_Skill02_06</f>
+			<f>Namida_Skill02_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Namida_Skill02_08</f>
+			<f>Namida_Skill02_05</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Namida_Skill02_06</f>
+			<f>Namida_Skill02_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Namida_Skill02_08</f>
+			<f>Namida_Skill02_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Namida_Skill02_06</f>
+			<f>Namida_Skill02_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill02_08</f>
+			<f>Namida_Skill02_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill02_10</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">260</p>
+			<p type="attackRangeX">30</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Namida/efxjump2.ogg</e>
+			<f>Namida_Skill03_01</f>
+			<f>Namida_Skill03_02</f>
+			<f>Namida_Skill03_03</f>
+			<e type="setCharge">360</e>
+			<f>Namida_Skill03_04</f>
+			<f>Namida_Skill03_05</f>
+			<f>Namida_Skill03_06</f>
+			<e type="setSound">Audio/Namida/hit05.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/Namida/rock_hit2.ogg</e>
+			<e type="setChargeB">10</e>
+			<f>Namida_Skill03_07</f>
+			<e type="setChargeB">10</e>
+			<f>Namida_Skill03_08</f>
+			<e type="setChargeB">10</e>
+			<f>Namida_Skill03_09</f>
+			<e type="setChargeB">10</e>
+			<f>Namida_Skill03_10</f>
+			<e type="setChargeB">10</e>
+			<f>Namida_Skill03_10</f>
+			<e type="setChargeB">10</e>
+			<f>Namida_Skill03_11</f>
+			<e type="setSound">Audio/Namida/hit05.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setChargeB">10</e>
+			<e type="setSound">Audio/Namida/rock_hit2.ogg</e>
+			<f>Namida_Skill03_12</f>
+			<e type="setChargeB">10</e>
+			<f>Namida_Skill03_13</f>
+			<e type="setChargeB">10</e>
+			<f>Namida_Skill03_14</f>
+			<e type="setChargeB">10</e>
+			<f>Namida_Skill03_15</f>
+			<e type="setChargeB">10</e>
+    
+--chg  
+    <f>Namida_Skill03_16</f>
+			<e type="setSound">Audio/Namida/clang0.ogg</e>
+			<f>Namida_Skill03_17</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Namida_Skill03_18</f>
+			<f>Namida_Skill03_19</f>
+			<f>Namida_Skill03_20</f>
+			<f>Namida_Skill03_21</f>
+			<e type="setChargeB">150</e>
+			<f>Namida_Skill03_22</f>
+			<e type="setSound">Audio/Namida/hit3.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Namida/effectskill5_3.ogg</e>
+			<f>Namida_Skill03_23</f>
+			<f>Namida_Skill03_24</f>
+			<f>Namida_Skill03_25</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill03_26</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill03_27</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill03_28</f>
+			<f>Namida_Skill03_29</f>
+			<f>Namida_Skill03_30</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">189</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Namida_Skill04_01</f>
+			<f>Namida_Skill04_02</f>
+			<e type="setSound">Audio/Namida/namidas04.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill04_03</f>
+			<f>Namida_Skill04_04</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Namida_Skill04_05</f>
+			<f>Namida_Skill04_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill04_07</f>
+			<f>Namida_Skill04_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill04_09</f>
+			<f>Namida_Skill04_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill04_11</f>
+			<f>Namida_Skill04_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill04_13</f>
+			<f>Namida_Skill04_14</f>
+			<f>Namida_Skill04Bom_01</f>
+			<e type="setSound">Audio/Effect/break_sound2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Namida_Skill04Bom_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Namida_Skill04Bom_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Namida_Skill04Bom_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Namida_Skill04Bom_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill04Bom_06</f>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill04Bom_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill04Bom_08</f>
+			<f>Namida_Skill04Bom_09</f>
+			<f>Namida_Skill04Bom_10</f>
+			<f>Namida_Skill04Bom_11</f>
+			<f>Namida_Skill04Bom_12</f>
+			<f>Namida_Skill04Bom_01</f>
+			<e type="setSound">Audio/Effect/break_sound2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Namida_Skill04Bom_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Namida_Skill04Bom_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Namida_Skill04Bom_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Namida_Skill04Bom_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill04Bom_06</f>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill04Bom_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Namida_Skill04Bom_08</f>
+			<f>Namida_Skill04Bom_09</f>
+			<f>Namida_Skill04Bom_10</f>
+			<f>Namida_Skill04Bom_11</f>
+			<f>Namida_Skill04Bom_12</f>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">470</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>Namida_Skill05_01</f>
+			<e type="setOugis">10</e>
+			<e type="setCommand">setInvincible</e>
+			<f>Namida_Skill05_01</f>
+			<e type="setSound">Audio/Namida/chg_deepa.ogg</e>
+			<f>Namida_Skill05_02</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Namida_Skill05_03</f>
+			<f>Namida_Skill05_04</f>
+			<f>Namida_Skill05_05</f>
+			<f>Namida_Skill05_06</f>
+			<f>Namida_Skill05_07</f>
+			<f>Namida_Skill05_08</f>
+			<f>Namida_Skill05_09</f>
+			<f>Namida_Skill05_09</f>
+			<f>Namida_Skill05_09</f>
+			<f>Namida_Skill05_09</f>
+			<f>Namida_Skill05_09</f>
+			<f>Namida_Skill05_10</f>
+			<e type="setSound">Audio/Namida/winding.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_11</f>
+			<e type="setSound">Audio/Namida/namida_sound_juts.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_13</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_14</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_15</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_16</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_17</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_19</f>
+			<e type="setSound">Audio/Namida/winding.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_20</f>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_21</f>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_22</f>
+			<e type="setSound">Audio/Effect/wind3.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_23</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_24</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_25</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_26</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_27</f>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_19</f>
+			<e type="setSound">Audio/Namida/winding.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_20</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_21</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_22</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Effect/wind3.ogg</e>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_23</f>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_24</f>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_25</f>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_26</f>
+			<e type="setDelay">2</e>
+			<f>Namida_Skill05_27</f>
+			<e type="setDelay">2</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>
