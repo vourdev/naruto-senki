@@ -440,6 +440,7 @@ def _slain_circle_mask(sz: int = 144) -> Image.Image:
 SLAIN_TUNE = {
     "Tayuya": (0.9, -40, 40), "Kushimaru": (0.9, -25, 20), "Suigetsu": (0.72, 0, 2),
     "SaradaAdult": (0.78, 0, 2), "Hizashi": (0.80, -4, 4),
+    "Eida": (0.78, 0, 2), "Mamushi": (0.82, 0, 4), "Namida": (0.76, 0, 2), "Toneri": (0.82, 0, 4),
     "Sarada": (0.7, 0, 0), "Inojin": (0.65, 0, 0), "Darui": (0.75, 0, 10), "Ibiki": (0.65, 0, 6),
     "Ao": (0.8, 0, 0), "Hashirama": (0.85, 0, 0), "KinkakuGinkaku": (0.85, -25, 0),
     "Chojuro": (0.75, -15, 0), "SasukeRinnegan": (0.85, 0, 0),
