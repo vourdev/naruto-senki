@@ -201,6 +201,7 @@ public:
 			{"KabutoSageMode", "KABUTO SAGE MODE"},
 			{"AssassinObito", "ASSASSIN OBITO"},
 			{"Hizashi", "HYUGA HIZASHI"},
+			{"Delta", "DELTA"},
 			// Special entities & NPCs
 			{"Dummy", "DUMMY"},
 			{"Tower", "TOWER"},

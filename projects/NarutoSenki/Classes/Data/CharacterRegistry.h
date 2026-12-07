@@ -62,6 +62,10 @@ public:
 			return HeroEnum::KawakiAdult;
 		if (currentName == HeroEnum::Kabuto)
 			return HeroEnum::KabutoSageMode;
+		if (currentName == HeroEnum::Sarada)
+			return HeroEnum::SaradaAdult;
+		if (currentName == HeroEnum::Mitsuki)
+			return HeroEnum::MitsukiTBV;
 		return nullptr;
 	}
 
@@ -101,6 +105,10 @@ public:
 			return HeroEnum::Kawaki;
 		if (name == HeroEnum::KabutoSageMode)
 			return HeroEnum::Kabuto;
+		if (name == HeroEnum::SaradaAdult)
+			return HeroEnum::Sarada;
+		if (name == HeroEnum::MitsukiTBV)
+			return HeroEnum::Mitsuki;
 		return name.c_str();
 	}
 
@@ -278,7 +286,10 @@ public:
 			{"NarutoRikudou", false},
 			{"PainBreakArmor", false},
 			{"AssassinObito", true},
-			{"Hizashi", true}};
+			{"Hizashi", true},
+			{"SaradaAdult", false},
+			{"MitsukiTBV", false},
+			{"Delta", true}};
 		return kCustomHeroes;
 	}
 };

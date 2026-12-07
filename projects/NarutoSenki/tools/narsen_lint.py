@@ -124,6 +124,8 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "Fu": [("char", "Torune")],
     "Kabuto": [("deferred", "KabutoSageMode")],
     "Pain": [("deferred", "PainBreakArmor")],
+    "Sarada": [("deferred", "SaradaAdult")],
+    "Mitsuki": [("deferred", "MitsukiTBV")],
 }
 PRELOAD_EXTRAS["HokageMinato"] = PRELOAD_EXTRAS["MinatoHokage"]
 

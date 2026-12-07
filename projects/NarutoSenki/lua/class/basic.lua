@@ -40,7 +40,7 @@ ns.CharactersLayout = {
     -- Page 6: Extra (new era, Otsutsuki, Kara)
     'Borushiki',    'Sarada',       'Mitsuki',      'Kawaki',       'KonohamaruAdult', 'NarutoHokage', 'ShindenSasuke', 'Matsuri',
     'Kaguya',       'Hagoromo',     'Ashura',       'Isshiki',      'Hamura',       'Momoshiki',    'Urashiki',     _None,
-    'KashinKoji',   'Code',         'Deepa',        'Jura',         'OugaYatsume',  'HimawariTBV',  _None,          _None,
+    'KashinKoji',   'Code',         'Deepa',        'Jura',         'OugaYatsume',  'Delta',        'HimawariTBV',  _None,
 }
 
 -- Centralized section & label metadata per page for SelectLayer UI
@@ -106,8 +106,8 @@ ns.RosterPages = {
         sections = {
             { row = 0, col = 0, cols = 8, label = 'NEW ERA' },
             { row = 1, col = 0, cols = 8, label = 'OTSUTSUKI' },
-            { row = 2, col = 0, cols = 5, label = 'KARA & SHINJU' },
-            { row = 2, col = 5, cols = 3, label = 'TWO BLUE VORTEX' },
+            { row = 2, col = 0, cols = 6, label = 'KARA & SHINJU' },
+            { row = 2, col = 6, cols = 2, label = 'TWO BLUE VORTEX' },
         },
     },
 }

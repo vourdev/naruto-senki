@@ -38,6 +38,8 @@ HeroDisplayConfig.BaseAlias = {
     BorutoTBV        = 'Borushiki',
     KawakiAdult      = 'Kawaki',
     PainBreakArmor   = 'Pain',
+    SaradaAdult      = 'Sarada',
+    MitsukiTBV       = 'Mitsuki',
     OugaYatsumeDog   = 'OugaYatsume',
     Dummy1           = 'Dummy',
     Dummy2           = 'Dummy',
@@ -200,6 +202,9 @@ HeroDisplayConfig.Entries = {
     PainBreakArmor = { kanji = '佩恩 天道',   name = 'PAIN TENDO' },
     AssassinObito  = { kanji = '宇智波带土', name = 'ASSASSIN OBITO' },
     Hizashi        = { kanji = '日向日差',   name = 'HYUGA HIZASHI' },
+    SaradaAdult    = { kanji = '宇智波佐良娜', name = 'UCHIHA SARADA' },
+    MitsukiTBV     = { kanji = 'ミツキ',     name = 'MITSUKI TBV' },
+    Delta          = { kanji = 'デルタ',     name = 'DELTA' },
     Dummy          = { kanji = '木桩傀儡',   name = 'DUMMY' },
 }
 

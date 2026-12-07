@@ -377,6 +377,16 @@ void LoadLayer::perloadCharIMG(const string &name)
 		// Pain -> PainBreakArmor (setTransform at the end of skill05); form loads on demand
 		loadFormOnSelectOrDefer(HeroEnum::PainBreakArmor);
 	}
+	else if (name == HeroEnum::Sarada)
+	{
+		// Sarada -> SaradaAdult (setTransform at the end of skill05); form loads on demand
+		loadFormOnSelectOrDefer(HeroEnum::SaradaAdult);
+	}
+	else if (name == HeroEnum::Mitsuki)
+	{
+		// Mitsuki -> MitsukiTBV (setTransform at the end of skill05); form loads on demand
+		loadFormOnSelectOrDefer(HeroEnum::MitsukiTBV);
+	}
 	else if (name == HeroEnum::Momoshiki)
 	{
 		toggleCharSheets(HeroEnum::MomoshikiImmortal, false);
@@ -578,6 +588,20 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		toggleCharSheets(HeroEnum::PainBreakArmor, true);
 		KTools::prepareFileOGG(HeroEnum::Pain, true);
 		KTools::prepareFileOGG(HeroEnum::PainBreakArmor, true);
+	}
+	else if (name == HeroEnum::Sarada || name == HeroEnum::SaradaAdult)
+	{
+		toggleCharSheets(HeroEnum::Sarada, true);
+		toggleCharSheets(HeroEnum::SaradaAdult, true);
+		KTools::prepareFileOGG(HeroEnum::Sarada, true);
+		KTools::prepareFileOGG(HeroEnum::SaradaAdult, true);
+	}
+	else if (name == HeroEnum::Mitsuki || name == HeroEnum::MitsukiTBV)
+	{
+		toggleCharSheets(HeroEnum::Mitsuki, true);
+		toggleCharSheets(HeroEnum::MitsukiTBV, true);
+		KTools::prepareFileOGG(HeroEnum::Mitsuki, true);
+		KTools::prepareFileOGG(HeroEnum::MitsukiTBV, true);
 	}
 	else if (name == HeroEnum::Fu || name == HeroEnum::Torune)
 	{

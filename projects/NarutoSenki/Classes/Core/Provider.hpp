@@ -148,6 +148,7 @@
 #include "Shinobi/KillerBee.hpp"
 #include "Shinobi/AssassinObito.hpp"
 #include "Shinobi/Hizashi.hpp"
+#include "Shinobi/Delta.hpp"
 
 // Bunshin
 #include "Shinobi/Bunshin/NarutoClone.hpp"
@@ -244,7 +245,8 @@ public:
 		is("UzumakiAshina") ptr = new UzumakiAshina();
 		is("UzumakiMito") ptr = new UzumakiMito();
 		// Ninja Pixel 4 batch
-		is("Sarada") ptr = new Sarada();
+		else if (name == "Sarada" || name == "SaradaAdult") ptr = new Sarada();
+		is("Delta") ptr = new Delta();
 		is("Kushina") ptr = new Kushina();
 		is("Pakura") ptr = new Pakura();
 		is("Hanzo") ptr = new Hanzo();
@@ -351,7 +353,7 @@ public:
 		is("SumireKakei")					ptr = new SumireKakei();
 		is("KonohamaruAdult")				ptr = new KonohamaruAdult();
 		else if (name == "Kawaki" || name == "KawakiAdult") ptr = new Kawaki(); // Kawaki -> KawakiAdult
-		is("Mitsuki")						ptr = new Mitsuki();
+		else if (name == "Mitsuki" || name == "MitsukiTBV") ptr = new Mitsuki();
 		is("OugaYatsume")					ptr = new OugaYatsume();
 		is("OugaYatsumeDog")				ptr = new OugaYatsumeDog();
 		is("SumireKakeiNue")				ptr = new SumireKakeiNue();

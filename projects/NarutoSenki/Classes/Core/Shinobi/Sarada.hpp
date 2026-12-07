@@ -7,9 +7,27 @@
  */
 class Sarada : public GenericShinobi
 {
+	void setID(const string &name, Role role, Group group) override
+	{
+		unschedule(schedule_selector(CharacterBase::resumeAction));
+		if (_skillChangeBuffValue == 17)
+		{
+			_skillChangeBuffValue = 0;
+		}
+		GenericShinobi::setID(name, role, group);
+	}
+
+	void dead() override
+	{
+		unschedule(schedule_selector(CharacterBase::resumeAction));
+		restoreBaseActions();
+		GenericShinobi::dead();
+	}
+
 	void attack(ABType type) override
 	{
-		if (type == NAttack && _skillChangeBuffValue == 17 && !_spcAttackType1.empty())
+		if (type == NAttack && getName() == HeroEnum::Sarada &&
+			_skillChangeBuffValue == 17 && !_spcAttackType1.empty())
 		{
 			if (_state != State::IDLE && _state != State::WALK)
 				return;
@@ -27,7 +45,7 @@ class Sarada : public GenericShinobi
 
 	void changeAction() override
 	{
-		if (_skillChangeBuffValue == 17 && skillSPC1Array)
+		if (getName() == HeroEnum::Sarada && _skillChangeBuffValue == 17 && skillSPC1Array)
 		{
 			setNAttackAction(createAnimation(skillSPC1Array, 10, false, true));
 		}
@@ -35,13 +53,17 @@ class Sarada : public GenericShinobi
 
 	void setActionResume() override
 	{
-		unschedule(schedule_selector(CharacterBase::resumeAction));
-		restoreBaseActions();
+		if (getName() == HeroEnum::Sarada || _skillChangeBuffValue == 17)
+		{
+			unschedule(schedule_selector(CharacterBase::resumeAction));
+			restoreBaseActions();
+		}
 	}
 
 	void resumeAction(float dt) override
 	{
-		restoreBaseActions();
+		if (getName() == HeroEnum::Sarada || _skillChangeBuffValue == 17)
+			restoreBaseActions();
 		CharacterBase::resumeAction(dt);
 	}
 
@@ -49,6 +71,7 @@ private:
 	void restoreBaseActions()
 	{
 		_skillChangeBuffValue = 0;
-		setNAttackAction(createAnimation(nattackArray, 10, false, true));
+		if (nattackArray)
+			setNAttackAction(createAnimation(nattackArray, 10, false, true));
 	}
 };

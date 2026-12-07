@@ -213,6 +213,9 @@ namespace HeroEnum
 	mk_const(PainBreakArmor);
 	mk_const(AssassinObito);
 	mk_const(Hizashi);
+	mk_const(SaradaAdult);
+	mk_const(MitsukiTBV);
+	mk_const(Delta);
 
 	// v1.27 official batch characters
 	mk_const(Danzo);
