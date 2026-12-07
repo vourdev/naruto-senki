@@ -4,317 +4,746 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>Toneri_Skill03_01</key>
+		<key>Toneri_Aura1_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,2},{441,333}}</string>
+			<string>{{1635,535},{8,6}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{12.5,-69}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{57,138},{8,6}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_02</key>
+		<key>Toneri_Aura1_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{445,2},{441,333}}</string>
+			<string>{{1,2038},{11,9}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{12,-68.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{55,136},{11,9}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_03</key>
+		<key>Toneri_Aura1_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{888,2},{441,333}}</string>
+			<string>{{125,2032},{14,12}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{11.5,-66}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{53,132},{14,12}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_04</key>
+		<key>Toneri_Aura1_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1331,2},{441,333}}</string>
+			<string>{{2030,542},{14,20}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{12.5,-63}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{54,125},{14,20}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_05</key>
+		<key>Toneri_Aura1_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,337},{441,333}}</string>
+			<string>{{2030,308},{16,26}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{12.5,-60}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{53,119},{16,26}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_06</key>
+		<key>Toneri_Aura1_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{445,337},{441,333}}</string>
+			<string>{{2015,843},{20,28}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{12.5,-60}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{51,118},{20,28}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_07</key>
+		<key>Toneri_Aura1_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{888,337},{441,333}}</string>
+			<string>{{2015,643},{22,27}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{12.5,-59.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{50,118},{22,27}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_08</key>
+		<key>Toneri_Aura1_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1331,337},{441,333}}</string>
+			<string>{{2015,759},{22,26}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{12.5,-60}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{50,119},{22,26}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_09</key>
+		<key>Toneri_Aura1_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,672},{441,333}}</string>
+			<string>{{2030,420},{14,23}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{9.5,-61.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{51,122},{14,23}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_10</key>
+		<key>Toneri_Aura2_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{445,672},{441,333}}</string>
+			<string>{{1635,526},{8,7}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{-12.5,17.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{32,51},{8,7}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_11</key>
+		<key>Toneri_Aura2_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{888,672},{441,333}}</string>
+			<string>{{40,2038},{10,9}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{-12.5,16.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{31,51},{10,9}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_12</key>
+		<key>Toneri_Aura2_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1331,672},{441,333}}</string>
+			<string>{{110,2032},{13,13}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{-12,14.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{30,51},{13,13}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_13</key>
+		<key>Toneri_Aura2_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,1007},{441,333}}</string>
+			<string>{{2030,520},{15,20}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{-13,11}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{28,51},{15,20}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_14</key>
+		<key>Toneri_Aura2_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{445,1007},{441,333}}</string>
+			<string>{{2030,336},{16,26}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{-12.5,8}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{28,51},{16,26}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_15</key>
+		<key>Toneri_Aura2_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{888,1007},{441,333}}</string>
+			<string>{{2007,1108},{20,27}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{-12.5,7.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{26,51},{20,27}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_16</key>
+		<key>Toneri_Aura2_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1331,1007},{441,333}}</string>
+			<string>{{2015,672},{22,27}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{-12.5,7.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{25,51},{22,27}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_17</key>
+		<key>Toneri_Aura2_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,1342},{441,333}}</string>
+			<string>{{2015,615},{23,26}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{-12,8}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{25,51},{23,26}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_18</key>
+		<key>Toneri_Aura2_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{445,1342},{441,333}}</string>
+			<string>{{2030,445},{14,23}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{-9.5,9.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{32,51},{14,23}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_19</key>
+		<key>Toneri_Aura3_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{888,1342},{441,333}}</string>
+			<string>{{1635,543},{8,6}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{1.5,-38}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{46,107},{8,6}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill03_20</key>
+		<key>Toneri_Aura3_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1331,1342},{441,333}}</string>
+			<string>{{14,2038},{11,9}}</string>
 			<key>offset</key>
-			<string>{105,-27}</string>
+			<string>{2,-37.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{441,333}}</string>
+			<string>{{45,105},{11,9}}</string>
 			<key>sourceSize</key>
-			<string>{441,333}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill05_001</key>
+		<key>Toneri_Aura3_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,1677},{428,300}}</string>
+			<string>{{157,2032},{13,12}}</string>
 			<key>offset</key>
-			<string>{94,-78}</string>
+			<string>{2,-35}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{428,300}}</string>
+			<string>{{44,101},{13,12}}</string>
 			<key>sourceSize</key>
-			<string>{428,300}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill05_002</key>
+		<key>Toneri_Aura3_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{432,1677},{428,300}}</string>
+			<string>{{2030,564},{14,20}}</string>
 			<key>offset</key>
-			<string>{94,-78}</string>
+			<string>{1.5,-32}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{428,300}}</string>
+			<string>{{43,94},{14,20}}</string>
 			<key>sourceSize</key>
-			<string>{428,300}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill05_003</key>
+		<key>Toneri_Aura3_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{862,1677},{428,300}}</string>
+			<string>{{2030,364},{16,26}}</string>
 			<key>offset</key>
-			<string>{94,-78}</string>
+			<string>{1.5,-29}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{428,300}}</string>
+			<string>{{42,88},{16,26}}</string>
 			<key>sourceSize</key>
-			<string>{428,300}</string>
+			<string>{97,144}</string>
 		</dict>
-		<key>Toneri_Skill05_004</key>
+		<key>Toneri_Aura3_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1292,1677},{428,300}}</string>
+			<string>{{2015,873},{20,28}}</string>
 			<key>offset</key>
-			<string>{94,-78}</string>
+			<string>{1.5,-29}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{428,300}}</string>
+			<string>{{40,87},{20,28}}</string>
 			<key>sourceSize</key>
-			<string>{428,300}</string>
+			<string>{97,144}</string>
+		</dict>
+		<key>Toneri_Aura3_07</key>
+		<dict>
+			<key>frame</key>
+			<string>{{2015,701},{22,27}}</string>
+			<key>offset</key>
+			<string>{1.5,-28.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{39,87},{22,27}}</string>
+			<key>sourceSize</key>
+			<string>{97,144}</string>
+		</dict>
+		<key>Toneri_Aura3_08</key>
+		<dict>
+			<key>frame</key>
+			<string>{{2015,787},{22,26}}</string>
+			<key>offset</key>
+			<string>{1.5,-29}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{39,88},{22,26}}</string>
+			<key>sourceSize</key>
+			<string>{97,144}</string>
+		</dict>
+		<key>Toneri_Aura3_09</key>
+		<dict>
+			<key>frame</key>
+			<string>{{2030,470},{14,23}}</string>
+			<key>offset</key>
+			<string>{4.5,-30.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{46,91},{14,23}}</string>
+			<key>sourceSize</key>
+			<string>{97,144}</string>
+		</dict>
+		<key>Toneri_Aura4_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1635,551},{8,6}}</string>
+			<key>offset</key>
+			<string>{12.5,-69}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{57,138},{8,6}}</string>
+			<key>sourceSize</key>
+			<string>{97,144}</string>
+		</dict>
+		<key>Toneri_Aura4_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{27,2038},{11,9}}</string>
+			<key>offset</key>
+			<string>{12,-68.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{55,136},{11,9}}</string>
+			<key>sourceSize</key>
+			<string>{97,144}</string>
+		</dict>
+		<key>Toneri_Aura4_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{141,2032},{14,12}}</string>
+			<key>offset</key>
+			<string>{11.5,-66}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{53,132},{14,12}}</string>
+			<key>sourceSize</key>
+			<string>{97,144}</string>
+		</dict>
+		<key>Toneri_Aura4_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{2030,586},{14,20}}</string>
+			<key>offset</key>
+			<string>{12.5,-63}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{54,125},{14,20}}</string>
+			<key>sourceSize</key>
+			<string>{97,144}</string>
+		</dict>
+		<key>Toneri_Aura4_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{2030,392},{16,26}}</string>
+			<key>offset</key>
+			<string>{12.5,-60}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{53,119},{16,26}}</string>
+			<key>sourceSize</key>
+			<string>{97,144}</string>
+		</dict>
+		<key>Toneri_Aura4_06</key>
+		<dict>
+			<key>frame</key>
+			<string>{{2007,1078},{20,28}}</string>
+			<key>offset</key>
+			<string>{12.5,-60}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{51,118},{20,28}}</string>
+			<key>sourceSize</key>
+			<string>{97,144}</string>
+		</dict>
+		<key>Toneri_Aura4_07</key>
+		<dict>
+			<key>frame</key>
+			<string>{{2015,730},{22,27}}</string>
+			<key>offset</key>
+			<string>{12.5,-59.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{50,118},{22,27}}</string>
+			<key>sourceSize</key>
+			<string>{97,144}</string>
+		</dict>
+		<key>Toneri_Aura4_08</key>
+		<dict>
+			<key>frame</key>
+			<string>{{2015,815},{22,26}}</string>
+			<key>offset</key>
+			<string>{12.5,-60}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{50,119},{22,26}}</string>
+			<key>sourceSize</key>
+			<string>{97,144}</string>
+		</dict>
+		<key>Toneri_Aura4_09</key>
+		<dict>
+			<key>frame</key>
+			<string>{{2030,495},{14,23}}</string>
+			<key>offset</key>
+			<string>{9.5,-61.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{51,122},{14,23}}</string>
+			<key>sourceSize</key>
+			<string>{97,144}</string>
+		</dict>
+		<key>Toneri_Skill04_Start_13</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1563,1843},{410,200}}</string>
+			<key>offset</key>
+			<string>{109,-93.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{115,118},{410,200}}</string>
+			<key>sourceSize</key>
+			<string>{422,249}</string>
+		</dict>
+		<key>Toneri_Skill04_end_24</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1576},{779,418}}</string>
+			<key>offset</key>
+			<string>{-62,-134}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-62,133},{779,418}}</string>
+			<key>sourceSize</key>
+			<string>{779,416}</string>
+		</dict>
+		<key>Toneri_Skill04_end_25</key>
+		<dict>
+			<key>frame</key>
+			<string>{{782,1576},{779,418}}</string>
+			<key>offset</key>
+			<string>{-62,-134}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-62,133},{779,418}}</string>
+			<key>sourceSize</key>
+			<string>{779,416}</string>
+		</dict>
+		<key>Toneri_Skill05_17</key>
+		<dict>
+			<key>frame</key>
+			<string>{{822,526},{811,523}}</string>
+			<key>offset</key>
+			<string>{2.5,-102}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{6,101},{811,523}}</string>
+			<key>sourceSize</key>
+			<string>{818,521}</string>
+		</dict>
+		<key>Toneri_Skill05_19</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1},{820,523}}</string>
+			<key>offset</key>
+			<string>{-1,-102}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-2,101},{820,523}}</string>
+			<key>sourceSize</key>
+			<string>{818,521}</string>
+		</dict>
+		<key>Toneri_Skill05_20</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1051},{811,523}}</string>
+			<key>offset</key>
+			<string>{3.5,-102}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{7,101},{811,523}}</string>
+			<key>sourceSize</key>
+			<string>{818,521}</string>
+		</dict>
+		<key>Toneri_Skill05_21</key>
+		<dict>
+			<key>frame</key>
+			<string>{{823,1},{820,523}}</string>
+			<key>offset</key>
+			<string>{-1,-102}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-2,101},{820,523}}</string>
+			<key>sourceSize</key>
+			<string>{818,521}</string>
+		</dict>
+		<key>Toneri_Skill05_22</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,526},{819,523}}</string>
+			<key>offset</key>
+			<string>{-1.5,-102}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-2,101},{819,523}}</string>
+			<key>sourceSize</key>
+			<string>{818,521}</string>
+		</dict>
+		<key>Toneri_Skill05_24</key>
+		<dict>
+			<key>frame</key>
+			<string>{{814,1051},{809,522}}</string>
+			<key>offset</key>
+			<string>{3.5,-101.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{8,101},{809,522}}</string>
+			<key>sourceSize</key>
+			<string>{818,521}</string>
+		</dict>
+		<key>Toneri_Skill11_11</key>
+		<dict>
+			<key>frame</key>
+			<string>{{2007,922},{34,154}}</string>
+			<key>offset</key>
+			<string>{41,-76}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{187,141},{34,154}}</string>
+			<key>sourceSize</key>
+			<string>{326,284}</string>
+		</dict>
+		<key>Toneri_Skill11_16</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1645,1},{389,305}}</string>
+			<key>offset</key>
+			<string>{4.5,-68}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{10,67},{389,305}}</string>
+			<key>sourceSize</key>
+			<string>{401,303}</string>
+		</dict>
+		<key>Toneri_Skill11_17</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1645,308},{383,305}}</string>
+			<key>offset</key>
+			<string>{7.5,-68}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{16,67},{383,305}}</string>
+			<key>sourceSize</key>
+			<string>{401,303}</string>
+		</dict>
+		<key>Toneri_Skill11_19</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1635,615},{378,305}}</string>
+			<key>offset</key>
+			<string>{7,-68}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{18,67},{378,305}}</string>
+			<key>sourceSize</key>
+			<string>{401,303}</string>
+		</dict>
+		<key>Toneri_Skill11_20</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1635,922},{370,305}}</string>
+			<key>offset</key>
+			<string>{7,-68}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{22,67},{370,305}}</string>
+			<key>sourceSize</key>
+			<string>{401,303}</string>
+		</dict>
+		<key>Toneri_Skill11_21</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1625,1229},{367,305}}</string>
+			<key>offset</key>
+			<string>{12.5,-68}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{30,67},{367,305}}</string>
+			<key>sourceSize</key>
+			<string>{401,303}</string>
+		</dict>
+		<key>Toneri_Skill11_28</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1625,1536},{365,305}}</string>
+			<key>offset</key>
+			<string>{5.5,-68}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{24,67},{365,305}}</string>
+			<key>sourceSize</key>
+			<string>{401,303}</string>
+		</dict>
+		<key>Toneri_WalkAura_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1563,1575},{59,23}}</string>
+			<key>offset</key>
+			<string>{3.5,-13.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{36,61},{59,23}}</string>
+			<key>sourceSize</key>
+			<string>{124,118}</string>
+		</dict>
+		<key>Toneri_WalkAura_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1975,1843},{63,31}}</string>
+			<key>offset</key>
+			<string>{-1.5,-18.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{29,62},{63,31}}</string>
+			<key>sourceSize</key>
+			<string>{124,118}</string>
+		</dict>
+		<key>Toneri_WalkAura_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1996},{107,40}}</string>
+			<key>offset</key>
+			<string>{-3.5,-13}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{5,52},{107,40}}</string>
+			<key>sourceSize</key>
+			<string>{124,118}</string>
+		</dict>
+		<key>Toneri_WalkAura_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{110,1996},{108,34}}</string>
+			<key>offset</key>
+			<string>{-8,-13}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,55},{108,34}}</string>
+			<key>sourceSize</key>
+			<string>{124,118}</string>
+		</dict>
+		<key>Toneri_blank</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,0},{0,0}}</string>
+			<key>sourceSize</key>
+			<string>{1,1}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
