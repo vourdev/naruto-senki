@@ -15,8 +15,9 @@ writes one row:
   flags  = Utility (no damage anywhere in the skill's Mon/Projectile closure), GapCloser
            (teleport / dash commands), Pull / Launch / Stun (hit reactions), Invuln, Heal,
            Stance17 / Stance18 (setBuff with a *Buff type), Summon (setClone/setSpawn/Summon),
-           BuffWithDamage, AoE (>= 128 px box, or a wide Projectile/Mon), Ranged (reach >= 150),
-           Transform (setTransform anywhere in the skill).
+           BuffWithDamage, AoE (>= 128 px box, or a wide Projectile/Mon),
+           Transform (setTransform anywhere in the skill). A skill is treated as ranged by the AI
+           when its reach is >= 150 px; there is no separate flag for it.
 
 Run from projects/NarutoSenki:
     python3 tools/ai_profile.py            # rewrite Classes/Data/AiProfiles.h

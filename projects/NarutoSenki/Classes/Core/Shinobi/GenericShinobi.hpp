@@ -155,8 +155,10 @@ protected:
 	/** Distance the hero tries to hold before casting. */
 	virtual float aiApproachRange()
 	{
+		// Anchor on skills 1-3 only: ougi (4/5) is gated by the kill window, so holding at
+		// ougi range would park the hero out of reach of everything it may actually cast.
 		float goal = 0.0f;
-		for (int s = 1; s <= 5; ++s)
+		for (int s = 1; s <= 3; ++s)
 		{
 			if (!aiCanCast(s) || !aiIsRangedSkill(s))
 				continue;
@@ -231,7 +233,11 @@ protected:
 		case 2: return _isCanSkill2;
 		case 3: return _isCanSkill3;
 		case 4: return _isCanOugis1 && !_isControlled;
-		default: return _isCanOugis2 && !_isControlled && getGameLayer()->_isOugis2Game;
+		default:
+		{
+			auto gameLayer = getGameLayer();
+			return _isCanOugis2 && !_isControlled && gameLayer && gameLayer->_isOugis2Game;
+		}
 		}
 	}
 	static ABType aiButton(int skill)

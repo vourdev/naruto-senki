@@ -5,7 +5,8 @@ Reads live adb logcat or saved log files and reports, per hero:
   - how many times each skill (1-5, ougi 1/2) was cast and for which reason
     (`[NARSEN_AI] <Hero> uses skillN (reason)`, or the older reason-less line from
     CharacterBase::attack), the longest gap between casts (COM idle suspicion),
-  - heroes that appear in the log but never cast a skill,
+  - heroes that appear in the log but never attack (kawarimi, tower avoidance and follow-up
+    traces count as activity, not as casts),
   - every NARSEN_ERR / crash line, with a non-zero exit status so a smoke test fails loudly.
 
 Usage (from projects/NarutoSenki):
@@ -48,6 +49,9 @@ CAST_RE = re.compile(
 )
 # Gear/kawarimi traces use a different shape ("uses Gear06 [kawarimi:...]") and are not skill casts.
 GEAR_RE = re.compile(r"\[NARSEN_AI\]\s+(?P<hero>.+?)\s+uses\s+Gear\d")
+# Non-cast traces ("avoids/retreats ... [tower-avoid]", "follow-up skill dmg=... [followup]")
+# prove the hero is alive and reacting; they must not be reported as "never cast a skill".
+ACTIVITY_RE = re.compile(r"\[NARSEN_AI\]\s+(?P<hero>.+?)\s+(?:avoids|retreats|follow-?up)\b")
 TIME_RE = re.compile(r"^(?P<mo>\d{2})-(?P<d>\d{2})\s+(?P<h>\d{2}):(?P<mi>\d{2}):(?P<s>\d{2})\.(?P<ms>\d{3})")
 ERROR_RE = re.compile(r"\[?NARSEN_ERR\]?\s*(?P<msg>.*)")
 CRASH_MARKERS = ("FATAL EXCEPTION", "SIGSEGV", "LUA ERROR", "AndroidRuntime: FATAL")
@@ -92,6 +96,11 @@ def summarize(lines) -> dict:
         gear = GEAR_RE.search(line)
         if gear:
             shown[_hero_name(gear["hero"])] += 1
+            continue
+
+        activity = ACTIVITY_RE.search(line)
+        if activity:
+            shown[_hero_name(activity["hero"])] += 1
             continue
 
         cast = CAST_RE.search(line)

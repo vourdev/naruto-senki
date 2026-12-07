@@ -4503,12 +4503,14 @@ bool CharacterBase::isHudDriven()
 
 void CharacterBase::attack(ABType type)
 {
-	// Debug builds only: trace COM skill use to verify each character's AI in gameplay
-	// (adb logcat | grep NARSEN_AI). Stripped from release (COCOS2D_DEBUG=0).
-	if (isCom() && type != NAttack)
+	// Debug builds only: trace COM attacks (skills and basic nAttack) to verify each
+	// character's AI in gameplay (adb logcat | grep NARSEN_AI). Stripped from release
+	// (COCOS2D_DEBUG=0).
+	if (isCom())
 	{
 		const char *slot = type == SKILL1 ? "skill1" : type == SKILL2 ? "skill2" : type == SKILL3 ? "skill3" :
-						   type == OUGIS1 ? "ougi1" : type == OUGIS2 ? "ougi2" : "other";
+						   type == OUGIS1 ? "ougi1" : type == OUGIS2 ? "ougi2" :
+						   type == NAttack ? "nAttack" : "other";
 		if (_aiCastReason)
 			CCLOG("[NARSEN_AI] %s uses %s (%s)", getName().c_str(), slot, _aiCastReason);
 		else

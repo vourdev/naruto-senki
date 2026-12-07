@@ -116,6 +116,13 @@ def cmd_check(args) -> int:
             print(f"[NARSEN_ERR] Unit '{hero}' not found under {RESOURCES_DIR / 'Unit'}")
             return 1
         heroes = match
+    # AiProfiles.h is generated from the unit XML: a kit change must never pass a check stale.
+    if not getattr(args, "json", False):
+        import ai_profile
+        fresh = ai_profile.OUT.exists() and ai_profile.OUT.read_text(encoding="utf-8") == ai_profile.render()
+        if not fresh:
+            print("[NARSEN_ERR] Classes/Data/AiProfiles.h is stale; run python3 tools/ai_profile.py")
+            return 1
     return narsen_lint.run(heroes, strict=getattr(args, "strict", False), as_json=getattr(args, "json", False),
                            use_allowlist=not getattr(args, "no_allowlist", False),
                            quiet_warnings=getattr(args, "errors_only", False))

@@ -42,6 +42,20 @@ class AiCoverageTests(unittest.TestCase):
         r = C.summarize(lines)
         self.assertIn("Tayuya", r["seen_no_cast"])
 
+    def test_activity_traces_mark_hero_seen_without_a_cast(self):
+        lines = [
+            "[NARSEN_AI] Juzo avoids Naruto under enemy tower [tower-avoid]",
+            "[NARSEN_AI] Juzo retreats alone from enemy tower [tower-avoid]",
+            "[NARSEN_AI] Juzo follow-up skill dmg=120 [followup]",
+        ]
+        r = C.summarize(lines)
+        self.assertEqual(r["casts"], 0)
+        self.assertIn("Juzo", r["seen_no_cast"])
+
+    def test_basic_attack_counts_in_the_nattack_slot(self):
+        r = C.summarize(["[NARSEN_AI] Sakura uses nAttack"])
+        self.assertEqual(r["heroes"]["Sakura"]["slots"]["nA"], 1)
+
     def test_average_gap_uses_cast_times(self):
         r = C.summarize(LOG.splitlines())
         # 01.0, 02.0, 05.0 -> span 4 s over 2 gaps
