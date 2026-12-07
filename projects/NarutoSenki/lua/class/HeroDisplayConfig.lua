@@ -37,6 +37,7 @@ HeroDisplayConfig.BaseAlias = {
     MomoshikiImmortal = 'Momoshiki',
     BorutoTBV        = 'Borushiki',
     KawakiAdult      = 'Kawaki',
+    PainBreakArmor   = 'Pain',
     OugaYatsumeDog   = 'OugaYatsume',
     Dummy1           = 'Dummy',
     Dummy2           = 'Dummy',
@@ -196,6 +197,9 @@ HeroDisplayConfig.Entries = {
     BorutoTBV      = { kanji = '漩涡博人',   name = 'UZUMAKI BORUTO' },
     HimawariTBV    = { kanji = '漩涡向日葵', name = 'UZUMAKI HIMAWARI' },
     Code           = { kanji = '考德',       name = 'CODE' },
+    PainBreakArmor = { kanji = '佩恩 天道',   name = 'PAIN TENDO' },
+    AssassinObito  = { kanji = '宇智波带土', name = 'ASSASSIN OBITO' },
+    Hizashi        = { kanji = '日向日差',   name = 'HYUGA HIZASHI' },
     Dummy          = { kanji = '木桩傀儡',   name = 'DUMMY' },
 }
 

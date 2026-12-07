@@ -68,12 +68,13 @@ function tools.registerCustomHeroUISprites()
                     'Sarada', 'Kushina', 'Pakura', 'Hanzo', 'Haku', 'KabutoSageMode',
                     'Deepa', 'Inojin', 'Jura', 'Shibai', 'Tsubaki', 'Urashiki', 'BorutoTBV', 'Code',
                     'Cee', 'Mizuki', 'Aoba', 'Raido', 'Motoi', 'PainRoninSamurai',
-                    'Rin', 'Raikage3', 'Rasa', 'ObitoWar', 'MetalLee', 'SumireKakei', 'Akatsuchi', 'Fukasaku', 'HimawariTBV'}
+                    'Rin', 'Raikage3', 'Rasa', 'ObitoWar', 'MetalLee', 'SumireKakei', 'Akatsuchi', 'Fukasaku', 'HimawariTBV',
+                    'PainBreakArmor', 'AssassinObito', 'Hizashi'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,
                           FinalNaruto = true, NarutoRikudou = true, BorutoTBV = true,
-                          KawakiAdult = true, KabutoSageMode = true}
+                          KawakiAdult = true, KabutoSageMode = true, PainBreakArmor = true}
     local function addIfExists(filePath, frameName)
         if tools.fileExists(filePath) then
             tools.addSingleSprite(filePath, frameName)
@@ -90,7 +91,7 @@ function tools.registerCustomHeroUISprites()
                         'Deidara', 'Itachi', 'MinatoHokage', 'Guy', 'Hiruzen', 'Tobirama', 'Jiraiya',
                         'Choji', 'Fuu', 'Hinata', 'Kankuro', 'Karin', 'Kiba', 'Nagato',
                         'Pain', 'PainChikusudo', 'PainNingendo', 'NagatoKid', 'PainRoninSamurai', 'NarutoKuramaLink', 'Hidan',
-                        'Neji', 'Shikamaru', 'Shino', 'Tobi', 'SageJiraiya', 'ImmortalSasuke', 'SasukeImmortal'}) do
+                        'Neji', 'Shikamaru', 'Shino', 'Tobi', 'SageJiraiya', 'ImmortalSasuke', 'SasukeImmortal', 'Suigetsu'}) do
         for s = 1, 5 do
             local p = string.format('UI/%s_skill%d.png', h, s)
             if tools.fileExists(p) then

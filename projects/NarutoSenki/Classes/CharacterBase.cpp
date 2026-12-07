@@ -2717,7 +2717,7 @@ static void describeActiveBuff(const std::string &key,
 	{
 		assign("HEAL", "Regenerates HP every second.", BuffCategory::Heal);
 	}
-	else if (key == "hsBuff" && heroName == HeroEnum::Neji)
+	else if (key == "hsBuff" && (heroName == HeroEnum::Neji || heroName == HeroEnum::Hizashi))
 	{
 		assign("DEF+", skillUpValue > 0
 			? format("Skill DMG +{} & Super Armor active.", skillUpValue)
@@ -2921,7 +2921,7 @@ void CharacterBase::setBuff(int buffValue)
 					}
 				}
 			}
-			if (getName() == HeroEnum::Neji)
+			if (getName() == HeroEnum::Neji || getName() == HeroEnum::Hizashi)
 			{
 				_isArmored = true;
 			}
@@ -3180,7 +3180,7 @@ void CharacterBase::disableBuff(float dt)
 		setSAttackValue3(getSAttackValue3() - _skillUPBuffValue);
 		_skillUPBuffValue = 0;
 
-		if (getName() == HeroEnum::Neji)
+		if (getName() == HeroEnum::Neji || getName() == HeroEnum::Hizashi)
 		{
 			_isArmored = false;
 		}

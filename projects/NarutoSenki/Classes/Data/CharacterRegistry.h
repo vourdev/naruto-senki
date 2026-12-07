@@ -38,7 +38,8 @@ public:
 			return HeroEnum::RockLee;
 		if (currentName == HeroEnum::RockLee)
 			return HeroEnum::Lee;
-		// Nagato is a stand-alone roster hero since the V7 kit import: Pain no longer transforms.
+		if (currentName == HeroEnum::Pain)
+			return HeroEnum::PainBreakArmor;
 		if (currentName == HeroEnum::MadaraEMS)
 			return HeroEnum::MadaraUchiha;
 		if (currentName == HeroEnum::MadaraUchiha)
@@ -77,6 +78,8 @@ public:
 			return HeroEnum::ImmortalSasuke;
 		if (name == HeroEnum::RockLee)
 			return HeroEnum::Lee;
+		if (name == HeroEnum::PainBreakArmor)
+			return HeroEnum::Pain;
 
 		if (name == HeroEnum::MadaraUchiha || name == HeroEnum::MadaraSixPaths)
 			return HeroEnum::MadaraEMS;
@@ -272,7 +275,10 @@ public:
 			// Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
 			{"NarutoKuramaLink", true},
 			{"FinalNaruto", false},
-			{"NarutoRikudou", false}};
+			{"NarutoRikudou", false},
+			{"PainBreakArmor", false},
+			{"AssassinObito", true},
+			{"Hizashi", true}};
 		return kCustomHeroes;
 	}
 };

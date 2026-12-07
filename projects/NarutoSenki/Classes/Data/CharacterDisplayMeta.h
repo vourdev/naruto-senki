@@ -199,6 +199,8 @@ public:
 			{"Rasa", "RASA"},
 			{"ObitoWar", "OBITO (WAR MASK)"},
 			{"KabutoSageMode", "KABUTO SAGE MODE"},
+			{"AssassinObito", "ASSASSIN OBITO"},
+			{"Hizashi", "HYUGA HIZASHI"},
 			// Special entities & NPCs
 			{"Dummy", "DUMMY"},
 			{"Tower", "TOWER"},

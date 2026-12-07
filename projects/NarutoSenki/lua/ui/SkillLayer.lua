@@ -21,7 +21,8 @@ local transformList = {
     ['Momoshiki'] = 'MomoshikiImmortal',
     ['Borushiki'] = 'BorutoTBV',
     ['Kawaki'] = 'KawakiAdult',
-    ['Kabuto'] = 'KabutoSageMode'
+    ['Kabuto'] = 'KabutoSageMode',
+    ['Pain'] = 'PainBreakArmor'
 }
 
 local useFull2ImageList = {

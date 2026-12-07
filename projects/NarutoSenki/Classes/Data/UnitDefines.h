@@ -156,6 +156,8 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::SumireKakei,
 	HeroEnum::Akatsuchi,
 	HeroEnum::HimawariTBV,
+	HeroEnum::AssassinObito,
+	HeroEnum::Hizashi,
 };
 
 constexpr size_t kHeroNum =  std::size(kHeroList);

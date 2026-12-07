@@ -3,6 +3,23 @@
 
 class Suigetsu : public Hero
 {
+public:
+	void setID(const string &name, Role role, Group group) override
+	{
+		unschedule(schedule_selector(CharacterBase::resumeAction));
+		if (_skillChangeBuffValue)
+			setActionResume();
+		Hero::setID(name, role, group);
+	}
+
+	void dead() override
+	{
+		unschedule(schedule_selector(CharacterBase::resumeAction));
+		if (_skillChangeBuffValue)
+			setActionResume();
+		Hero::dead();
+	}
+
 	void perform() override
 	{
 		_mainTarget = nullptr;

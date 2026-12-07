@@ -146,6 +146,8 @@
 #include "Shinobi/Code.hpp"
 #include "Shinobi/Matsuri.hpp"
 #include "Shinobi/KillerBee.hpp"
+#include "Shinobi/AssassinObito.hpp"
+#include "Shinobi/Hizashi.hpp"
 
 // Bunshin
 #include "Shinobi/Bunshin/NarutoClone.hpp"
@@ -224,7 +226,9 @@ public:
 		else if (name == "NarutoKuramaLink" || name == "FinalNaruto" || name == "NarutoRikudou") ptr = new NarutoKuramaLink();
 		is("Neji") 							ptr = new Neji();
 		is("Orochimaru") 					ptr = new Orochimaru();
-		else if (name == "Pain" || name == "DevaPath") ptr = new Pain();
+		else if (name == "Pain" || name == "DevaPath" || name == "PainBreakArmor") ptr = new Pain();
+		is("AssassinObito") ptr = new AssassinObito();
+		is("Hizashi") ptr = new Hizashi();
 		is("Nagato") ptr = new Nagato();
 		is("PainChikusudo") ptr = new PainChikusudo();
 		is("PainNingendo") ptr = new PainNingendo();

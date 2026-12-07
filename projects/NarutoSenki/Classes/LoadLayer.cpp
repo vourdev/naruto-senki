@@ -372,6 +372,11 @@ void LoadLayer::perloadCharIMG(const string &name)
 		// Kabuto -> KabutoSageMode (setTransform at the end of skill05); form loads on demand
 		loadFormOnSelectOrDefer(HeroEnum::KabutoSageMode);
 	}
+	else if (name == HeroEnum::Pain)
+	{
+		// Pain -> PainBreakArmor (setTransform at the end of skill05); form loads on demand
+		loadFormOnSelectOrDefer(HeroEnum::PainBreakArmor);
+	}
 	else if (name == HeroEnum::Momoshiki)
 	{
 		toggleCharSheets(HeroEnum::MomoshikiImmortal, false);
@@ -566,6 +571,13 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		toggleCharSheets(HeroEnum::DanzoAwakened, true);
 		KTools::prepareFileOGG(HeroEnum::Danzo, true);
 		KTools::prepareFileOGG(HeroEnum::DanzoAwakened, true);
+	}
+	else if (name == HeroEnum::Pain || name == HeroEnum::PainBreakArmor)
+	{
+		toggleCharSheets(HeroEnum::Pain, true);
+		toggleCharSheets(HeroEnum::PainBreakArmor, true);
+		KTools::prepareFileOGG(HeroEnum::Pain, true);
+		KTools::prepareFileOGG(HeroEnum::PainBreakArmor, true);
 	}
 	else if (name == HeroEnum::Fu || name == HeroEnum::Torune)
 	{

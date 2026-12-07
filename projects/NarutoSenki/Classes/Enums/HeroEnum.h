@@ -210,6 +210,9 @@ namespace HeroEnum
 	// V11 late batch
 	mk_const(MetalLee);
 	mk_const(SumireKakei);
+	mk_const(PainBreakArmor);
+	mk_const(AssassinObito);
+	mk_const(Hizashi);
 
 	// v1.27 official batch characters
 	mk_const(Danzo);
