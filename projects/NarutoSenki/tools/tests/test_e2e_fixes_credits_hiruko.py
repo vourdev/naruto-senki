@@ -116,6 +116,30 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
             _, _, _, _, bot_y, _ = frame_box(daemon_frames[fname])
             self.assertGreaterEqual(bot_y, -25.0, f"EidaDaemon/{fname} sinks below ground: bot_y={bot_y}")
 
+    def test_credits_layer_nswos_scrolling_and_credits(self):
+        with open(os.path.join(CLASSES_DIR, "CreditsLayer.h"), encoding="utf-8") as f:
+            hdr = f.read()
+        with open(os.path.join(CLASSES_DIR, "CreditsLayer.cpp"), encoding="utf-8") as f:
+            cpp = f.read()
+        self.assertIn("startScrolling", hdr)
+        self.assertIn("restartCredits", hdr)
+        self.assertNotIn("credits01.png", cpp)
+        self.assertNotIn("credits02.png", cpp)
+        for required in (
+            "ClippingNode::create",
+            "nswos::cover(\"menu/menu_bg\")",
+            "nswos::addFogs",
+            "nswos::backButton",
+            "Donquixote Senki",
+            "Rudi Gm",
+            "Zakume",
+            "BlackIsle",
+            "Neimad",
+            "Vaydra",
+            "CREDITS_MUSIC",
+        ):
+            self.assertIn(required, cpp, f"CreditsLayer.cpp missing {required}")
+
 
 if __name__ == "__main__":
     unittest.main()
