@@ -38,25 +38,31 @@ public:
 			const auto &atkType = isS1 ? _spcAttackType1 : _spcAttackType2;
 			if (frames && !atkType.empty())
 			{
-				auto &slotVal = isS1 ? _sAttackValue1 : _sAttackValue2;
 				auto &slotType = isS1 ? _sAttackType1 : _sAttackType2;
 				auto &slotRX = isS1 ? _sAttackRangeX1 : _sAttackRangeX2;
 				auto &slotRY = isS1 ? _sAttackRangeY1 : _sAttackRangeY2;
 
-				const uint32_t origVal = slotVal;
+				const uint32_t origVal = isS1 ? getSAttackValue1() : getSAttackValue2();
 				const string origType = slotType;
 				const int origRX = slotRX;
 				const int origRY = slotRY;
 
 				const uint32_t spcVal = isS1 ? getSpcAttackValue1() : getSpcAttackValue2();
-				slotVal = spcVal ? spcVal : origVal;
+				const uint32_t nextVal = spcVal ? spcVal : origVal;
+				if (isS1)
+					setSAttackValue1(nextVal);
+				else
+					setSAttackValue2(nextVal);
 				slotType = atkType;
 				slotRX = isS1 ? _spcAttackRangeX1 : _spcAttackRangeX2;
 				slotRY = isS1 ? _spcAttackRangeY1 : _spcAttackRangeY2;
 
 				GenericShinobi::attack(type);
 
-				slotVal = origVal;
+				if (isS1)
+					setSAttackValue1(origVal);
+				else
+					setSAttackValue2(origVal);
 				slotType = origType;
 				slotRX = origRX;
 				slotRY = origRY;
