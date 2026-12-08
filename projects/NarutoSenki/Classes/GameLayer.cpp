@@ -1745,7 +1745,7 @@ void GameLayer::onReturnToSelect()
 	// re-activating buttons whose sprite sheets cleanup is about to unload
 	_isExiting = true;
 	removeKeyEventHandler();
-	cleanupMatchResources(false);
+	cleanupMatchResources(true);
 
 	auto handler = getGameModeHandler();
 	if (handler)

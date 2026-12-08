@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.Semaphore;
@@ -41,6 +42,7 @@ public class Cocos2dxSound {
 	// ===========================================================
 	public static final int MAX_SIMULTANEOUS_STREAMS_DEFAULT = 24;
 	public static final int MAX_SIMULTANEOUS_STREAMS_I9100 = 16;
+	public static final int MAX_LOADED_SOUNDS = 48;
 
 	private static final String TAG = "Cocos2dxSound";
 
@@ -58,7 +60,7 @@ public class Cocos2dxSound {
 	// so there is an array map to a file path
 	private final HashMap<String, ArrayList<Integer>> mPathStreamIDsMap = new HashMap<String, ArrayList<Integer>>();
 
-	private final HashMap<String, Integer> mPathSoundIDMap = new HashMap<String, Integer>();
+	private final LinkedHashMap<String, Integer> mPathSoundIDMap = new LinkedHashMap<String, Integer>(64, 0.75f, true);
 	private final HashSet<Integer> mLoadedSoundIDs = new HashSet<Integer>();
 	private final Object mSoundLock = new Object();
 
@@ -113,6 +115,14 @@ public class Cocos2dxSound {
 			Integer soundID = this.mPathSoundIDMap.get(normalizedPath);
 
 			if (soundID == null) {
+				while (this.mPathSoundIDMap.size() >= Cocos2dxSound.MAX_LOADED_SOUNDS) {
+					final Iterator<String> iter = this.mPathSoundIDMap.keySet().iterator();
+					if (!iter.hasNext()) {
+						break;
+					}
+					final String eldestKey = iter.next();
+					this.unloadEffect(eldestKey);
+				}
 				soundID = this.createSoundIDFromAsset(normalizedPath);
 				if (soundID != Cocos2dxSound.INVALID_SOUND_ID) {
 					this.mPathSoundIDMap.put(normalizedPath, soundID);
@@ -232,6 +242,7 @@ public class Cocos2dxSound {
 
 			// remove records
 			this.mPathStreamIDsMap.clear();
+			this.mEffecToPlayWhenLoadedArray.clear();
 		}
 	}
 
@@ -314,8 +325,11 @@ public class Cocos2dxSound {
 			streamIDs = new ArrayList<Integer>();
 			this.mPathStreamIDsMap.put(pPath, streamIDs);
 		}
-		if (!pLoop && streamIDs.size() >= 8) {
-			streamIDs.remove(0);
+		if (streamIDs.size() >= 8) {
+			final Integer oldestStream = streamIDs.remove(0);
+			if (pLoop && oldestStream != null) {
+				this.mSoundPool.stop(oldestStream);
+			}
 		}
 		streamIDs.add(streamID);
 		
@@ -344,13 +358,15 @@ public class Cocos2dxSound {
 		public void onLoadComplete(SoundPool soundPool, int sampleId, int status) {
 			synchronized (mSoundLock) {
 				if (status == 0) {
-					mLoadedSoundIDs.add(sampleId);
-					final Iterator<SoundInfoForLoadedCompleted> iter = mEffecToPlayWhenLoadedArray.iterator();
-					while (iter.hasNext()) {
-						final SoundInfoForLoadedCompleted info = iter.next();
-						if (sampleId == info.soundID) {
-							mStreamIdSyn = doPlayEffect(info.path, info.soundID, info.isLoop);
-							iter.remove();
+					if (mPathSoundIDMap.containsValue(sampleId)) {
+						mLoadedSoundIDs.add(sampleId);
+						final Iterator<SoundInfoForLoadedCompleted> iter = mEffecToPlayWhenLoadedArray.iterator();
+						while (iter.hasNext()) {
+							final SoundInfoForLoadedCompleted info = iter.next();
+							if (sampleId == info.soundID) {
+								mStreamIdSyn = doPlayEffect(info.path, info.soundID, info.isLoop);
+								iter.remove();
+							}
 						}
 					}
 				} else {

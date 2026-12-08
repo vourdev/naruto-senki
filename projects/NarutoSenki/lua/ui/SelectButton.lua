@@ -120,6 +120,16 @@ local function introVoices(charName)
 end
 
 local introToken = 0
+local lastLoadedIntroPath = nil
+
+function SelectButton.clearIntroVoice()
+    introToken = introToken + 1
+    if lastLoadedIntroPath then
+        audio.unloadSound(lastLoadedIntroPath)
+        lastLoadedIntroPath = nil
+    end
+end
+SelectButton.unloadIntroVoices = SelectButton.clearIntroVoice
 
 local function playIntroVoice(selectLayer, charName)
     introToken = introToken + 1
@@ -130,7 +140,13 @@ local function playIntroVoice(selectLayer, charName)
     local token = introToken
     -- The voice starts 0.2 s after the click sound; a newer click cancels it
     selectLayer:performWithDelay(function()
-        if token == introToken and save.isVoice() then audio.playSound(path) end
+        if token == introToken and save.isVoice() then
+            if lastLoadedIntroPath and lastLoadedIntroPath ~= path then
+                audio.unloadSound(lastLoadedIntroPath)
+            end
+            lastLoadedIntroPath = path
+            audio.playSound(path)
+        end
     end, 0.20)
 end
 

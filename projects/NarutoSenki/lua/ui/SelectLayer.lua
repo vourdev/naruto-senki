@@ -562,6 +562,7 @@ function SelectLayer:showMapSelect()
         onConfirm = function(mapId, modal)
             if self._isStartingGame then return end
             self._isStartingGame = true
+            SelectButton.clearIntroVoice()
             -- Keep the stage screen on top while the scene fades to the loading screen (removing
             -- it first flashed the character select); it only stops taking touches and goes away
             -- with this scene.
@@ -589,6 +590,7 @@ function backToStartMenu()
 
     _G.mode = nil
     audio.stopAllSounds()
+    SelectButton.clearIntroVoice()
     nswos.playUiSfx('cancel')
     local menuScene = CCScene:create()
     local menuLayer = StartMenu:create()
