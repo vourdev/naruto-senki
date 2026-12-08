@@ -1,0 +1,90 @@
+import os
+import plistlib
+import unittest
+import xml.etree.ElementTree as ET
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
+NR_DIR = os.path.join(ROOT, "projects", "NarutoSenki")
+UNIT_DIR = os.path.join(NR_DIR, "Resources", "Unit")
+CLASSES_DIR = os.path.join(NR_DIR, "Classes")
+LUA_DIR = os.path.join(NR_DIR, "lua")
+
+
+def parse_pair(s):
+    return [float(x) for x in s.replace("{", "").replace("}", "").split(",")]
+
+
+def parse_rect(s):
+    return [float(x) for x in s.replace("{", "").replace("}", "").split(",")]
+
+
+def load_unit_frames(rel_unit, prefix):
+    d = os.path.join(UNIT_DIR, rel_unit)
+    frames = {}
+    for fn in sorted(os.listdir(d)):
+        if fn.endswith(".plist") and fn.startswith(prefix):
+            with open(os.path.join(d, fn), "rb") as f:
+                pl = plistlib.load(f)
+            frames.update(pl["frames"])
+    return frames
+
+
+def action_frame_names(rel_unit, xml_name, action_names):
+    root = ET.parse(os.path.join(UNIT_DIR, rel_unit, f"{xml_name}.xml")).getroot()
+    out = {}
+    for act in root.findall("action"):
+        an = act.get("name")
+        if an in action_names:
+            out[an] = [f.text for f in act.findall("./frame/f") if f.text]
+    return out
+
+
+def frame_box(entry):
+    _, _, tw, th = parse_rect(entry["frame"])
+    ox, oy = parse_pair(entry.get("offset", "{0,0}"))
+    sw, sh = parse_pair(entry.get("sourceSize", f"{{{tw},{th}}}"))
+    bot_y = sh / 2.0 + oy - th / 2.0
+    top_y = sh / 2.0 + oy + th / 2.0
+    return tw, th, ox, oy, bot_y, top_y
+
+
+class E2EFixesCreditsHirukoTests(unittest.TestCase):
+    def test_naruto_hokage_skill04_anchors_grounded_and_centered(self):
+        frames = load_unit_frames("Ninja/NarutoHokage", "NarutoHokage")
+        acts = action_frame_names("Ninja/NarutoHokage", "NarutoHokage", {"skill04"})
+        for fname in acts["skill04"]:
+            if not fname.startswith("NarutoHokage_Skill04_"):
+                continue
+            tw, th, ox, oy, bot_y, _ = frame_box(frames[fname])
+            self.assertGreater(tw, 0, fname)
+            self.assertGreater(th, 0, fname)
+            self.assertGreaterEqual(bot_y, -35.0, f"{fname} sinks below ground: bot_y={bot_y}")
+            self.assertLessEqual(bot_y, 20.0, f"{fname} floats too high: bot_y={bot_y}")
+            self.assertLessEqual(abs(ox), 35.0, f"{fname} horizontal drift too large: ox={ox}")
+
+    def test_naruto_baryon_no_corrupt_frames_and_aligned_skills(self):
+        frames = load_unit_frames("Ninja/NarutoBaryon", "NarutoBaryon")
+        acts = action_frame_names(
+            "Ninja/NarutoBaryon",
+            "NarutoBaryon",
+            {"skill01", "skill02", "skill03", "skill04", "skill05"},
+        )
+        for aname, flist in acts.items():
+            for fname in flist:
+                if fname == "NarutoBaryon_blank":
+                    continue
+                self.assertIn(fname, frames, f"{aname} missing {fname}")
+                tw, th, ox, oy, bot_y, _ = frame_box(frames[fname])
+                self.assertGreater(tw, 16, f"{aname}/{fname} corrupt width {tw}")
+                self.assertGreater(th, 16, f"{aname}/{fname} corrupt height {th}")
+                # Keep ground baseline aligned without -90..-205px sink or +200px sky jump
+                if fname.startswith("NarutoBaryon_Baryon_Skill05_01") or fname.startswith("NarutoBaryon_Baryon_Skill05_02"):
+                    self.assertLessEqual(bot_y, 175.0, f"{aname}/{fname} too high: bot_y={bot_y}")
+                else:
+                    self.assertGreaterEqual(bot_y, -70.0, f"{aname}/{fname} sinks underground: bot_y={bot_y}")
+                    self.assertLessEqual(bot_y, 65.0, f"{aname}/{fname} floats too high: bot_y={bot_y}")
+                self.assertLessEqual(abs(ox), 95.0, f"{aname}/{fname} horizontal drift too large: ox={ox}")
+
+
+if __name__ == "__main__":
+    unittest.main()
