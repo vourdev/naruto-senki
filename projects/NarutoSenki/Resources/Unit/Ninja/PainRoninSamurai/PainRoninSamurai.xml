@@ -138,8 +138,8 @@
 		<data>
 			<p type="attackType">nAttack</p>
 			<p type="attackValue">65</p>
-			<p type="attackRangeX">160</p>
-			<p type="attackRangeY">56</p>
+			<p type="attackRangeX">180</p>
+			<p type="attackRangeY">64</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
@@ -156,15 +156,15 @@
 			<f>PainRoninSamurai_NAttack_005</f>
 			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_006</f>
-			<e type="setMove">10</e>
+			<e type="setMove">4</e>
 			<f>PainRoninSamurai_NAttack_007</f>
-			<e type="setMove">10</e>
+			<e type="setMove">4</e>
 			<f>PainRoninSamurai_NAttack_008</f>
 			<e type="setSound">Audio/PainRoninSamurai/Slash2.ogg</e>
-			<e type="setMove">24</e>
+			<e type="setMove">6</e>
 			<f>PainRoninSamurai_NAttack_009</f>
 			<e type="setAttackBox">f2_hit</e>
-			<e type="setMove">10</e>
+			<e type="setMove">4</e>
 			<f>PainRoninSamurai_NAttack_010</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_NAttack_011</f>
@@ -172,11 +172,13 @@
 			<f>PainRoninSamurai_NAttack_012</f>
 			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_013</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_014</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_015</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/Jugo_Nattack_2.ogg</e>
 			<f>PainRoninSamurai_NAttack_016</f>
-			<f>PainRoninSamurai_NAttack_017</f>
 			<f>PainRoninSamurai_NAttack_018</f>
 			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_019</f>
@@ -193,55 +195,49 @@
 			<f>PainRoninSamurai_NAttack_024</f>
 			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_025</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setBullet">PainRoninSamuraiDash2</e>
 			<f>PainRoninSamurai_NAttack_026</f>
 			<e type="setAttackBox">ab_hit</e>
-			<e type="setMove">36</e>
+			<e type="setMove">-10</e>
 			<e type="setBullet">PainRoninSamuraiSlash2</e>
 			<e type="setSound">Audio/PainRoninSamurai/Nattack_4_Dash.ogg</e>
 			<f>PainRoninSamurai_Dash_Move_001</f>
 			<e type="setAttackBox">f2_hit</e>
-			<e type="setMove">15</e>
+			<e type="setMove">4</e>
 			<f>PainRoninSamurai_Dash_Move_001</f>
 			<e type="setAttackBox">n_hit</e>
-			<e type="setMove">10</e>
-			<f>PainRoninSamurai_Dash_Move_001</f>
-			<e type="setAttackBox">n_hit</e>
-			<e type="setMove">10</e>
-			<f>PainRoninSamurai_Dash_Move_001</f>
-			<e type="setAttackBox">n_hit</e>
-			<e type="setMove">10</e>
-			<f>PainRoninSamurai_Dash_Move_001</f>
-			<e type="setMove">5</e>
-			<f>PainRoninSamurai_Dash_Move_001</f>
-			<e type="setDelay">20</e>
 			<f>PainRoninSamurai_Dash_Move_001</f>
 			<e type="setDelay">-2</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_Dash_Move_002</f>
 			<e type="setDelay">-2</e>
-			<f>PainRoninSamurai_Dash_Move_003</f>
 			<e type="setAttackBox">n_hit</e>
+			<f>PainRoninSamurai_Dash_Move_003</f>
 			<e type="setDelay">-2</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_Dash_Move_004</f>
 			<e type="setDelay">-2</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_Dash2_Move_001</f>
 			<e type="setDelay">-2</e>
 			<f>PainRoninSamurai_Dash2_Move_002</f>
 			<e type="setDelay">-2</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_Dash2_Move_003</f>
 			<e type="setDelay">-2</e>
 			<f>PainRoninSamurai_Dash2_Move_004</f>
 			<e type="setDelay">-2</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_Dash2_Move_005</f>
 			<e type="setDelay">-2</e>
-			<e type="setMove">-30</e>
+			<e type="setMove">-4</e>
 			<e type="setSound">Audio/PainRoninSamurai/Jugo_Nattack_3.ogg</e>
 			<f>PainRoninSamurai_NAttack_027</f>
-			<e type="setMove">-30</e>
+			<e type="setMove">-4</e>
 			<f>PainRoninSamurai_NAttack_028</f>
 			<e type="setAttackBox">f2_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/break_sound.ogg</e>
-			<e type="setMove">-30</e>
 			<f>PainRoninSamurai_NAttack_029</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_NAttack_030</f>
@@ -251,141 +247,178 @@
 			<f>PainRoninSamurai_NAttack_032</f>
 			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_033</f>
-			<f>PainRoninSamurai_NAttack_034</f>
-			<e type="setDelay">50</e>
-			<f>PainRoninSamurai_NAttack_035</f>
-			<e type="setDelay">5</e>
-			<f>PainRoninSamurai_NAttack_036</f>
-			<e type="setDelay">5</e>
 			<e type="setAttackBox">n_hit</e>
+			<f>PainRoninSamurai_NAttack_034</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">4</e>
+			<f>PainRoninSamurai_NAttack_035</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">3</e>
+			<f>PainRoninSamurai_NAttack_036</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_037</f>
 			<f>PainRoninSamurai_NAttack_038</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/Nattack_change_fx.ogg</e>
 			<f>PainRoninSamurai_NAttack_039</f>
 			<f>PainRoninSamurai_NAttack_040</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/Stomp.ogg</e>
-			<e type="setMove">20</e>
+			<e type="setMove">4</e>
 			<f>PainRoninSamurai_NAttack_041</f>
-			<e type="setAttackBox">ab_hit</e>
-			<e type="setMove">15</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setMove">4</e>
 			<f>PainRoninSamurai_NAttack_042</f>
-			<e type="setAttackBox">ab_hit</e>
-			<e type="setMove">10</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setMove">4</e>
 			<f>PainRoninSamurai_NAttack_043</f>
-			<e type="setMove">10</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setMove">2</e>
 			<f>PainRoninSamurai_NAttack_044</f>
-			<e type="setMove">8</e>
+			<e type="setMove">2</e>
 			<f>PainRoninSamurai_NAttack_045</f>
-			<e type="setMove">5</e>
+			<e type="setMove">2</e>
 			<f>PainRoninSamurai_NAttack_046</f>
 			<e type="setSound">Audio/PainRoninSamurai/Nattack_5_Stomp.ogg</e>
 			<f>PainRoninSamurai_NAttack_047</f>
 			<e type="setAttackBox">ab_hit</e>
+			<e type="setMove">-12</e>
 			<e type="setBullet">PainRoninSamuraiDash2</e>
 			<f>PainRoninSamurai_NAttack_048</f>
-			<e type="setMove">36</e>
 			<f>PainRoninSamurai_NAttack_049</f>
 			<e type="setAttackBox">f2_hit</e>
 			<f>PainRoninSamurai_NAttack_050</f>
+			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_NAttack_051</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_NAttack_052</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_053</f>
-			<e type="setDelay">50</e>
-			<f>PainRoninSamurai_NAttack_053</f>
-			<e type="setMove">-2</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">4</e>
 			<f>PainRoninSamurai_Dash_Move_002</f>
 			<e type="setDelay">-2</e>
 			<f>PainRoninSamurai_Dash_Move_003</f>
 			<e type="setDelay">-2</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_Dash_Move_004</f>
 			<e type="setDelay">-2</e>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainRoninSamurai_NAttack_054</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/Nattack_change_fx.ogg</e>
 			<f>PainRoninSamurai_NAttack_055</f>
+			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_NAttack_056</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/Nattack_6_Fall.ogg</e>
 			<e type="setSound">Audio/PainRoninSamurai/break_sound.ogg</e>
 			<f>PainRoninSamurai_NAttack_057</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setDelay">2</e>
 			<f>PainRoninSamurai_NAttack_058</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 			<f>PainRoninSamurai_NAttack_059</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setDelay">2</e>
 			<f>PainRoninSamurai_NAttack_060</f>
-			<e type="setDelay">2</e>
-			<f>PainRoninSamurai_NAttack_061</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/Nattack_change_fx.ogg</e>
 			<e type="setDelay">2</e>
+			<f>PainRoninSamurai_NAttack_061</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainRoninSamurai_NAttack_062</f>
 			<f>PainRoninSamurai_NAttack_063</f>
 			<e type="setSound">Audio/PainRoninSamurai/Nattack_7_Punch.ogg</e>
 			<f>PainRoninSamurai_NAttack_064</f>
-			<e type="setDelay">20</e>
+			<e type="setDelay">5</e>
 			<f>PainRoninSamurai_NAttack_065</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/Punch.ogg</e>
 			<f>PainRoninSamurai_NAttack_066</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_067</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_068</f>
 			<e type="setAttackBox">n_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_069</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_070</f>
 			<e type="setAttackBox">n_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/Nattack_change_fx.ogg</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_071</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_072</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_073</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_074</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>PainRoninSamurai_NAttack_075</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/Nattack_8_Dash2.ogg</e>
 			<f>PainRoninSamurai_NAttack_076</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_077</f>
+			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_NAttack_078</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_NAttack_079</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_080</f>
 			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_NAttack_081</f>
-			<e type="setDelay">5</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">4</e>
 			<f>PainRoninSamurai_NAttack_082</f>
-			<e type="setDelay">5</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">4</e>
 			<f>PainRoninSamurai_NAttack_083</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_084</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setSound">Audio/PainRoninSamurai/Nattack_9_Slash.ogg</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_085</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_NAttack_086</f>
-			<e type="setDelay">50</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">4</e>
 			<f>PainRoninSamurai_SSSlash_Move_001</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_SSSlash_Move_002</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>PainRoninSamurai_SSSlash_Move_003</f>
+			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_SSSlash_Move_004</f>
+			<e type="setAttackBox">ac_hit</e>
 			<f>PainRoninSamurai_SSSlash_Move_005</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_SSSlash_Move_006</f>
+			<e type="setAttackBox">n_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_SSSlash_Move_007</f>
 			<e type="setAttackBox">f2_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_SSSlash_Move_008</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_SSSlash_Move_009</f>
+			<e type="setAttackBox">l_hit</e>
 			<e type="setDelay">3</e>
 			<f>PainRoninSamurai_SSSlash_Move_010</f>
-			<e type="setDelay">10</e>
+			<e type="setDelay">5</e>
 		</frame>
 	</action>
 	<action name="skill01">
