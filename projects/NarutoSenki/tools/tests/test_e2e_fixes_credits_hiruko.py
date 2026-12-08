@@ -140,6 +140,42 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
         ):
             self.assertIn(required, cpp, f"CreditsLayer.cpp missing {required}")
 
+    def test_hiruko_registered_balanced_audio_and_stance(self):
+        with open(os.path.join(CLASSES_DIR, "Enums", "HeroEnum.h"), encoding="utf-8") as f:
+            self.assertIn("mk_const(Hiruko)", f.read())
+        with open(os.path.join(CLASSES_DIR, "Data", "UnitDefines.h"), encoding="utf-8") as f:
+            self.assertIn("HeroEnum::Hiruko", f.read())
+        with open(os.path.join(CLASSES_DIR, "Core", "Provider.hpp"), encoding="utf-8") as f:
+            prov = f.read()
+        self.assertIn("Shinobi/Hiruko.hpp", prov)
+        self.assertIn('is("Hiruko")', prov)
+
+        with open(os.path.join(CLASSES_DIR, "Core", "Shinobi", "Hiruko.hpp"), encoding="utf-8") as f:
+            h_src = f.read()
+        self.assertIn("_skillChangeBuffValue == 17", h_src)
+        self.assertIn("getAttackReach", h_src)
+
+        with open(os.path.join(LUA_DIR, "class", "basic.lua"), encoding="utf-8") as f:
+            b_src = f.read()
+        self.assertIn("'Hiruko'", b_src)
+
+        xml_p = os.path.join(UNIT_DIR, "Ninja", "Hiruko", "Hiruko.xml")
+        self.assertTrue(os.path.exists(xml_p), "Hiruko.xml missing")
+        root = ET.parse(xml_p).getroot()
+        for req_unit in (
+            os.path.join(UNIT_DIR, "Mon", "HirukoShenwei.xml"),
+            os.path.join(UNIT_DIR, "Projectile", "HirukoWaterCanon.xml"),
+        ):
+            self.assertTrue(os.path.exists(req_unit), f"Missing {req_unit}")
+
+        # Verify audio files are real OggS and lowercase ASCII
+        audio_dir = os.path.join(NR_DIR, "Resources", "Audio", "Hiruko")
+        self.assertTrue(os.path.isdir(audio_dir))
+        for fn in os.listdir(audio_dir):
+            self.assertRegex(fn, r"^[a-z0-9_]+\.ogg$", fn)
+            with open(os.path.join(audio_dir, fn), "rb") as af:
+                self.assertEqual(af.read(4), b"OggS", fn)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">HirukoWaterCanon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">531</p>
+			<p type="attackRangeY">110</p>
+			<p type="cd">1000</p>
+		</data>
+		<frame>
+			<f>Hiruko_Ndasmu</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+	</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+	</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+	</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+	</frame>
+	</action>
+	<action name="Float">
+		<frame>
+	</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Hiruko_Ndasmu</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">38</p>
+			<p type="attackRangeX">60</p>
+			<p type="attackRangeY">50</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Hiruko_Water_Canon_01</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hiruko_Water_Canon_02</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hiruko_Water_Canon_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hiruko_Water_Canon_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hiruko_Water_Canon_05</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hiruko_Water_Canon_06</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hiruko_Water_Canon_07</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hiruko_Water_Canon_08</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

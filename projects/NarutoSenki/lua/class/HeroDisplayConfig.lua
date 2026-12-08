@@ -209,6 +209,7 @@ HeroDisplayConfig.Entries = {
     Eida           = { kanji = 'エイダ',     name = 'EIDA' },
     Mamushi        = { kanji = 'マムシ',     name = 'MAMUSHI' },
     Namida         = { kanji = '雀乃なみだ', name = 'SUZUMENO NAMIDA' },
+    Hiruko         = { kanji = '卑留呼',     name = 'HIRUKO' },
     Dummy          = { kanji = '木桩傀儡',   name = 'DUMMY' },
 }
 

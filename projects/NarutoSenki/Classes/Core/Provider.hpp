@@ -150,6 +150,7 @@
 #include "Shinobi/Hizashi.hpp"
 #include "Shinobi/Delta.hpp"
 #include "Shinobi/Eida.hpp"
+#include "Shinobi/Hiruko.hpp"
 #include "Shinobi/Mamushi.hpp"
 #include "Shinobi/Namida.hpp"
 
@@ -252,6 +253,7 @@ public:
 		else if (name == "Sarada" || name == "SaradaAdult") ptr = new Sarada();
 		is("Delta") ptr = new Delta();
 		is("Eida") ptr = new Eida();
+		is("Hiruko") ptr = new Hiruko();
 		is("EidaDaemon") ptr = new EidaDaemon();
 		is("Mamushi") ptr = new Mamushi();
 		is("Namida") ptr = new Namida();

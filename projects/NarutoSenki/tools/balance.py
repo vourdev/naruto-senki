@@ -59,6 +59,7 @@ HEROES = {
     "Eida": "one_form",
     "Mamushi": "one_form",
     "Namida": "one_form",
+    "Hiruko": "one_form",
     "Hinata": "one_form",
     "Kiba": "one_form",
     # V7 Pain batch: Tendo replaces the old Pain kit, Nagato Edo Tensei is its own hero and the

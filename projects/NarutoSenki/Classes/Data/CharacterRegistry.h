@@ -293,7 +293,8 @@ public:
 			// V12 batch
 			{"Eida", true},
 			{"Mamushi", true},
-			{"Namida", true}};
+			{"Namida", true},
+			{"Hiruko", true}};
 		return kCustomHeroes;
 	}
 };
