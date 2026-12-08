@@ -74,11 +74,11 @@
 			<key>frame</key>
 			<string>{{1842,1927},{171,95}}</string>
 			<key>offset</key>
-			<string>{9,-50}</string>
+			<string>{9,-92}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{179,140},{171,95}}</string>
+			<string>{{179,182},{171,95}}</string>
 			<key>sourceSize</key>
 			<string>{511,275}</string>
 		</dict>
