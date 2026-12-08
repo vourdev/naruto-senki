@@ -17,7 +17,6 @@ import android.util.Log;
 import org.cocos2dx.lib.Cocos2dxActivity;
 
 import java.util.Locale;
-import java.util.Random;
 
 /**
  * Wi-Fi Battle host helper.
@@ -34,14 +33,18 @@ public final class WifiHostBridge {
     private static final int PERMISSION_REQUEST = 4701;
 
     private static final Handler sHandler = new Handler(Looper.getMainLooper());
-    private static final Random sRandom = new Random();
 
-    private static String sState = "idle"; // idle|starting|ready|failed|denied
-    private static String sSsid = "";
-    private static String sPass = "";
-    private static String sBand = "";
-    private static String sError = "";
+    // Hotspot callbacks run on the UI thread while C++ polls from the GL thread: volatile
+    // fields plus sLock keep the polled snapshot coherent, and sCancelRequested lets
+    // stopHotspot() cancel a start that has not called back yet.
+    private static final Object sLock = new Object();
+    private static volatile String sState = "idle"; // idle|starting|ready|failed|denied
+    private static volatile String sSsid = "";
+    private static volatile String sPass = "";
+    private static volatile String sBand = "";
+    private static volatile String sError = "";
     private static Object sReservation; // WifiManager.LocalOnlyHotspotReservation (API 26+)
+    private static boolean sCancelRequested;
 
     private WifiHostBridge() {}
 
@@ -56,8 +59,10 @@ public final class WifiHostBridge {
     }
 
     private static String fail(String reason) {
-        sState = "failed";
-        sError = reason;
+        synchronized (sLock) {
+            sState = "failed";
+            sError = reason;
+        }
         Log.w(TAG, "hotspot failed: " + reason);
         return info();
     }
@@ -68,23 +73,32 @@ public final class WifiHostBridge {
         final Activity act = activity();
         if (act == null) return fail("no_activity");
         if (Build.VERSION.SDK_INT < 26) return fail("unsupported");
-        if (sReservation != null) {
-            sState = "ready";
-            return info();
+        synchronized (sLock) {
+            if (sReservation != null) {
+                sState = "ready";
+                return info();
+            }
         }
         if (!hasLocationPermission(act)) {
-            sState = "denied";
-            sError = "permission";
+            synchronized (sLock) {
+                sState = "denied";
+                sError = "permission";
+            }
             return info();
         }
         if (!locationEnabled(act)) return fail("location");
 
-        sState = "starting";
-        sError = "";
-        // Public LocalOnlyHotspot cannot choose SSID/passphrase or band before API 33's
-        // (systems-only) SoftApConfiguration builder, so the system picks the band and the
-        // lobby shows it as "auto". Mode A (router 5 GHz) is the reliable 5 GHz path.
-        sBand = "auto";
+        synchronized (sLock) {
+            // Starting takes a moment; STOP or leaving the lobby meanwhile sets this flag so a
+            // late onStarted() closes the hotspot again instead of leaking it.
+            sCancelRequested = false;
+            sState = "starting";
+            sError = "";
+            // The public LocalOnlyHotspot cannot choose SSID/passphrase or band, so the system
+            // picks the band; Api30Read reports it when the OS exposes it. Mode A (router
+            // 5 GHz) remains the reliable 5 GHz path.
+            sBand = "auto";
+        }
         // WifiManager + runtime permission dialogs must run on the UI thread; C++ calls this
         // from the GL thread.
         act.runOnUiThread(new Runnable() {
@@ -101,17 +115,24 @@ public final class WifiHostBridge {
     }
 
     public static String stopHotspot() {
-        try {
-            if (Build.VERSION.SDK_INT >= 26 && sReservation != null) Api26.stop();
-        } catch (Throwable t) {
-            Log.w(TAG, "hotspot stop: " + t);
+        Object reservation;
+        synchronized (sLock) {
+            sCancelRequested = true; // also cancels a start that has not called back yet
+            reservation = sReservation;
+            sReservation = null;
+            sState = "idle";
+            sSsid = "";
+            sPass = "";
+            sBand = "";
+            sError = "";
         }
-        sReservation = null;
-        sState = "idle";
-        sSsid = "";
-        sPass = "";
-        sBand = "";
-        sError = "";
+        if (reservation instanceof WifiManager.LocalOnlyHotspotReservation) {
+            try {
+                ((WifiManager.LocalOnlyHotspotReservation) reservation).close();
+            } catch (Throwable t) {
+                Log.w(TAG, "hotspot stop: " + t);
+            }
+        }
         return info();
     }
 
@@ -181,8 +202,10 @@ public final class WifiHostBridge {
         if (act != null && hasLocationPermission(act)) {
             Log.i(TAG, "location permission granted");
         } else {
-            sState = "denied";
-            sError = "permission";
+            synchronized (sLock) {
+                sState = "denied";
+                sError = "permission";
+            }
             Log.w(TAG, "location permission denied");
         }
     }
@@ -219,17 +242,6 @@ public final class WifiHostBridge {
                 (littleEndian >> 16) & 0xFF, (littleEndian >> 24) & 0xFF);
     }
 
-    private static String randomSsid() {
-        return "NARSEN-" + String.format(Locale.US, "%04d", sRandom.nextInt(10000));
-    }
-
-    private static String randomPass() {
-        final String letters = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-        StringBuilder sb = new StringBuilder(10);
-        for (int i = 0; i < 10; ++i) sb.append(letters.charAt(sRandom.nextInt(letters.length())));
-        return sb.toString();
-    }
-
     // --- API 26: default LocalOnlyHotspot ----------------------------------------------
 
     private static final class Api26 {
@@ -237,13 +249,6 @@ public final class WifiHostBridge {
             WifiManager m = wifi(act);
             if (m == null) throw new IllegalStateException("no_wifi");
             m.startLocalOnlyHotspot(new Callback(), sHandler);
-        }
-
-        static void stop() {
-            if (sReservation instanceof WifiManager.LocalOnlyHotspotReservation) {
-                ((WifiManager.LocalOnlyHotspotReservation) sReservation).close();
-            }
-            sReservation = null;
         }
 
         static void read(Object reservation) {
@@ -265,22 +270,42 @@ public final class WifiHostBridge {
         static final class Callback extends WifiManager.LocalOnlyHotspotCallback {
             @Override
             public void onStarted(WifiManager.LocalOnlyHotspotReservation reservation) {
-                sReservation = reservation;
-                read(reservation);
-                sState = "ready";
-                sError = "";
+                synchronized (sLock) {
+                    if (sCancelRequested) {
+                        // STOP / leaving the lobby ran while the system was still starting it
+                        try {
+                            reservation.close();
+                        } catch (Throwable ignored) {
+                        }
+                        sReservation = null;
+                        sState = "idle";
+                        sSsid = "";
+                        sPass = "";
+                        sError = "";
+                        Log.i(TAG, "hotspot started after cancel: closed");
+                        return;
+                    }
+                    sReservation = reservation;
+                    read(reservation);
+                    sState = "ready";
+                    sError = "";
+                }
                 Log.i(TAG, "hotspot ready band=" + sBand);
             }
 
             @Override
             public void onStopped() {
-                sReservation = null;
-                if (!"failed".equals(sState)) sState = "idle";
+                synchronized (sLock) {
+                    sReservation = null;
+                    if (!"failed".equals(sState)) sState = "idle";
+                }
             }
 
             @Override
             public void onFailed(int reason) {
-                sReservation = null;
+                synchronized (sLock) {
+                    sReservation = null;
+                }
                 fail("hotspot_" + reason);
             }
         }
@@ -297,6 +322,9 @@ public final class WifiHostBridge {
                 if (c == null) return;
                 sSsid = c.getSsid() == null ? "" : c.getSsid();
                 sPass = c.getPassphrase() == null ? "" : c.getPassphrase();
+                // The public SDK (compileSdk 31) exposes neither getBand() nor a band-choosing
+                // builder for LocalOnlyHotspot, so the band stays "auto" here. Mode A (router)
+                // is the only way to guarantee 5 GHz.
                 sBand = "auto";
             } catch (Throwable t) {
                 Log.w(TAG, "softap config: " + t);

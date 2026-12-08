@@ -52,6 +52,22 @@ void OnlineService::setMulticastLock(bool on)
 #endif
 }
 
+// Pin the process to the Wi-Fi interface (and release it) while a session runs; see
+// NarutoSenki.bindWifiNetwork().
+void OnlineService::setWifiNetwork(bool on)
+{
+#if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
+	JniMethodInfo t;
+	if (JniHelper::getStaticMethodInfo(t, "com/kenshin/narutosenki/NarutoSenki", "bindWifiNetwork", "(Z)V"))
+	{
+		t.env->CallStaticVoidMethod(t.classID, t.methodID, jboolean(on));
+		t.env->DeleteLocalRef(t.classID);
+	}
+#else
+	(void)on;
+#endif
+}
+
 // DHCP gateway of the Wi-Fi this phone joined (the hotspot phone when joining a hotspot), 0 if none
 static uint32_t wifiGateway()
 {
@@ -88,23 +104,9 @@ void OnlineService::startTicking()
 		return;
 	_ticking = true;
 	_now = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
-	// One [NARSEN_NET] line every 2 s while a session runs: RTT/jitter/snapshot cadence and
-	// traffic, so a lag report can be tied to numbers instead of guesswork.
-	if ((_host || _client) && (_lastNetLog < 0.0 || _now - _lastNetLog >= 2.0))
-	{
-		_lastNetLog = _now;
-		if (_client)
-		{
-			log("stats client %s", _client->netStats().summary().c_str());
-			_client->resetNetWindow();
-		}
-		else
-		{
-			log("stats host %s", _host->netStats().summary().c_str());
-			_host->resetNetWindow();
-		}
-	}
+	_lastNetLog = -1.0; // update() writes the first stats line right away, then every 2 s
 	setMulticastLock(true);
+	setWifiNetwork(true);
 	CCDirector::sharedDirector()->getScheduler()->scheduleUpdateForTarget(this, 0, false);
 }
 
@@ -115,6 +117,7 @@ void OnlineService::stopTicking()
 	_ticking = false;
 	CCDirector::sharedDirector()->getScheduler()->unscheduleUpdateForTarget(this);
 	setMulticastLock(false);
+	setWifiNetwork(false);
 }
 
 bool OnlineService::host(const std::string &name)
@@ -417,6 +420,22 @@ void OnlineService::update(float)
 {
 	// wall clock, not the scheduler dt: time spent in background must count towards timeouts
 	_now = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+	// One [NARSEN_NET] line every 2 s while a session runs: RTT/jitter/snapshot cadence and
+	// traffic, so a lag report can be tied to numbers instead of guesswork.
+	if ((_host || _client) && (_lastNetLog < 0.0 || _now - _lastNetLog >= 2.0))
+	{
+		_lastNetLog = _now;
+		if (_client)
+		{
+			log("stats client %s", _client->netStats().summary().c_str());
+			_client->resetNetWindow();
+		}
+		else
+		{
+			log("stats host %s", _host->netStats().summary().c_str());
+			_host->resetNetWindow();
+		}
+	}
 	if (_host)
 	{
 		_host->update(_now);

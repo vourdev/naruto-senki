@@ -316,6 +316,19 @@ void ClientSession::update(double now)
 				_events.push_back({ClientEvent::BeginMatch});
 				break;
 			}
+			case MsgType::Ping:
+			{
+				// the host measures its own RTT with the same probe
+				Ping ping;
+				if (fromBytes(m.payload, ping))
+				{
+					Pong pong;
+					pong.nonce = ping.nonce;
+					const auto pkt = _channel.wrapUnreliable(MsgType::Pong, toBytes(pong));
+					_socket.sendTo(_host, pkt.data(), pkt.size());
+				}
+				break;
+			}
 			case MsgType::Pong:
 			{
 				Pong pong;

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <unit>
+   
+    <action name="Idle">
+	 <data>
+	    <p type="attackType">Dogs</p>
+        <p type="attackValue">0</p>
+        <p type="attackRangeX">52</p>
+        <p type="attackRangeY">32</p>
+        <p type="cd">224</p>
+        <p type="behaviour">Effect</p>
+      </data>
+      <frame>
+    
+          <f>Dogs_Idle_01</f>
+   
+        <f>Dogs_Idle_01</f>
+        <e type="setDetonation">0</e>
+      </frame>
+    </action>
+   
+    <action name="Walk">
+      <frame>
+    
+          <f>Dogs_Idle_01</f>
+          <f>Dogs_Idle_01</f>
+        <e type="setDetonation">0</e>
+      </frame>
+    </action>
+   
+    <action name="Hurt">
+      <frame>
+      </frame>
+    </action>
+   
+   <action name="AirHurt">
+     <frame>
+
+     </frame>
+   </action>
+   
+   <action name="KnockDown">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Float">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="Dead">
+      <frame>
+      </frame>
+    </action>
+   
+    <action name="nAttack">
+      <data>
+	    <p type="attackType">aAttack</p>
+        <p type="attackValue">440</p>
+        <p type="attackRangeX">38</p>
+        <p type="attackRangeY">38</p>
+        <p type="cd">0</p>
+      </data>
+      <frame>
+      	<e type="setCommand">findTarget</e>
+        <e type="setCommand">setTransport</e>
+        <e type="setSound">Audio/ObitoUnmask/branch_rise.ogg</e>
+        <f>ObitoUnmask_scz_01</f>
+             <e type="setDelay">4</e>
+          <e type="setAttackBox">ct_hit</e>
+        <f>ObitoUnmask_scz_02</f>
+             <e type="setDelay">4</e>
+        <f>ObitoUnmask_scz_03</f>
+             <e type="setDelay">4</e>
+        <f>ObitoUnmask_scz_04</f>
+             <e type="setDelay">4</e>
+        <f>ObitoUnmask_scz_05</f>
+             <e type="setDelay">4</e>
+        <f>ObitoUnmask_scz_06</f>
+             <e type="setDelay">4</e>
+        <f>ObitoUnmask_scz_07</f>
+             <e type="setDelay">270</e>
+        <f>ObitoUnmask_scz_07</f>
+             <e type="setDelay">2</e>
+<e type="setAttackBox">ac_hit</e>
+        <f>ObitoUnmask_scz_08</f>
+             <e type="setDelay">2</e>
+        <e type="setSound">Audio/ObitoUnmask/branch_explode.ogg</e>
+        <f>ObitoUnmask_scz_09</f>
+             <e type="setDelay">2</e>
+        <f>ObitoUnmask_scz_10</f>
+             <e type="setDelay">2</e>
+<e type="setAttackBox">fb_hit</e>
+        <f>ObitoUnmask_scz_11</f>
+             <e type="setDelay">2</e>
+        <f>ObitoUnmask_scz_12</f>
+             <e type="setDelay">2</e>
+        <e type="setDetonation">0</e>
+      </frame>
+    </action>
+
+</unit>

@@ -224,6 +224,12 @@ namespace HeroEnum
 	mk_const(Namida);
 	mk_const(Hiruko);
 
+	// Obito War transform form (setTransform at the end of ObitoWar skill05)
+	mk_const(ObitoUnmask);
+
+	// Sprite pack additions
+	mk_const(ShinjuRyu);
+
 	inline bool isGuardianMaster(const std::string &name)
 	{
 		return name == Chiyo || name == Eida;

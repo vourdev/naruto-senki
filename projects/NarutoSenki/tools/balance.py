@@ -60,6 +60,7 @@ HEROES = {
     "Mamushi": "one_form",
     "Namida": "one_form",
     "Hiruko": "one_form",
+    "ShinjuRyu": "one_form",
     "Hinata": "one_form",
     "Kiba": "one_form",
     # V7 Pain batch: Tendo replaces the old Pain kit, Nagato Edo Tensei is its own hero and the
@@ -81,6 +82,7 @@ HEROES = {
     # restored from git (replaced earlier by Muu, Code and NagatoKid)
     "Cee": "one_form", "Mizuki": "one_form", "Aoba": "one_form", "Raido": "one_form", "Motoi": "one_form", "PainRoninSamurai": "one_form",
     "Rin": "one_form", "Raikage3": "one_form", "Rasa": "one_form", "ObitoWar": "one_form",
+    "ObitoUnmask": "two_form_final",   # ObitoWar -> ObitoUnmask (base tetap di kurva lamanya)
     "Haku": "one_form",
     "MetalLee": "one_form", "SumireKakei": "one_form",
     # two forms: strong early to mid
@@ -174,6 +176,9 @@ SWING_INTERVAL = 1.5
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
 TOLERANCE = 0.25          # within +-25% of the curve target
 UTILITY_FRAC = 0.35       # a skill dealing less than this share of its target is a buff/control skill
+# Multi-hit entities repeat setAttackBox (Shurik1 hits 8x), but one target only meets the
+# overlapping hitbox a couple of times: count at most this many hits per cast for these names.
+MULTI_HIT_CAP = {"Shurik1": 2, "Shurik2": 2}
 
 
 def _load(path):
@@ -211,7 +216,8 @@ def summon_damage(name, depth=0):
             if "attack" not in act.lower() and act.lower() != "skill01":
                 continue
             v = _num(p.get("attackValue"))
-            dmg = v * sum(1 for t, _ in ev if t == "setAttackBox")
+            hits = sum(1 for t, _ in ev if t == "setAttackBox")
+            dmg = v * min(hits, MULTI_HIT_CAP.get(name, hits))
             if depth < 1:
                 dmg += sum(summon_damage(x, depth + 1) for t, x in ev if t in ("setMon", "setBullet"))
             best = max(best, dmg)

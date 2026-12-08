@@ -153,6 +153,7 @@ function OnlineWifiLayer:ctor(message)
     self._elapsed = 0
     self._netAt = 0
     self._hotspotStarting = false
+    self._hotspotPendingStart = false
     self._hotspot = nil
     self._enteringRoom = false
     if self.setNodeEventEnabled then
@@ -310,9 +311,12 @@ function OnlineWifiLayer:startHotspot()
     end
     if online.networkPermission and online.networkPermission() ~= 'granted' then
         if online.requestNetworkPermissions then online.requestNetworkPermissions() end
-        self:showMessage('Allow location for the hotspot, then tap again')
+        -- poll() starts the hotspot as soon as Android reports the grant: one tap in total
+        self._hotspotPendingStart = true
+        self:showMessage('Allow location - the hotspot starts automatically')
         return
     end
+    self._hotspotPendingStart = false
     local info = online.startHotspot() or {}
     self._hotspot = info
     if info.state == 'denied' then
@@ -416,6 +420,11 @@ function OnlineWifiLayer:poll(dt)
     if self._elapsed - (self._netAt or 0) >= 1.0 then
         self._netAt = self._elapsed
         self:refreshNetwork()
+        if self._hotspotPendingStart and online.networkPermission and online.networkPermission() == 'granted' then
+            self._hotspotPendingStart = false
+            self:setStatus('Location allowed - starting hotspot...', COLOR_OK)
+            self:startHotspot()
+        end
         if self._hotspotStarting and online.hotspotInfo then
             local info = online.hotspotInfo() or {}
             self._hotspot = info

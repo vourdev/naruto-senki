@@ -16,7 +16,8 @@ tidak mengubah protokol, hanya cara HP masuk ke jaringan yang sama.
 
 Discovery (`Classes/Online/Session/Discovery.cpp`) menyapu broadcast, subnet /24, dan DHCP gateway
 (`NarutoSenki.getWifiGateway()`), jadi hotspot Android 11+ yang tidak memakai `x.x.x.1` tetap
-ditemukan.
+ditemukan. Selama sesi berjalan proses di-bind ke network Wi-Fi (`NarutoSenki.bindWifiNetwork`,
+`bindProcessToNetwork`) supaya UDP tidak keluar lewat data seluler saat hotspot tanpa internet.
 
 ## Mode A — LAN router 5 GHz
 
@@ -34,9 +35,11 @@ Host menyalakan hotspot lokal dari panel CREATE ROOM:
 
 1. Tekan **HOTSPOT + QR**.
 2. Android meminta izin **lokasi** (wajib untuk `startLocalOnlyHotspot` pada Android 8–12) dan
-   Location Services harus aktif. Jika belum, game menampilkan pesan dan tombol dapat ditekan lagi.
+   Location Services harus aktif. Setelah izin diberikan, hotspot langsung dinyalakan otomatis
+   (satu kali tekan tombol); jika Location Services mati, game menampilkan pesan.
 3. Android membuat SSID/password sendiri (API publik `LocalOnlyHotspot` belum mengizinkan
-   aplikasi memilih SSID, password, atau band pada `targetSdk 31`). Kartu QR menampilkan
+   aplikasi memilih SSID, password, maupun membaca band pada `compileSdk 31` —
+   `SoftApConfiguration.getBand()` tidak ada di SDK publik). Kartu QR menampilkan
    **Band: auto**; untuk 5 GHz yang pasti, pakai Mode A (router).
 4. Saat state `ready`, muncul kartu **HOTSPOT READY**: QR, SSID, password, pita, dan tombol
    **HOST ROOM** / **STOP**.
@@ -78,7 +81,8 @@ memakai jalur izin lokasi lama. Jika `targetSdk` dinaikkan ke 33+, tambahkan
 
 ## Log dan diagnosis
 
-`[NARSEN_NET]` ditulis setiap 2 detik selama sesi: RTT, jitter, interval snapshot, byte.
+`[NARSEN_NET]` ditulis setiap 2 detik selama sesi (`stats client ...` / `stats host ...`): RTT,
+jitter, interval snapshot, byte — host juga mem-ping joiner, jadi kedua sisi punya angka RTT.
 Di logcat:
 
 ```bash
@@ -89,14 +93,16 @@ adb logcat | grep -E "NARSEN_NET|NARSEN_ERR|NARSEN_WARN"
 | :--- | :--- |
 | Tombol hotspot meminta izin terus | Izin lokasi ditolak permanen → Settings → App → Permissions → Location → Allow. |
 | `Hotspot unavailable: location` | Location Services (GPS) mati; Android mewajibkannya untuk hotspot. |
-| `Hotspot: hotspot_3` (atau kode lain) | ROM/OEM menolak LocalOnlyHotspot (mis. kebijakan MIUI). Pakai Mode A atau IP manual. Band hotspot tidak bisa dipilih aplikasi; cek `Band: auto`. |
+| `Hotspot: hotspot_3` (atau kode lain) | ROM/OEM menolak LocalOnlyHotspot (mis. kebijakan MIUI). Pakai Mode A atau IP manual. Band hotspot tidak bisa dipilih atau dibaca lewat API publik; kartu QR menampilkan `Band: auto`. |
 | QR tidak muncul | `hotspotQr()` mengembalikan path kosong → cek `NARSEN_NET qr write failed`; SSID/password tetap ditampilkan. |
 | Joiner tidak menemukan room setelah scan | Pastikan memilih **Stay connected**; tunggu ~2 s; jika tetap gagal, pakai IP host (tampil di kartu QR? tidak — minta host membaca `online.localIp()` dari log) atau Mode A. |
-| Pita tertulis 2,4 GHz | Pindah ke SSID 5 GHz; atau nyalakan hotspot (mencoba 5 GHz lebih dulu). |
+| Pita tertulis 2,4 GHz | Pindah ke SSID 5 GHz di router (Mode A). Hotspot lokal tidak bisa memilih band, jadi kartunya selalu `auto`. |
 
 ## Batasan
 
 - LocalOnlyHotspot hanya Android; iOS tidak menyediakan API setara.
 - Hotspot tanpa internet memicu dialog sistem; pengguna harus memilih tetap terhubung.
+- Jika ponsel joiner memakai opsi "Switch to mobile data" dengan hotspot tanpa internet, sesi
+  tetap di-bind ke Wi-Fi oleh game; tanpa binding itu discovery dan IP manual sama-sama gagal.
 - 5 GHz tidak selalu tersedia (perangkat/ROM); fallback 2,4 GHz otomatis.
 - QR standar hanya menyambungkan Wi-Fi; kode room tetap diketik (tanpa kamera di game).

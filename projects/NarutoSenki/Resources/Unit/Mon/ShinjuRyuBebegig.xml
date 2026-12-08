@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ShinjuRyuBebegig</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>ShinjuRyu_Skill03_2_04</f>
+			<e type="setDelay">-8</e>
+			<e type="setMove">30</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>ShinjuRyu_Skill03_2_04</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ShinjuRyu_Skill03_2_05</f>
+			<f>ShinjuRyu_Skill03_2_06</f>
+			<f>ShinjuRyu_Skill03_2_07</f>
+			<f>ShinjuRyu_Skill03_2_08</f>
+			<f>ShinjuRyu_Skill03_2_09</f>
+			<f>ShinjuRyu_Skill03_2_10</f>
+			<e type="setSound">Audio/ShinjuRyu/pasir.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShinjuRyu_Skill03_2_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShinjuRyu_Skill03_2_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShinjuRyu_Skill03_2_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShinjuRyu_Skill03_2_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ShinjuRyu_Skill03_2_15</f>
+			<e type="setSound">Audio/ShinjuRyu/mokuBlade.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setDelay">310</e>
+			<e type="setSound">Audio/ShinjuRyu/beng.ogg</e>
+			<f>ShinjuRyu_Skill03_2_16</f>
+			<f>ShinjuRyu_Skill03_2_17</f>
+			<f>ShinjuRyu_Skill03_2_18</f>
+			<f>ShinjuRyu_Skill03_2_19</f>
+			<f>ShinjuRyu_Skill03_2_20</f>
+			<f>ShinjuRyu_Skill03_2_21</f>
+			<f>ShinjuRyu_Skill03_2_22</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

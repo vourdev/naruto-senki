@@ -52,6 +52,8 @@ public:
 			return HeroEnum::DanzoAwakened;
 		if (currentName == HeroEnum::ObitoRikudou)
 			return HeroEnum::ObitoZetsu;
+		if (currentName == HeroEnum::ObitoWar)
+			return HeroEnum::ObitoUnmask;
 		if (currentName == HeroEnum::NarutoHokage)
 			return HeroEnum::NarutoBaryon;
 		if (currentName == HeroEnum::Momoshiki)
@@ -95,6 +97,8 @@ public:
 			return HeroEnum::Danzo;
 		if (name == HeroEnum::ObitoZetsu)
 			return HeroEnum::ObitoRikudou;
+		if (name == HeroEnum::ObitoUnmask)
+			return HeroEnum::ObitoWar;
 		if (name == HeroEnum::NarutoBaryon)
 			return HeroEnum::NarutoHokage;
 		if (name == HeroEnum::MomoshikiImmortal)
@@ -199,6 +203,8 @@ public:
 			{"Isshiki", true},
 			{"ObitoRikudou", true},
 			{"ObitoZetsu", false}, // transform form of ObitoRikudou (package "Obito Under Zetsu Control")
+			{"ObitoUnmask", false}, // transform form of ObitoWar ("Obito Unmask" package)
+			{"ShinjuRyu", true}, // "Shinju Ryu" sprite pack (replace Shino, author Vaydra)
 			{"Chojuro", true},
 			{"Kushimaru", true},
 			{"Omoi", true},

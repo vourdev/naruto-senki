@@ -195,6 +195,28 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
             with open(os.path.join(audio_dir, fn), "rb") as af:
                 self.assertEqual(af.read(4), b"OggS", fn)
 
+    def test_shinjuryu_stance_skill10_and_obitounmask_fixes(self):
+        from PIL import Image
+        with open(os.path.join(CLASSES_DIR, "Core", "Shinobi", "ShinjuRyu.hpp"), encoding="utf-8") as f:
+            s_src = f.read()
+        self.assertIn("_skillChangeBuffValue == 17", s_src)
+        self.assertIn("skillSPC1Array", s_src)
+        self.assertIn("restoreBaseActions();", s_src)
+
+        for mon in ("Obito_MokutonBullet", "ObitoBulletEffect", "ObitoFireSfx2"):
+            mxml = ET.parse(os.path.join(UNIT_DIR, "Mon", f"{mon}.xml")).getroot()
+            self.assertEqual(mxml.findtext("./action[@name='Idle']/data/p[@type='behaviour']"), "Effect", mon)
+
+        ob_head = os.path.join(NR_DIR, "Resources", "UI", "NSWOS", "hero", "head", "ObitoUnmask.png")
+        with Image.open(ob_head) as im:
+            self.assertEqual(im.size, (748, 206))
+
+        ob_audio = os.path.join(NR_DIR, "Resources", "Audio", "ObitoUnmask")
+        for fn in os.listdir(ob_audio):
+            self.assertTrue(fn.endswith(".ogg"), f"Non-OGG in Audio/ObitoUnmask: {fn}")
+            with open(os.path.join(ob_audio, fn), "rb") as af:
+                self.assertEqual(af.read(4), b"OggS", fn)
+
 
 if __name__ == "__main__":
     unittest.main()

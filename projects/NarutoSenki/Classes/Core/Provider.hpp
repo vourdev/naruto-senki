@@ -97,6 +97,7 @@
 #include "Shinobi/Raikage3.hpp"
 #include "Shinobi/Rasa.hpp"
 #include "Shinobi/ObitoWar.hpp"
+#include "Shinobi/ObitoUnmask.hpp"
 #include "Shinobi/Hayate.hpp"
 #include "Shinobi/Iruka.hpp"
 #include "Shinobi/Darui.hpp"
@@ -151,6 +152,7 @@
 #include "Shinobi/Delta.hpp"
 #include "Shinobi/Eida.hpp"
 #include "Shinobi/Hiruko.hpp"
+#include "Shinobi/ShinjuRyu.hpp"
 #include "Shinobi/Mamushi.hpp"
 #include "Shinobi/Namida.hpp"
 
@@ -277,7 +279,9 @@ public:
 		is("Rin") ptr = new Rin();
 		is("Raikage3") ptr = new Raikage3();
 		is("Rasa") ptr = new Rasa();
-		is("ObitoWar") ptr = new ObitoWar();
+				is("ObitoWar")						ptr = new ObitoWar();
+		is("ObitoUnmask")					ptr = new ObitoUnmask(); // transform form of ObitoWar: same class
+		is("ShinjuRyu")					ptr = new ShinjuRyu();
 		is("PainBanteng") ptr = new PainBanteng();
 		is("PainBadak") ptr = new PainBadak();
 		is("PainKepiting") ptr = new PainKepiting();

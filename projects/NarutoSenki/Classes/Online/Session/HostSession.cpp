@@ -172,6 +172,8 @@ void HostSession::broadcastSnapshot(const BattleSnapshot &snap)
 	if (truncated && (_snapshotsTruncated++ % 100) == 0)
 		log("snapshot tick %u needs more than %u parts: some minions/units left out", unsigned(snap.tick),
 			unsigned(kMaxSnapshotParts));
+	// host-side cadence for the same [NARSEN_NET] summary joiners get (bytes are counted per peer)
+	_net.noteSnapshot(snap.tick, uint8_t(parts.size()), 0, _now);
 	for (const auto &part : parts)
 	{
 		ByteWriter w;
@@ -646,6 +648,21 @@ void HostSession::handlePacket(const NetAddr &from, const uint8_t *data, size_t 
 			}
 			break;
 		}
+		case MsgType::Pong:
+		{
+			// the host pings every peer too, so its [NARSEN_NET] line has a real RTT
+			Pong pong;
+			if (fromBytes(m.payload, pong))
+			{
+				auto sent = peer.pings.find(pong.nonce);
+				if (sent != peer.pings.end())
+				{
+					_net.noteRtt((now - sent->second) * 1000.0);
+					peer.pings.erase(sent);
+				}
+			}
+			break;
+		}
 		case MsgType::PlayerInput:
 		{
 			if (_phase == Phase::Battle)
@@ -756,6 +773,16 @@ void HostSession::update(double now)
 		{
 			p.lastBeat = now;
 			packets.push_back(p.channel.wrapUnreliable(MsgType::Heartbeat, {}));
+		}
+		if (p.lastPing < 0 || now - p.lastPing >= 1.0)
+		{
+			p.lastPing = now;
+			Ping ping;
+			ping.nonce = ++p.pingNonce;
+			p.pings[ping.nonce] = now;
+			while (p.pings.size() > 16)
+				p.pings.erase(p.pings.begin());
+			packets.push_back(p.channel.wrapUnreliable(MsgType::Ping, toBytes(ping)));
 		}
 		for (auto &pkt : packets)
 			sendPacket(kv.first, pkt);

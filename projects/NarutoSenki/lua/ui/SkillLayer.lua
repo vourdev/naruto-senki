@@ -16,6 +16,7 @@ local transformList = {
     ['MinatoHokage'] = 'MinatoEdoKcm',
     ['Hashirama'] = 'SageHashirama',
     ['ObitoRikudou'] = 'ObitoZetsu',
+    ['ObitoWar'] = 'ObitoUnmask',
     ['Danzo'] = 'DanzoAwakened',
     ['NarutoHokage'] = 'NarutoBaryon',
     ['Momoshiki'] = 'MomoshikiImmortal',

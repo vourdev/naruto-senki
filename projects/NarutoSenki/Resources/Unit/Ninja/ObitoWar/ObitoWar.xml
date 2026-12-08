@@ -506,6 +506,7 @@
 			<f>ObitoWar_Skill05_28</f>
 			<e type="setDelay">-2</e>
 			<e type="setCommand">reInvincible</e>
+			<e type="setTransform">40</e>
 		</frame>
 	</action>
 	<action name="skill06">

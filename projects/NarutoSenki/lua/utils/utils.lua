@@ -56,7 +56,7 @@ function tools.registerCustomHeroUISprites()
                     'Anko', 'Kabuto', 'Kurenai', 'Hashirama', 'SageHashirama', 'Ay', 'Mei', 'Onoki',
                     'Utakata', 'Ashura', 'Mifune', 'Izuna', 'Kaguya', 'Hagoromo', 'Juzo',
                     'Shisui', 'Zabuza', 'Menma', 'Dankato', 'Genma',
-                    'Muu', 'Hayate', 'Iruka', 'Darui', 'Ao', 'ObitoRikudou', 'ObitoZetsu', 'Isshiki', 'Chojuro',
+                    'Muu', 'Hayate', 'Iruka', 'Darui', 'Ao', 'ObitoRikudou', 'ObitoZetsu', 'ObitoUnmask', 'Isshiki', 'Chojuro',
                     'Kushimaru', 'Omoi', 'Ibiki', 'Yamato', 'Mangetsu',
                     'Hamura', 'Momoshiki', 'MomoshikiImmortal', 'NarutoHokage', 'NarutoBaryon', 'Borushiki', 'KonohamaruAdult', 'Kawaki', 'KawakiAdult', 'Mitsuki', 'OugaYatsume', 'Matsuri', 'KillerBee',
                     'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
@@ -70,10 +70,10 @@ function tools.registerCustomHeroUISprites()
                     'Cee', 'Mizuki', 'Aoba', 'Raido', 'Motoi', 'PainRoninSamurai',
                     'Rin', 'Raikage3', 'Rasa', 'ObitoWar', 'MetalLee', 'SumireKakei', 'Akatsuchi', 'Fukasaku', 'HimawariTBV',
                     'PainBreakArmor', 'TobiExtermination', 'Hizashi', 'SaradaAdult', 'MitsukiTBV', 'Delta',
-                    'Eida', 'Mamushi', 'Namida', 'Hiruko'}
+                    'Eida', 'Mamushi', 'Namida', 'Hiruko', 'ShinjuRyu'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
-                          ObitoZetsu = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,
+                          ObitoZetsu = true, ObitoUnmask = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,
                           FinalNaruto = true, NarutoRikudou = true, BorutoTBV = true,
                           KawakiAdult = true, KabutoSageMode = true, PainBreakArmor = true,
                           SaradaAdult = true, MitsukiTBV = true}

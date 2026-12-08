@@ -198,6 +198,8 @@ public:
 			{"Raikage3", "THIRD RAIKAGE"},
 			{"Rasa", "RASA"},
 			{"ObitoWar", "OBITO (WAR MASK)"},
+			{"ObitoUnmask", "OBITO (UNMASKED)"},
+			{"ShinjuRyu", "SHINJU RYU"},
 			{"KabutoSageMode", "KABUTO SAGE MODE"},
 			{"TobiExtermination", "TOBI EXTERMINATION"},
 			{"Hizashi", "HYUGA HIZASHI"},

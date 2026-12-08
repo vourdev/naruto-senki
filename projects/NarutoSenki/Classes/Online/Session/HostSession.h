@@ -94,6 +94,9 @@ private:
 		ReliableChannel channel;
 		double lastHeard = 0;
 		double lastBeat = -1;
+		double lastPing = -1;
+		uint32_t pingNonce = 0;
+		std::map<uint32_t, double> pings; // outstanding Ping nonces -> sent time
 		bool loaded = false;
 	};
 	struct AddrLess

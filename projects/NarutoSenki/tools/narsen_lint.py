@@ -117,6 +117,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
                      ("shards", "MadaraSixPaths", "_Skill", "")],
     "Hashirama": [("char", "SageHashirama")],
     "ObitoRikudou": [("deferred", "ObitoZetsu")],
+    "ObitoWar": [("deferred", "ObitoUnmask")],
     "NarutoHokage": [("deferred", "NarutoBaryon")],
     "Borushiki": [("deferred", "BorutoTBV")],
     "Kawaki": [("deferred", "KawakiAdult")],

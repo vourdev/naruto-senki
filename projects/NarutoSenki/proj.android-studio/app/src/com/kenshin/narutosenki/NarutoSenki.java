@@ -28,6 +28,33 @@ public class NarutoSenki extends Cocos2dxActivity{
 		}
 	}
 
+	// Online Battle: pin the process to the Wi-Fi interface while a session runs. A phone on a
+	// hotspot without internet may otherwise keep sending UDP over mobile data, so discovery
+	// (and even the manual host IP) would never reach the host.
+	public static void bindWifiNetwork(boolean on) {
+		if (android.os.Build.VERSION.SDK_INT < 23) return;
+		try {
+			android.net.ConnectivityManager cm = (android.net.ConnectivityManager)
+					getContext().getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+			if (cm == null) return;
+			if (!on) {
+				cm.bindProcessToNetwork(null);
+				return;
+			}
+			android.net.Network wifi = null;
+			for (android.net.Network n : cm.getAllNetworks()) {
+				android.net.NetworkCapabilities caps = cm.getNetworkCapabilities(n);
+				if (caps != null && caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) {
+					wifi = n;
+					break;
+				}
+			}
+			cm.bindProcessToNetwork(wifi);
+		} catch (Exception e) {
+			android.util.Log.w("NARSEN_NET", "bind wifi: " + e);
+		}
+	}
+
 	public static void setMulticastLock(boolean on) {
 		try {
 			if (on) {

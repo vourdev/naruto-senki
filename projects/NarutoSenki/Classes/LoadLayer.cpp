@@ -358,6 +358,11 @@ void LoadLayer::perloadCharIMG(const string &name)
 		// ObitoRikudou -> ObitoZetsu (setTransform at the end of skill05)
 		loadFormOnSelectOrDefer(HeroEnum::ObitoZetsu);
 	}
+	else if (name == HeroEnum::ObitoWar)
+	{
+		// ObitoWar -> ObitoUnmask (setTransform at the end of skill05); the form loads on demand
+		loadFormOnSelectOrDefer(HeroEnum::ObitoUnmask);
+	}
 	else if (name == HeroEnum::NarutoHokage)
 	{
 		loadFormOnSelectOrDefer(HeroEnum::NarutoBaryon);
@@ -549,6 +554,13 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		toggleCharSheets(HeroEnum::ObitoZetsu, true);
 		KTools::prepareFileOGG(HeroEnum::ObitoRikudou, true);
 		KTools::prepareFileOGG(HeroEnum::ObitoZetsu, true);
+	}
+	else if (name == HeroEnum::ObitoWar || name == HeroEnum::ObitoUnmask)
+	{
+		toggleCharSheets(HeroEnum::ObitoWar, true);
+		toggleCharSheets(HeroEnum::ObitoUnmask, true);
+		KTools::prepareFileOGG(HeroEnum::ObitoWar, true);
+		KTools::prepareFileOGG(HeroEnum::ObitoUnmask, true);
 	}
 	else if (name == HeroEnum::NarutoHokage || name == HeroEnum::NarutoBaryon)
 	{

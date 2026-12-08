@@ -87,6 +87,7 @@ private:
 	void startTicking();
 	void stopTicking();
 	static void setMulticastLock(bool on);
+	static void setWifiNetwork(bool on);
 
 	std::unique_ptr<HostSession> _host;
 	std::unique_ptr<ClientSession> _client;

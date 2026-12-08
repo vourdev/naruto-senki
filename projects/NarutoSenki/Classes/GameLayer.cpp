@@ -3778,19 +3778,29 @@ void GameLayer::applyOnlineSnapshots()
 	// Every part's minions/units are applied; heroes/towers come from the newest part 0; a
 	// minion/unit is only removed when a complete tick (all parts) no longer lists it.
 	const auto parts = online::OnlineService::get()->pollSnapshots();
-	const online::BattleSnapshot *header = nullptr;
 	for (const auto &part : parts)
 	{
 		online::SnapshotFrame frame;
 		const auto res = _onlineSync->assembler.add(part, frame);
 		if (res == online::SnapshotAssembler::Result::Stale)
 			continue;
-		if (part.part == 0)
-			header = &part;
 		applyOnlineFlogSnaps(part.flogs, part.tick);
 		applyOnlineUnitSnaps(part.units, part.tick);
 		if (res == online::SnapshotAssembler::Result::Complete && part.world)
 			sweepOnlineMissing(frame);
+	}
+	// Heroes/towers come only from part 0 of the newest tick the assembler accepted: "the last
+	// part 0 in this batch" could be an older tick when datagrams arrive reordered.
+	const online::BattleSnapshot *header = nullptr;
+	if (_onlineSync->assembler.hasTick())
+	{
+		const uint32_t newest = _onlineSync->assembler.tick();
+		for (const auto &part : parts)
+			if (part.part == 0 && part.tick == newest)
+			{
+				header = &part;
+				break;
+			}
 	}
 	if (header)
 	{
