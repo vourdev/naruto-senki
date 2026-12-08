@@ -39,7 +39,7 @@ static const CreditLine kCreditLines[] = {
 	{CreditKind::Note, "NSWOS UI & Sound Overhaul"},
 	{CreditKind::Spacer, ""},
 
-	{CreditKind::Section, "BLACKSOUL & KENSHIN EDITION"},
+	{CreditKind::Section, "KENSHIN & NSWOS EDITION"},
 	{CreditKind::Entry, "ZoD3V"},
 	{CreditKind::Entry, "Online Wifi P2P & Engine Rebuild"},
 	{CreditKind::Entry, "AI Profiles, Balance & NSWOS Pipeline"},
