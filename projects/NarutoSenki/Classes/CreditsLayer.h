@@ -13,6 +13,7 @@ private:
 	float _scrollStartY = 0.0f;
 	float _scrollEndY = 0.0f;
 	float _scrollDuration = 0.0f;
+	bool _isExiting = false;
 
 	void onEnterTransitionDidFinish() override;
 	void startScrolling();

@@ -69,6 +69,9 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
             "NarutoBaryon",
             {"skill01", "skill02", "skill03", "skill04", "skill05"},
         )
+        for dead_idx in (1, 2, 3, 4, 5, 7, 8, 11, 12, 13):
+            self.assertNotIn(f"NarutoBaryon_Skill04_{dead_idx:02d}", frames)
+
         for aname, flist in acts.items():
             for fname in flist:
                 if fname == "NarutoBaryon_blank":
@@ -93,7 +96,12 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
         self.assertIn("notFindFlog", daemon_src)
         self.assertIn("notFindTower", daemon_src)
         self.assertIn("attack(SKILL1)", daemon_src)
+        self.assertIn("if (!_master || _master->getState() == State::DEAD)", daemon_src)
+        self.assertNotIn("_master->attack(SKILL2)", daemon_src)
         self.assertNotIn("> 9", daemon_src)
+        with open(os.path.join(CLASSES_DIR, "CharacterBase.cpp"), encoding="utf-8") as f:
+            cb_src = f.read()
+        self.assertIn("skillNum == 1 && !mo->_skillChangeBuffValue && mo->_isCanSkill1", cb_src)
 
         eida_acts = action_frame_names("Ninja/Eida", "Eida", {"skill04", "skill05"})
         for fname in eida_acts["skill05"]:
@@ -125,6 +133,9 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
         self.assertIn("restartCredits", hdr)
         self.assertNotIn("credits01.png", cpp)
         self.assertNotIn("credits02.png", cpp)
+        self.assertNotIn('nswos::sprite("menu/brush"', cpp)
+        self.assertIn("_isExiting", hdr)
+        self.assertIn('getBoolForKey("isBGM", true)', cpp)
         for required in (
             "ClippingNode::create",
             "nswos::cover(\"menu/menu_bg\")",
@@ -154,6 +165,14 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
             h_src = f.read()
         self.assertIn("_skillChangeBuffValue == 17", h_src)
         self.assertIn("getAttackReach", h_src)
+        self.assertIn("GenericShinobi::attack(type);", h_src)
+        self.assertIn("restoreBaseActions();", h_src)
+        self.assertIn("aiOpenStance(3, 120.0f)", h_src)
+
+        shenwei_xml = ET.parse(os.path.join(UNIT_DIR, "Mon", "HirukoShenwei.xml")).getroot()
+        self.assertEqual(shenwei_xml.findtext("./action[@name='Idle']/data/p[@type='behaviour']"), "Effect")
+        wc_xml = ET.parse(os.path.join(UNIT_DIR, "Projectile", "HirukoWaterCanon.xml")).getroot()
+        self.assertNotEqual(wc_xml.findtext("./action[@name='Idle']/frame/f"), "Hiruko_Ndasmu")
 
         with open(os.path.join(LUA_DIR, "class", "basic.lua"), encoding="utf-8") as f:
             b_src = f.read()

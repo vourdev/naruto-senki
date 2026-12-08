@@ -77,12 +77,6 @@ bool CreditsLayer::init()
 	auto backdrop = LayerColor::create(ccc4(10, 8, 12, 138), w, h);
 	addChild(backdrop, -2);
 
-	auto titleBrush = nswos::sprite("menu/brush", 0.36f);
-	if (titleBrush)
-	{
-		titleBrush->setPosition(Vec2(cx, h - u(32)));
-		addChild(titleBrush, 4);
-	}
 	auto titleLbl = CCLabelBMFont::create("CREDITS", nswos::kFontReggae);
 	titleLbl->setColor(nswos::kColorWarmGold);
 	titleLbl->setScale(nswos::textScale(nswos::kFontReggae, nswos::type::Title + 2.0f));
@@ -185,7 +179,7 @@ bool CreditsLayer::init()
 
 	addChild(nswos::backButton(this, menu_selector(CreditsLayer::onReturnBtn)), 15);
 
-	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM"))
+	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM", true))
 		SimpleAudioEngine::sharedEngine()->playBackgroundMusic(CREDITS_MUSIC, true);
 
 	startScrolling();
@@ -217,6 +211,9 @@ void CreditsLayer::onEnterTransitionDidFinish()
 
 void CreditsLayer::keyBackClicked()
 {
+	if (_isExiting)
+		return;
+	_isExiting = true;
 	setKeypadEnabled(false);
 	if (_scrollNode)
 		_scrollNode->stopAllActions();

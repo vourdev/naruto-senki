@@ -9,7 +9,7 @@
 			<p type="cd">1000</p>
 		</data>
 		<frame>
-			<f>Hiruko_Ndasmu</f>
+			<f>Hiruko_Water_Canon_01</f>
 		</frame>
 	</action>
 	<action name="Walk">
@@ -34,7 +34,7 @@
 	</action>
 	<action name="Dead">
 		<frame>
-			<f>Hiruko_Ndasmu</f>
+			<f>Hiruko_Water_Canon_08</f>
 		</frame>
 	</action>
 	<action name="nAttack">

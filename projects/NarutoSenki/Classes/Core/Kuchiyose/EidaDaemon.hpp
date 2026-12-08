@@ -3,15 +3,18 @@
 
 /**
  * EidaDaemon — Eida's autonomous companion summon (Eida skill01 setClone 0, Unit/Kugutsu/EidaDaemon).
- * Unlike Chiyo's tight-leash Parents, Daemon roams within puppet leash range (kAttackRange - 48),
- * automatically chases nearest Hero -> Flog -> Tower targets, and triggers its own skill01 or Eida's
- * linked commands/ride independently of whether Eida is standing still.
+ * Unlike Chiyo's tight-leash Parents, Daemon roams within puppet leash range (`kAttackRange - 48` idle,
+ * `kAttackRange` while engaging an active target), automatically chases nearest Hero -> Flog -> Tower
+ * targets, and triggers its own skill01 or Eida's ride command independently of whether Eida is standing still.
  */
 class EidaDaemon : public GuardianPuppet
 {
 public:
 	void perform() override
 	{
+		if (!_master || _master->getState() == State::DEAD)
+			return;
+
 		if (notFindHero(kAttackRange - 32, true))
 		{
 			if (notFindFlog(kAttackRange - 32, true))
@@ -22,7 +25,7 @@ public:
 		}
 
 		Vec2 moveDirection;
-		const float leash = _mainTarget ? (kAttackRange + 48) : (kAttackRange - 48);
+		const float leash = _mainTarget ? float(kAttackRange) : float(kAttackRange - 48);
 		if (abs((_master->getPosition() - getPosition()).x) > leash && !_skillChangeBuffValue)
 		{
 			if (isFreeState())
@@ -70,13 +73,6 @@ public:
 					if (_isCanSkill1 && _mainTarget->getDEF() < 5000)
 					{
 						attack(SKILL1);
-						scheduleOnce(schedule_selector(CharacterBase::enableSkill1), _sAttackCD1);
-						return;
-					}
-					if (_master->_isCanSkill2 && _mainTarget->getDEF() < 5000 &&
-						(_master->_isControlled || _master->_isAI) && _master->isFreeState())
-					{
-						_master->attack(SKILL2);
 						return;
 					}
 				}
@@ -99,7 +95,8 @@ public:
 			if (_master->getState() == State::WALK ||
 				_master->getState() == State::NATTACK ||
 				_master->getState() == State::SATTACK ||
-				_master->getState() == State::OATTACK)
+				_master->getState() == State::OATTACK ||
+				_master->getState() == State::O2ATTACK)
 			{
 				stepOn();
 			}

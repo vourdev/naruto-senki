@@ -19,11 +19,13 @@ public:
 	{
 		unschedule(schedule_selector(CharacterBase::resumeAction));
 		GenericShinobi::setID(name, role, group);
+		restoreBaseActions();
 	}
 
 	void dead() override
 	{
 		unschedule(schedule_selector(CharacterBase::resumeAction));
+		restoreBaseActions();
 		GenericShinobi::dead();
 	}
 
@@ -36,16 +38,28 @@ public:
 			const auto &atkType = isS1 ? _spcAttackType1 : _spcAttackType2;
 			if (frames && !atkType.empty())
 			{
-				if (_state != State::IDLE && _state != State::WALK)
-					return;
-				if (isPlayer() && !getGameLayer()->getSkillFinish() && !_isOnlySkillLocked)
-					return;
-				const int spcVal = isS1 ? getSpcAttackValue1() : getSpcAttackValue2();
-				_attackValue = spcVal ? spcVal : (isS1 ? getSAttackValue1() : getSAttackValue2());
-				_attackType = atkType;
-				_attackRangeX = isS1 ? _spcAttackRangeX1 : _spcAttackRangeX2;
-				_attackRangeY = isS1 ? _spcAttackRangeY1 : _spcAttackRangeY2;
-				sAttack(type);
+				auto &slotVal = isS1 ? _sAttackValue1 : _sAttackValue2;
+				auto &slotType = isS1 ? _sAttackType1 : _sAttackType2;
+				auto &slotRX = isS1 ? _sAttackRangeX1 : _sAttackRangeX2;
+				auto &slotRY = isS1 ? _sAttackRangeY1 : _sAttackRangeY2;
+
+				const uint32_t origVal = slotVal;
+				const string origType = slotType;
+				const int origRX = slotRX;
+				const int origRY = slotRY;
+
+				const uint32_t spcVal = isS1 ? getSpcAttackValue1() : getSpcAttackValue2();
+				slotVal = spcVal ? spcVal : origVal;
+				slotType = atkType;
+				slotRX = isS1 ? _spcAttackRangeX1 : _spcAttackRangeX2;
+				slotRY = isS1 ? _spcAttackRangeY1 : _spcAttackRangeY2;
+
+				GenericShinobi::attack(type);
+
+				slotVal = origVal;
+				slotType = origType;
+				slotRX = origRX;
+				slotRY = origRY;
 				return;
 			}
 		}
@@ -65,6 +79,7 @@ public:
 	void setActionResume() override
 	{
 		unschedule(schedule_selector(CharacterBase::resumeAction));
+		removeActiveBuff("cBuff");
 		restoreBaseActions();
 	}
 
@@ -85,7 +100,7 @@ public:
 protected:
 	bool aiEngageHero() override
 	{
-		if (aiOpenStance(3, 240.0f))
+		if (aiOpenStance(3, 120.0f))
 			return true;
 		return GenericShinobi::aiEngageHero();
 	}
