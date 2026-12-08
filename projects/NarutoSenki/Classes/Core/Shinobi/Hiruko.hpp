@@ -29,31 +29,25 @@ public:
 
 	void attack(ABType type) override
 	{
-		if (type == SKILL1 && _skillChangeBuffValue == 17 && skillSPC1Array && !_spcAttackType1.empty())
+		if (_skillChangeBuffValue == 17 && (type == SKILL1 || type == SKILL2))
 		{
-			if (_state != State::IDLE && _state != State::WALK)
+			const bool isS1 = (type == SKILL1);
+			auto *frames = isS1 ? skillSPC1Array : skillSPC2Array;
+			const auto &atkType = isS1 ? _spcAttackType1 : _spcAttackType2;
+			if (frames && !atkType.empty())
+			{
+				if (_state != State::IDLE && _state != State::WALK)
+					return;
+				if (isPlayer() && !getGameLayer()->getSkillFinish() && !_isOnlySkillLocked)
+					return;
+				const int spcVal = isS1 ? getSpcAttackValue1() : getSpcAttackValue2();
+				_attackValue = spcVal ? spcVal : (isS1 ? getSAttackValue1() : getSAttackValue2());
+				_attackType = atkType;
+				_attackRangeX = isS1 ? _spcAttackRangeX1 : _spcAttackRangeX2;
+				_attackRangeY = isS1 ? _spcAttackRangeY1 : _spcAttackRangeY2;
+				sAttack(type);
 				return;
-			if (isPlayer() && !getGameLayer()->getSkillFinish() && !_isOnlySkillLocked)
-				return;
-			_attackValue = getSpcAttackValue1() ? getSpcAttackValue1() : getSAttackValue1();
-			_attackType = _spcAttackType1;
-			_attackRangeX = _spcAttackRangeX1;
-			_attackRangeY = _spcAttackRangeY1;
-			sAttack();
-			return;
-		}
-		if (type == SKILL2 && _skillChangeBuffValue == 17 && skillSPC2Array && !_spcAttackType2.empty())
-		{
-			if (_state != State::IDLE && _state != State::WALK)
-				return;
-			if (isPlayer() && !getGameLayer()->getSkillFinish() && !_isOnlySkillLocked)
-				return;
-			_attackValue = getSpcAttackValue2() ? getSpcAttackValue2() : getSAttackValue2();
-			_attackType = _spcAttackType2;
-			_attackRangeX = _spcAttackRangeX2;
-			_attackRangeY = _spcAttackRangeY2;
-			sAttack();
-			return;
+			}
 		}
 		GenericShinobi::attack(type);
 	}
