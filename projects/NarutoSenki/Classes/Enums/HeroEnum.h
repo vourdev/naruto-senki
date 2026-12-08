@@ -229,6 +229,8 @@ namespace HeroEnum
 
 	// Sprite pack additions
 	mk_const(ShinjuRyu);
+	mk_const(MechaNaruto);
+	mk_const(JinpachiMunashi);
 
 	inline bool isGuardianMaster(const std::string &name)
 	{

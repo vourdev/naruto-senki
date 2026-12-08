@@ -694,5 +694,17 @@
     196.0,
     4.2,
     "heroes"
+  ],
+  "MechaNaruto": [
+    200.0,
+    93.0,
+    1.65,
+    "heroes"
+  ],
+  "JinpachiMunashi": [
+    325.0,
+    195.0,
+    2.65,
+    "heroes"
   ]
 }

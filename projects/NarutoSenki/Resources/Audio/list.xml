@@ -3904,4 +3904,27 @@
 	<path src="ObitoUnmask">Audio\ObitoUnmask\skill3_1.ogg</path>
 	<path src="ObitoUnmask">Audio\ObitoUnmask\skill3_2.ogg</path>
 	<path src="ObitoUnmask">Audio\ObitoUnmask\skill3_fx.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_01_1.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\Mecha_Rasengan.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_01_2.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_01_3.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\Mecha_Dattebayo.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_02.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_03_1.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_03_2.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\Mecha_Kyubii.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_04_1.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_04_2.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_04_3.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_04_4.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_05_1.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_05_2.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_05_3.ogg</path>
+	<path src="MechaNaruto">Audio\MechaNaruto\fx_05_4.ogg</path>
+	<path src="JinpachiMunashi">Audio\JinpachiMunashi\BomKertas.ogg</path>
+	<path src="JinpachiMunashi">Audio\JinpachiMunashi\Nattack1.ogg</path>
+	<path src="JinpachiMunashi">Audio\JinpachiMunashi\JinpaciSkill2.ogg</path>
+	<path src="JinpachiMunashi">Audio\JinpachiMunashi\Effect1.ogg</path>
+	<path src="JinpachiMunashi">Audio\JinpachiMunashi\JinpaciSkill3.ogg</path>
+	<path src="JinpachiMunashi">Audio\JinpachiMunashi\JinpaciSkill5.ogg</path>
 </file>

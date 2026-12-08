@@ -300,7 +300,9 @@ public:
 			{"Eida", true},
 			{"Mamushi", true},
 			{"Namida", true},
-			{"Hiruko", true}};
+			{"Hiruko", true},
+			{"MechaNaruto", true},
+			{"JinpachiMunashi", true}};
 		return kCustomHeroes;
 	}
 };

@@ -213,6 +213,8 @@ HeroDisplayConfig.Entries = {
     Mamushi        = { kanji = 'マムシ',     name = 'MAMUSHI' },
     Namida         = { kanji = '雀乃なみだ', name = 'SUZUMENO NAMIDA' },
     Hiruko         = { kanji = '卑留呼',     name = 'HIRUKO' },
+    MechaNaruto    = { kanji = '机甲鸣人',   name = 'MECHA NARUTO' },
+    JinpachiMunashi = { kanji = '无梨甚八',  name = 'JINPACHI MUNASHI' },
     Dummy          = { kanji = '木桩傀儡',   name = 'DUMMY' },
 }
 

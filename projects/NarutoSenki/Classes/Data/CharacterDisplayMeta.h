@@ -209,6 +209,8 @@ public:
 			{"Mamushi", "MAMUSHI"},
 			{"Namida", "SUZUMENO NAMIDA"},
 			{"Hiruko", "HIRUKO"},
+			{"MechaNaruto", "MECHA NARUTO"},
+			{"JinpachiMunashi", "JINPACHI MUNASHI"},
 			// Special entities & NPCs
 			{"Dummy", "DUMMY"},
 			{"Tower", "TOWER"},

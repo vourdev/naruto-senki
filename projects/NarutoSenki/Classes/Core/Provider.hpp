@@ -153,6 +153,8 @@
 #include "Shinobi/Eida.hpp"
 #include "Shinobi/Hiruko.hpp"
 #include "Shinobi/ShinjuRyu.hpp"
+#include "Shinobi/MechaNaruto.hpp"
+#include "Shinobi/JinpachiMunashi.hpp"
 #include "Shinobi/Mamushi.hpp"
 #include "Shinobi/Namida.hpp"
 
@@ -282,6 +284,8 @@ public:
 				is("ObitoWar")						ptr = new ObitoWar();
 		is("ObitoUnmask")					ptr = new ObitoUnmask(); // transform form of ObitoWar: same class
 		is("ShinjuRyu")					ptr = new ShinjuRyu();
+		is("MechaNaruto")				ptr = new MechaNaruto();
+		is("JinpachiMunashi")			ptr = new JinpachiMunashi();
 		is("PainBanteng") ptr = new PainBanteng();
 		is("PainBadak") ptr = new PainBadak();
 		is("PainKepiting") ptr = new PainKepiting();
