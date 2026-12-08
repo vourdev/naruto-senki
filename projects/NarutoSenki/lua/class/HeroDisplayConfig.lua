@@ -87,7 +87,7 @@ HeroDisplayConfig.Entries = {
     Karin          = { kanji = '香磷',       name = 'KARIN' },
     Jugo           = { kanji = '重吾',       name = 'JUGO' },
     Itachi         = { kanji = '宇智波鼬',   name = 'UCHIHA ITACHI' },
-    Fukasaku       = { kanji = '深作',       name = 'FUKASAKU' },
+    Kisame         = { kanji = '干柿鬼鮫',   name = 'KISAME' },
     Deidara        = { kanji = '迪达拉',     name = 'DEIDARA' },
     Sasori         = { kanji = '蝎',         name = 'SASORI' },
     Kakuzu         = { kanji = '角都',       name = 'KAKUZU' },

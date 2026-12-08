@@ -2,67 +2,67 @@
 <unit>
 	<action name="Idle">
 		<data>
-			<p type="attackType">Fukasaku</p>
+			<p type="attackType">Kisame</p>
 			<p type="attackValue">6000</p>
 			<p type="attackRangeX">63</p>
 			<p type="attackRangeY">85</p>
 			<p type="cd">224</p>
 		</data>
 		<frame>
-			<f>Fukasaku_Idle_01</f>
-			<f>Fukasaku_Idle_02</f>
-			<f>Fukasaku_Idle_03</f>
-			<f>Fukasaku_Idle_04</f>
+			<f>Kisame_Idle_01</f>
+			<f>Kisame_Idle_02</f>
+			<f>Kisame_Idle_03</f>
+			<f>Kisame_Idle_04</f>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
-			<f>Fukasaku_Walk_01</f>
-			<f>Fukasaku_Walk_02</f>
-			<f>Fukasaku_Walk_03</f>
-			<f>Fukasaku_Walk_04</f>
-			<f>Fukasaku_Walk_05</f>
-			<f>Fukasaku_Walk_06</f>
+			<f>Kisame_Walk_01</f>
+			<f>Kisame_Walk_02</f>
+			<f>Kisame_Walk_03</f>
+			<f>Kisame_Walk_04</f>
+			<f>Kisame_Walk_05</f>
+			<f>Kisame_Walk_06</f>
 		</frame>
 	</action>
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
-			<f>Fukasaku_Hurt_01</f>
-			<f>Fukasaku_Hurt_02</f>
-			<e type="setSound">Audio/Fukasaku/Fukasaku_hurt.ogg</e>
+			<f>Kisame_Hurt_01</f>
+			<f>Kisame_Hurt_02</f>
+			<e type="setSound">Audio/Kisame/Kisame_hurt.ogg</e>
 		</frame>
 	</action>
 	<action name="AirHurt">
 		<frame>
-			<f>Fukasaku_AirHurt_01</f>
+			<f>Kisame_AirHurt_01</f>
 		</frame>
 	</action>
 	<action name="KnockDown">
 		<frame>
-			<f>Fukasaku_KnockDown_01</f>
+			<f>Kisame_KnockDown_01</f>
 			<e type="setDelay">10</e>
-			<f>Fukasaku_KnockDown_02</f>
+			<f>Kisame_KnockDown_02</f>
 			<e type="setDelay">60</e>
-			<f>Fukasaku_KnockDown_03</f>
-			<f>Fukasaku_KnockDown_04</f>
-			<f>Fukasaku_KnockDown_05</f>
+			<f>Kisame_KnockDown_03</f>
+			<f>Kisame_KnockDown_04</f>
+			<f>Kisame_KnockDown_05</f>
 		</frame>
 	</action>
 	<action name="Float">
 		<frame>
-			<f>Fukasaku_Float_01</f>
+			<f>Kisame_Float_01</f>
 			<e type="setDelay">10</e>
-			<f>Fukasaku_Float_02</f>
+			<f>Kisame_Float_02</f>
 			<e type="setDelay">10</e>
-			<f>Fukasaku_Float_03</f>
+			<f>Kisame_Float_03</f>
 		</frame>
 	</action>
 	<action name="Dead">
 		<frame>
-			<f>Fukasaku_KnockDown_01</f>
-			<f>Fukasaku_KnockDown_02</f>
-			<e type="setSound">Audio/Fukasaku/Fukasaku_dead.ogg</e>
+			<f>Kisame_KnockDown_01</f>
+			<f>Kisame_KnockDown_02</f>
+			<e type="setSound">Audio/Kisame/Kisame_dead.ogg</e>
 		</frame>
 	</action>
 	<action name="nAttack">
@@ -74,19 +74,19 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>Fukasaku_NAttack_01</f>
-			<f>Fukasaku_NAttack_02</f>
+			<f>Kisame_NAttack_01</f>
+			<f>Kisame_NAttack_02</f>
 			<e type="setAttackBox">n_hit</e>
-			<f>Fukasaku_NAttack_03</f>
-			<f>Fukasaku_NAttack_04</f>
+			<f>Kisame_NAttack_03</f>
+			<f>Kisame_NAttack_04</f>
 			<e type="setSound">Audio/Effect/combo1.ogg</e>
 			<e type="setAttackBox">n_hit</e>
-			<f>Fukasaku_NAttack_05</f>
-			<e type="setSound">Audio/Fukasaku/Fukasaku_combo.ogg</e>
+			<f>Kisame_NAttack_05</f>
+			<e type="setSound">Audio/Kisame/Kisame_combo.ogg</e>
 			<e type="setAttackBox">n_hit</e>
-			<f>Fukasaku_NAttack_06</f>
+			<f>Kisame_NAttack_06</f>
 			<e type="setDelay">10</e>
-			<f>Fukasaku_NAttack_07</f>
+			<f>Kisame_NAttack_07</f>
 			<e type="setSound">Audio/Effect/kong.ogg</e>
 			<e type="setAttackBox">n_hit</e>
 			<e type="setDelay">10</e>
@@ -101,52 +101,52 @@
 			<p type="cd">10</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Fukasaku/Fukasaku_skill10.ogg</e>
-			<f>Fukasaku_ZameQuash_01</f>
-			<f>Fukasaku_ZameQuash_02</f>
-			<e type="setSound">Audio/Fukasaku/RayQamaitazhiSlash.ogg</e>
+			<e type="setSound">Audio/Kisame/Kisame_skill10.ogg</e>
+			<f>Kisame_ZameQuash_01</f>
+			<f>Kisame_ZameQuash_02</f>
+			<e type="setSound">Audio/Kisame/RayQamaitazhiSlash.ogg</e>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">4</e>
-			<f>Fukasaku_ZameQuash_03</f>
+			<f>Kisame_ZameQuash_03</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">4</e>
-			<f>Fukasaku_ZameQuash_04</f>
+			<f>Kisame_ZameQuash_04</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">4</e>
-			<f>Fukasaku_ZameQuash_05</f>
+			<f>Kisame_ZameQuash_05</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">4</e>
-			<f>Fukasaku_ZameQuash_06</f>
+			<f>Kisame_ZameQuash_06</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">4</e>
-			<f>Fukasaku_ZameYundan_01</f>
+			<f>Kisame_ZameYundan_01</f>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
 			<e type="setAttackBox">f_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_ZameYundan_02</f>
+			<f>Kisame_ZameYundan_02</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_ZameYundan_03</f>
+			<f>Kisame_ZameYundan_03</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_ZameYundan_04</f>
+			<f>Kisame_ZameYundan_04</f>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_ZameYundan_05</f>
+			<f>Kisame_ZameYundan_05</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_ZameYundan_06</f>
+			<f>Kisame_ZameYundan_06</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_ZameYundan_07</f>
+			<f>Kisame_ZameYundan_07</f>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_ZameYundan_08</f>
+			<f>Kisame_ZameYundan_08</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_ZameYundan_09</f>
+			<f>Kisame_ZameYundan_09</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 		</frame>
@@ -160,46 +160,46 @@
 			<p type="cd">15</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Fukasaku/Fukasaku_skill3.ogg</e>
-			<f>Fukasaku_ZameQuash_01</f>
+			<e type="setSound">Audio/Kisame/Kisame_skill3.ogg</e>
+			<f>Kisame_ZameQuash_01</f>
 			<e type="setDelay">5</e>
-			<f>Fukasaku_QizhameXhuiton_01</f>
+			<f>Kisame_QizhameXhuiton_01</f>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_QizhameXhuiton_02</f>
+			<f>Kisame_QizhameXhuiton_02</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_QizhameXhuiton_03</f>
+			<f>Kisame_QizhameXhuiton_03</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_QizhameXhuiton_04</f>
+			<f>Kisame_QizhameXhuiton_04</f>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_QizhameXhuiton_05</f>
+			<f>Kisame_QizhameXhuiton_05</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_QizhameXhuiton_06</f>
+			<f>Kisame_QizhameXhuiton_06</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_QizhameXhuiton_07</f>
+			<f>Kisame_QizhameXhuiton_07</f>
 			<e type="setSound">Audio/Effect/break_sound2.ogg</e>
 			<e type="setAttackBox">f_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_QizhameXhuiton_08</f>
+			<f>Kisame_QizhameXhuiton_08</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_QizhameXhuiton_09</f>
+			<f>Kisame_QizhameXhuiton_09</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_QizhameXhuiton_10</f>
+			<f>Kisame_QizhameXhuiton_10</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_QizhameXhuiton_11</f>
+			<f>Kisame_QizhameXhuiton_11</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_QizhameXhuiton_12</f>
+			<f>Kisame_QizhameXhuiton_12</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setDelay">2</e>
 		</frame>
@@ -213,17 +213,17 @@
 			<p type="cd">20</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Fukasaku/Fukasaku_skill1.ogg</e>
-			<f>Fukasaku_Idle_01</f>
+			<e type="setSound">Audio/Kisame/Kisame_skill1.ogg</e>
+			<f>Kisame_Idle_01</f>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_Idle_02</f>
+			<f>Kisame_Idle_02</f>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_Idle_03</f>
+			<f>Kisame_Idle_03</f>
 			<e type="setDelay">2</e>
-			<f>Fukasaku_Idle_04</f>
-			<e type="setMon">FukasakuAir</e>
+			<f>Kisame_Idle_04</f>
+			<e type="setMon">KisameAir</e>
 			<e type="setDelay">50</e>
-			<e type="setMon">FukasakuAir</e>
+			<e type="setMon">KisameAir</e>
 			<e type="setBuff">360</e>
 			<e type="setDelay">50</e>
 		</frame>
@@ -238,82 +238,82 @@
 		</data>
 		<frame>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>Fukasaku_RayRyu_01</f>
+			<f>Kisame_RayRyu_01</f>
 			<e type="setCommand">setInvincible</e>
-			<e type="setSound">Audio/Fukasaku/Fukasaku_skill2.ogg</e>
+			<e type="setSound">Audio/Kisame/Kisame_skill2.ogg</e>
 			<e type="setAttackBox">ab_hit</e>
-			<f>Fukasaku_RayRyu_02</f>
+			<f>Kisame_RayRyu_02</f>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyu_03</f>
+			<f>Kisame_RayRyu_03</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyu_04</f>
+			<f>Kisame_RayRyu_04</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyu_05</f>
+			<f>Kisame_RayRyu_05</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyu_06</f>
+			<f>Kisame_RayRyu_06</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyu_07</f>
+			<f>Kisame_RayRyu_07</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyu_08</f>
+			<f>Kisame_RayRyu_08</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyu_09</f>
+			<f>Kisame_RayRyu_09</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyu_10</f>
+			<f>Kisame_RayRyu_10</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyu_11</f>
+			<f>Kisame_RayRyu_11</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyu_12</f>
+			<f>Kisame_RayRyu_12</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_01</f>
+			<f>Kisame_RayRyuZhin_01</f>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_02</f>
+			<f>Kisame_RayRyuZhin_02</f>
 			<e type="setAttackBox">ab_hit</e>
-			<f>Fukasaku_RayRyuZhin_03</f>
-			<e type="setSound">Audio/Fukasaku/water_effect.ogg</e>
+			<f>Kisame_RayRyuZhin_03</f>
+			<e type="setSound">Audio/Kisame/water_effect.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_04</f>
+			<f>Kisame_RayRyuZhin_04</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_05</f>
+			<f>Kisame_RayRyuZhin_05</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_06</f>
+			<f>Kisame_RayRyuZhin_06</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_07</f>
+			<f>Kisame_RayRyuZhin_07</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_03</f>
-			<e type="setSound">Audio/Fukasaku/water_effect.ogg</e>
+			<f>Kisame_RayRyuZhin_03</f>
+			<e type="setSound">Audio/Kisame/water_effect.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_04</f>
+			<f>Kisame_RayRyuZhin_04</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_05</f>
+			<f>Kisame_RayRyuZhin_05</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_06</f>
+			<f>Kisame_RayRyuZhin_06</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_07</f>
+			<f>Kisame_RayRyuZhin_07</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_03</f>
-			<e type="setSound">Audio/Fukasaku/water_effect.ogg</e>
+			<f>Kisame_RayRyuZhin_03</f>
+			<e type="setSound">Audio/Kisame/water_effect.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_04</f>
+			<f>Kisame_RayRyuZhin_04</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_05</f>
+			<f>Kisame_RayRyuZhin_05</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_06</f>
-			<e type="setSound">Audio/Fukasaku/Fukasaku_skill10_1.ogg</e>
+			<f>Kisame_RayRyuZhin_06</f>
+			<e type="setSound">Audio/Kisame/Kisame_skill10_1.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_RayRyuZhin_07</f>
+			<f>Kisame_RayRyuZhin_07</f>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
-			<f>Fukasaku_RayRyuZhin_08</f>
+			<f>Kisame_RayRyuZhin_08</f>
 			<e type="setAttackBox">f_hit</e>
-			<f>Fukasaku_RayRyuZhin_09</f>
+			<f>Kisame_RayRyuZhin_09</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>Fukasaku_RayRyuZhin_10</f>
+			<f>Kisame_RayRyuZhin_10</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>Fukasaku_RayRyuZhin_11</f>
+			<f>Kisame_RayRyuZhin_11</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>Fukasaku_RayRyuZhin_12</f>
+			<f>Kisame_RayRyuZhin_12</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setBuff">360</e>
 			<e type="setCommand">reInvincible</e>
@@ -329,169 +329,169 @@
 		</data>
 		<frame>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>Fukasaku_Kizhame_XVo_01</f>
+			<f>Kisame_Kizhame_XVo_01</f>
 			<e type="setCommand">setInvincible</e>
-			<f>Fukasaku_Kizhame_XVo_02</f>
+			<f>Kisame_Kizhame_XVo_02</f>
 			<e type="setOugis">10</e>
-			<f>Fukasaku_Kizhame_XVo_03</f>
-			<f>Fukasaku_Kizhame_XVo_04</f>
-			<f>Fukasaku_Kizhame_XVo_05</f>
-			<f>Fukasaku_Kizhame_XVo_06</f>
-			<f>Fukasaku_Kizhame_XVo_07</f>
-			<f>Fukasaku_Kizhame_XVo_08</f>
-			<e type="setSound">Audio/Fukasaku/Fukasaku_skill2.ogg</e>
-			<f>Fukasaku_Kizhame_X_04</f>
+			<f>Kisame_Kizhame_XVo_03</f>
+			<f>Kisame_Kizhame_XVo_04</f>
+			<f>Kisame_Kizhame_XVo_05</f>
+			<f>Kisame_Kizhame_XVo_06</f>
+			<f>Kisame_Kizhame_XVo_07</f>
+			<f>Kisame_Kizhame_XVo_08</f>
+			<e type="setSound">Audio/Kisame/Kisame_skill2.ogg</e>
+			<f>Kisame_Kizhame_X_04</f>
 			<e type="setSound">Audio/Effect/damage_haken.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_Kizhame_X_05</f>
+			<f>Kisame_Kizhame_X_05</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_Kizhame_X_06</f>
+			<f>Kisame_Kizhame_X_06</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_Kizhame_X_07</f>
+			<f>Kisame_Kizhame_X_07</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_Kizhame_X_08</f>
+			<f>Kisame_Kizhame_X_08</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_Kizhame_X_09</f>
+			<f>Kisame_Kizhame_X_09</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_Kizhame_X_10</f>
+			<f>Kisame_Kizhame_X_10</f>
 			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
 			<e type="setSound">Audio/Effect/damage_haken.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_Kizhame_X_11</f>
+			<f>Kisame_Kizhame_X_11</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_Kizhame_X_12</f>
+			<f>Kisame_Kizhame_X_12</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_Kizhame_X_13</f>
+			<f>Kisame_Kizhame_X_13</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_Kizhame_X_14</f>
+			<f>Kisame_Kizhame_X_14</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_Kizhame_X_15</f>
+			<f>Kisame_Kizhame_X_15</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Fukasaku_Kizhame_X_01</f>
-			<f>Fukasaku_Kizhame_X_02</f>
-			<e type="setSound">Audio/Fukasaku/Fukasaku_skill5.ogg</e>
-			<f>Fukasaku_Kizhame_X_03</f>
+			<f>Kisame_Kizhame_X_01</f>
+			<f>Kisame_Kizhame_X_02</f>
+			<e type="setSound">Audio/Kisame/Kisame_skill5.ogg</e>
+			<f>Kisame_Kizhame_X_03</f>
 			<e type="setChargeB">40</e>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
-			<f>Fukasaku_Zharq_01</f>
+			<f>Kisame_Zharq_01</f>
 			<e type="setAttackBox">o2_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_02</f>
+			<f>Kisame_Zharq_02</f>
 			<e type="setAttackBox">o2_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_03</f>
+			<f>Kisame_Zharq_03</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
-			<f>Fukasaku_Zharq_01</f>
+			<f>Kisame_Zharq_01</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_02</f>
+			<f>Kisame_Zharq_02</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_03</f>
-			<e type="setAttackBox">o_hit</e>
-			<e type="setChargeB">80</e>
-			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
-			<f>Fukasaku_Zharq_01</f>
-			<e type="setAttackBox">o_hit</e>
-			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_02</f>
-			<e type="setAttackBox">o_hit</e>
-			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_03</f>
+			<f>Kisame_Zharq_03</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
-			<f>Fukasaku_Zharq_01</f>
+			<f>Kisame_Zharq_01</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_02</f>
+			<f>Kisame_Zharq_02</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_03</f>
-			<e type="setAttackBox">o_hit</e>
-			<e type="setChargeB">80</e>
-			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
-			<f>Fukasaku_Zharq_01</f>
-			<e type="setAttackBox">o_hit</e>
-			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_02</f>
-			<e type="setAttackBox">o_hit</e>
-			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_03</f>
+			<f>Kisame_Zharq_03</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
-			<f>Fukasaku_Zharq_01</f>
+			<f>Kisame_Zharq_01</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_02</f>
+			<f>Kisame_Zharq_02</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_03</f>
+			<f>Kisame_Zharq_03</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">80</e>
+			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
+			<f>Kisame_Zharq_01</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">80</e>
+			<f>Kisame_Zharq_02</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">80</e>
+			<f>Kisame_Zharq_03</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">80</e>
+			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
+			<f>Kisame_Zharq_01</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">80</e>
+			<f>Kisame_Zharq_02</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">80</e>
+			<f>Kisame_Zharq_03</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
-			<f>Fukasaku_Zharq_01</f>
+			<f>Kisame_Zharq_01</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_02</f>
+			<f>Kisame_Zharq_02</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_03</f>
+			<f>Kisame_Zharq_03</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
-			<f>Fukasaku_Zharq_01</f>
+			<f>Kisame_Zharq_01</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_02</f>
+			<f>Kisame_Zharq_02</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_03</f>
+			<f>Kisame_Zharq_03</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
-			<f>Fukasaku_Zharq_01</f>
+			<f>Kisame_Zharq_01</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_02</f>
+			<f>Kisame_Zharq_02</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_03</f>
+			<f>Kisame_Zharq_03</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
-			<f>Fukasaku_Zharq_01</f>
+			<f>Kisame_Zharq_01</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_02</f>
+			<f>Kisame_Zharq_02</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_03</f>
+			<f>Kisame_Zharq_03</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
-			<f>Fukasaku_Zharq_01</f>
+			<f>Kisame_Zharq_01</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_02</f>
+			<f>Kisame_Zharq_02</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_03</f>
+			<f>Kisame_Zharq_03</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setSound">Audio/Effect/suiryudan.ogg</e>
-			<f>Fukasaku_Zharq_01</f>
+			<f>Kisame_Zharq_01</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_02</f>
+			<f>Kisame_Zharq_02</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setChargeB">80</e>
-			<f>Fukasaku_Zharq_03</f>
+			<f>Kisame_Zharq_03</f>
 			<e type="setAttackBox">o_hit</e>
-			<f>Fukasaku_Kizhame_XVo_06</f>
-			<f>Fukasaku_Kizhame_XVo_05</f>
-			<f>Fukasaku_Kizhame_XVo_04</f>
-			<f>Fukasaku_Kizhame_XVo_03</f>
-			<f>Fukasaku_Kizhame_XVo_02</f>
-			<f>Fukasaku_Kizhame_XVo_01</f>
-			<f>Fukasaku_Idle_01</f>
+			<f>Kisame_Kizhame_XVo_06</f>
+			<f>Kisame_Kizhame_XVo_05</f>
+			<f>Kisame_Kizhame_XVo_04</f>
+			<f>Kisame_Kizhame_XVo_03</f>
+			<f>Kisame_Kizhame_XVo_02</f>
+			<f>Kisame_Kizhame_XVo_01</f>
+			<f>Kisame_Idle_01</f>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>

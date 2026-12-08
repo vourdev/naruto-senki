@@ -20,7 +20,7 @@
 #include "Shinobi/Karin.hpp"
 #include "Shinobi/Kiba.hpp"
 #include "Shinobi/Kimimaro.hpp"
-#include "Shinobi/Fukasaku.hpp"
+#include "Shinobi/Kisame.hpp"
 #include "Shinobi/Akatsuchi.hpp"
 #include "Shinobi/Konan.hpp"
 #include "Shinobi/Lee.hpp"
@@ -223,7 +223,7 @@ public:
 		is("Karin") 						ptr = new Karin();
 		is("Kiba") 							ptr = new Kiba();
 		is_or("Kimimaro", "Kimimaro2") 		ptr = new Kimimaro();
-		is("Fukasaku") 						ptr = new Fukasaku();
+		is("Kisame") 						ptr = new Kisame();
 		is("Konan") 						ptr = new Konan();
 		is("Kurama") 						ptr = new Kurama();
 		else if (name == "Lee" || name == "RockLee") ptr = new Lee();

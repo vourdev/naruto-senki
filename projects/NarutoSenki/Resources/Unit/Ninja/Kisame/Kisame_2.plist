@@ -4,7 +4,7 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>Fukasaku_Float_01</key>
+		<key>Kisame_Float_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1224,1578},{94,65}}</string>
@@ -17,7 +17,7 @@
 			<key>sourceSize</key>
 			<string>{92,63}</string>
 		</dict>
-		<key>Fukasaku_Float_03</key>
+		<key>Kisame_Float_03</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1320,1578},{94,65}}</string>
@@ -30,7 +30,7 @@
 			<key>sourceSize</key>
 			<string>{92,63}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_XVo_02</key>
+		<key>Kisame_Kizhame_XVo_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1937,357},{104,90}}</string>
@@ -43,7 +43,7 @@
 			<key>sourceSize</key>
 			<string>{255,88}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_XVo_03</key>
+		<key>Kisame_Kizhame_XVo_03</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1898,1508},{130,88}}</string>
@@ -56,7 +56,7 @@
 			<key>sourceSize</key>
 			<string>{255,88}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_XVo_04</key>
+		<key>Kisame_Kizhame_XVo_04</key>
 		<dict>
 			<key>frame</key>
 			<string>{{813,982},{120,90}}</string>
@@ -69,7 +69,7 @@
 			<key>sourceSize</key>
 			<string>{255,88}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_XVo_05</key>
+		<key>Kisame_Kizhame_XVo_05</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1168,380},{131,90}}</string>
@@ -82,7 +82,7 @@
 			<key>sourceSize</key>
 			<string>{255,88}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_XVo_06</key>
+		<key>Kisame_Kizhame_XVo_06</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1860,1820},{160,90}}</string>
@@ -95,7 +95,7 @@
 			<key>sourceSize</key>
 			<string>{255,88}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_XVo_07</key>
+		<key>Kisame_Kizhame_XVo_07</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1834,903},{204,89}}</string>
@@ -108,7 +108,7 @@
 			<key>sourceSize</key>
 			<string>{255,88}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_X_03</key>
+		<key>Kisame_Kizhame_X_03</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1967,449},{69,66}}</string>
@@ -121,7 +121,7 @@
 			<key>sourceSize</key>
 			<string>{85,81}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_X_10</key>
+		<key>Kisame_Kizhame_X_10</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1248,1182},{561,167}}</string>
@@ -134,7 +134,7 @@
 			<key>sourceSize</key>
 			<string>{591,219}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_X_11</key>
+		<key>Kisame_Kizhame_X_11</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1299,996},{568,184}}</string>
@@ -147,7 +147,7 @@
 			<key>sourceSize</key>
 			<string>{591,219}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_X_12</key>
+		<key>Kisame_Kizhame_X_12</key>
 		<dict>
 			<key>frame</key>
 			<string>{{367,779},{573,201}}</string>
@@ -160,7 +160,7 @@
 			<key>sourceSize</key>
 			<string>{591,219}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_X_13</key>
+		<key>Kisame_Kizhame_X_13</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1355,535},{580,208}}</string>
@@ -173,7 +173,7 @@
 			<key>sourceSize</key>
 			<string>{591,219}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_X_15</key>
+		<key>Kisame_Kizhame_X_15</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1301,313},{593,220}}</string>
@@ -186,7 +186,7 @@
 			<key>sourceSize</key>
 			<string>{591,219}</string>
 		</dict>
-		<key>Fukasaku_KnockDown_03</key>
+		<key>Kisame_KnockDown_03</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1967,517},{80,53}}</string>
@@ -199,7 +199,7 @@
 			<key>sourceSize</key>
 			<string>{78,51}</string>
 		</dict>
-		<key>Fukasaku_NAttack_01</key>
+		<key>Kisame_NAttack_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{511,706},{90,70}}</string>
@@ -212,7 +212,7 @@
 			<key>sourceSize</key>
 			<string>{224,171}</string>
 		</dict>
-		<key>Fukasaku_NAttack_02</key>
+		<key>Kisame_NAttack_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{367,706},{142,68}}</string>
@@ -225,7 +225,7 @@
 			<key>sourceSize</key>
 			<string>{224,171}</string>
 		</dict>
-		<key>Fukasaku_NAttack_03</key>
+		<key>Kisame_NAttack_03</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1896,449},{69,71}}</string>
@@ -238,7 +238,7 @@
 			<key>sourceSize</key>
 			<string>{224,171}</string>
 		</dict>
-		<key>Fukasaku_NAttack_04</key>
+		<key>Kisame_NAttack_04</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1103,1578},{119,85}}</string>
@@ -251,7 +251,7 @@
 			<key>sourceSize</key>
 			<string>{224,171}</string>
 		</dict>
-		<key>Fukasaku_NAttack_05</key>
+		<key>Kisame_NAttack_05</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1834,745},{193,156}}</string>
@@ -264,7 +264,7 @@
 			<key>sourceSize</key>
 			<string>{224,171}</string>
 		</dict>
-		<key>Fukasaku_NAttack_06</key>
+		<key>Kisame_NAttack_06</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1835,1365},{160,141}}</string>
@@ -277,7 +277,7 @@
 			<key>sourceSize</key>
 			<string>{224,171}</string>
 		</dict>
-		<key>Fukasaku_NAttack_07</key>
+		<key>Kisame_NAttack_07</key>
 		<dict>
 			<key>frame</key>
 			<string>{{712,1221},{99,74}}</string>
@@ -290,7 +290,7 @@
 			<key>sourceSize</key>
 			<string>{224,171}</string>
 		</dict>
-		<key>Fukasaku_QizhameXhuiton_01</key>
+		<key>Kisame_QizhameXhuiton_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{412,1456},{241,156}}</string>
@@ -303,7 +303,7 @@
 			<key>sourceSize</key>
 			<string>{729,367}</string>
 		</dict>
-		<key>Fukasaku_QizhameXhuiton_02</key>
+		<key>Kisame_QizhameXhuiton_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{844,380},{322,141}}</string>
@@ -316,7 +316,7 @@
 			<key>sourceSize</key>
 			<string>{729,367}</string>
 		</dict>
-		<key>Fukasaku_QizhameXhuiton_03</key>
+		<key>Kisame_QizhameXhuiton_03</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1426,1512},{470,133}}</string>
@@ -329,7 +329,7 @@
 			<key>sourceSize</key>
 			<string>{729,367}</string>
 		</dict>
-		<key>Fukasaku_QizhameXhuiton_04</key>
+		<key>Kisame_QizhameXhuiton_04</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1324,1820},{534,95}}</string>
@@ -342,7 +342,7 @@
 			<key>sourceSize</key>
 			<string>{729,367}</string>
 		</dict>
-		<key>Fukasaku_QizhameXhuiton_05</key>
+		<key>Kisame_QizhameXhuiton_05</key>
 		<dict>
 			<key>frame</key>
 			<string>{{634,1932},{557,104}}</string>
@@ -355,7 +355,7 @@
 			<key>sourceSize</key>
 			<string>{729,367}</string>
 		</dict>
-		<key>Fukasaku_QizhameXhuiton_06</key>
+		<key>Kisame_QizhameXhuiton_06</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1193,1932},{557,104}}</string>
@@ -368,7 +368,7 @@
 			<key>sourceSize</key>
 			<string>{729,367}</string>
 		</dict>
-		<key>Fukasaku_QizhameXhuiton_07</key>
+		<key>Kisame_QizhameXhuiton_07</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1932},{631,104}}</string>
@@ -381,7 +381,7 @@
 			<key>sourceSize</key>
 			<string>{729,367}</string>
 		</dict>
-		<key>Fukasaku_RayRyuZhin_01</key>
+		<key>Kisame_RayRyuZhin_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1752,1917},{253,103}}</string>
@@ -394,7 +394,7 @@
 			<key>sourceSize</key>
 			<string>{449,336}</string>
 		</dict>
-		<key>Fukasaku_RayRyuZhin_03</key>
+		<key>Kisame_RayRyuZhin_03</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1125,1351},{299,225}}</string>
@@ -407,7 +407,7 @@
 			<key>sourceSize</key>
 			<string>{449,336}</string>
 		</dict>
-		<key>Fukasaku_RayRyuZhin_04</key>
+		<key>Kisame_RayRyuZhin_04</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1667},{340,226}}</string>
@@ -420,7 +420,7 @@
 			<key>sourceSize</key>
 			<string>{449,336}</string>
 		</dict>
-		<key>Fukasaku_RayRyuZhin_05</key>
+		<key>Kisame_RayRyuZhin_05</key>
 		<dict>
 			<key>frame</key>
 			<string>{{684,1696},{336,220}}</string>
@@ -433,7 +433,7 @@
 			<key>sourceSize</key>
 			<string>{449,336}</string>
 		</dict>
-		<key>Fukasaku_RayRyuZhin_06</key>
+		<key>Kisame_RayRyuZhin_06</key>
 		<dict>
 			<key>frame</key>
 			<string>{{372,1221},{338,233}}</string>
@@ -446,7 +446,7 @@
 			<key>sourceSize</key>
 			<string>{449,336}</string>
 		</dict>
-		<key>Fukasaku_RayRyuZhin_07</key>
+		<key>Kisame_RayRyuZhin_07</key>
 		<dict>
 			<key>frame</key>
 			<string>{{343,1667},{339,225}}</string>
@@ -459,7 +459,7 @@
 			<key>sourceSize</key>
 			<string>{449,336}</string>
 		</dict>
-		<key>Fukasaku_RayRyuZhin_08</key>
+		<key>Kisame_RayRyuZhin_08</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1022,1696},{300,234}}</string>
@@ -472,7 +472,7 @@
 			<key>sourceSize</key>
 			<string>{449,336}</string>
 		</dict>
-		<key>Fukasaku_RayRyuZhin_09</key>
+		<key>Kisame_RayRyuZhin_09</key>
 		<dict>
 			<key>frame</key>
 			<string>{{942,779},{355,314}}</string>
@@ -485,7 +485,7 @@
 			<key>sourceSize</key>
 			<string>{449,336}</string>
 		</dict>
-		<key>Fukasaku_RayRyuZhin_12</key>
+		<key>Kisame_RayRyuZhin_12</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1301,1},{450,310}}</string>
@@ -498,7 +498,7 @@
 			<key>sourceSize</key>
 			<string>{449,336}</string>
 		</dict>
-		<key>Fukasaku_RayRyu_01</key>
+		<key>Kisame_RayRyu_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1426,1351},{407,159}}</string>
@@ -511,7 +511,7 @@
 			<key>sourceSize</key>
 			<string>{471,376}</string>
 		</dict>
-		<key>Fukasaku_RayRyu_03</key>
+		<key>Kisame_RayRyu_03</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,678},{364,344}}</string>
@@ -524,7 +524,7 @@
 			<key>sourceSize</key>
 			<string>{471,376}</string>
 		</dict>
-		<key>Fukasaku_RayRyu_04</key>
+		<key>Kisame_RayRyu_04</key>
 		<dict>
 			<key>frame</key>
 			<string>{{893,1},{406,377}}</string>
@@ -537,7 +537,7 @@
 			<key>sourceSize</key>
 			<string>{471,376}</string>
 		</dict>
-		<key>Fukasaku_RayRyu_05</key>
+		<key>Kisame_RayRyu_05</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1},{431,362}}</string>
@@ -550,7 +550,7 @@
 			<key>sourceSize</key>
 			<string>{471,376}</string>
 		</dict>
-		<key>Fukasaku_RayRyu_06</key>
+		<key>Kisame_RayRyu_06</key>
 		<dict>
 			<key>frame</key>
 			<string>{{434,344},{408,360}}</string>
@@ -563,7 +563,7 @@
 			<key>sourceSize</key>
 			<string>{471,376}</string>
 		</dict>
-		<key>Fukasaku_RayRyu_10</key>
+		<key>Kisame_RayRyu_10</key>
 		<dict>
 			<key>frame</key>
 			<string>{{434,1},{457,341}}</string>
@@ -576,7 +576,7 @@
 			<key>sourceSize</key>
 			<string>{471,376}</string>
 		</dict>
-		<key>Fukasaku_RayRyu_11</key>
+		<key>Kisame_RayRyu_11</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1694,1647},{351,171}}</string>
@@ -589,7 +589,7 @@
 			<key>sourceSize</key>
 			<string>{471,376}</string>
 		</dict>
-		<key>Fukasaku_Walk_02</key>
+		<key>Kisame_Walk_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{603,706},{83,66}}</string>
@@ -602,7 +602,7 @@
 			<key>sourceSize</key>
 			<string>{81,64}</string>
 		</dict>
-		<key>Fukasaku_Walk_04</key>
+		<key>Kisame_Walk_04</key>
 		<dict>
 			<key>frame</key>
 			<string>{{688,706},{85,62}}</string>
@@ -615,7 +615,7 @@
 			<key>sourceSize</key>
 			<string>{83,60}</string>
 		</dict>
-		<key>Fukasaku_ZameQuash_01</key>
+		<key>Kisame_ZameQuash_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1896,270},{119,85}}</string>
@@ -628,7 +628,7 @@
 			<key>sourceSize</key>
 			<string>{495,410}</string>
 		</dict>
-		<key>Fukasaku_ZameQuash_02</key>
+		<key>Kisame_ZameQuash_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1221},{369,252}}</string>
@@ -641,7 +641,7 @@
 			<key>sourceSize</key>
 			<string>{495,410}</string>
 		</dict>
-		<key>Fukasaku_ZameQuash_03</key>
+		<key>Kisame_ZameQuash_03</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,365},{425,311}}</string>
@@ -654,7 +654,7 @@
 			<key>sourceSize</key>
 			<string>{495,410}</string>
 		</dict>
-		<key>Fukasaku_ZameShui_01</key>
+		<key>Kisame_ZameShui_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1835,1182},{191,181}}</string>
@@ -667,7 +667,7 @@
 			<key>sourceSize</key>
 			<string>{756,302}</string>
 		</dict>
-		<key>Fukasaku_ZameShui_02</key>
+		<key>Kisame_ZameShui_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{367,982},{444,237}}</string>
@@ -680,7 +680,7 @@
 			<key>sourceSize</key>
 			<string>{756,302}</string>
 		</dict>
-		<key>Fukasaku_ZameShui_03</key>
+		<key>Kisame_ZameShui_03</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1355,745},{477,249}}</string>
@@ -693,7 +693,7 @@
 			<key>sourceSize</key>
 			<string>{756,302}</string>
 		</dict>
-		<key>Fukasaku_ZameShui_07</key>
+		<key>Kisame_ZameShui_07</key>
 		<dict>
 			<key>frame</key>
 			<string>{{844,535},{509,242}}</string>
@@ -706,7 +706,7 @@
 			<key>sourceSize</key>
 			<string>{756,302}</string>
 		</dict>
-		<key>Fukasaku_ZameShui_08</key>
+		<key>Kisame_ZameShui_08</key>
 		<dict>
 			<key>frame</key>
 			<string>{{813,1095},{433,225}}</string>
@@ -719,7 +719,7 @@
 			<key>sourceSize</key>
 			<string>{756,302}</string>
 		</dict>
-		<key>Fukasaku_ZameShui_10</key>
+		<key>Kisame_ZameShui_10</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1869,1096},{137,83}}</string>
@@ -732,7 +732,7 @@
 			<key>sourceSize</key>
 			<string>{756,302}</string>
 		</dict>
-		<key>Fukasaku_ZameYundan_01</key>
+		<key>Kisame_ZameYundan_01</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1869,994},{177,100}}</string>
@@ -745,7 +745,7 @@
 			<key>sourceSize</key>
 			<string>{415,195}</string>
 		</dict>
-		<key>Fukasaku_ZameYundan_02</key>
+		<key>Kisame_ZameYundan_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1753,169},{236,99}}</string>
@@ -758,7 +758,7 @@
 			<key>sourceSize</key>
 			<string>{415,195}</string>
 		</dict>
-		<key>Fukasaku_ZameYundan_03</key>
+		<key>Kisame_ZameYundan_03</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1753,1},{284,166}}</string>
@@ -771,7 +771,7 @@
 			<key>sourceSize</key>
 			<string>{415,195}</string>
 		</dict>
-		<key>Fukasaku_ZameYundan_04</key>
+		<key>Kisame_ZameYundan_04</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1024},{352,194}}</string>
@@ -784,7 +784,7 @@
 			<key>sourceSize</key>
 			<string>{415,195}</string>
 		</dict>
-		<key>Fukasaku_ZameYundan_05</key>
+		<key>Kisame_ZameYundan_05</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1475},{409,190}}</string>
@@ -797,7 +797,7 @@
 			<key>sourceSize</key>
 			<string>{415,195}</string>
 		</dict>
-		<key>Fukasaku_ZameYundan_06</key>
+		<key>Kisame_ZameYundan_06</key>
 		<dict>
 			<key>frame</key>
 			<string>{{712,1322},{411,191}}</string>
@@ -810,7 +810,7 @@
 			<key>sourceSize</key>
 			<string>{415,195}</string>
 		</dict>
-		<key>Fukasaku_ZameYundan_07</key>
+		<key>Kisame_ZameYundan_07</key>
 		<dict>
 			<key>frame</key>
 			<string>{{684,1515},{417,179}}</string>
@@ -823,7 +823,7 @@
 			<key>sourceSize</key>
 			<string>{415,195}</string>
 		</dict>
-		<key>Fukasaku_ZameYundan_08</key>
+		<key>Kisame_ZameYundan_08</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1324,1647},{368,164}}</string>
@@ -842,11 +842,11 @@
 		<key>format</key>
 		<integer>2</integer>
 		<key>realTextureFileName</key>
-		<string>Fukasaku_2.png</string>
+		<string>Kisame_2.png</string>
 		<key>size</key>
 		<string>{2048,2038}</string>
 		<key>textureFileName</key>
-		<string>Fukasaku_2.png</string>
+		<string>Kisame_2.png</string>
 	</dict>
 </dict>
 </plist>

@@ -24,7 +24,16 @@ from PIL import Image, ImageDraw, ImageFilter
 TOOLS_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = TOOLS_DIR.parent
 OUT = PROJECT_ROOT / "Resources" / "OugisNSWOS"
-USER_HEROES = PROJECT_ROOT.parent.parent.parent / "raw_assets" / "branding" / "heroes"
+
+
+def _find_workspace(start: Path) -> Path:
+    for p in (start, *start.parents):
+        if (p / "raw_assets").is_dir():
+            return p
+    return start
+
+
+USER_HEROES = _find_workspace(PROJECT_ROOT.parent.parent.parent) / "raw_assets" / "branding" / "heroes"
 SIZE = (934, 720)
 EYES = (536.0, 256.0)   # eye centre in the official CutIns (2x HD)
 SCALE = 3.24             # CutIn px per avatar px (2x HD)

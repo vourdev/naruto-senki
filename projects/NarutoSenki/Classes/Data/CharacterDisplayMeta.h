@@ -91,7 +91,7 @@ public:
 			{"Karin", "KARIN"},
 			{"Jugo", "JUGO"},
 			{"Itachi", "UCHIHA ITACHI"},
-			{"Fukasaku", "FUKASAKU"},
+			{"Kisame", "HOSHIGAKI KISAME"},
 			{"Deidara", "DEIDARA"},
 			{"Sasori", "SASORI"},
 			{"Kakuzu", "KAKUZU"},

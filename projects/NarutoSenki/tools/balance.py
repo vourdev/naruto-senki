@@ -117,7 +117,7 @@ HEROES = {
     "Matsuri": "one_form",
     "KillerBee": "one_form",
     "Tenten": "one_form",
-    "Fukasaku": "one_form",
+    "Kisame": "one_form",
     "Akatsuchi": "one_form",
     "HimawariTBV": "one_form",
     # three forms: weak early, strong late (first two forms are stock)

@@ -18,7 +18,7 @@ ns.CharactersLayout = {
     'Hashirama',    'Tobirama',     'Hiruzen',      'MinatoHokage', 'Jiraiya',      'Tsunade',      'Orochimaru',   'Kabuto',
 
     -- Page 2: Akatsuki, Sunagakure & Team Taka
-    'Itachi',       'Fukasaku',     'Deidara',      'Sasori',       'Kakuzu',       'Hidan',        'Konan',        'Pain',
+    'Itachi',       'Kisame',       'Deidara',      'Sasori',       'Kakuzu',       'Hidan',        'Konan',        'Pain',
     'ObitoRikudou', 'Zetsu',        'Juzo',         'PainChikusudo', 'PainNingendo', 'NagatoKid',   'Nagato',       'PainShurado',
     'Gaara',        'Kankuro',      'Temari',       'Chiyo',        'ImmortalSasuke', 'Suigetsu',   'Karin',        'Jugo',
 

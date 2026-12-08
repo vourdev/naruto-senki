@@ -26,7 +26,7 @@ namespace HeroEnum
 	mk_const(Karin);
 	mk_const(Kiba);
 	mk_const(Kimimaro);
-	mk_const(Fukasaku);
+	mk_const(Kisame);
 	mk_const(Akatsuchi);
 	mk_const(Konan);
 	// Lee

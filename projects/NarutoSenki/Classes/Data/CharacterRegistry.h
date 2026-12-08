@@ -136,7 +136,7 @@ public:
 			charName == HeroEnum::Hinata ||
 			charName == HeroEnum::Asuma ||
 			charName == HeroEnum::Chiyo ||
-			charName == HeroEnum::Fukasaku)
+			charName == HeroEnum::Kisame)
 		{
 			config.flipX = true;
 		}
@@ -282,7 +282,7 @@ public:
 			// V11 late batch
 			{"MetalLee", true},
 			{"SumireKakei", true},
-			{"Fukasaku", true},
+			{"Kisame", true},
 			{"Akatsuchi", true},
 			{"HimawariTBV", true},
 			{"KabutoSageMode", false},

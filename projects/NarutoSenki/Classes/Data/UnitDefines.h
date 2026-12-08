@@ -37,7 +37,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Suigetsu,
 	HeroEnum::Jugo,
 	HeroEnum::Itachi,
-	HeroEnum::Fukasaku,
+	HeroEnum::Kisame,
 	HeroEnum::Deidara,
 	"Sasori",
 	HeroEnum::Hidan,

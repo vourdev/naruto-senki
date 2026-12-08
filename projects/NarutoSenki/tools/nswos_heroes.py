@@ -20,7 +20,16 @@ from PIL import Image, ImageChops, ImageFilter
 TOOLS_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = TOOLS_DIR.parent
 RESOURCES = PROJECT_ROOT / "Resources"
-WORKSPACE = PROJECT_ROOT.parent.parent.parent
+
+
+def _find_workspace(start: Path) -> Path:
+    for p in (start, *start.parents):
+        if (p / "raw_assets").is_dir():
+            return p
+    return start
+
+
+WORKSPACE = _find_workspace(PROJECT_ROOT.parent.parent.parent)
 N1_UI = WORKSPACE / "raw_assets" / "nswos_1.0.2_extracted" / "Standalone_PNG" / "UI"
 N1_SLICED = WORKSPACE / "raw_assets" / "nswos_1.0.2_extracted" / "Sliced_Sprites" / "UI"
 

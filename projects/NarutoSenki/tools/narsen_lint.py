@@ -1431,7 +1431,9 @@ class Linter:
                            f"reachable unit missing NSWOS HasSlain portrait ({slain_rel})")
         if self.check_registry and self.res.resolve() == RESOURCES_DIR.resolve():
             uf_path = Path(__file__).resolve().parent / "user_hero_faces.json"
-            branding = PROJECT_ROOT.parent.parent.parent / "raw_assets" / "branding"
+            start = PROJECT_ROOT.parent.parent.parent
+            branding = next((p / "raw_assets" / "branding" for p in (start, *start.parents)
+                             if (p / "raw_assets" / "branding").is_dir()), start / "raw_assets" / "branding")
             if uf_path.exists() and branding.is_dir():
                 try:
                     from PIL import Image

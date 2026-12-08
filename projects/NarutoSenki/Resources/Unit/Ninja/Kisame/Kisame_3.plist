@@ -4,7 +4,7 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>Fukasaku_Kizhame_XVo_08</key>
+		<key>Kisame_Kizhame_XVo_08</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1764,82},{241,89}}</string>
@@ -17,7 +17,7 @@
 			<key>sourceSize</key>
 			<string>{255,88}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_X_05</key>
+		<key>Kisame_Kizhame_X_05</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1130,100},{246,79}}</string>
@@ -30,7 +30,7 @@
 			<key>sourceSize</key>
 			<string>{591,219}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_X_06</key>
+		<key>Kisame_Kizhame_X_06</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1458,82},{304,87}}</string>
@@ -43,7 +43,7 @@
 			<key>sourceSize</key>
 			<string>{591,219}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_X_07</key>
+		<key>Kisame_Kizhame_X_07</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1458,1},{356,79}}</string>
@@ -56,7 +56,7 @@
 			<key>sourceSize</key>
 			<string>{591,219}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_X_08</key>
+		<key>Kisame_Kizhame_X_08</key>
 		<dict>
 			<key>frame</key>
 			<string>{{301,82},{418,87}}</string>
@@ -69,7 +69,7 @@
 			<key>sourceSize</key>
 			<string>{591,219}</string>
 		</dict>
-		<key>Fukasaku_Kizhame_X_09</key>
+		<key>Kisame_Kizhame_X_09</key>
 		<dict>
 			<key>frame</key>
 			<string>{{301,1},{485,79}}</string>
@@ -82,7 +82,7 @@
 			<key>sourceSize</key>
 			<string>{591,219}</string>
 		</dict>
-		<key>Fukasaku_RayRyuZhin_02</key>
+		<key>Kisame_RayRyuZhin_02</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1,1},{298,189}}</string>
@@ -95,7 +95,7 @@
 			<key>sourceSize</key>
 			<string>{449,336}</string>
 		</dict>
-		<key>Fukasaku_RayRyu_12</key>
+		<key>Kisame_RayRyu_12</key>
 		<dict>
 			<key>frame</key>
 			<string>{{788,1},{340,108}}</string>
@@ -108,7 +108,7 @@
 			<key>sourceSize</key>
 			<string>{471,376}</string>
 		</dict>
-		<key>Fukasaku_ZameYundan_09</key>
+		<key>Kisame_ZameYundan_09</key>
 		<dict>
 			<key>frame</key>
 			<string>{{1130,1},{326,97}}</string>
@@ -127,11 +127,11 @@
 		<key>format</key>
 		<integer>2</integer>
 		<key>realTextureFileName</key>
-		<string>Fukasaku_3.png</string>
+		<string>Kisame_3.png</string>
 		<key>size</key>
 		<string>{2007,192}</string>
 		<key>textureFileName</key>
-		<string>Fukasaku_3.png</string>
+		<string>Kisame_3.png</string>
 	</dict>
 </dict>
 </plist>

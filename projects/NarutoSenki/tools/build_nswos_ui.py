@@ -29,7 +29,16 @@ TOOLS_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = TOOLS_DIR.parent
 RESOURCES = PROJECT_ROOT / "Resources"
 OUT_DIR = RESOURCES / "UI" / "NSWOS"
-WORKSPACE = PROJECT_ROOT.parent.parent.parent
+
+
+def _find_workspace(start: Path) -> Path:
+    for p in (start, *start.parents):
+        if (p / "raw_assets").is_dir():
+            return p
+    return start
+
+
+WORKSPACE = _find_workspace(PROJECT_ROOT.parent.parent.parent)
 N1 = WORKSPACE / "raw_assets" / "nswos_1.0.2_extracted"
 NL = WORKSPACE / "raw_assets" / "nswos_ninja_legends_extracted"
 
@@ -605,7 +614,6 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Sakon&Ukon": 0.55,
         "MetalLee": 1.0,
         "SumireKakei": 0.65,
-        "Fukasaku": 1.0,
         "Akatsuchi": 1.0,
         "HimawariTBV": 0.62,
         "Asuma": 1.0,
@@ -638,7 +646,6 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Urashiki": {"off_x": 75, "fade_right": (515, 625)},
         "MetalLee": {"target_h": 780, "fade_bottom": 80},
         "SumireKakei": {"target_h": 780, "fade_bottom": 60},
-        "Fukasaku": {"target_h": 720, "fade_bottom": 60},
         "Akatsuchi": {"target_h": 760, "fade_bottom": 60},
         "HimawariTBV": {"target_h": 780, "fade_bottom": 60},
         "Asuma": {"target_h": 820},
