@@ -2,17 +2,15 @@
 <unit>
 	<action name="Idle">
 		<data>
-			<p type="attackType">ShinjuRyuBebegig</p>
+			<p type="attackType">Tiger</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">11</p>
-			<p type="cd">224</p>
-			<p type="behaviour">Effect</p>
+			<p type="cd">320</p>
+			<p type="behaviour">Kuroari</p>
 		</data>
 		<frame>
 			<f>ShinjuRyu_Skill03_2_04</f>
-			<e type="setDelay">-8</e>
-			<e type="setMove">30</e>
 		</frame>
 	</action>
 	<action name="Walk">
@@ -68,7 +66,7 @@
 			<e type="setAttackBox">c_hit</e>
 			<f>ShinjuRyu_Skill03_2_15</f>
 			<e type="setSound">Audio/ShinjuRyu/mokuBlade.ogg</e>
-			<e type="setAttackBox">b_hit</e>
+			<e type="setAttackBox">ct_hit</e>
 			<e type="setDelay">310</e>
 			<e type="setSound">Audio/ShinjuRyu/beng.ogg</e>
 			<f>ShinjuRyu_Skill03_2_16</f>

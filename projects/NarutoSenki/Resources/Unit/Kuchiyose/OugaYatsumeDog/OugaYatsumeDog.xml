@@ -83,7 +83,6 @@
 			<p type="cd">5</p>
 		</data>
 		<frame>
-			<e type="setBullet">OugaYatsumeDogOugaPreDm1</e>
 			<f>OugaYatsumeDog_Skill01_001</f>
 			<e type="setSound">Audio/OugaYatsume/Sign.ogg</e>
 			<e type="setAttackBox">s_hit</e>

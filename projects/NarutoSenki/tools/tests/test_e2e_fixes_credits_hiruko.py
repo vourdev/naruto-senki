@@ -112,8 +112,10 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
         eida_frames = load_unit_frames("Ninja/Eida", "Eida")
         for fname in eida_acts["skill04"]:
             _, _, ox, _, bot_y, _ = frame_box(eida_frames[fname])
-            self.assertGreaterEqual(bot_y, -35.0, f"Eida/{fname} sinks below ground: bot_y={bot_y}")
-            self.assertLessEqual(abs(ox), 70.0, f"Eida/{fname} drifts right: ox={ox}")
+            # Eida's boots rest at y=0 while the green ground aura wraps -60..-84px below y=0.
+            self.assertGreaterEqual(bot_y, -90.0, f"Eida/{fname} sinks too deep: bot_y={bot_y}")
+            self.assertLessEqual(bot_y, -55.0, f"Eida/{fname} floats above ground: bot_y={bot_y}")
+            self.assertLessEqual(abs(ox), 105.0, f"Eida/{fname} horizontal drift too large: ox={ox}")
 
         daemon_xml = ET.parse(os.path.join(UNIT_DIR, "Kugutsu/EidaDaemon/EidaDaemon.xml")).getroot()
         natt_val = int(daemon_xml.find("./action[@name='nAttack']/data/p[@type='attackValue']").text)
@@ -187,6 +189,17 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
         ):
             self.assertTrue(os.path.exists(req_unit), f"Missing {req_unit}")
 
+        # Verify skill frames keep their true ground-aura vertical baselines (never clamped up to -20)
+        h_frames = load_unit_frames("Ninja/Hiruko", "Hiruko")
+        for fname, max_bot_y in (
+            ("Hiruko_Skill01_17", -70.0),
+            ("Hiruko_Skill04_08", -60.0),
+            ("Hiruko_Skill05_30", -120.0),
+            ("Hiruko_Skill10_18", -95.0),
+        ):
+            _, _, _, _, bot_y, _ = frame_box(h_frames[fname])
+            self.assertLessEqual(bot_y, max_bot_y, f"Hiruko/{fname} floats upward: bot_y={bot_y}")
+
         # Verify audio files are real OggS and lowercase ASCII
         audio_dir = os.path.join(NR_DIR, "Resources", "Audio", "Hiruko")
         self.assertTrue(os.path.isdir(audio_dir))
@@ -206,6 +219,22 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
         for mon in ("Obito_MokutonBullet", "ObitoBulletEffect", "ObitoFireSfx2"):
             mxml = ET.parse(os.path.join(UNIT_DIR, "Mon", f"{mon}.xml")).getroot()
             self.assertEqual(mxml.findtext("./action[@name='Idle']/data/p[@type='behaviour']"), "Effect", mon)
+
+        # ShinjuRyuBebegig must chase like Kuroari (Tiger AI + ct_hit trap, no b_hit knockback)
+        bxml = ET.parse(os.path.join(UNIT_DIR, "Mon", "ShinjuRyuBebegig.xml")).getroot()
+        self.assertEqual(bxml.findtext("./action[@name='Idle']/data/p[@type='attackType']"), "Tiger")
+        self.assertEqual(bxml.findtext("./action[@name='Idle']/data/p[@type='behaviour']"), "Kuroari")
+        self.assertEqual(bxml.findtext("./action[@name='Idle']/data/p[@type='cd']"), "320")
+        b_idle_ev = {e.attrib.get("type") for e in bxml.findall("./action[@name='Idle']/frame/e")}
+        self.assertNotIn("setMove", b_idle_ev)
+        b_natt_boxes = [e.text for e in bxml.findall("./action[@name='nAttack']/frame/e[@type='setAttackBox']")]
+        self.assertIn("ct_hit", b_natt_boxes)
+        self.assertNotIn("b_hit", b_natt_boxes)
+
+        # OugaYatsume skill02 must not trigger the dimension ScreenBackdrop (OugaYatsumeDogOugaPreDm1)
+        dog_xml = ET.parse(os.path.join(UNIT_DIR, "Kuchiyose", "OugaYatsumeDog", "OugaYatsumeDog.xml")).getroot()
+        s1_bullets = [e.text for e in dog_xml.findall("./action[@name='skill01']/frame/e[@type='setBullet']")]
+        self.assertNotIn("OugaYatsumeDogOugaPreDm1", s1_bullets)
 
         ob_head = os.path.join(NR_DIR, "Resources", "UI", "NSWOS", "hero", "head", "ObitoUnmask.png")
         with Image.open(ob_head) as im:
