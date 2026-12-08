@@ -222,6 +222,7 @@ namespace HeroEnum
 	mk_const(Eida);
 	mk_const(Mamushi);
 	mk_const(Namida);
+	mk_const(Hiruko);
 
 	inline bool isGuardianMaster(const std::string &name)
 	{

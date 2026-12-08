@@ -206,6 +206,7 @@ public:
 			{"Eida", "EIDA"},
 			{"Mamushi", "MAMUSHI"},
 			{"Namida", "SUZUMENO NAMIDA"},
+			{"Hiruko", "HIRUKO"},
 			// Special entities & NPCs
 			{"Dummy", "DUMMY"},
 			{"Tower", "TOWER"},

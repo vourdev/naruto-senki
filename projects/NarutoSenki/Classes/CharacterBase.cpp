@@ -4429,7 +4429,7 @@ void CharacterBase::setMonAttack(int skillNum)
 			{
 				if (KugutsuEnum::isGuardianCompanion(mo->getName()))
 				{
-					if (skillNum == 1 && !mo->_skillChangeBuffValue)
+					if (skillNum == 1 && !mo->_skillChangeBuffValue && mo->_isCanSkill1)
 					{
 						mo->attack(SKILL1);
 					}
