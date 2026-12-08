@@ -85,6 +85,37 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
                     self.assertLessEqual(bot_y, 65.0, f"{aname}/{fname} floats too high: bot_y={bot_y}")
                 self.assertLessEqual(abs(ox), 95.0, f"{aname}/{fname} horizontal drift too large: ox={ox}")
 
+    def test_eida_daemon_autonomous_ai_and_frame_fixes(self):
+        with open(os.path.join(CLASSES_DIR, "Core", "Kuchiyose", "EidaDaemon.hpp"), encoding="utf-8") as f:
+            daemon_src = f.read()
+        self.assertIn("void perform() override", daemon_src)
+        self.assertIn("notFindHero", daemon_src)
+        self.assertIn("notFindFlog", daemon_src)
+        self.assertIn("notFindTower", daemon_src)
+        self.assertIn("attack(SKILL1)", daemon_src)
+        self.assertNotIn("> 9", daemon_src)
+
+        eida_acts = action_frame_names("Ninja/Eida", "Eida", {"skill04", "skill05"})
+        for fname in eida_acts["skill05"]:
+            self.assertFalse(
+                fname.startswith("Eida_S2_") or fname.startswith("Eida_S3_") or fname.startswith("Eida_Wake_"),
+                f"Eida.skill05 still contains leftover kick/wake frame {fname}",
+            )
+        eida_frames = load_unit_frames("Ninja/Eida", "Eida")
+        for fname in eida_acts["skill04"]:
+            _, _, ox, _, bot_y, _ = frame_box(eida_frames[fname])
+            self.assertGreaterEqual(bot_y, -35.0, f"Eida/{fname} sinks below ground: bot_y={bot_y}")
+            self.assertLessEqual(abs(ox), 70.0, f"Eida/{fname} drifts right: ox={ox}")
+
+        daemon_xml = ET.parse(os.path.join(UNIT_DIR, "Kugutsu/EidaDaemon/EidaDaemon.xml")).getroot()
+        natt_val = int(daemon_xml.find("./action[@name='nAttack']/data/p[@type='attackValue']").text)
+        self.assertGreater(natt_val, 0, "EidaDaemon nAttack must deal non-zero damage")
+        daemon_frames = load_unit_frames("Kugutsu/EidaDaemon", "EidaDaemon")
+        daemon_acts = action_frame_names("Kugutsu/EidaDaemon", "EidaDaemon", {"skill01"})
+        for fname in daemon_acts["skill01"]:
+            _, _, _, _, bot_y, _ = frame_box(daemon_frames[fname])
+            self.assertGreaterEqual(bot_y, -25.0, f"EidaDaemon/{fname} sinks below ground: bot_y={bot_y}")
+
 
 if __name__ == "__main__":
     unittest.main()

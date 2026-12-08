@@ -222,41 +222,6 @@
 			<p type="combatPoint">0</p>
 		</data>
 		<frame>
-			<e type="setJump">true</e>
-			<e type="setAttackBox">f_hit</e>
-			<f>Eida_S3_01</f>
-			<e type="setSound">Audio/Eida/efxjump2.ogg</e>
-			<f>Eida_S3_02</f>
-			<f>Eida_S3_01</f>
-			<f>Eida_S3_02</f>
-			<f>Eida_S3_01</f>
-			<f>Eida_S3_03</f>
-			<f>Eida_S3_03</f>
-			<f>Eida_S3_04</f>
-			<e type="setSound">Audio/Eida/rock_hit.ogg</e>
-			<f>Eida_S3_05</f>
-			<f>Eida_S3_06</f>
-			<e type="setAttackBox">b_hit</e>
-			<f>Eida_S3_07</f>
-			<f>Eida_Wake_02</f>
-			<e type="setDelay">10</e>
-			<e type="setCharge">16</e>
-			<f>Eida_S2_01</f>
-			<f>Eida_S2_02</f>
-			<e type="setSound">Audio/Eida/efxjump2.ogg</e>
-			<f>Eida_S2_03</f>
-			<f>Eida_S2_04</f>
-			<f>Eida_S2_05</f>
-			<e type="setMove">30</e>
-			<f>Eida_S2_06</f>
-			<e type="setSound">Audio/Eida/rock_hit2.ogg</e>
-			<e type="setAttackBox">f_hit</e>
-			<f>Eida_S2_07</f>
-			<f>Eida_S2_08</f>
-			<f>Eida_S2_09</f>
-			<f>Eida_S2_10</f>
-			<f>Eida_S2_11</f>
-			<f>Eida_S2_12</f>
 			<e type="setCommand">setInvincible</e>
 			<e type="setSound">Audio/Eida/auragates.ogg</e>
 			<e type="setAttackBox">f_hit</e>
