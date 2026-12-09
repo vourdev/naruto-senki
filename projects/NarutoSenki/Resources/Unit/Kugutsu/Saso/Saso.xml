@@ -98,7 +98,7 @@
 		</data>
 		<frame>
 			<f>Saso_Skill02_01</f>
-			<e type="setSound">Audio/Kankuro/kankuro_skill5_1.ogg</e>
+			<e type="setSound">Audio/Kankuro/Kankuro_skill5_sfx_1.ogg</e>
 			<f>Saso_Skill02_02</f>
 			<e type="setAttackBox">o_hit</e>
 			<e type="setSound">Audio/Effect/goukakyu.ogg</e>

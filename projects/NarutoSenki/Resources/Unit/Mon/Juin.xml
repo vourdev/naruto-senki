@@ -56,7 +56,7 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Neji/Neji_skill5_5.ogg</e>
+			<e type="setSound">Audio/Neji/5_1.ogg</e>
 			<f>Juin_Move_01</f>
 			<e type="setAttackBox">bf_hit</e>
 			<e type="setDSound">Audio/Effect/damage_i.ogg</e>
