@@ -341,7 +341,7 @@ public:
 
 	bool				checkHasMovement();
 
-	void				idle();
+	virtual void		idle();
 	void				walk(Vec2 direction);
 	virtual void		attack(ABType type);
 	void				sAttack(ABType type);

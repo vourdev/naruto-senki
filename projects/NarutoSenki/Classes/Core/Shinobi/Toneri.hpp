@@ -19,6 +19,17 @@ public:
 		return MIN(drawn, front ? 210.0f : 72.0f);
 	}
 
+	/**
+	 * The empowered nAttack is one full combo. End the skill03 stance the moment that
+	 * animation finishes, instead of letting the buff run for its whole duration.
+	 */
+	void idle() override
+	{
+		if (_state == State::NATTACK && isStanceActive() && !_spcAttackType3.empty())
+			setActionResume();
+		CharacterBase::idle();
+	}
+
 protected:
 	bool aiEngageHero() override
 	{
