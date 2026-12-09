@@ -137,7 +137,7 @@ class Jugo : public Hero
 	void changeAction() override
 	{
 		setTempAttackValue1(getNAttackValue());
-		setNAttackValue(1960);
+		setNAttackValue(980);
 
 		_isOnlySkillLocked = true;
 
@@ -175,6 +175,7 @@ class Jugo : public Hero
 		setNAttackAction(createAnimation(nattackArray, 10, false, true));
 
 		_skillChangeBuffValue = 0;
+		removeActiveBuff("cBuff");
 
 		setWalkSpeed(224);
 		_originSpeed = 224;

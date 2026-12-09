@@ -223,7 +223,7 @@
 	</action>
 	<action name="skill03">
 		<data>
-			<p type="attackType">spBuff</p>
+			<p type="attackType">cBuff</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">25</p>
@@ -445,7 +445,7 @@
 	</action>
 	<action name="skill10">
 		<data>
-			<p type="attackType">Walk</p>
+			<p type="attackType">Idle</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">0</p>
@@ -484,9 +484,9 @@
 			<f>Jugo_Skill03_12</f>
 			<f>Jugo_Skill03_13</f>
 			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
-			<e type="setAttackBox">f_hit</e>
-			<f>Jugo_Skill03_14</f>
 			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill03_14</f>
+			<e type="setAttackBox">f_hit</e>
 			<f>Jugo_Skill03_15</f>
 			<f>Jugo_Skill03_16</f>
 			<f>Jugo_Skill03_17</f>

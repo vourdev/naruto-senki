@@ -12,6 +12,7 @@
 #include "Shintenshin2.hpp"
 #include "Shinkujin1.hpp"
 #include "Shinkujin2.hpp"
+#include "NarutoBaryonBullet.hpp"
 
 /**
  * BulletProvider — resolves a Bullet subclass by projectile unit name.
@@ -33,6 +34,9 @@ public:
 		if (name == "PakuraYado" || name == "PakuraSoba" || name == "PakuraBakso") return PakuraFire::create();
 		if (name == "Shinkujin1") return Shinkujin1::create();
 		if (name == "Shinkujin2") return Shinkujin2::create();
+		if (name == "NarutoBaryonLight" || name == "NarutoBaryonHirashin" ||
+			name == "NarutoBaryonAura" || name == "NarutoBaryonHit" ||
+			name == "NarutoBaryonBigSmoke") return NarutoBaryonBullet::create();
 		return Bullet::create();
 	}
 };

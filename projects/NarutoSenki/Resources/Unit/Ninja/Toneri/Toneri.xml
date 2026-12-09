@@ -39,16 +39,6 @@
 			<f>Toneri_Idle_02</f>
 			<e type="setBullet">ToneriAura3</e>
 			<f>Toneri_Idle_01</f>
-			<f>Toneri_Run_01</f>
-			<e type="setBullet">ToneriAura1</e>
-			<f>Toneri_Run_02</f>
-			<f>Toneri_Run_03</f>
-			<e type="setBullet">ToneriAura2</e>
-			<f>Toneri_Run_04</f>
-			<f>Toneri_Run_05</f>
-			<e type="setBullet">ToneriAura3</e>
-			<f>Toneri_Run_06</f>
-			<e type="setBullet">ToneriAura4</e>
 		</frame>
 	</action>
 	<action name="Walk">
@@ -77,66 +67,6 @@
 			<e type="setBullet">ToneriAura2</e>
 			<f>Toneri_Walk_06</f>
 			<e type="setBullet">ToneriAura1</e>
-			<f>Toneri_Walk_01</f>
-			<e type="setBullet">ToneriWalkAura</e>
-			<f>Toneri_Walk_02</f>
-			<e type="setBullet">ToneriAura3</e>
-			<f>Toneri_Walk_03</f>
-			<e type="setBullet">ToneriAura4</e>
-			<f>Toneri_Walk_04</f>
-			<e type="setBullet">ToneriAura3</e>
-			<f>Toneri_Walk_05</f>
-			<e type="setBullet">ToneriAura2</e>
-			<f>Toneri_Walk_06</f>
-			<e type="setBullet">ToneriAura1</e>
-			<f>Toneri_Walk_01</f>
-			<e type="setBullet">ToneriAura4</e>
-			<f>Toneri_Walk_02</f>
-			<e type="setBullet">ToneriAura3</e>
-			<f>Toneri_Walk_03</f>
-			<e type="setBullet">ToneriAura1</e>
-			<f>Toneri_Walk_04</f>
-			<e type="setBullet">ToneriAura3</e>
-			<f>Toneri_Walk_05</f>
-			<e type="setBullet">ToneriAura2</e>
-			<f>Toneri_Walk_06</f>
-			<e type="setBullet">ToneriAura1</e>
-			<f>Toneri_Run_01</f>
-			<e type="setBullet">ToneriAura1</e>
-			<f>Toneri_Run_02</f>
-			<e type="setShadow">10</e>
-			<f>Toneri_Run_03</f>
-			<e type="setBullet">ToneriAura2</e>
-			<f>Toneri_Run_04</f>
-			<e type="setShadow">10</e>
-			<f>Toneri_Run_05</f>
-			<e type="setBullet">ToneriAura3</e>
-			<f>Toneri_Run_06</f>
-			<e type="setBullet">ToneriAura4</e>
-			<f>Toneri_Run_01</f>
-			<e type="setBullet">ToneriAura1</e>
-			<f>Toneri_Run_02</f>
-			<e type="setShadow">10</e>
-			<f>Toneri_Run_03</f>
-			<e type="setBullet">ToneriAura2</e>
-			<f>Toneri_Run_04</f>
-			<e type="setShadow">10</e>
-			<f>Toneri_Run_05</f>
-			<e type="setBullet">ToneriAura3</e>
-			<f>Toneri_Run_06</f>
-			<e type="setBullet">ToneriAura4</e>
-			<f>Toneri_Run_01</f>
-			<e type="setBullet">ToneriAura1</e>
-			<f>Toneri_Run_02</f>
-			<e type="setShadow">10</e>
-			<f>Toneri_Run_03</f>
-			<e type="setBullet">ToneriAura2</e>
-			<f>Toneri_Run_04</f>
-			<e type="setShadow">10</e>
-			<f>Toneri_Run_05</f>
-			<e type="setBullet">ToneriAura3</e>
-			<f>Toneri_Run_06</f>
-			<e type="setBullet">ToneriAura4</e>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -368,10 +298,10 @@
 	</action>
 	<action name="skill03">
 		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">125</p>
-			<p type="attackRangeX">40</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">20</p>
 			<p type="cd">25</p>
 			<p type="combatPoint">2460</p>
 		</data>
@@ -379,74 +309,12 @@
 			<e type="setSound">Audio/Toneri/fly.ogg</e>
 			<f>Toneri_Skill11_01</f>
 			<e type="setSound">Audio/Toneri/3v.ogg</e>
-			<e type="setSound">Audio/Toneri/tceuh.ogg</e>
 			<f>Toneri_Skill11_02</f>
-			<e type="setCommand">findTarget</e>
-			<e type="setCommand">setTransport</e>
-			<e type="setBullet">ToneriWos3</e>
-			<f>Toneri_Skill11_03</f>
-			<f>Toneri_Skill11_04</f>
-			<e type="setSound">Audio/Toneri/3_1.ogg</e>
-			<e type="setAttackBox">o_hit</e>
-			<f>Toneri_Skill11_05</f>
-			<e type="setAttackBox">o2_hit</e>
-			<f>Toneri_Skill11_06</f>
-			<f>Toneri_Skill11_07</f>
-			<f>Toneri_Skill11_08</f>
-			<f>Toneri_Skill11_09</f>
-			<f>Toneri_Skill11_10</f>
-			<f>Toneri_Skill11_11</f>
-			<e type="setCommand">setInvincible</e>
-			<f>Toneri_Skill11_12</f>
-			<e type="setSound">Audio/Toneri/1_1.ogg</e>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Toneri_Skill11_13</f>
-			<e type="setSound">Audio/Toneri/3.ogg</e>
-			<e type="setAttackBox">a_hit</e>
-			<f>Toneri_Skill11_14</f>
-			<e type="setAttackBox">s_hit</e>
-			<f>Toneri_Skill11_15</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Toneri_Skill11_16</f>
-			<e type="setAttackBox">s_hit</e>
-			<f>Toneri_Skill11_17</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Toneri_Skill11_18</f>
-			<e type="setAttackBox">s_hit</e>
-			<f>Toneri_Skill11_19</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Toneri_Skill11_20</f>
-			<e type="setAttackBox">s_hit</e>
-			<f>Toneri_Skill11_21</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Toneri_Skill11_13</f>
-			<e type="setSound">Audio/Toneri/3.ogg</e>
-			<e type="setAttackBox">s_hit</e>
-			<f>Toneri_Skill11_28</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Toneri_Skill11_15</f>
-			<e type="setAttackBox">s_hit</e>
-			<f>Toneri_Skill11_16</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Toneri_Skill11_17</f>
-			<e type="setAttackBox">s_hit</e>
-			<f>Toneri_Skill11_18</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Toneri_Skill11_19</f>
-			<e type="setAttackBox">s_hit</e>
-			<f>Toneri_Skill11_20</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Toneri_Skill11_21</f>
-			<e type="setAttackBox">s_hit</e>
-			<f>Toneri_Skill11_22</f>
-			<e type="setAttackBox">s_hit</e>
-			<f>Toneri_Skill11_23</f>
-			<f>Toneri_Skill11_24</f>
-			<e type="setCommand">reInvincible</e>
-			<f>Toneri_Skill11_25</f>
-			<f>Toneri_Skill11_26</f>
-			<f>Toneri_Skill11_27</f>
-			<e type="setDelay">10</e>
+			<f>Toneri_Run_01</f>
+			<e type="setBullet">ToneriAura1</e>
+			<f>Toneri_Run_02</f>
+			<f>Toneri_Run_03</f>
+			<e type="setBuff">17</e>
 		</frame>
 	</action>
 	<action name="skill04">
@@ -640,6 +508,117 @@
 			<f>Toneri_Skill05_02</f>
 			<f>Toneri_Skill05_01</f>
 			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Toneri_Run_01</f>
+			<e type="setBullet">ToneriAura1</e>
+			<f>Toneri_Run_02</f>
+			<f>Toneri_Run_03</f>
+			<e type="setBullet">ToneriAura2</e>
+			<f>Toneri_Run_04</f>
+			<f>Toneri_Run_05</f>
+			<e type="setBullet">ToneriAura3</e>
+			<f>Toneri_Run_06</f>
+			<e type="setBullet">ToneriAura4</e>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">Walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Toneri_Run_01</f>
+			<e type="setBullet">ToneriWalkAura</e>
+			<f>Toneri_Run_02</f>
+			<e type="setShadow">10</e>
+			<f>Toneri_Run_03</f>
+			<e type="setBullet">ToneriAura2</e>
+			<f>Toneri_Run_04</f>
+			<e type="setShadow">10</e>
+			<f>Toneri_Run_05</f>
+			<e type="setBullet">ToneriAura3</e>
+			<f>Toneri_Run_06</f>
+			<e type="setBullet">ToneriAura4</e>
+		</frame>
+	</action>
+	<action name="skill12">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">75</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Toneri/tceuh.ogg</e>
+			<f>Toneri_Skill11_01</f>
+			<f>Toneri_Skill11_02</f>
+			<e type="setMove">12</e>
+			<e type="setBullet">ToneriWos3</e>
+			<f>Toneri_Skill11_03</f>
+			<f>Toneri_Skill11_04</f>
+			<e type="setSound">Audio/Toneri/3_1.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Toneri_Skill11_05</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Toneri_Skill11_06</f>
+			<f>Toneri_Skill11_07</f>
+			<f>Toneri_Skill11_08</f>
+			<f>Toneri_Skill11_09</f>
+			<f>Toneri_Skill11_10</f>
+			<f>Toneri_Skill11_11</f>
+			<e type="setSound">Audio/Toneri/1_1.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Toneri_Skill11_13</f>
+			<e type="setSound">Audio/Toneri/3.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Toneri_Skill11_14</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Toneri_Skill11_15</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Toneri_Skill11_16</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Toneri_Skill11_17</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Toneri_Skill11_18</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Toneri_Skill11_19</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Toneri_Skill11_20</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Toneri_Skill11_21</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Toneri_Skill11_22</f>
+			<f>Toneri_Skill11_23</f>
+			<f>Toneri_Skill11_24</f>
+			<f>Toneri_Skill11_25</f>
+			<f>Toneri_Skill11_26</f>
+			<f>Toneri_Skill11_27</f>
 		</frame>
 	</action>
 </unit>

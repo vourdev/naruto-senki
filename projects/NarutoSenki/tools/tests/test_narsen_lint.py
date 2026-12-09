@@ -437,7 +437,7 @@ class BrandingTest(unittest.TestCase):
         self.assertIn('com.kenshin.narutosenki', (L.PROJECT_ROOT / "tools" / "narsen.py").read_text())
         self.assertIn('com.kenshin.narutosenki', (L.PROJECT_ROOT / "tools" / "quick_training.sh").read_text())
         for rel in ("res/values/strings.xml", "res/values-en/strings.xml"):
-            self.assertIn('<string name="app_name">NSWOS</string>', (android / rel).read_text())
+            self.assertIn('<string name="app_name">NSWOS REBORN</string>', (android / rel).read_text())
 
     def test_no_blacksoul_wording_left_in_runtime_sources(self):
         hits = []

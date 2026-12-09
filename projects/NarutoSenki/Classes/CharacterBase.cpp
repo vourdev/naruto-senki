@@ -3052,7 +3052,11 @@ void CharacterBase::setBuff(int buffValue)
 	{
 		float displayDuration = buffStayTime;
 		bool isTimed = buffStayTime > 0.0f;
-		if (_attackType == "hBuff" || _attackType == "GroupHeal" || _attackType == "GroupBuff")
+		if (getName() == HeroEnum::Jugo && _attackType == "cBuff")
+		{
+			isTimed = false;
+		}
+		else if (_attackType == "hBuff" || _attackType == "GroupHeal" || _attackType == "GroupBuff")
 		{
 			displayDuration = (buffStayTime > 0.0f) ? buffStayTime : ((getName() == HeroEnum::Tsunade) ? 15.0f : 10.0f);
 			isTimed = true;

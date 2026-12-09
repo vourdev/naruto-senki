@@ -80,12 +80,9 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
                 tw, th, ox, oy, bot_y, _ = frame_box(frames[fname])
                 self.assertGreater(tw, 16, f"{aname}/{fname} corrupt width {tw}")
                 self.assertGreater(th, 16, f"{aname}/{fname} corrupt height {th}")
-                # Keep ground baseline aligned without -90..-205px sink or +200px sky jump
-                if fname.startswith("NarutoBaryon_Baryon_Skill05_01") or fname.startswith("NarutoBaryon_Baryon_Skill05_02"):
-                    self.assertLessEqual(bot_y, 175.0, f"{aname}/{fname} too high: bot_y={bot_y}")
-                else:
-                    self.assertGreaterEqual(bot_y, -70.0, f"{aname}/{fname} sinks underground: bot_y={bot_y}")
-                    self.assertLessEqual(bot_y, 65.0, f"{aname}/{fname} floats too high: bot_y={bot_y}")
+                # Keep Naruto's feet at y=0 while ground craters/sparks wrap down to ~-115px; never float above +12px.
+                self.assertGreaterEqual(bot_y, -115.0, f"{aname}/{fname} sinks underground: bot_y={bot_y}")
+                self.assertLessEqual(bot_y, 12.0, f"{aname}/{fname} floats too high: bot_y={bot_y}")
                 self.assertLessEqual(abs(ox), 95.0, f"{aname}/{fname} horizontal drift too large: ox={ox}")
 
     def test_eida_daemon_autonomous_ai_and_frame_fixes(self):

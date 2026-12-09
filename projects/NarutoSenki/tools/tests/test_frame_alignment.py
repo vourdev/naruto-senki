@@ -85,7 +85,7 @@ class FrameAlignmentTests(unittest.TestCase):
         self._assert_hero_skills_grounded("NarutoHokage", max_bot_y=25.0, min_bot_y=-65.0)
 
     def test_naruto_baryon_skill_vertical_alignment(self):
-        self._assert_hero_skills_grounded("NarutoBaryon", max_bot_y=45.0, min_bot_y=-65.0)
+        self._assert_hero_skills_grounded("NarutoBaryon", max_bot_y=12.0, min_bot_y=-115.0)
 
     def test_temari_skill_vertical_alignment(self):
         self._assert_hero_skills_grounded("Temari", max_bot_y=25.0, min_bot_y=-95.0)
@@ -96,7 +96,7 @@ class FrameAlignmentTests(unittest.TestCase):
         offenders = [
             f"{fn}: {frames[fn]['opaque_bot_y']}"
             for fn in acts["skill03"]
-            if fn in frames and not (-15.0 <= frames[fn]["opaque_bot_y"] <= 30.0)
+            if fn in frames and not (-55.0 <= frames[fn]["opaque_bot_y"] <= 5.0)
         ]
         self.assertEqual(offenders, [])
 
