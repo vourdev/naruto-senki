@@ -369,7 +369,7 @@
 	<action name="skill03">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">136</p>
+			<p type="attackValue">125</p>
 			<p type="attackRangeX">40</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">25</p>
@@ -379,19 +379,11 @@
 			<e type="setSound">Audio/Toneri/fly.ogg</e>
 			<f>Toneri_Skill11_01</f>
 			<e type="setSound">Audio/Toneri/3v.ogg</e>
-			<f>Toneri_Run_06</f>
-			<e type="setBullet">ToneriWos3</e>
-		
-			
-			
---SkillByBuffJugoHit
-
-			
-			<f>Toneri_Skill11_01</f>
 			<e type="setSound">Audio/Toneri/tceuh.ogg</e>
 			<f>Toneri_Skill11_02</f>
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setTransport</e>
+			<e type="setBullet">ToneriWos3</e>
 			<f>Toneri_Skill11_03</f>
 			<f>Toneri_Skill11_04</f>
 			<e type="setSound">Audio/Toneri/3_1.ogg</e>

@@ -90,6 +90,27 @@ class FrameAlignmentTests(unittest.TestCase):
     def test_temari_skill_vertical_alignment(self):
         self._assert_hero_skills_grounded("Temari", max_bot_y=25.0, min_bot_y=-95.0)
 
+    def test_sasuke_rinnegan_skill03_alignment(self):
+        frames = load_hero_frames("SasukeRinnegan")
+        acts = action_frames("SasukeRinnegan", {"skill03"})
+        offenders = [
+            f"{fn}: {frames[fn]['opaque_bot_y']}"
+            for fn in acts["skill03"]
+            if fn in frames and not (-15.0 <= frames[fn]["opaque_bot_y"] <= 30.0)
+        ]
+        self.assertEqual(offenders, [])
+
+    def test_konan_skills_alignment(self):
+        frames = load_hero_frames("Konan")
+        acts = action_frames("Konan", {"skill01", "skill03"})
+        offenders = [
+            f"{an}/{fn}: {frames[fn]['opaque_bot_y']}"
+            for an, flist in acts.items()
+            for fn in flist
+            if fn in frames and not (-25.0 <= frames[fn]["opaque_bot_y"] <= 10.0)
+        ]
+        self.assertEqual(offenders, [])
+
 
 if __name__ == "__main__":
     unittest.main()

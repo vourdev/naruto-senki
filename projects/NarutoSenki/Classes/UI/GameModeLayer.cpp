@@ -73,6 +73,24 @@ bool GameModeLayer::init()
 		btn->setPosition(Vec2(page * w + w / 2 + (slot - 1.5f) * pitch * k, cy));
 		btn->setOpacity(0);
 		btn->runAction(newSequence(DelayTime::create(0.06f * slot), FadeIn::create(0.3f)));
+		if (card.mode == GameMode::HardCore_4Vs4)
+		{
+			const auto sz = btn->getContentSize();
+			auto badge = LayerColor::create(ccc4(18, 10, 12, 215), 210.0f, 34.0f);
+			badge->ignoreAnchorPointForPosition(false);
+			badge->setAnchorPoint(Vec2(0.5f, 0.5f));
+			badge->setPosition(Vec2(sz.width * 0.5f, 114.0f));
+			badge->setOpacity(0);
+			badge->runAction(newSequence(DelayTime::create(0.06f * slot), FadeTo::create(0.3f, 215)));
+			auto lbl = CCLabelBMFont::create("Disabled Gear", nswos::kFont);
+			lbl->setScale(nswos::textScale(nswos::kFont, 26.0f));
+			lbl->setColor(nswos::kColorWarmGold);
+			lbl->setPosition(Vec2(105.0f, 17.0f));
+			lbl->setOpacity(0);
+			lbl->runAction(newSequence(DelayTime::create(0.06f * slot), FadeIn::create(0.3f)));
+			badge->addChild(lbl, 1);
+			btn->addChild(badge, 5);
+		}
 		menuButtons[card.mode] = btn;
 		_pages->addChild(btn, 4);
 		index++;

@@ -203,7 +203,7 @@ static inline void registerCustomHeroUISprites()
 	for (int i = 1; i <= 5; ++i)
 		addSingleSprite(format("UI/SageJiraiya_skill{}.png", i), format("SageJiraiya_skill{}.png", i));
 	// forms / units / stock replacements with HD UI/{h}_skill{i}.png overriding UI/HUD.plist frames
-	for (auto h : {"Naruto", "SageNaruto", "RikudoNaruto", "RockLee", "Lee",
+	for (auto h : {"Naruto", "SageNaruto", "RikudoNaruto", "RockLee", "Lee", "Jugo",
 				   "Konan", "Temari", "Deidara", "Itachi", "MinatoHokage", "Guy", "Hiruzen", "Tobirama", "Jiraiya",
 				   "Choji", "Fuu", "Hinata", "Kankuro", "Karin", "Kiba", "Nagato",
 				   "Neji", "Shikamaru", "Shino", "Tobi", "SageJiraiya", "ImmortalSasuke", "SasukeImmortal",

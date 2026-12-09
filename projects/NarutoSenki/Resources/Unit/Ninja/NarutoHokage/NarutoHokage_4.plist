@@ -126,11 +126,11 @@
 			<key>frame</key>
 			<string>{{1,1793},{610,213}}</string>
 			<key>offset</key>
-			<string>{-50.5,-236.5}</string>
+			<string>{-50.5,-158.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,336},{610,213}}</string>
+			<string>{{-1,258},{610,213}}</string>
 			<key>sourceSize</key>
 			<string>{709,412}</string>
 		</dict>

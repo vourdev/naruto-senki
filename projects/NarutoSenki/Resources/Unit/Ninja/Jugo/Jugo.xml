@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <unit>
-
 	<action name="Idle">
 		<data>
 			<p type="attackType">Jugo</p>
-			<p type="attackValue">5000</p>
+			<p type="attackValue">5500</p>
 			<p type="attackRangeX">70</p>
 			<p type="attackRangeY">80</p>
 			<p type="cd">224</p>
@@ -16,7 +15,6 @@
 			<f>Jugo_Idle_04</f>
 		</frame>
 	</action>
-
 	<action name="Walk">
 		<frame>
 			<f>Jugo_Walk_01</f>
@@ -25,10 +23,8 @@
 			<f>Jugo_Walk_04</f>
 			<f>Jugo_Walk_05</f>
 			<f>Jugo_Walk_06</f>
-
 		</frame>
 	</action>
-
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
@@ -37,27 +33,21 @@
 			<e type="setSound">Audio/Jugo/Jugo_hurt.ogg</e>
 		</frame>
 	</action>
-
 	<action name="AirHurt">
 		<frame>
 			<f>Jugo_AirHurt_01</f>
 		</frame>
 	</action>
-
 	<action name="KnockDown">
 		<frame>
 			<f>Jugo_KnockDown_01</f>
 			<f>Jugo_KnockDown_02</f>
-			<e type="setDelay">10</e>
-			<f>Jugo_KnockDown_03</f>
 			<e type="setDelay">60</e>
+			<f>Jugo_KnockDown_03</f>
 			<f>Jugo_KnockDown_04</f>
 			<f>Jugo_KnockDown_05</f>
-			<f>Jugo_KnockDown_06</f>
-
 		</frame>
 	</action>
-
 	<action name="Float">
 		<frame>
 			<f>Jugo_Float_01</f>
@@ -67,23 +57,19 @@
 			<f>Jugo_Float_03</f>
 		</frame>
 	</action>
-
 	<action name="Dead">
 		<frame>
 			<f>Jugo_KnockDown_01</f>
 			<f>Jugo_KnockDown_02</f>
-			<f>Jugo_KnockDown_03</f>
 			<e type="setSound">Audio/Jugo/Jugo_dead.ogg</e>
-
 		</frame>
 	</action>
-
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
 			<p type="attackValue">80</p>
-			<p type="attackRangeX">16</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
@@ -97,192 +83,376 @@
 			<f>Jugo_NAttack_06</f>
 			<f>Jugo_NAttack_07</f>
 			<f>Jugo_NAttack_08</f>
-			<e type="setMove">8</e>
-			<f>Jugo_NAttack_09</f>
-			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
 			<e type="setAttackBox">n_hit</e>
+			<f>Jugo_NAttack_09</f>
 			<f>Jugo_NAttack_10</f>
 			<f>Jugo_NAttack_11</f>
 			<f>Jugo_NAttack_12</f>
+			<e type="setMove">8</e>
 			<f>Jugo_NAttack_13</f>
-			<e type="setSound">Audio/Jugo/Jugo_combo.ogg</e>
-			<e type="setMove">16</e>
-			<e type="setDelay">10</e>
-			<f>Jugo_NAttack_14</f>
 			<e type="setSound">Audio/Effect/combo3.ogg</e>
+			<e type="setSound">Audio/Jugo/Jugo_combo.ogg</e>
 			<e type="setAttackBox">l_hit</e>
+			<f>Jugo_NAttack_14</f>
 			<f>Jugo_NAttack_15</f>
 		</frame>
 	</action>
-
 	<action name="skill01">
 		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">1060</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">76</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
 			<p type="cd">10</p>
-			<p type="combatPoint">1060</p>
 		</data>
 		<frame>
-			<f>Jugo_Skill01_01</f>
 			<e type="setSound">Audio/Jugo/Jugo_skill1.ogg</e>
+			<f>Jugo_Skill01_01</f>
+			<e type="setChargeB">280</e>
+			<f>Jugo_Skill01_01</f>
 			<f>Jugo_Skill01_02</f>
+			<e type="setSound">Audio/Jugo/pukul1.ogg</e>
+			<e type="setAttackBox">o_hit</e>
 			<f>Jugo_Skill01_03</f>
-			<e type="setChargeB">192</e>
-			<e type="setDelay">10</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Jugo_Skill01_04</f>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setDSound">Audio/Effect/damage_l.ogg</e>
+			<f>Jugo_Skill01_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill01_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill01_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill01_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill01_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill01_10</f>
+			<f>Jugo_Skill01_11</f>
+			<f>Jugo_Skill01_12</f>
+			<e type="setSound">Audio/Jugo/Jugo_skill4_2.ogg</e>
+			<f>Jugo_Skill01_13</f>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Jugo_Skill01_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill01_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill01_16</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill01_17</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill01_18</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill01_19</f>
 		</frame>
 	</action>
-
 	<action name="skill02">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">660</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">63</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
 			<p type="cd">15</p>
-			<p type="combatPoint">1320</p>
 		</data>
 		<frame>
 			<e type="setSound">Audio/Jugo/Jugo_skill2.ogg</e>
 			<f>Jugo_Skill02_01</f>
-			<e type="setCharge">280</e>
 			<f>Jugo_Skill02_02</f>
 			<f>Jugo_Skill02_03</f>
+			<e type="setSound">Audio/Jugo/pukul1.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setDSound">Audio/Effect/damage_o.ogg</e>
 			<f>Jugo_Skill02_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill02_05</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>Jugo_Skill02_06</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>Jugo_Skill02_07</f>
-			<e type="setMon">Crash</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Jugo_Skill02_08</f>
-			<e type="setAttackBox">b_hit</e>
-			<e type="setDSound">Audio/Effect/damage_h.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill02_09</f>
 			<f>Jugo_Skill02_10</f>
+			<f>Jugo_Skill02_11</f>
+			<f>Jugo_Skill02_12</f>
+			<f>Jugo_Skill02_13</f>
+			<e type="setSound">Audio/Jugo/Pukul2.ogg</e>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Jugo_Skill02_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill02_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill02_16</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill02_17</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill02_18</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill02_19</f>
+			<f>Jugo_Kimimaro_Skill02_11</f>
+			<f>Jugo_Kimimaro_Skill02_12</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Jugo_Kimimaro_Skill02_13</f>
+			<e type="setDelay">5</e>
+			<f>Jugo_Kimimaro_Skill02_14</f>
+			<f>Jugo_Kimimaro_Skill02_15</f>
+			<e type="setSound">Audio/Jugo/Jugo_kimi_s2_1.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill02_16</f>
+			<e type="setSound">Audio/Jugo/Jugo_kimi_break.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Jugo_Kimimaro_Skill02_17</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill02_18</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill02_19</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill02_20</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill02_21</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill02_22</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill02_23</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill02_24</f>
 		</frame>
 	</action>
-
 	<action name="skill03">
 		<data>
-			<p type="attackType">cBuff</p>
+			<p type="attackType">spBuff</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">25</p>
 			<p type="cd">25</p>
-			<p type="combatPoint">2460</p>
 		</data>
 		<frame>
 			<e type="setSound">Audio/Jugo/Jugo_skill3.ogg</e>
+			<f>Jugo_Skill03_01</f>
 			<f>Jugo_Skill03_02</f>
+			<f>Jugo_Skill03_03</f>
 			<f>Jugo_Skill03_04</f>
-			<e type="setDelay">10</e>
 			<f>Jugo_Skill03_05</f>
+			<f>Jugo_Skill03_06</f>
+			<f>Jugo_Skill03_07</f>
 			<e type="setBuff">17</e>
 		</frame>
 	</action>
-
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">1560</p>
+			<p type="attackValue">120</p>
 			<p type="attackRangeX">16</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackRangeY">32</p>
 			<p type="cd">1</p>
-			<p type="combatPoint">3120</p>
 		</data>
 		<frame>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<e type="setSound">Audio/Jugo/Jugo_skill4_1.ogg</e>
 			<f>Jugo_Skill04_01</f>
+			<e type="setDelay">15</e>
 			<f>Jugo_Skill04_02</f>
 			<f>Jugo_Skill04_03</f>
-			<e type="setMove">32</e>
+			<e type="setSound">Audio/Jugo/Pukul3.ogg</e>
+			<e type="setAttackBox">o_hit</e>
 			<f>Jugo_Skill04_04</f>
-			<e type="setAttackBox">f_hit</e>
-			<e type="setDSound">Audio/Effect/damage_o2.ogg</e>
-			<e type="setDelay">10</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Jugo_Skill04_05</f>
-			<e type="setDelay">10</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Jugo_Skill04_06</f>
-			<e type="setJump">true</e>
-			<e type="setDelay">40</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill04_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill04_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill04_09</f>
+			<f>Jugo_Skill04_01</f>
+			<e type="setDelay">15</e>
+			<f>Jugo_Skill04_10</f>
+			<f>Jugo_Skill04_11</f>
+			<e type="setSound">Audio/Effect/blade_damage.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill04_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill04_13</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>Jugo_Skill04_14</f>
+			<e type="setSound">Audio/Jugo/Jugo_skill4_1.ogg</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Jugo_Skill04_15</f>
-			<e type="setDelay">10</e>
-			<f>Jugo_Skill04_16</f>
-			<e type="setSound">Audio/Jugo/Jugo_skill4_2.ogg</e>
-			<e type="setMon">Crash2</e>
-			<e type="setAttackBox">b_hit</e>
-			<e type="setDSound">Audio/Effect/damage_k.ogg</e>
-			<f>Jugo_Skill04_17</f>
+			<e type="setDelay">15</e>
+			<f>Jugo_Kimimaro_Skill03_04</f>
+			<f>Jugo_Kimimaro_Skill03_05</f>
+			<e type="setSound">Audio/Jugo/Jugo_kimi_s3.ogg</e>
+			<f>Jugo_Kimimaro_Skill03_06</f>
+			<e type="setSound">Audio/Jugo/Jugo_kimi_breg.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<f>Jugo_Kimimaro_Skill03_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill03_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill03_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill03_10</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill03_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill03_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill03_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill03_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Kimimaro_Skill03_15</f>
 			<e type="setDelay">10</e>
 			<f>Jugo_Skill04_18</f>
+			<e type="setSound">Audio/Jugo/BantingTanah.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Jugo_Skill04_19</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill04_20</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill04_21</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill04_22</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill04_23</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill04_24</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill04_25</f>
 		</frame>
 	</action>
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">2660</p>
-			<p type="attackRangeX">0</p>
+			<p type="attackValue">180</p>
+			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
-			<p type="combatPoint">7980</p>
 		</data>
 		<frame>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>Jugo_Skill05_01</f>
-			<e type="setDelay">10</e>
 			<e type="setCommand">setInvincible</e>
+			<f>Jugo_Skill05_01</f>
 			<f>Jugo_Skill05_02</f>
-			<e type="setOugis">10</e>
 			<f>Jugo_Skill05_03</f>
 			<f>Jugo_Skill05_04</f>
 			<f>Jugo_Skill05_05</f>
-			<e type="setSound">Audio/Jugo/Jugo_skill5.ogg</e>
 			<f>Jugo_Skill05_06</f>
 			<f>Jugo_Skill05_07</f>
-			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
-			<e type="setAttackBox">a_hit</e>
 			<f>Jugo_Skill05_08</f>
 			<f>Jugo_Skill05_09</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setOugis">10</e>
 			<f>Jugo_Skill05_10</f>
 			<f>Jugo_Skill05_11</f>
-			<e type="setAttackBox">a_hit</e>
 			<f>Jugo_Skill05_12</f>
 			<f>Jugo_Skill05_13</f>
+			<e type="setSound">Audio/Jugo/Jugo_skill5.ogg</e>
 			<f>Jugo_Skill05_14</f>
-			<f>Jugo_Skill05_15</f>
 			<f>Jugo_Skill05_16</f>
+			<e type="setSound">Audio/Jugo/Beem.ogg</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Jugo_Skill05_17</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_18</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_19</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_20</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_21</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_22</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Jugo_Skill05_23</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Jugo_Skill05_24</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_25</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_26</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_27</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_28</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_29</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_30</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_31</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_32</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_33</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_34</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_35</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_36</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_37</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_38</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_39</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_40</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_41</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_42</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_43</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Jugo_Skill05_44</f>
+			<f>Jugo_Skill05_45</f>
+			<f>Jugo_Skill05_46</f>
+			<f>Jugo_Skill05_47</f>
+			<f>Jugo_Skill05_48</f>
+			<f>Jugo_Skill05_49</f>
+			<f>Jugo_Skill05_50</f>
+			<f>Jugo_Skill05_51</f>
+			<f>Jugo_Kimimaro_Transform_20</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Jugo_Kimimaro_Transform_21</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Jugo_Kimimaro_Transform_22</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Jugo_Kimimaro_Transform_23</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Jugo_Kimimaro_Transform_24</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Jugo_Kimimaro_Transform_25</f>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 	<action name="skill06">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill07">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill08">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill09">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill10">
 		<data>
-			<p type="attackType">Idle</p>
+			<p type="attackType">Walk</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">0</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>Jugo_Skill10_01</f>
+			<f>Jugo_Skill06_01</f>
 		</frame>
 	</action>
 	<action name="skill11">
@@ -294,9 +464,10 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>Jugo_Run_01</f>
-			<f>Jugo_Run_02</f>
-			<f>Jugo_Run_03</f>
+			<f>Jugo_Skill03_08</f>
+			<f>Jugo_Skill03_09</f>
+			<f>Jugo_Skill03_10</f>
+			<f>Jugo_Skill03_09</f>
 		</frame>
 	</action>
 	<action name="skill12">
@@ -308,19 +479,22 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>Jugo_Skill11_02</f>
-			<e type="setDelay">10</e>
-			<f>Jugo_Skill11_03</f>
 			<e type="setSound">Audio/Jugo/Jugo_skill10.ogg</e>
-			<f>Jugo_Skill11_04</f>
+			<f>Jugo_Skill03_11</f>
+			<f>Jugo_Skill03_12</f>
+			<f>Jugo_Skill03_13</f>
+			<e type="setSound">Audio/Effect/break_sound3.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Jugo_Skill03_14</f>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setDSound">Audio/Effect/damage_h.ogg</e>
+			<f>Jugo_Skill03_15</f>
+			<f>Jugo_Skill03_16</f>
+			<f>Jugo_Skill03_17</f>
+			<f>Jugo_Skill03_18</f>
+			<f>Jugo_Skill03_19</f>
+			<f>Jugo_Skill03_20</f>
+			<f>Jugo_Skill03_21</f>
 			<e type="setActionResume">20</e>
-			<e type="setDelay">10</e>
-			<f>Jugo_Skill11_05</f>
-			<e type="setDelay">10</e>
-			<f>Jugo_Skill11_06</f>
 		</frame>
 	</action>
-
 </unit>

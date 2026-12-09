@@ -53,10 +53,14 @@ class TestSkinRegistry(unittest.TestCase):
         config_lua = (LUA_DIR / "config.lua").read_text(encoding="utf-8")
         self.assertIn("require 'class.HeroSkins'", config_lua)
 
-        for rel in ("ui/SelectLayer.lua", "ui/SkillLayer.lua", "online/OnlineSelectLayer.lua"):
+        for rel in ("ui/SelectLayer.lua", "online/OnlineSelectLayer.lua"):
             txt = (LUA_DIR / rel).read_text(encoding="utf-8")
             self.assertIn("HeroSkins", txt, f"{rel} missing HeroSkins wiring")
             self.assertIn("'SKIN'", txt, f"{rel} missing SKIN control")
+
+        skill_txt = (LUA_DIR / "ui" / "SkillLayer.lua").read_text(encoding="utf-8")
+        self.assertNotIn("'SKIN'", skill_txt)
+        self.assertNotIn("'LeeBruceLee'", skill_txt)
 
         display_cfg = (LUA_DIR / "class" / "HeroDisplayConfig.lua").read_text(encoding="utf-8")
         self.assertIn("LeeBruceLee", display_cfg)

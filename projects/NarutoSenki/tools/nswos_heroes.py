@@ -306,6 +306,12 @@ def _clip_head_protrusions(hero: str, img: Image.Image) -> Image.Image:
     return Image.fromarray(arr, "RGBA")
 
 
+HEAD_TUNE = {
+    "LeeBruceLee": (1.14, 0, -24),
+    "RockLeeBruceLee": (1.14, 0, -24),
+}
+
+
 def head_canvas(hero: str) -> Image.Image | None:
     if hero in FORM_BASE and nswos_art(hero, "HeroHead") is None and user_hero_face(hero) is None and bs_frame(f"{hero}_half", ("Select",)) is None:
         return head_canvas(FORM_BASE[hero])
@@ -325,10 +331,11 @@ def head_canvas(hero: str) -> Image.Image | None:
         face = locate_face(hero, half) if hero not in FORM_BASE else locate_face(FORM_BASE[hero], half)
         if face is None:
             return sprite_head_canvas(hero)
-    k = HEAD_SCALE / face[2]
+    zm, hdx, hdy = HEAD_TUNE.get(hero, (1.0, 0, 0))
+    k = HEAD_SCALE * zm / face[2]
     art = half.resize((max(1, round(half.width * k)), max(1, round(half.height * k))), Image.Resampling.LANCZOS)
     canvas = Image.new("RGBA", HEAD_CANVAS, (0, 0, 0, 0))
-    canvas.paste(art, (round(HEAD_EYES[0] - face[0] * k), round(HEAD_EYES[1] - face[1] * k)), art)
+    canvas.paste(art, (round(HEAD_EYES[0] + hdx - face[0] * k), round(HEAD_EYES[1] + hdy - face[1] * k)), art)
     # keep the head area only, fading out at the bottom and towards the bars
     mask = Image.new("L", HEAD_CANVAS, 0)
     px = mask.load()
@@ -465,7 +472,7 @@ SLAIN_TUNE = {
     "Shisui": (0.90, -10, 4), "Pain": (0.78, -16, -6), "MomoshikiImmortal": (0.80, -12, 6),
     "Cee": (0.7, 0, 4), "Mizuki": (0.7, 0, 4), "Aoba": (0.7, 0, 4), "Raido": (0.7, 0, 4),
     "Motoi": (0.7, 0, 4), "PainRoninSamurai": (0.7, 0, 4), "Rin": (0.83, 0, 0),
-    "HimawariTBV": (0.80, 0, 2), "Pakura": (0.83, 0, 2),
+    "HimawariTBV": (0.80, 0, 2), "Pakura": (0.83, 0, 2), "MenmaUnmasked": (0.70, 0, 4),
     "Asuma": (0.94, 0, 0), "ShindenSasuke": (0.88, 0, 0), "KabutoSageMode": (0.86, 0, 2),
     "Hiruko": (0.88, 0, 2), "ShinjuRyu": (0.72, 0, 4),
     "MechaNaruto": (0.85, 0, 4), "JinpachiMunashi": (0.85, 0, 2),

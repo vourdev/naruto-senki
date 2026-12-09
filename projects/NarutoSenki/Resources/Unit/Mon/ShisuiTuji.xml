@@ -51,7 +51,7 @@
 		</data>
 		<frame>
 			<f>Shisui_map</f>
-			<e type="setDelay">90</e>
+			<e type="setDelay">280</e>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

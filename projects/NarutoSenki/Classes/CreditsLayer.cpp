@@ -33,13 +33,13 @@ static const CreditLine kCreditLines[] = {
 	{CreditKind::Entry, "HTTP://WWW.ZAKUME.NET/"},
 	{CreditKind::Spacer, ""},
 
-	{CreditKind::Section, "NSWOS & NINJA LEGENDS"},
+	{CreditKind::Section, "NSWOS"},
 	{CreditKind::Entry, "Donquixote Senki (NSWOS Mod)"},
 	{CreditKind::Entry, "Rudi Gm"},
 	{CreditKind::Note, "NSWOS UI & Sound Overhaul"},
 	{CreditKind::Spacer, ""},
 
-	{CreditKind::Section, "KENSHIN & NSWOS EDITION"},
+	{CreditKind::Section, "KENSHIN & NSWOS REBORN EDITION"},
 	{CreditKind::Entry, "vourdev"},
 	{CreditKind::Note, "Main Developer"},
 	{CreditKind::Entry, "Online Wifi P2P & Engine Rebuild"},

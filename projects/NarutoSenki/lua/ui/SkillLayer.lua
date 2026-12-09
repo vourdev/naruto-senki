@@ -26,8 +26,7 @@ local transformList = {
     ['Pain'] = 'PainBreakArmor',
     ['Sarada'] = 'SaradaAdult',
     ['Mitsuki'] = 'MitsukiTBV',
-    ['Menma'] = 'MenmaUnmasked',
-    ['LeeBruceLee'] = 'RockLeeBruceLee'
+    ['Menma'] = 'MenmaUnmasked'
 }
 
 local useFull2ImageList = {
@@ -142,7 +141,6 @@ function SkillLayer:initInterface()
     self._baseHero = self.selectHero
     self._formLevel = 1
     self:trySetCharacterChangeButton(self.selectHero)
-    self:trySetSkinButton()
 
     -- header band of the card art (top ~26 units): "RANK" + badge left, FORM button right
     -- centred in the header band (gold rim on top, divider line ~30 units down)
@@ -363,7 +361,6 @@ function SkillLayer:onSkinBtn()
         self._selectLayer:setSkin(canonBase, nextHero, false)
     end
     self:trySetCharacterChangeButton(nextHero, 1)
-    self:trySetSkinButton()
 
     if self._applyCardPortrait then
         self._applyCardPortrait(self.selectHero)
@@ -552,25 +549,6 @@ function SkillLayer:onCancel()
     nswos.playUiSfx('cancel')
 
     director.popScene()
-end
-
-function SkillLayer:trySetSkinButton()
-    if self.skinmenu then self.skinmenu:removeFromParent(); self.skinmenu = nil end
-    if not HeroSkins then return end
-    local target = self._baseHero or self.selectHero
-    if not HeroSkins.forHero(target) then return end
-    local skinItem = nswos.makeButton({
-        caption = 'SKIN',
-        variant = 'form',
-        width = 56,
-        height = 19,
-        textHeight = 10,
-        sfx = 'click',
-        listener = handler(self, SkillLayer.onSkinBtn)
-    })
-    self.skinmenu = ui.newMenu({skinItem})
-    self.skinmenu:setPosition(self.L.cardRight - 24 - 32 - 64, self.L.cardTop - 17.5)
-    self:addChild(self.skinmenu, 15)
 end
 
 function SkillLayer:trySetCharacterChangeButton(name, level)

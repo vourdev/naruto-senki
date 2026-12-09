@@ -9,11 +9,11 @@
 			<key>frame</key>
 			<string>{{1923,1724},{116,99}}</string>
 			<key>offset</key>
-			<string>{-42,-27}</string>
+			<string>{-42,-103}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{58,122},{116,99}}</string>
+			<string>{{58,198},{116,99}}</string>
 			<key>sourceSize</key>
 			<string>{316,289}</string>
 		</dict>
@@ -35,11 +35,11 @@
 			<key>frame</key>
 			<string>{{1416,1825},{449,222}}</string>
 			<key>offset</key>
-			<string>{6,-14.5}</string>
+			<string>{6,-42.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{37,41},{449,222}}</string>
+			<string>{{37,69},{449,222}}</string>
 			<key>sourceSize</key>
 			<string>{511,275}</string>
 		</dict>
@@ -48,11 +48,11 @@
 			<key>frame</key>
 			<string>{{975,1453},{255,128}}</string>
 			<key>offset</key>
-			<string>{-28,-172}</string>
+			<string>{-28,-210}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{99,362},{255,128}}</string>
+			<string>{{99,400},{255,128}}</string>
 			<key>sourceSize</key>
 			<string>{509,508}</string>
 		</dict>
@@ -61,11 +61,11 @@
 			<key>frame</key>
 			<string>{{1923,1453},{106,150}}</string>
 			<key>offset</key>
-			<string>{-13.5,-169}</string>
+			<string>{-13.5,-207}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{188,348},{106,150}}</string>
+			<string>{{188,386},{106,150}}</string>
 			<key>sourceSize</key>
 			<string>{509,508}</string>
 		</dict>
@@ -74,11 +74,11 @@
 			<key>frame</key>
 			<string>{{1929,985},{105,169}}</string>
 			<key>offset</key>
-			<string>{-13,-168.5}</string>
+			<string>{-13,-206.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{189,338},{105,169}}</string>
+			<string>{{189,376},{105,169}}</string>
 			<key>sourceSize</key>
 			<string>{509,508}</string>
 		</dict>
@@ -243,11 +243,11 @@
 			<key>frame</key>
 			<string>{{497,871},{519,322}}</string>
 			<key>offset</key>
-			<string>{17.5,-60}</string>
+			<string>{17.5,-96}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{35,112},{519,322}}</string>
+			<string>{{35,148},{519,322}}</string>
 			<key>sourceSize</key>
 			<string>{554,426}</string>
 		</dict>
@@ -256,11 +256,11 @@
 			<key>frame</key>
 			<string>{{1,456},{476,369}}</string>
 			<key>offset</key>
-			<string>{-26,-61.5}</string>
+			<string>{-26,-87.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{13,90},{476,369}}</string>
+			<string>{{13,116},{476,369}}</string>
 			<key>sourceSize</key>
 			<string>{554,426}</string>
 		</dict>
@@ -269,11 +269,11 @@
 			<key>frame</key>
 			<string>{{1,1233},{476,400}}</string>
 			<key>offset</key>
-			<string>{-26,-65}</string>
+			<string>{-26,-72}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{13,78},{476,400}}</string>
+			<string>{{13,85},{476,400}}</string>
 			<key>sourceSize</key>
 			<string>{554,426}</string>
 		</dict>
@@ -295,11 +295,11 @@
 			<key>frame</key>
 			<string>{{902,1590},{512,306}}</string>
 			<key>offset</key>
-			<string>{1.5,-101}</string>
+			<string>{1.5,-141}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{26,202},{512,306}}</string>
+			<string>{{26,242},{512,306}}</string>
 			<key>sourceSize</key>
 			<string>{560,508}</string>
 		</dict>
@@ -308,11 +308,11 @@
 			<key>frame</key>
 			<string>{{1416,1526},{505,297}}</string>
 			<key>offset</key>
-			<string>{-8,-105.5}</string>
+			<string>{-8,-145.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{20,211},{505,297}}</string>
+			<string>{{20,251},{505,297}}</string>
 			<key>sourceSize</key>
 			<string>{560,508}</string>
 		</dict>
@@ -321,11 +321,11 @@
 			<key>frame</key>
 			<string>{{1294,1232},{519,292}}</string>
 			<key>offset</key>
-			<string>{-3,-108}</string>
+			<string>{-3,-148}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{18,216},{519,292}}</string>
+			<string>{{18,256},{519,292}}</string>
 			<key>sourceSize</key>
 			<string>{560,508}</string>
 		</dict>
@@ -334,11 +334,11 @@
 			<key>frame</key>
 			<string>{{1453,434},{524,392}}</string>
 			<key>offset</key>
-			<string>{24.5,-69}</string>
+			<string>{24.5,-101}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{42,127},{524,392}}</string>
+			<string>{{42,159},{524,392}}</string>
 			<key>sourceSize</key>
 			<string>{560,508}</string>
 		</dict>
@@ -373,11 +373,11 @@
 			<key>frame</key>
 			<string>{{1923,1605},{116,117}}</string>
 			<key>offset</key>
-			<string>{0,-169}</string>
+			<string>{0,-199}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{188,345},{116,117}}</string>
+			<string>{{188,375},{116,117}}</string>
 			<key>sourceSize</key>
 			<string>{492,469}</string>
 		</dict>
@@ -386,11 +386,11 @@
 			<key>frame</key>
 			<string>{{479,1233},{494,355}}</string>
 			<key>offset</key>
-			<string>{26,-69}</string>
+			<string>{26,-99}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{25,126},{494,355}}</string>
+			<string>{{25,156},{494,355}}</string>
 			<key>sourceSize</key>
 			<string>{492,469}</string>
 		</dict>
@@ -425,11 +425,11 @@
 			<key>frame</key>
 			<string>{{1245,1898},{161,140}}</string>
 			<key>offset</key>
-			<string>{5.5,-20.5}</string>
+			<string>{5.5,-34.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{21,45},{161,140}}</string>
+			<string>{{21,59},{161,140}}</string>
 			<key>sourceSize</key>
 			<string>{192,189}</string>
 		</dict>
@@ -438,11 +438,11 @@
 			<key>frame</key>
 			<string>{{1294,1070},{138,124}}</string>
 			<key>offset</key>
-			<string>{-6,-28.5}</string>
+			<string>{-6,-42.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{21,61},{138,124}}</string>
+			<string>{{21,75},{138,124}}</string>
 			<key>sourceSize</key>
 			<string>{192,189}</string>
 		</dict>
@@ -464,11 +464,11 @@
 			<key>frame</key>
 			<string>{{969,455},{474,414}}</string>
 			<key>offset</key>
-			<string>{-8.5,-19.5}</string>
+			<string>{-8.5,-55.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{32,39},{474,414}}</string>
+			<string>{{32,75},{474,414}}</string>
 			<key>sourceSize</key>
 			<string>{556,453}</string>
 		</dict>
@@ -477,11 +477,11 @@
 			<key>frame</key>
 			<string>{{485,1590},{415,422}}</string>
 			<key>offset</key>
-			<string>{28,-27.5}</string>
+			<string>{28,-63.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{98,43},{415,422}}</string>
+			<string>{{98,79},{415,422}}</string>
 			<key>sourceSize</key>
 			<string>{556,453}</string>
 		</dict>

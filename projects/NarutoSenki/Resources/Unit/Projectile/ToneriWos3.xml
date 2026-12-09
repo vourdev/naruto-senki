@@ -41,44 +41,47 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">0</p>
+			<p type="attackValue">85</p>
 			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">0</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
 			<f>Toneri_Wos3_01</f>
-			<e type="setMove">-10</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_02</f>
-			<e type="setMove">-10</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_03</f>
-			<e type="setMove">-10</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_04</f>
-			<e type="setMove">-10</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_05</f>
-			<e type="setMove">-10</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_06</f>
-			<e type="setMove">-10</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_07</f>
-			<e type="setMove">-10</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_08</f>
-			<e type="setMove">-10</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_09</f>
-			<e type="setMove">-10</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_10</f>
-			<e type="setMove">-10</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_11</f>
-			<e type="setMove">-10</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_12</f>
-			<e type="setMove">-10</e>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_13</f>
-			<e type="setMove">-10</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_14</f>
-			<e type="setMove">-10</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_15</f>
-			<e type="setMove">-10</e>
+			<e type="setMove">10</e>
 			<f>Toneri_Wos3_16</f>
-			<e type="setMove">-10</e>
+			<e type="setMove">10</e>
 			<e type="setDetonation">10</e>
 		</frame>
 	</action>

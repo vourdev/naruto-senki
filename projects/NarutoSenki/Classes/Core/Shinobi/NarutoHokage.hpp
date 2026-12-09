@@ -15,18 +15,28 @@ public:
 	{
 		unschedule(schedule_selector(NarutoHokage::onBaryonExpire));
 		GenericShinobi::setID(name, role, group);
-		// Online clients only mirror the host: the host owns the timer and the death.
-		if (name == HeroEnum::NarutoBaryon && !isOnlineClientPuppet())
+		if (name == HeroEnum::NarutoBaryon)
 		{
-			// Only hits taken during Baryon Mode can claim the exhaustion kill.
-			_slayer = nullptr;
-			scheduleOnce(schedule_selector(NarutoHokage::onBaryonExpire), kBaryonDuration);
+			upsertActiveBuff("baryon_mode", "NarutoBaryon_skill5.png", kBaryonDuration, true,
+							 "BARYON MODE", "Baryon Mode active: 12s before chakra exhaustion.", BuffCategory::Special);
+			// Online clients only mirror the host: the host owns the timer and the death.
+			if (!isOnlineClientPuppet())
+			{
+				// Only hits taken during Baryon Mode can claim the exhaustion kill.
+				_slayer = nullptr;
+				scheduleOnce(schedule_selector(NarutoHokage::onBaryonExpire), kBaryonDuration);
+			}
+		}
+		else
+		{
+			removeActiveBuff("baryon_mode");
 		}
 	}
 
 	void dead() override
 	{
 		unschedule(schedule_selector(NarutoHokage::onBaryonExpire));
+		removeActiveBuff("baryon_mode");
 		GenericShinobi::dead();
 	}
 
