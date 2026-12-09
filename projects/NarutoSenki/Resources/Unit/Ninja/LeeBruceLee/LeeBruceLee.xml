@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">LeeBruceLee</p>
+			<p type="attackValue">5500</p>
+			<p type="attackRangeX">63</p>
+			<p type="attackRangeY">72</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>LeeBruceLee_LBL_Lee_Idle_01</f>
+			<f>LeeBruceLee_LBL_Lee_Idle_02</f>
+			<f>LeeBruceLee_LBL_Lee_Idle_03</f>
+			<f>LeeBruceLee_LBL_Lee_Idle_04</f>
+			<f>LeeBruceLee_LBL_Lee_Idle_05</f>
+			<f>LeeBruceLee_LBL_Lee_Idle_06</f>
+			<f>LeeBruceLee_LBL_BruceLee_IdleWalk_01</f>
+			<f>LeeBruceLee_LBL_BruceLee_IdleWalk_02</f>
+			<f>LeeBruceLee_LBL_BruceLee_IdleWalk_03</f>
+			<f>LeeBruceLee_LBL_BruceLee_IdleWalk_04</f>
+			<f>LeeBruceLee_LBL_BruceLee_IdleWalk_05</f>
+			<f>LeeBruceLee_LBL_BruceLee_IdleWalk_06</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>LeeBruceLee_LBL_Lee_Walk_01</f>
+			<f>LeeBruceLee_LBL_Lee_Walk_02</f>
+			<f>LeeBruceLee_LBL_Lee_Walk_03</f>
+			<f>LeeBruceLee_LBL_Lee_Walk_04</f>
+			<f>LeeBruceLee_LBL_Lee_Walk_05</f>
+			<f>LeeBruceLee_LBL_Lee_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>LeeBruceLee_LBL_Lee_Hurt_01</f>
+			<f>LeeBruceLee_LBL_Lee_Hurt_02</f>
+			<e type="setSound">Audio/LeeBruceLee/Lee_hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>LeeBruceLee_LBL_Lee_AirHurt_01</f>
+			<f>LeeBruceLee_LBL_Lee_AirHurt_02</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>LeeBruceLee_LBL_Lee_KnockDown_01</f>
+			<f>LeeBruceLee_LBL_Lee_KnockDown_02</f>
+			<e type="setDelay">10</e>
+			<f>LeeBruceLee_LBL_Lee_KnockDown_03</f>
+			<e type="setDelay">60</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_003</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_004</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>LeeBruceLee_LBL_Lee_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>LeeBruceLee_LBL_Lee_Float_02</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>LeeBruceLee_LBL_Lee_KnockDown_01</f>
+			<f>LeeBruceLee_LBL_Lee_KnockDown_02</f>
+			<f>LeeBruceLee_LBL_Lee_KnockDown_03</f>
+			<e type="setSound">Audio/LeeBruceLee/Lee_dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">60</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>LeeBruceLee_LBL_Lee_NAttack_01</f>
+			<f>LeeBruceLee_LBL_Lee_NAttack_02</f>
+			<e type="setSound">Audio/LeeBruceLee/N1.ogg</e>
+			<e type="setMove">18</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>LeeBruceLee_LBL_Lee_NAttack_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_Lee_NAttack_04</f>
+			<f>LeeBruceLee_LBL_Lee_NAttack_05</f>
+			<f>LeeBruceLee_LBL_Lee_NAttack_06</f>
+			<f>LeeBruceLee_LBL_Lee_NAttack_07</f>
+			<e type="setMove">20</e>
+			<f>LeeBruceLee_LBL_Lee_NAttack_08</f>
+			<e type="setSound">Audio/LeeBruceLee/N2.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>LeeBruceLee_LBL_Lee_NAttack_09</f>
+			<e type="setSound">Audio/LeeBruceLee/N3.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_Lee_NAttack_10</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_Lee_NAttack_11</f>
+			<e type="setMove">16</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>LeeBruceLee_LBL_Lee_NAttack_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_Lee_NAttack_13</f>
+			<f>LeeBruceLee_LBL_Lee_NAttack_14</f>
+			<e type="setBullet">LeeBruceLeendash</e>
+			<f>LeeBruceLee_LBL_Lee_NAttack_15</f>
+			<e type="setSound">Audio/LeeBruceLee/N4.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setMove">-50</e>
+			<f>LeeBruceLee_LBL_Lee_NAttack_16</f>
+			<e type="setAttackBox">o2_hit</e>
+			<f>LeeBruceLee_LBL_Lee_NAttack_17</f>
+			<e type="setMove">-18</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_Lee_NAttack_18</f>
+			<f>LeeBruceLee_LBL_Lee_NAttack_19</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">stBuff</p>
+			<p type="attackValue">260</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">8</p>
+			<p type="cd">10</p>
+			<p type="combatPoint">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/LeeBruceLee/pasif.ogg</e>
+			<e type="setSound">Audio/LeeBruceLee/v_spl_64.ogg</e>
+			<f>LeeBruceLee_LBL_Lee_Skill01_01</f>
+			<e type="setDelay">-4</e>
+			<f>LeeBruceLee_LBL_Lee_Skill01_02</f>
+			<e type="setDelay">-4</e>
+			<f>LeeBruceLee_LBL_Lee_Skill01_03</f>
+			<e type="setDelay">-4</e>
+			<f>LeeBruceLee_LBL_Lee_Skill01_04</f>
+			<e type="setDelay">-4</e>
+			<f>LeeBruceLee_LBL_Lee_Skill01_05</f>
+			<e type="setDelay">-4</e>
+			<f>LeeBruceLee_LBL_Lee_Skill01_06</f>
+			<e type="setDelay">-4</e>
+			<f>LeeBruceLee_LBL_Lee_Skill01_07</f>
+			<e type="setBuff">4</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">500</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">15</p>
+			<p type="combatPoint">1120</p>
+		</data>
+		<frame>
+			<f>LeeBruceLee_LBL_Lee_Skill02_001</f>
+			<e type="setSound">Audio/LeeBruceLee/2_1.ogg</e>
+			<f>LeeBruceLee_LBL_Lee_Skill02_002</f>
+			<e type="setChargeB">96</e>
+			<f>LeeBruceLee_LBL_Lee_Skill02_003</f>
+			<e type="setMove">46</e>
+			<e type="setSound">Audio/LeeBruceLee/Base_05.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>LeeBruceLee_LBL_Lee_Skill02_004</f>
+			<e type="setMove">16</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>LeeBruceLee_LBL_Lee_Skill02_005</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_Lee_Skill02_006</f>
+			<e type="setMove">16</e>
+			<e type="setDelay">-3</e>
+			<f>LeeBruceLee_LBL_Lee_Skill02_007</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_Lee_Skill02_008</f>
+			<e type="setSound">Audio/LeeBruceLee/N3.ogg</e>
+			<f>LeeBruceLee_LBL_Lee_Skill02_009</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_Lee_Skill02_010</f>
+			<e type="setChargeB">155</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>LeeBruceLee_LBL_Lee_Skill02_011</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>LeeBruceLee_LBL_Lee_Skill02_012</f>
+			<e type="setMove">40</e>
+			<f>LeeBruceLee_LBL_Lee_Skill02_013</f>
+			<f>LeeBruceLee_LBL_BruceLeeHide_01</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_BruceLeeHide_02</f>
+			<e type="setDelay">-3</e>
+			<f>LeeBruceLee_LBL_BruceLeeHide_03</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_BruceLeeHide_04</f>
+			<e type="setDelay">-3</e>
+			<f>LeeBruceLee_LBL_BruceLeeHide_05</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">120</p>
+			<p type="attackRangeX">40</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">20</p>
+			<p type="combatPoint">2520</p>
+		</data>
+		<frame>
+			<f>LeeBruceLee_LBL_RockLee_NAttack_01</f>
+			<e type="setSound">Audio/LeeBruceLee/3_0.ogg</e>
+			<e type="setChargeB">186</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_001</f>
+			<e type="setBullet">LeeBruceLeesDash3</e>
+			<e type="setAttackBox">o2_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_002</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_003</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_004</f>
+			<e type="setFlipped">10</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_005</f>
+			<e type="setSound">Audio/LeeBruceLee/3_1.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setMove">8</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_005</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_006</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_007</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_008</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_009</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_010</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_011</f>
+			<e type="setSound">Audio/LeeBruceLee/Atttah.ogg</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_012</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_013</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_014</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_015</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_016</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_017</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_018</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_019</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_020</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_022</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_024</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_025</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_026</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_027</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_028</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_029</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_030</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill03_031</f>
+			<f>LeeBruceLee_LBL_BruceLeeHide_01</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_BruceLeeHide_02</f>
+			<f>LeeBruceLee_LBL_BruceLeeHide_03</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_BruceLeeHide_04</f>
+			<f>LeeBruceLee_LBL_BruceLeeHide_05</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">600</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">3120</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_001</f>
+			<e type="setCommand">setInvincible</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_002</f>
+			<e type="setSound">Audio/LeeBruceLee/4.ogg</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_003</f>
+			<f>LeeBruceLee_LBL_blank</f>
+			<e type="setDelay">10</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_004</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_005</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_006</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_007</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_008</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_009</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_010</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_011</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_012</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_014</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_015</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_016</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_017</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_018</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_019</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_020</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_021</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_022</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_023</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_024</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_025</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_026</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_027</f>
+			<f>LeeBruceLee_LBL_BruceLeeHide_01</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_BruceLeeHide_02</f>
+			<f>LeeBruceLee_LBL_BruceLeeHide_03</f>
+			<e type="setDelay">-5</e>
+			<f>LeeBruceLee_LBL_BruceLeeHide_04</f>
+			<f>LeeBruceLee_LBL_BruceLeeHide_05</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">210</p>
+			<p type="attackRangeX">80</p>
+			<p type="attackRangeY">78</p>
+			<p type="cd">1</p>
+			<p type="combatPoint">8000</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_14</f>
+			<e type="setCommand">setInvincible</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_01</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_02</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_03</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_04</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_05</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_06</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_07</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_08</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_09</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_10</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_11</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_12</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_13</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_14</f>
+			<e type="setOugis">10</e>
+			<f>LeeBruceLee_LBL_BruceLee_Skill05_14</f>
+			<f>LeeBruceLee_LBL_blank</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_003</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_004</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_005</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>LeeBruceLee_LBL_blank</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_003</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_004</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_005</f>
+			<e type="setFlipped">10</e>
+			<f>LeeBruceLee_LBL_sheess</f>
+			<e type="setMove">10</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>LeeBruceLee_LBL_sheess</f>
+			<e type="setMove">4</e>
+			<f>LeeBruceLee_LBL_sheess</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_003</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_004</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill04_005</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_001</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_002</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_003</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_004</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_005</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_006</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_007</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_008</f>
+			<e type="setDelay">-2</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_009</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_010</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_011</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_012</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_013</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_014</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_015</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_016</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_017</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_018</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_019</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_020</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_021</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_022</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_024</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_025</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_026</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_027</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_028</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_029</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_030</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_031</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_032</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_033</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_034</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_035</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_036</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_037</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_038</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_039</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_040</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_041</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_042</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_043</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_044</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_045</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_046</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_047</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_048</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_049</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_050</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_051</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_052</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_053</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_054</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_055</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_056</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_057</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_058</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_059</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_060</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_061</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_062</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_063</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_064</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_065</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_066</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_067</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_068</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_069</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_070</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_071</f>
+			<f>LeeBruceLee_LBL_RockLee_Skill05_072</f>
+			<e type="setCommand">reInvincible</e>
+			<e type="setTransform">40</e>
+		</frame>
+	</action>
+</unit>

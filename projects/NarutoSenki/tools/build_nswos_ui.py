@@ -673,8 +673,9 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
     }
     ratios = {}
     with tempfile.TemporaryDirectory() as tmp:
+        import narsen_lint as L
         diamond_faces = D.load_diamond_faces()
-        for hero in H.roster():
+        for hero in list(dict.fromkeys([*H.roster(), *L.skin_heroes_lua()])):
             if only_heroes is not None and hero not in only_heroes:
                 continue
             if hero in diamond_faces:

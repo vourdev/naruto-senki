@@ -85,6 +85,7 @@
 #include "Shinobi/Zabuza.hpp"
 #include "Shinobi/Menma.hpp"
 #include "Shinobi/MenmaUnmasked.hpp"
+#include "Shinobi/LeeBruceLee.hpp"
 #include "Shinobi/Dankato.hpp"
 #include "Shinobi/Genma.hpp"
 #include "Shinobi/Muu.hpp"
@@ -389,6 +390,7 @@ public:
 		is("RoshiEdo")						ptr = new RoshiEdo();
 		is("Toneri") 						ptr = new Toneri();
 		is("Isshiki")						ptr = new Isshiki();
+		else if (name == "LeeBruceLee" || name == "RockLeeBruceLee") ptr = new LeeBruceLee();
 		else								ptr = new DefaultAI();
 
 		if (!ptr)

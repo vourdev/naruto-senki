@@ -200,7 +200,14 @@ function OnlineSelectLayer:ctor()
             break
         end
     end
-    if defaultHero then self:previewHero(defaultHero) end
+    self._skinSelection = {}
+    self._skinBtn = OnlineUi.button('SKIN', 72, function() self:onSkinClick() end, 'secondary', 20)
+    self._skinMenu = ui.newMenu({self._skinBtn})
+    self._skinMenu:setPosition(self._leftX, u(42))
+    self:addChild(self._skinMenu, 10)
+    self._skinMenu:setVisible(false)
+
+    if defaultHero then self:previewHero(self:effectiveHero(defaultHero)) end
 
     self:refresh()
     self:scheduleUpdateWithPriorityLua(function(dt) self:poll(dt) end, 0)
@@ -236,8 +243,36 @@ function OnlineSelectLayer:showPage(index, animated)
     }))
 end
 
+function OnlineSelectLayer:effectiveHero(heroId)
+    if not heroId or heroId == SelectButton.Char_None or heroId == SelectButton.Char_None2 then
+        return heroId
+    end
+    local base = HeroSkins and HeroSkins.baseOf(heroId) or heroId
+    return (self._skinSelection and self._skinSelection[base]) or heroId
+end
+
+function OnlineSelectLayer:onSkinClick()
+    if not HeroSkins or not self._cursorHero then return end
+    local base = HeroSkins.baseOf(self._cursorHero)
+    if not HeroSkins.forHero(base) then return end
+    local current = self._skinSelection[base] or self._cursorHero
+    local nextSkin = HeroSkins.nextSkin(base, current)
+    self._skinSelection[base] = nextSkin
+    for _, b in ipairs(self._cardButtons or {}) do
+        if HeroSkins.baseOf(b._charName) == base then
+            NswosSelect.setButtonHero(b, nextSkin)
+            break
+        end
+    end
+    nswos.playUiSfx('click')
+    self:previewHero(nextSkin)
+end
+
 function OnlineSelectLayer:previewHero(hero)
     self._cursorHero = hero
+    if self._skinMenu then
+        self._skinMenu:setVisible(HeroSkins ~= nil and HeroSkins.forHero(hero) ~= nil)
+    end
     self._previewHolder:removeAllChildrenWithCleanup(true)
     local key = 'hero/half/' .. tostring(hero)
     local sp
@@ -278,12 +313,13 @@ function OnlineSelectLayer:onCardTapped(btn)
         self._cursor:release()
     end
     self._cursor:setPosition(btn:getPositionX(), btn:getPositionY())
-    self:previewHero(charName)
+    local heroId = self:effectiveHero(charName)
+    self:previewHero(heroId)
     nswos.playUiSfx('click')
 
     if btn._clickTime >= 2 then
         btn._clickTime = 0
-        self:assignHero(charName)
+        self:assignHero(heroId)
     end
 end
 
@@ -379,12 +415,16 @@ function OnlineSelectLayer:onRandomPickClick()
     for _, s in ipairs(targets) do replacing[s.slot] = true end
     local used = {}
     for _, s in ipairs(ss.slots) do
-        if s.hero ~= '' and not replacing[s.slot] then used[s.hero] = true end
+        if s.hero ~= '' and not replacing[s.slot] then
+            used[s.hero] = true
+            if HeroSkins then used[HeroSkins.baseOf(s.hero)] = true end
+        end
     end
 
     local pool = {}
     for _, name in ipairs(ns.CharactersLayout) do
-        if name ~= SelectButton.Char_None and name ~= SelectButton.Char_None2 and not used[name] then
+        local base = HeroSkins and HeroSkins.baseOf(name) or name
+        if name ~= SelectButton.Char_None and name ~= SelectButton.Char_None2 and not used[name] and not used[base] then
             pool[#pool + 1] = name
         end
     end
@@ -447,7 +487,10 @@ function OnlineSelectLayer:refresh(force)
             row.item:setVisible(true)
             row.lbl:setVisible(true)
             row.st:setVisible(true)
-            if slot.hero ~= '' then used[slot.hero] = true end
+            if slot.hero ~= '' then
+                used[slot.hero] = true
+                if HeroSkins then used[HeroSkins.baseOf(slot.hero)] = true end
+            end
             if slot.isMine then mine = slot end
             if slot.isCom then hasComSlots = true end
 
@@ -471,7 +514,8 @@ function OnlineSelectLayer:refresh(force)
     end
 
     for _, b in ipairs(self._cardButtons) do
-        local taken = used[b._charName] == true
+        local base = HeroSkins and HeroSkins.baseOf(b._charName) or b._charName
+        local taken = (used[b._charName] == true) or (used[base] == true)
         b:setColor(taken and ccc3(110, 110, 110) or ccc3(255, 255, 255))
         b:setOpacity(taken and 160 or 255)
     end

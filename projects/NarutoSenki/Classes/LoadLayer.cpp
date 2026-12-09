@@ -401,6 +401,10 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		loadFormOnSelectOrDefer(HeroEnum::MenmaUnmasked);
 	}
+	else if (name == HeroEnum::LeeBruceLee)
+	{
+		loadFormOnSelectOrDefer(HeroEnum::RockLeeBruceLee);
+	}
 	else if (name == HeroEnum::Momoshiki)
 	{
 		toggleCharSheets(HeroEnum::MomoshikiImmortal, false);
@@ -642,6 +646,13 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		toggleCharSheets(HeroEnum::MenmaUnmasked, true);
 		KTools::prepareFileOGG(HeroEnum::Menma, true);
 		KTools::prepareFileOGG(HeroEnum::MenmaUnmasked, true);
+	}
+	else if (name == HeroEnum::LeeBruceLee || name == HeroEnum::RockLeeBruceLee)
+	{
+		toggleCharSheets(HeroEnum::LeeBruceLee, true);
+		toggleCharSheets(HeroEnum::RockLeeBruceLee, true);
+		KTools::prepareFileOGG(HeroEnum::LeeBruceLee, true);
+		KTools::prepareFileOGG(HeroEnum::RockLeeBruceLee, true);
 	}
 }
 

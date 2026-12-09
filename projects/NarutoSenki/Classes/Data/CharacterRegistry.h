@@ -70,6 +70,8 @@ public:
 			return HeroEnum::MitsukiTBV;
 		if (currentName == HeroEnum::Menma)
 			return HeroEnum::MenmaUnmasked;
+		if (currentName == HeroEnum::LeeBruceLee)
+			return HeroEnum::RockLeeBruceLee;
 		return nullptr;
 	}
 
@@ -84,7 +86,7 @@ public:
 		// Base Sasuke left the roster: ImmortalSasuke is the selectable form.
 		if (name == HeroEnum::SasukeRinnegan || name == HeroEnum::SasukeImmortal)
 			return HeroEnum::ImmortalSasuke;
-		if (name == HeroEnum::RockLee)
+		if (name == HeroEnum::RockLee || name == HeroEnum::LeeBruceLee || name == HeroEnum::RockLeeBruceLee)
 			return HeroEnum::Lee;
 		if (name == HeroEnum::PainBreakArmor)
 			return HeroEnum::Pain;
@@ -307,7 +309,9 @@ public:
 			{"Hiruko", true},
 			{"MechaNaruto", true},
 			{"JinpachiMunashi", true},
-			{"MenmaUnmasked", false}};
+			{"MenmaUnmasked", false},
+			{"LeeBruceLee", false},
+			{"RockLeeBruceLee", false}};
 		return kCustomHeroes;
 	}
 };

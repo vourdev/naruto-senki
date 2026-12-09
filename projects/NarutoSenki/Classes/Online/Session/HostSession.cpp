@@ -1,5 +1,6 @@
 #include "Online/Session/HostSession.h"
 
+#include "Data/CharacterRegistry.h"
 #include "Online/Core/Log.h"
 #include "Online/Session/RoomCode.h"
 
@@ -10,11 +11,20 @@ namespace online
 {
 namespace
 {
+static std::string canonicalHeroKey(const std::string &hero)
+{
+	if (hero.empty())
+		return {};
+	const char *base = CharacterRegistry::getBaseCharacter(hero);
+	return base ? std::string(base) : hero;
+}
+
 std::string pickUnusedHero(const std::vector<std::string> &pool, const std::vector<SelectSlot> &slots, uint32_t &rng)
 {
 	auto isUsed = [&](const std::string &h) {
+		const std::string key = canonicalHeroKey(h);
 		for (const auto &s : slots)
-			if (!s.hero.empty() && s.hero == h)
+			if (!s.hero.empty() && canonicalHeroKey(s.hero) == key)
 				return true;
 		return false;
 	};
@@ -390,10 +400,11 @@ bool HostSession::pickHero(uint8_t slotIndex, const std::string &hero, uint8_t a
 		return false;
 	}
 
-	// Disallow picking a hero already locked into another slot
+	// Disallow picking a hero (or another skin of the same base hero) already locked into another slot
+	const std::string heroBase = canonicalHeroKey(hero);
 	for (const auto &s : _selectState.slots)
 	{
-		if (s.slotIndex != slotIndex && s.hero == hero)
+		if (s.slotIndex != slotIndex && !s.hero.empty() && canonicalHeroKey(s.hero) == heroBase)
 			return false;
 	}
 

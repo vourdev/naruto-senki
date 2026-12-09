@@ -64,6 +64,7 @@ HEROES = {
     "MechaNaruto": "one_form",
     "JinpachiMunashi": "one_form",
     "MenmaUnmasked": "two_form_final",
+    "LeeBruceLee": "two_form_base", "RockLeeBruceLee": "two_form_final",
     "Hinata": "one_form",
     "Kiba": "one_form",
     # V7 Pain batch: Tendo replaces the old Pain kit, Nagato Edo Tensei is its own hero and the

@@ -95,6 +95,7 @@ local INTRO_FOLDER_ALIAS = {
     ShindenSasuke = 'Sasuke',
     MadaraUchiha = 'Madara',
     MinatoHokage = 'Minato',
+    LeeBruceLee = 'Lee',
 }
 
 local introCache = {}

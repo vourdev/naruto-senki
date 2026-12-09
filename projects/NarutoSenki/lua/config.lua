@@ -33,6 +33,7 @@ require 'core.init'
 
 -- UI Module
 require 'class.HeroDisplayConfig'
+require 'class.HeroSkins'
 require 'ui.init'
 
 -- Character Module

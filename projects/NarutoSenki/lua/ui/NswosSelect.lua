@@ -235,6 +235,15 @@ function NswosSelect.createButton(charName)
     return button
 end
 
+function NswosSelect.setButtonHero(button, charName)
+    if not button then return end
+    local key = 'hero/sel/' .. tostring(charName)
+    if not NswosAssets.ratio[key] then key = 'hero/sel/None' end
+    local path = nswos.path(key)
+    button:loadTextures(path, path, nil, TEX_LOCAL)
+    button:setScale(nswos.scale(key, NswosSelect.SEL_SCALE))
+end
+
 --- team bar (custom select): slots for the COM team mates under "Team Select"
 function SelectLayer:buildNswosTeamBar(slots)
     local bar = display.newLayer()

@@ -706,5 +706,17 @@
     218.0,
     3.85,
     "heroes"
+  ],
+  "LeeBruceLee": [
+    225.0,
+    182.0,
+    3.7,
+    "heroes"
+  ],
+  "RockLeeBruceLee": [
+    225.0,
+    182.0,
+    3.7,
+    "heroes"
   ]
 }

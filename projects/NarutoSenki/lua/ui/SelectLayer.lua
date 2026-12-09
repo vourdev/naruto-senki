@@ -42,6 +42,7 @@ function SelectLayer:init()
 
     self._playerSelect = nil
     self.selectHero = nil
+    self._skinSelection = {}
 
     tools.addSprites('UI/HUD.plist')
     tools.registerCustomHeroUISprites()
@@ -151,7 +152,7 @@ function SelectLayer:init()
 
     local selectBtn = selectButtons[1]
     self:moveCursor(selectBtn)
-    self.selectHero = selectBtn._charName
+    self.selectHero = self:effectiveHero(selectBtn._charName)
 
     if self.enableCustomSelect then
         if self.is1v1Mode or self.is2v2Mode or self.is3v3Mode or self.is4v4Mode then
@@ -159,8 +160,14 @@ function SelectLayer:init()
         end
     end
 
-    -- DETAIL + UNDO stacked together in the right corner, low over the COM card, well above the
+    -- SKIN + DETAIL + UNDO stacked together in the right corner, low over the COM card, well above the
     -- START brush so it stays clear; then the START brush itself
+    local skinBtn = NswosSelect.textButton('SKIN', function() self:onSkinToggle() end)
+    self._skinMenu = ui.newMenu({skinBtn})
+    self._skinMenu:setPosition(width - u(38), u(182))
+    self:addChild(self._skinMenu, 10)
+    self:updateSkinButton()
+
     local skillMenu = ui.newMenu({NswosSelect.textButton('DETAIL', handler(self, SelectLayer.onSkillMenuButtonClick))})
     skillMenu:setPosition(width - u(38), u(152))
     self:addChild(skillMenu, 10)
@@ -367,8 +374,62 @@ function SelectLayer:moveCursor(btn)
     self._selectImg:setPosition(CCPoint(btn:getPositionX(), btn:getPositionY()))
 end
 
+function SelectLayer:effectiveHero(heroId)
+    if not heroId or heroId == SelectButton.Char_None or heroId == SelectButton.Char_None2 then
+        return heroId
+    end
+    local base = HeroSkins and HeroSkins.baseOf(heroId) or heroId
+    return (self._skinSelection and self._skinSelection[base]) or heroId
+end
+
+function SelectLayer:updateSkinButton()
+    if self._skinMenu then
+        self._skinMenu:setVisible(HeroSkins ~= nil and HeroSkins.forHero(self.selectHero) ~= nil)
+    end
+end
+
+function SelectLayer:setSkin(heroId, nextSkin, withSfx)
+    if not HeroSkins or not heroId or not nextSkin then return end
+    local base = HeroSkins.baseOf(heroId)
+    if not base or not HeroSkins.forHero(base) then return end
+    self._skinSelection[base] = nextSkin
+    for _, btn in ipairs(self.selectButtons or {}) do
+        if HeroSkins.baseOf(btn._charName) == base then
+            NswosSelect.setButtonHero(btn, nextSkin)
+            break
+        end
+    end
+    if self.selectHero and HeroSkins.baseOf(self.selectHero) == base then
+        self.selectHero = nextSkin
+        if not self._playerSelect then
+            self:showPreview(nextSkin, withSfx == true)
+        elseif not self._com1Select then
+            if self.is1v1Mode then
+                self:showComPreview(nextSkin)
+            else
+                NswosSelect.setSlotHero(self._comSelector1, nextSkin)
+            end
+        elseif not self._com2Select then
+            NswosSelect.setSlotHero(self._comSelector2, nextSkin)
+        elseif not self._com3Select then
+            NswosSelect.setSlotHero(self._comSelector3, nextSkin)
+        end
+    end
+    self:updateSkinButton()
+end
+
+function SelectLayer:onSkinToggle()
+    if not HeroSkins or not self.selectHero then return end
+    local base = HeroSkins.baseOf(self.selectHero)
+    if not HeroSkins.forHero(base) then return end
+    local current = self._skinSelection[base] or self.selectHero
+    local nextSkin = HeroSkins.nextSkin(base, current)
+    nswos.playUiSfx('click')
+    self:setSkin(base, nextSkin, true)
+end
+
 function SelectLayer:updatePreviewLabel(heroId)
-    self:showPreview(heroId, false)
+    self:showPreview(self:effectiveHero(heroId), false)
 end
 
 function SelectLayer:setSelected(btn)
@@ -376,14 +437,16 @@ function SelectLayer:setSelected(btn)
 
     if not self.enableCustomSelect and self._playerSelect then return end
 
-    self.selectHero = btn._charName
+    local heroId = self:effectiveHero(btn._charName)
+    self.selectHero = heroId
+    self:updateSkinButton()
 
     local fd = CCFadeOut:create(1.0)
     local seq = CCRepeatForever:create(transition.sequence({fd, fd:reverse()}))
 
     if not self._playerSelect then
         if btn._clickTime >= 2 then
-            self:setSelectHero(btn._charName)
+            self:setSelectHero(heroId)
             self._playerSelect = self.selectHero
             table.insert(self._pickStack, btn)
             self:moveCursor(btn) -- custom select: the cursor turns into the green COM brackets
@@ -400,7 +463,7 @@ function SelectLayer:setSelected(btn)
             end
         end
 
-        self:showPreview(btn._charName, btn._clickTime < 2)
+        self:showPreview(heroId, btn._clickTime < 2)
     elseif not self._com1Select then
         if self.is1v1Mode then
             self:showComPreview(self.selectHero)
@@ -513,8 +576,9 @@ function SelectLayer:onUndoSelect()
     self:refreshTeamSlots()
     self:moveCursor(btn)
     if btn._page and btn._page ~= self.currentPage then self:showPage(btn._page, true) end
-    self.selectHero = btn._charName
+    self.selectHero = self:effectiveHero(btn._charName)
     self:updatePreviewLabel(btn._charName)
+    self:updateSkinButton()
 end
 
 -- Team bar (custom 3v3 / 4v4): confirmed slots show their hero, every other slot goes back to "?"

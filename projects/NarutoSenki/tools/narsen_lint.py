@@ -129,6 +129,7 @@ PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "Sarada": [("deferred", "SaradaAdult")],
     "Mitsuki": [("deferred", "MitsukiTBV")],
     "Menma": [("deferred", "MenmaUnmasked")],
+    "LeeBruceLee": [("deferred", "RockLeeBruceLee")],
 }
 PRELOAD_EXTRAS["HokageMinato"] = PRELOAD_EXTRAS["MinatoHokage"]
 
@@ -476,6 +477,17 @@ def select_heroes_lua() -> list[str]:
 
 
 @lru_cache(maxsize=None)
+def skin_heroes_lua() -> list[str]:
+    path = LUA_DIR / "class" / "HeroSkins.lua"
+    if not path.exists():
+        return []
+    text = _read(path)
+    m = re.search(r"HeroSkins\.ByBase\s*=\s*\{(.*?)\n\}", text, re.S)
+    body = re.sub(r"--[^\n]*", "", m.group(1)) if m else ""
+    return re.findall(r"id\s*=\s*'([^']+)'", body)
+
+
+@lru_cache(maxsize=None)
 def custom_heroes_lua() -> list[str]:
     text = _read(LUA_DIR / "utils" / "utils.lua")
     m = re.search(r"registerCustomHeroUISprites\(\).*?local heroes\s*=\s*\{(.*?)\}", text, re.S)
@@ -592,7 +604,7 @@ def display_aliases() -> dict[str, str]:
 def reachable_units() -> set[str]:
     """Units the game can actually spawn as heroes: select roster, random COM
     pool, transform closure and LoadLayer-preloaded forms."""
-    out = set(select_heroes_lua()) | hero_list_cpp()
+    out = set(select_heroes_lua()) | set(skin_heroes_lua()) | hero_list_cpp()
     # units spawned by name from game-mode code (Training dummies, Musou boss, ...)
     for f in (CLASSES_DIR / "GameMode").rglob("*.h*"):
         out.update(re.findall(r'"([A-Z][A-Za-z0-9&]+)"', _read(f)))
@@ -852,7 +864,7 @@ class Linter:
 
     # -- helpers
     def kind(self, hero) -> str:
-        if hero in select_heroes_lua():
+        if hero in select_heroes_lua() or hero in skin_heroes_lua():
             return "select"
         if hero in transform_map().values():
             return "form"
@@ -1305,7 +1317,7 @@ class Linter:
             report.add(hero, "registry", "error", "not in Core/Provider.hpp -> falls back to DefaultAI (COM stands still)")
         if hero not in hero_enum():
             report.add(hero, "registry", "warning", "no mk_const in Enums/HeroEnum.h")
-        if kind == "select" and hero not in hero_list_cpp():
+        if kind == "select" and hero in select_heroes_lua() and hero not in hero_list_cpp():
             report.add(hero, "registry", "warning", "not in Data/UnitDefines.h kHeroList (never a random COM)")
 
     def lint_ui(self, hero, report):
@@ -1521,7 +1533,7 @@ class Linter:
         classes = provider_classes()
         guardian_dir = RESOURCES_DIR / "Unit" / "Guardian"
         guardians = {d.name for d in guardian_dir.iterdir() if d.is_dir() and (d / f"{d.name}.xml").exists()} if guardian_dir.exists() else set()
-        units = {h for h in select_heroes_lua() if h != "None"} | set(transform_map().values()) | guardians
+        units = {h for h in select_heroes_lua() if h != "None"} | set(skin_heroes_lua()) | set(transform_map().values()) | guardians
         for unit in sorted(units):
             found = classes.get(unit)
             if not found:
@@ -1554,7 +1566,7 @@ class Linter:
         again. Both were real bugs (Hashirama skill03, PainRoninSamurai skill03).
         """
         classes = provider_classes()
-        roster = {h for h in select_heroes_lua() if h != "None"} | set(transform_map().values())
+        roster = {h for h in select_heroes_lua() if h != "None"} | set(skin_heroes_lua()) | set(transform_map().values())
         for hero in sorted(roster):
             path = self.res / "Unit" / "Ninja" / hero / f"{hero}.xml"
             try:

@@ -26,7 +26,8 @@ local transformList = {
     ['Pain'] = 'PainBreakArmor',
     ['Sarada'] = 'SaradaAdult',
     ['Mitsuki'] = 'MitsukiTBV',
-    ['Menma'] = 'MenmaUnmasked'
+    ['Menma'] = 'MenmaUnmasked',
+    ['LeeBruceLee'] = 'RockLeeBruceLee'
 }
 
 local useFull2ImageList = {
@@ -141,6 +142,7 @@ function SkillLayer:initInterface()
     self._baseHero = self.selectHero
     self._formLevel = 1
     self:trySetCharacterChangeButton(self.selectHero)
+    self:trySetSkinButton()
 
     -- header band of the card art (top ~26 units): "RANK" + badge left, FORM button right
     -- centred in the header band (gold rim on top, divider line ~30 units down)
@@ -336,6 +338,43 @@ function SkillLayer:onChangeBtn()
     self:updateSkillGroup()
 end
 
+function SkillLayer:onSkinBtn()
+    if not HeroSkins then return end
+    local currentBase = self._baseHero or self.selectHero
+    local canonBase = HeroSkins.baseOf(currentBase)
+    if not HeroSkins.forHero(canonBase) then return end
+    local nextHero = HeroSkins.nextSkin(canonBase, currentBase)
+
+    if self.skillGroup then self.skillGroup:removeFromParent(); self.skillGroup = nil end
+    if self._ringLayer then self._ringLayer:removeFromParent(); self._ringLayer = nil end
+    if self._skillHighlight then self._skillHighlight:removeFromParent(); self._skillHighlight = nil end
+    if self._skillExplain then self._skillExplain:removeFromParent(); self._skillExplain = nil end
+    if self._clipper then self._clipper:removeFromParent(); self._clipper = nil end
+    if self._skillTipTag then self._skillTipTag:removeFromParent(); self._skillTipTag = nil end
+    if self._skillHintLabel then self._skillHintLabel:setVisible(true) end
+    self._activeSkillSlot = nil
+    if self.changemenu then self.changemenu:removeFromParent(); self.changemenu = nil end
+    if self.skinmenu then self.skinmenu:removeFromParent(); self.skinmenu = nil end
+
+    self._baseHero = nextHero
+    self._formLevel = 1
+    self.selectHero = nextHero
+    if self._selectLayer and self._selectLayer.setSkin then
+        self._selectLayer:setSkin(canonBase, nextHero, false)
+    end
+    self:trySetCharacterChangeButton(nextHero, 1)
+    self:trySetSkinButton()
+
+    if self._applyCardPortrait then
+        self._applyCardPortrait(self.selectHero)
+    end
+    if self._nameLabel then
+        local _, latin = HeroDisplayConfig.resolve(self.selectHero)
+        self._nameLabel:setString(latin or self.selectHero)
+    end
+    self:updateSkillGroup()
+end
+
 local FOUR_SKILL_HEROES = { NagatoKid = true }
 
 local function skillCountFor(hero)
@@ -513,6 +552,25 @@ function SkillLayer:onCancel()
     nswos.playUiSfx('cancel')
 
     director.popScene()
+end
+
+function SkillLayer:trySetSkinButton()
+    if self.skinmenu then self.skinmenu:removeFromParent(); self.skinmenu = nil end
+    if not HeroSkins then return end
+    local target = self._baseHero or self.selectHero
+    if not HeroSkins.forHero(target) then return end
+    local skinItem = nswos.makeButton({
+        caption = 'SKIN',
+        variant = 'form',
+        width = 56,
+        height = 19,
+        textHeight = 10,
+        sfx = 'click',
+        listener = handler(self, SkillLayer.onSkinBtn)
+    })
+    self.skinmenu = ui.newMenu({skinItem})
+    self.skinmenu:setPosition(self.L.cardRight - 24 - 32 - 64, self.L.cardTop - 17.5)
+    self:addChild(self.skinmenu, 15)
 end
 
 function SkillLayer:trySetCharacterChangeButton(name, level)

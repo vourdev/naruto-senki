@@ -399,8 +399,12 @@ def sprite_head_canvas(unit: str) -> Image.Image | None:
 
 
 def battle_units() -> list[str]:
-    """Every unit that can be the player's hero in battle: roster + transform forms + paths."""
+    """Every unit that can be the player's hero in battle: roster + skins + transform forms + paths."""
+    import narsen_lint as L
     units = roster()
+    for skin in L.skin_heroes_lua():
+        if skin not in units:
+            units.append(skin)
     src = (PROJECT_ROOT / "Classes" / "Data" / "CharacterRegistry.h").read_text(encoding="utf-8")
     for form in re.findall(r'return\s+(?:HeroEnum::|")([A-Za-z0-9&]+)', src):
         if form not in units:
