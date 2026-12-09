@@ -231,6 +231,7 @@ namespace HeroEnum
 	mk_const(ShinjuRyu);
 	mk_const(MechaNaruto);
 	mk_const(JinpachiMunashi);
+	mk_const(MenmaUnmasked);
 
 	inline bool isGuardianMaster(const std::string &name)
 	{

@@ -84,6 +84,7 @@
 #include "Shinobi/Shisui.hpp"
 #include "Shinobi/Zabuza.hpp"
 #include "Shinobi/Menma.hpp"
+#include "Shinobi/MenmaUnmasked.hpp"
 #include "Shinobi/Dankato.hpp"
 #include "Shinobi/Genma.hpp"
 #include "Shinobi/Muu.hpp"
@@ -350,6 +351,7 @@ public:
 		is("Shisui")						ptr = new Shisui();
 		is("Zabuza")						ptr = new Zabuza();
 		is("Menma")							ptr = new Menma();
+		is("MenmaUnmasked")					ptr = new MenmaUnmasked();
 		is("Dankato")						ptr = new Dankato();
 		is("Genma")							ptr = new Genma();
 		is("Muu")							is_role(Role::Clone) ptr = new MuuClone();		else ptr = new Muu();

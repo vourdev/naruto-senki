@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MenmaSansyoRed</p>
+			<p type="attackValue">230</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">SansyoRed</p>
+		</data>
+		<frame>
+			<f>Menma_RasenMeletup_Move_001</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Menma_RasenMeletup_Move_001</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Menma_RasenMeletup_Move_001</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">350</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Menma/sinse.ogg</e>
+			<f>Menma_RasenMeletup_Move_001</f>
+			<f>Menma_RasenMeletup_Move_002</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Menma_RasenMeletup_Move_003</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Menma_RasenMeletup_Move_004</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Menma_RasenMeletup_Move_005</f>
+			<f>Menma_RasenMeletup_Move_006</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Menma_RasenMeletup_Move_007</f>
+			<f>Menma_RasenMeletup_Move_005</f>
+			<f>Menma_RasenMeletup_Move_006</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Menma_RasenMeletup_Move_007</f>
+			<f>Menma_RasenMeletup_Move_008</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Menma_RasenMeletup_Move_009</f>
+			<f>Menma_RasenMeletup_Move_010</f>
+			<f>Menma_RasenMeletup_Move_011</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Menma_RasenMeletup_Move_012</f>
+			<f>Menma_RasenMeletup_Move_013</f>
+			<f>Menma_RasenMeletup_Move_014</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Menma_RasenMeletup_Move_015</f>
+			<f>Menma_RasenMeletup_Move_016</f>
+			<f>Menma_RasenMeletup_Move_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Menma_RasenMeletup_Move_018</f>
+			<f>Menma_RasenMeletup_Move_019</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

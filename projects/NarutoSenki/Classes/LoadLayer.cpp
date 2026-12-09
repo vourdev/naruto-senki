@@ -397,6 +397,10 @@ void LoadLayer::perloadCharIMG(const string &name)
 		// Mitsuki -> MitsukiTBV (setTransform at the end of skill05); form loads on demand
 		loadFormOnSelectOrDefer(HeroEnum::MitsukiTBV);
 	}
+	else if (name == HeroEnum::Menma)
+	{
+		loadFormOnSelectOrDefer(HeroEnum::MenmaUnmasked);
+	}
 	else if (name == HeroEnum::Momoshiki)
 	{
 		toggleCharSheets(HeroEnum::MomoshikiImmortal, false);
@@ -631,6 +635,13 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		toggleCharSheets(HeroEnum::Torune, true);
 		KTools::prepareFileOGG(HeroEnum::Fu, true);
 		KTools::prepareFileOGG(HeroEnum::Torune, true);
+	}
+	else if (name == HeroEnum::Menma || name == HeroEnum::MenmaUnmasked)
+	{
+		toggleCharSheets(HeroEnum::Menma, true);
+		toggleCharSheets(HeroEnum::MenmaUnmasked, true);
+		KTools::prepareFileOGG(HeroEnum::Menma, true);
+		KTools::prepareFileOGG(HeroEnum::MenmaUnmasked, true);
 	}
 }
 

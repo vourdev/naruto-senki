@@ -68,6 +68,8 @@ public:
 			return HeroEnum::SaradaAdult;
 		if (currentName == HeroEnum::Mitsuki)
 			return HeroEnum::MitsukiTBV;
+		if (currentName == HeroEnum::Menma)
+			return HeroEnum::MenmaUnmasked;
 		return nullptr;
 	}
 
@@ -101,6 +103,8 @@ public:
 			return HeroEnum::ObitoWar;
 		if (name == HeroEnum::NarutoBaryon)
 			return HeroEnum::NarutoHokage;
+		if (name == HeroEnum::MenmaUnmasked)
+			return HeroEnum::Menma;
 		if (name == HeroEnum::MomoshikiImmortal)
 			return HeroEnum::Momoshiki;
 		if (name == HeroEnum::BorutoTBV)
@@ -302,7 +306,8 @@ public:
 			{"Namida", true},
 			{"Hiruko", true},
 			{"MechaNaruto", true},
-			{"JinpachiMunashi", true}};
+			{"JinpachiMunashi", true},
+			{"MenmaUnmasked", false}};
 		return kCustomHeroes;
 	}
 };

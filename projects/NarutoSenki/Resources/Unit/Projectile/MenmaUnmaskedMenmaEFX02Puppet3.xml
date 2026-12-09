@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MenmaUnmaskedMenmaEFX02Puppet3</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>MenmaUnmasked_Puppet3_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>MenmaUnmasked_Puppet3_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>MenmaUnmasked_Puppet3_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">270</p>
+			<p type="attackRangeX">70</p>
+			<p type="attackRangeY">60</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MenmaUnmasked_Blank</f>
+			<e type="setDelay">60</e>
+			<f>MenmaUnmasked_Puppet3_01</f>
+			<e type="setMove">20</e>
+			<f>MenmaUnmasked_Puppet3_02</f>
+			<f>MenmaUnmasked_Puppet3_03</f>
+			<f>MenmaUnmasked_Puppet3_04</f>
+			<f>MenmaUnmasked_Puppet3_05</f>
+			<f>MenmaUnmasked_Puppet3_06</f>
+			<f>MenmaUnmasked_Puppet3_07</f>
+			<f>MenmaUnmasked_Puppet3_08</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_Puppet3_09</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>MenmaUnmasked_Puppet3_10</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>MenmaUnmasked_Puppet3_11</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>MenmaUnmasked_Puppet3_12</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>MenmaUnmasked_Puppet3_13</f>
+			<e type="setMove">-30</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>MenmaUnmasked_Puppet3_14</f>
+			<e type="setMove">-21</e>
+			<f>MenmaUnmasked_Puppet3_15</f>
+			<e type="setMove">-15</e>
+			<f>MenmaUnmasked_Puppet3_16</f>
+			<e type="setMove">-13</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

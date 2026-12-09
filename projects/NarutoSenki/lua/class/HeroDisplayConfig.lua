@@ -35,6 +35,7 @@ HeroDisplayConfig.BaseAlias = {
     Jugo2            = 'Jugo',
     Kimimaro2        = 'Kimimaro',
     NarutoBaryon     = 'NarutoHokage',
+    MenmaUnmasked    = 'Menma',
     MomoshikiImmortal = 'Momoshiki',
     BorutoTBV        = 'Borushiki',
     KawakiAdult      = 'Kawaki',
@@ -215,6 +216,7 @@ HeroDisplayConfig.Entries = {
     Hiruko         = { kanji = '卑留呼',     name = 'HIRUKO' },
     MechaNaruto    = { kanji = '机甲鸣人',   name = 'MECHA NARUTO' },
     JinpachiMunashi = { kanji = '无梨甚八',  name = 'JINPACHI MUNASHI' },
+    MenmaUnmasked  = { kanji = '漩涡面麻',   name = 'UZUMAKI MENMA' },
     Dummy          = { kanji = '木桩傀儡',   name = 'DUMMY' },
 }
 

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MenmaUnmaskedMenmaMaS2</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>MenmaUnmasked_EFX02_14</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>MenmaUnmasked_EFX02_14</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>MenmaUnmasked_EFX02_14</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">150</p>
+			<p type="attackRangeX">100</p>
+			<p type="attackRangeY">98</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MenmaUnmasked_Blank</f>
+			<e type="setDelay">20</e>
+			<e type="setChargeB">250</e>
+			<f>MenmaUnmasked_EFX02_14</f>
+			<f>MenmaUnmasked_EFX02_15</f>
+			<f>MenmaUnmasked_EFX02_16</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>MenmaUnmasked_EFX02_17</f>
+			<f>MenmaUnmasked_EFX02_18</f>
+			<f>MenmaUnmasked_EFX02_19</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>MenmaUnmasked_EFX02_20</f>
+			<f>MenmaUnmasked_EFX02_21</f>
+			<f>MenmaUnmasked_EFX02_22</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>MenmaUnmasked_EFX02_23</f>
+			<f>MenmaUnmasked_EFX02_24</f>
+			<f>MenmaUnmasked_EFX02_25</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>MenmaUnmasked_EFX02_26</f>
+			<f>MenmaUnmasked_EFX02_27</f>
+			<f>MenmaUnmasked_EFX02_28</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setDelay">40</e>
+			<f>MenmaUnmasked_EFX02_29</f>
+			<f>MenmaUnmasked_EFX02_30</f>
+			<f>MenmaUnmasked_EFX02_31</f>
+			<e type="setAttackBox">sl_hit</e>
+			<f>MenmaUnmasked_EFX02_32</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

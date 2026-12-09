@@ -3,16 +3,17 @@
 	<action name="Idle">
 		<data>
 			<p type="attackType">Menma</p>
-			<p type="attackValue">6500</p>
-			<p type="attackRangeX">63</p>
-			<p type="attackRangeY">80</p>
+			<p type="attackValue">5500</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">74</p>
 			<p type="cd">224</p>
 		</data>
 		<frame>
 			<f>Menma_Idle_01</f>
 			<f>Menma_Idle_02</f>
 			<f>Menma_Idle_03</f>
-			<f>Menma_Idle_02</f>
+			<f>Menma_Idle_04</f>
+			<f>Menma_Idle_05</f>
 		</frame>
 	</action>
 	<action name="Walk">
@@ -30,404 +31,289 @@
 			<e type="setMove">32</e>
 			<f>Menma_Hurt_01</f>
 			<f>Menma_Hurt_02</f>
-			<e type="setSound">Audio/Menma/SFX_Damage_01.ogg</e>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
 		</frame>
 	</action>
 	<action name="AirHurt">
 		<frame>
 			<f>Menma_AirHurt_01</f>
-			<f>Menma_AirHurt_02</f>
 		</frame>
 	</action>
 	<action name="KnockDown">
 		<frame>
 			<f>Menma_KnockDown_01</f>
+			<e type="setDelay">10</e>
 			<f>Menma_KnockDown_02</f>
-			<e type="setDelay">60</e>
 			<f>Menma_KnockDown_03</f>
-			<f>Menma_KnockDown_04</f>
-			<f>Menma_KnockDown_05</f>
+			<e type="setDelay">60</e>
 		</frame>
 	</action>
 	<action name="Float">
 		<frame>
 			<f>Menma_Float_01</f>
-			<e type="setDelay">10</e>
+			<f>Menma_Float_02</f>
 		</frame>
 	</action>
 	<action name="Dead">
 		<frame>
 			<f>Menma_KnockDown_01</f>
 			<f>Menma_KnockDown_02</f>
-			<e type="setSound">Audio/Menma/SFX_Damage_01.ogg</e>
+			<f>Menma_KnockDown_03</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
 		</frame>
 	</action>
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">60</p>
+			<p type="attackValue">120</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">16</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
 			<f>Menma_NAttack_01</f>
-			<e type="setMove">20</e>
+			<e type="setSound">Audio/Menma/Naa.ogg</e>
+			<e type="setMove">30</e>
 			<f>Menma_NAttack_02</f>
-			<e type="setDelay">-2</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>Menma_NAttack_03</f>
-			<e type="setDelay">-2</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>Menma_NAttack_04</f>
-			<e type="setBullet">MenmaN1</e>
-			<e type="setBullet">MenmaN1SAP</e>
-			<e type="setMove">5</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_NAttack_05</f>
-			<e type="setMove">2</e>
+			<e type="setMove">30</e>
 			<f>Menma_NAttack_06</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>Menma_NAttack_07</f>
-			<e type="setDelay">4</e>
 			<f>Menma_NAttack_08</f>
-			<e type="setMove">10</e>
-			<e type="setBullet">MenmaN2</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>Menma_NAttack_09</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>Menma_NAttack_10</f>
+			<e type="setMove">40</e>
 			<f>Menma_NAttack_11</f>
+			<e type="setSound">Audio/Menma/Jedug.ogg</e>
 			<f>Menma_NAttack_12</f>
-			<e type="setDelay">3</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>Menma_NAttack_13</f>
-			<e type="setMove">23</e>
 			<f>Menma_NAttack_14</f>
-			<e type="setCharge">120</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>Menma_NAttack_15</f>
-			<e type="setDelay">8</e>
-			<e type="setBullet">MenmaN3</e>
-			<e type="setMove">7</e>
+			<e type="setSound">Audio/Menma/kerai.ogg</e>
+			<e type="setMove">60</e>
 			<f>Menma_NAttack_16</f>
-			<e type="setMove">3</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>Menma_NAttack_17</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>Menma_NAttack_18</f>
-			<f>Menma_NAttack_14</f>
-			<e type="setCharge">180</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>Menma_NAttack_19</f>
-			<e type="setBullet">MenmaN4</e>
 			<f>Menma_NAttack_20</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setSound">Audio/Menma/Crtt.ogg</e>
 			<f>Menma_NAttack_21</f>
-			<e type="setDelay">10</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>Menma_NAttack_22</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>Menma_NAttack_23</f>
-			<e type="setBullet">MenmaN5</e>
-			<f>Menma_NAttack_24</f>
-			<f>Menma_NAttack_25</f>
 		</frame>
 	</action>
 	<action name="skill01">
 		<data>
-			<p type="attackType">cAttack</p>
-			<p type="attackValue">1025</p>
-			<p type="attackRangeX">64</p>
-			<p type="attackRangeY">64</p>
-			<p type="cd">10</p>
-			<p type="combatPoint">1440</p>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">360</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">18</p>
 		</data>
 		<frame>
-			<f>Menma_1696079630384</f>
-			<e type="setSound">Audio/Menma/1.ogg</e>
 			<f>Menma_Skill01_01</f>
-			<e type="setChargeB">120</e>
+			<e type="setMove">104</e>
 			<f>Menma_Skill01_02</f>
-			<e type="setChargeB">180</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/Menma/Jebud.ogg</e>
 			<f>Menma_Skill01_03</f>
-			<e type="setMove">50</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill01_04</f>
-			<e type="setMove">10</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill01_05</f>
-			<e type="setMove">5</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill01_06</f>
-			<e type="setAttackBox">b_hit</e>
-			<e type="setBullet">MenmaEFX01</e>
-			<e type="setBullet">MenmaBrock</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill01_07</f>
-			<e type="setDelay">6</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill01_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Menma_Skill01_09</f>
+			<f>Menma_Skill01_10</f>
 		</frame>
 	</action>
 	<action name="skill02">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">200</p>
-			<p type="attackRangeX">110</p>
-			<p type="attackRangeY">80</p>
-			<p type="cd">15</p>
-			<p type="combatPoint">1840</p>
+			<p type="attackValue">340</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">19</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Menma/2.ogg</e>
-			<e type="setBullet">MenmaEFX02Puppet1</e>
-			<f>Menma_NAttack_19</f>
-			<e type="setAttackBox">ab_hit</e>
-			<f>Menma_NAttack_20</f>
-			<f>Menma_NAttack_21</f>
-			<e type="setMon">MenmaMaS2</e>
-			<f>Menma_NAttack_21</f>
-			<e type="setAttackBox">ab_hit</e>
-			<f>Menma_NAttack_21</f>
-			<f>Menma_NAttack_21</f>
-			<f>Menma_NAttack_21</f>
-			<f>Menma_NAttack_21</f>
-			<f>Menma_NAttack_21</f>
-			<f>Menma_NAttack_21</f>
-			<e type="setBullet">MenmaEFX02Puppet3</e>
+			<f>Menma_Skill02_01</f>
+			<f>Menma_Skill02_02</f>
+			<e type="setSound">Audio/Menma/kumen.ogg</e>
+			<f>Menma_Skill02_03</f>
+			<e type="setMon">MenmaSansyoBlue</e>
+			<f>Menma_Skill02_04</f>
 		</frame>
 	</action>
 	<action name="skill03">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">230</p>
-			<p type="attackRangeX">115</p>
-			<p type="attackRangeY">80</p>
-			<p type="cd">25</p>
-			<p type="combatPoint">2060</p>
+			<p type="attackValue">260</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">5</p>
+			<p type="cd">20</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Menma/3.ogg</e>
-			<f>Menma_NAttack_18</f>
-			<e type="setCharge">270</e>
-			<f>Menma_NAttack_14</f>
 			<f>Menma_Skill03_01</f>
-			<e type="setBullet">MenmaN1SAP</e>
-			<e type="setAttackBox">b_hit</e>
 			<f>Menma_Skill03_02</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">ab_hit</e>
 			<f>Menma_Skill03_03</f>
-			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/Menma/hewan.ogg</e>
+			<e type="setAttackBox">ab_hit</e>
 			<f>Menma_Skill03_04</f>
-			<e type="setBullet">MenmaDust</e>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill03_05</f>
-			<e type="setDelay">-3</e>
 			<f>Menma_Skill03_06</f>
-			<e type="setBullet">MenmaN1SAP</e>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill03_07</f>
-			<e type="setDelay">-3</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill03_08</f>
-			<e type="setBullet">MenmaDust</e>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill03_09</f>
-			<e type="setDelay">-3</e>
 			<f>Menma_Skill03_10</f>
-			<e type="setBullet">MenmaN1SAP</e>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill03_11</f>
-			<e type="setDelay">-3</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill03_12</f>
-			<e type="setBullet">MenmaDust</e>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill03_13</f>
-			<e type="setDelay">-3</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>Menma_Skill03_14</f>
-			<e type="setBullet">MenmaN1SAP</e>
-			<e type="setMon">MenmaMaS3</e>
-			<e type="setAttackBox">o_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill03_15</f>
-			<e type="setBullet">MenmaDust</e>
-			<e type="setAttackBox">o_hit</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>Menma_Skill03_16</f>
-			<e type="setBullet">MenmaN1SAP</e>
-			<e type="setDelay">-3</e>
 			<f>Menma_Skill03_17</f>
-			<e type="setDelay">-3</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>Menma_Skill03_18</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Menma_Skill03_19</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Menma_Skill03_20</f>
+			<f>Menma_Skill03_21</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Menma_Skill03_22</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Menma_Skill03_23</f>
+			<f>Menma_Skill03_24</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Menma_Skill03_25</f>
+			<f>Menma_Skill03_26</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Menma_Skill03_27</f>
+			<f>Menma_Skill03_28</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Menma_Skill03_29</f>
+			<f>Menma_Skill03_30</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Menma_Skill03_31</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Menma_Skill03_32</f>
+			<f>Menma_Skill03_33</f>
 		</frame>
 	</action>
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">200</p>
-			<p type="attackRangeX">130</p>
-			<p type="attackRangeY">90</p>
+			<p type="attackValue">640</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">32</p>
 			<p type="cd">1</p>
-			<p type="combatPoint">3360</p>
 		</data>
 		<frame>
-			<f>Menma_Skill01_08</f>
-			<e type="setDelay">-5</e>
-			<f>Menma_NAttack_14</f>
-			<e type="setSound">Audio/Menma/4.ogg</e>
-			<e type="setCommand">findTarget</e>
-			<e type="setCommand">setTransport</e>
-			<f>Menma_NAttack_18</f>
-			<e type="setAttackBox">b_hit</e>
-			<f>Menma_1696079630384</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/Menma/rasenli.ogg</e>
 			<f>Menma_Skill04_01</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setSound">Audio/Menma/ougis.ogg</e>
 			<f>Menma_Skill04_02</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>Menma_Skill04_03</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>Menma_Skill04_04</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill04_05</f>
+			<e type="setAttackBox">a_hit</e>
 			<f>Menma_Skill04_06</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill04_07</f>
-			<e type="setCharge">50</e>
-			<e type="setBullet">MenmaDust</e>
-			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>Menma_Skill04_08</f>
-			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill04_09</f>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setBullet">MenmaDust</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>Menma_Skill04_10</f>
-			<e type="setAttackBox">c_hit</e>
+			<e type="setMon">MenmaSansyoGreen</e>
 			<f>Menma_Skill04_11</f>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setBullet">MenmaDust</e>
+			<e type="setMon">MenmaSansyoRed</e>
 			<f>Menma_Skill04_12</f>
-			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill04_13</f>
-			<e type="setBullet">MenmaDust</e>
-			<e type="setMon">MenmaMaS4</e>
-			<e type="setBullet">MenmaD4</e>
-			<e type="setBullet">MenmaBRoll</e>
 			<f>Menma_Skill04_14</f>
-			<f>Menma_Skill04_15</f>
-			<e type="setBullet">MenmaBRoll</e>
-			<f>Menma_Skill04_16</f>
 		</frame>
 	</action>
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">160</p>
-			<p type="attackRangeX">160</p>
-			<p type="attackRangeY">100</p>
+			<p type="attackValue">760</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">15</p>
 			<p type="cd">1</p>
-			<p type="combatPoint">0</p>
 		</data>
 		<frame>
+			<e type="setOugis">10</e>
 			<f>Menma_Skill05_01</f>
 			<f>Menma_Skill05_02</f>
-			<e type="setCommand">setInvincible</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill05_03</f>
-			<e type="setOugis">10</e>
 			<f>Menma_Skill05_04</f>
-			<e type="setSound">Audio/Menma/5.ogg</e>
 			<f>Menma_Skill05_05</f>
-			<e type="setAttackBox">b_hit</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill05_06</f>
-			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill05_07</f>
-			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill05_08</f>
-			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>Menma_Skill05_09</f>
 			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill05_10</f>
-			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill05_11</f>
-			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>Menma_Skill05_12</f>
 			<e type="setAttackBox">c_hit</e>
 			<f>Menma_Skill05_13</f>
-			<e type="setAttackBox">c_hit</e>
+			<e type="setAttackBox">a_hit</e>
 			<f>Menma_Skill05_14</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Menma_Kurama_01</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Menma_Kurama_02</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Menma_Kurama_03</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Menma_Kurama_04</f>
-			<f>Menma_Kurama_05</f>
-			<f>Menma_Kurama_06</f>
-			<f>Menma_Kurama_07</f>
-			<f>Menma_Kurama_08</f>
-			<f>Menma_Kurama_09</f>
-			<f>Menma_Kurama_10</f>
-			<f>Menma_Kurama_11</f>
-			<f>Menma_Kurama_12</f>
-			<f>Menma_Kurama_13</f>
-			<f>Menma_Kurama_14</f>
-			<f>Menma_Kurama_15</f>
-			<f>Menma_Kurama_16</f>
-			<f>Menma_Kurama_17</f>
-			<f>Menma_Kurama_18</f>
-			<e type="setAttackBox">f2_hit</e>
-			<f>Menma_Kurama_19</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_20</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_21</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_22</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_23</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_24</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_25</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_26</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_27</f>
-			<f>Menma_Kurama_28</f>
-			<f>Menma_Kurama_29</f>
-			<f>Menma_Kurama_30</f>
-			<f>Menma_Kurama_31</f>
-			<f>Menma_Kurama_32</f>
-			<f>Menma_Kurama_27</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_28</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_29</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_30</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_31</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_32</f>
-			<e type="setBullet">MenmaEnd5</e>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_27</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_28</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_29</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_30</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_31</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_32</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_27</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_28</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_29</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_30</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_31</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_32</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_27</f>
-			<f>Menma_Kurama_28</f>
-			<f>Menma_Kurama_29</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_30</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_31</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Menma_Kurama_32</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setCommand">reInvincible</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Menma_Skill05_15</f>
+			<f>Menma_Skill05_16</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setMon">MenmaFireRain</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Menma_Skill05_17</f>
+			<f>Menma_Skill05_18</f>
+			<e type="setTransform">40</e>
 		</frame>
 	</action>
 </unit>

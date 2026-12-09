@@ -3936,4 +3936,25 @@
 	<path src="Konan">Audio\Konan\skill2.ogg</path>
 	<path src="Konan">Audio\Konan\skill3.ogg</path>
 	<path src="Konan">Audio\Konan\skill4.ogg</path>
+	<path src="MenmaUnmasked">Audio\MenmaUnmasked\N2.ogg</path>
+	<path src="MenmaUnmasked">Audio\MenmaUnmasked\N3.ogg</path>
+	<path src="MenmaUnmasked">Audio\MenmaUnmasked\N4.ogg</path>
+	<path src="MenmaUnmasked">Audio\MenmaUnmasked\N5.ogg</path>
+	<path src="MenmaUnmasked">Audio\MenmaUnmasked\SFX_Damage_01.ogg</path>
+	<path src="MenmaUnmasked">Audio\MenmaUnmasked\1.ogg</path>
+	<path src="MenmaUnmasked">Audio\MenmaUnmasked\2.ogg</path>
+	<path src="MenmaUnmasked">Audio\MenmaUnmasked\3.ogg</path>
+	<path src="MenmaUnmasked">Audio\MenmaUnmasked\4.ogg</path>
+	<path src="MenmaUnmasked">Audio\MenmaUnmasked\ougis.ogg</path>
+	<path src="MenmaUnmasked">Audio\MenmaUnmasked\5.ogg</path>
+	<path src="Menma">Audio\Menma\Altar.ogg</path>
+	<path src="Menma">Audio\Menma\sinse.ogg</path>
+	<path src="Menma">Audio\Menma\Naa.ogg</path>
+	<path src="Menma">Audio\Menma\Jedug.ogg</path>
+	<path src="Menma">Audio\Menma\kerai.ogg</path>
+	<path src="Menma">Audio\Menma\Crtt.ogg</path>
+	<path src="Menma">Audio\Menma\Jebud.ogg</path>
+	<path src="Menma">Audio\Menma\kumen.ogg</path>
+	<path src="Menma">Audio\Menma\hewan.ogg</path>
+	<path src="Menma">Audio\Menma\rasenli.ogg</path>
 </file>

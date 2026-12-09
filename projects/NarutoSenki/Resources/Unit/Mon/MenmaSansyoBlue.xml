@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MenmaSansyoBlue</p>
+			<p type="attackValue">340</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">SansyoBlue</p>
+		</data>
+		<frame>
+			<f>Menma_AltarWave_Move_001</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Menma_AltarWave_Move_001</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Menma_AltarWave_Move_001</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">450</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Menma_AltarWave_Move_001</f>
+			<e type="setSound">Audio/Menma/Altar.ogg</e>
+			<f>Menma_AltarWave_Move_002</f>
+			<e type="setAttackBox">ct_hit</e>
+			<f>Menma_AltarWave_Move_003</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Menma_AltarWave_Move_004</f>
+			<f>Menma_AltarWave_Move_005</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>Menma_AltarWave_Move_006</f>
+			<f>Menma_AltarWave_Move_007</f>
+			<f>Menma_AltarWave_Move_008</f>
+			<f>Menma_AltarWave_Move_009</f>
+			<f>Menma_AltarWave_Move_010</f>
+			<f>Menma_AltarWave_Move_011</f>
+			<f>Menma_AltarWave_Move_012</f>
+			<f>Menma_AltarWave_Move_013</f>
+			<f>Menma_AltarWave_Move_014</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

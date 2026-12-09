@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MenmaUnmaskedMenmaEFX01</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">49</p>
+			<p type="attackRangeY">47</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MenmaUnmasked_EFX01_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>MenmaUnmasked_EFX01_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>MenmaUnmasked_EFX01_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">200</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MenmaUnmasked_EFX01_01</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EFX01_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EFX01_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EFX01_04</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EFX01_05</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EFX01_06</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EFX01_07</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EFX01_08</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EFX01_09</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EFX01_10</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
