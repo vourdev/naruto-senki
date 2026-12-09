@@ -59,6 +59,7 @@ public:
 	{
 		unschedule(schedule_selector(CharacterBase::resumeAction));
 		restoreBaseActions();
+		removeActiveBuff("cBuff");
 	}
 
 	void resumeAction(float dt) override
