@@ -3760,12 +3760,12 @@
 	<path src="Namida">Audio\Namida\chg_deepa.ogg</path>
 	<path src="Namida">Audio\Namida\winding.ogg</path>
 	<path src="Namida">Audio\Namida\namida_sound_juts.ogg</path>
-	<path src="Intro">Audio\\Intro\\Eida.ogg</path>
-	<path src="Ougis">Audio\\Ougis\\Eida_ougis.ogg</path>
-	<path src="Intro">Audio\\Intro\\Mamushi.ogg</path>
-	<path src="Ougis">Audio\\Ougis\\Mamushi_ougis.ogg</path>
-	<path src="Intro">Audio\\Intro\\Namida.ogg</path>
-	<path src="Ougis">Audio\\Ougis\\Namida_ougis.ogg</path>
+	<path src="Intro">Audio\Intro\Eida.ogg</path>
+	<path src="Ougis">Audio\Ougis\Eida_ougis.ogg</path>
+	<path src="Intro">Audio\Intro\Mamushi.ogg</path>
+	<path src="Ougis">Audio\Ougis\Mamushi_ougis.ogg</path>
+	<path src="Intro">Audio\Intro\Namida.ogg</path>
+	<path src="Ougis">Audio\Ougis\Namida_ougis.ogg</path>
 	<path src="Raikage3">Audio\Raikage3\step3.ogg</path>
 	<path src="Raikage3">Audio\Raikage3\hah.ogg</path>
 	<path src="Raikage3">Audio\Raikage3\raikage_dead.ogg</path>
@@ -3820,7 +3820,7 @@
 	<path src="Toneri">Audio\Toneri\5.ogg</path>
 	<path src="Toneri">Audio\Toneri\5_1.ogg</path>
 	<path src="Toneri">Audio\Toneri\5_2.ogg</path>
-	<path src="Ougis">Audio\\Ougis\\Raikage3_ougis.ogg</path>
+	<path src="Ougis">Audio\Ougis\Raikage3_ougis.ogg</path>
 	<path src="Hiruko">Audio\Hiruko\watere1.ogg</path>
 	<path src="Hiruko">Audio\Hiruko\hit.ogg</path>
 	<path src="Hiruko">Audio\Hiruko\matigaring.ogg</path>

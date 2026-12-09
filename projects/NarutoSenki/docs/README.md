@@ -31,7 +31,7 @@ dan **bagaimana mengerjakan tugas umum** tanpa harus membaca seluruh repo lebih 
 Semua dijalankan dari folder project (`NarutoSenki-Blacksoul/projects/NarutoSenki`):
 
 ```bash
-./tools/narsen check --all          # integritas 153 unit: XML, frame, audio, registrasi, UI
+./tools/narsen check --all          # integritas 170 unit: XML, frame, audio, registrasi, UI
 python3 -m unittest discover -s tools/tests
 ./tools/narsen build --debug        # atau --release (wajib saat merge ke main)
 ```
