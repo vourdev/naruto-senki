@@ -87,6 +87,9 @@ class FrameAlignmentTests(unittest.TestCase):
     def test_naruto_baryon_skill_vertical_alignment(self):
         self._assert_hero_skills_grounded("NarutoBaryon", max_bot_y=45.0, min_bot_y=-65.0)
 
+    def test_temari_skill_vertical_alignment(self):
+        self._assert_hero_skills_grounded("Temari", max_bot_y=25.0, min_bot_y=-95.0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">TemariBugPillar</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">BugPillar</p>
+		</data>
+		<frame>
+			<f>Temari_kazei_23</f>
+			<f>Temari_kazei_24</f>
+			<f>Temari_kazei_25</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Temari_kazei_23</f>
+			<f>Temari_kazei_24</f>
+			<f>Temari_kazei_25</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">300</p>
+			<p type="attackRangeY">320</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">100</e>
+			<f>Temari_kazei_23</f>
+			<e type="setSound">Audio/Temari/WindEffect5.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_24</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_25</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_23</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_24</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_25</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_23</f>
+			<e type="setSound">Audio/Temari/WindEffect5.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_24</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_25</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_23</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_24</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Temari_kazei_25</f>
+			<f>Temari_kazei_23</f>
+			<e type="setSound">Audio/Temari/WindEffect5.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_24</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_25</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_23</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_24</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_25</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_23</f>
+			<e type="setSound">Audio/Temari/WindEffect5.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_24</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_25</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_23</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_24</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_25</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_23</f>
+			<e type="setSound">Audio/Temari/WindEffect5.ogg</e>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_24</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_25</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_23</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_24</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Temari_kazei_25</f>
+			<e type="setAttackBox">f2_hit</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
