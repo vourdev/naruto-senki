@@ -191,6 +191,19 @@ class V12MwfRosterTests(unittest.TestCase):
                 if rx_node is not None and rx_node.text:
                     self.assertLessEqual(int(rx_node.text), 112, f"{hero} {slot} attackRangeX too large: {rx_node.text}")
 
+    def test_toneri_stance_single_tap_nattack(self) -> None:
+        hpp = (CLASSES_ROOT / "Core" / "Shinobi" / "Toneri.hpp").read_text(encoding="utf-8")
+        self.assertIn("canCancelNAttackOnRelease() const override", hpp)
+        self.assertIn("!isStanceActive()", hpp)
+        xml_root = ET.parse(UNIT_ROOT / "Ninja" / "Toneri" / "Toneri.xml").getroot()
+        s3 = xml_root.find("./action[@name='skill03']")
+        self.assertEqual(s3.find("./data/p[@type='attackType']").text.strip(), "cBuff")
+        s12 = xml_root.find("./action[@name='skill12']")
+        evs = [(e.get("type"), (e.text or "").strip()) for e in s12.findall("./frame/e")]
+        self.assertIn(("setCommand", "findTarget"), evs)
+        self.assertIn(("setCommand", "setTransport"), evs)
+        self.assertTrue(any(t == "setActionResume" for t, _ in evs))
+
     def test_roster_layout_opsi_b_and_suigetsu_diamond(self) -> None:
         basic_lua = (LUA_ROOT / "class" / "basic.lua").read_text(encoding="utf-8")
         tokens = re.findall(
