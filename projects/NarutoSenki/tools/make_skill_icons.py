@@ -22,7 +22,16 @@ sys.path.insert(0, str(TOOLS_DIR))
 import import_lib as L  # noqa: E402
 
 RES = TOOLS_DIR.parent / "Resources"
-WORKSPACE = TOOLS_DIR.parent.parent.parent.parent
+
+
+def _find_workspace() -> Path:
+    for parent in TOOLS_DIR.parents:
+        if (parent / "raw_assets").is_dir():
+            return parent
+    return TOOLS_DIR.parent.parent.parent.parent
+
+
+WORKSPACE = _find_workspace()
 NSWOS_RING_SRC = (
     WORKSPACE
     / "raw_assets"

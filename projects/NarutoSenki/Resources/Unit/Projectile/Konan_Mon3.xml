@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Konan_Mon3</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">49</p>
+			<p type="attackRangeY">47</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Konan_Mon3_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Konan_Mon3_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">120</p>
+			<p type="attackRangeX">16</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setChargeB">40</e>
+			<f>Konan_Mon3_01</f>
+			<e type="setSound">Audio/Konan/wind.ogg</e>
+			<e type="setChargeB">40</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon3_02</f>
+			<e type="setChargeB">40</e>
+			<f>Konan_Mon3_03</f>
+			<e type="setChargeB">40</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon3_04</f>
+			<e type="setChargeB">40</e>
+			<f>Konan_Mon3_05</f>
+			<e type="setChargeB">40</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon3_06</f>
+			<e type="setChargeB">40</e>
+			<f>Konan_Mon3_07</f>
+			<e type="setChargeB">40</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon3_08</f>
+			<e type="setChargeB">40</e>
+			<f>Konan_Mon3_09</f>
+			<e type="setChargeB">40</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>Konan_Mon3_10</f>
+			<e type="setChargeB">40</e>
+			<f>Konan_Mon3_11</f>
+			<e type="setChargeB">40</e>
+			<f>Konan_Mon3_12</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

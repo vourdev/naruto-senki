@@ -3927,4 +3927,13 @@
 	<path src="JinpachiMunashi">Audio\JinpachiMunashi\Effect1.ogg</path>
 	<path src="JinpachiMunashi">Audio\JinpachiMunashi\JinpaciSkill3.ogg</path>
 	<path src="JinpachiMunashi">Audio\JinpachiMunashi\JinpaciSkill5.ogg</path>
+	<path src="Konan">Audio\Konan\wind.ogg</path>
+	<path src="Konan">Audio\Konan\shoot.ogg</path>
+	<path src="Konan">Audio\Konan\hurt.ogg</path>
+	<path src="Konan">Audio\Konan\dead.ogg</path>
+	<path src="Konan">Audio\Konan\nattack.ogg</path>
+	<path src="Konan">Audio\Konan\skill1.ogg</path>
+	<path src="Konan">Audio\Konan\skill2.ogg</path>
+	<path src="Konan">Audio\Konan\skill3.ogg</path>
+	<path src="Konan">Audio\Konan\skill4.ogg</path>
 </file>
