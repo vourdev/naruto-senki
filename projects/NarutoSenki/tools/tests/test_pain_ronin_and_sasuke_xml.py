@@ -1,3 +1,4 @@
+import re
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -47,6 +48,37 @@ class CombatXmlFixesTest(unittest.TestCase):
         self.assertIn("getPersistentOwner()", set_mon)
         self.assertIn("clearDanglingRefs(this)", (CLASSES / "Element.cpp").read_text())
         self.assertIn("clearDanglingRefs(this)", (CLASSES / "Core" / "Projectile" / "Bullet.hpp").read_text())
+
+    def test_shinden_sasuke_nattack_has_kick_hitbox_and_calibrated_reach(self):
+        root = ET.parse(RES / "Ninja" / "ShindenSasuke" / "ShindenSasuke.xml").getroot()
+        natt = root.find("./action[@name='nAttack']")
+        self.assertIsNotNone(natt)
+        children = list(natt.find("./frame"))
+
+        kick_sfx_idx = next(
+            i for i, c in enumerate(children)
+            if c.tag == "e" and c.attrib.get("type") == "setSound" and (c.text or "").strip().endswith("Kick.ogg")
+        )
+        post_kick_idx = next(
+            i for i, c in enumerate(children)
+            if c.tag == "f" and (c.text or "").strip() == "ShindenSasuke_NAttack_12"
+        )
+        kick_hitboxes = [
+            (c.text or "").strip()
+            for c in children[kick_sfx_idx:post_kick_idx]
+            if c.tag == "e" and c.attrib.get("type") == "setAttackBox"
+        ]
+        self.assertTrue(kick_hitboxes, "ShindenSasuke nAttack kick (NAttack_08..11) must emit a setAttackBox")
+
+        hpp = (CLASSES / "Core" / "Shinobi" / "ShindenSasuke.hpp").read_text(encoding="utf-8")
+        m = re.search(
+            r"State::NATTACK\)\s*return\s+MIN\(drawn,\s*front\s*\?\s*([\d.]+)f\s*:\s*([\d.]+)f\)",
+            hpp,
+        )
+        self.assertIsNotNone(m, "ShindenSasuke::getAttackReach must clamp State::NATTACK front/back reach")
+        front_cap, back_cap = float(m.group(1)), float(m.group(2))
+        self.assertGreaterEqual(front_cap, 96.0, "NATTACK front reach must accommodate kick & sword drawn contact")
+        self.assertLessEqual(back_cap, 32.0, "NATTACK back reach must stay tight to avoid behind-the-back hits")
 
 
 if __name__ == "__main__":

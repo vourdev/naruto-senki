@@ -302,24 +302,25 @@
 		</data>
 		<frame>
 			<e type="setCommand">setInvincible</e>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
 			<f>ObitoRikudou_Skill041_01</f>
 			<f>ObitoRikudou_Skill041_02</f>
 			<e type="setSound">Audio/ObitoRikudou/s4.ogg</e>
 			<f>ObitoRikudou_Skill041_03</f>
 			<f>ObitoRikudou_Skill041_04</f>
 			<f>ObitoRikudou_Skill041_05</f>
-			<e type="setChargeB">20</e>
 			<e type="setSound">Audio/ObitoRikudou/s4_1.ogg</e>
 			<f>ObitoRikudou_Skill041_06</f>
-			<e type="setChargeB">300</e>
+			<e type="setChargeB">20</e>
 			<f>ObitoRikudou_Skill041_07</f>
-			<e type="setChargeB">150</e>
+			<e type="setChargeB">15</e>
 			<f>ObitoRikudou_Skill041_08</f>
-			<e type="setChargeB">70</e>
-			<f>ObitoRikudou_Skill041_09</f>
-			<e type="setChargeB">30</e>
-			<f>ObitoRikudou_Skill041_10</f>
 			<e type="setChargeB">10</e>
+			<f>ObitoRikudou_Skill041_09</f>
+			<e type="setChargeB">10</e>
+			<f>ObitoRikudou_Skill041_10</f>
+			<e type="setChargeB">5</e>
 			<e type="setSound">Audio/ObitoRikudou/s4_2.ogg</e>
 			<f>ObitoRikudou_Skill041_11</f>
 			<e type="setAttackBox">ac_hit</e>
@@ -331,7 +332,7 @@
 			<e type="setAttackBox">o_hit</e>
 			<f>ObitoRikudou_Skill041_16</f>
 			<f>ObitoRikudou_Skill041_17</f>
-			<e type="setBullet">ObitoRikudouSamba</e>
+			<e type="setMon">ObitoRikudouSamba</e>
 			<f>ObitoRikudou_Blank</f>
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setTransport</e>

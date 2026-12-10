@@ -90,6 +90,7 @@
 			<f>ShindenSasuke_NAttack_08</f>
 			<e type="setSound">Audio/ShindenSasuke/Kick.ogg</e>
 			<f>ShindenSasuke_NAttack_09</f>
+			<e type="setAttackBox">n_hit</e>
 			<f>ShindenSasuke_NAttack_10</f>
 			<f>ShindenSasuke_NAttack_11</f>
 			<f>ShindenSasuke_NAttack_12</f>

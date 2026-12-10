@@ -136,7 +136,7 @@ class FrameAlignmentTests(unittest.TestCase):
             src = f.read()
         self.assertIn("getAttackReach(bool front) override", src)
         self.assertIn("getDrawnAttackReach(front)", src)
-        self.assertIn("front ? 72.0f : 32.0f", src)
+        self.assertIn("front ? 115.0f : 32.0f", src)
         root = ET.parse(os.path.join(UNIT_DIR, "ShindenSasuke", "ShindenSasuke.xml")).getroot()
         rng = root.find("./action[@name='nAttack']/data/p[@type='attackRangeX']")
         self.assertEqual(rng.text.strip(), "36")
