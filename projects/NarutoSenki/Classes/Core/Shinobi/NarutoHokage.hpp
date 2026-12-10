@@ -3,13 +3,13 @@
 
 /**
  * NarutoHokage — Base Seventh Hokage form transforms via Ougi 2 (skill05) into NarutoBaryon.
- * Baryon Mode deals heavy burst damage for 12 seconds, then drains Naruto's life force
- * (dies at 12s) and reverts to base NarutoHokage upon respawning.
+ * Baryon Mode deals heavy burst damage for 20 seconds, then drains Naruto's life force
+ * (dies at 20s) and reverts to base NarutoHokage upon respawning.
  */
 class NarutoHokage : public GenericShinobi
 {
 public:
-	static constexpr float kBaryonDuration = 12.0f;
+	static constexpr float kBaryonDuration = 20.0f;
 
 	void setID(const string &name, Role role, Group group) override
 	{
@@ -18,7 +18,7 @@ public:
 		if (name == HeroEnum::NarutoBaryon)
 		{
 			upsertActiveBuff("baryon_mode", "NarutoBaryon_skill5.png", kBaryonDuration, true,
-							 "BARYON MODE", "Baryon Mode active: 12s before chakra exhaustion.", BuffCategory::Special);
+							 "BARYON MODE", "Baryon Mode active: 20s before chakra exhaustion.", BuffCategory::Special);
 			// Online clients only mirror the host: the host owns the timer and the death.
 			if (!isOnlineClientPuppet())
 			{

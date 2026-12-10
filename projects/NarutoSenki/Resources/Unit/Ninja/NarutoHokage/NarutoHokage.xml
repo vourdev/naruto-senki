@@ -395,7 +395,10 @@
 			<e type="setSound">Audio/NarutoHokage/DS.ogg</e>
 			<e type="setAttackBox">f_hit</e>
 			<f>NarutoHokage_Skill04_16</f>
+			<f>NarutoHokage_BNW_01</f>
 			<e type="setMon">NarutoHokageFakeKisame</e>
+			<f>NarutoHokage_BNW_02</f>
+			<f>NarutoHokage_BNW_03</f>
 			<e type="setAttackBox">s_hit</e>
 			<f>NarutoHokage_Skill04_17</f>
 			<e type="setAttackBox">s_hit</e>
@@ -434,6 +437,7 @@
 			<e type="setBullet">NarutoHokageRA</e>
 			<f>NarutoHokage_Idle_03</f>
 			<e type="setDelay">10</e>
+			<f>NarutoHokage_Idle_02</f>
 			<e type="setTransform">40</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
