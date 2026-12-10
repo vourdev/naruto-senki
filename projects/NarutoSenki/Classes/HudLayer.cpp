@@ -515,9 +515,10 @@ void HudLayer::initHeroInterface()
 		if (pauseNenu)
 			pauseNenu->setVisible(false);
 		auto skull = Sprite::create(nswos::path("hud/musou_skull").c_str());
+		float badgeScale = 0.47f;
 		if (skull)
 		{
-			const float badgeScale = 78.0f / skull->getContentSize().width;
+			badgeScale = (winHeight * 0.28f) / MAX(1.0f, skull->getContentSize().height);
 			auto skullItem = MenuItemSprite::create(skull, nullptr, nullptr, this, menu_selector(HudLayer::pauseButtonClick));
 			skullItem->setAnchorPoint(Vec2(1, 1));
 			skullItem->setScale(badgeScale);
@@ -527,13 +528,22 @@ void HudLayer::initHeroInterface()
 			addChild(skullMenu, 5000);
 		}
 
-		_musouKillLabel = CCLabelBMFont::create("0", nswos::kFont);
-		_musouKillLabel->setScale(nswos::textScale(nswos::kFont, 15.0f));
-		_musouKillLabel->setColor(ccc3(220, 40, 40));
+		// Spiky crimson kill count (Fonts::Red, 44px lineHeight) centered in the lower splatter
+		// directly beneath the skull; +8*scale compensates for red.fnt glyph yoffset.
+		constexpr float kMusouKillScale = 27.0f / 44.0f;
+		const float badgeW = skull ? skull->getContentSize().width : 220.0f;
+		const float badgeH = skull ? skull->getContentSize().height : 190.0f;
+		const float killX = winWidth - (70.0f / 220.0f) * badgeW * badgeScale;
+		const float killY = winHeight - (108.0f / 190.0f) * badgeH * badgeScale + 8.0f * kMusouKillScale;
+
+		_musouKillLabel = CCLabelBMFont::create("0", Fonts::Red);
+		_musouKillLabel->setScale(kMusouKillScale);
 		_musouKillLabel->setAnchorPoint(Vec2(0.5f, 0.5f));
-		_musouKillLabel->setPosition(Vec2(winWidth - 24.0f, winHeight - 36.0f));
+		_musouKillLabel->setPosition(Vec2(killX, killY));
 		addChild(_musouKillLabel, 5001);
-		gameClock->setPosition(Vec2(winWidth - 8.0f, winHeight - 66.0f));
+
+		gameClock->setAnchorPoint(Vec2(0.5f, 0.5f));
+		gameClock->setPosition(Vec2(winWidth / 2, _killScoreY));
 	}
 
 	auto currentPlayer = getGameLayer()->currentPlayer;
@@ -576,8 +586,15 @@ void HudLayer::initHeroInterface()
 	coinLabel->setAnchorPoint(Vec2(1, 0.5f));
 	addChild(coinLabel, 5001);
 	_shopLabelW = -1;
-	layoutShopButton();
-	schedule(schedule_selector(HudLayer::updateShopButton), 0.1f);
+	if (s_GameMode == GameMode::Musou)
+	{
+		coinLabel->setVisible(false);
+	}
+	else
+	{
+		layoutShopButton();
+		schedule(schedule_selector(HudLayer::updateShopButton), 0.1f);
+	}
 
 	// init NATTACK Button
 	nAttackButton = ActionButton::create(getSpriteFrame("nswos_n_attack.png") ? "nswos_n_attack.png" : "n_attack.png");
@@ -745,67 +762,70 @@ void HudLayer::initHeroInterface()
 
 	// init gear
 	updateGears();
-	miniLayer = Layer::create();
-	miniLayer->setAnchorPoint(Vec2(0, 0));
-	miniLayer->setPosition(Vec2(winWidth - 112, winHeight - 38));
-
-	for (auto tower : getGameLayer()->_TowerArray)
+	if (s_GameMode != GameMode::Musou)
 	{
-		const char *path = "";
-		MiniIcon *mi;
-		if (tower->getGroup() == currentPlayer->getGroup())
-			path = "tower_icon1.png";
-		else
-			path = "tower_icon2.png";
-		mi = MiniIcon::create(path, false);
-		mi->_delegate = miniLayer;
-		miniLayer->addChild(mi);
-		mi->updatePosition(tower->getSpawnPoint());
-		mi->setCharId(tower->getCharId());
+		miniLayer = Layer::create();
+		miniLayer->setAnchorPoint(Vec2(0, 0));
+		miniLayer->setPosition(Vec2(winWidth - 112, winHeight - 38));
 
-		_towerIconArray.push_back(mi);
-	}
-
-	for (auto player : getGameLayer()->_CharacterArray)
-	{
-		if (player->isPlayerOrCom())
+		for (auto tower : getGameLayer()->_TowerArray)
 		{
-			MiniIcon *mi;
 			const char *path = "";
-			if (player->isPlayer())
+			MiniIcon *mi;
+			if (tower->getGroup() == currentPlayer->getGroup())
+				path = "tower_icon1.png";
+			else
+				path = "tower_icon2.png";
+			mi = MiniIcon::create(path, false);
+			mi->_delegate = miniLayer;
+			miniLayer->addChild(mi);
+			mi->updatePosition(tower->getSpawnPoint());
+			mi->setCharId(tower->getCharId());
+
+			_towerIconArray.push_back(mi);
+		}
+
+		for (auto player : getGameLayer()->_CharacterArray)
+		{
+			if (player->isPlayerOrCom())
 			{
-				path = "player_icon.png";
-			}
-			else if (player->isCom())
-			{
-				if (player->isGuardian())
+				MiniIcon *mi;
+				const char *path = "";
+				if (player->isPlayer())
 				{
-					path = "guardian_icon.png";
+					path = "player_icon.png";
 				}
-				else
+				else if (player->isCom())
 				{
-					if (player->getGroup() == currentPlayer->getGroup())
+					if (player->isGuardian())
 					{
-						path = "com_icon.png";
+						path = "guardian_icon.png";
 					}
 					else
 					{
-						path = "enemy_icon.png";
+						if (player->getGroup() == currentPlayer->getGroup())
+						{
+							path = "com_icon.png";
+						}
+						else
+						{
+							path = "enemy_icon.png";
+						}
 					}
 				}
+
+				mi = MiniIcon::create(path, true);
+				if (player->isGuardian() && currentPlayer && player->getGroup() == currentPlayer->getGroup())
+					mi->setColor(ccc3(120, 235, 255));
+				mi->_delegate = miniLayer;
+				miniLayer->addChild(mi);
+				mi->updatePosition(player->getSpawnPoint());
+				mi->setCharId(player->getCharId());
 			}
-
-			mi = MiniIcon::create(path, true);
-			if (player->isGuardian() && currentPlayer && player->getGroup() == currentPlayer->getGroup())
-				mi->setColor(ccc3(120, 235, 255));
-			mi->_delegate = miniLayer;
-			miniLayer->addChild(mi);
-			mi->updatePosition(player->getSpawnPoint());
-			mi->setCharId(player->getCharId());
 		}
-	}
 
-	addChild(miniLayer, 500);
+		addChild(miniLayer, 500);
+	}
 	// Call after all addChild functions
 	// thats can make ActionButton::setLock -> setMask work
 	updateSpecialSkillButtons();
@@ -1079,6 +1099,14 @@ void HudLayer::updateShopButton(float dt)
 
 void HudLayer::layoutShopButton()
 {
+	if (s_GameMode == GameMode::Musou)
+	{
+		if (_shopMenu)
+			_shopMenu->setVisible(false);
+		if (coinLabel)
+			coinLabel->setVisible(false);
+		return;
+	}
 	if (!_shopItem || !_shopBg || !coinLabel)
 		return;
 	const float labelW = coinLabel->getContentSize().width * coinLabel->getScaleX();
@@ -1100,15 +1128,23 @@ void HudLayer::layoutShopButton()
 
 void HudLayer::setCoin(const char *value)
 {
+	if (!coinLabel)
+		return;
 	auto cl = coinLabel->getString();
 	int tempCoin = to_int(cl) + to_int(value);
 	coinLabel->setString(to_cstr(tempCoin));
+	if (s_GameMode == GameMode::Musou)
+		coinLabel->setVisible(false);
 }
 
 bool HudLayer::offCoin(const char *value)
 {
+	if (!coinLabel)
+		return false;
 	auto cl = coinLabel->getString();
 	int tempCoin = to_int(cl);
+	if (s_GameMode == GameMode::Musou)
+		coinLabel->setVisible(false);
 	if (tempCoin - to_int(value) >= 0)
 	{
 		tempCoin -= to_int(value);
