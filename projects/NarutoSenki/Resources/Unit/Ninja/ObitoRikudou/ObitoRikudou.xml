@@ -42,7 +42,7 @@
 			<f>ObitoRikudou_Hurt_01</f>
 			<f>ObitoRikudou_Hurt_02</f>
 			<f>ObitoRikudou_Hurt_02</f>
-			<e type="setSound">Audio/Jiraiya/jiraiya_hurt.ogg</e>
+			<e type="setSound">Audio/ObitoRikudou/obito_hurt.ogg</e>
 		</frame>
 	</action>
 	<action name="AirHurt">
@@ -75,7 +75,7 @@
 			<f>ObitoRikudou_KnockDown_01</f>
 			<f>ObitoRikudou_KnockDown_02</f>
 			<f>ObitoRikudou_KnockDown_03</f>
-			<e type="setSound">Audio/Jiraiya/jiraiya_dead.ogg</e>
+			<e type="setSound">Audio/ObitoRikudou/obito_dead.ogg</e>
 		</frame>
 	</action>
 	<action name="nAttack">
