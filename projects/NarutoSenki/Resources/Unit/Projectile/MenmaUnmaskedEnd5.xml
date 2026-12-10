@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MenmaUnmaskedEnd5</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">49</p>
+			<p type="attackRangeY">47</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MenmaUnmasked_EndRock_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">10</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">10</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_01</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_02</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_03</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_04</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_05</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_06</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_07</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_08</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_09</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_10</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_11</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_12</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_13</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_14</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_EndRock_15</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MenmaUnmaskedSakuraBom</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">SakuraBom</p>
+		</data>
+		<frame>
+			<f>MenmaUnmasked_BijuDama_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>MenmaUnmasked_BijuDama_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>MenmaUnmasked_BijuDama_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">200</p>
+			<p type="attackRangeX">140</p>
+			<p type="attackRangeY">148</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MenmaUnmasked_BijuDama_01</f>
+			<f>MenmaUnmasked_BijuDama_02</f>
+			<f>MenmaUnmasked_BijuDama_03</f>
+			<f>MenmaUnmasked_BijuDama_04</f>
+			<f>MenmaUnmasked_BijuDama_05</f>
+			<f>MenmaUnmasked_BijuDama_06</f>
+			<f>MenmaUnmasked_BijuDama_07</f>
+			<e type="setSound">Audio/MenmaUnmasked/5_1.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MenmaUnmasked_BijuDama_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_11</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_13</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_14</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_15</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_16</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_17</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_18</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_19</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_20</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_21</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_BijuDama_22</f>
+			<f>MenmaUnmasked_White_01</f>
+			<f>MenmaUnmasked_White_02</f>
+			<f>MenmaUnmasked_White_02</f>
+			<f>MenmaUnmasked_White_02</f>
+			<f>MenmaUnmasked_White_02</f>
+			<f>MenmaUnmasked_White_02</f>
+			<f>MenmaUnmasked_White_03</f>
+			<f>MenmaUnmasked_White_04</f>
+			<f>MenmaUnmasked_White_05</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

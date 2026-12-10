@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MenmaUnmaskedBRoll</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">49</p>
+			<p type="attackRangeY">47</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MenmaUnmasked_NEFX_Menma_27</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MenmaUnmasked_BRoll_01</f>
+			<e type="setDelay">-4</e>
+			<e type="setMove">150</e>
+			<f>MenmaUnmasked_BRoll_02</f>
+			<e type="setDelay">-4</e>
+			<e type="setMove">50</e>
+			<f>MenmaUnmasked_BRoll_03</f>
+			<e type="setDelay">-4</e>
+			<e type="setMove">30</e>
+			<f>MenmaUnmasked_BRoll_04</f>
+			<e type="setDelay">-4</e>
+			<e type="setMove">10</e>
+			<f>MenmaUnmasked_BRoll_05</f>
+			<e type="setDelay">-4</e>
+			<e type="setMove">11</e>
+			<f>MenmaUnmasked_BRoll_06</f>
+			<e type="setDelay">-4</e>
+			<f>MenmaUnmasked_BRoll_07</f>
+			<e type="setDelay">-4</e>
+			<f>MenmaUnmasked_BRoll_08</f>
+			<e type="setDelay">-4</e>
+			<f>MenmaUnmasked_BRoll_09</f>
+			<e type="setDelay">-4</e>
+			<f>MenmaUnmasked_BRoll_10</f>
+			<e type="setDelay">-4</e>
+			<f>MenmaUnmasked_BRoll_11</f>
+			<e type="setDelay">-4</e>
+			<f>MenmaUnmasked_BRoll_12</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
