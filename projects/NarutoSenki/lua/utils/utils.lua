@@ -67,10 +67,10 @@ function tools.registerCustomHeroUISprites()
                     'RikudoSennin', 'UzumakiAshina', 'UzumakiMito',
                     'Sarada', 'Kushina', 'Pakura', 'Hanzo', 'Haku', 'KabutoSageMode',
                     'Deepa', 'Inojin', 'Jura', 'Shibai', 'Tsubaki', 'Urashiki', 'BorutoTBV', 'Code',
-                    'Cee', 'Mizuki', 'Aoba', 'Raido', 'Motoi', 'PainRoninSamurai',
+                    'Cee', 'Mizuki', 'Aoba', 'Raido', 'Motoi', 'PainRoninSamurai', 'TobiramaRoninSamurai',
                     'Rin', 'Raikage3', 'Rasa', 'ObitoWar', 'MetalLee', 'SumireKakei', 'Akatsuchi', 'Kisame', 'HimawariTBV',
                     'PainBreakArmor', 'TobiExtermination', 'Hizashi', 'SaradaAdult', 'MitsukiTBV', 'Delta',
-                    'Eida', 'Mamushi', 'Namida', 'Hiruko', 'ShinjuRyu', 'MechaNaruto', 'JinpachiMunashi', 'MenmaUnmasked', 'LeeBruceLee', 'RockLeeBruceLee'}
+                    'Eida', 'Mamushi', 'Namida', 'Hiruko', 'ShinjuRyu', 'JinpachiMunashi', 'MenmaUnmasked', 'LeeBruceLee', 'RockLeeBruceLee'}
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoZetsu = true, ObitoUnmask = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,

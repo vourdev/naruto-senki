@@ -203,6 +203,7 @@ namespace HeroEnum
 	mk_const(Raido);
 	mk_const(Motoi);
 	mk_const(PainRoninSamurai);
+	mk_const(TobiramaRoninSamurai);
 	mk_const(Rin);
 	mk_const(Raikage3);
 	mk_const(Rasa);
@@ -229,7 +230,6 @@ namespace HeroEnum
 
 	// Sprite pack additions
 	mk_const(ShinjuRyu);
-	mk_const(MechaNaruto);
 	mk_const(JinpachiMunashi);
 	mk_const(MenmaUnmasked);
 	mk_const(LeeBruceLee);

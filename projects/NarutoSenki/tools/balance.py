@@ -61,7 +61,6 @@ HEROES = {
     "Namida": "one_form",
     "Hiruko": "one_form",
     "ShinjuRyu": "one_form",
-    "MechaNaruto": "one_form",
     "JinpachiMunashi": "one_form",
     "MenmaUnmasked": "two_form_final",
     "LeeBruceLee": "two_form_base", "RockLeeBruceLee": "two_form_final",
@@ -84,7 +83,7 @@ HEROES = {
     # Muu: imported from the kugutsu pack (Cee slot replaced)
     "Muu": "one_form",
     # restored from git (replaced earlier by Muu, Code and NagatoKid)
-    "Cee": "one_form", "Mizuki": "one_form", "Aoba": "one_form", "Raido": "one_form", "Motoi": "one_form", "PainRoninSamurai": "one_form",
+    "Cee": "one_form", "Mizuki": "one_form", "Aoba": "one_form", "Raido": "one_form", "Motoi": "one_form", "PainRoninSamurai": "one_form", "TobiramaRoninSamurai": "one_form",
     "Rin": "one_form", "Raikage3": "one_form", "Rasa": "one_form", "ObitoWar": "one_form",
     "ObitoUnmask": "two_form_final",   # ObitoWar -> ObitoUnmask (base tetap di kurva lamanya)
     "Haku": "one_form",

@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">TobiramaRoninSamuraiSuijin</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Suijin</p>
+		</data>
+		<frame>
+			<f>TobiramaRoninSamurai_WaterBom_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>TobiramaRoninSamurai_WaterBom_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>TobiramaRoninSamurai_WaterBom_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">210</p>
+			<p type="attackRangeX">156</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">-8</e>
+			<e type="setSound">Audio/TobiramaRoninSamurai/souzou.ogg</e>
+			<f>TobiramaRoninSamurai_WaterBom_01</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>TobiramaRoninSamurai_WaterBom_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_WaterBom_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_WaterBom_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_WaterBom_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_WaterBom_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_WaterBom_07</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_WaterBom_08</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

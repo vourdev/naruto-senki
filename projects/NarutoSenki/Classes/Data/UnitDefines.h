@@ -151,6 +151,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Raido,
 	HeroEnum::Motoi,
 	HeroEnum::PainRoninSamurai,
+	HeroEnum::TobiramaRoninSamurai,
 	// V11 late batch
 	HeroEnum::MetalLee,
 	HeroEnum::SumireKakei,
@@ -165,7 +166,6 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Namida,
 	HeroEnum::Hiruko,
 	HeroEnum::ShinjuRyu,
-	HeroEnum::MechaNaruto,
 	HeroEnum::JinpachiMunashi,
 };
 

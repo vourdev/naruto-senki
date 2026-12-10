@@ -155,7 +155,7 @@
 #include "Shinobi/Eida.hpp"
 #include "Shinobi/Hiruko.hpp"
 #include "Shinobi/ShinjuRyu.hpp"
-#include "Shinobi/MechaNaruto.hpp"
+#include "Shinobi/TobiramaRoninSamurai.hpp"
 #include "Shinobi/JinpachiMunashi.hpp"
 #include "Shinobi/Mamushi.hpp"
 #include "Shinobi/Namida.hpp"
@@ -280,13 +280,13 @@ public:
 		is("Raido") ptr = new Raido();
 		is("Motoi") ptr = new Motoi();
 		is("PainRoninSamurai") ptr = new PainRoninSamurai();
+		is("TobiramaRoninSamurai") ptr = new TobiramaRoninSamurai();
 		is("Rin") ptr = new Rin();
 		is("Raikage3") ptr = new Raikage3();
 		is("Rasa") ptr = new Rasa();
 				is("ObitoWar")						ptr = new ObitoWar();
 		is("ObitoUnmask")					ptr = new ObitoUnmask(); // transform form of ObitoWar: same class
 		is("ShinjuRyu")					ptr = new ShinjuRyu();
-		is("MechaNaruto")				ptr = new MechaNaruto();
 		is("JinpachiMunashi")			ptr = new JinpachiMunashi();
 		is("PainBanteng") ptr = new PainBanteng();
 		is("PainBadak") ptr = new PainBadak();

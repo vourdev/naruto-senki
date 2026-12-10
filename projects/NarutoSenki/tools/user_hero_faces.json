@@ -689,12 +689,6 @@
     4.2,
     "heroes"
   ],
-  "MechaNaruto": [
-    200.0,
-    93.0,
-    1.65,
-    "heroes"
-  ],
   "JinpachiMunashi": [
     325.0,
     195.0,
@@ -717,6 +711,12 @@
     225.0,
     182.0,
     3.7,
+    "heroes"
+  ],
+  "TobiramaRoninSamurai": [
+    325.0,
+    235.0,
+    2.45,
     "heroes"
   ]
 }

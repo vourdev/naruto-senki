@@ -1,0 +1,592 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">TobiramaRoninSamurai</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">55</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">112</p>
+		</data>
+		<frame>
+			<f>TobiramaRoninSamurai_Idle_01</f>
+			<f>TobiramaRoninSamurai_Idle_02</f>
+			<f>TobiramaRoninSamurai_Idle_03</f>
+			<e type="setDelay">1</e>
+			<f>TobiramaRoninSamurai_Idle_02</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>TobiramaRoninSamurai_Run_01</f>
+			<e type="setMove">5</e>
+			<f>TobiramaRoninSamurai_Run_02</f>
+			<e type="setMove">5</e>
+			<f>TobiramaRoninSamurai_Run_03</f>
+			<e type="setMove">5</e>
+			<f>TobiramaRoninSamurai_Run_04</f>
+			<e type="setMove">5</e>
+			<f>TobiramaRoninSamurai_Run_05</f>
+			<e type="setMove">5</e>
+			<f>TobiramaRoninSamurai_Run_06</f>
+			<e type="setMove">5</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>TobiramaRoninSamurai_Hurt_01</f>
+			<e type="setDelay">10</e>
+			<e type="setSound">Audio/TobiramaRoninSamurai/Tobirama_hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>TobiramaRoninSamurai_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>TobiramaRoninSamurai_KnockDown_01</f>
+			<f>TobiramaRoninSamurai_KnockDown_02</f>
+			<e type="setDelay">10</e>
+			<f>TobiramaRoninSamurai_KnockDown_03</f>
+			<e type="setDelay">60</e>
+			<f>TobiramaRoninSamurai_KnockDown_04</f>
+			<f>TobiramaRoninSamurai_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>TobiramaRoninSamurai_Float_01</f>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>TobiramaRoninSamurai_KnockDown_01</f>
+			<f>TobiramaRoninSamurai_KnockDown_02</f>
+			<f>TobiramaRoninSamurai_KnockDown_03</f>
+			<e type="setSound">Audio/TobiramaRoninSamurai/Tobirama_dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">10</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/TobiramaRoninSamurai/NAttack.ogg</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_01</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_02</f>
+			<e type="setMove">50</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_03</f>
+			<e type="setAttackBox">l_hit</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_04</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_05</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_06</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_07</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_08</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setMove">-9</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_09</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_10</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_11</f>
+			<e type="setMove">10</e>
+			<e type="setDelay">10</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setCharge">190</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_13</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_14</f>
+			<e type="setMove">10</e>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_NAttack_15</f>
+			<e type="setDelay">-5</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cBuff</p>
+			<p type="attackValue">180</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">8</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/TobiramaRoninSamurai/Sk1.ogg</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_01</f>
+			<e type="setCharge">12</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_02</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_03</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_04</f>
+			<e type="setCharge">12</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_05</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_06</f>
+			<e type="setCharge">12</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_07</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_08</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_09</f>
+			<e type="setCharge">12</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_10</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_11</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_12</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_13</f>
+			<e type="setCharge">12</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_14</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_15</f>
+			<e type="setDelay">-3</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_16</f>
+			<e type="setCharge">12</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_17</f>
+			<e type="setDelay">-3</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_18</f>
+			<e type="setCharge">12</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_19</f>
+			<e type="setDelay">-3</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_20</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_21</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_22</f>
+			<e type="setCharge">20</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_23</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_24</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_25</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_26</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill1_27</f>
+			<e type="setDelay">-5</e>
+			<e type="setBuff">17</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">42</p>
+			<p type="attackRangeY">52</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/TobiramaRoninSamurai/Sk2_0.ogg</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_07</f>
+			<e type="setDelay">-1</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_08</f>
+			<e type="setDelay">-1</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_09</f>
+			<e type="setDelay">-1</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_10</f>
+			<e type="setDelay">-1</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_11</f>
+			<e type="setDelay">-1</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_01</f>
+			<e type="setMove">-56</e>
+			<e type="setAttackBox">f2_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_02</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_03</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_04</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_05</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_06</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_07</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_08</f>
+			<e type="setSound">Audio/TobiramaRoninSamurai/Sk2_1.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_09</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_11</f>
+			<e type="setDelay">-4</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_12</f>
+			<e type="setDelay">-4</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_13</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_14</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_15</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_16</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_17</f>
+			<e type="setMove">15</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_18</f>
+			<e type="setMove">22</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_19</f>
+			<e type="setChargeB">190</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_20</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_21</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_22</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_23</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_24</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_25</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_26</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill02_27</f>
+			<e type="setDelay">-2</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">150</p>
+			<p type="attackRangeX">52</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">20</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/TobiramaRoninSamurai/Sk3_0.ogg</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_01</f>
+			<e type="setBullet">TobiramaRoninSamuraiSLASH1</e>
+			<e type="setChargeB">200</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_02</f>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_03</f>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_04</f>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setCharge">-150</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_05</f>
+			<e type="setSound">Audio/TobiramaRoninSamurai/Sk3_1.ogg</e>
+			<e type="setChargeB">200</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_06</f>
+			<e type="setDelay">70</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_07</f>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_08</f>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_09</f>
+			<e type="setDelay">10</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_10</f>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_11</f>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_13</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_14</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_15</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_16</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_17</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_18</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_09</f>
+			<e type="setDelay">50</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_09</f>
+			<e type="setBullet">TobiramaRoninSamuraiwtrkncok</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_09</f>
+			<e type="setDelay">100</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_19</f>
+			<e type="setMon">TobiramaRoninSamuraiSuijin</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_20</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_21</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_22</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">130</p>
+			<p type="attackRangeX">86</p>
+			<p type="attackRangeY">82</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setSound">Audio/TobiramaRoninSamurai/Sk4.ogg</e>
+			<f>TobiramaRoninSamurai_Skill04_01</f>
+			<f>TobiramaRoninSamurai_Skill04_02</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_Skill04_03</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_Skill04_04</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_Skill04_05</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_Skill04_06</f>
+			<e type="setChargeB">120</e>
+			<f>TobiramaRoninSamurai_Skill04_07</f>
+			<e type="setDelay">-5</e>
+			<f>TobiramaRoninSamurai_Skill04_08</f>
+			<e type="setDelay">-1</e>
+			<f>TobiramaRoninSamurai_Skill04_09</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setSkillEffect">Hiraishin2</e>
+			<e type="setCommand">setTransport</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setMon">TobiramaRoninSamuraiSuiRyuDan</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Blank</f>
+			<e type="setCommand">setFlipped</e>
+			<f>TobiramaRoninSamurai_KnockDown_04</f>
+			<e type="setMove">-80</e>
+			<f>TobiramaRoninSamurai_KnockDown_05</f>
+			<e type="setCommand">setFlipped</e>
+			<e type="setMove">14</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_07</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_08</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_09</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_10</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_07</f>
+			<e type="setMon">TobiramaRoninSamuraiSuijin</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_08</f>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_09</f>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_10</f>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_11</f>
+			<e type="setDelay">10</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_17</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_18</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_19</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_20</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_21</f>
+			<e type="setDelay">-2</e>
+			<f>TobiramaRoninSamurai_TobiramaRonin_Skill03_22</f>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">168</p>
+			<p type="attackRangeX">62</p>
+			<p type="attackRangeY">52</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setOugis">10</e>
+			<e type="setSound">Audio/TobiramaRoninSamurai/sound.ogg</e>
+			<f>TobiramaRoninSamurai_Skill05_00</f>
+			<f>TobiramaRoninSamurai_Skill05_01</f>
+			<f>TobiramaRoninSamurai_Skill05_02</f>
+			<e type="setCommand">setInvincible</e>
+			<f>TobiramaRoninSamurai_Skill05_03</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_04</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/TobiramaRoninSamurai/sound.ogg</e>
+			<f>TobiramaRoninSamurai_Skill05_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_09</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_11</f>
+			<f>TobiramaRoninSamurai_Skill05_12</f>
+			<f>TobiramaRoninSamurai_Skill05_13</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_15</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/TobiramaRoninSamurai/skill4_1.ogg</e>
+			<f>TobiramaRoninSamurai_Skill05_16</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_17</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_18</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_19</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_20</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_21</f>
+			<f>TobiramaRoninSamurai_Skill05_22</f>
+			<f>TobiramaRoninSamurai_Skill05_23</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_24</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_25</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_26</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_27</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_28</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_29</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_30</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_31</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_32</f>
+			<f>TobiramaRoninSamurai_Skill05_33</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_34</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_35</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_36</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_37</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_38</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_39</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_40</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_41</f>
+			<f>TobiramaRoninSamurai_Skill05_42</f>
+			<e type="setSound">Audio/TobiramaRoninSamurai/6.ogg</e>
+			<e type="setAttackBox">f2_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_43</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_44</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_45</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_46</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_47</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_48</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_49</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_50</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>TobiramaRoninSamurai_Skill05_51</f>
+			<f>TobiramaRoninSamurai_Skill05_52</f>
+			<f>TobiramaRoninSamurai_Skill05_53</f>
+			<f>TobiramaRoninSamurai_Skill05_54</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+	<action name="skill06">
+		<frame />
+	</action>
+	<action name="skill07">
+		<frame />
+	</action>
+	<action name="skill08">
+		<frame />
+	</action>
+	<action name="skill09">
+		<frame />
+	</action>
+	<action name="skill10">
+		<data>
+			<p type="attackType">Idle</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>TobiramaRoninSamurai_Idle_01</f>
+			<f>TobiramaRoninSamurai_Idle_02</f>
+			<f>TobiramaRoninSamurai_Idle_03</f>
+			<f>TobiramaRoninSamurai_Idle_02</f>
+		</frame>
+	</action>
+	<action name="skill11">
+		<data>
+			<p type="attackType">walk</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>TobiramaRoninSamurai_Run_01</f>
+			<e type="setBullet">TobiramaRoninSamuraishui</e>
+			<f>TobiramaRoninSamurai_Run_02</f>
+			<e type="setBullet">TobiramaRoninSamuraishui</e>
+			<f>TobiramaRoninSamurai_Run_03</f>
+			<e type="setBullet">TobiramaRoninSamuraishui</e>
+			<f>TobiramaRoninSamurai_Run_04</f>
+			<e type="setBullet">TobiramaRoninSamuraishui</e>
+			<f>TobiramaRoninSamurai_Run_05</f>
+			<e type="setBullet">TobiramaRoninSamuraishui</e>
+			<f>TobiramaRoninSamurai_Run_06</f>
+			<e type="setBullet">TobiramaRoninSamuraishui</e>
+		</frame>
+	</action>
+</unit>

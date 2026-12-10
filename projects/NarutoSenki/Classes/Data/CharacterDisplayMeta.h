@@ -194,6 +194,7 @@ public:
 			{"Raido", "NAMIASHI RAIDO"},
 			{"Motoi", "MOTOI"},
 			{"PainRoninSamurai", "PAIN RONIN SAMURAI"},
+			{"TobiramaRoninSamurai", "TOBIRAMA RONIN SAMURAI"},
 			{"Rin", "NOHARA RIN"},
 			{"Raikage3", "THIRD RAIKAGE"},
 			{"Rasa", "RASA"},
@@ -209,7 +210,6 @@ public:
 			{"Mamushi", "MAMUSHI"},
 			{"Namida", "SUZUMENO NAMIDA"},
 			{"Hiruko", "HIRUKO"},
-			{"MechaNaruto", "MECHA NARUTO"},
 			{"JinpachiMunashi", "JINPACHI MUNASHI"},
 			// Special entities & NPCs
 			{"Dummy", "DUMMY"},

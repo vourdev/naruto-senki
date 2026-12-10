@@ -471,11 +471,11 @@ SLAIN_TUNE = {
     "Chiyo": (0.85, 0, 0), "Zetsu": (1.02, 0, -2), "Nagato": (0.72, -12, 8), "NagatoKid": (0.70, 2, 2),
     "Shisui": (0.90, -10, 4), "Pain": (0.78, -16, -6), "MomoshikiImmortal": (0.80, -12, 6),
     "Cee": (0.7, 0, 4), "Mizuki": (0.7, 0, 4), "Aoba": (0.7, 0, 4), "Raido": (0.7, 0, 4),
-    "Motoi": (0.7, 0, 4), "PainRoninSamurai": (0.7, 0, 4), "Rin": (0.83, 0, 0),
+    "Motoi": (0.7, 0, 4), "PainRoninSamurai": (0.7, 0, 4), "TobiramaRoninSamurai": (0.80, 0, 4), "Rin": (0.83, 0, 0),
     "HimawariTBV": (0.80, 0, 2), "Pakura": (0.83, 0, 2), "MenmaUnmasked": (0.70, 0, 4),
     "Asuma": (0.94, 0, 0), "ShindenSasuke": (0.88, 0, 0), "KabutoSageMode": (0.86, 0, 2),
     "Hiruko": (0.88, 0, 2), "ShinjuRyu": (0.72, 0, 4),
-    "MechaNaruto": (0.85, 0, 4), "JinpachiMunashi": (0.85, 0, 2),
+    "JinpachiMunashi": (0.85, 0, 2),
 }
 
 
