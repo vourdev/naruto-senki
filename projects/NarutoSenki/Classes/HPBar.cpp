@@ -12,6 +12,9 @@ CharacterBase *resolveKillCredit(CharacterBase *slayer)
 	CharacterBase *cur = slayer;
 	for (int depth = 0; depth < 8 && cur; ++depth)
 	{
+		// A unit that already ran dealloc() is no longer valid kill credit.
+		if (cur->getState() == State::DEAD && !cur->getParent())
+			return nullptr;
 		const std::string &name = cur->getName();
 		const bool skipSecMaster = (name == SkillEnum::KageHand ||
 									name == SkillEnum::KageHands ||
@@ -161,7 +164,8 @@ void HPBar::loseHP(float percent)
 	{
 		CharacterBase *_slayer = _delegate->_slayer;
 		CharacterBase *currentSlayer = resolveKillCredit(_slayer);
-		if (!currentSlayer && !_delegate->_isControlled)
+		// Never dereference a null slayer, even for a controlled unit.
+		if (!currentSlayer)
 			return;
 
 		if (_delegate->isFlog())

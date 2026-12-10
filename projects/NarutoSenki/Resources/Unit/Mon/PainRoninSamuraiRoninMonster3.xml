@@ -122,6 +122,10 @@
 			<e type="setBullet">PainRoninSamuraiKuchiyose_Poof</e>
 			<f>PainRoninSamurai_Dash_1</f>
 			<f>PainRoninSamurai_Dash_2</f>
+			<f>PainRoninSamurai_Dash_1</f>
+			<f>PainRoninSamurai_Dash_2</f>
+			<f>PainRoninSamurai_Dash_1</f>
+			<f>PainRoninSamurai_Dash_2</f>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

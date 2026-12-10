@@ -331,6 +331,9 @@ void Monster::setAI(float dt)
 
 void Monster::dealloc()
 {
+	// Drop every _slayer/_secMaster/_master/_mainTarget that still points at this Mon before it
+	// leaves the scene: a chained spawn can kill a unit after its parent already detonated.
+	clearDanglingRefs(this);
 	stopAllActions();
 	unschedule(schedule_selector(CharacterBase::setAI));
 	setState(State::DEAD);

@@ -588,6 +588,11 @@ public:
 	void addMonEntry(CharacterBase *m) { _monsterArray.push_back(m); }
 	size_t getMonCount() const { return _monsterArray.size(); }
 	CharacterBase *getMonMaster() const { return _master; }
+	// A transient Mon/Bullet can free itself (setDetonation 0) while its children are still alive,
+	// so it must never be stored as another entity's master/secMaster. Walk up to the real owner.
+	CharacterBase *getPersistentOwner();
+	// Null every raw pointer in the battle that still points at `deadUnit` (called from dealloc()).
+	static void clearDanglingRefs(CharacterBase *deadUnit);
 	// UI
 	void updateHpBar();
 	virtual float getHpBarHeightOffset() const { return 0.0f; }

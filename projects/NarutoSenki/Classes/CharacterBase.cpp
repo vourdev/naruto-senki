@@ -3560,12 +3560,75 @@ void CharacterBase::stopJump(int stopTime)
 	}
 }
 
+CharacterBase *CharacterBase::getPersistentOwner()
+{
+	CharacterBase *cur = this;
+	for (int depth = 0; depth < 8 && cur; ++depth)
+	{
+		if (cur->isNotMon() && cur->isNotBullet())
+			return cur;
+		CharacterBase *next = cur->getSecMaster() ? cur->getSecMaster() : cur->getMaster();
+		if (!next || next == cur)
+			break;
+		cur = next;
+	}
+	return cur;
+}
+
+void CharacterBase::clearDanglingRefs(CharacterBase *deadUnit)
+{
+	if (!deadUnit)
+		return;
+	auto layer = getGameLayer();
+	if (!layer)
+		return;
+
+	auto clear = [deadUnit](CharacterBase *unit) {
+		if (!unit || unit == deadUnit)
+			return;
+		if (unit->_slayer == deadUnit)
+			unit->_slayer = nullptr;
+		if (unit->_sticker == deadUnit)
+			unit->_sticker = nullptr;
+		if (unit->getSecMaster() == deadUnit)
+			unit->setSecMaster(nullptr);
+		if (unit->getMaster() == deadUnit)
+			unit->setMaster(nullptr);
+		if (unit->_mainTarget && unit->_mainTarget == deadUnit)
+			unit->_mainTarget = nullptr;
+	};
+
+	for (auto *u : layer->_CharacterArray)
+		clear(u);
+	for (auto *u : layer->_KonohaFlogArray)
+		clear(u);
+	for (auto *u : layer->_AkatsukiFlogArray)
+		clear(u);
+	for (auto *u : layer->_TowerArray)
+		clear(u);
+	// Mons and bullets are tracked by their caster, not by GameLayer.
+	for (auto *u : layer->_CharacterArray)
+	{
+		if (!u)
+			continue;
+		for (auto *mo : u->_monsterArray)
+			clear(mo);
+	}
+}
+
 void CharacterBase::setBullet(const string &bulletName)
 {
 	auto bullet = BulletProvider::create(bulletName);
 	bullet->setID(bulletName, Role::Bullet, _group);
 	bullet->idle();
-	bullet->_master = _master ? _master : this;
+	CharacterBase *bulletOwner = _master ? _master : this;
+	if (bulletOwner->isMon() || bulletOwner->isBullet())
+	{
+		CharacterBase *persistent = bulletOwner->getPersistentOwner();
+		if (persistent)
+			bulletOwner = persistent;
+	}
+	bullet->_master = bulletOwner;
 	bullet->_masterSkillSlot = _currentActionSlot ? _currentActionSlot : _masterSkillSlot;
 
 	if (_isFlipped)
@@ -3807,23 +3870,31 @@ void CharacterBase::setMon(const string &monFile)
 	// Behaviour key (file name, or <p type="behaviour"> for imported/renamed Mons).
 	const string monName = monster->getBehaviour();
 
-	if (_master)
+	// A transient Mon/Bullet must never become another entity's master or secMaster: it can call
+	// setDetonation(0) and free itself while the child it just spawned is still alive.
+	CharacterBase *monOwner = this;
+	CharacterBase *monSecOwner = nullptr;
+	if (isMon() || isBullet())
 	{
-		if (getSecMaster())
-		{
-			monster->setMaster(this);
-			monster->setSecMaster(getSecMaster());
-		}
-		else
-		{
-			monster->setMaster(_master);
-			monster->setSecMaster(this);
-		}
+		CharacterBase *persistent = getPersistentOwner();
+		monOwner = (persistent && persistent != this) ? persistent : (_master ? _master : this);
+		monSecOwner = getSecMaster();
+		if (monSecOwner == this)
+			monSecOwner = nullptr;
 	}
-	else
+	else if (getSecMaster())
 	{
-		monster->setMaster(this);
+		monOwner = this;
+		monSecOwner = getSecMaster();
 	}
+	else if (_master)
+	{
+		monOwner = _master;
+		monSecOwner = this;
+	}
+	monster->setMaster(monOwner);
+	if (monSecOwner && monSecOwner != monOwner)
+		monster->setSecMaster(monSecOwner);
 	monster->_masterSkillSlot = _currentActionSlot ? _currentActionSlot : _masterSkillSlot;
 
 	monster->idle();
@@ -5711,6 +5782,7 @@ void CharacterBase::checkActionFinish(float dt)
 
 void CharacterBase::dealloc()
 {
+	clearDanglingRefs(this);
 }
 
 void CharacterBase::reborn(float dt)

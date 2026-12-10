@@ -7,9 +7,14 @@
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">11</p>
 			<p type="cd">224</p>
-			<p type="behaviour">Effect</p>
+			<p type="behaviour">FakeItachi</p>
 		</data>
 		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>ImmortalSasuke_Amaterasu_05</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
 			<f>ImmortalSasuke_Amaterasu_05</f>
 		</frame>
 	</action>
@@ -49,6 +54,8 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
 			<f>ImmortalSasuke_Amaterasu_01</f>
 			<e type="setAttackBox">c_hit</e>
 			<f>ImmortalSasuke_Amaterasu_02</f>

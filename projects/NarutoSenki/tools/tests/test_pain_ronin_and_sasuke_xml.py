@@ -1,0 +1,53 @@
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+PROJECT = Path(__file__).resolve().parents[2]
+RES = PROJECT / "Resources" / "Unit"
+CLASSES = PROJECT / "Classes"
+
+
+def _commands(action):
+    return [e.text.strip() for e in action.findall("./frame/e[@type='setCommand']") if e.text]
+
+
+class CombatXmlFixesTest(unittest.TestCase):
+    def test_immortal_sasuke_amaterasu_tracks_target(self):
+        root = ET.parse(RES / "Mon" / "ImmortalSasukeEmsAmaterasu.xml").getroot()
+        idle = root.find("./action[@name='Idle']")
+        natt = root.find("./action[@name='nAttack']")
+        self.assertIsNotNone(idle)
+        self.assertIsNotNone(natt)
+
+        behaviour = [p.text.strip() for p in idle.findall("./data/p[@type='behaviour']")]
+        self.assertEqual(behaviour, ["FakeItachi"])
+
+        for action in (idle, natt):
+            cmds = _commands(action)
+            self.assertIn("findTarget", cmds)
+            self.assertIn("setTransport", cmds)
+
+    def test_pain_ronin_monster3_waits_before_detonating(self):
+        root = ET.parse(RES / "Mon" / "PainRoninSamuraiRoninMonster3.xml").getroot()
+        frame = root.find("./action[@name='nAttack']/frame")
+        children = list(frame)
+        det_idx = next(i for i, c in enumerate(children) if c.attrib.get("type") == "setDetonation")
+        spawn_idx = [i for i, c in enumerate(children) if c.attrib.get("type") in ("setMon", "setBullet")]
+        self.assertTrue(spawn_idx, "Monster3 must spawn its children")
+        self.assertGreaterEqual(det_idx - max(spawn_idx), 4,
+                                "children need frames to act before the parent detonates")
+
+    def test_transient_spawner_is_never_stored_as_owner(self):
+        base = (CLASSES / "CharacterBase.cpp").read_text()
+        self.assertIn("CharacterBase *CharacterBase::getPersistentOwner()", base)
+        self.assertIn("void CharacterBase::clearDanglingRefs(CharacterBase *deadUnit)", base)
+        # setMon must not hand a transient Mon/Bullet pointer to the child as secMaster
+        set_mon = base[base.index("void CharacterBase::setMon("):]
+        set_mon = set_mon[: set_mon.index("void CharacterBase::setMonPer(")]
+        self.assertIn("getPersistentOwner()", set_mon)
+        self.assertIn("clearDanglingRefs(this)", (CLASSES / "Element.cpp").read_text())
+        self.assertIn("clearDanglingRefs(this)", (CLASSES / "Core" / "Projectile" / "Bullet.hpp").read_text())
+
+
+if __name__ == "__main__":
+    unittest.main()

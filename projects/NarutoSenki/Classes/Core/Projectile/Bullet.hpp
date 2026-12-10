@@ -111,6 +111,7 @@ public:
 protected:
 	void dealloc() override
 	{
+		clearDanglingRefs(this);
 		stopAllActions();
 		if (_master)
 			_master->removeMon(this);
