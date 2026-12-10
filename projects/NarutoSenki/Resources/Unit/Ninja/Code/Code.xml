@@ -94,21 +94,24 @@
 		</data>
 		<frame>
 			<f>Code_Idle_05</f>
-			<f>Code_Skill04_26</f>
+			<f>Code_Skill02_15</f>
 			<e type="setSound">Audio/Code/Attack.ogg</e>
 			<e type="setAttackBox">n_hit</e>
-			<f>Code_Skill01_09</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Code_NAttack_07</f>
 			<f>Code_Skill02_16</f>
-			<e type="setSound">Audio/Code/codeLaugh.ogg</e>
 			<f>Code_Skill02_17</f>
+			<e type="setSound">Audio/Code/codeLaugh.ogg</e>
+			<f>Code_Skill04_16</f>
+			<e type="setCharge">40</e>
+			<f>Code_Skill01_10</f>
 			<e type="setSound">Audio/Code/Attack1.ogg</e>
-			<e type="setCharge">80</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Code_Skill02_18</f>
+			<f>Code_Skill01_11</f>
+			<f>Code_Skill01_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Code_Skill01_13</f>
 			<e type="setAttackBox">l_hit</e>
-			<f>Code_Skill02_25</f>
+			<f>Code_Skill01_14</f>
+			<f>Code_Skill01_15</f>
 			<f>Code_Idle_03</f>
 		</frame>
 	</action>

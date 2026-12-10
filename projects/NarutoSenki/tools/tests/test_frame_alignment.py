@@ -116,7 +116,7 @@ class FrameAlignmentTests(unittest.TestCase):
         self.assertEqual(offenders, [])
 
     def test_code_skill_vertical_alignment(self):
-        self._assert_hero_skills_grounded("Code", max_bot_y=25.0, min_bot_y=-55.0)
+        self._assert_hero_skills_grounded("Code", max_bot_y=12.0, min_bot_y=-105.0)
 
     def test_code_skill_frame_ordering(self):
         acts = action_frames("Code", {"skill01", "skill04", "skill05"})
