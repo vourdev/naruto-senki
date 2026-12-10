@@ -397,7 +397,11 @@ void HudLayer::initHeroInterface()
 	const float mapH = menu_button->boundingBox().size.height;
 	const float rowY = winHeight - mapH - 10;
 	const float textH = nswos::textScale(nswos::kFont, nswos::type::Body);
-	gameClock = CCLabelBMFont::create("00:00", nswos::kFont);
+	const int matchLimit = getGameModeHandler() ? getGameModeHandler()->getMatchTimeLimitSeconds() : 0;
+	const std::string clockText = matchLimit > 0
+									  ? format("{:02d}:{:02d}", matchLimit / 60, matchLimit % 60)
+									  : std::string("00:00");
+	gameClock = CCLabelBMFont::create(clockText.c_str(), nswos::kFont);
 	gameClock->setScale(textH);
 	gameClock->setAnchorPoint(Vec2(1, 0.5f));
 	gameClock->setPosition(Vec2(winWidth - 8, rowY));

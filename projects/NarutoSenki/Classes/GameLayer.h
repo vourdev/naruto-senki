@@ -228,6 +228,8 @@ public:
 	static constexpr float kTrainingArenaCenterX = 1536.0f;
 	static constexpr float kTrainingEdgeMargin = 24.0f;
 	static bool checkHasAnyMovement();
+	// Training, Musou and 1v1 play on one fixed screen around kTrainingArenaCenterX.
+	static bool isSingleScreenMode();
 	static int getMapCount();
 	static void computeCameraBounds(const GameLayer *layer, float &minX, float &maxX, float &minY, float &maxY);
 	static void getArenaBoundsX(const GameLayer *layer, float &outMinX, float &outMaxX, float edgeMargin = kTrainingEdgeMargin);

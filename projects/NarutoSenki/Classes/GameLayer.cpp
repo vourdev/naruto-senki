@@ -126,15 +126,33 @@ void BattleRuntimeSystem::updateGameTime(GameLayer *layer) const
 	if (!layer)
 		return;
 
+	// _minute/_second/totalTime always count UP: GameOver checks
+	// (_minute * 60 + _second) == getTotalTime(). A countdown mode only changes the label.
 	layer->_second += 1;
 	if (layer->_second == 60)
 	{
 		layer->_minute += 1;
 		layer->_second = 0;
 	}
+	layer->setTotalTime(layer->getTotalTime() + 1);
+
+	auto handler = getGameModeHandler();
+	const int limit = handler ? handler->getMatchTimeLimitSeconds() : 0;
+	if (limit > 0)
+	{
+		const int remaining = MAX(0, limit - static_cast<int>(layer->getTotalTime()));
+		auto remainingTime = format("{:02d}:{:02d}", remaining / 60, remaining % 60);
+		layer->getHudLayer()->gameClock->setString(remainingTime.c_str());
+		if (remaining == 0)
+		{
+			layer->unschedule(schedule_selector(GameLayer::updateGameTime));
+			handler->onTimeUp(layer);
+		}
+		return;
+	}
+
 	auto tempTime = format("{:02d}:{:02d}", layer->_minute, layer->_second);
 	layer->getHudLayer()->gameClock->setString(tempTime.c_str());
-	layer->setTotalTime(layer->getTotalTime() + 1);
 }
 
 static bool isAliveSpectateCandidate(CharacterBase *player, Hero *hero)
@@ -245,6 +263,13 @@ void BattleRuntimeSystem::updateViewPoint(GameLayer *layer) const
 	layer->setPosition(Vec2(winSize.width * 0.5f - x, winSize.height * 0.5f - y));
 }
 
+bool GameLayer::isSingleScreenMode()
+{
+	extern GameMode s_GameMode;
+	return s_GameMode == GameMode::Training || s_GameMode == GameMode::Musou ||
+		   s_GameMode == GameMode::OneVsOne;
+}
+
 void GameLayer::computeCameraBounds(const GameLayer *layer, float &minX, float &maxX, float &minY, float &maxY)
 {
 	float mapW = (layer && layer->currentMap)
@@ -254,8 +279,7 @@ void GameLayer::computeCameraBounds(const GameLayer *layer, float &minX, float &
 					 ? layer->currentMap->getMapSize().height * layer->currentMap->getTileSize().height
 					 : winSize.height;
 
-	extern GameMode s_GameMode;
-	if (s_GameMode == GameMode::Training)
+	if (GameLayer::isSingleScreenMode())
 	{
 		// Lock camera horizontally to exactly 1 device screen width at map center.
 		minX = kTrainingArenaCenterX;
@@ -273,8 +297,7 @@ void GameLayer::computeCameraBounds(const GameLayer *layer, float &minX, float &
 
 void GameLayer::getArenaBoundsX(const GameLayer *layer, float &outMinX, float &outMaxX, float edgeMargin)
 {
-	extern GameMode s_GameMode;
-	if (s_GameMode == GameMode::Training)
+	if (GameLayer::isSingleScreenMode())
 	{
 		const float halfSpan = MAX(edgeMargin, winSize.width * 0.5f - edgeMargin);
 		outMinX = kTrainingArenaCenterX - halfSpan;

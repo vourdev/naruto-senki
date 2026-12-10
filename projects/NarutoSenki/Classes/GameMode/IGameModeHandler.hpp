@@ -132,6 +132,10 @@ public:
 	virtual void onCharacterReborn(CharacterBase *c) = 0;
 
 	virtual bool isDummyAIEnabled() const { return true; }
+	// Match length in seconds. 0 = count up (classic modes); 180 = 3-minute countdown.
+	virtual int getMatchTimeLimitSeconds() const { return 0; }
+	// Called once when a countdown match reaches 00:00.
+	virtual void onTimeUp(GameLayer *) {}
 	inline bool hasAnyTowers() const { return enableKonohaTowers || enableAkatsukiTowers; }
 
 	inline const GameData &getGameData() { return gd; }
