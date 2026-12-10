@@ -319,11 +319,6 @@
 			<e type="setAttackBox">c_hit</e>
 			<f>MenmaUnmasked_Skill05_07</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>MenmaUnmasked_Cyan_01</f>
-			<e type="setDelay">-3</e>
-			<f>MenmaUnmasked_Black_01</f>
-			<e type="setDelay">-3</e>
-			<f>MenmaUnmasked_White_02</f>
 			<f>MenmaUnmasked_Kurama_01</f>
 			<e type="setAttackBox">c_hit</e>
 			<f>MenmaUnmasked_Kurama_02</f>
