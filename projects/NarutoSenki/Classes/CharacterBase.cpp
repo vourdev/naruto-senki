@@ -4082,10 +4082,11 @@ void CharacterBase::setMon(const string &monFile)
 	}
 	else if (monName == "Suijin")
 	{
-		// Water-burst sphere is a tall frame (~458px); with the default bottom
-		// anchor it erupts far above the caster. Centre it so it sits on the target.
+		// Water-burst sphere is a tall frame (~458px). Bottom anchor erupts far
+		// above the caster; full-centre (0.5) sinks it below ground. ~0.3 keeps
+		// the burst level with the characters.
 		monster->setPosition(Vec2(getPositionX() + (_isFlipped == true ? -64 : 64), getPositionY() + 1));
-		monster->setAnchorPoint(Vec2(0.5f, 0.5f));
+		monster->setAnchorPoint(Vec2(0.5f, 0.3f));
 		monster->attack(NAttack);
 	}
 	else if (monName == "BugPillar")
