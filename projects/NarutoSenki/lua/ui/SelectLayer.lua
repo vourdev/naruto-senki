@@ -178,7 +178,7 @@ function SelectLayer:init()
 
     local start = nswos.imageItem('select/start', 0.48, function() self:showMapSelect() end)
     local startMenu = ui.newMenu({start})
-    startMenu:setPosition(width - u(76), u(34))
+    	startMenu:setPosition(width - u(76), u(50))
     local slide = CCMoveBy:create(1, CCPoint(-u(16), 0))
     startMenu:runAction(CCRepeatForever:create(transition.sequence({slide, slide:reverse()})))
     self:addChild(startMenu, 10)

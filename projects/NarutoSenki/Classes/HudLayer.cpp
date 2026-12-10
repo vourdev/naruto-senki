@@ -355,9 +355,20 @@ void HudLayer::initHeroInterface()
 	status_bar = nswos::sprite("hud/panel", kHudPanelScale);
 	status_bar->setAnchorPoint(Vec2(0, 1));
 	status_bar->setPosition(Vec2(0, winHeight));
-	addChild(status_bar, 30);
+	// The frame draws ON TOP of the bars (z 32 > 31): its hollowed trough clips the bar ends
+	// at 100%, 50% and 0% instead of letting a rectangle spill over the gold border.
+	addChild(status_bar, 32);
 	const float panelK = kHudPanelScale * nswos::K;
 	auto panelPoint = [&](float x, float y) { return Vec2(x * panelK, winHeight - y * panelK); };
+
+	// Dark trough backing behind the bars; the panel frame covers everything outside the hollow.
+	auto troughBack = [&](float x0, float x1, float yc, float h) {
+		auto back = LayerColor::create(ccc4(12, 14, 18, 235), (x1 - x0) * panelK, h * panelK);
+		back->setPosition(panelPoint(x0, yc + h / 2.0f));
+		addChild(back, 29);
+	};
+	troughBack(288, 706, 88.5f, 13);
+	troughBack(252, 596, 122.5f, 13);
 
 	auto makeBar = [&](const char *key, float x0, float x1, float yc, float h) {
 		auto bar = ProgressTimer::create(nswos::sprite(key, 1.0f));
@@ -2703,7 +2714,7 @@ void HudLayer::rebuildScoreboardRows()
 	const float contentTop = frame.inTop - 8.0f - 13.0f - 13.0f; // team header line under the title divider
 	// rows fill the space down to the inner edge (4 rows max: modes are up to 4 VS 4)
 	const float rowGap = 4.0f;
-	const float rowsTop = contentTop - 10.0f;
+	const float rowsTop = contentTop - 22.0f;
 	const float rowH = MIN(46.0f, ((rowsTop - frame.inBot) - 3 * rowGap) / 4.0f);
 
 	auto drawColumn = [&](const std::vector<Hero *> &team, float colLeft, bool isKonoha) {
@@ -2728,9 +2739,11 @@ void HudLayer::rebuildScoreboardRows()
 			t->setAnchorPoint(anchor);
 			t->setScale(nswos::textScale(nswos::kFont, nswos::type::Caption * 0.85f));
 			t->setColor(nswos::kColorMuted);
-			t->setPosition(Vec2(x, contentTop));
+			t->setPosition(Vec2(x, contentTop - 11.0f));
 			_scoreboardRowsLayer->addChild(t);
 		};
+		// Stat titles sit on their own line under the team name, so "AKATSUKI" can never
+		// touch "K" on any aspect ratio.
 		colTitle("K", kX - 2.0f, Vec2(0.5f, 0.5f));
 		colTitle("D", dX - 2.0f, Vec2(0.5f, 0.5f));
 		colTitle("F", fX - 2.0f, Vec2(0.5f, 0.5f));
