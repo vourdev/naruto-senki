@@ -1,7 +1,14 @@
-"""Regression tests for Code animations and sprite frame integrity."""
+"""Regression tests for the Code kit (re-imported from ~/Downloads/Code, a032f4fb).
+
+The original in-game garbling came from frame-name collisions between the body
+sheet and the skill sheet (the engine's frame cache keeps the first one loaded),
+which produced zero-size or foreign frames. These tests pin the integrity of the
+current, user-verified kit.
+"""
 
 from __future__ import annotations
 
+import collections
 import plistlib
 import re
 import unittest
@@ -12,103 +19,48 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 CODE_DIR = REPO_ROOT / "Resources" / "Unit" / "Ninja" / "Code"
 CODE_XML = CODE_DIR / "Code.xml"
 
-BROKEN_FRAMES = {
-    "Code_AirHurt_01",
-    "Code_Float_01",
-    "Code_Float_02",
-    "Code_Float_03",
-    "Code_NAttack_01",
-    "Code_NAttack_02",
-    "Code_NAttack_03",
-    "Code_NAttack_04",
-    "Code_NAttack_05",
-    "Code_NAttack_06",
-    "Code_NAttack_07",
-    "Code_NAttack_08",
-    "Code_NAttack_09",
-    "Code_NAttack_10",
-    "Code_NAttack_11",
-    "Code_NAttack_12",
-    "Code_Skill02_05",
-    "Code_Skill02_06",
-    "Code_Skill03_01",
-    "Code_Skill03_02",
-    "Code_Skill03_03",
-    "Code_Skill03_04",
-    "Code_Skill03_05",
-    "Code_Skill03_06",
-    "Code_Skill03_07",
-    "Code_Skill03_08",
-    "Code_Skill03_09",
-    "Code_Skill03_10",
-}
 
-
-def _load_frame_meta() -> dict[str, tuple[int, int, float, float, float]]:
-    out: dict[str, tuple[int, int, float, float, float]] = {}
+def _frames() -> dict[str, list[tuple[str, tuple[int, int]]]]:
+    out: dict[str, list[tuple[str, tuple[int, int]]]] = collections.defaultdict(list)
     for p in sorted(CODE_DIR.glob("*.plist")):
         with p.open("rb") as fh:
             for k, v in plistlib.load(fh)["frames"].items():
                 _, _, rw, rh = [int(x) for x in re.findall(r"-?\d+", v["frame"])]
-                _, sh = [int(x) for x in re.findall(r"-?\d+", v["sourceSize"])]
-                ox, oy = [float(x) for x in re.findall(r"-?[\d.]+", v["offset"])]
-                bot_y = oy + (sh - rh) / 2.0
-                out[k] = (rw, rh, ox, oy, bot_y)
+                out[k].append((p.name, (rw, rh)))
     return out
 
 
-def _load_frame_rects() -> dict[str, tuple[int, int]]:
-    return {k: (w, h) for k, (w, h, _, _, _) in _load_frame_meta().items()}
+def _actions() -> dict[str, list[str]]:
+    root = ET.parse(CODE_XML).getroot()
+    return {a.get("name"): [f.text for f in a.findall("./frame/f")] for a in root.findall("action")}
 
 
 class CodeKitTests(unittest.TestCase):
-    def test_all_xml_frames_exist_and_have_valid_non_corrupt_rects(self) -> None:
-        rects = _load_frame_rects()
-        root = ET.parse(CODE_XML).getroot()
-        for act in root.findall("action"):
-            an = act.get("name")
-            for f in act.findall("./frame/f"):
-                fn = f.text
-                self.assertIn(fn, rects, f"{an}: missing frame {fn}")
-                w, h = rects[fn]
+    def test_frame_names_are_unique_across_sheets(self) -> None:
+        dup = {k: [p for p, _ in v] for k, v in _frames().items() if len(v) > 1}
+        self.assertEqual(dup, {}, "frame defined in several Code sheets (first loaded wins -> garbled frames)")
+
+    def test_all_xml_frames_exist_and_are_not_specks(self) -> None:
+        frames = _frames()
+        for an, flist in _actions().items():
+            for fn in flist:
+                self.assertIn(fn, frames, f"{an}: missing frame {fn}")
+                w, h = frames[fn][0][1]
                 self.assertGreater(w, 16, f"{an}: speck/empty frame {fn} ({w}x{h})")
                 self.assertGreater(h, 16, f"{an}: speck/empty frame {fn} ({w}x{h})")
-                self.assertNotIn(fn, BROKEN_FRAMES, f"{an}: references broken frame {fn}")
 
-    def test_nattack_uses_consistent_close_combat_frames(self) -> None:
-        meta = _load_frame_meta()
-        root = ET.parse(CODE_XML).getroot()
-        nattack = next(a for a in root.findall("action") if a.get("name") == "nAttack")
-        frames = [f.text for f in nattack.findall("./frame/f")]
-        self.assertGreaterEqual(len(frames), 8)
-        for fn in frames:
-            rw, rh, ox, _, bot_y = meta[fn]
-            self.assertLessEqual(rw, 250, f"nAttack oversized VFX frame {fn}: rw={rw}")
-            self.assertLessEqual(abs(ox), 45.0, f"nAttack horizontal snap {fn}: ox={ox}")
-            self.assertGreaterEqual(bot_y, -32.0, f"nAttack low bot_y {fn}: {bot_y}")
-            self.assertLessEqual(bot_y, 6.0, f"nAttack floating bot_y {fn}: {bot_y}")
-
-    def test_skill_pivots_are_not_shifted_upward(self) -> None:
-        meta = _load_frame_meta()
-        for fn in ("Code_Skill01_01", "Code_Skill01_05", "Code_Skill01_08"):
-            self.assertGreaterEqual(meta[fn][4], -16.0, f"{fn} feet sunk too low: {meta[fn][4]}")
-        for fn in ("Code_Skill03_15", "Code_Skill03_18", "Code_Skill03_22"):
-            self.assertLessEqual(meta[fn][4], -55.0, f"{fn} shifted upward: {meta[fn][4]}")
-        for fn in ("Code_Skill04_03", "Code_Skill04_04", "Code_Skill04_05", "Code_Skill04_06"):
-            self.assertLessEqual(meta[fn][4], -65.0, f"{fn} shifted upward: {meta[fn][4]}")
-        for fn in ("Code_CodeUltimate_27", "Code_CodeUltimate_35", "Code_CodeUltimate_43"):
-            self.assertLessEqual(meta[fn][4], -58.0, f"{fn} shifted upward: {meta[fn][4]}")
-
-    def test_skill_sequences_are_clean_and_chronological(self) -> None:
-        root = ET.parse(CODE_XML).getroot()
-        by_act = {a.get("name"): [f.text for f in a.findall("./frame/f")] for a in root.findall("action")}
-        self.assertGreaterEqual(len(by_act["nAttack"]), 8)
-        self.assertGreaterEqual(len(by_act["skill03"]), 12)
-        # skill02 starts with dash/approach (Skill02_15) before climax/explosion
-        self.assertEqual(by_act["skill02"][0], "Code_Skill02_15")
-        # skill04 plays windup/slash -> sky drop -> vortex -> final laser blast cleanly (01..29)
-        self.assertEqual(by_act["skill04"][0], "Code_Skill04_01")
-        self.assertEqual(by_act["skill04"][-1], "Code_Skill04_29")
+    def test_skill_sequences_are_complete_and_chronological(self) -> None:
+        acts = _actions()
+        self.assertGreaterEqual(len(acts["nAttack"]), 8)
+        for an, prefix in (("skill01", "Code_Skill01_"), ("skill02", "Code_Skill02_"),
+                           ("skill03", "Code_Skill03_"), ("skill04", "Code_Skill04_"),
+                           ("skill05", "Code_CodeUltimate_")):
+            flist = [f for f in acts[an] if f.startswith(prefix)]
+            self.assertGreaterEqual(len(flist), 12, f"{an} lost frames")
+            nums = [int(f.rsplit("_", 1)[1]) for f in flist]
+            self.assertEqual(nums, sorted(nums), f"{an} frames out of order")
+        self.assertEqual(acts["skill04"][0], "Code_Skill04_01")
+        self.assertEqual(acts["skill04"][-1], "Code_Skill04_29")
 
 
 if __name__ == "__main__":

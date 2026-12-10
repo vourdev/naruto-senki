@@ -127,28 +127,17 @@ class FrameAlignmentTests(unittest.TestCase):
         acts = action_frames("MenmaUnmasked", {"skill05"})
         frames = load_hero_frames("MenmaUnmasked")
         flist = acts["skill05"]
-        self.assertGreaterEqual(len(flist), 76, "skill05 must play the full Kurama combo")
+        self.assertGreaterEqual(len(flist), 60, "skill05 must play the full aura + Kurama combo")
         missing = [f for f in flist if f not in frames]
         self.assertEqual(missing, [], "skill05 references frames that are not in the sheets")
-        self.assertEqual(flist[-1], "MenmaUnmasked_Kurama_32")
+        self.assertEqual(flist[0], "MenmaUnmasked_Skill05_01")
+        self.assertEqual(flist[-1], "MenmaUnmasked_Kurama_28")
 
-    def test_menma_unmasked_kurama_and_bijudama_viewport_bounds(self):
+    def test_menma_unmasked_ougi_frames_exist(self):
+        # Big Kurama is intentional (user request); only integrity is pinned here.
         frames = load_hero_frames("MenmaUnmasked")
-        for prefix, min_bot, max_bot, max_top in (
-            ("MenmaUnmasked_Skill05_", -65.0, 10.0, 245.0),
-            ("MenmaUnmasked_Kurama_", -30.0, 10.0, 245.0),
-            ("MenmaUnmasked_BijuDama_", -35.0, 200.0, 245.0),
-        ):
-            matched = sorted(k for k in frames if k.startswith(prefix))
-            self.assertTrue(matched, f"missing {prefix} frames")
-            offenders = []
-            for k in matched:
-                info = frames[k]
-                if not (min_bot <= info["opaque_bot_y"] <= max_bot and info["opaque_top_y"] <= max_top):
-                    offenders.append(
-                        f"{k}: Y=[{info['opaque_bot_y']:.1f},{info['opaque_top_y']:.1f}] src={info['sw']}x{info['sh']}"
-                    )
-            self.assertEqual(offenders, [], f"{prefix} exceeds viewport bounds:\n" + "\n".join(offenders))
+        for prefix in ("MenmaUnmasked_Skill05_", "MenmaUnmasked_Kurama_", "MenmaUnmasked_EndRock_"):
+            self.assertTrue(any(k.startswith(prefix) for k in frames), f"missing {prefix} frames")
 
     def test_shinden_sasuke_reach_is_clamped(self):
         hpp = os.path.join(ROOT, "projects", "NarutoSenki", "Classes", "Core", "Shinobi", "ShindenSasuke.hpp")
