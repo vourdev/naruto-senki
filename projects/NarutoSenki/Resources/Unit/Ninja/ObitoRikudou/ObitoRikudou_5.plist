@@ -4,408 +4,213 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>ObitoRikudou_Jibaku_Move_02</key>
+		<key>ObitoRikudou_NAttack_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1725,1},{315,223}}</string>
+			<string>{{277,296},{299,113}}</string>
 			<key>offset</key>
-			<string>{151,-87.5}</string>
+			<string>{23.5,-55.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{214,130},{315,223}}</string>
+			<string>{{62,89},{299,113}}</string>
 			<key>sourceSize</key>
-			<string>{441,308}</string>
+			<string>{377,180}</string>
 		</dict>
 		<key>ObitoRikudou_NAttack_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1041,1261},{164,102}}</string>
+			<string>{{277,175},{284,119}}</string>
 			<key>offset</key>
-			<string>{45.5,-61}</string>
+			<string>{44,-57.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{98,121},{164,102}}</string>
+			<string>{{90,88},{284,119}}</string>
 			<key>sourceSize</key>
-			<string>{270,222}</string>
+			<string>{377,180}</string>
 		</dict>
 		<key>ObitoRikudou_NAttack_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1871,1169},{173,133}}</string>
+			<string>{{1448,1},{279,119}}</string>
 			<key>offset</key>
-			<string>{50,-45.5}</string>
+			<string>{50.5,-57.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{98,90},{173,133}}</string>
+			<string>{{100,88},{279,119}}</string>
 			<key>sourceSize</key>
-			<string>{270,222}</string>
+			<string>{377,180}</string>
 		</dict>
 		<key>ObitoRikudou_NAttack_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1871,822},{171,178}}</string>
+			<string>{{1155,1},{291,115}}</string>
 			<key>offset</key>
-			<string>{49,-23}</string>
+			<string>{-1.5,-55.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{98,45},{171,178}}</string>
+			<string>{{42,88},{291,115}}</string>
 			<key>sourceSize</key>
-			<string>{270,222}</string>
+			<string>{377,180}</string>
 		</dict>
-		<key>ObitoRikudou_NAttack_15</key>
+		<key>ObitoRikudou_NAttack_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{580,1261},{271,123}}</string>
+			<string>{{634,161},{249,152}}</string>
 			<key>offset</key>
-			<string>{99,-79.5}</string>
+			<string>{62.5,-45}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{98,129},{271,123}}</string>
+			<string>{{126,59},{249,152}}</string>
 			<key>sourceSize</key>
-			<string>{270,222}</string>
+			<string>{377,180}</string>
 		</dict>
-		<key>ObitoRikudou_Skill02_02</key>
+		<key>ObitoRikudou_NAttack_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1914,441},{126,94}}</string>
+			<string>{{899,1},{254,160}}</string>
 			<key>offset</key>
-			<string>{26.5,-13}</string>
+			<string>{83,-46}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{26,25},{126,94}}</string>
+			<string>{{144,56},{254,160}}</string>
 			<key>sourceSize</key>
-			<string>{124,118}</string>
+			<string>{377,180}</string>
 		</dict>
-		<key>ObitoRikudou_Skill02_03</key>
+		<key>ObitoRikudou_NAttack_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1914,226},{126,120}}</string>
+			<string>{{364,1},{268,172}}</string>
 			<key>offset</key>
-			<string>{26.5,0}</string>
+			<string>{88,-42}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{26,-1},{126,120}}</string>
+			<string>{{142,46},{268,172}}</string>
 			<key>sourceSize</key>
-			<string>{124,118}</string>
+			<string>{377,180}</string>
 		</dict>
-		<key>ObitoRikudou_Skill02_04</key>
+		<key>ObitoRikudou_Skill01_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{580,1076},{836,183}}</string>
+			<string>{{73,302},{70,103}}</string>
 			<key>offset</key>
-			<string>{347.5,-67}</string>
+			<string>{-7.5,-53.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{380,107},{836,183}}</string>
+			<string>{{188,104},{70,103}}</string>
 			<key>sourceSize</key>
-			<string>{901,263}</string>
+			<string>{462,204}</string>
 		</dict>
-		<key>ObitoRikudou_Skill02_05</key>
+		<key>ObitoRikudou_Skill01_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1},{867,257}}</string>
+			<string>{{73,407},{70,102}}</string>
 			<key>offset</key>
-			<string>{331,-67}</string>
+			<string>{-6.5,-53}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{348,70},{867,257}}</string>
+			<string>{{190,104},{70,102}}</string>
 			<key>sourceSize</key>
-			<string>{901,263}</string>
+			<string>{462,204}</string>
 		</dict>
-		<key>ObitoRikudou_Skill02_07</key>
+		<key>ObitoRikudou_Skill01_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{870,1},{853,249}}</string>
+			<string>{{1,408},{70,102}}</string>
 			<key>offset</key>
-			<string>{328,-67}</string>
+			<string>{5.5,-52}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{352,74},{853,249}}</string>
+			<string>{{202,103},{70,102}}</string>
 			<key>sourceSize</key>
-			<string>{901,263}</string>
+			<string>{462,204}</string>
 		</dict>
-		<key>ObitoRikudou_Skill02_08</key>
+		<key>ObitoRikudou_Skill03_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,260},{806,238}}</string>
+			<string>{{145,407},{70,96}}</string>
 			<key>offset</key>
-			<string>{310.5,-68.5}</string>
+			<string>{11,-71}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{358,81},{806,238}}</string>
+			<string>{{157,143},{70,96}}</string>
 			<key>sourceSize</key>
-			<string>{901,263}</string>
+			<string>{362,240}</string>
 		</dict>
-		<key>ObitoRikudou_Skill02_09</key>
+		<key>ObitoRikudou_Skill03_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,786},{765,232}}</string>
+			<string>{{1,132},{274,168}}</string>
 			<key>offset</key>
-			<string>{297,-68.5}</string>
+			<string>{93,-66}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{365,84},{765,232}}</string>
+			<string>{{137,102},{274,168}}</string>
 			<key>sourceSize</key>
-			<string>{901,263}</string>
+			<string>{362,240}</string>
 		</dict>
-		<key>ObitoRikudou_Skill02_10</key>
+		<key>ObitoRikudou_Skill03_21</key>
 		<dict>
 			<key>frame</key>
-			<string>{{768,842},{732,232}}</string>
+			<string>{{634,1},{263,158}}</string>
 			<key>offset</key>
-			<string>{298.5,-68.5}</string>
+			<string>{59.5,-22}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{383,84},{732,232}}</string>
+			<string>{{109,63},{263,158}}</string>
 			<key>sourceSize</key>
-			<string>{901,263}</string>
+			<string>{362,240}</string>
 		</dict>
-		<key>ObitoRikudou_Skill03_05</key>
+		<key>ObitoRikudou_Skill041_21</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1914,348},{132,91}}</string>
+			<string>{{1,1},{361,129}}</string>
 			<key>offset</key>
-			<string>{40,-62}</string>
+			<string>{145.5,-109.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{140,125},{132,91}}</string>
+			<string>{{250,205},{361,129}}</string>
 			<key>sourceSize</key>
-			<string>{332,217}</string>
+			<string>{570,320}</string>
 		</dict>
-		<key>ObitoRikudou_Skill03_08</key>
+		<key>ObitoRikudou_Skill05_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{853,1261},{186,91}}</string>
+			<string>{{1,302},{70,104}}</string>
 			<key>offset</key>
-			<string>{59,-62}</string>
+			<string>{-5.5,-1}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{132,125},{186,91}}</string>
+			<string>{{-6,1},{70,104}}</string>
 			<key>sourceSize</key>
-			<string>{332,217}</string>
+			<string>{68,104}</string>
 		</dict>
-		<key>ObitoRikudou_Skill04_12</key>
+		<key>ObitoRikudou_Skill05_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{568,1392},{610,264}}</string>
+			<string>{{145,302},{70,103}}</string>
 			<key>offset</key>
-			<string>{-14.5,-137.5}</string>
+			<string>{-5.5,0.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-6,161},{610,264}}</string>
+			<string>{{-6,0},{70,103}}</string>
 			<key>sourceSize</key>
-			<string>{626,311}</string>
-		</dict>
-		<key>ObitoRikudou_Skill04_13</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1020},{577,286}}</string>
-			<key>offset</key>
-			<string>{-7,-133.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{18,146},{577,286}}</string>
-			<key>sourceSize</key>
-			<string>{626,311}</string>
-		</dict>
-		<key>ObitoRikudou_Skill04_14</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,500},{628,284}}</string>
-			<key>offset</key>
-			<string>{-8.5,-123.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-10,137},{628,284}}</string>
-			<key>sourceSize</key>
-			<string>{626,311}</string>
-		</dict>
-		<key>ObitoRikudou_Skill04_15</key>
-		<dict>
-			<key>frame</key>
-			<string>{{565,1686},{559,293}}</string>
-			<key>offset</key>
-			<string>{-23,-123}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{10,132},{559,293}}</string>
-			<key>sourceSize</key>
-			<string>{626,311}</string>
-		</dict>
-		<key>ObitoRikudou_Skill04_16</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1686},{562,293}}</string>
-			<key>offset</key>
-			<string>{-23.5,-119}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{8,128},{562,293}}</string>
-			<key>sourceSize</key>
-			<string>{626,311}</string>
-		</dict>
-		<key>ObitoRikudou_Skill04_17</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1392},{565,292}}</string>
-			<key>offset</key>
-			<string>{-24,-118.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{6,128},{565,292}}</string>
-			<key>sourceSize</key>
-			<string>{626,311}</string>
-		</dict>
-		<key>ObitoRikudou_Skill05_07</key>
-		<dict>
-			<key>frame</key>
-			<string>{{870,252},{348,588}}</string>
-			<key>offset</key>
-			<string>{-7.5,-31}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-6,35},{348,588}}</string>
-			<key>sourceSize</key>
-			<string>{350,596}</string>
-		</dict>
-		<key>ObitoRikudou_Skill05_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1220,252},{348,588}}</string>
-			<key>offset</key>
-			<string>{-7.5,-31}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-6,35},{348,588}}</string>
-			<key>sourceSize</key>
-			<string>{350,596}</string>
-		</dict>
-		<key>ObitoRikudou_Skill05_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1712,1392},{238,568}}</string>
-			<key>offset</key>
-			<string>{4.5,-21}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{60,35},{238,568}}</string>
-			<key>sourceSize</key>
-			<string>{350,596}</string>
-		</dict>
-		<key>ObitoRikudou_Skill05_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1180,1392},{276,568}}</string>
-			<key>offset</key>
-			<string>{23.5,-6}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{266,5},{276,568}}</string>
-			<key>sourceSize</key>
-			<string>{760,566}</string>
-		</dict>
-		<key>ObitoRikudou_Skill05_11</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1570,822},{299,568}}</string>
-			<key>offset</key>
-			<string>{32,-6}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{262,5},{299,568}}</string>
-			<key>sourceSize</key>
-			<string>{760,566}</string>
-		</dict>
-		<key>ObitoRikudou_Skill05_12</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1570,252},{342,568}}</string>
-			<key>offset</key>
-			<string>{32.5,-6}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{242,5},{342,568}}</string>
-			<key>sourceSize</key>
-			<string>{760,566}</string>
-		</dict>
-		<key>ObitoRikudou_Skill05_27</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1458,1392},{252,584}}</string>
-			<key>offset</key>
-			<string>{3.5,-29}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{52,35},{252,584}}</string>
-			<key>sourceSize</key>
-			<string>{350,596}</string>
-		</dict>
-		<key>ObitoRikudou_Tuji_Move_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1418,1076},{144,144}}</string>
-			<key>offset</key>
-			<string>{-65.5,-69}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-5,130},{144,144}}</string>
-			<key>sourceSize</key>
-			<string>{265,266}</string>
-		</dict>
-		<key>ObitoRikudou_Tuji_Move_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1871,1002},{164,165}}</string>
-			<key>offset</key>
-			<string>{-65.5,-69.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-15,120},{164,165}}</string>
-			<key>sourceSize</key>
-			<string>{265,266}</string>
-		</dict>
-		<key>ObitoRikudou_Tuji_Move_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{631,500},{225,224}}</string>
-			<key>offset</key>
-			<string>{-65,-70}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-45,91},{225,224}}</string>
-			<key>sourceSize</key>
-			<string>{265,266}</string>
+			<string>{68,104}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -415,7 +220,7 @@
 		<key>realTextureFileName</key>
 		<string>ObitoRikudou_5.png</string>
 		<key>size</key>
-		<string>{2048,1981}</string>
+		<string>{1729,512}</string>
 		<key>textureFileName</key>
 		<string>ObitoRikudou_5.png</string>
 	</dict>

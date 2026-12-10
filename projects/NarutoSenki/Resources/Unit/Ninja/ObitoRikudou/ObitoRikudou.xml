@@ -3,27 +3,32 @@
 	<action name="Idle">
 		<data>
 			<p type="attackType">ObitoRikudou</p>
-			<p type="attackValue">6000</p>
-			<p type="attackRangeX">34</p>
-			<p type="attackRangeY">83</p>
+			<p type="attackValue">6500</p>
+			<p type="attackRangeX">70</p>
+			<p type="attackRangeY">80</p>
 			<p type="cd">224</p>
 		</data>
 		<frame>
-			<e type="setBullet">ObitoRikudouAura</e>
 			<f>ObitoRikudou_Idle_01</f>
 			<f>ObitoRikudou_Idle_02</f>
 			<f>ObitoRikudou_Idle_03</f>
 			<f>ObitoRikudou_Idle_04</f>
-			<f>ObitoRikudou_Idle_01</f>
-			<f>ObitoRikudou_Idle_02</f>
-			<f>ObitoRikudou_Idle_03</f>
-			<f>ObitoRikudou_Idle_04</f>
+			<f>ObitoRikudou_Idle_05</f>
+			<f>ObitoRikudou_Idle_06</f>
+			<f>ObitoRikudou_Idle_07</f>
+			<f>ObitoRikudou_Idle_08</f>
+			<f>ObitoRikudou_Idle_09</f>
+			<f>ObitoRikudou_Idle_10</f>
+			<f>ObitoRikudou_Idle_11</f>
+			<f>ObitoRikudou_Idle_12</f>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
-			<e type="setBullet">ObitoRikudouAura</e>
 			<f>ObitoRikudou_Walk_01</f>
+			<e type="setCommand">addHP</e>
+			<e type="setCommand">addHP</e>
+			<e type="setCommand">addHP</e>
 			<f>ObitoRikudou_Walk_02</f>
 			<f>ObitoRikudou_Walk_03</f>
 			<f>ObitoRikudou_Walk_04</f>
@@ -34,36 +39,30 @@
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
-			<e type="setBullet">ObitoRikudouAura</e>
 			<f>ObitoRikudou_Hurt_01</f>
 			<f>ObitoRikudou_Hurt_02</f>
-			<f>ObitoRikudou_Hurt_03</f>
-			<e type="setSound">Audio/ObitoRikudou/obito_hurt.ogg</e>
+			<f>ObitoRikudou_Hurt_02</f>
+			<e type="setSound">Audio/Jiraiya/jiraiya_hurt.ogg</e>
 		</frame>
 	</action>
 	<action name="AirHurt">
 		<frame>
-			<e type="setBullet">ObitoRikudouAura</e>
 			<f>ObitoRikudou_AirHurt_01</f>
 		</frame>
 	</action>
 	<action name="KnockDown">
 		<frame>
-			<e type="setBullet">ObitoRikudouAura</e>
 			<f>ObitoRikudou_KnockDown_01</f>
 			<f>ObitoRikudou_KnockDown_02</f>
-			<f>ObitoRikudou_KnockDown_03</f>
-			<f>ObitoRikudou_KnockDown_04</f>
-			<e type="setBullet">ObitoRikudouAura</e>
-			<e type="setDelay">60</e>
-			<f>ObitoRikudou_KnockDown_05</f>
 			<e type="setDelay">10</e>
-			<f>ObitoRikudou_KnockDown_06</f>
+			<f>ObitoRikudou_KnockDown_03</f>
+			<e type="setDelay">60</e>
+			<f>ObitoRikudou_KnockDown_04</f>
+			<f>ObitoRikudou_KnockDown_05</f>
 		</frame>
 	</action>
 	<action name="Float">
 		<frame>
-			<e type="setBullet">ObitoRikudouAura</e>
 			<f>ObitoRikudou_Float_01</f>
 			<e type="setDelay">10</e>
 			<f>ObitoRikudou_Float_02</f>
@@ -73,395 +72,352 @@
 	</action>
 	<action name="Dead">
 		<frame>
-			<e type="setBullet">ObitoRikudouAura</e>
+			<f>ObitoRikudou_KnockDown_01</f>
+			<f>ObitoRikudou_KnockDown_02</f>
 			<f>ObitoRikudou_KnockDown_03</f>
-			<f>ObitoRikudou_KnockDown_04</f>
-			<e type="setSound">Audio/ObitoRikudou/obito_dead.ogg</e>
+			<e type="setSound">Audio/Jiraiya/jiraiya_dead.ogg</e>
 		</frame>
 	</action>
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">75</p>
-			<p type="attackRangeX">0</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">16</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setBullet">ObitoRikudouAura</e>
 			<f>ObitoRikudou_NAttack_01</f>
+			<e type="setChargeB">40</e>
+			<e type="setSound">Audio/ObitoRikudou/na.ogg</e>
 			<f>ObitoRikudou_NAttack_02</f>
+			<e type="setChargeB">20</e>
+			<e type="setSound">Audio/ObitoRikudou/na_1.ogg</e>
 			<f>ObitoRikudou_NAttack_03</f>
+			<e type="setChargeB">10</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>ObitoRikudou_NAttack_04</f>
+			<e type="setChargeB">60</e>
 			<f>ObitoRikudou_NAttack_05</f>
+			<e type="setChargeB">30</e>
 			<f>ObitoRikudou_NAttack_06</f>
-			<e type="setSound">Audio/Effect/combo1.ogg</e>
-			<e type="setAttackBox">n_hit</e>
+			<e type="setChargeB">15</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/ObitoRikudou/na_2.ogg</e>
 			<f>ObitoRikudou_NAttack_07</f>
-			<f>ObitoRikudou_NAttack_08</f>
-			<f>ObitoRikudou_NAttack_09</f>
-			<f>ObitoRikudou_NAttack_10</f>
-			<e type="setBullet">ObitoRikudouAura</e>
-			<f>ObitoRikudou_NAttack_11</f>
-			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<e type="setChargeB">10</e>
 			<e type="setAttackBox">n_hit</e>
+			<f>ObitoRikudou_NAttack_08</f>
+			<e type="setChargeB">5</e>
+			<f>ObitoRikudou_NAttack_09</f>
+			<e type="setChargeB">3</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>ObitoRikudou_NAttack_10</f>
+			<e type="setChargeB">1</e>
+			<f>ObitoRikudou_NAttack_11</f>
 			<f>ObitoRikudou_NAttack_12</f>
-			<f>ObitoRikudou_NAttack_13</f>
-			<f>ObitoRikudou_NAttack_14</f>
-			<f>ObitoRikudou_NAttack_15</f>
-			<e type="setSound">Audio/ObitoRikudou/Obito_NAttack.ogg</e>
-			<f>ObitoRikudou_NAttack_16</f>
-			<e type="setAttackBox">l_hit</e>
-			<e type="setSound">Audio/Effect/combo3.ogg</e>
-			<f>ObitoRikudou_NAttack_17</f>
-			<f>ObitoRikudou_NAttack_18</f>
 		</frame>
 	</action>
 	<action name="skill01">
 		<data>
-			<p type="attackType">Summon</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">15</p>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
 			<p type="cd">10</p>
 		</data>
 		<frame>
-			<e type="setBullet">ObitoRikudouAura</e>
 			<f>ObitoRikudou_Skill01_01</f>
+			<e type="setSound">Audio/ObitoRikudou/s1.ogg</e>
 			<f>ObitoRikudou_Skill01_02</f>
 			<f>ObitoRikudou_Skill01_03</f>
 			<f>ObitoRikudou_Skill01_04</f>
 			<f>ObitoRikudou_Skill01_05</f>
-			<e type="setDelay">2</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/ObitoRikudou/s1_1.ogg</e>
 			<f>ObitoRikudou_Skill01_06</f>
-			<e type="setDelay">2</e>
-			<e type="setBullet">ObitoRikudouAura</e>
 			<f>ObitoRikudou_Skill01_07</f>
-			<e type="setSound">Audio/ObitoRikudou/Obito_Skill01.ogg</e>
-			<e type="setMon">ObitoRikudouJibaku</e>
-			<e type="setDelay">25</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>ObitoRikudou_Skill01_08</f>
 			<f>ObitoRikudou_Skill01_09</f>
+			<e type="setAttackBox">c_hit</e>
 			<f>ObitoRikudou_Skill01_10</f>
+			<f>ObitoRikudou_Skill01_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>ObitoRikudou_Skill01_12</f>
+			<f>ObitoRikudou_Skill01_13</f>
+			<f>ObitoRikudou_Skill01_14</f>
+			<f>ObitoRikudou_Skill01_15</f>
+			<f>ObitoRikudou_Skill01_16</f>
 		</frame>
 	</action>
 	<action name="skill02">
 		<data>
-			<p type="attackType">abAttack</p>
-			<p type="attackValue">265</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">24</p>
-			<p type="cd">15</p>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">350</p>
+			<p type="attackRangeX">60</p>
+			<p type="attackRangeY">20</p>
+			<p type="cd">10</p>
 		</data>
 		<frame>
-			<e type="setBullet">ObitoRikudouAura</e>
-			<f>ObitoRikudou_Skill02_01</f>
-			<e type="setDelay">2</e>
-			<f>ObitoRikudou_Skill02_02</f>
-			<e type="setDelay">2</e>
-			<f>ObitoRikudou_Skill02_03</f>
-			<e type="setSound">Audio/ObitoRikudou/Obito_Skill02.ogg</e>
-			<e type="setDelay">2</e>
-			<f>ObitoRikudou_Skill02_04</f>
-			<e type="setSound">Audio/ObitoRikudou/SFX_Skill02.ogg</e>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">2</e>
-			<f>ObitoRikudou_Skill02_05</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">2</e>
-			<f>ObitoRikudou_Skill02_06</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">2</e>
-			<f>ObitoRikudou_Skill02_07</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">2</e>
-			<f>ObitoRikudou_Skill02_08</f>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setDelay">2</e>
-			<f>ObitoRikudou_Skill02_09</f>
-			<e type="setAttackBox">a_hit</e>
-			<e type="setDelay">2</e>
-			<f>ObitoRikudou_Skill02_10</f>
-			<e type="setDelay">2</e>
-			<f>ObitoRikudou_Skill02_11</f>
-			<e type="setDelay">2</e>
+			<f>ObitoRikudou_NAttack_06</f>
+			<e type="setChargeB">15</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/ObitoRikudou/na_2.ogg</e>
+			<f>ObitoRikudou_NAttack_07</f>
+			<e type="setChargeB">10</e>
+			<e type="setSound">Audio/ObitoRikudou/s2.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>ObitoRikudou_NAttack_08</f>
+			<e type="setChargeB">5</e>
+			<f>ObitoRikudou_NAttack_09</f>
+			<e type="setChargeB">3</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>ObitoRikudou_NAttack_10</f>
+			<e type="setChargeB">1</e>
+			<f>ObitoRikudou_NAttack_11</f>
+			<f>ObitoRikudou_NAttack_12</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<e type="setFlipped">10</e>
+			<f>ObitoRikudou_Skill021_01</f>
+			<e type="setChargeB">-40</e>
+			<f>ObitoRikudou_Skill021_02</f>
+			<e type="setChargeB">-20</e>
+			<f>ObitoRikudou_Skill021_03</f>
+			<f>ObitoRikudou_Skill021_04</f>
+			<e type="setCommand">setInvincible</e>
+			<f>ObitoRikudou_Skill021_05</f>
+			<f>ObitoRikudou_Skill021_06</f>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/ObitoRikudou/s2_1.ogg</e>
+			<f>ObitoRikudou_Skill021_07</f>
+			<f>ObitoRikudou_Skill021_08</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>ObitoRikudou_Skill021_09</f>
+			<f>ObitoRikudou_Skill021_10</f>
+			<f>ObitoRikudou_Skill021_11</f>
+			<f>ObitoRikudou_Skill021_12</f>
+			<f>ObitoRikudou_Skill021_13</f>
+			<f>ObitoRikudou_Skill021_14</f>
+			<f>ObitoRikudou_Blank</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>ObitoRikudou_Skill022_01</f>
+			<e type="setChargeB">100</e>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setSound">Audio/ObitoRikudou/s2_2.ogg</e>
+			<f>ObitoRikudou_Skill022_02</f>
+			<e type="setChargeB">100</e>
+			<f>ObitoRikudou_Skill022_03</f>
+			<e type="setChargeB">100</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>ObitoRikudou_Skill022_04</f>
+			<e type="setChargeB">70</e>
+			<f>ObitoRikudou_Skill022_05</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">40</e>
+			<f>ObitoRikudou_Skill022_06</f>
+			<e type="setChargeB">30</e>
+			<f>ObitoRikudou_Skill022_07</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">20</e>
+			<f>ObitoRikudou_Skill022_08</f>
+			<e type="setChargeB">10</e>
+			<f>ObitoRikudou_Skill022_09</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setChargeB">5</e>
+			<f>ObitoRikudou_Skill022_10</f>
+			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 	<action name="skill03">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">220</p>
-			<p type="attackRangeX">24</p>
-			<p type="attackRangeY">42</p>
-			<p type="cd">25</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">62</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">10</p>
 		</data>
 		<frame>
-			<e type="setBullet">ObitoRikudouAura</e>
+			<e type="setCommand">setInvincible</e>
 			<f>ObitoRikudou_Skill03_01</f>
+			<e type="setChargeB">30</e>
+			<e type="setSound">Audio/ObitoRikudou/s3.ogg</e>
 			<f>ObitoRikudou_Skill03_02</f>
+			<e type="setChargeB">20</e>
 			<f>ObitoRikudou_Skill03_03</f>
+			<e type="setChargeB">10</e>
 			<f>ObitoRikudou_Skill03_04</f>
+			<e type="setChargeB">5</e>
 			<f>ObitoRikudou_Skill03_05</f>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setSound">Audio/ObitoRikudou/s3_1.ogg</e>
 			<f>ObitoRikudou_Skill03_06</f>
 			<f>ObitoRikudou_Skill03_07</f>
-			<e type="setDelay">10</e>
+			<e type="setAttackBox">bl_hit</e>
 			<f>ObitoRikudou_Skill03_08</f>
-			<e type="setDelay">10</e>
 			<f>ObitoRikudou_Skill03_09</f>
+			<e type="setAttackBox">bl_hit</e>
 			<f>ObitoRikudou_Skill03_10</f>
 			<f>ObitoRikudou_Skill03_11</f>
-			<e type="setSound">Audio/ObitoRikudou/Obito_Skill03_01.ogg</e>
-			<e type="setBullet">ObitoRikudouAura</e>
+			<e type="setAttackBox">bl_hit</e>
 			<f>ObitoRikudou_Skill03_12</f>
-			<e type="setSound">Audio/ObitoRikudou/Obito_Skill03_02.ogg</e>
-			<e type="setSound">Audio/ObitoRikudou/SFX_Skill03_01.ogg</e>
-			<e type="setMon">ObitoRikudouSansyoBlue</e>
-			<e type="setAttackBox">o2_hit</e>
-			<e type="setDelay">100</e>
 			<f>ObitoRikudou_Skill03_13</f>
-			<e type="setChargeB">320</e>
+			<e type="setAttackBox">bl_hit</e>
 			<f>ObitoRikudou_Skill03_14</f>
-			<e type="setChargeB">200</e>
-			<e type="setMon">ObitoRikudouShoryu</e>
 			<f>ObitoRikudou_Skill03_15</f>
-			<e type="setChargeB">420</e>
+			<e type="setChargeB">30</e>
+			<e type="setSound">Audio/ObitoRikudou/s3_2.ogg</e>
 			<f>ObitoRikudou_Skill03_16</f>
-			<e type="setChargeB">420</e>
+			<e type="setChargeB">10</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>ObitoRikudou_Skill03_17</f>
+			<f>ObitoRikudou_Skill03_18</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>ObitoRikudou_Skill03_19</f>
+			<f>ObitoRikudou_Skill03_20</f>
+			<f>ObitoRikudou_Skill03_21</f>
+			<f>ObitoRikudou_Skill03_22</f>
+			<e type="setCommand">reInvincible</e>
+			<f>ObitoRikudou_Skill03_23</f>
+			<e type="setChargeB">30</e>
+			<e type="setSound">Audio/ObitoRikudou/s3_3.ogg</e>
+			<f>ObitoRikudou_Skill03_24</f>
+			<e type="setChargeB">10</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>ObitoRikudou_Skill03_25</f>
+			<f>ObitoRikudou_Skill03_26</f>
+			<e type="setAttackBox">bl_hit</e>
+			<f>ObitoRikudou_Skill03_27</f>
+			<f>ObitoRikudou_Skill03_28</f>
+			<f>ObitoRikudou_Skill03_29</f>
+			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 	<action name="skill04">
 		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">190</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">36</p>
-			<p type="cd">1</p>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">520</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">25</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<e type="setCommand">setInvincible</e>
-			<e type="setBullet">ObitoRikudouAura</e>
-			<f>ObitoRikudou_Skill04_01</f>
-			<e type="setSound">Audio/ObitoRikudou/SFX_Skill04_01.ogg</e>
-			<e type="setMon">ObitoRikudouTuji</e>
-			<e type="setSound">Audio/ObitoRikudou/Obito_Skill04_01.ogg</e>
-			<f>ObitoRikudou_Skill04_02</f>
-			<f>ObitoRikudou_Skill04_03</f>
-			<f>ObitoRikudou_Skill04_04</f>
-			<f>ObitoRikudou_Skill04_05</f>
-			<f>ObitoRikudou_Skill04_06</f>
-			<f>ObitoRikudou_Skill04_07</f>
-			<e type="setDelay">-2</e>
-			<f>ObitoRikudou_Skill04_08</f>
-			<e type="setDelay">-2</e>
-			<f>ObitoRikudou_Skill04_09</f>
-			<e type="setDelay">-2</e>
-			<f>ObitoRikudou_Skill04_10</f>
+			<f>ObitoRikudou_Skill041_01</f>
+			<f>ObitoRikudou_Skill041_02</f>
+			<e type="setSound">Audio/ObitoRikudou/s4.ogg</e>
+			<f>ObitoRikudou_Skill041_03</f>
+			<f>ObitoRikudou_Skill041_04</f>
+			<f>ObitoRikudou_Skill041_05</f>
+			<e type="setChargeB">20</e>
+			<e type="setSound">Audio/ObitoRikudou/s4_1.ogg</e>
+			<f>ObitoRikudou_Skill041_06</f>
+			<e type="setChargeB">300</e>
+			<f>ObitoRikudou_Skill041_07</f>
+			<e type="setChargeB">150</e>
+			<f>ObitoRikudou_Skill041_08</f>
+			<e type="setChargeB">70</e>
+			<f>ObitoRikudou_Skill041_09</f>
+			<e type="setChargeB">30</e>
+			<f>ObitoRikudou_Skill041_10</f>
+			<e type="setChargeB">10</e>
+			<e type="setSound">Audio/ObitoRikudou/s4_2.ogg</e>
+			<f>ObitoRikudou_Skill041_11</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>ObitoRikudou_Skill041_12</f>
+			<f>ObitoRikudou_Skill041_13</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>ObitoRikudou_Skill041_14</f>
+			<f>ObitoRikudou_Skill041_15</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>ObitoRikudou_Skill041_16</f>
+			<f>ObitoRikudou_Skill041_17</f>
+			<e type="setBullet">ObitoRikudouSamba</e>
+			<f>ObitoRikudou_Blank</f>
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setTransport</e>
-			<e type="setBullet">ObitoRikudouAura</e>
-			<f>ObitoRikudou_Skill04_10</f>
-			<e type="setSound">Audio/ObitoRikudou/SFX_Skill04_01.ogg</e>
-			<e type="setMon">ObitoRikudouTuji</e>
-			<f>ObitoRikudou_Skill04_09</f>
-			<f>ObitoRikudou_Skill04_08</f>
-			<f>ObitoRikudou_Skill04_07</f>
-			<f>ObitoRikudou_Skill04_06</f>
-			<f>ObitoRikudou_Skill04_05</f>
-			<f>ObitoRikudou_Skill04_04</f>
-			<f>ObitoRikudou_Skill04_03</f>
-			<f>ObitoRikudou_Skill04_02</f>
-			<f>ObitoRikudou_Skill04_01</f>
-			<e type="setDelay">10</e>
-			<f>ObitoRikudou_Skill03_09</f>
-			<f>ObitoRikudou_Skill03_10</f>
-			<e type="setSound">Audio/ObitoRikudou/Obito_Skill04_02.ogg</e>
-			<f>ObitoRikudou_Skill04_11</f>
-			<e type="setSound">Audio/ObitoRikudou/SFX_Skill04_02.ogg</e>
-			<e type="setBullet">ObitoRikudouAura</e>
+			<f>ObitoRikudou_Skill042_01</f>
+			<e type="setChargeB">50</e>
+			<f>ObitoRikudou_Skill042_02</f>
+			<e type="setChargeB">30</e>
+			<f>ObitoRikudou_Skill042_03</f>
+			<e type="setChargeB">10</e>
 			<e type="setAttackBox">f2_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_12</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_13</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_14</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_15</f>
-			<e type="setAttackBox">a_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_16</f>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_17</f>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill03_13</f>
-			<e type="setBullet">ObitoRikudouAura</e>
-			<e type="setChargeB">180</e>
-			<f>ObitoRikudou_Skill03_14</f>
-			<e type="setSound">Audio/ObitoRikudou/SFX_Skill04_01.ogg</e>
-			<f>ObitoRikudou_Skill03_15</f>
-			<f>ObitoRikudou_Skill03_16</f>
-			<f>ObitoRikudou_Skill04_18</f>
-			<e type="setSound">Audio/ObitoRikudou/SFX_Skill04_03.ogg</e>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_19</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_20</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_21</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_22</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_23</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_24</f>
+			<e type="setSound">Audio/ObitoRikudou/s4_3.ogg</e>
+			<f>ObitoRikudou_Skill042_04</f>
+			<f>ObitoRikudou_Skill042_05</f>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_25</f>
+			<f>ObitoRikudou_Skill042_06</f>
+			<f>ObitoRikudou_Skill042_07</f>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_26</f>
-			<e type="setAttackBox">a_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_27</f>
-			<e type="setAttackBox">a_hit</e>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill04_28</f>
-			<e type="setDelay">1</e>
-			<f>ObitoRikudou_Skill03_13</f>
-			<e type="setSound">Audio/ObitoRikudou/SFX_Skill04_01.ogg</e>
-			<e type="setMon">ObitoRikudouTuji</e>
-			<e type="setChargeB">880</e>
-			<f>ObitoRikudou_Skill03_14</f>
-			<f>ObitoRikudou_Skill03_15</f>
-			<f>ObitoRikudou_Skill03_16</f>
+			<f>ObitoRikudou_Skill042_08</f>
+			<f>ObitoRikudou_Skill042_09</f>
+			<f>ObitoRikudou_Skill042_10</f>
+			<f>ObitoRikudou_Skill042_11</f>
+			<f>ObitoRikudou_Skill042_12</f>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">680</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">36</p>
+			<p type="attackValue">760</p>
+			<p type="attackRangeX">60</p>
+			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
+			<e type="setOugis">10</e>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<f>ObitoRikudou_Skill05_01</f>
-			<e type="setSound">Audio/ObitoRikudou/Obito_Skill05_01.ogg</e>
-			<e type="setCommand">setInvincible</e>
-			<e type="setSound">Audio/ObitoRikudou/SFX_Skill05_01.ogg</e>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_02</f>
-			<e type="setDelay">2</e>
+			<e type="setSound">Audio/ObitoRikudou/s5.ogg</e>
 			<f>ObitoRikudou_Skill05_03</f>
-			<e type="setDelay">2</e>
+			<e type="setCommand">setInvincible</e>
 			<f>ObitoRikudou_Skill05_04</f>
-			<e type="setDelay">2</e>
+			<e type="setAttackBox">b_hit</e>
+			<e type="setSound">Audio/ObitoRikudou/s5_1.ogg</e>
 			<f>ObitoRikudou_Skill05_05</f>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_06</f>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_07</f>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_08</f>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_09</f>
-			<e type="setOugis">10</e>
-			<e type="setDelay">50</e>
 			<f>ObitoRikudou_Skill05_10</f>
-			<e type="setSound">Audio/ObitoRikudou/SFX_Skill05_02.ogg</e>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_11</f>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_12</f>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_13</f>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_14</f>
-			<e type="setDelay">20</e>
+			<e type="setSound">Audio/ObitoRikudou/s5_2.ogg</e>
 			<f>ObitoRikudou_Skill05_15</f>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_16</f>
-			<e type="setDelay">2</e>
-			<e type="setSound">Audio/ObitoRikudou/Obito_Skill05_02.ogg</e>
 			<f>ObitoRikudou_Skill05_17</f>
-			<e type="setSound">Audio/ObitoRikudou/SFX_Skill05_03.ogg</e>
-			<e type="setAttackBox">f2_hit</e>
-			<e type="setDelay">2</e>
-			<f>ObitoRikudou_Skill05_17</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">2</e>
-			<f>ObitoRikudou_Skill05_17</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_18</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_19</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">2</e>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/ObitoRikudou/s5_3.ogg</e>
 			<f>ObitoRikudou_Skill05_20</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_21</f>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_22</f>
-			<e type="setAttackBox">a_hit</e>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_23</f>
-			<e type="setDelay">150</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>ObitoRikudou_Skill05_24</f>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_25</f>
-			<e type="setDelay">2</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>ObitoRikudou_Skill05_26</f>
-			<e type="setDelay">2</e>
-			<f>ObitoRikudou_Skill05_09</f>
-			<e type="setDelay">50</e>
 			<f>ObitoRikudou_Skill05_27</f>
-			<e type="setSound">Audio/ObitoRikudou/SFX_Skill05_01.ogg</e>
-			<e type="setDelay">2</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>ObitoRikudou_Skill05_28</f>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_29</f>
-			<e type="setDelay">2</e>
+			<e type="setAttackBox">c_hit</e>
 			<f>ObitoRikudou_Skill05_30</f>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_31</f>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_32</f>
-			<e type="setDelay">2</e>
 			<f>ObitoRikudou_Skill05_33</f>
-			<e type="setDelay">2</e>
 			<e type="setTransform">40</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
-	</action>
-	<action name="skill06">
-		<frame />
-	</action>
-	<action name="skill07">
-		<frame />
-	</action>
-	<action name="skill08">
-		<frame />
-	</action>
-	<action name="skill09">
-		<frame />
-	</action>
-	<action name="skill10">
-		<frame />
 	</action>
 </unit>

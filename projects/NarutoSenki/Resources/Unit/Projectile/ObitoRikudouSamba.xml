@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ObitoRikudouSamba</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">57</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ObitoRikudou_Skill041_18</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+      </frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>ObitoRikudou_Skill041_18</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">500</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">50</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">-9.5</e>
+			<f>ObitoRikudou_Skill041_18</f>
+			<e type="setMove">-9.5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>ObitoRikudou_Skill041_19</f>
+			<e type="setMove">-9.5</e>
+			<f>ObitoRikudou_Skill041_20</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>ObitoRikudou_Skill041_21</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>ObitoRikudou_Skill041_22</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/ObitoRikudou/s4_2_b.ogg</e>
+			<e type="setMove">-9.5</e>
+			<f>ObitoRikudou_Skill041_23</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>ObitoRikudou_Skill041_24</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>ObitoRikudou_Skill041_25</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>ObitoRikudou_Skill041_26</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>ObitoRikudou_Skill041_27</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>ObitoRikudou_Skill041_28</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>ObitoRikudou_Skill041_29</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<f>ObitoRikudou_Skill041_30</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setMove">-9.5</e>
+			<e type="setDetonation">10</e>
+		</frame>
+	</action>
+</unit>
