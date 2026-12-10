@@ -170,6 +170,11 @@ function NswosStageSelect.create(opts)
         CCFadeTo:create(0.45, 255),
     })))
 
+    -- Preload the start jingle so confirming a stage plays it without a decode delay
+    if ns.music.START_MUSIC then
+        audio.preloadSound(ns.music.START_MUSIC)
+    end
+
     local confirming = false
     local actionMenu
     local function confirmMap(mapId)

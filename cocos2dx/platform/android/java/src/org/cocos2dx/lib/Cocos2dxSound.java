@@ -42,7 +42,11 @@ public class Cocos2dxSound {
 	// ===========================================================
 	public static final int MAX_SIMULTANEOUS_STREAMS_DEFAULT = 24;
 	public static final int MAX_SIMULTANEOUS_STREAMS_I9100 = 16;
-	public static final int MAX_LOADED_SOUNDS = 48;
+	// A full 8-hero match preloads hero voices + Effect + Ougis + Menu, so the old cap of 48
+	// evicted hero skill voices before the battle even started.
+	public static final int MAX_LOADED_SOUNDS = 256;
+	// Intro voices are one-shot menu clips; they are the first to go when the cache is full.
+	private static final String INTRO_PATH_MARKER = "Audio/Intro/";
 
 	private static final String TAG = "Cocos2dxSound";
 
@@ -116,12 +120,11 @@ public class Cocos2dxSound {
 
 			if (soundID == null) {
 				while (this.mPathSoundIDMap.size() >= Cocos2dxSound.MAX_LOADED_SOUNDS) {
-					final Iterator<String> iter = this.mPathSoundIDMap.keySet().iterator();
-					if (!iter.hasNext()) {
+					final String victim = this.pickEvictionCandidate();
+					if (victim == null) {
 						break;
 					}
-					final String eldestKey = iter.next();
-					this.unloadEffect(eldestKey);
+					this.unloadEffect(victim);
 				}
 				soundID = this.createSoundIDFromAsset(normalizedPath);
 				if (soundID != Cocos2dxSound.INVALID_SOUND_ID) {
@@ -131,6 +134,21 @@ public class Cocos2dxSound {
 
 			return soundID;
 		}
+	}
+
+	// Evict an intro voice before any battle clip (hero skill voice, Effect, Ougis, Menu).
+	// mPathSoundIDMap is access-ordered, so iteration order is least-recently-used first.
+	private String pickEvictionCandidate() {
+		String eldest = null;
+		for (final String key : this.mPathSoundIDMap.keySet()) {
+			if (eldest == null) {
+				eldest = key;
+			}
+			if (key.contains(Cocos2dxSound.INTRO_PATH_MARKER)) {
+				return key;
+			}
+		}
+		return eldest;
 	}
 
 	public void unloadEffect(final String pPath) {
@@ -175,7 +193,7 @@ public class Cocos2dxSound {
 				streamID = this.doPlayEffect(normalizedPath, soundID.intValue(), pLoop);
 			} else {
 				// Queue non-blockingly so GLThread never stalls waiting on SoundPool decode
-				if (this.mEffecToPlayWhenLoadedArray.size() < 32) {
+				if (this.mEffecToPlayWhenLoadedArray.size() < 64) {
 					this.mEffecToPlayWhenLoadedArray.add(new SoundInfoForLoadedCompleted(normalizedPath, soundID.intValue(), pLoop));
 				}
 			}

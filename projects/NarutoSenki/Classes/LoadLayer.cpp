@@ -5,6 +5,7 @@
 #include "UI/NswosTheme.hpp"
 #include "UI/NswosOptions.hpp"
 #include "Utils/FormSheets.hpp"
+#include "Enums/Audio.hpp"
 
 LoadLayer::LoadLayer()
 {
@@ -717,11 +718,16 @@ void LoadLayer::setLoadingAnimation(const char *player, int index)
 	addChild(loadingAvator);
 }
 
-// No loading music: the start jingle plays when the stage is confirmed and the
-// loading screen is silent until the battle music starts
+// The start jingle plays when the stage is confirmed; this loop covers the loading screen
+// until GameLayer::checkBackgroundMusic starts the battle BGM.
 void LoadLayer::playBGM(float dt)
 {
-	SimpleAudioEngine::sharedEngine()->stopBackgroundMusic();
+	if (!nswos::options::isBgmEnabled())
+	{
+		SimpleAudioEngine::sharedEngine()->stopBackgroundMusic();
+		return;
+	}
+	SimpleAudioEngine::sharedEngine()->playBackgroundMusic(LOADING_MUSIC, true);
 }
 
 void LoadLayer::preloadAudio()
