@@ -3976,4 +3976,6 @@
 	<path src="TobiramaRoninSamurai">Audio\TobiramaRoninSamurai\sound.ogg</path>
 	<path src="TobiramaRoninSamurai">Audio\TobiramaRoninSamurai\skill4_1.ogg</path>
 	<path src="TobiramaRoninSamurai">Audio\TobiramaRoninSamurai\6.ogg</path>
+	<path src="MenmaUnmasked">Audio\MenmaUnmasked\N1.ogg</path>
+	<path src="MenmaUnmasked">Audio\MenmaUnmasked\5_1.ogg</path>
 </file>

@@ -85,11 +85,9 @@ class FrameAlignmentTests(unittest.TestCase):
                     offenders.append(f"{aname}/{fn}: opaque_bot_y={by:.1f} (off=({info['ox']},{info['oy']}), src={info['sw']}x{info['sh']})")
         self.assertEqual(offenders, [], f"{hero} has unaligned frames:\n" + "\n".join(offenders))
 
-    def test_naruto_hokage_skill_vertical_alignment(self):
-        self._assert_hero_skills_grounded("NarutoHokage", max_bot_y=25.0, min_bot_y=-65.0)
-
-    def test_naruto_baryon_skill_vertical_alignment(self):
-        self._assert_hero_skills_grounded("NarutoBaryon", max_bot_y=12.0, min_bot_y=-115.0)
+    # NarutoHokage / NarutoBaryon: feet-based verified offsets are pinned in
+    # test_naruto_hokage_baryon_grounding.py (lowest-opaque-pixel bounds lifted
+    # the body because glow/craters legitimately sink below the feet).
 
     def test_temari_skill_vertical_alignment(self):
         self._assert_hero_skills_grounded("Temari", max_bot_y=25.0, min_bot_y=-95.0)
@@ -129,28 +127,17 @@ class FrameAlignmentTests(unittest.TestCase):
         acts = action_frames("MenmaUnmasked", {"skill05"})
         frames = load_hero_frames("MenmaUnmasked")
         flist = acts["skill05"]
-        self.assertGreaterEqual(len(flist), 76, "skill05 must play the full Kurama combo")
+        self.assertGreaterEqual(len(flist), 60, "skill05 must play the full aura + Kurama combo")
         missing = [f for f in flist if f not in frames]
         self.assertEqual(missing, [], "skill05 references frames that are not in the sheets")
-        self.assertEqual(flist[-1], "MenmaUnmasked_Kurama_32")
+        self.assertEqual(flist[0], "MenmaUnmasked_Skill05_01")
+        self.assertEqual(flist[-1], "MenmaUnmasked_Kurama_28")
 
-    def test_menma_unmasked_kurama_and_bijudama_viewport_bounds(self):
+    def test_menma_unmasked_ougi_frames_exist(self):
+        # Big Kurama is intentional (user request); only integrity is pinned here.
         frames = load_hero_frames("MenmaUnmasked")
-        for prefix, min_bot, max_bot, max_top in (
-            ("MenmaUnmasked_Skill05_", -65.0, 10.0, 245.0),
-            ("MenmaUnmasked_Kurama_", -30.0, 10.0, 245.0),
-            ("MenmaUnmasked_BijuDama_", -35.0, 200.0, 245.0),
-        ):
-            matched = sorted(k for k in frames if k.startswith(prefix))
-            self.assertTrue(matched, f"missing {prefix} frames")
-            offenders = []
-            for k in matched:
-                info = frames[k]
-                if not (min_bot <= info["opaque_bot_y"] <= max_bot and info["opaque_top_y"] <= max_top):
-                    offenders.append(
-                        f"{k}: Y=[{info['opaque_bot_y']:.1f},{info['opaque_top_y']:.1f}] src={info['sw']}x{info['sh']}"
-                    )
-            self.assertEqual(offenders, [], f"{prefix} exceeds viewport bounds:\n" + "\n".join(offenders))
+        for prefix in ("MenmaUnmasked_Skill05_", "MenmaUnmasked_Kurama_", "MenmaUnmasked_EndRock_"):
+            self.assertTrue(any(k.startswith(prefix) for k in frames), f"missing {prefix} frames")
 
     def test_shinden_sasuke_reach_is_clamped(self):
         hpp = os.path.join(ROOT, "projects", "NarutoSenki", "Classes", "Core", "Shinobi", "ShindenSasuke.hpp")

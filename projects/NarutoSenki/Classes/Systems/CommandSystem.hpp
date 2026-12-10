@@ -234,7 +234,9 @@ private:
 				   {
 					   thiz->_startPoint = Vec2(tsPosX, tsPosY);
 					   tsPosX = thiz->_markPoint.x;
-					   tsPosY = thiz->_markPoint.y;
+					   // Keep the caster's own Y (tsPosY) instead of jumping to the
+					   // target's Y: a skill may only move the character left/right,
+					   // never up/down, so it stays level with its HP bar.
 					   thiz->_markPoint = Vec2(0, 0);
 				   }
 				   else if (thiz->_startPoint.x != 0)

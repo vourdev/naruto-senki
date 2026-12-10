@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MenmaUnmaskedBrock</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>MenmaUnmasked_Brock_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>MenmaUnmasked_Brock_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_Brock_01</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_Brock_02</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_Brock_03</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_Brock_04</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_Brock_05</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_Brock_06</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_Brock_07</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_Brock_08</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_Brock_09</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_Brock_10</f>
+			<e type="setMove">-9.5</e>
+			<f>MenmaUnmasked_Brock_11</f>
+			<e type="setMove">-9.5</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

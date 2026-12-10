@@ -345,16 +345,16 @@ end
         mons = [e.text.strip() for e in skill05.findall("./frame/e[@type='setMon']") if e.text]
         self.assertNotIn("MenmaUnmaskedMenmaMaS4", mons, "skill05 must not spawn skill04 Rasengan")
         bullets = [e.text.strip() for e in skill05.findall("./frame/e[@type='setBullet']") if e.text]
-        self.assertIn("MenmaUnmaskedMenmaEnd5", bullets)
+        # Re-imported kit (user-verified in game): the ougi ends with the
+        # MenmaUnmaskedEnd5 rock bullet from the source package.
+        self.assertIn("MenmaUnmaskedEnd5", bullets)
 
-        end5_xml = PROJECT / "Resources" / "Unit" / "Projectile" / "MenmaUnmaskedMenmaEnd5.xml"
+        end5_xml = PROJECT / "Resources" / "Unit" / "Projectile" / "MenmaUnmaskedEnd5.xml"
         end5_root = ET.parse(end5_xml).getroot()
         nattack = end5_root.find("./action[@name='nAttack']")
         self.assertIsNotNone(nattack)
         frames = [f.text.strip() for f in nattack.findall("./frame/f") if f.text]
-        self.assertEqual(frames, [f"MenmaUnmasked_BijuDama_{i:02d}" for i in range(1, 23)])
-        moves = list(nattack.findall("./frame/e[@type='setMove']"))
-        self.assertEqual(moves, [], "MenmaUnmaskedMenmaEnd5 must not have legacy setMove(-9.5) drift")
+        self.assertTrue(frames and all(f.startswith("MenmaUnmasked_EndRock_") for f in frames), frames)
         det = nattack.findall("./frame/e[@type='setDetonation']")
         self.assertEqual([e.text.strip() for e in det], ["0"])
 

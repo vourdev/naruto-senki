@@ -20,7 +20,7 @@
 		<key>Code_CodeUltimate_26</key>
 		<dict>
 			<key>frame</key>
-			<string>{{816,342},{428,308}}</string>
+			<string>{{815,991},{428,308}}</string>
 			<key>offset</key>
 			<string>{219,-83}</string>
 			<key>rotated</key>
@@ -33,7 +33,7 @@
 		<key>Code_CodeUltimate_30</key>
 		<dict>
 			<key>frame</key>
-			<string>{{886,1},{407,339}}</string>
+			<string>{{1340,1},{407,339}}</string>
 			<key>offset</key>
 			<string>{228.5,-65.5}</string>
 			<key>rotated</key>
@@ -46,7 +46,7 @@
 		<key>Code_CodeUltimate_31</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1295,1},{406,339}}</string>
+			<string>{{886,309},{406,339}}</string>
 			<key>offset</key>
 			<string>{229,-65.5}</string>
 			<key>rotated</key>
@@ -72,7 +72,7 @@
 		<key>Code_CodeUltimate_33</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,971},{405,339}}</string>
+			<string>{{1,630},{405,339}}</string>
 			<key>offset</key>
 			<string>{229.5,-65.5}</string>
 			<key>rotated</key>
@@ -85,7 +85,7 @@
 		<key>Code_CodeUltimate_34</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1312},{405,339}}</string>
+			<string>{{1294,342},{405,339}}</string>
 			<key>offset</key>
 			<string>{229.5,-65.5}</string>
 			<key>rotated</key>
@@ -98,7 +98,7 @@
 		<key>Code_CodeUltimate_35</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1653},{405,339}}</string>
+			<string>{{838,650},{405,339}}</string>
 			<key>offset</key>
 			<string>{229.5,-65.5}</string>
 			<key>rotated</key>
@@ -111,7 +111,7 @@
 		<key>Code_CodeUltimate_36</key>
 		<dict>
 			<key>frame</key>
-			<string>{{408,971},{405,339}}</string>
+			<string>{{408,683},{405,339}}</string>
 			<key>offset</key>
 			<string>{229.5,-65.5}</string>
 			<key>rotated</key>
@@ -124,7 +124,7 @@
 		<key>Code_CodeUltimate_37</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,630},{406,339}}</string>
+			<string>{{430,342},{406,339}}</string>
 			<key>offset</key>
 			<string>{230,-65.5}</string>
 			<key>rotated</key>
@@ -137,7 +137,7 @@
 		<key>Code_CodeUltimate_38</key>
 		<dict>
 			<key>frame</key>
-			<string>{{409,630},{405,339}}</string>
+			<string>{{1,971},{405,339}}</string>
 			<key>offset</key>
 			<string>{229.5,-65.5}</string>
 			<key>rotated</key>
@@ -150,7 +150,7 @@
 		<key>Code_CodeUltimate_39</key>
 		<dict>
 			<key>frame</key>
-			<string>{{408,1312},{405,339}}</string>
+			<string>{{1,1312},{405,339}}</string>
 			<key>offset</key>
 			<string>{229.5,-65.5}</string>
 			<key>rotated</key>
@@ -163,7 +163,7 @@
 		<key>Code_CodeUltimate_40</key>
 		<dict>
 			<key>frame</key>
-			<string>{{408,1653},{405,339}}</string>
+			<string>{{1,1653},{405,339}}</string>
 			<key>offset</key>
 			<string>{229.5,-65.5}</string>
 			<key>rotated</key>
@@ -176,7 +176,7 @@
 		<key>Code_CodeUltimate_41</key>
 		<dict>
 			<key>frame</key>
-			<string>{{815,971},{405,339}}</string>
+			<string>{{1245,683},{405,339}}</string>
 			<key>offset</key>
 			<string>{229.5,-65.5}</string>
 			<key>rotated</key>
@@ -186,23 +186,36 @@
 			<key>sourceSize</key>
 			<string>{581,344}</string>
 		</dict>
-		<key>Code_Skill01_13</key>
+		<key>Code_NAttack_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1747,921},{237,169}}</string>
+			<string>{{1891,215},{153,103}}</string>
 			<key>offset</key>
-			<string>{-4,-31}</string>
+			<string>{-0.5,-64.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{120,34},{237,169}}</string>
+			<string>{{56,122},{153,103}}</string>
+			<key>sourceSize</key>
+			<string>{266,218}</string>
+		</dict>
+		<key>Code_Skill01_09</key>
+		<dict>
+			<key>frame</key>
+			<string>{{933,1852},{465,173}}</string>
+			<key>offset</key>
+			<string>{-133,-33}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-124,34},{465,173}}</string>
 			<key>sourceSize</key>
 			<string>{484,175}</string>
 		</dict>
 		<key>Code_Skill02_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{430,342},{383,280}}</string>
+			<string>{{1663,992},{383,280}}</string>
 			<key>offset</key>
 			<string>{55.5,-106.5}</string>
 			<key>rotated</key>
@@ -215,7 +228,7 @@
 		<key>Code_Skill02_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1246,342},{385,307}}</string>
+			<string>{{1652,683},{385,307}}</string>
 			<key>offset</key>
 			<string>{81.5,-69}</string>
 			<key>rotated</key>
@@ -238,10 +251,36 @@
 			<key>sourceSize</key>
 			<string>{452,329}</string>
 		</dict>
+		<key>Code_Skill02_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{886,1},{452,306}}</string>
+			<key>offset</key>
+			<string>{90,-70.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{90,82},{452,306}}</string>
+			<key>sourceSize</key>
+			<string>{452,329}</string>
+		</dict>
+		<key>Code_Skill02_06</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1245,1024},{416,299}}</string>
+			<key>offset</key>
+			<string>{82,-73}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{100,88},{416,299}}</string>
+			<key>sourceSize</key>
+			<string>{452,329}</string>
+		</dict>
 		<key>Code_Skill02_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1703,1},{344,316}}</string>
+			<string>{{1701,342},{344,316}}</string>
 			<key>offset</key>
 			<string>{34,-88.5}</string>
 			<key>rotated</key>
@@ -251,36 +290,36 @@
 			<key>sourceSize</key>
 			<string>{452,329}</string>
 		</dict>
-		<key>Code_Skill03_11</key>
+		<key>Code_Skill02_15</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1803,1413},{222,185}}</string>
+			<string>{{1749,215},{140,114}}</string>
 			<key>offset</key>
-			<string>{7,-36}</string>
+			<string>{-32,-60.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{18,41},{222,185}}</string>
+			<string>{{94,111},{140,114}}</string>
+			<key>sourceSize</key>
+			<string>{392,215}</string>
+		</dict>
+		<key>Code_Skill03_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1783,1852},{243,193}}</string>
+			<key>offset</key>
+			<string>{5.5,-36}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{6,37},{243,193}}</string>
 			<key>sourceSize</key>
 			<string>{243,195}</string>
-		</dict>
-		<key>Code_Skill03_15</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1633,342},{413,269}}</string>
-			<key>offset</key>
-			<string>{110.5,-66}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{128,70},{413,269}}</string>
-			<key>sourceSize</key>
-			<string>{449,277}</string>
 		</dict>
 		<key>Code_Skill03_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1222,1147},{432,270}}</string>
+			<string>{{900,1325},{432,270}}</string>
 			<key>offset</key>
 			<string>{119,-66.5}</string>
 			<key>rotated</key>
@@ -293,7 +332,7 @@
 		<key>Code_Skill03_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1308,651},{438,268}}</string>
+			<string>{{408,1545},{438,268}}</string>
 			<key>offset</key>
 			<string>{119,-66.5}</string>
 			<key>rotated</key>
@@ -306,7 +345,7 @@
 		<key>Code_Skill03_21</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1262,1658},{446,261}}</string>
+			<string>{{1427,1589},{446,261}}</string>
 			<key>offset</key>
 			<string>{111,-70}</string>
 			<key>rotated</key>
@@ -319,7 +358,7 @@
 		<key>Code_Skill03_22</key>
 		<dict>
 			<key>frame</key>
-			<string>{{815,1658},{445,262}}</string>
+			<string>{{1334,1325},{445,262}}</string>
 			<key>offset</key>
 			<string>{110.5,-69.5}</string>
 			<key>rotated</key>
@@ -332,7 +371,7 @@
 		<key>Code_Skill03_23</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1656,1147},{376,264}}</string>
+			<string>{{408,1024},{376,264}}</string>
 			<key>offset</key>
 			<string>{146,-68.5}</string>
 			<key>rotated</key>
@@ -342,36 +381,49 @@
 			<key>sourceSize</key>
 			<string>{449,277}</string>
 		</dict>
-		<key>Code_Skill04_15</key>
+		<key>Code_Skill03_26</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1710,1654},{275,376}}</string>
+			<string>{{1400,1852},{381,185}}</string>
 			<key>offset</key>
-			<string>{206,-66}</string>
+			<string>{148.5,-98}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{366,129},{275,376}}</string>
+			<string>{{182,144},{381,185}}</string>
 			<key>sourceSize</key>
-			<string>{596,502}</string>
+			<string>{449,277}</string>
 		</dict>
-		<key>Code_Skill04_18</key>
+		<key>Code_Skill04_21</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1748,613},{243,167}}</string>
+			<string>{{1781,1274},{252,210}}</string>
 			<key>offset</key>
-			<string>{33.5,-82}</string>
+			<string>{36,-79.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{199,128},{243,167}}</string>
+			<string>{{197,104},{252,210}}</string>
+			<key>sourceSize</key>
+			<string>{574,259}</string>
+		</dict>
+		<key>Code_Skill04_22</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1749,1},{241,212}}</string>
+			<key>offset</key>
+			<string>{41.5,-79.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{208,103},{241,212}}</string>
 			<key>sourceSize</key>
 			<string>{574,259}</string>
 		</dict>
 		<key>Code_Skill04_23</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1222,921},{523,224}}</string>
+			<string>{{408,1815},{523,224}}</string>
 			<key>offset</key>
 			<string>{173.5,-85.5}</string>
 			<key>rotated</key>
@@ -384,7 +436,7 @@
 		<key>Code_Skill04_26</key>
 		<dict>
 			<key>frame</key>
-			<string>{{815,1419},{492,237}}</string>
+			<string>{{933,1597},{492,237}}</string>
 			<key>offset</key>
 			<string>{150,-74}</string>
 			<key>rotated</key>
@@ -397,26 +449,13 @@
 		<key>Code_Skill04_27</key>
 		<dict>
 			<key>frame</key>
-			<string>{{816,652},{490,242}}</string>
+			<string>{{408,1301},{490,242}}</string>
 			<key>offset</key>
 			<string>{150,-70.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
 			<string>{{192,79},{490,242}}</string>
-			<key>sourceSize</key>
-			<string>{574,259}</string>
-		</dict>
-		<key>Code_Skill04_29</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1309,1419},{492,233}}</string>
-			<key>offset</key>
-			<string>{156,-74}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{197,87},{492,233}}</string>
 			<key>sourceSize</key>
 			<string>{574,259}</string>
 		</dict>
@@ -428,7 +467,7 @@
 		<key>realTextureFileName</key>
 		<string>Code_3.png</string>
 		<key>size</key>
-		<string>{2048,2032}</string>
+		<string>{2048,2047}</string>
 		<key>textureFileName</key>
 		<string>Code_3.png</string>
 	</dict>

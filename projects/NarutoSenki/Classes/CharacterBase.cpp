@@ -4080,8 +4080,16 @@ void CharacterBase::setMon(const string &monFile)
 		monster->setPosition(Vec2(getPositionX() + (_isFlipped == true ? -48 : 48), getPositionY() - 4));
 		monster->attack(NAttack);
 	}
-	else if (monName == "Suijin" ||
-			 monName == "BugPillar")
+	else if (monName == "Suijin")
+	{
+		// Water-burst sphere is a tall frame (~458px). Bottom anchor erupts far
+		// above the caster; full-centre (0.5) sinks it below ground. ~0.3 keeps
+		// the burst level with the characters.
+		monster->setPosition(Vec2(getPositionX() + (_isFlipped == true ? -64 : 64), getPositionY() + 1));
+		monster->setAnchorPoint(Vec2(0.5f, 0.3f));
+		monster->attack(NAttack);
+	}
+	else if (monName == "BugPillar")
 	{
 		monster->setPosition(Vec2(getPositionX() + (_isFlipped == true ? -64 : 64), getPositionY() + 1));
 		monster->attack(NAttack);
