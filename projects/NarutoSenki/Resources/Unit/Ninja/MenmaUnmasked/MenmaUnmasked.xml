@@ -335,6 +335,8 @@
 			<f>MenmaUnmasked_Skill05_13</f>
 			<e type="setAttackBox">c_hit</e>
 			<f>MenmaUnmasked_Skill05_14</f>
+			<f>MenmaUnmasked_Skill05_14</f>
+			<f>MenmaUnmasked_Skill05_14</f>
 			<e type="setAttackBox">c_hit</e>
 			<f>MenmaUnmasked_Kurama_01</f>
 			<e type="setAttackBox">c_hit</e>
@@ -359,6 +361,7 @@
 			<f>MenmaUnmasked_Kurama_18</f>
 			<e type="setAttackBox">f2_hit</e>
 			<f>MenmaUnmasked_Kurama_19</f>
+			<e type="setMon">MenmaUnmaskedMenmaMaS4</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>MenmaUnmasked_Kurama_20</f>
 			<e type="setAttackBox">ac_hit</e>
@@ -419,6 +422,18 @@
 			<e type="setAttackBox">ac_hit</e>
 			<f>MenmaUnmasked_Kurama_27</f>
 			<f>MenmaUnmasked_Kurama_28</f>
+			<f>MenmaUnmasked_Kurama_29</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_Kurama_30</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_Kurama_31</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_Kurama_32</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_Kurama_27</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MenmaUnmasked_Kurama_28</f>
+			<e type="setAttackBox">ac_hit</e>
 			<f>MenmaUnmasked_Kurama_29</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>MenmaUnmasked_Kurama_30</f>

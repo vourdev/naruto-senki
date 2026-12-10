@@ -111,6 +111,34 @@ class FrameAlignmentTests(unittest.TestCase):
         ]
         self.assertEqual(offenders, [])
 
+    def test_code_skill_frame_ordering(self):
+        acts = action_frames("Code", {"skill01", "skill02", "skill03", "skill04", "skill05"})
+        self.assertEqual(sorted(acts), ["skill01", "skill02", "skill03", "skill04", "skill05"])
+        for aname, flist in acts.items():
+            nums = [int(f.rsplit("_", 1)[1]) for f in flist]
+            self.assertEqual(nums, sorted(nums), f"Code {aname} frames are out of order: {flist}")
+            self.assertEqual(len(set(flist)), len(flist), f"Code {aname} repeats a frame")
+
+    def test_menma_unmasked_skill05_pacing(self):
+        acts = action_frames("MenmaUnmasked", {"skill05"})
+        frames = load_hero_frames("MenmaUnmasked")
+        flist = acts["skill05"]
+        self.assertGreaterEqual(len(flist), 76, "skill05 must play the full Kurama combo")
+        missing = [f for f in flist if f not in frames]
+        self.assertEqual(missing, [], "skill05 references frames that are not in the sheets")
+        self.assertEqual(flist[-1], "MenmaUnmasked_Kurama_32")
+
+    def test_shinden_sasuke_reach_is_clamped(self):
+        hpp = os.path.join(ROOT, "projects", "NarutoSenki", "Classes", "Core", "Shinobi", "ShindenSasuke.hpp")
+        with open(hpp) as f:
+            src = f.read()
+        self.assertIn("getAttackReach(bool front) override", src)
+        self.assertIn("getDrawnAttackReach(front)", src)
+        self.assertIn("front ? 72.0f : 32.0f", src)
+        root = ET.parse(os.path.join(UNIT_DIR, "ShindenSasuke", "ShindenSasuke.xml")).getroot()
+        rng = root.find("./action[@name='nAttack']/data/p[@type='attackRangeX']")
+        self.assertEqual(rng.text.strip(), "36")
+
 
 if __name__ == "__main__":
     unittest.main()
