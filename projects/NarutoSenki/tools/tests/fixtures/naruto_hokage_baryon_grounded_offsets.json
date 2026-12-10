@@ -9,6 +9,66 @@
   "size": "{73,65}",
   "sourceSize": "{70,67}"
  },
+ "NarutoBaryon_Baryon_Skill01_01": {
+  "offset": "{-45.5,-81.5}",
+  "size": "{91,144}",
+  "sourceSize": "{316,289}"
+ },
+ "NarutoBaryon_Baryon_Skill01_02": {
+  "offset": "{-47.5,-104}",
+  "size": "{115,99}",
+  "sourceSize": "{316,289}"
+ },
+ "NarutoBaryon_Baryon_Skill01_03": {
+  "offset": "{-45.5,-97}",
+  "size": "{113,113}",
+  "sourceSize": "{316,289}"
+ },
+ "NarutoBaryon_Baryon_Skill01_04": {
+  "offset": "{-42,-96.5}",
+  "size": "{116,114}",
+  "sourceSize": "{316,289}"
+ },
+ "NarutoBaryon_Baryon_Skill01_05": {
+  "offset": "{40.5,-100.5}",
+  "size": "{295,224}",
+  "sourceSize": "{316,289}"
+ },
+ "NarutoBaryon_Baryon_Skill01_06": {
+  "offset": "{43.5,-108}",
+  "size": "{297,245}",
+  "sourceSize": "{316,289}"
+ },
+ "NarutoBaryon_Baryon_Skill01_07": {
+  "offset": "{44.5,-110.5}",
+  "size": "{303,244}",
+  "sourceSize": "{316,289}"
+ },
+ "NarutoBaryon_Baryon_Skill01_08": {
+  "offset": "{39,-112.5}",
+  "size": "{318,246}",
+  "sourceSize": "{316,289}"
+ },
+ "NarutoBaryon_Baryon_Skill01_09": {
+  "offset": "{43.5,-121.5}",
+  "size": "{309,254}",
+  "sourceSize": "{316,289}"
+ },
+ "NarutoBaryon_Baryon_Skill01_10": {
+  "offset": "{-31,-91.5}",
+  "size": "{144,168}",
+  "sourceSize": "{316,289}"
+ },
+ "NarutoBaryon_Baryon_Skill01_11": {
+  "offset": "{-42,-103.5}",
+  "size": "{116,100}",
+  "sourceSize": "{316,289}"
+ },
+ "NarutoBaryon_Baryon_Skill01_12": {
+  "offset": "{-40.5,-108}",
+  "size": "{93,91}",
+  "sourceSize": "{316,289}"
+ },
  "NarutoBaryon_Baryon_Skill02_01": {
   "offset": "{-2.5,-48.5}",
   "size": "{256,189}",

@@ -9,7 +9,7 @@
 			<key>frame</key>
 			<string>{{1673,1487},{318,246}}</string>
 			<key>offset</key>
-			<string>{39,-62.5}</string>
+			<string>{39,-112.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
@@ -22,7 +22,7 @@
 			<key>frame</key>
 			<string>{{1388,1749},{309,254}}</string>
 			<key>offset</key>
-			<string>{43.5,-66.5}</string>
+			<string>{43.5,-121.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
