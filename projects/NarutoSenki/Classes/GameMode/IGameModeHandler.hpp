@@ -236,18 +236,18 @@ protected:
 		uint8_t comCount = totalCount > 0 ? totalCount - 1 : 0;
 		uint8_t comOfPlayerGroupCount = playerCount > 0 ? playerCount - 1 : 0;
 
-		if (playerSelect)
+		if (playerSelect && playerSelect[0] != '\0')
 			selectLayer->_playerSelect = playerSelect;
-		if (com1Select)
+		if (com1Select && com1Select[0] != '\0')
 			selectLayer->_com1Select = com1Select;
-		if (com2Select)
+		if (com2Select && com2Select[0] != '\0')
 			selectLayer->_com2Select = com2Select;
-		if (com3Select)
+		if (com3Select && com3Select[0] != '\0')
 			selectLayer->_com3Select = com3Select;
 
 		// init player hero
 		string tmpChar;
-		if (selectLayer->_playerSelect)
+		if (selectLayer->_playerSelect && selectLayer->_playerSelect[0] != '\0')
 		{
 			tmpChar = selectLayer->_playerSelect;
 		}
@@ -277,13 +277,13 @@ protected:
 		vector<string> realHeroVector;
 		for (size_t i = 0; i < kHeroNum; i++)
 		{
-			if (is_same(selectLayer->_playerSelect, kHeroList[i]))
+			if (selectLayer->_playerSelect && is_same(selectLayer->_playerSelect, kHeroList[i]))
 				continue;
-			if (selectLayer->_com1Select && is_same(selectLayer->_com1Select, kHeroList[i]))
+			if (selectLayer->_com1Select && selectLayer->_com1Select[0] != '\0' && is_same(selectLayer->_com1Select, kHeroList[i]))
 				continue;
-			if (selectLayer->_com2Select && is_same(selectLayer->_com2Select, kHeroList[i]))
+			if (selectLayer->_com2Select && selectLayer->_com2Select[0] != '\0' && is_same(selectLayer->_com2Select, kHeroList[i]))
 				continue;
-			if (selectLayer->_com3Select && is_same(selectLayer->_com3Select, kHeroList[i]))
+			if (selectLayer->_com3Select && selectLayer->_com3Select[0] != '\0' && is_same(selectLayer->_com3Select, kHeroList[i]))
 				continue;
 
 			realHeroVector.push_back(kHeroList[i]);
@@ -294,15 +294,15 @@ protected:
 		{
 			if (i < comOfPlayerGroupCount)
 			{
-				if (i == 0 && selectLayer->_com1Select)
+				if (i == 0 && selectLayer->_com1Select && selectLayer->_com1Select[0] != '\0')
 				{
 					hero = selectLayer->_com1Select;
 				}
-				else if (i == 1 && selectLayer->_com2Select)
+				else if (i == 1 && selectLayer->_com2Select && selectLayer->_com2Select[0] != '\0')
 				{
 					hero = selectLayer->_com2Select;
 				}
-				else if (i == 2 && selectLayer->_com3Select)
+				else if (i == 2 && selectLayer->_com3Select && selectLayer->_com3Select[0] != '\0')
 				{
 					hero = selectLayer->_com3Select;
 				}
@@ -323,7 +323,7 @@ protected:
 			}
 			else
 			{
-				if (comOfPlayerGroupCount == 0 && i == 0 && selectLayer->_com1Select)
+				if (comOfPlayerGroupCount == 0 && i == 0 && selectLayer->_com1Select && selectLayer->_com1Select[0] != '\0')
 				{
 					hero = selectLayer->_com1Select;
 					auto it = std::find(realHeroVector.begin(), realHeroVector.end(), hero);
@@ -396,17 +396,17 @@ protected:
 
 	inline const char *getSelectedOrRandomHero()
 	{
-		return selectLayer->_playerSelect ? selectLayer->_playerSelect : getRandomHero();
+		return (selectLayer->_playerSelect && selectLayer->_playerSelect[0] != '\0') ? selectLayer->_playerSelect : getRandomHero();
 	}
 
 	inline const char *getSelectOrRandomHeroExcept(const char *except)
 	{
-		return selectLayer->_playerSelect ? selectLayer->_playerSelect : getRandomHeroExcept(except);
+		return (selectLayer->_playerSelect && selectLayer->_playerSelect[0] != '\0') ? selectLayer->_playerSelect : getRandomHeroExcept(except);
 	}
 
 	inline const char *getSelectOrRandomHeroExceptAll(const vector<string> &excepts, const char *defaultChar = "Naruto")
 	{
-		return selectLayer->_playerSelect ? selectLayer->_playerSelect : getRandomHeroExceptAll(excepts, defaultChar);
+		return (selectLayer->_playerSelect && selectLayer->_playerSelect[0] != '\0') ? selectLayer->_playerSelect : getRandomHeroExceptAll(excepts, defaultChar);
 	}
 
 	static inline Group getRandomGroup()

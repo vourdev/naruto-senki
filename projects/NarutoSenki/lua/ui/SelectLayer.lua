@@ -33,6 +33,9 @@ function SelectLayer:init()
     self._com1Select = nil
     self._com2Select = nil
     self._com3Select = nil
+    self._comPreviewHero = nil
+    self._comPreviewBtn = nil
+    self._com1FromPreview = nil
 
     self._heroName = nil
     self._heroHalfImage = nil
@@ -69,7 +72,7 @@ function SelectLayer:init()
     local cellW, pitch = NswosSelect.cell()
     self._cardHalf = cellW / 2 -- half diagonal of a diamond card (touch area, see cardAt)
     local colX = NswosSelect.colX
-    local row0Y = self.enableCustomSelect and u(152) or u(188)
+    local row0Y = (self.enableCustomSelect and not self.is1v1Mode) and u(152) or u(188)
     local gridLeft, gridRight = colX(0) - cellW / 2, colX(NswosSelect.COLS - 1) + cellW / 2
     local gridTop, gridBottom = row0Y + cellW / 2 + 6, row0Y - 2 * pitch - cellW / 2 - 6
     local gridWidth = gridRight - gridLeft
@@ -405,6 +408,7 @@ function SelectLayer:setSkin(heroId, nextSkin, withSfx)
             self:showPreview(nextSkin, withSfx == true)
         elseif not self._com1Select then
             if self.is1v1Mode then
+                self._comPreviewHero = nextSkin
                 self:showComPreview(nextSkin)
             else
                 NswosSelect.setSlotHero(self._comSelector1, nextSkin)
@@ -436,6 +440,7 @@ function SelectLayer:setSelected(btn)
     if self._selectImg then self:moveCursor(btn) end
 
     if not self.enableCustomSelect and self._playerSelect then return end
+    if self:noComSelect() then return end
 
     local heroId = self:effectiveHero(btn._charName)
     self.selectHero = heroId
@@ -449,6 +454,7 @@ function SelectLayer:setSelected(btn)
             self:setSelectHero(heroId)
             self._playerSelect = self.selectHero
             table.insert(self._pickStack, btn)
+            btn._clickTime = 0
             self:moveCursor(btn) -- custom select: the cursor turns into the green COM brackets
 
             if not self.enableCustomSelect then
@@ -473,8 +479,12 @@ function SelectLayer:setSelected(btn)
 
         if btn._clickTime >= 2 then
             self._com1Select = self.selectHero
+            self._comPreviewHero = nil
+            self._comPreviewBtn = nil
+            self._com1FromPreview = nil
             self:setCom1Select(self._com1Select)
             table.insert(self._pickStack, btn)
+            btn._clickTime = 0
 
             NswosSelect.setComLabel(self._comLabel1, true)
 
@@ -486,6 +496,9 @@ function SelectLayer:setSelected(btn)
             elseif (self.is3v3Mode or self.is4v4Mode) and self._comLabel2 then
                 self._comLabel2:runAction(seq)
             end
+        else
+            self._comPreviewHero = self.selectHero
+            self._comPreviewBtn = btn
         end
     elseif not self._com2Select then
         NswosSelect.setSlotHero(self._comSelector2, self.selectHero)
@@ -494,6 +507,7 @@ function SelectLayer:setSelected(btn)
             self._com2Select = self.selectHero
             self:setCom2Select(self._com2Select)
             table.insert(self._pickStack, btn)
+            btn._clickTime = 0
 
             NswosSelect.setComLabel(self._comLabel2, true)
 
@@ -513,6 +527,7 @@ function SelectLayer:setSelected(btn)
             self._com3Select = self.selectHero
             self:setCom3Select(self._com3Select)
             table.insert(self._pickStack, btn)
+            btn._clickTime = 0
 
             NswosSelect.setComLabel(self._comLabel3, true)
 
@@ -556,6 +571,10 @@ function SelectLayer:onUndoSelect()
     audio.stopAllSounds()
     nswos.playUiSfx('cancel')
 
+    self._comPreviewHero = nil
+    local previewBtn = self._comPreviewBtn
+    self._comPreviewBtn = nil
+
     if slot == 0 then
         self._playerSelect = nil
         self:setSelectHero('')
@@ -565,19 +584,35 @@ function SelectLayer:onUndoSelect()
     end
 
     -- give the card back: drop the grey "selected" mask and make it pickable again
-    local btn = table.remove(self._pickStack)
+    -- (mirror-picked or preview-promoted cards keep 1P's lock intact)
+    local btn
     for _, b in ipairs(self.selectButtons or {}) do b._clickTime = 0 end
-    if btn then
-        btn:unpick()
+    if slot == 1 and self._com1FromPreview then
+        self._com1FromPreview = nil
+        btn = previewBtn or self.selectButtons[1]
     else
-        btn = self.selectButtons[1] -- player pick made implicitly by Start
+        btn = table.remove(self._pickStack)
+        if btn then
+            local stillPicked = false
+            for _, picked in ipairs(self._pickStack) do
+                if picked == btn then
+                    stillPicked = true
+                    break
+                end
+            end
+            btn:unpick(stillPicked)
+        else
+            btn = self.selectButtons[1] -- player pick made implicitly by Start
+        end
     end
 
     self:refreshTeamSlots()
     self:moveCursor(btn)
     if btn._page and btn._page ~= self.currentPage then self:showPage(btn._page, true) end
     self.selectHero = self:effectiveHero(btn._charName)
-    self:updatePreviewLabel(btn._charName)
+    if not self._playerSelect then
+        self:updatePreviewLabel(btn._charName)
+    end
     self:updateSkinButton()
 end
 
@@ -610,6 +645,13 @@ function SelectLayer:showMapSelect()
     if not self._playerSelect and self.selectHero then
         self:setSelectHero(self.selectHero)
         self._playerSelect = self.selectHero
+    end
+
+    if self.is1v1Mode and self._playerSelect and not self._com1Select and self._comPreviewHero then
+        self._com1Select = self._comPreviewHero
+        self:setCom1Select(self._comPreviewHero)
+        self._comPreviewHero = nil
+        self._com1FromPreview = true
     end
 
     nswos.playUiSfx('popup_open')

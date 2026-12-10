@@ -158,12 +158,14 @@ function SelectButton:click()
         return
     end
 
+    local canMirror1v1 = self._selectLayer and self._selectLayer.is1v1Mode and
+        self._selectLayer._playerSelect and not self._selectLayer._com1Select
     if self._charName == SelectButton.Char_None2 then
         nswos.playUiSfx('error')
         local tip = CCTips:create('LimitedChar')
         self._selectLayer:addChild(tip, 5000)
-    elseif self._charName ~= SelectButton.Char_None and self._isAviable and
-        self:isSupportedCharacter() then
+    elseif self._charName ~= SelectButton.Char_None and
+        (self._isAviable or canMirror1v1) and self:isSupportedCharacter() then
         audio.stopAllSounds()
 
         if not self._selectLayer then
@@ -200,6 +202,7 @@ function SelectButton:click()
 end
 
 function SelectButton:spriteToGrey()
+    if self._greyMask then return end
     local black = ImageView:create()
     if self._nswos then
         -- Red paw seal over the picked diamond
@@ -215,13 +218,14 @@ function SelectButton:spriteToGrey()
 end
 
 -- Undo of a confirmed pick: remove the grey "selected" mask and make the card pickable again.
-function SelectButton:unpick()
+function SelectButton:unpick(keepLocked)
+    self._clickTime = 0
+    if keepLocked then return end
     if self._greyMask then
         self._greyMask:removeFromParentAndCleanup(true)
         self._greyMask = nil
     end
     self._isAviable = true
-    self._clickTime = 0
     if self:getParent() then self:getParent():reorderChild(self, 0) end
 end
 

@@ -1,4 +1,6 @@
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -9,6 +11,9 @@ PROJECT = Path(__file__).resolve().parents[2]
 HUD = PROJECT / "Classes" / "HudLayer.cpp"
 PANEL = PROJECT / "Resources" / "UI" / "NSWOS" / "hud" / "panel.png"
 SELECT = PROJECT / "lua" / "ui" / "SelectLayer.lua"
+SELECT_BTN = PROJECT / "lua" / "ui" / "SelectButton.lua"
+SELECT_H = PROJECT / "Classes" / "SelectLayer.h"
+GAME_MODE_H = PROJECT / "Classes" / "GameMode" / "IGameModeHandler.hpp"
 
 
 class UiLayoutFixesTest(unittest.TestCase):
@@ -99,6 +104,226 @@ class UiLayoutFixesTest(unittest.TestCase):
         hpbar = (PROJECT / "Classes" / "HPBar.cpp").read_text()
         self.assertIn("CharacterBase *currentSlayer = resolveKillCredit(_slayer);", hpbar)
         self.assertIn("updateMusouKills(currentSlayer->_flogNum);", hpbar)
+
+    def test_select_layer_empty_string_normalization(self):
+        select_h = SELECT_H.read_text()
+        self.assertIn("normalizeSelectArg(const char *var)", select_h)
+        self.assertIn("(var && var[0] != '\\0') ? var : nullptr", select_h)
+        for setter in (
+            "void setSelectHero(const char *var) { _playerSelect = normalizeSelectArg(var); }",
+            "void setCom1Select(const char *var) { _com1Select = normalizeSelectArg(var); }",
+            "void setCom2Select(const char *var) { _com2Select = normalizeSelectArg(var); }",
+            "void setCom3Select(const char *var) { _com3Select = normalizeSelectArg(var); }",
+        ):
+            self.assertIn(setter, select_h)
+
+        gm_h = GAME_MODE_H.read_text()
+        self.assertIn("selectLayer->_playerSelect[0] != '\\0'", gm_h)
+        self.assertIn("selectLayer->_com1Select[0] != '\\0'", gm_h)
+        self.assertIn("selectLayer->_com2Select[0] != '\\0'", gm_h)
+        self.assertIn("selectLayer->_com3Select[0] != '\\0'", gm_h)
+
+    def test_1v1_selection_undo_and_mirror_match_source(self):
+        select_lua = SELECT.read_text()
+        btn_lua = SELECT_BTN.read_text()
+
+        # Reclaim skipped team bar height in 1v1
+        self.assertIn("local row0Y = (self.enableCustomSelect and not self.is1v1Mode) and u(152) or u(188)", select_lua)
+        # Track _comPreviewHero separately from self.selectHero
+        self.assertIn("self._comPreviewHero = nil", select_lua)
+        self.assertIn(
+            "if self.is1v1Mode and self._playerSelect and not self._com1Select and self._comPreviewHero then",
+            select_lua,
+        )
+        self.assertIn("self:setCom1Select(self._comPreviewHero)", select_lua)
+
+        # SelectButton allows mirror pick in 1v1 COM phase and guards grey mask / unpick
+        self.assertIn("is1v1Mode", btn_lua)
+        self.assertIn("if self._greyMask then return end", btn_lua)
+
+    def test_1v1_lua_runtime_flows(self):
+        lua_bin = shutil.which("lua")
+        if not lua_bin:
+            self.skipTest("lua interpreter not installed")
+
+        harness = f"""
+local function mkNode()
+    local node = {{ _children = {{}}, _opacity = 255 }}
+    function node:addChild(c, z) table.insert(self._children, c) end
+    function node:removeFromParent() self._removed = true end
+    function node:removeFromParentAndCleanup() self._removed = true end
+    function node:reorderChild() end
+    function node:setPosition() end
+    function node:getPositionX() return 0 end
+    function node:getPositionY() return 0 end
+    function node:runAction() end
+    function node:stopAllActions() end
+    function node:setOpacity(v) self._opacity = v end
+    function node:setColor() end
+    function node:setVisible() end
+    function node:setAnchorPoint() end
+    function node:setFlipX() end
+    function node:setScale() end
+    function node:setPressedActionEnabled() end
+    function node:addTouchEventListener() end
+    function node:loadTexture() end
+    function node:getParent() return self._parent end
+    return node
+end
+
+log = function() end
+ns = {{ TouchEventType = {{ began = 0, moved = 1, ended = 2, canceled = 3 }} }}
+audio = {{ stopAllSounds = function() end, unloadSound = function() end, playSound = function() end }}
+save = {{ isVoice = function() return false end, isBGM = function() return false end }}
+tools = {{ fileExists = function() return false end }}
+CCPoint = function(x, y) return {{ x = x, y = y }} end
+CCFadeOut = {{ create = function() return {{ reverse = function() return {{}} end }} end }}
+CCRepeatForever = {{ create = function(x) return x end }}
+transition = {{ sequence = function(t) return t end }}
+ImageView = {{ create = function() return mkNode() end }}
+Button = {{ create = function() return mkNode() end }}
+NswosSelect = {{
+    setSlotHero = function() end,
+    setComLabel = function() end,
+}}
+NswosStageSelect = {{
+    create = function(opts) return mkNode() end,
+}}
+nswos = {{
+    u = function(v) return v end,
+    playUiSfx = function() end,
+    path = function(p) return p end,
+}}
+function class(name, ctor)
+    local cls = {{}}
+    cls.__index = cls
+    function cls.new(...)
+        local self = setmetatable(ctor and ctor() or {{}}, cls)
+        if self.ctor then self:ctor(...) end
+        return self
+    end
+    return cls
+end
+
+SelectLayer = {{}}
+SelectLayer.__index = SelectLayer
+
+assert(loadfile({str(SELECT_BTN)!r}))()
+assert(loadfile({str(SELECT)!r}))()
+
+local function makeLayer(mode)
+    local layer = setmetatable({{}}, SelectLayer)
+    layer.enableCustomSelect = true
+    layer.is1v1Mode = (mode == '1v1')
+    layer.is2v2Mode = (mode == '2v2')
+    layer.is3v3Mode = false
+    layer.is4v4Mode = false
+    layer._pickStack = {{}}
+    layer._comPreviewHero = nil
+    layer._playerSelect = nil
+    layer._com1Select = nil
+    layer._com2Select = nil
+    layer._com3Select = nil
+    layer._skinSelection = {{}}
+    layer._cpp = {{ player = nil, com1 = nil, com2 = nil, com3 = nil }}
+    layer.currentPage = 1
+    function layer:setSelectHero(v) self._cpp.player = (v ~= '' and v) or nil end
+    function layer:setCom1Select(v) self._cpp.com1 = (v ~= '' and v) or nil end
+    function layer:setCom2Select(v) self._cpp.com2 = (v ~= '' and v) or nil end
+    function layer:setCom3Select(v) self._cpp.com3 = (v ~= '' and v) or nil end
+    function layer:setSelectMap() end
+    function layer:showPreview() end
+    function layer:showComPreview(h) self._shownCom = h end
+    function layer:moveCursor() end
+    function layer:showPage() end
+    function layer:updateSkinButton() end
+
+    local parent = mkNode()
+    local function mkBtn(name)
+        local b = SelectButton.new()
+        b._nswos = true
+        b._charName = name
+        b._selectLayer = layer
+        b._page = 1
+        b._parent = parent
+        return b
+    end
+    local naruto = mkBtn('Naruto')
+    local sasuke = mkBtn('Sasuke')
+    layer.selectButtons = {{ naruto, sasuke }}
+    layer.selectHero = 'Naruto'
+    return layer, naruto, sasuke
+end
+
+-- 1) Previewed COM in 1v1 is promoted on Start without overwriting when no COM previewed
+do
+    local L, naruto, sasuke = makeLayer('1v1')
+    naruto:click(); naruto:click()
+    assert(L._playerSelect == 'Naruto')
+    assert(L._comPreviewHero == nil, '1P confirm must not set _comPreviewHero')
+    sasuke:click()
+    assert(L._comPreviewHero == 'Sasuke')
+    assert(L._com1Select == nil)
+    L:showMapSelect()
+    assert(L._com1Select == 'Sasuke', 'Start must confirm previewed COM')
+    assert(L._cpp.com1 == 'Sasuke', 'Start must call setCom1Select with previewed COM')
+    -- Backing out of stage select and undoing must clear COM1 without stripping 1P
+    L._mapSelectLayer = nil
+    L:onUndoSelect()
+    assert(L._com1Select == nil and L._cpp.com1 == nil, 'Undo must clear COM1')
+    assert(L._playerSelect == 'Naruto' and L._cpp.player == 'Naruto', 'Undo COM1 must keep 1P')
+    assert(naruto._greyMask ~= nil and naruto._isAviable == false, '1P card must stay locked')
+end
+
+-- 2) Pressing Start right after 1P confirm leaves COM random (no previewed COM)
+do
+    local L, naruto, sasuke = makeLayer('1v1')
+    naruto:click(); naruto:click()
+    L:showMapSelect()
+    assert(L._playerSelect == 'Naruto')
+    assert(L._com1Select == nil, 'No COM preview should leave COM1 random/nil')
+end
+
+-- 3) 1v1 Mirror Match: tap picked 1P card twice for COM, then Undo COM keeps 1P locked, 2nd Undo unlocks 1P
+do
+    local L, naruto, sasuke = makeLayer('1v1')
+    naruto:click(); naruto:click()
+    assert(L._playerSelect == 'Naruto')
+    assert(naruto._greyMask ~= nil and naruto._isAviable == false)
+    local firstMask = naruto._greyMask
+
+    naruto:click() -- single tap mirror COM preview
+    assert(L._comPreviewHero == 'Naruto', '1st mirror tap must preview COM')
+    assert(L._com1Select == nil, '1st mirror tap must not immediately lock COM')
+    assert(L._shownCom == 'Naruto')
+
+    naruto:click() -- 2nd tap confirms mirror COM
+    assert(L._com1Select == 'Naruto' and L._cpp.com1 == 'Naruto')
+    assert(L._comPreviewHero == nil)
+    assert(naruto._greyMask == firstMask, 'spriteToGrey must be idempotent on mirror pick')
+
+    L:onUndoSelect() -- Undo COM1
+    assert(L._com1Select == nil and L._cpp.com1 == nil)
+    assert(L._playerSelect == 'Naruto' and L._cpp.player == 'Naruto')
+    assert(naruto._greyMask == firstMask and naruto._isAviable == false, 'Undo mirror COM must keep 1P seal')
+    assert(L._shownCom == nil)
+
+    L:onUndoSelect() -- Undo 1P
+    assert(L._playerSelect == nil and L._cpp.player == nil)
+    assert(naruto._greyMask == nil and naruto._isAviable == true, 'Undo 1P must unlock card')
+end
+
+-- 4) 2v2 must NOT allow clicking an already-picked 1P card
+do
+    local L, naruto, sasuke = makeLayer('2v2')
+    naruto:click(); naruto:click()
+    assert(L._playerSelect == 'Naruto')
+    naruto:click(); naruto:click()
+    assert(L._com1Select == nil, '2v2 must not allow mirror COM pick')
+end
+"""
+        proc = subprocess.run([lua_bin, "-e", harness], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, f"Lua test failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}")
 
 
 if __name__ == "__main__":
