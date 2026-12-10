@@ -143,8 +143,8 @@ protected:
 	 *  (Training has no lane at all, so it simply waited). Training chases anywhere in sight. */
 	virtual float aiSightRange()
 	{
-		if (isTrainingMode())
-			return static_cast<float>(kAttackRange);
+		if (GameLayer::isSingleScreenMode())
+			return MAX(640.0f, winSize.width);
 		switch (ai::getLevel())
 		{
 		case ai::Easy: return 128.0f;

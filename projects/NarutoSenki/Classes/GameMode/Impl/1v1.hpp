@@ -78,6 +78,8 @@ public:
 
 	void onCharacterInit(CharacterBase *c) override
 	{
+		if (!c)
+			return;
 		if (c->isPlayer())
 		{
 			c->setPosition(Vec2(kPlayerSpawnX, kSpawnY));

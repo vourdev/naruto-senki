@@ -774,7 +774,7 @@ protected:
 	bool isTrainingMode() const;
 	bool isInBaseXRange(float konohaTiles, float akatsukiTiles)
 	{
-		if (isTrainingMode())
+		if (GameLayer::isSingleScreenMode())
 			return false;
 		auto layer = getGameLayer();
 		if (!layer || !layer->currentMap)
@@ -795,7 +795,7 @@ protected:
 	// when that is sensible; otherwise it stands and fights.
 	bool aiShouldBackOff()
 	{
-		if (_isHealing || _isControlled || isTrainingMode())
+		if (_isHealing || _isControlled || GameLayer::isSingleScreenMode())
 			return false;
 		if (enemyCombatPoint <= friendCombatPoint + 3000)
 			return false;
@@ -822,7 +822,7 @@ protected:
 	}
 	bool needBackToTowerToRestoreHP(bool isNeedBack = true)
 	{
-		if (isTrainingMode())
+		if (GameLayer::isSingleScreenMode())
 			return false;
 		if (_isControlled || _state == State::DEAD || !isNeedBack)
 		{
@@ -953,7 +953,7 @@ protected:
 		return false;
 	}
 	bool needBackToDefendTower(bool isNeedBack = true) {
-		if (isTrainingMode())
+		if (GameLayer::isSingleScreenMode())
 			return false;
 		auto *gl = getGameLayer();
 		bool urgentLastTower = gl && gl->isLastTowerUnderAttack(getGroup());

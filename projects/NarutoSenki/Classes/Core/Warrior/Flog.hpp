@@ -149,8 +149,13 @@ protected:
 
 			if (_mainTarget)
 			{
-				if (_mainTarget->getState() != State::DEAD && !_mainTarget->_isInvincible && _mainTarget->_isVisable &&
-					_mainTarget->getGroup() != getGroup())
+				const bool keepTarget = GameLayer::isSingleScreenMode()
+											? (_mainTarget->getState() != State::DEAD &&
+											   _mainTarget->getGroup() != getGroup())
+											: (_mainTarget->getState() != State::DEAD &&
+											   !_mainTarget->_isInvincible && _mainTarget->_isVisable &&
+											   _mainTarget->getGroup() != getGroup());
+				if (keepTarget)
 				{
 					hasTarget = true;
 				}
@@ -162,7 +167,7 @@ protected:
 				{
 					// Single-screen modes (Musou) have no lane to walk: frogs must see the
 					// player across the whole arena instead of dropping a target 64 px away.
-					if (notFindHero(GameLayer::isSingleScreenMode() ? 0 : 64))
+					if (notFindHero(GameLayer::isSingleScreenMode() ? 1200 : 64))
 					{
 						if (notFindTower(0))
 						{
@@ -200,6 +205,22 @@ protected:
 						changeSide(sp);
 						attack(NAttack);
 					}
+				}
+				return;
+			}
+
+			if (GameLayer::isSingleScreenMode())
+			{
+				// No target in Musou (e.g. player dead/respawning): sweep toward arena center instead of walking off-screen.
+				const float dxCenter = GameLayer::kTrainingArenaCenterX - getPositionX();
+				const float dyLane = _mainPosY - getPositionY();
+				if (abs(dxCenter) > 48.0f || abs(dyLane) > 8.0f)
+				{
+					walk(Vec2(dxCenter, dyLane).getNormalized());
+				}
+				else if (_state == State::WALK)
+				{
+					idle();
 				}
 				return;
 			}

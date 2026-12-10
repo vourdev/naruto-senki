@@ -33,8 +33,7 @@ bool CharacterBase::isTrainingMode() const
 
 static inline void getUnitWallX(const GameLayer *gl, float &minX, float &maxX)
 {
-	extern GameMode s_GameMode;
-	if (s_GameMode == GameMode::Training)
+	if (GameLayer::isSingleScreenMode())
 	{
 		GameLayer::getArenaBoundsX(gl, minX, maxX);
 	}
@@ -43,6 +42,27 @@ static inline void getUnitWallX(const GameLayer *gl, float &minX, float &maxX)
 		const float tileW = gl->currentMap->getTileSize().width;
 		minX = tileW;
 		maxX = (gl->currentMap->getMapSize().width - 1) * tileW;
+	}
+	else
+	{
+		minX = 0.0f;
+		maxX = winSize.width;
+	}
+}
+
+static inline void getRetreatBoundsX(const GameLayer *gl, float &minX, float &maxX)
+{
+	if (GameLayer::isSingleScreenMode())
+	{
+		GameLayer::getArenaBoundsX(gl, minX, maxX);
+		minX += 8.0f;
+		maxX -= 8.0f;
+	}
+	else if (gl && gl->currentMap)
+	{
+		const float tileW = gl->currentMap->getTileSize().width;
+		minX = tileW * 2;
+		maxX = (gl->currentMap->getMapSize().width - 2) * tileW;
 	}
 	else
 	{
@@ -444,9 +464,8 @@ void CharacterBase::update(float dt)
 
 		float minX = 0.0f;
 		float maxX = getGameLayer()->currentMap->getMapSize().width * getGameLayer()->currentMap->getTileSize().width;
-		extern GameMode s_GameMode;
-		if (s_GameMode == GameMode::Training &&
-			(isPlayerOrCom() || isClone() || isSummon() || isKugutsu()))
+		if (GameLayer::isSingleScreenMode() &&
+			(isPlayerOrCom() || isClone() || isSummon() || isKugutsu() || isFlog()))
 		{
 			GameLayer::getArenaBoundsX(getGameLayer(), minX, maxX);
 		}
@@ -474,11 +493,10 @@ void CharacterBase::update(float dt)
 void CharacterBase::setPosition(const Vec2 &pos)
 {
 	Vec2 clamped = pos;
-	extern GameMode s_GameMode;
 	auto *gl = getGameLayer();
-	// In Training mode, keep all characters, clones, summons, and puppets inside the 1-screen arena even under knockback/skills.
-	if (s_GameMode == GameMode::Training && gl && gl->currentMap &&
-		(isPlayerOrCom() || isClone() || isSummon() || isKugutsu()))
+	// In single-screen modes (Training, Musou, 1v1), keep characters, clones, summons, puppets, and flogs inside the 1-screen arena even under knockback/skills.
+	if (GameLayer::isSingleScreenMode() && gl && gl->currentMap &&
+		(isPlayerOrCom() || isClone() || isSummon() || isKugutsu() || isFlog()))
 	{
 		float minX = 0.0f, maxX = 0.0f;
 		GameLayer::getArenaBoundsX(gl, minX, maxX);
@@ -2217,8 +2235,7 @@ void CharacterBase::useGear(GearType type)
 
 			const float dist = 160.0f;
 			float minX = 16.0f, maxX = getGameLayer()->currentMap->getMapSize().width * getGameLayer()->currentMap->getTileSize().width - 16.0f;
-			extern GameMode s_GameMode;
-			if (s_GameMode == GameMode::Training)
+			if (GameLayer::isSingleScreenMode())
 				GameLayer::getArenaBoundsX(getGameLayer(), minX, maxX);
 			float nx = clampf(getPositionX() + (_isFlipped ? -dist : dist), minX, maxX);
 			setSkillEffect("tishen");
@@ -2584,8 +2601,7 @@ void CharacterBase::setMove(int moveLength)
 
 	float wallMinX = 0.0f, wallMaxX = 0.0f;
 	getUnitWallX(getGameLayer(), wallMinX, wallMaxX);
-	extern GameMode s_GameMode;
-	if (s_GameMode == GameMode::Training ||
+	if (GameLayer::isSingleScreenMode() ||
 		(getPositionX() > wallMinX && getPositionX() < wallMaxX))
 	{
 		ActionInterval *mv;
@@ -5830,12 +5846,15 @@ CharacterBase::findEnemyBy(const vector<T *> &list, int searchRange, bool master
 	float curDistance = 0;
 	Vec2 sp;
 	bool findSome = false;
+	extern GameMode s_GameMode;
+	// In Musou, frogs keep chasing invincible/invisible players rather than abandoning them to walk off-screen;
+	// acceptAttack() still blocks damage while _isInvincible or !_isVisable.
+	const bool trackInvincibleTarget = (s_GameMode == GameMode::Musou && isFlog());
 
 	for (auto target : list)
 	{
 		if (target->_state == State::DEAD ||
-			target->_isVisable == false ||
-			target->_isInvincible ||
+			(!trackInvincibleTarget && (target->_isVisable == false || target->_isInvincible)) ||
 			target->isKugutsu())
 		{
 			continue;
@@ -5921,6 +5940,9 @@ CharacterBase::findEnemy2By(const vector<T *> &list)
 	float curDistance = 0;
 	Vec2 sp;
 	bool findSome = false;
+	const float searchRange = GameLayer::isSingleScreenMode()
+								  ? MAX(640.0f, winSize.width)
+								  : static_cast<float>(kAttackRange);
 
 	enemyCombatPoint = 0;
 	friendCombatPoint = 0;
@@ -5936,7 +5958,7 @@ CharacterBase::findEnemy2By(const vector<T *> &list)
 
 		sp = target->getPosition() - getPosition();
 		distance = sp.getLength();
-		if (abs(sp.x) < kAttackRange)
+		if (abs(sp.x) < searchRange)
 		{
 			if (target->isNotClone() && target->isNotSummon())
 			{
@@ -6120,9 +6142,9 @@ bool CharacterBase::checkBase()
 // [For AI] 血量充足后，使AI前进
 void CharacterBase::stepOn()
 {
-	if (isTrainingMode())
+	if (GameLayer::isSingleScreenMode())
 	{
-		// Training has no lanes or towers: puppets/summons/clones stay near their master instead of walking to map corners.
+		// Single-screen modes have no lanes or towers: puppets/summons/clones stay near their master instead of walking to map corners.
 		if (isClone() || isSummon() || isKugutsu())
 		{
 			if (_master && _master->_state != State::DEAD)
@@ -6170,18 +6192,7 @@ bool CharacterBase::stepBack()
 		moveDirection = Vec2(1, 0).getNormalized();
 
 	float minX = 0.0f, maxX = 0.0f;
-	if (isTrainingMode())
-	{
-		GameLayer::getArenaBoundsX(getGameLayer(), minX, maxX);
-		minX += 8.0f;
-		maxX -= 8.0f;
-	}
-	else
-	{
-		const float tileW = getGameLayer()->currentMap->getTileSize().width;
-		minX = tileW * 2;
-		maxX = (getGameLayer()->currentMap->getMapSize().width - 2) * tileW;
-	}
+	getRetreatBoundsX(getGameLayer(), minX, maxX);
 
 	if (getPositionX() >= minX && getPositionX() <= maxX)
 	{
@@ -6265,18 +6276,7 @@ bool CharacterBase::stepBack2()
 	}
 
 	float minX = 0.0f, maxX = 0.0f;
-	if (isTrainingMode())
-	{
-		GameLayer::getArenaBoundsX(getGameLayer(), minX, maxX);
-		minX += 8.0f;
-		maxX -= 8.0f;
-	}
-	else
-	{
-		const float tileW = getGameLayer()->currentMap->getTileSize().width;
-		minX = tileW * 2;
-		maxX = (getGameLayer()->currentMap->getMapSize().width - 2) * tileW;
-	}
+	getRetreatBoundsX(getGameLayer(), minX, maxX);
 
 	if (isKonohaGroup() && getPositionX() >= minX)
 	{
