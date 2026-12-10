@@ -335,6 +335,48 @@ end
         proc = subprocess.run([lua_bin, "-e", harness], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, f"Lua test failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}")
 
+    def test_menma_unmasked_skill05_no_rasengan_and_meteor_bullet(self):
+        import xml.etree.ElementTree as ET
+
+        menma_xml = PROJECT / "Resources" / "Unit" / "Ninja" / "MenmaUnmasked" / "MenmaUnmasked.xml"
+        root = ET.parse(menma_xml).getroot()
+        skill05 = root.find("./action[@name='skill05']")
+        self.assertIsNotNone(skill05)
+        mons = [e.text.strip() for e in skill05.findall("./frame/e[@type='setMon']") if e.text]
+        self.assertNotIn("MenmaUnmaskedMenmaMaS4", mons, "skill05 must not spawn skill04 Rasengan")
+        bullets = [e.text.strip() for e in skill05.findall("./frame/e[@type='setBullet']") if e.text]
+        self.assertIn("MenmaUnmaskedMenmaEnd5", bullets)
+
+        end5_xml = PROJECT / "Resources" / "Unit" / "Projectile" / "MenmaUnmaskedMenmaEnd5.xml"
+        end5_root = ET.parse(end5_xml).getroot()
+        nattack = end5_root.find("./action[@name='nAttack']")
+        self.assertIsNotNone(nattack)
+        frames = [f.text.strip() for f in nattack.findall("./frame/f") if f.text]
+        self.assertEqual(frames, [f"MenmaUnmasked_BijuDama_{i:02d}" for i in range(1, 23)])
+        moves = list(nattack.findall("./frame/e[@type='setMove']"))
+        self.assertEqual(moves, [], "MenmaUnmaskedMenmaEnd5 must not have legacy setMove(-9.5) drift")
+        det = nattack.findall("./frame/e[@type='setDetonation']")
+        self.assertEqual([e.text.strip() for e in det], ["0"])
+
+        provider_src = (PROJECT / "Classes" / "Core" / "Projectile" / "BulletProvider.hpp").read_text()
+        self.assertIn('#include "MenmaMeteorBullet.hpp"', provider_src)
+        self.assertIn('"MenmaUnmaskedMenmaEnd5"', provider_src)
+        self.assertIn("MenmaMeteorBullet::create()", provider_src)
+
+        meteor_hpp = PROJECT / "Classes" / "Core" / "Projectile" / "MenmaMeteorBullet.hpp"
+        self.assertTrue(meteor_hpp.exists(), "missing MenmaMeteorBullet.hpp")
+        meteor_src = meteor_hpp.read_text()
+        self.assertIn("class MenmaMeteorBullet : public Bullet", meteor_src)
+        self.assertIn("void onSpawn(CharacterBase *caster) override", meteor_src)
+        self.assertNotIn("getContentSize().height / 2", meteor_src)
+        self.assertNotIn("setMove(", meteor_src)
+        self.assertIn("setAnchorPoint(Vec2(0.5f, 0))", meteor_src)
+        dur_match = re.search(r"DelayTime::create\(\s*([\d.]+)f?\s*\)", meteor_src)
+        if not dur_match:
+            dur_match = re.search(r"kDuration\s*=\s*([\d.]+)f?", meteor_src)
+        self.assertIsNotNone(dur_match, "MenmaMeteorBullet must schedule a post-22-frame cleanup delay")
+        self.assertGreaterEqual(float(dur_match.group(1)), 2.25)
+
 
 if __name__ == "__main__":
     unittest.main()

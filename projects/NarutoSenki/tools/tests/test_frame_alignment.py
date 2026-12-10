@@ -39,8 +39,11 @@ def load_hero_frames(hero):
                     ys = alpha.nonzero()[0]
                     pad_bot = (h - 1 - int(ys.max())) if len(ys) else 0
                     opaque_bot_y = (sh - h) / 2.0 + oy + pad_bot
+                    pad_top = int(ys.min()) if len(ys) else 0
+                    opaque_top_y = (sh - h) / 2.0 + oy + h - pad_top
                 else:
                     opaque_bot_y = 0.0
+                    opaque_top_y = 0.0
                 scr = _nums(v["sourceColorRect"]) if "sourceColorRect" in v else [0, 0, w, h]
                 out[k] = {
                     "w": w,
@@ -50,6 +53,7 @@ def load_hero_frames(hero):
                     "ox": ox,
                     "oy": oy,
                     "opaque_bot_y": opaque_bot_y,
+                    "opaque_top_y": opaque_top_y,
                     "scr": scr,
                     "plist": fn,
                 }
@@ -129,6 +133,24 @@ class FrameAlignmentTests(unittest.TestCase):
         missing = [f for f in flist if f not in frames]
         self.assertEqual(missing, [], "skill05 references frames that are not in the sheets")
         self.assertEqual(flist[-1], "MenmaUnmasked_Kurama_32")
+
+    def test_menma_unmasked_kurama_and_bijudama_viewport_bounds(self):
+        frames = load_hero_frames("MenmaUnmasked")
+        for prefix, min_bot, max_bot, max_top in (
+            ("MenmaUnmasked_Skill05_", -65.0, 10.0, 245.0),
+            ("MenmaUnmasked_Kurama_", -30.0, 10.0, 245.0),
+            ("MenmaUnmasked_BijuDama_", -35.0, 200.0, 245.0),
+        ):
+            matched = sorted(k for k in frames if k.startswith(prefix))
+            self.assertTrue(matched, f"missing {prefix} frames")
+            offenders = []
+            for k in matched:
+                info = frames[k]
+                if not (min_bot <= info["opaque_bot_y"] <= max_bot and info["opaque_top_y"] <= max_top):
+                    offenders.append(
+                        f"{k}: Y=[{info['opaque_bot_y']:.1f},{info['opaque_top_y']:.1f}] src={info['sw']}x{info['sh']}"
+                    )
+            self.assertEqual(offenders, [], f"{prefix} exceeds viewport bounds:\n" + "\n".join(offenders))
 
     def test_shinden_sasuke_reach_is_clamped(self):
         hpp = os.path.join(ROOT, "projects", "NarutoSenki", "Classes", "Core", "Shinobi", "ShindenSasuke.hpp")

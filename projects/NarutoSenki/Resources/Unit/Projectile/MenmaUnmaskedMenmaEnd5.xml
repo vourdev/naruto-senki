@@ -48,55 +48,32 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_01</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_02</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_03</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_04</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_05</f>
 			<e type="setAttackBox">b_hit</e>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_06</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_07</f>
 			<e type="setAttackBox">ac_hit</e>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_08</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_09</f>
 			<e type="setAttackBox">ac_hit</e>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_10</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_11</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_12</f>
 			<e type="setAttackBox">o_hit</e>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_13</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_14</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_15</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_16</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_17</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_18</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_19</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_20</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_21</f>
-			<e type="setMove">-9.5</e>
 			<f>MenmaUnmasked_BijuDama_22</f>
-			<e type="setMove">-9.5</e>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

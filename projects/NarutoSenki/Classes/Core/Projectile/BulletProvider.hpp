@@ -13,6 +13,7 @@
 #include "Shinkujin1.hpp"
 #include "Shinkujin2.hpp"
 #include "NarutoBaryonBullet.hpp"
+#include "MenmaMeteorBullet.hpp"
 
 /**
  * BulletProvider — resolves a Bullet subclass by projectile unit name.
@@ -37,6 +38,7 @@ public:
 		if (name == "NarutoBaryonLight" || name == "NarutoBaryonHirashin" ||
 			name == "NarutoBaryonAura" || name == "NarutoBaryonHit" ||
 			name == "NarutoBaryonBigSmoke") return NarutoBaryonBullet::create();
+		if (name == "MenmaUnmaskedMenmaEnd5") return MenmaMeteorBullet::create();
 		return Bullet::create();
 	}
 };
