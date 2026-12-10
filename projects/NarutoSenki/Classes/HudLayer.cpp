@@ -481,6 +481,44 @@ void HudLayer::initHeroInterface()
 	}
 	initSpectatorBanner();
 
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Musou)
+	{
+		// Single-screen survival: no team score, no minimap, no gear shop, no death row.
+		killBg->setVisible(false);
+		KonoLabel->setVisible(false);
+		AkaLabel->setVisible(false);
+		if (_vsLabel)
+			_vsLabel->setVisible(false);
+		if (_scoreMenu)
+			_scoreMenu->setVisible(false);
+		if (_shopMenu)
+			_shopMenu->setVisible(false);
+		deadIcon->setVisible(false);
+		deadLabel->setVisible(false);
+		killIcon->setVisible(false);
+		killLabel->setVisible(false);
+
+		// Top-right badge: skull on the dark splatter. Tapping it opens Pause, so Pause stays
+		// reachable without the minimap button.
+		if (pauseNenu)
+			pauseNenu->setVisible(false);
+		auto skull = nswos::sprite("hud/skull", 0.42f);
+		auto skullItem = MenuItemSprite::create(skull, nullptr, nullptr, this, menu_selector(HudLayer::pauseButtonClick));
+		skullItem->setAnchorPoint(Vec2(1, 1));
+		auto skullMenu = Menu::create(skullItem, nullptr);
+		skullMenu->setPosition(Vec2(winWidth, winHeight));
+		addChild(skullMenu, 5000);
+
+		_musouKillLabel = CCLabelBMFont::create("0", nswos::kFont);
+		_musouKillLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Heading));
+		_musouKillLabel->setColor(ccc3(220, 40, 40));
+		_musouKillLabel->setAnchorPoint(Vec2(1, 0.5f));
+		_musouKillLabel->setPosition(Vec2(winWidth - 8, rowY));
+		addChild(_musouKillLabel, 5001);
+		gameClock->setPosition(Vec2(winWidth - 8, rowY - 18));
+	}
+
 	auto currentPlayer = getGameLayer()->currentPlayer;
 	auto currCharName = currentPlayer->getName();
 	initGearButton(currCharName);
@@ -771,6 +809,13 @@ void HudLayer::initHeroInterface()
 		skill5Button->syncOugisOverlays();
 	refreshBuffIndicators();
 	schedule(schedule_selector(HudLayer::updateBuffTimers), 0.0f);
+}
+
+void HudLayer::updateMusouKills(uint32_t kills)
+{
+	if (!_musouKillLabel)
+		return;
+	_musouKillLabel->setString(to_cstr(kills));
 }
 
 void HudLayer::updateKillScoreLayout()

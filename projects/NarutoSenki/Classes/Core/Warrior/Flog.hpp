@@ -160,7 +160,9 @@ protected:
 			{
 				if (notFindFlog(0))
 				{
-					if (notFindHero(64))
+					// Single-screen modes (Musou) have no lane to walk: frogs must see the
+					// player across the whole arena instead of dropping a target 64 px away.
+					if (notFindHero(GameLayer::isSingleScreenMode() ? 0 : 64))
 					{
 						if (notFindTower(0))
 						{
@@ -181,7 +183,8 @@ protected:
 				Vec2 sp = getDistanceToTargetAndIgnoreOriginY();
 				if (abs(sp.x) > _randomPosX || abs(sp.y) > _randomPosY)
 				{
-					if (abs(sp.x) > 64 && _mainTarget->isNotFlog() && _mainTarget->isNotTower())
+					if (!GameLayer::isSingleScreenMode() && abs(sp.x) > 64 &&
+						_mainTarget->isNotFlog() && _mainTarget->isNotTower())
 					{
 						_mainTarget = nullptr;
 						return;

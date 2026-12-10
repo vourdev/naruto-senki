@@ -209,6 +209,9 @@ void HPBar::loseHP(float percent)
 			}
 
 			currentSlayer->_flogNum += 1;
+			// Musou is the only single-screen mode with flogs: keep the skull counter live.
+			if (GameLayer::isSingleScreenMode() && getGameLayer()->getHudLayer())
+				getGameLayer()->getHudLayer()->updateMusouKills(currentSlayer->_flogNum);
 			if (_delegate->getMaxHP() == 10000)
 				currentSlayer->addCoin(30);
 			else if (_delegate->getMaxHP() == 5000)

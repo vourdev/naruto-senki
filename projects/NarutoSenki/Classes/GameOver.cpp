@@ -189,7 +189,13 @@ void GameOver::listResult()
 		return;
 	}
 
-	if (getGameLayer()->_isHardCoreGame)
+	extern GameMode s_GameMode;
+	if (s_GameMode == GameMode::Musou)
+	{
+		// Frog kills are the only score in Musou: 60 frogs in 3 minutes = 100 points.
+		resultScore = MIN(100.0f, currPlayer->_flogNum * 100.0f / 60.0f);
+	}
+	else if (getGameLayer()->_isHardCoreGame)
 	{
 		if (_totalSecond > 900)
 			resultScore = ((killDead / (_totalSecond / 60.0f)) / 3) * 100;
@@ -352,7 +358,9 @@ void GameOver::listResult()
 
 		uint32_t coins = KTools::readCoinFromSQL();
 		uint32_t rewardNum;
-		if (_isWin)
+		if (s_GameMode == GameMode::Musou)
+			rewardNum = currPlayer->_flogNum * 15 + (_isWin ? to_int(tempReward.c_str()) : 0);
+		else if (_isWin)
 			rewardNum = realKillNum * 75 + to_int(tempReward.c_str());
 		else
 			rewardNum = realKillNum * 50;

@@ -98,6 +98,10 @@ public:
 	float _killScoreY = 0.0f;
 	void updateKillScoreLayout();
 
+	// Musou: top-right skull badge with the live frog-kill counter (no team score, no minimap).
+	CCLabelBMFont *_musouKillLabel = nullptr;
+	void updateMusouKills(uint32_t kills);
+
 	CCLabelBMFont *gameClock;
 	Menu *pauseNenu;
 	Menu *gearMenu;

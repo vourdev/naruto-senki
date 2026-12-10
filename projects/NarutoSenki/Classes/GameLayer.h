@@ -228,6 +228,8 @@ public:
 	static constexpr float kTrainingArenaCenterX = 1536.0f;
 	static constexpr float kTrainingEdgeMargin = 24.0f;
 	static bool checkHasAnyMovement();
+	// Musou wave tick (ModeMusou::spawnFrogWave).
+	void updateMusouWaves(float dt);
 	// Training, Musou and 1v1 play on one fixed screen around kTrainingArenaCenterX.
 	static bool isSingleScreenMode();
 	static int getMapCount();

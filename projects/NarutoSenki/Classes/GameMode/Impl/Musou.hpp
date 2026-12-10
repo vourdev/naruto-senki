@@ -1,15 +1,35 @@
 #pragma once
 #include "GameMode/IGameModeHandler.hpp"
 
-// Musou: one player versus endless waves of respawning enemies.
-// Players pick any hero in SelectLayer; enemies keep coming
-// until the player dies; there is no tower or flog objective.
+// Musou: one player on a single screen against endless frog waves from both edges.
+// The player starts at Lv 1 with no gear and no towers; killing frogs gives EXP, so the
+// ougi buttons unlock during the run. 3 minutes of survival wins, dying loses.
 class ModeMusou : public IGameModeHandler
 {
 private:
 	bool isAddCallback = false;
 	bool isGameOver = false;
-	int nextBuffKills = 8;
+
+	static constexpr int kMatchSeconds = 180;
+	static constexpr int kMaxActiveFlogs = 12;
+	static constexpr int kFlogsPerSide = 5;
+	static constexpr float kWaveInterval = 8.0f;
+
+	void spawnFlog(GameLayer *layer, const char *name, float x, int lane, int lanes, bool flip)
+	{
+		auto *flog = Flog::create();
+		flog->setID(name, Role::Flog, Group::Akatsuki);
+		const float y = lanes > 1 ? 48.0f + (144.0f - 48.0f) * lane / (lanes - 1) : 96.0f;
+		flog->_mainPosY = y;
+		flog->setPosition(Vec2(x, y));
+		flog->setFlipX(flip);
+		flog->_isFlipped = flip;
+		flog->setHPbar();
+		flog->idle();
+		flog->doAI();
+		layer->_AkatsukiFlogArray.push_back(flog);
+		layer->addChild(flog, -int(y));
+	}
 
 public:
 	void init() override
@@ -18,7 +38,6 @@ public:
 
 		isAddCallback = false;
 		isGameOver = false;
-		nextBuffKills = 8;
 
 		gd.enableGear = false;
 		gd.isHardCore = true;
@@ -39,18 +58,61 @@ public:
 									 ? selectLayer->_playerSelect
 									 : HeroEnum::MadaraEMS;
 		addHero(playerHero, Role::Player, playerGroup);
-
-		vector<string> excluded = {playerHero};
-		for (int i = 0; i < 3; ++i)
-			addHero(getRandomHeroExceptAll(excluded, HeroEnum::ImmortalSasuke), Role::Com, Group::Akatsuki);
 	}
 
 	void onGameStart() override
 	{
+		auto layer = getGameLayer();
+		if (!layer)
+			return;
+		spawnFrogWave(layer);
+		layer->schedule(schedule_selector(GameLayer::updateMusouWaves), kWaveInterval);
 	}
 
 	void onGameOver() override
 	{
+	}
+
+	int getMatchTimeLimitSeconds() const override
+	{
+		return kMatchSeconds;
+	}
+
+	void onTimeUp(GameLayer *layer) override
+	{
+		if (!layer || isGameOver)
+			return;
+		isGameOver = true;
+		layer->onGameOver(true);
+	}
+
+	// Spawn one wave on both arena edges, never more than kMaxActiveFlogs alive at once.
+	void spawnFrogWave(GameLayer *layer)
+	{
+		if (!layer || isGameOver)
+			return;
+
+		int alive = 0;
+		for (auto *f : layer->_KonohaFlogArray)
+			if (f && f->getState() != State::DEAD)
+				alive++;
+		for (auto *f : layer->_AkatsukiFlogArray)
+			if (f && f->getState() != State::DEAD)
+				alive++;
+
+		const int budget = MAX(0, kMaxActiveFlogs - alive);
+		if (budget <= 0)
+			return;
+
+		float minX = 0.0f, maxX = 0.0f;
+		GameLayer::getArenaBoundsX(layer, minX, maxX, 24.0f);
+
+		const int leftCount = MIN(kFlogsPerSide, (budget + 1) / 2);
+		const int rightCount = MIN(kFlogsPerSide, budget - leftCount);
+		for (int i = 0; i < leftCount; ++i)
+			spawnFlog(layer, FlogEnum::KotetsuFlog, minX + 16.0f, i, leftCount, false);
+		for (int i = 0; i < rightCount; ++i)
+			spawnFlog(layer, FlogEnum::FemalePainFlog, maxX - 16.0f, i, rightCount, true);
 	}
 
 	void onCharacterInit(CharacterBase *c) override
@@ -60,17 +122,13 @@ public:
 
 		if (c->isPlayer())
 		{
+			c->setPosition(Vec2(GameLayer::kTrainingArenaCenterX, 80.0f));
+			c->setSpawnPoint(Vec2(GameLayer::kTrainingArenaCenterX, 80.0f));
 			c->setCoin(0);
 			c->setEXP(0);
+			c->setLV(1);
 			c->setRebornTime(999);
 			c->increaseAllCkrs(15000);
-		}
-		else if (c->getRole() == Role::Com && c->getGroup() != playerGroup)
-		{
-			// Wave enemies are tougher than their versus-mode versions.
-			c->setMaxHPValue(c->getMaxHP() * 2, false);
-			c->setHPValue(c->getMaxHP(), false);
-			c->setRebornTime(3);
 		}
 
 		if (!isAddCallback && !getGameLayer()->isHUDInit())
@@ -84,13 +142,9 @@ public:
 						return;
 
 					auto player = layer->currentPlayer;
-					for (int i = 1; i < 6; ++i)
-						player->changeHPbar();
-					player->setHPValue(player->getMaxHP());
 					player->setRebornTime(999);
-
 					layer->getHudLayer()->coinLabel->setString(to_cstr(player->getCoin()));
-					layer->getHudLayer()->killLabel->setString("0");
+					layer->getHudLayer()->updateMusouKills(player->_flogNum);
 				});
 		}
 	}
@@ -109,37 +163,12 @@ public:
 			isGameOver = true;
 			c->enableReborn = false;
 			layer->onGameOver(false);
-			return;
-		}
-
-		if (c->getRole() != Role::Com || c->getGroup() == playerGroup)
-			return;
-
-		// Enemies always come back; the run only ends when the player falls.
-		c->enableReborn = true;
-		c->setRebornTime(3);
-
-		auto player = layer->currentPlayer;
-		int kills = player ? player->getKillNum() : 0;
-		if (kills < nextBuffKills)
-			return;
-
-		nextBuffKills += 8;
-		for (auto hero : layer->_CharacterArray)
-		{
-			if (!hero || hero == c || hero->getRole() != Role::Com ||
-				hero->getGroup() == playerGroup || hero->getState() == State::DEAD)
-				continue;
-
-			hero->setMaxHPValue(hero->getMaxHP() + 1200, false);
-			hero->setHPValue(hero->getMaxHP(), false);
-			hero->setNAttackValue(hero->getNAttackValue() + 80);
 		}
 	}
 
 	void onCharacterReborn(CharacterBase *c) override
 	{
-		if (c && c->getRole() == Role::Com)
+		if (c && c->isPlayer())
 			c->increaseAllCkrs(5000);
 	}
 };

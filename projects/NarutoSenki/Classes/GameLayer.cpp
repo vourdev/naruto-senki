@@ -738,6 +738,12 @@ void GameLayer::onGameStart(float dt)
 	getGameModeHandler()->onGameStart();
 }
 
+void GameLayer::updateMusouWaves(float dt)
+{
+	if (auto musou = dynamic_cast<ModeMusou *>(getGameModeHandler()))
+		musou->spawnFrogWave(this);
+}
+
 void GameLayer::initFlogs()
 {
 	addSprites("UI/hpBar/flogBar.plist");
