@@ -4,6 +4,19 @@
 <dict>
 	<key>frames</key>
 	<dict>
+		<key>Code_CodeUltimate_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{490,1374},{309,175}}</string>
+			<key>offset</key>
+			<string>{70.5,-97.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{206,182},{309,175}}</string>
+			<key>sourceSize</key>
+			<string>{581,344}</string>
+		</dict>
 		<key>Code_CodeUltimate_06</key>
 		<dict>
 			<key>frame</key>
@@ -251,36 +264,10 @@
 			<key>sourceSize</key>
 			<string>{581,344}</string>
 		</dict>
-		<key>Code_Float_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{571,1982},{69,59}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{69,59}}</string>
-			<key>sourceSize</key>
-			<string>{67,57}</string>
-		</dict>
-		<key>Code_Hurt_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1548,1947},{40,78}}</string>
-			<key>offset</key>
-			<string>{2,-2.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{3,4},{40,78}}</string>
-			<key>sourceSize</key>
-			<string>{42,81}</string>
-		</dict>
 		<key>Code_Idle_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1316,1947},{48,77}}</string>
+			<string>{{953,967},{48,77}}</string>
 			<key>offset</key>
 			<string>{1,-2.5}</string>
 			<key>rotated</key>
@@ -293,7 +280,7 @@
 		<key>Code_Idle_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1366,1947},{48,77}}</string>
+			<string>{{953,1046},{48,77}}</string>
 			<key>offset</key>
 			<string>{1,-2.5}</string>
 			<key>rotated</key>
@@ -306,7 +293,7 @@
 		<key>Code_Idle_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1416,1947},{48,76}}</string>
+			<string>{{1002,1947},{48,76}}</string>
 			<key>offset</key>
 			<string>{1,-3}</string>
 			<key>rotated</key>
@@ -316,23 +303,10 @@
 			<key>sourceSize</key>
 			<string>{48,80}</string>
 		</dict>
-		<key>Code_Idle_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1985,1923},{48,78}}</string>
-			<key>offset</key>
-			<string>{1,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{1,3},{48,78}}</string>
-			<key>sourceSize</key>
-			<string>{48,80}</string>
-		</dict>
 		<key>Code_KnockDown_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1869,1534},{48,70}}</string>
+			<string>{{1052,1947},{48,70}}</string>
 			<key>offset</key>
 			<string>{-14.5,2}</string>
 			<key>rotated</key>
@@ -345,7 +319,7 @@
 		<key>Code_KnockDown_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1962,865},{83,41}}</string>
+			<string>{{1962,673},{83,41}}</string>
 			<key>offset</key>
 			<string>{3,-12.5}</string>
 			<key>rotated</key>
@@ -358,7 +332,7 @@
 		<key>Code_KnockDown_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1919,1534},{48,70}}</string>
+			<string>{{1102,1947},{48,70}}</string>
 			<key>offset</key>
 			<string>{-14.5,2}</string>
 			<key>rotated</key>
@@ -371,54 +345,67 @@
 		<key>Code_NAttack_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1466,1947},{39,82}}</string>
+			<string>{{2010,1323},{37,76}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-11.5,-72}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{39,82}}</string>
+			<string>{{103,143},{37,76}}</string>
 			<key>sourceSize</key>
-			<string>{37,80}</string>
+			<string>{266,218}</string>
 		</dict>
-		<key>Code_NAttack_03</key>
+		<key>Code_NAttack_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1214,1947},{100,74}}</string>
+			<string>{{1843,1923},{157,105}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{0.5,-62.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{100,74}}</string>
+			<string>{{55,119},{157,105}}</string>
 			<key>sourceSize</key>
-			<string>{98,72}</string>
+			<string>{266,218}</string>
+		</dict>
+		<key>Code_NAttack_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1855,1209},{166,112}}</string>
+			<key>offset</key>
+			<string>{3,-59}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{53,112},{166,112}}</string>
+			<key>sourceSize</key>
+			<string>{266,218}</string>
 		</dict>
 		<key>Code_NAttack_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1962,673},{85,68}}</string>
+			<string>{{1765,1329},{243,220}}</string>
 			<key>offset</key>
-			<string>{0,-4}</string>
+			<string>{40.5,-50}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,7},{85,68}}</string>
+			<string>{{52,49},{243,220}}</string>
 			<key>sourceSize</key>
-			<string>{83,74}</string>
+			<string>{266,218}</string>
 		</dict>
-		<key>Code_NAttack_12</key>
+		<key>Code_NAttack_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1962,743},{85,68}}</string>
+			<string>{{1855,988},{189,219}}</string>
 			<key>offset</key>
-			<string>{0,3}</string>
+			<string>{66.5,-50.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{85,68}}</string>
+			<string>{{105,50},{189,219}}</string>
 			<key>sourceSize</key>
-			<string>{83,72}</string>
+			<string>{266,218}</string>
 		</dict>
 		<key>Code_Skill01_01</key>
 		<dict>
@@ -446,23 +433,10 @@
 			<key>sourceSize</key>
 			<string>{452,329}</string>
 		</dict>
-		<key>Code_Skill02_05</key>
-		<dict>
-			<key>frame</key>
-			<string>{{460,1982},{109,45}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{109,45}}</string>
-			<key>sourceSize</key>
-			<string>{107,43}</string>
-		</dict>
 		<key>Code_Skill02_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{740,1374},{103,184}}</string>
+			<string>{{848,967},{103,184}}</string>
 			<key>offset</key>
 			<string>{80.5,-115.5}</string>
 			<key>rotated</key>
@@ -472,23 +446,10 @@
 			<key>sourceSize</key>
 			<string>{452,329}</string>
 		</dict>
-		<key>Code_Skill02_15</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1843,1923},{140,114}}</string>
-			<key>offset</key>
-			<string>{-32,-60.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{94,111},{140,114}}</string>
-			<key>sourceSize</key>
-			<string>{392,215}</string>
-		</dict>
 		<key>Code_Skill02_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{848,967},{147,109}}</string>
+			<string>{{848,1153},{147,109}}</string>
 			<key>offset</key>
 			<string>{-29.5,-63}</string>
 			<key>rotated</key>
@@ -523,84 +484,6 @@
 			<string>{{88,141},{155,83}}</string>
 			<key>sourceSize</key>
 			<string>{392,215}</string>
-		</dict>
-		<key>Code_Skill03_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1507,1947},{39,82}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{39,82}}</string>
-			<key>sourceSize</key>
-			<string>{37,80}</string>
-		</dict>
-		<key>Code_Skill03_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1962,813},{80,50}}</string>
-			<key>offset</key>
-			<string>{0,11.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,-1},{80,50}}</string>
-			<key>sourceSize</key>
-			<string>{78,71}</string>
-		</dict>
-		<key>Code_Skill03_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1002,1947},{104,74}}</string>
-			<key>offset</key>
-			<string>{24,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{82,-1},{104,74}}</string>
-			<key>sourceSize</key>
-			<string>{220,72}</string>
-		</dict>
-		<key>Code_Skill03_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1108,1947},{104,74}}</string>
-			<key>offset</key>
-			<string>{24,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{82,-1},{104,74}}</string>
-			<key>sourceSize</key>
-			<string>{220,72}</string>
-		</dict>
-		<key>Code_Skill03_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1969,1534},{48,69}}</string>
-			<key>offset</key>
-			<string>{-4,-4}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{82,7},{48,69}}</string>
-			<key>sourceSize</key>
-			<string>{220,75}</string>
-		</dict>
-		<key>Code_Skill03_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1765,1534},{102,66}}</string>
-			<key>offset</key>
-			<string>{22,-5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{81,9},{102,66}}</string>
-			<key>sourceSize</key>
-			<string>{220,74}</string>
 		</dict>
 		<key>Code_Skill03_19</key>
 		<dict>
@@ -654,71 +537,6 @@
 			<key>sourceSize</key>
 			<string>{596,502}</string>
 		</dict>
-		<key>Code_Skill04_16</key>
-		<dict>
-			<key>frame</key>
-			<string>{{772,1982},{64,59}}</string>
-			<key>offset</key>
-			<string>{1.5,-223.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{268,445},{64,59}}</string>
-			<key>sourceSize</key>
-			<string>{596,502}</string>
-		</dict>
-		<key>Code_Skill04_19</key>
-		<dict>
-			<key>frame</key>
-			<string>{{490,1374},{248,179}}</string>
-			<key>offset</key>
-			<string>{34,-79}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{197,119},{248,179}}</string>
-			<key>sourceSize</key>
-			<string>{574,259}</string>
-		</dict>
-		<key>Code_Skill04_20</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1765,1329},{250,203}}</string>
-			<key>offset</key>
-			<string>{37,-79}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{199,107},{250,203}}</string>
-			<key>sourceSize</key>
-			<string>{574,259}</string>
-		</dict>
-		<key>Code_Walk_03</key>
-		<dict>
-			<key>frame</key>
-			<string>{{642,1982},{63,60}}</string>
-			<key>offset</key>
-			<string>{-4,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,3},{63,60}}</string>
-			<key>sourceSize</key>
-			<string>{69,62}</string>
-		</dict>
-		<key>Code_Walk_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{707,1982},{63,60}}</string>
-			<key>offset</key>
-			<string>{-4,-2}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-1,3},{63,60}}</string>
-			<key>sourceSize</key>
-			<string>{69,62}</string>
-		</dict>
 	</dict>
 	<key>metadata</key>
 	<dict>
@@ -727,7 +545,7 @@
 		<key>realTextureFileName</key>
 		<string>Code_2.png</string>
 		<key>size</key>
-		<string>{2048,2044}</string>
+		<string>{2048,2035}</string>
 		<key>textureFileName</key>
 		<string>Code_2.png</string>
 	</dict>
