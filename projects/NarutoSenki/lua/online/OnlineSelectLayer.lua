@@ -13,6 +13,7 @@ function OnlineSelectLayer:ctor()
     self._targetSlot = nil
     self._cursorHero = nil
     self._launching = false
+    self._leaving = false
     self._transitionDone = false
     self._elapsed = 0
     if self.setNodeEventEnabled then
@@ -26,6 +27,9 @@ function OnlineSelectLayer:ctor()
     tools.registerCustomHeroUISprites()
 
     OnlineUi.chrome(self, 'ONLINE SELECT', function()
+        if self._launching or self._leaving then return end
+        self._leaving = true
+        self:enableKeypad(false)
         online_backToOnlineMenu('You left the match setup.')
     end, { bg = 'select/bg', shadeAlpha = 64 })
 
@@ -210,6 +214,17 @@ function OnlineSelectLayer:ctor()
     if defaultHero then self:previewHero(self:effectiveHero(defaultHero)) end
 
     self:refresh()
+    self:onKeypad(function(event)
+        local key = (type(event) == 'table' and (event.key or event.name)) or event
+        if key == 'back' or key == 'backClicked' then
+            if self._launching or self._leaving then return end
+            self._leaving = true
+            self:enableKeypad(false)
+            nswos.playUiSfx('cancel')
+            online_backToOnlineMenu('You left the match setup.')
+        end
+    end)
+    self:enableKeypad(true)
     self:scheduleUpdateWithPriorityLua(function(dt) self:poll(dt) end, 0)
 end
 
@@ -563,6 +578,7 @@ function OnlineSelectLayer:poll(dt)
     end
     if launch or online.hasGoBattle() then
         self._launching = true
+        self:enableKeypad(false)
         self:unscheduleUpdate()
         online.launchBattle()
         return

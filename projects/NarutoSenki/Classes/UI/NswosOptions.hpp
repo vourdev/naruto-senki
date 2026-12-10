@@ -118,6 +118,28 @@ public:
 			updatePill(_comAiPill, enabled ? "ON" : "OFF", enabled);
 	}
 
+	void onEnter() override
+	{
+		LayerColor::onEnter();
+		setKeypadEnabled(true);
+	}
+
+	void onExit() override
+	{
+		setKeypadEnabled(false);
+		LayerColor::onExit();
+	}
+
+	void keyBackClicked() override
+	{
+		onCloseClicked(nullptr);
+	}
+
+	void dismiss()
+	{
+		onCloseClicked(nullptr);
+	}
+
 private:
 	struct RowSpec
 	{
@@ -328,6 +350,10 @@ private:
 	void onCloseClicked(Ref *sender)
 	{
 		(void)sender;
+		if (_closing)
+			return;
+		_closing = true;
+		setKeypadEnabled(false);
 		nswos::playUiSfx(nswos::UiSfx::PopupClose);
 		if (_cfg.onClose)
 			_cfg.onClose();
@@ -338,5 +364,6 @@ private:
 	std::vector<MenuItemSprite *> _pills;
 	MenuItemSprite *_comAiPill = nullptr;
 	bool _comAiEnabled = false;
+	bool _closing = false;
 };
 } // namespace nswos::options

@@ -5,6 +5,9 @@ class PauseLayer : public Layer
 {
 public:
 	bool init(RenderTexture *snapshoot);
+	void onEnter() override;
+	void onExit() override;
+	void keyBackClicked() override;
 
 	Menu *pauseMenu = nullptr;
 	Layer *exitLayer = nullptr;

@@ -360,8 +360,13 @@ static inline Layer *createConfirmDialog(const char *line1Text, const char *line
 	auto noBtn = makeButton("No", ButtonVariant::Tertiary, 100.0f, 26.0f, target, onNo);
 	noBtn->setPosition(Vec2(cx + 58.0f, cy - 26.0f));
 
-	auto confirmMenu = Menu::create(yesBtn, noBtn, nullptr);
+	auto blocker = MenuItem::create();
+	blocker->setContentSize(winSize);
+	blocker->setPosition(Vec2(cx, cy));
+
+	auto confirmMenu = Menu::create(yesBtn, noBtn, blocker, nullptr);
 	confirmMenu->setPosition(Vec2(0, 0));
+	confirmMenu->setTouchPriority(kCCMenuHandlerPriority - 20);
 	layer->addChild(confirmMenu, 2);
 	return layer;
 }

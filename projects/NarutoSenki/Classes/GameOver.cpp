@@ -56,6 +56,28 @@ bool GameOver::init(RenderTexture *snapshoot)
 	return true;
 }
 
+void GameOver::onEnter()
+{
+	Layer::onEnter();
+	setKeypadEnabled(true);
+}
+
+void GameOver::onExit()
+{
+	setKeypadEnabled(false);
+	Layer::onExit();
+}
+
+void GameOver::keyBackClicked()
+{
+	if (exitLayer)
+	{
+		onCancel(nullptr);
+		return;
+	}
+	onBackToMenu(nullptr);
+}
+
 void GameOver::listResult()
 {
 	if (nswos::options::isVoiceEnabled())
@@ -570,8 +592,11 @@ void GameOver::onLeft(Ref *sender)
 void GameOver::onCancel(Ref *sender)
 {
 	nswos::playUiSfx(nswos::UiSfx::Cancel);
-	exitLayer->removeFromParent();
-	exitLayer = nullptr;
+	if (exitLayer)
+	{
+		exitLayer->removeFromParent();
+		exitLayer = nullptr;
+	}
 }
 
 GameOver *GameOver::create(RenderTexture *snapshoot)

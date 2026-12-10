@@ -243,8 +243,9 @@ public:
 #endif
 
 private:
-	void onEnter();
-	void onExit();
+	void onEnter() override;
+	void onExit() override;
+	void keyBackClicked() override;
 
 	Vec2 _cameraPanOffset = Vec2(0, 0);
 	Vec2 _lastPanTouch = Vec2(0, 0);

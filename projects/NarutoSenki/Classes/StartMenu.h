@@ -17,7 +17,7 @@ public:
 	void onTrainingCallBack(); // "Free Battle": game mode select
 	void onCreditsCallBack();
 	void onExitCallBack();
-	void keyBackClicked();
+	void keyBackClicked() override;
 
 	void setCheats(int cheats);
 
@@ -34,8 +34,8 @@ private:
 		ItemCount
 	};
 
-	void onEnter();
-	void onExit();
+	void onEnter() override;
+	void onExit() override;
 
 	void onMenuItem(Ref *sender);
 	void onArrowUp(Ref *sender);
@@ -44,6 +44,8 @@ private:
 
 	void openOptions();
 	void closeOptions();
+	void onExitDialogYes(Ref *sender);
+	void onExitDialogNo(Ref *sender);
 
 	MenuItemSprite *_items[ItemCount] = {};
 	CCLabelBMFont *_labels[ItemCount] = {};
@@ -51,4 +53,5 @@ private:
 	bool _leaving = false;
 
 	LayerColor *_optionsLayer = nullptr;
+	Layer *_exitDialog = nullptr;
 };

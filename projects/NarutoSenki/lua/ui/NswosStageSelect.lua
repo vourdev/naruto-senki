@@ -261,5 +261,6 @@ function NswosStageSelect.create(opts)
     if opts.onSelect then opts.onSelect(selectedId) end
     applyBigPreview(selectedId, false)
     selector:setPosition(cellPos(initialCell))
+    layer.isConfirming = function() return confirming end
     return layer
 end

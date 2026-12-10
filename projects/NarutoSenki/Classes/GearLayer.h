@@ -18,6 +18,9 @@ public:
 	~GearLayer();
 
 	bool init(RenderTexture *snapshoot);
+	void onEnter() override;
+	void onExit() override;
+	void keyBackClicked() override;
 
 	Layer *gears_layer = nullptr;
 	Layer *currentGear_layer = nullptr;

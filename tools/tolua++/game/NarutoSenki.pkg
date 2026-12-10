@@ -15,6 +15,7 @@ $#include "LoadLayer.h"
 $#include "PauseLayer.h"
 $#include "SelectLayer.h"
 $#include "StartMenu.h"
+$#include "UI/GameModeLayer.h"
 
 $pfile "game/CharacterBase.pkg"
 
@@ -72,6 +73,13 @@ public:
 	void setSelectList(CCArray *var);
 
 	void onGameStart();
+	void backToModeSelect();
+};
+
+/* UI/GameModeLayer.h */
+class GameModeLayer : public CCLayer {
+public:
+	static GameModeLayer *create();
 };
 
 /* KTools.h */

@@ -27,14 +27,15 @@ public:
 	int getSelectMap() const { return _selectedMapId; }
 
 	void onGameStart();
+	void backToModeSelect();
 	void setPlayerSelected(const char *charName) {}
 
 	CREATE_FUNC(SelectLayer);
 
 private:
-	void onExitTransitionDidStart();
-	void onEnterTransitionDidFinish();
-	void keyBackClicked();
+	void onExitTransitionDidStart() override;
+	void onEnterTransitionDidFinish() override;
+	void keyBackClicked() override;
 
 	bool isStart = false;
 	int _selectedMapId = 0;

@@ -132,12 +132,21 @@ void GameModeLayer::onEnter()
 {
 	Layer::onEnter();
 	Director::sharedDirector()->getTouchDispatcher()->addTargetedDelegate(this, 5, false);
+	setKeypadEnabled(true);
 }
 
 void GameModeLayer::onExit()
 {
+	setKeypadEnabled(false);
 	Director::sharedDirector()->getTouchDispatcher()->removeDelegate(this);
 	Layer::onExit();
+}
+
+void GameModeLayer::keyBackClicked()
+{
+	if (_leaving)
+		return;
+	backToMenu(nullptr);
 }
 
 bool GameModeLayer::ccTouchBegan(Touch *touch, Event *event)
@@ -257,6 +266,13 @@ void GameModeLayer::showSelection(GameMode mode)
 
 void GameModeLayer::backToMenu(Ref *sender)
 {
+	(void)sender;
+	if (_leaving)
+		return;
+	_leaving = true;
+	setKeypadEnabled(false);
+	for (size_t i = 0; i < modes.size(); i++)
+		modes.at(i).isLocked = true;
 	nswos::playUiSfx(nswos::UiSfx::Cancel);
 	// StartMenu::onEnter starts the lobby music
 
@@ -315,9 +331,11 @@ void GameModeLayer::selectMode(GameMode mode)
 
 void GameModeLayer::enterMode(GameMode mode)
 {
-	if (modes.at(mode).isLocked)
+	if (_leaving || modes.at(mode).isLocked)
 		return;
 
+	_leaving = true;
+	setKeypadEnabled(false);
 	nswos::playUiSfx(nswos::UiSfx::Confirm);
 
 	for (size_t i = 0; i < modes.size(); i++)

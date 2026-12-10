@@ -65,7 +65,13 @@ local function addPanel(parent, cx, key, title)
 end
 
 function OnlineWifiLayer:ctor(message)
-    OnlineUi.chrome(self, 'WI-FI BATTLE', function() online_backToModeMenu() end)
+    self._leaving = false
+    OnlineUi.chrome(self, 'WI-FI BATTLE', function()
+        if self._leaving or self._enteringRoom then return end
+        self._leaving = true
+        self:enableKeypad(false)
+        online_backToModeMenu()
+    end)
     self._code = ''
 
     local pw = (PANEL_TOP - PANEL_BOT) * PANEL_ASPECT
@@ -159,6 +165,26 @@ function OnlineWifiLayer:ctor(message)
     if self.setNodeEventEnabled then
         self:setNodeEventEnabled(true)
     end
+    self:onKeypad(function(event)
+        local key = (type(event) == 'table' and (event.key or event.name)) or event
+        if key == 'back' or key == 'backClicked' then
+            if self._leaving or self._enteringRoom then return end
+            if self._qrPanel then
+                if online.stopHotspot then online.stopHotspot() end
+                self._hotspot = nil
+                self:hideHotspotPanel()
+                self:setStatus('Hotspot stopped', nswos.COLORS.muted)
+                nswos.playUiSfx('cancel')
+                self:enableKeypad(true)
+                return
+            end
+            self._leaving = true
+            self:enableKeypad(false)
+            nswos.playUiSfx('cancel')
+            online_backToModeMenu()
+        end
+    end)
+    self:enableKeypad(true)
     self:scheduleUpdateWithPriorityLua(function(dt) self:poll(dt) end, 0)
 end
 
@@ -251,6 +277,7 @@ function OnlineWifiLayer:hostRoom()
     self._hostStatus:setString('')
     if online.host(online.playerName()) then
         self._enteringRoom = true
+        self:enableKeypad(false)
         self:unscheduleUpdate()
         director.replaceSceneWithFade(OnlineUi.newScene(RoomLayer.new()), 0.4)
     else
@@ -443,6 +470,7 @@ function OnlineWifiLayer:poll(dt)
         if ev.type == 'joined' then
             -- stop polling: events that arrive during the fade belong to RoomLayer (e.g. hostLost)
             self._enteringRoom = true
+            self:enableKeypad(false)
             self:unscheduleUpdate()
             director.replaceSceneWithFade(OnlineUi.newScene(RoomLayer.new()), 0.4)
             return

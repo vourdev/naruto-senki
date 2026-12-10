@@ -142,6 +142,35 @@ bool PauseLayer::init(RenderTexture *snapshoot)
 	return true;
 }
 
+void PauseLayer::onEnter()
+{
+	Layer::onEnter();
+	setKeypadEnabled(true);
+}
+
+void PauseLayer::onExit()
+{
+	setKeypadEnabled(false);
+	if (hudEditorLayer)
+		Director::sharedDirector()->getTouchDispatcher()->removeDelegate(this);
+	Layer::onExit();
+}
+
+void PauseLayer::keyBackClicked()
+{
+	if (exitLayer)
+	{
+		onCancel(nullptr);
+		return;
+	}
+	if (hudEditorLayer)
+	{
+		onHudCancel(nullptr);
+		return;
+	}
+	onResume(nullptr);
+}
+
 void PauseLayer::setMainPauseVisible(bool visible)
 {
 	if (menu_bar_b) menu_bar_b->setVisible(visible);

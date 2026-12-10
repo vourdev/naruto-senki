@@ -232,7 +232,7 @@ local function makeLayer(mode)
     function layer:setCom2Select(v) self._cpp.com2 = (v ~= '' and v) or nil end
     function layer:setCom3Select(v) self._cpp.com3 = (v ~= '' and v) or nil end
     function layer:setSelectMap() end
-    function layer:showPreview() end
+    function layer:showPreview(hero, animated) self._previewCalls = (self._previewCalls or 0) + 1; self._lastPreviewAnimated = animated end
     function layer:showComPreview(h) self._shownCom = h end
     function layer:moveCursor() end
     function layer:showPage() end
@@ -258,8 +258,11 @@ end
 -- 1) Previewed COM in 1v1 is promoted on Start without overwriting when no COM previewed
 do
     local L, naruto, sasuke = makeLayer('1v1')
-    naruto:click(); naruto:click()
+    naruto:click()
+    assert(L._lastPreviewAnimated == true, '1st tap must animate portrait preview')
+    naruto:click()
     assert(L._playerSelect == 'Naruto')
+    assert(L._lastPreviewAnimated == false, '2nd tap confirming 1P must NOT replay portrait slide-in')
     assert(L._comPreviewHero == nil, '1P confirm must not set _comPreviewHero')
     sasuke:click()
     assert(L._comPreviewHero == 'Sasuke')
@@ -289,6 +292,7 @@ do
     local L, naruto, sasuke = makeLayer('1v1')
     naruto:click(); naruto:click()
     assert(L._playerSelect == 'Naruto')
+    assert(#L._pickStack == 1, '1P confirm must push once onto _pickStack')
     assert(naruto._greyMask ~= nil and naruto._isAviable == false)
     local firstMask = naruto._greyMask
 
@@ -296,20 +300,24 @@ do
     assert(L._comPreviewHero == 'Naruto', '1st mirror tap must preview COM')
     assert(L._com1Select == nil, '1st mirror tap must not immediately lock COM')
     assert(L._shownCom == 'Naruto')
+    assert(#L._pickStack == 1, 'mirror COM preview must not modify _pickStack')
 
     naruto:click() -- 2nd tap confirms mirror COM
     assert(L._com1Select == 'Naruto' and L._cpp.com1 == 'Naruto')
     assert(L._comPreviewHero == nil)
+    assert(#L._pickStack == 2, '2nd mirror tap must push COM onto _pickStack')
     assert(naruto._greyMask == firstMask, 'spriteToGrey must be idempotent on mirror pick')
 
     L:onUndoSelect() -- Undo COM1
     assert(L._com1Select == nil and L._cpp.com1 == nil)
     assert(L._playerSelect == 'Naruto' and L._cpp.player == 'Naruto')
+    assert(#L._pickStack == 1, 'Undo COM must pop only COM from _pickStack')
     assert(naruto._greyMask == firstMask and naruto._isAviable == false, 'Undo mirror COM must keep 1P seal')
     assert(L._shownCom == nil)
 
     L:onUndoSelect() -- Undo 1P
     assert(L._playerSelect == nil and L._cpp.player == nil)
+    assert(#L._pickStack == 0, 'Undo 1P must empty _pickStack')
     assert(naruto._greyMask == nil and naruto._isAviable == true, 'Undo 1P must unlock card')
 end
 
@@ -318,6 +326,8 @@ do
     local L, naruto, sasuke = makeLayer('2v2')
     naruto:click(); naruto:click()
     assert(L._playerSelect == 'Naruto')
+    sasuke:click()
+    assert(L._comPreviewHero == nil, '2v2 must not set _comPreviewHero on preview')
     naruto:click(); naruto:click()
     assert(L._com1Select == nil, '2v2 must not allow mirror COM pick')
 end

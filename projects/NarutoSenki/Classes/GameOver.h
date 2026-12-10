@@ -11,6 +11,9 @@ public:
 	~GameOver();
 
 	bool init(RenderTexture *snapshoot);
+	void onEnter() override;
+	void onExit() override;
+	void keyBackClicked() override;
 
 	PROP(bool, _isWin, Win);
 

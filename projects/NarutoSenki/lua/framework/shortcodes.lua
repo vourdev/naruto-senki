@@ -139,7 +139,19 @@ function Layer:enableTouch(enabled)
 end
 
 function Layer:onKeypad(listener)
-    if USE_DEPRECATED_EVENT_ARGUMENTS then
+    local reg = self._nativeRegisterScriptKeypadHandler
+    if reg then
+        reg(self, function(eventName)
+            local key = (eventName == "backClicked" and "back")
+                or (eventName == "menuClicked" and "menu")
+                or eventName
+            if USE_DEPRECATED_EVENT_ARGUMENTS then
+                return listener(key)
+            else
+                return listener({ name = key, key = key })
+            end
+        end)
+    elseif USE_DEPRECATED_EVENT_ARGUMENTS then
         self:registerScriptHandler(c.KEYPAD_EVENT, function(event)
             return listener(event.name)
         end)

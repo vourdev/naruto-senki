@@ -450,6 +450,7 @@ function SelectLayer:setSelected(btn)
     local seq = CCRepeatForever:create(transition.sequence({fd, fd:reverse()}))
 
     if not self._playerSelect then
+        local animated = btn._clickTime < 2
         if btn._clickTime >= 2 then
             self:setSelectHero(heroId)
             self._playerSelect = self.selectHero
@@ -469,7 +470,7 @@ function SelectLayer:setSelected(btn)
             end
         end
 
-        self:showPreview(heroId, btn._clickTime < 2)
+        self:showPreview(heroId, animated)
     elseif not self._com1Select then
         if self.is1v1Mode then
             self:showComPreview(self.selectHero)
@@ -496,7 +497,7 @@ function SelectLayer:setSelected(btn)
             elseif (self.is3v3Mode or self.is4v4Mode) and self._comLabel2 then
                 self._comLabel2:runAction(seq)
             end
-        else
+        elseif self.is1v1Mode then
             self._comPreviewHero = self.selectHero
             self._comPreviewBtn = btn
         end
@@ -660,10 +661,18 @@ function SelectLayer:showMapSelect()
     self._mapSelectLayer = NswosStageSelect.create({
         parent = self,
         initialMapId = 1,
-        showBack = false,
+        showBack = true,
         zOrder = 1000,
         onSelect = function(mapId)
             self:setSelectMap(mapId)
+        end,
+        onCancel = function()
+            audio.stopAllSounds()
+            if self._mapSelectLayer then
+                self._mapSelectLayer:removeFromParentAndCleanup(true)
+                self._mapSelectLayer = nil
+            end
+            self:setKeypadEnabled(true)
         end,
         onConfirm = function(mapId, modal)
             if self._isStartingGame then return end
@@ -681,27 +690,34 @@ function SelectLayer:showMapSelect()
     })
 end
 
-function backToStartMenu()
-    -- hardware back while the stage select is open closes it (the overlay has no back button)
+function backToModeSelect()
     local layer = _G.currentSelectLayer
-    if layer and not tolua.isnull(layer) and layer._mapSelectLayer then
-        audio.stopAllSounds()
-        nswos.playUiSfx('cancel')
-        layer._mapSelectLayer:removeFromParentAndCleanup(true)
-        layer._mapSelectLayer = nil
-        layer:setKeypadEnabled(true) -- C++ keyBackClicked disabled it before calling us
-        return
+    if layer and not tolua.isnull(layer) then
+        if layer._isStartingGame or layer._isLeaving then return end
+        if layer._mapSelectLayer then
+            if layer._mapSelectLayer.isConfirming and layer._mapSelectLayer.isConfirming() then
+                layer:setKeypadEnabled(true)
+                return
+            end
+            audio.stopAllSounds()
+            nswos.playUiSfx('cancel')
+            layer._mapSelectLayer:removeFromParentAndCleanup(true)
+            layer._mapSelectLayer = nil
+            layer:setKeypadEnabled(true) -- C++ keyBackClicked disabled it before calling us
+            return
+        end
+        layer._isLeaving = true
+        layer:setKeypadEnabled(false)
     end
-    log('back to main menu')
+    log('back to mode select')
 
     _G.mode = nil
     audio.stopAllSounds()
+    audio.stopMusic()
     SelectButton.clearIntroVoice()
     nswos.playUiSfx('cancel')
-    local menuScene = CCScene:create()
-    local menuLayer = StartMenu:create()
-
-    hook.registerInitHandlerOnly(menuLayer)
-    menuScene:addChild(menuLayer)
-    director.replaceSceneWithFade(menuScene, 1)
+    local modeScene = CCScene:create()
+    local modeLayer = GameModeLayer:create()
+    modeScene:addChild(modeLayer)
+    director.replaceSceneWithFade(modeScene, 1)
 end

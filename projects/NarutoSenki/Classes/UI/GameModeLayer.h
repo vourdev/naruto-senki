@@ -9,6 +9,7 @@ public:
 	bool init() override;
 	void onEnter() override;
 	void onExit() override;
+	void keyBackClicked() override;
 	void backToMenu(Ref *sender);
 
 	void initModeData();
@@ -40,6 +41,7 @@ private:
 	float _swipeBaseX = 0.0f;
 	bool _swiping = false;
 	bool _swipeConsumed = false;
+	bool _leaving = false;
 
 	CCLabelBMFont *menuLabel = nullptr;
 	CCLabelBMFont *descLabel = nullptr;

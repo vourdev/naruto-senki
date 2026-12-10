@@ -76,7 +76,7 @@ function SelectLayer:buildNswosChrome()
     self:addChild(unknown, 1)
     self._unknownHalf = unknown
 
-    local back = ui.newMenu({nswos.imageItem('menu/back_btn', 0.12, backToStartMenu)})
+    local back = ui.newMenu({nswos.imageItem('menu/back_btn', 0.12, backToModeSelect)})
     back:setPosition(u(24), height - u(18))
     self:addChild(back, 10)
 end

@@ -375,6 +375,23 @@ bool GearLayer::init(RenderTexture *snapshoot)
 	return true;
 }
 
+void GearLayer::onEnter()
+{
+	Layer::onEnter();
+	setKeypadEnabled(true);
+}
+
+void GearLayer::onExit()
+{
+	setKeypadEnabled(false);
+	Layer::onExit();
+}
+
+void GearLayer::keyBackClicked()
+{
+	onResume(nullptr);
+}
+
 void GearLayer::highlight(GearButton *btn)
 {
 	auto &gearBtns = _screwLayer->getGearBtnArray();

@@ -95,7 +95,16 @@ function SkillLayer:init()
     self._skillHighlight = nil
     self._skillTipTag = nil
     self._skillHintLabel = nil
+    self._closing = false
     self.L = self:layout()
+
+    self:onKeypad(function(event)
+        local key = (type(event) == 'table' and (event.key or event.name)) or event
+        if key == 'back' or key == 'backClicked' then
+            self:onCancel()
+        end
+    end)
+    self:enableKeypad(true)
 
     return true
 end
@@ -536,6 +545,9 @@ function SkillLayer:update(dt)
 end
 
 function SkillLayer:onCancel()
+    if self._closing then return end
+    self._closing = true
+    self:enableKeypad(false)
     self._skillExplain = nil
     self._buyLayer = nil
     self._fengSprite = nil

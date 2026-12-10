@@ -139,6 +139,7 @@ bool StartMenu::init()
 void StartMenu::onEnter()
 {
 	Layer::onEnter();
+	setKeypadEnabled(true);
 	SimpleAudioEngine::sharedEngine()->stopBackgroundMusic(true);
 
 	if (UserDefault::sharedUserDefault()->getBoolForKey("isBGM", true))
@@ -147,6 +148,7 @@ void StartMenu::onEnter()
 
 void StartMenu::onExit()
 {
+	setKeypadEnabled(false);
 	Layer::onExit();
 	// Keep audio engine alive across scene transitions (e.g. Credits),
 	// otherwise newly started BGM can be cut off when StartMenu exits.
@@ -168,6 +170,8 @@ void StartMenu::showItem(int index)
 void StartMenu::onArrowUp(Ref *sender)
 {
 	(void)sender;
+	if (_leaving || _optionsLayer || _exitDialog)
+		return;
 	nswos::playUiSfx(nswos::UiSfx::Hover);
 	showItem(_current - 1);
 }
@@ -175,13 +179,15 @@ void StartMenu::onArrowUp(Ref *sender)
 void StartMenu::onArrowDown(Ref *sender)
 {
 	(void)sender;
+	if (_leaving || _optionsLayer || _exitDialog)
+		return;
 	nswos::playUiSfx(nswos::UiSfx::Hover);
 	showItem(_current + 1);
 }
 
 void StartMenu::onMenuItem(Ref *sender)
 {
-	if (_leaving || _optionsLayer)
+	if (_leaving || _optionsLayer || _exitDialog)
 		return;
 
 	const int index = static_cast<Node *>(sender)->getTag();
@@ -219,9 +225,10 @@ void StartMenu::onMenuItem(Ref *sender)
 
 void StartMenu::openOptions()
 {
-	if (_optionsLayer)
+	if (_optionsLayer || _exitDialog)
 		return;
 
+	setKeypadEnabled(false);
 	nswos::playUiSfx(nswos::UiSfx::PopupOpen);
 	nswos::options::OptionsConfig cfg;
 	cfg.inMatch = false;
@@ -231,6 +238,8 @@ void StartMenu::openOptions()
 	_optionsLayer = nswos::options::OptionsOverlay::create(cfg);
 	if (_optionsLayer)
 		addChild(_optionsLayer, kOptionsZ);
+	else
+		setKeypadEnabled(true);
 }
 
 void StartMenu::closeOptions()
@@ -239,6 +248,28 @@ void StartMenu::closeOptions()
 		return;
 	_optionsLayer->removeFromParent();
 	_optionsLayer = nullptr;
+	if (!_leaving && !_exitDialog)
+		setKeypadEnabled(true);
+}
+
+void StartMenu::onExitDialogYes(Ref *sender)
+{
+	(void)sender;
+	nswos::playUiSfx(nswos::UiSfx::Confirm);
+	_leaving = true;
+	setKeypadEnabled(false);
+	onExitCallBack();
+}
+
+void StartMenu::onExitDialogNo(Ref *sender)
+{
+	(void)sender;
+	nswos::playUiSfx(nswos::UiSfx::Cancel);
+	if (_exitDialog)
+	{
+		_exitDialog->removeFromParent();
+		_exitDialog = nullptr;
+	}
 }
 
 // Navigation
@@ -264,10 +295,23 @@ void StartMenu::onCreditsCallBack()
 
 void StartMenu::keyBackClicked()
 {
-#if CC_TARGET_PLATFORM != CC_PLATFORM_ANDROID
-	Director::sharedDirector()->end();
-	exit(0);
-#endif
+	if (_leaving)
+		return;
+	if (_optionsLayer)
+	{
+		static_cast<nswos::options::OptionsOverlay *>(_optionsLayer)->dismiss();
+		return;
+	}
+	if (_exitDialog)
+	{
+		onExitDialogNo(nullptr);
+		return;
+	}
+	_exitDialog = nswos::createConfirmDialog(
+		"Exit Game?", "Are you sure you want to quit?",
+		this, menu_selector(StartMenu::onExitDialogYes), menu_selector(StartMenu::onExitDialogNo));
+	if (_exitDialog)
+		addChild(_exitDialog, kOptionsZ + 10);
 }
 
 void StartMenu::setCheats(int cheats)

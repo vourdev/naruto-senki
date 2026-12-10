@@ -18,17 +18,22 @@ function RoomLayer:ctor()
     self._rev = -1
     self._mapSelectLayer = nil
     self._enteringSelect = false
+    self._leaving = false
     self._transitionDone = false
     self._elapsed = 0
     if self.setNodeEventEnabled then
         self:setNodeEventEnabled(true)
     end
     self._title = OnlineUi.chrome(self, 'ROOM', function()
+        if self._enteringSelect or self._leaving then return end
         if self._mapSelectLayer then
             self._mapSelectLayer:removeFromParentAndCleanup(true)
             self._mapSelectLayer = nil
+            self:enableKeypad(true)
             return
         end
+        self._leaving = true
+        self:enableKeypad(false)
         online_backToOnlineMenu()
     end)
 
@@ -152,7 +157,12 @@ function RoomLayer:ctor()
     -- Bottom action bar
     self._startBtn = OnlineUi.button('START', 146, function() self:onStartClick() end, 'primary', 28)
     self._startBtn:setEnabled(false)
-    local leave = OnlineUi.button('LEAVE', 112, function() online_backToOnlineMenu() end, 'danger', 28)
+    local leave = OnlineUi.button('LEAVE', 112, function()
+        if self._enteringSelect or self._leaving then return end
+        self._leaving = true
+        self:enableKeypad(false)
+        online_backToOnlineMenu()
+    end, 'danger', 28)
     local bottom = ui.newMenu({leave, self._startBtn})
     bottom:alignItemsHorizontallyWithPadding(u(18))
     bottom:setPosition(display.cx, u(24))
@@ -163,6 +173,28 @@ function RoomLayer:ctor()
     self:addChild(self._statusNote, 5)
 
     self:refresh()
+    self:onKeypad(function(event)
+        local key = (type(event) == 'table' and (event.key or event.name)) or event
+        if key == 'back' or key == 'backClicked' then
+            if self._enteringSelect or self._leaving then return end
+            if self._mapSelectLayer then
+                if self._mapSelectLayer.isConfirming and self._mapSelectLayer.isConfirming() then
+                    self:enableKeypad(true)
+                    return
+                end
+                nswos.playUiSfx('cancel')
+                self._mapSelectLayer:removeFromParentAndCleanup(true)
+                self._mapSelectLayer = nil
+                self:enableKeypad(true)
+                return
+            end
+            self._leaving = true
+            self:enableKeypad(false)
+            nswos.playUiSfx('cancel')
+            online_backToOnlineMenu()
+        end
+    end)
+    self:enableKeypad(true)
     self:scheduleUpdateWithPriorityLua(function(dt) self:poll(dt) end, 0)
 end
 
@@ -192,6 +224,7 @@ end
 function RoomLayer:enterSelectScreen()
     if self._enteringSelect then return end
     self._enteringSelect = true
+    self:enableKeypad(false)
     if self._mapSelectLayer then
         self._mapSelectLayer:removeFromParentAndCleanup(true)
         self._mapSelectLayer = nil
@@ -216,6 +249,7 @@ function RoomLayer:openStagePicker()
                 self._mapSelectLayer:removeFromParentAndCleanup(true)
                 self._mapSelectLayer = nil
             end
+            self:enableKeypad(true)
         end,
         onConfirm = function(mapId)
             local latest = online.lobby()
@@ -226,6 +260,7 @@ function RoomLayer:openStagePicker()
                 self._mapSelectLayer:removeFromParentAndCleanup(true)
                 self._mapSelectLayer = nil
             end
+            self:enableKeypad(true)
             self:refresh()
         end,
     })

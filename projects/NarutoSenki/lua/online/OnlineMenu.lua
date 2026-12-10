@@ -15,7 +15,11 @@ function OnlineMenu:ctor(message)
     self:addChild(nswos.cover('mode/bg'), -5)
     nswos.addFogs(self, -4, -3)
 
+    self._leaving = false
     local back = ui.newMenu({nswos.imageItem('menu/back_btn', 0.12, function()
+        if self._leaving then return end
+        self._leaving = true
+        self:enableKeypad(false)
         nswos.playUiSfx('cancel')
         online_backToStartMenu()
     end)})
@@ -34,6 +38,9 @@ function OnlineMenu:ctor(message)
     OnlineUi.addCardGlow(self, 4, display.cx - halfOffset, cardY, cardScale)
 
     local wifiCard = OnlineUi.makeCard('online/card_wifi', nil, cardScale, function()
+        if self._leaving then return end
+        self._leaving = true
+        self:enableKeypad(false)
         nswos.playUiSfx('confirm')
         director.replaceSceneWithFade(OnlineUi.newScene(OnlineWifiLayer.new()), 0.35)
     end, { sfx = false })
@@ -57,6 +64,18 @@ function OnlineMenu:ctor(message)
     self:addChild(self._hint, 9)
 
     if message and message ~= '' then self:showMessage(message) end
+
+    self:onKeypad(function(event)
+        local key = (type(event) == 'table' and (event.key or event.name)) or event
+        if key == 'back' or key == 'backClicked' then
+            if self._leaving then return end
+            self._leaving = true
+            self:enableKeypad(false)
+            nswos.playUiSfx('cancel')
+            online_backToStartMenu()
+        end
+    end)
+    self:enableKeypad(true)
 end
 
 function OnlineMenu:showMessage(text)

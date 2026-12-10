@@ -63,9 +63,14 @@ void SelectLayer::onEnterTransitionDidFinish()
 	setKeypadEnabled(true);
 }
 
-void SelectLayer::keyBackClicked()
+void SelectLayer::backToModeSelect()
 {
 	setKeypadEnabled(false);
 
-	lua_call_func(UiFlowKeys::kBackToStartMenu);
+	lua_call_func(UiFlowKeys::kBackToModeSelect);
+}
+
+void SelectLayer::keyBackClicked()
+{
+	backToModeSelect();
 }

@@ -378,6 +378,7 @@ GameLayer::GameLayer()
 GameLayer::~GameLayer()
 {
 	_gLayer = nullptr;
+	setKeypadEnabled(false);
 	removeKeyEventHandler();
 }
 
@@ -432,6 +433,8 @@ void GameLayer::onEnter()
 	}
 
 	Layer::onEnter();
+	if (!_isExiting && !_returnToSelect && !_isPause && !_isGear && !_pauseLayer && !_gearLayer)
+		setKeypadEnabled(true);
 
 	if (_isSurrender)
 	{
@@ -441,12 +444,27 @@ void GameLayer::onEnter()
 
 void GameLayer::onExit()
 {
+	setKeypadEnabled(false);
 	Layer::onExit();
 
 	if (_isExiting)
 	{
 		_isExiting = false;
 	}
+}
+
+void GameLayer::keyBackClicked()
+{
+	if (_isExiting || _isPause || _isGear || _pauseLayer || _gearLayer)
+		return;
+	if (_hudLayer && _hudLayer->ougisLayer)
+		return;
+	if (_hudLayer && _hudLayer->isScoreboardModalOpen())
+	{
+		_hudLayer->closeScoreboardModal();
+		return;
+	}
+	onPause();
 }
 
 void GameLayer::onHUDInitialized(const OnHUDInitializedCallback &callback)
@@ -1456,6 +1474,7 @@ void GameLayer::onPause()
 		PauseLayer *layer = PauseLayer::create(nullptr);
 		if (f && layer)
 		{
+			setKeypadEnabled(false);
 			_pauseLayer = layer;
 			f->addChild(layer, 9000);
 		}
@@ -1497,6 +1516,8 @@ void GameLayer::resumeFromPause()
 		_pauseLayer = nullptr;
 		_isPause = false;
 		nswos::playUiSfx(nswos::UiSfx::PopupClose);
+		if (!_isExiting)
+			setKeypadEnabled(true);
 		return;
 	}
 
@@ -1541,6 +1562,8 @@ void GameLayer::closeGear()
 		_gearLayer = nullptr;
 		if (layer)
 			layer->removeFromParentAndCleanup(true);
+		if (!_isExiting)
+			setKeypadEnabled(true);
 		return;
 	}
 	_gearLayer = nullptr;
@@ -1567,6 +1590,7 @@ void GameLayer::onGear()
 		GearLayer *layer = GearLayer::create(nullptr);
 		if (f && layer)
 		{
+			setKeypadEnabled(false);
 			_gearLayer = layer;
 			_gearIsOverlay = true;
 			f->addChild(layer, 9000);
@@ -1641,6 +1665,7 @@ void GameLayer::onGameOver(bool isWin)
 			svc->leave();
 		}
 	}
+	setKeypadEnabled(false);
 	removeKeyEventHandler();
 
 	if (_isPause)
@@ -1773,6 +1798,7 @@ void GameLayer::onReturnToSelect()
 	// HudLayer::onEnter runs after this (HUD is added after GameLayer): keep it from
 	// re-activating buttons whose sprite sheets cleanup is about to unload
 	_isExiting = true;
+	setKeypadEnabled(false);
 	removeKeyEventHandler();
 	cleanupMatchResources(true);
 
