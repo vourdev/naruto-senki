@@ -4,88 +4,114 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>MenmaUnmasked_BijuDama_02</key>
+		<key>MenmaUnmasked_BRoll_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{388,1892},{358,125}}</string>
+			<string>{{1867,1357},{174,144}}</string>
 			<key>offset</key>
-			<string>{62,27}</string>
+			<string>{1.5,-42.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{311,171},{358,125}}</string>
+			<string>{{18,45},{174,144}}</string>
 			<key>sourceSize</key>
-			<string>{856,521}</string>
+			<string>{206,149}</string>
 		</dict>
-		<key>MenmaUnmasked_BijuDama_06</key>
+		<key>MenmaUnmasked_BRoll_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1532},{852,358}}</string>
+			<string>{{1822,1657},{189,146}}</string>
 			<key>offset</key>
-			<string>{-2,-238.5}</string>
+			<string>{4,-41.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,320},{852,358}}</string>
+			<string>{{12,43},{189,146}}</string>
 			<key>sourceSize</key>
-			<string>{856,521}</string>
+			<string>{206,149}</string>
 		</dict>
-		<key>MenmaUnmasked_EFX02_04</key>
+		<key>MenmaUnmasked_D4_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1972,1333},{67,134}}</string>
+			<string>{{1867,1211},{177,144}}</string>
 			<key>offset</key>
-			<string>{-42,-3}</string>
+			<string>{-26.5,-36.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-20,5},{67,134}}</string>
+			<string>{{0,37},{177,144}}</string>
 			<key>sourceSize</key>
-			<string>{111,138}</string>
+			<string>{231,145}</string>
 		</dict>
-		<key>MenmaUnmasked_EFX02_05</key>
+		<key>MenmaUnmasked_EFX04_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1972,1063},{69,133}}</string>
+			<string>{{1,1131},{605,350}}</string>
 			<key>offset</key>
-			<string>{-41,-3.5}</string>
+			<string>{-1.5,-235}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-20,6},{69,133}}</string>
-			<key>sourceSize</key>
-			<string>{111,138}</string>
-		</dict>
-		<key>MenmaUnmasked_EFX02_06</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1972,1198},{68,133}}</string>
-			<key>offset</key>
-			<string>{-40.5,-2.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-19,5},{68,133}}</string>
-			<key>sourceSize</key>
-			<string>{111,138}</string>
-		</dict>
-		<key>MenmaUnmasked_EFX04_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{732,1114},{605,405}}</string>
-			<key>offset</key>
-			<string>{-1.5,-207.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{4,281},{605,405}}</string>
+			<string>{{4,336},{605,350}}</string>
 			<key>sourceSize</key>
 			<string>{617,552}</string>
+		</dict>
+		<key>MenmaUnmasked_EFX04_05</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1215,1527},{605,481}}</string>
+			<key>offset</key>
+			<string>{-1.5,-198.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{4,234},{605,481}}</string>
+			<key>sourceSize</key>
+			<string>{617,552}</string>
+		</dict>
+		<key>MenmaUnmasked_EFX04_08</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1246,1046},{619,469}}</string>
+			<key>offset</key>
+			<string>{0.5,-186.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{0,228},{619,469}}</string>
+			<key>sourceSize</key>
+			<string>{617,552}</string>
+		</dict>
+		<key>MenmaUnmasked_EFX04_18</key>
+		<dict>
+			<key>frame</key>
+			<string>{{608,1527},{605,486}}</string>
+			<key>offset</key>
+			<string>{-2,24}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{4,9},{605,486}}</string>
+			<key>sourceSize</key>
+			<string>{617,552}</string>
+		</dict>
+		<key>MenmaUnmasked_EFX04_19</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1527},{605,490}}</string>
+			<key>offset</key>
+			<string>{-1.5,-223.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{82,312},{605,490}}</string>
+			<key>sourceSize</key>
+			<string>{771,667}</string>
 		</dict>
 		<key>MenmaUnmasked_EFX04_20</key>
 		<dict>
 			<key>frame</key>
-			<string>{{754,1},{644,591}}</string>
+			<string>{{1,1},{644,591}}</string>
 			<key>offset</key>
 			<string>{-6,-219}</string>
 			<key>rotated</key>
@@ -95,36 +121,10 @@
 			<key>sourceSize</key>
 			<string>{771,667}</string>
 		</dict>
-		<key>MenmaUnmasked_EndRock_15</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1},{751,509}}</string>
-			<key>offset</key>
-			<string>{25.5,-163}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{78,169},{751,509}}</string>
-			<key>sourceSize</key>
-			<string>{856,521}</string>
-		</dict>
-		<key>MenmaUnmasked_Kurama_20</key>
-		<dict>
-			<key>frame</key>
-			<string>{{855,1569},{617,476}}</string>
-			<key>offset</key>
-			<string>{-1,-43}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{54,62},{617,476}}</string>
-			<key>sourceSize</key>
-			<string>{727,514}</string>
-		</dict>
 		<key>MenmaUnmasked_Kurama_22</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,512},{729,516}}</string>
+			<string>{{647,1},{729,516}}</string>
 			<key>offset</key>
 			<string>{-1,-42}</string>
 			<key>rotated</key>
@@ -137,7 +137,7 @@
 		<key>MenmaUnmasked_Kurama_23</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1030},{729,500}}</string>
+			<string>{{647,519},{729,500}}</string>
 			<key>offset</key>
 			<string>{-1,-34}</string>
 			<key>rotated</key>
@@ -147,62 +147,49 @@
 			<key>sourceSize</key>
 			<string>{727,514}</string>
 		</dict>
-		<key>MenmaUnmasked_NAttack_11</key>
+		<key>MenmaUnmasked_NEFX_Menma_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1972,1469},{52,70}}</string>
+			<string>{{1867,1046},{165,163}}</string>
 			<key>offset</key>
-			<string>{2,-34}</string>
+			<string>{23.5,-1.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{46,66},{52,70}}</string>
+			<string>{{98,68},{165,163}}</string>
 			<key>sourceSize</key>
-			<string>{139,134}</string>
+			<string>{313,296}</string>
 		</dict>
-		<key>MenmaUnmasked_Puppet3_06</key>
+		<key>MenmaUnmasked_NEFX_Menma_15</key>
 		<dict>
 			<key>frame</key>
-			<string>{{748,1892},{83,126}}</string>
+			<string>{{1822,1805},{198,139}}</string>
 			<key>offset</key>
-			<string>{220,99}</string>
+			<string>{-24,-25.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{439,-7},{83,126}}</string>
+			<string>{{34,104},{198,139}}</string>
 			<key>sourceSize</key>
-			<string>{521,310}</string>
+			<string>{313,296}</string>
 		</dict>
-		<key>MenmaUnmasked_Puppet3_11</key>
+		<key>MenmaUnmasked_NEFX_Menma_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1892},{385,146}}</string>
+			<string>{{1822,1517},{201,138}}</string>
 			<key>offset</key>
-			<string>{83,-66}</string>
+			<string>{-23.5,-26}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{151,148},{385,146}}</string>
+			<string>{{32,105},{201,138}}</string>
 			<key>sourceSize</key>
-			<string>{521,310}</string>
-		</dict>
-		<key>MenmaUnmasked_Rasenin3_20</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1474,1569},{555,453}}</string>
-			<key>offset</key>
-			<string>{-27,-179}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{58,233},{555,453}}</string>
-			<key>sourceSize</key>
-			<string>{724,561}</string>
+			<string>{313,296}</string>
 		</dict>
 		<key>MenmaUnmasked_Rasenin3_22</key>
 		<dict>
 			<key>frame</key>
-			<string>{{732,594},{632,518}}</string>
+			<string>{{1378,526},{632,518}}</string>
 			<key>offset</key>
 			<string>{-26.5,-185.5}</string>
 			<key>rotated</key>
@@ -215,7 +202,7 @@
 		<key>MenmaUnmasked_Rasenin3_23</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1366,1063},{604,504}}</string>
+			<string>{{640,1021},{604,504}}</string>
 			<key>offset</key>
 			<string>{-35.5,-185.5}</string>
 			<key>rotated</key>
@@ -228,7 +215,7 @@
 		<key>MenmaUnmasked_Rasenin3_24</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1400,538},{630,523}}</string>
+			<string>{{1378,1},{630,523}}</string>
 			<key>offset</key>
 			<string>{-27.5,-188}</string>
 			<key>rotated</key>
@@ -241,7 +228,7 @@
 		<key>MenmaUnmasked_Rasenin3_25</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1400,1},{637,535}}</string>
+			<string>{{1,594},{637,535}}</string>
 			<key>offset</key>
 			<string>{-24,-194}</string>
 			<key>rotated</key>
@@ -251,6 +238,19 @@
 			<key>sourceSize</key>
 			<string>{724,561}</string>
 		</dict>
+		<key>MenmaUnmasked_Skill04_14</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1822,1946},{172,86}}</string>
+			<key>offset</key>
+			<string>{21.5,-78}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{28,123},{172,86}}</string>
+			<key>sourceSize</key>
+			<string>{185,176}</string>
+		</dict>
 	</dict>
 	<key>metadata</key>
 	<dict>
@@ -259,7 +259,7 @@
 		<key>realTextureFileName</key>
 		<string>MenmaUnmasked_7.png</string>
 		<key>size</key>
-		<string>{2043,2047}</string>
+		<string>{2046,2034}</string>
 		<key>textureFileName</key>
 		<string>MenmaUnmasked_7.png</string>
 	</dict>

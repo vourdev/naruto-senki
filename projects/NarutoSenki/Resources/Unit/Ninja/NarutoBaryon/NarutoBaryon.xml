@@ -463,11 +463,6 @@
 			<f>NarutoBaryon_Skill04_60</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoBaryon_Skill04_61</f>
-			<f>NarutoBaryon_BW_Move_01</f>
-			<e type="setDelay">-5</e>
-			<f>NarutoBaryon_BW_Move_02</f>
-			<e type="setDelay">-5</e>
-			<f>NarutoBaryon_BW_Move_03</f>
 			<e type="setAttackBox">ct_hit</e>
 			<f>NarutoBaryon_Skill04_62</f>
 			<e type="setAttackBox">ab_hit</e>
@@ -688,11 +683,6 @@
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoBaryon_Baryon_Skill05_05</f>
 			<f>NarutoBaryon_Baryon_Skill05_06</f>
-			<f>NarutoBaryon_BW_Move_01</f>
-			<e type="setDelay">-5</e>
-			<f>NarutoBaryon_BW_Move_02</f>
-			<e type="setDelay">-5</e>
-			<f>NarutoBaryon_BW_Move_03</f>
 			<e type="setSound">Audio/NarutoBaryon/bum.ogg</e>
 			<f>NarutoBaryon_Baryon_Skill05_07</f>
 			<e type="setAttackBox">f_hit</e>

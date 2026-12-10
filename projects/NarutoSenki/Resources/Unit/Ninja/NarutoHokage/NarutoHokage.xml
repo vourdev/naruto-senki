@@ -395,9 +395,6 @@
 			<e type="setSound">Audio/NarutoHokage/DS.ogg</e>
 			<e type="setAttackBox">f_hit</e>
 			<f>NarutoHokage_Skill04_16</f>
-			<f>NarutoHokage_BNW_01</f>
-			<f>NarutoHokage_BNW_02</f>
-			<f>NarutoHokage_BNW_03</f>
 			<e type="setAttackBox">s_hit</e>
 			<f>NarutoHokage_Skill04_17</f>
 			<e type="setAttackBox">s_hit</e>
