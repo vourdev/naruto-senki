@@ -74,8 +74,9 @@ class CodeKitTests(unittest.TestCase):
         self.assertGreaterEqual(len(by_act["skill03"]), 12)
         # skill02 starts with dash/approach (Skill02_15) before climax/explosion
         self.assertEqual(by_act["skill02"][0], "Code_Skill02_15")
-        # skill04 opens with dash/strike instead of starting mid-beam
-        self.assertEqual(by_act["skill04"][0], "Code_Skill04_26")
+        # skill04 plays windup/slash -> sky drop -> vortex -> final laser blast cleanly (01..29)
+        self.assertEqual(by_act["skill04"][0], "Code_Skill04_01")
+        self.assertEqual(by_act["skill04"][-1], "Code_Skill04_29")
 
 
 if __name__ == "__main__":

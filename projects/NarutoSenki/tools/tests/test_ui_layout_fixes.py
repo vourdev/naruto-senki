@@ -14,17 +14,18 @@ SELECT = PROJECT / "lua" / "ui" / "SelectLayer.lua"
 class UiLayoutFixesTest(unittest.TestCase):
     def test_panel_troughs_are_hollow(self):
         a = np.array(Image.open(PANEL).convert("RGBA"))
-        # HP trough interior and EXP trough interior must be transparent so the bars show.
-        for y, x in ((88, 500), (88, 650), (122, 400), (122, 550)):
+        # HP trough (y=82..95, x=275..718) and EXP trough (y=116..129, x=242..606) must be transparent.
+        for y, x in ((88, 280), (88, 500), (84, 710), (122, 250), (122, 400), (118, 600)):
             self.assertEqual(a[y, x, 3], 0, f"panel.png trough pixel ({x},{y}) is still opaque")
-        # the gold frame around the trough must stay opaque
-        self.assertGreater(a[82, 500, 3], 0, "panel.png frame row was hollowed by mistake")
+        # Gold frame rows above/below and right edge shadow beyond troughs must stay opaque.
+        for y, x in ((79, 500), (97, 500), (88, 728), (113, 400), (131, 400), (122, 622)):
+            self.assertGreater(a[y, x, 3], 0, f"panel.png frame pixel ({x},{y}) was hollowed by mistake")
 
     def test_frame_draws_over_the_bars(self):
         src = HUD.read_text()
         self.assertIn("addChild(status_bar, 32);", src)
-        self.assertIn("troughBack(288, 706, 88.5f, 13);", src)
-        self.assertIn("troughBack(252, 596, 122.5f, 13);", src)
+        self.assertIn("troughBack(274, 719, 88.5f, 15);", src)
+        self.assertIn("troughBack(242, 607, 122.5f, 15);", src)
         self.assertIn("addChild(back, 29);", src)
 
     def test_scoreboard_stat_titles_have_their_own_line(self):
@@ -35,6 +36,16 @@ class UiLayoutFixesTest(unittest.TestCase):
     def test_start_button_is_raised(self):
         src = SELECT.read_text()
         self.assertIn("startMenu:setPosition(width - u(76), u(50))", src)
+
+    def test_musou_skull_splatter_badge_present(self):
+        musou_skull = PROJECT / "Resources" / "UI" / "NSWOS" / "hud" / "musou_skull.png"
+        self.assertTrue(musou_skull.exists(), "missing Resources/UI/NSWOS/hud/musou_skull.png")
+        with Image.open(musou_skull) as im:
+            w, h = im.size
+        self.assertGreaterEqual(w, 100)
+        self.assertGreaterEqual(h, 80)
+        src = HUD.read_text()
+        self.assertIn('nswos::path("hud/musou_skull")', src)
 
 
 if __name__ == "__main__":

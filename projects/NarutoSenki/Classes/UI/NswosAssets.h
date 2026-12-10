@@ -743,6 +743,7 @@ static constexpr Entry kEntries[] = {
 	{"hud/kill_bg", 1.000000f},
 	{"hud/kill_icon", 1.000000f},
 	{"hud/minimap", 1.000000f},
+	{"hud/musou_skull", 1.000000f},
 	{"hud/panel", 1.000000f},
 	{"hud/shop_icon", 1.000000f},
 	{"hud/skill_ring", 0.909091f},

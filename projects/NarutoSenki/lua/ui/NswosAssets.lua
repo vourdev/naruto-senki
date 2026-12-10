@@ -731,6 +731,7 @@ NswosAssets = { K = 0.909091, ratio = {
     ['hud/kill_bg'] = 1.000000,
     ['hud/kill_icon'] = 1.000000,
     ['hud/minimap'] = 1.000000,
+    ['hud/musou_skull'] = 1.000000,
     ['hud/panel'] = 1.000000,
     ['hud/shop_icon'] = 1.000000,
     ['hud/skill_ring'] = 0.909091,

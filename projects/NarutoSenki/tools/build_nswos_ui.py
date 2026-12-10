@@ -936,8 +936,10 @@ def main() -> int:
             if sub in ("record", "select") and png.stem not in ("Black_select", "None_select") and not png.stem.startswith("skill_blink"):
                 continue
             preserved[f"{sub}/{png.stem}"] = png
-    if (OUT_DIR / "hud" / "skull.png").exists():
-        preserved["hud/skull"] = OUT_DIR / "hud" / "skull.png"
+    for hud_keep in ("hud/skull", "hud/musou_skull"):
+        hud_png = OUT_DIR / f"{hud_keep}.png"
+        if hud_png.exists():
+            preserved[hud_keep] = hud_png
     stash = Path(tempfile.mkdtemp(prefix="nswos_keep_"))
     for key, src in preserved.items():
         shutil.copy2(src, stash / f"{key.replace('/', '__')}.png")
@@ -968,7 +970,7 @@ def main() -> int:
         dst = OUT_DIR / f"{key}.png"
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(stash / f"{key.replace('/', '__')}.png", dst)
-        if key.startswith(("hero/", "result/small")):
+        if key.startswith(("hero/", "result/small", "hud/musou_skull")):
             ratios[key] = 1.0
         kept.append(key)
     shutil.rmtree(stash, ignore_errors=True)

@@ -84,16 +84,6 @@ public:
 			c->setSpawnPoint(Vec2(kPlayerSpawnX, kSpawnY));
 			c->_isFlipped = false;
 			c->setFlipX(false);
-			c->setCoin(5000);
-			c->setRebornTime(3);
-			c->setLV(6);
-			c->setEXP(2500);
-			for (int i = 1; i < 6; i++)
-				c->changeHPbar();
-			c->setHPValue(c->getMaxHP(), false);
-			c->increaseAllCkrs(50000);
-			c->_isCanOugis1 = true;
-			c->_isCanOugis2 = true;
 		}
 		else if (c->isCom())
 		{
@@ -101,7 +91,6 @@ public:
 			c->setSpawnPoint(Vec2(kComSpawnX, kSpawnY));
 			c->_isFlipped = true;
 			c->setFlipX(true);
-			c->setRebornTime(3);
 		}
 
 		if (!isAddCallback && !getGameLayer()->isHUDInit())
@@ -115,33 +104,31 @@ public:
 						return;
 					for (auto hero : layer->_CharacterArray)
 					{
-						if (!hero->isPlayer())
+						if (!hero || !hero->isPlayerOrCom())
 							continue;
 
 						hero->setCoin(5000);
-						hero->setRebornTime(3);
-						hero->setLV(6);
 						hero->setEXP(2500);
 						for (int i = 1; i < 6; i++)
 							hero->changeHPbar();
 						hero->setHPValue(hero->getMaxHP(), false);
 						hero->increaseAllCkrs(50000);
-						hero->_isCanOugis1 = true;
-						hero->_isCanOugis2 = true;
+						hero->setRebornTime(3);
 
-						layer->removeOugisMark(1);
-						layer->removeOugisMark(2);
-						layer->setCKRLose(false);
-						layer->setCKRLose(true);
-
-						if (hero->_hpBar)
+						if (hero->isPlayer())
 						{
-							auto frame = getSpriteFrame("hp_bottom6.png");
-							if (frame)
-								hero->_hpBar->setBottomFrame(frame);
+							layer->removeOugisMark(1);
+							layer->removeOugisMark(2);
+							layer->setCKRLose(false);
+							layer->setCKRLose(true);
+							layer->getHudLayer()->setEXPLose();
+							layer->getHudLayer()->setHPLose(1.0f);
+							layer->getHudLayer()->coinLabel->setString(to_cstr(hero->getCoin()));
+							if (!hero->isEnableSkill04())
+								layer->getHudLayer()->skill4Button->setLock();
+							if (!hero->isEnableSkill05() && layer->getHudLayer()->skill5Button)
+								layer->getHudLayer()->skill5Button->setLock();
 						}
-						layer->getHudLayer()->coinLabel->setString(to_cstr(hero->getCoin()));
-						layer->getHudLayer()->setEXPLose();
 					}
 				});
 		}

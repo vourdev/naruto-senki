@@ -367,8 +367,8 @@ void HudLayer::initHeroInterface()
 		back->setPosition(panelPoint(x0, yc + h / 2.0f));
 		addChild(back, 29);
 	};
-	troughBack(288, 706, 88.5f, 13);
-	troughBack(252, 596, 122.5f, 13);
+	troughBack(274, 719, 88.5f, 15);
+	troughBack(242, 607, 122.5f, 15);
 
 	auto makeBar = [&](const char *key, float x0, float x1, float yc, float h) {
 		auto bar = ProgressTimer::create(nswos::sprite(key, 1.0f));
@@ -387,13 +387,13 @@ void HudLayer::initHeroInterface()
 	status_hpbar = Sprite::create();
 	status_hpbar->setCascadeOpacityEnabled(true);
 	addChild(status_hpbar, 31);
-	_hpFill = makeBar("hud/hpbar", 288, 706, 88.5f, 13);
+	_hpFill = makeBar("hud/hpbar", 274, 719, 88.5f, 15);
 	status_hpbar->addChild(_hpFill);
 
 	status_hpMark = Sprite::create(); // the old HP dial mark has no counterpart in the new art
 	addChild(status_hpMark, 45);
 
-	status_expbar = makeBar("hud/expbar", 252, 596, 122.5f, 13);
+	status_expbar = makeBar("hud/expbar", 242, 607, 122.5f, 15);
 	status_expbar->setPercentage(0);
 	addChild(status_expbar, 31);
 
@@ -514,20 +514,26 @@ void HudLayer::initHeroInterface()
 		// reachable without the minimap button.
 		if (pauseNenu)
 			pauseNenu->setVisible(false);
-		auto skull = nswos::sprite("hud/skull", 0.42f);
-		auto skullItem = MenuItemSprite::create(skull, nullptr, nullptr, this, menu_selector(HudLayer::pauseButtonClick));
-		skullItem->setAnchorPoint(Vec2(1, 1));
-		auto skullMenu = Menu::create(skullItem, nullptr);
-		skullMenu->setPosition(Vec2(winWidth, winHeight));
-		addChild(skullMenu, 5000);
+		auto skull = Sprite::create(nswos::path("hud/musou_skull").c_str());
+		if (skull)
+		{
+			const float badgeScale = 78.0f / skull->getContentSize().width;
+			auto skullItem = MenuItemSprite::create(skull, nullptr, nullptr, this, menu_selector(HudLayer::pauseButtonClick));
+			skullItem->setAnchorPoint(Vec2(1, 1));
+			skullItem->setScale(badgeScale);
+			skullItem->setPosition(Vec2(0, 0));
+			auto skullMenu = Menu::create(skullItem, nullptr);
+			skullMenu->setPosition(Vec2(winWidth, winHeight));
+			addChild(skullMenu, 5000);
+		}
 
 		_musouKillLabel = CCLabelBMFont::create("0", nswos::kFont);
-		_musouKillLabel->setScale(nswos::textScale(nswos::kFont, nswos::type::Heading));
+		_musouKillLabel->setScale(nswos::textScale(nswos::kFont, 15.0f));
 		_musouKillLabel->setColor(ccc3(220, 40, 40));
-		_musouKillLabel->setAnchorPoint(Vec2(1, 0.5f));
-		_musouKillLabel->setPosition(Vec2(winWidth - 8, rowY));
+		_musouKillLabel->setAnchorPoint(Vec2(0.5f, 0.5f));
+		_musouKillLabel->setPosition(Vec2(winWidth - 24.0f, winHeight - 36.0f));
 		addChild(_musouKillLabel, 5001);
-		gameClock->setPosition(Vec2(winWidth - 8, rowY - 18));
+		gameClock->setPosition(Vec2(winWidth - 8.0f, winHeight - 66.0f));
 	}
 
 	auto currentPlayer = getGameLayer()->currentPlayer;
