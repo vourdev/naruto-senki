@@ -85,11 +85,9 @@ class FrameAlignmentTests(unittest.TestCase):
                     offenders.append(f"{aname}/{fn}: opaque_bot_y={by:.1f} (off=({info['ox']},{info['oy']}), src={info['sw']}x{info['sh']})")
         self.assertEqual(offenders, [], f"{hero} has unaligned frames:\n" + "\n".join(offenders))
 
-    def test_naruto_hokage_skill_vertical_alignment(self):
-        self._assert_hero_skills_grounded("NarutoHokage", max_bot_y=25.0, min_bot_y=-65.0)
-
-    def test_naruto_baryon_skill_vertical_alignment(self):
-        self._assert_hero_skills_grounded("NarutoBaryon", max_bot_y=12.0, min_bot_y=-115.0)
+    # NarutoHokage / NarutoBaryon: feet-based verified offsets are pinned in
+    # test_naruto_hokage_baryon_grounding.py (lowest-opaque-pixel bounds lifted
+    # the body because glow/craters legitimately sink below the feet).
 
     def test_temari_skill_vertical_alignment(self):
         self._assert_hero_skills_grounded("Temari", max_bot_y=25.0, min_bot_y=-95.0)
