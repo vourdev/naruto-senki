@@ -215,8 +215,10 @@ class V12MwfRosterTests(unittest.TestCase):
 
         page5 = slots[96:120]
         page6 = slots[120:144]
-        self.assertEqual(page5[18], "TobiExtermination")
-        self.assertEqual(page5[19], "Namida")
+        self.assertEqual(page5[17], "PainRoninSamurai")
+        self.assertEqual(page5[18], "TobiramaRoninSamurai")
+        self.assertEqual(page5[19], "TobiExtermination")
+        self.assertEqual(page5[20], "Namida")
         self.assertEqual(page6[0], "Borushiki")
         self.assertEqual(page6[15], "Mamushi")
         self.assertEqual(page6[16], "KashinKoji")
