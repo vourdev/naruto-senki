@@ -137,7 +137,7 @@ class Tsunade : public Hero
 
 	void changeAction() override
 	{
-		setNAttackValue(getNAttackValue() + 250);
+		setNAttackValue(getNAttackValue() + getSpcAttackValue3());
 		_isOnlySkillLocked = true;
 		_nAttackRangeX = 32;
 		_nAttackRangeY = 48;
@@ -157,7 +157,7 @@ class Tsunade : public Hero
 
 	void resumeAction(float dt) override
 	{
-		setNAttackValue(getNAttackValue() - 250);
+		setNAttackValue(getNAttackValue() - getSpcAttackValue3());
 		_nAttackRangeX = 16;
 		_nAttackRangeY = 48;
 		_nAttackType = _originNAttackType;

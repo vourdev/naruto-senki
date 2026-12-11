@@ -178,8 +178,7 @@ BUFF_TRANSFORM_ATTACK = {"Hamura": "skill12",
 SWING_INTERVAL = 1.5
 # Stance skills (cBuff 17/18) whose class changeAction() swaps nAttack for skillSPC3Array (skill12,
 # SPC2 = skill11) and sets a new nAttack value for attackRangeY s. value_from: "xml" = the swing
-# action's attackValue (getSpcAttackValue3), "add" = nAttack attackValue + `value` when given (literal
-# still in C++), else + the swing action's attackValue.
+# action's attackValue (getSpcAttackValue3), "add" = nAttack attackValue + the swing action's attackValue.
 STANCE_NATTACK = {
     "ImmortalSasuke": {"skill": "skill03", "swing_action": "skill12", "value_from": "xml"},  # Sasuke.hpp
     "Suigetsu": {"skill": "skill03", "swing_action": "skill12", "value_from": "xml"},     # Suigetsu.hpp _waterAttack
@@ -192,12 +191,11 @@ STANCE_NATTACK = {
     "Choji": {"skill": "skill05", "swing_action": "skill12", "value_from": "add"},   # Choji.hpp: nAttack + skill12
     # NarutoKuramaLink.hpp beginRikudouStance: S1/S2 play skill10/skill11 during the stance (no nAttack swap).
     "NarutoRikudou": {"skill": "skill03", "swing_action": None},
-    "Tsunade": {"skill": "skill05", "swing_action": "skill12", "value_from": "add", "value": 250},  # Tsunade.hpp
+    "Tsunade": {"skill": "skill05", "swing_action": "skill12", "value_from": "add"},  # Tsunade.hpp
 }
 # Stance special actions: skillNN cast in place of a normal skill during the stance (attack boxes
 # counted per cast). Default for every STANCE_NATTACK hero; override with a "specials" key.
 STANCE_SPECIALS = {"skill10": "skill01", "skill11": "skill02"}
-STANCE_HIT_CAP = 2        # one target meets at most 2 overlapping boxes of a swing
 STANCE_SWING_CAP = 975    # 15% of SELECTABLE_MAX_HP per stance swing
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
 TOLERANCE = 0.25          # within +-25% of the curve target
@@ -365,8 +363,7 @@ def stance_swing(hero, form_root=None):
     sp, sev = acts.get(cfg["swing_action"], ({}, []))
     src = cfg["value_from"]
     if src == "add":
-        bonus = cfg["value"] if "value" in cfg else _num(sp.get("attackValue"))
-        value = _num(acts.get("nAttack", ({}, []))[0].get("attackValue")) + bonus
+        value = _num(acts.get("nAttack", ({}, []))[0].get("attackValue")) + _num(sp.get("attackValue"))
     else:
         value = _num(sp.get("attackValue"))
     return value, _hits(sev)
@@ -374,7 +371,7 @@ def stance_swing(hero, form_root=None):
 
 def stance_damage(hero, form_root=None):
     """Damage of a STANCE_NATTACK stance skill: swings during attackRangeY s (one per SWING_INTERVAL)
-    x stance value x min(boxes, STANCE_HIT_CAP)."""
+    x stance value x boxes (every setAttackBox of a melee swing is its own hit)."""
     cfg = STANCE_NATTACK.get(hero)
     root = form_root if form_root is not None else _hero_root(hero)
     if cfg is None or root is None:
@@ -397,9 +394,10 @@ def stance_damage(hero, form_root=None):
 
 
 def swing_damage(hero, form_root=None):
-    """One stance / buff-transform swing: value x min(boxes, STANCE_HIT_CAP)."""
+    """One stance / buff-transform swing: value x every attack box (each box is a separate hit
+    event on its frame, so a target in range takes all of them)."""
     value, boxes = stance_swing(hero, form_root)
-    return value * min(boxes, STANCE_HIT_CAP)
+    return value * boxes
 
 
 def hero_stats(hero):

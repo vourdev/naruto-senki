@@ -89,7 +89,7 @@ class PowerCurveTest(unittest.TestCase):
         self.assertGreater(balance.hero_stats("ImmortalSasuke")["skill03"]["dmg"], 0)
 
     def test_stance_swing_cap(self):
-        """One stance swing (value x min(boxes, 2)) never exceeds STANCE_SWING_CAP (15% of max HP)."""
+        """One stance swing (value x every attack box) never exceeds STANCE_SWING_CAP (15% of max HP)."""
         for hero in sorted(set(balance.STANCE_NATTACK) | set(balance.BUFF_TRANSFORM_ATTACK)):
             with self.subTest(hero=hero):
                 self.assertLessEqual(balance.swing_damage(hero), balance.STANCE_SWING_CAP,
