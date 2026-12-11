@@ -124,7 +124,7 @@ CUTIN_SRC_OVERRIDE = {
     "Aoba": (308.0, 212.0, 2.95, "Aoba.png"),
     "Itachi": (195.0, 120.0, 2.05, "Itachi_EdoCutIn.png"),
     "MinatoHokage": (481.0, 240.0, 3.1, "MinatoHokage_EdoCutIn.png"),
-    "MinatoEdoKcm": (2172.0, 445.0, 5.9, "MinatoEdoKcm_CutInSrc.png"),
+    "MinatoEdoKcm": (483.0, 300.0, 5.2, "MinatoEdoKcm_CutInSrc2.png"),  # KCM art (user, Dec 2026)
     "Tenten": (245.0, 165.0, 2.68, str(PROJECT_ROOT / "Resources" / "UI" / "NSWOS" / "hero" / "half" / "Tenten.png")),
 }
 
