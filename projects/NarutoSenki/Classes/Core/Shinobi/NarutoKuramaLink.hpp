@@ -284,6 +284,17 @@ private:
 			_sAttackRangeX2 = _spcAttackRangeX2;
 			_sAttackRangeY2 = _spcAttackRangeY2;
 		}
+		setRikudouSkillIcons(true);
+	}
+
+	// HUD icons of the buffed skill01/skill02 (UI/NarutoRikudou_skill1_1.png / _skill2_1.png)
+	void setRikudouSkillIcons(bool buffed)
+	{
+		if (!isPlayer() || !getGameLayer() || !getGameLayer()->getHudLayer())
+			return;
+		auto *hud = getGameLayer()->getHudLayer();
+		hud->setSkillIcon(1, buffed ? "NarutoRikudou_skill1_1.png" : "NarutoRikudou_skill1.png");
+		hud->setSkillIcon(2, buffed ? "NarutoRikudou_skill2_1.png" : "NarutoRikudou_skill2.png");
 	}
 
 	void endRikudouStance()
@@ -311,6 +322,7 @@ private:
 		_baseS1 = {};
 		_baseS2 = {};
 		removeActiveBuff("cBuff");
+		setRikudouSkillIcons(false);
 	}
 
 	bool inGudodamaStance() { return getName() == HeroEnum::FinalNaruto && _skillChangeBuffValue == 17; }

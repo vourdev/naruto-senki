@@ -25,6 +25,10 @@ RES = TOOLS_DIR.parent / "Resources"
 
 
 def _find_workspace() -> Path:
+    # the workspace raw_assets holds the NSWOS extract; a project-local raw_assets folder does not
+    for parent in TOOLS_DIR.parents:
+        if (parent / "raw_assets" / "nswos_1.0.2_extracted").is_dir():
+            return parent
     for parent in TOOLS_DIR.parents:
         if (parent / "raw_assets").is_dir():
             return parent
