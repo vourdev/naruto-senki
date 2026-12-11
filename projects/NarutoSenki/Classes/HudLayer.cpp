@@ -1167,7 +1167,22 @@ static void playSingleKillSound(const string &dead)
 	SimpleAudioEngine::sharedEngine()->playEffect(KILL1_SOUND);
 }
 
-void HudLayer::setReport(const string &slayer, const string &dead, uint32_t killNum)
+void HudLayer::attachBountyLabel(Node *banner, uint32_t bounty)
+{
+	if (!banner || bounty == 0)
+		return;
+	auto label = CCLabelBMFont::create(format("BOUNTY +{}", bounty).c_str(), nswos::kFont);
+	if (!label)
+		return;
+	const float bannerScale = banner->getScale() > 0.0f ? banner->getScale() : 1.0f;
+	label->setScale(nswos::textScale(nswos::kFont, nswos::type::Body) * 0.8f / bannerScale);
+	label->setColor(ccc3(255, 210, 60));
+	label->setAnchorPoint(Vec2(0.5f, 1.0f));
+	label->setPosition(Vec2(banner->getContentSize().width / 2, -4.0f / bannerScale));
+	banner->addChild(label, 10);
+}
+
+void HudLayer::setReport(const string &slayer, const string &dead, uint32_t killNum, uint32_t bounty)
 {
 	bool isDisplay = _reportListArray.empty();
 	ReportData reportData{
@@ -1175,6 +1190,7 @@ void HudLayer::setReport(const string &slayer, const string &dead, uint32_t kill
 		.dead = dead,
 		.num = 1,
 		.kills = killNum,
+		.bounty = bounty,
 		.isDisplay = isDisplay,
 	};
 
@@ -1191,6 +1207,7 @@ void HudLayer::setReport(const string &slayer, const string &dead, uint32_t kill
 		playSingleKillSound(dead);
 		if (banner)
 		{
+			attachBountyLabel(banner, bounty);
 			addChild(banner, 500);
 			banner->playNotification(std::bind(&HudLayer::setReportCache, this));
 		}
@@ -1223,6 +1240,7 @@ void HudLayer::setReportCache()
 		reportSprite = banner;
 		if (banner)
 		{
+			attachBountyLabel(banner, data.bounty);
 			addChild(banner, 500);
 			banner->playNotification(std::bind(&HudLayer::setReportCache, this));
 		}

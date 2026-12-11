@@ -37,11 +37,34 @@ class BountyTest(unittest.TestCase):
         window = src[branch:call]
         self.assertIn("!_delegate->isGuardian()", window)
         self.assertIn("isNotGuardian()", window)
-        self.assertIn("setStreak(0)", src[call:call + 2500])
+        self.assertIn("setStreak(0)", src[call:call + 6000])
 
     def test_streak_copied_on_deathmatch_swap(self):
         rd = (PROJECT / "Classes" / "GameMode" / "Impl" / "RandomDeathmatch.hpp").read_text()
         self.assertIn("newChar->setStreak(c->getStreak());", rd)
+
+    def test_hpbar_ally_loop_skips_guardians_and_report_carries_bounty(self):
+        src = HPBAR.read_text()
+        self.assertIn("!ally->isPlayerOrCom() || !ally->isNotGuardian()", src)
+        self.assertRegex(src, r"setReport\(currentSlayer->getName\(\), _delegate->getName\(\),\s*currentSlayer->getKillNum\(\), bounty\)")
+        self.assertIn("notifyOnlineKillReport(currentSlayer, _delegate, bounty)", src)
+
+    def test_hud_shows_bounty_label_and_cache_keeps_it(self):
+        hud = (PROJECT / "Classes" / "HudLayer.cpp").read_text()
+        hdr = (PROJECT / "Classes" / "HudLayer.h").read_text()
+        self.assertIn("uint32_t bounty = 0;", hdr)
+        self.assertIn("uint32_t killNum, uint32_t bounty = 0)", hdr)
+        self.assertIn('"BOUNTY +{}"', hud)
+        self.assertIn("attachBountyLabel(banner, data.bounty)", hud)
+        self.assertIn("playSingleKillSound(dead)", hud)
+
+    def test_client_never_pays_bounty(self):
+        gl = (PROJECT / "Classes" / "GameLayer.cpp").read_text()
+        self.assertIn("ev.bounty = bounty;", gl)
+        i = gl.index("kind == online::BattleEventKind::KillReport")
+        block = gl[i:i + 600]
+        self.assertIn("ev.bounty", block)
+        self.assertNotIn("addCoin", block)  # coin arrives via UnitSnap (hs.coin)
 
 
 if __name__ == "__main__":

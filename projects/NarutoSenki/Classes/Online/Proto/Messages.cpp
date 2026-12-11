@@ -568,6 +568,7 @@ bool encode(const BattleEvent &m, ByteWriter &w)
 	w.u8(m.slotIndex);
 	w.u16(m.arg1);
 	w.u16(m.arg2);
+	w.varint(m.bounty);
 	w.f32q(m.x, 1.0f);
 	w.f32q(m.y, 1.0f);
 	w.u8(m.flags);
@@ -578,7 +579,7 @@ bool encode(const BattleEvent &m, ByteWriter &w)
 
 bool decode(ByteReader &r, BattleEvent &m)
 {
-	return r.varint(m.tick) && r.u8(m.kind) && r.u8(m.slotIndex) && r.u16(m.arg1) && r.u16(m.arg2) &&
+	return r.varint(m.tick) && r.u8(m.kind) && r.u8(m.slotIndex) && r.u16(m.arg1) && r.u16(m.arg2) && r.varint(m.bounty) &&
 		   r.f32q(m.x, 1.0f) && r.f32q(m.y, 1.0f) && r.u8(m.flags) && r.str(m.name) && r.str(m.extra);
 }
 

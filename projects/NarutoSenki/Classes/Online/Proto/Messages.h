@@ -9,11 +9,12 @@
 namespace online
 {
 constexpr uint32_t kMagic = 0x424F534E; // "NSOB" little-endian
-constexpr uint8_t kProtocolVersion = 7; // 3: split snapshots, unit snaps, nAttackSeq, Kicked, Surrender
+constexpr uint8_t kProtocolVersion = 8; // 3: split snapshots, unit snaps, nAttackSeq, Kicked, Surrender
 										// 4: UnitSnap carries the unit name and its current action + replay counter
 										// 5: DamageBatch synced damage popups
 										// 6: max 8 players / 4 VS 4 (5 VS 5 removed)
 									// 7: Ping/Pong net stats + world tick flag (minions/units at 10 Hz)
+										// 8: BattleEvent carries the kill bounty
 constexpr uint16_t kDiscoveryPort = 47800;
 constexpr uint16_t kGamePort = 47801;
 constexpr uint8_t kMaxPlayers = 8;  // largest mode is 4 VS 4
@@ -389,6 +390,7 @@ struct BattleEvent
 	uint8_t slotIndex = 0;
 	uint16_t arg1 = 0;
 	uint16_t arg2 = 0;
+	uint32_t bounty = 0; // KillReport: coin paid to each hero of the killer team
 	float x = 0;
 	float y = 0;
 	uint8_t flags = 0;

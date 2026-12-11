@@ -146,7 +146,7 @@ public:
 	void setHPLose(float percent);
 	void setCKRLose(bool isCRK2);
 
-	void setReport(const string &slayer, const string &dead, uint32_t killNum);
+	void setReport(const string &slayer, const string &dead, uint32_t killNum, uint32_t bounty = 0);
 	void clearDoubleClick();
 	void resetStatusBar();
 	void setCoin(const char *value);
@@ -173,7 +173,7 @@ public:
 	bool isOnlineGuardianEnabled(Group guardianGroup) const;
 	void notifyOnlineActionCast(CharacterBase *unit, ABType type);
 	void notifyOnlineTransform(CharacterBase *unit, const string &targetHero);
-	void notifyOnlineKillReport(CharacterBase *slayer, CharacterBase *victim);
+	void notifyOnlineKillReport(CharacterBase *slayer, CharacterBase *victim, uint32_t bounty = 0);
 	void notifyOnlineTowerDestroyed(int towerCharId, const string &slayerName);
 	void onUnitDamaged(CharacterBase *victim, CharacterBase *attacker, int realValue, int criticalValue);
 	bool tryOnlineGearBuy(GearType type);

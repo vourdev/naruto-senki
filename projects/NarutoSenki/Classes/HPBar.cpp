@@ -343,10 +343,17 @@ void HPBar::loseHP(float percent)
 				uint32_t realKillNum = currentSlayer->getKillNum() + 1;
 				currentSlayer->setKillNum(realKillNum);
 
+				// Bounty: a rich enemy hero (streak or purse) pays every hero of the killer's team.
+				const bool bountyKill = !_delegate->isGuardian() && currentSlayer->isPlayerOrCom() &&
+										currentSlayer->isNotGuardian() &&
+										currentSlayer->getGroup() != _delegate->getGroup();
+				const uint32_t bounty =
+					bountyKill ? computeBounty(_delegate->getStreak(), _delegate->getCoin()) : 0;
+
 				getGameLayer()->setReport(currentSlayer->getName(), _delegate->getName(),
-										  currentSlayer->getKillNum());
+										  currentSlayer->getKillNum(), bounty);
 				if (isOnlineHost)
-					getGameLayer()->notifyOnlineKillReport(currentSlayer, _delegate);
+					getGameLayer()->notifyOnlineKillReport(currentSlayer, _delegate, bounty);
 
 				auto currentTeam = getGameLayer()->playerGroup;
 				if (currentTeam == currentSlayer->getGroup())
@@ -424,17 +431,14 @@ void HPBar::loseHP(float percent)
 						currentSlayer->addCoin(50);
 				}
 
-				// Bounty: a rich enemy hero (streak or purse) pays every hero of the killer's team.
-				if (!_delegate->isGuardian() && currentSlayer->isPlayerOrCom() && currentSlayer->isNotGuardian() &&
-					currentSlayer->getGroup() != _delegate->getGroup())
+				if (bountyKill)
 				{
 					currentSlayer->setStreak(currentSlayer->getStreak() + 1);
-					const uint32_t bounty = computeBounty(_delegate->getStreak(), _delegate->getCoin());
 					if (bounty > 0)
 					{
 						for (auto ally : getGameLayer()->_CharacterArray)
 						{
-							if (!ally->isPlayerOrCom() || ally->getGroup() != currentSlayer->getGroup())
+							if (!ally->isPlayerOrCom() || !ally->isNotGuardian() || ally->getGroup() != currentSlayer->getGroup())
 								continue;
 							ally->addCoin(bounty);
 							if (ally->isPlayer())

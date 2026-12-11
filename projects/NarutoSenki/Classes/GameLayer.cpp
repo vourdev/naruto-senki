@@ -1100,10 +1100,10 @@ void GameLayer::setCKRLose(bool isCRK2)
 		_hudLayer->setCKRLose(isCRK2);
 }
 
-void GameLayer::setReport(const string &slayer, const string &dead, uint32_t killNum)
+void GameLayer::setReport(const string &slayer, const string &dead, uint32_t killNum, uint32_t bounty)
 {
 	if (_hudLayer)
-		_hudLayer->setReport(slayer, dead, killNum);
+		_hudLayer->setReport(slayer, dead, killNum, bounty);
 }
 
 void GameLayer::resetStatusBar()
@@ -3018,7 +3018,7 @@ void GameLayer::notifyOnlineTransform(CharacterBase *unit, const string &targetH
 	online::OnlineService::get()->broadcastBattleEvent(ev);
 }
 
-void GameLayer::notifyOnlineKillReport(CharacterBase *slayer, CharacterBase *victim)
+void GameLayer::notifyOnlineKillReport(CharacterBase *slayer, CharacterBase *victim, uint32_t bounty)
 {
 	if (!slayer || !victim || !isOnlineHost())
 		return;
@@ -3027,6 +3027,7 @@ void GameLayer::notifyOnlineKillReport(CharacterBase *slayer, CharacterBase *vic
 	ev.slotIndex = slayer->_onlineSlot;
 	ev.arg1 = victim->_onlineSlot;
 	ev.arg2 = static_cast<uint16_t>(slayer->getKillNum());
+	ev.bounty = bounty;
 	ev.flags = victim->isGuardian() ? 1 : 0;
 	ev.name = slayer->getName();
 	ev.extra = victim->getName();
@@ -3984,7 +3985,8 @@ bool GameLayer::processOnlineBattleEvents()
 		{
 			if (_hudLayer && !ev.name.empty() && !ev.extra.empty())
 			{
-				_hudLayer->setReport(ev.name, ev.extra, ev.arg2);
+				// Label only: the host already paid the bounty and coins reach clients via UnitSnap (hs.coin).
+				_hudLayer->setReport(ev.name, ev.extra, ev.arg2, ev.bounty);
 			}
 		}
 		else if (kind == online::BattleEventKind::TowerDestroyed)

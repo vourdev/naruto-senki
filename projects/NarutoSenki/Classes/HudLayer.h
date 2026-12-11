@@ -39,6 +39,7 @@ struct ReportData
 	int char1Id = 0;
 	uint32_t num = 0;
 	uint32_t kills = 0;
+	uint32_t bounty = 0;
 
 	bool isDisplay = false;
 };
@@ -121,7 +122,8 @@ public:
 	void attackButtonRelease();
 	void pauseButtonClick(Ref *sender);
 	void gearButtonClick(Ref *sender);
-	void setReport(const string &slayer, const string &dead, uint32_t killNum);
+	void setReport(const string &slayer, const string &dead, uint32_t killNum, uint32_t bounty = 0);
+	void attachBountyLabel(Node *banner, uint32_t bounty);
 	void setReportCache();
 	void setBuffDisplay(const char *buffName, float buffStayTime);
 	void clearSPCReport();
