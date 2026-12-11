@@ -2177,6 +2177,7 @@ bool GameLayer::switchTrainingComHero(const string &newHeroName)
 	oldCom->removeFromParentAndCleanup(true);
 
 	LoadLayer::perloadCharIMG(newHeroName);
+	LoadLayer::preloadMatchAudio({newHeroName});
 	const Vec2 spawnPt(kTrainingArenaCenterX + 74.0f, 80.0f);
 	Hero *newCom = addHero(newHeroName, Role::Com, Group::Akatsuki, spawnPt, charId);
 	if (!newCom)

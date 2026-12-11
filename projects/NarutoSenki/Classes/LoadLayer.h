@@ -29,7 +29,9 @@ public:
 	// Budget split evenly between heroes; mirrors compress_hero_audio.MATCH_AUDIO_BUDGET and stays
 	// below Cocos2dxSound.MAX_LOADED_SOUNDS (256) so lazily loaded hits do not evict them.
 	static constexpr int kMatchAudioBudget = 192;
+	// Also called on a mid-match hero swap ({newName}): only the cache room left is used.
 	static void preloadMatchAudio(const std::vector<std::string> &heroes);
+	static void unloadMatchAudio();
 	// start_music.ogg is 4.6 s: the battle (and its "Battle Start" voice) begins after it
 	static constexpr float kStartJingleDelay = 0.3f;
 	static constexpr float kLoadingSeconds = 5.2f;

@@ -152,19 +152,23 @@ void LoadLayer::preloadIMG()
 	scheduleOnce(schedule_selector(LoadLayer::onLoadFinish), kLoadingSeconds);
 }
 
+// Manifest clips preloaded for the current match; released by unloadMatchAudio at match end.
+static std::set<std::string> s_matchClips;
+
 void LoadLayer::preloadMatchAudio(const std::vector<std::string> &heroes)
 {
 	auto *audio = SimpleAudioEngine::sharedEngine();
 	for (const char *kill : {"kill2_1", "kill2_2", "kill2_3", "kill2_4", "kill3_1", "kill3_2", "kill3_3", "kill3_4", "kill4"})
 		audio->preloadEffect(format("Audio/Menu/{}.ogg", kill).c_str());
-	if (heroes.empty())
-		return;
 
 	auto *fu = FileUtils::sharedFileUtils();
-	const size_t perHero = std::max<size_t>(1, kMatchAudioBudget / heroes.size());
-	std::set<std::string> done;
-	for (const auto &hero : heroes)
+	for (size_t i = 0; i < heroes.size(); ++i)
 	{
+		const auto &hero = heroes[i];
+		const size_t used = s_matchClips.size();
+		const size_t room = used < size_t(kMatchAudioBudget) ? size_t(kMatchAudioBudget) - used : 0;
+		// remaining room split between the heroes still to load: a short manifest leaves its share to the next
+		const size_t share = room / (heroes.size() - i);
 		const auto path = format("Audio/preload/{}.txt", hero);
 		unsigned long size = 0;
 		unsigned char *data = fu->isFileExist(path) ? fu->getFileData(path.c_str(), "r", &size) : nullptr;
@@ -175,8 +179,8 @@ void LoadLayer::preloadMatchAudio(const std::vector<std::string> &heroes)
 		}
 		const std::string text(reinterpret_cast<const char *>(data), size);
 		delete[] data;
-		size_t taken = 0, pos = 0;
-		while (pos < text.size() && taken < perHero)
+		size_t added = 0, pos = 0;
+		while (pos < text.size() && added < share)
 		{
 			size_t end = text.find('\n', pos);
 			if (end == std::string::npos)
@@ -187,11 +191,22 @@ void LoadLayer::preloadMatchAudio(const std::vector<std::string> &heroes)
 				clip.pop_back();
 			if (clip.empty())
 				continue;
-			++taken;
-			if (done.insert(clip).second)
+			if (s_matchClips.insert(clip).second)
+			{
 				audio->preloadEffect(clip.c_str());
+				++added;
+			}
 		}
 	}
+}
+
+void LoadLayer::unloadMatchAudio()
+{
+	// Menu kill/battle cues stay loaded: they are never in a manifest.
+	auto *audio = SimpleAudioEngine::sharedEngine();
+	for (const auto &clip : s_matchClips)
+		audio->unloadEffect(clip.c_str());
+	s_matchClips.clear();
 }
 
 static void toggleAtlasShards(const string &heroName, const string &suffix, bool unload, const string &subFolder = "")
@@ -709,6 +724,7 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 
 void LoadLayer::unloadAllCharsIMG(const vector<Hero *> &players)
 {
+	unloadMatchAudio();
 	vector<string> unloadVector(players.size());
 	for (auto player : players)
 	{

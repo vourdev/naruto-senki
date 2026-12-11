@@ -150,6 +150,23 @@ class MatchAudioPreloadTest(unittest.TestCase):
         cap = int(re.search(r"MAX_LOADED_SOUNDS\s*=\s*(\d+)", SOUND_JAVA.read_text()).group(1))
         self.assertLessEqual(len(union) + len(menu), cap - 32, "leave room for lazily loaded hits")
 
+    def test_budget_constant_matches_generator(self):
+        header = (PROJECT / "Classes" / "LoadLayer.h").read_text()
+        self.assertEqual(int(re.search(r"kMatchAudioBudget = (\d+)", header).group(1)), cha.MATCH_AUDIO_BUDGET)
+
+    def test_swaps_preload_and_match_end_unloads(self):
+        src = LOAD_LAYER.read_text()
+        body = src[src.index("void LoadLayer::preloadMatchAudio("):src.index("void LoadLayer::unloadMatchAudio()")]
+        self.assertIn("s_matchClips.insert(clip).second", body)
+        self.assertIn("room / (heroes.size() - i)", body)
+        unload = src[src.index("void LoadLayer::unloadMatchAudio()"):]
+        self.assertIn("unloadEffect(", unload[: unload.index("\n}\n")])
+        all_chars = src[src.index("void LoadLayer::unloadAllCharsIMG"):]
+        self.assertIn("unloadMatchAudio();", all_chars[: all_chars.index("\n}\n")])
+        self.assertIn("LoadLayer::preloadMatchAudio({newHeroName})", (PROJECT / "Classes" / "GameLayer.cpp").read_text())
+        self.assertIn("LoadLayer::preloadMatchAudio({newCharName})",
+                      (PROJECT / "Classes" / "GameMode" / "Impl" / "RandomDeathmatch.hpp").read_text())
+
     def test_manifest_lists_ougi_cues_first(self):
         for name, text in self.manifests.items():
             tiers = [cha._tier(r) for r in text.splitlines()]
