@@ -176,6 +176,23 @@ BUFF_TRANSFORM_ATTACK = {"Hamura": "skill12",
                          "NarutoKuramaLink": "skill12", "Deepa": "skill12",
                          "Shisui": "skill12", "MitsukiTBV": "skill12"}
 SWING_INTERVAL = 1.5
+# Stance skills (cBuff 17/18) whose class changeAction() swaps nAttack for skillSPC3Array (skill12,
+# SPC2 = skill11) and sets a new nAttack value for attackRangeY s. value_from: "xml" = the swing
+# action's attackValue (getSpcAttackValueN), "cpp" = `value` hardcoded in Classes/Core/Shinobi,
+# "add" = nAttack attackValue + `value`. Hardcoded values move to XML in Task 2.
+STANCE_NATTACK = {
+    "ImmortalSasuke": {"skill": "skill03", "swing_action": "skill12", "value_from": "cpp", "value": 1160},  # Sasuke.hpp
+    "Suigetsu": {"skill": "skill03", "swing_action": "skill12", "value_from": "xml"},     # Suigetsu.hpp _waterAttack
+    "Zetsu": {"skill": "skill03", "swing_action": "skill12", "value_from": "xml"},        # Zetsu.hpp (fallback 1960)
+    "Jugo": {"skill": "skill03", "swing_action": "skill12", "value_from": "cpp", "value": 980},   # Jugo.hpp
+    "Juzo": {"skill": "skill05", "swing_action": "skill12", "value_from": "cpp", "value": 550},   # Juzo.hpp
+    "Naruto": {"skill": "skill05", "swing_action": "skill12", "value_from": "cpp", "value": 960},  # changeAction_Naruto
+    "RikudoNaruto": {"skill": "skill05", "swing_action": "skill12", "value_from": "cpp", "value": 560},
+    "Choji": {"skill": "skill05", "swing_action": "skill12", "value_from": "add", "value": 460},   # Choji.hpp
+    "Tsunade": {"skill": "skill05", "swing_action": "skill12", "value_from": "add", "value": 250},  # Tsunade.hpp
+}
+STANCE_HIT_CAP = 2        # one target meets at most 2 overlapping boxes of a swing
+STANCE_SWING_CAP = 975    # 15% of SELECTABLE_MAX_HP per stance swing
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
 TOLERANCE = 0.25          # within +-25% of the curve target
 UTILITY_FRAC = 0.35       # a skill dealing less than this share of its target is a buff/control skill
@@ -323,6 +340,44 @@ def extra_damage(hero, acts, skill):
     return dmg + beast_mode_damage(hero, acts, skill, nattack_value) + skill_up_damage(acts, skill)
 
 
+def _hero_root(hero):
+    return _load(os.path.join(ROOT, "Ninja", hero, hero + ".xml"))
+
+
+def stance_swing(hero, form_root=None):
+    """(nAttack value during the stance, attack boxes of one swing) for a STANCE_NATTACK or
+    BUFF_TRANSFORM_ATTACK hero."""
+    root = form_root if form_root is not None else _hero_root(hero)
+    acts = _actions(root) if root is not None else {}
+    cfg = STANCE_NATTACK.get(hero)
+    if cfg is None:
+        if hero not in BUFF_TRANSFORM_ATTACK:
+            return 0.0, 0
+        cfg = {"swing_action": BUFF_TRANSFORM_ATTACK[hero], "value_from": "xml"}
+    sp, sev = acts.get(cfg["swing_action"], ({}, []))
+    src = cfg["value_from"]
+    if src == "cpp":
+        value = float(cfg["value"])
+    elif src == "add":
+        value = _num(acts.get("nAttack", ({}, []))[0].get("attackValue")) + cfg["value"]
+    else:
+        value = _num(sp.get("attackValue"))
+    return value, _hits(sev)
+
+
+def stance_damage(hero, form_root=None):
+    """Damage of a STANCE_NATTACK stance skill: swings during attackRangeY s (one per SWING_INTERVAL)
+    x stance value x min(boxes, STANCE_HIT_CAP)."""
+    cfg = STANCE_NATTACK.get(hero)
+    root = form_root if form_root is not None else _hero_root(hero)
+    if cfg is None or root is None:
+        return 0
+    p, _ = _actions(root).get(cfg["skill"], ({}, []))
+    swings = int(_num(p.get("attackRangeY")) / SWING_INTERVAL)
+    value, boxes = stance_swing(hero, root)
+    return int(value * min(boxes, STANCE_HIT_CAP) * swings)
+
+
 def hero_stats(hero):
     root = _load(os.path.join(ROOT, "Ninja", hero, hero + ".xml"))
     if root is None:
@@ -342,6 +397,8 @@ def hero_stats(hero):
                 tp, tev = tr_act
                 per_swing = _num(tp.get("attackValue")) * sum(1 for t, _ in tev if t == "setAttackBox")
                 dmg += per_swing * max(1, int(stay_s / SWING_INTERVAL))
+        if STANCE_NATTACK.get(hero, {}).get("skill") == k:
+            dmg = max(dmg, stance_damage(hero, root))
         # The engine reads cd with uintValue() (CharacterBase::readData), so "14.5" plays as 14 s.
         stats[k] = {"dmg": dmg, "cd": float(int(_num(p.get("cd"))))}
     return stats
