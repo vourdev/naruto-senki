@@ -6,7 +6,8 @@ ns.StartMenu = StartMenu
 function StartMenu:init()
     log('Initial StartMenu...')
 
-    audio.setSoundsVolume(0.5)
+    -- effects volume stays at the engine default (Cocos2dxSound.DEFAULT_EFFECTS_VOLUME): halving
+    -- it here after every match made voices and ougi clips too quiet under the battle music
 
     tools.addSprites('Menu.plist')
 

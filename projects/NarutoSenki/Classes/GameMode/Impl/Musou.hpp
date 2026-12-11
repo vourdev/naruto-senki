@@ -14,11 +14,18 @@ private:
 	static constexpr int kMaxActiveFlogs = 12;
 	static constexpr int kFlogsPerSide = 5;
 	static constexpr float kWaveInterval = 8.0f;
+	// Musou frogs are a little tougher than lane frogs (3000 HP / 20 damage in Unit/Flog/*.xml)
+	static constexpr float kFlogHpScale = 1.5f;
+	static constexpr float kFlogDamageScale = 1.5f;
 
 	void spawnFlog(GameLayer *layer, const char *name, float x, int lane, int lanes, bool flip)
 	{
 		auto *flog = Flog::create();
 		flog->setID(name, Role::Flog, Group::Akatsuki);
+		const uint32_t hp = static_cast<uint32_t>(flog->getMaxHP() * kFlogHpScale);
+		flog->setMaxHPValue(hp, false);
+		flog->setHPValue(hp, false);
+		flog->setNAttackValue(static_cast<uint32_t>(flog->getNAttackValue() * kFlogDamageScale));
 		const float y = lanes > 1 ? 48.0f + (144.0f - 48.0f) * lane / (lanes - 1) : 96.0f;
 		flog->_mainPosY = y;
 		flog->setPosition(Vec2(x, y));

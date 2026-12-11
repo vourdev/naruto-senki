@@ -24,13 +24,28 @@ class AudioFixesTest(unittest.TestCase):
         loop = loop[: loop.index("soundID = this.createSoundIDFromAsset")]
         self.assertIn("pickEvictionCandidate()", loop)
 
-    def test_loading_screen_plays_loading_music(self):
+    def test_loading_screen_follows_nswos(self):
+        # NSWOS: confirm.ogg on START, start_music.ogg when the loading art appears, no loading
+        # music, and the battle begins only after the 4.6 s jingle
         src = LOAD_LAYER.read_text()
-        body = src[src.index("void LoadLayer::playBGM(float dt)"):]
+        body = src[src.index("void LoadLayer::playStartJingle(float dt)"):]
         body = body[: body.index("void LoadLayer::preloadAudio()")]
-        self.assertIn("LOADING_MUSIC", body)
-        self.assertIn("playBackgroundMusic", body)
-        self.assertIn("isBgmEnabled()", body)
+        self.assertIn("playEffect(START_MUSIC)", body)
+        self.assertNotIn("LOADING_MUSIC", src)
+        header = (PROJECT / "Classes" / "LoadLayer.h").read_text()
+        delay = float(re.search(r"kStartJingleDelay = ([\d.]+)f", header).group(1))
+        total = float(re.search(r"kLoadingSeconds = ([\d.]+)f", header).group(1))
+        self.assertGreaterEqual(total - delay, 4.6)
+        stage = STAGE_SELECT.read_text()
+        confirm = stage[stage.index("local function confirmMap"):stage.index("local initialCell")]
+        self.assertNotIn("START_MUSIC", confirm)
+        self.assertIn("nswos.playUiSfx('confirm')", confirm)
+
+    def test_arrows_play_select_like_nswos(self):
+        theme = (PROJECT / "Classes" / "UI" / "NswosTheme.hpp").read_text()
+        self.assertNotIn("Audio/Menu/page_music.ogg", theme)
+        lua = (PROJECT / "lua" / "ui" / "nswos.lua").read_text()
+        self.assertNotIn("Audio/Menu/page_music.ogg", lua)
 
     def test_stage_select_preloads_start_music(self):
         src = STAGE_SELECT.read_text()

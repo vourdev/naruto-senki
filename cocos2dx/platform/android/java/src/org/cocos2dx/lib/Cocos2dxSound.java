@@ -40,13 +40,26 @@ public class Cocos2dxSound {
 	// ===========================================================
 	// Constants
 	// ===========================================================
-	public static final int MAX_SIMULTANEOUS_STREAMS_DEFAULT = 24;
+	// Team fights start many short hit sounds at once; with 24 streams SoundPool stole the
+	// streams of hero voices and ougi clips, so they were cut off or never heard.
+	public static final int MAX_SIMULTANEOUS_STREAMS_DEFAULT = 32;
 	public static final int MAX_SIMULTANEOUS_STREAMS_I9100 = 16;
 	// A full 8-hero match preloads hero voices + Effect + Ougis + Menu, so the old cap of 48
 	// evicted hero skill voices before the battle even started.
 	public static final int MAX_LOADED_SOUNDS = 256;
 	// Intro voices are one-shot menu clips; they are the first to go when the cache is full.
 	private static final String INTRO_PATH_MARKER = "Audio/Intro/";
+	// SoundPool steals the lowest-priority stream when every stream is busy, so the shared hit
+	// sounds (Audio/Effect) rank below hero voices, and ougi/menu clips rank highest.
+	private static final String EFFECT_PATH_MARKER = "Audio/Effect/";
+	private static final String OUGIS_PATH_MARKER = "Audio/Ougis/";
+	private static final String MENU_PATH_MARKER = "Audio/Menu/";
+	private static final int PRIORITY_HIT = 1;
+	private static final int PRIORITY_VOICE = 2;
+	private static final int PRIORITY_CUE = 3;
+	// Effects play at full volume over the 0.5 background music; at 0.5 the voices and ougi
+	// clips were drowned by the battle BGM.
+	public static final float DEFAULT_EFFECTS_VOLUME = 1.0f;
 
 	private static final String TAG = "Cocos2dxSound";
 
@@ -75,7 +88,6 @@ public class Cocos2dxSound {
 	private int simultaneousStreams;
 
 	private static final float SOUND_RATE = 1.0f;
-	private static final int SOUND_PRIORITY = 1;
 	private static final int SOUND_QUALITY = 0;
 
 	private final static int INVALID_SOUND_ID = -1;
@@ -94,9 +106,9 @@ public class Cocos2dxSound {
 		this.mSoundPool = new SoundPool(simultaneousStreams, AudioManager.STREAM_MUSIC, Cocos2dxSound.SOUND_QUALITY);
         this.mSoundPool.setOnLoadCompleteListener(new OnLoadCompletedListener());
 		
-		this.mLeftVolume = 0.5f;
+		this.mLeftVolume = Cocos2dxSound.DEFAULT_EFFECTS_VOLUME;
 		this.simultaneousStreams = simultaneousStreams;
-		this.mRightVolume = 0.5f;
+		this.mRightVolume = Cocos2dxSound.DEFAULT_EFFECTS_VOLUME;
 		
 		this.mSemaphore = new Semaphore(0, true);
 	}
@@ -301,9 +313,6 @@ public class Cocos2dxSound {
 			this.mLoadedSoundIDs.clear();
 			this.mEffecToPlayWhenLoadedArray.clear();
 
-			this.mLeftVolume = 0.5f;
-			this.mRightVolume = 0.5f;
-
 			this.initData(this.simultaneousStreams);
 		}
 	}
@@ -330,10 +339,21 @@ public class Cocos2dxSound {
 		return soundID;
 	}
 	
+	static int priorityFor(final String pPath) {
+		if (pPath.contains(Cocos2dxSound.OUGIS_PATH_MARKER) || pPath.contains(Cocos2dxSound.MENU_PATH_MARKER)) {
+			return Cocos2dxSound.PRIORITY_CUE;
+		}
+		if (pPath.contains(Cocos2dxSound.EFFECT_PATH_MARKER)) {
+			return Cocos2dxSound.PRIORITY_HIT;
+		}
+		return Cocos2dxSound.PRIORITY_VOICE;
+	}
+
 	private int doPlayEffect(final String pPath, final int soundId, final boolean pLoop) {
 		// play sound
-		int streamID = this.mSoundPool.play(soundId, this.mLeftVolume, this.mRightVolume, Cocos2dxSound.SOUND_PRIORITY, pLoop ? -1 : 0, Cocos2dxSound.SOUND_RATE);
+		int streamID = this.mSoundPool.play(soundId, this.mLeftVolume, this.mRightVolume, Cocos2dxSound.priorityFor(pPath), pLoop ? -1 : 0, Cocos2dxSound.SOUND_RATE);
 		if (streamID == 0) {
+			Log.w(Cocos2dxSound.TAG, "NARSEN_WARN sound play failed: " + pPath);
 			return Cocos2dxSound.INVALID_STREAM_ID;
 		}
 
@@ -388,6 +408,14 @@ public class Cocos2dxSound {
 						}
 					}
 				} else {
+					String failedPath = "?";
+					for (final Map.Entry<String, Integer> entry : mPathSoundIDMap.entrySet()) {
+						if (entry.getValue() == sampleId) {
+							failedPath = entry.getKey();
+							break;
+						}
+					}
+					Log.w(Cocos2dxSound.TAG, "NARSEN_WARN sound load failed: " + failedPath + " (sample " + sampleId + ", status " + status + ")");
 					final Iterator<SoundInfoForLoadedCompleted> iter = mEffecToPlayWhenLoadedArray.iterator();
 					while (iter.hasNext()) {
 						final SoundInfoForLoadedCompleted info = iter.next();

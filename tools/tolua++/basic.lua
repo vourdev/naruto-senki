@@ -204,6 +204,19 @@ local CCObjectTypes = {
     "CCTableViewCell",
     "CCTableView",
     "CCComponent",
+    "CCClippingNode",
+    -- game classes (tools/tolua++/game/*.pkg): without the refid, a Lua userdata outlives its
+    -- C++ object and is handed back, with its old Lua fields, to the next object allocated at
+    -- the same address (stale SelectLayer: duplicated grid, dead Back button)
+    "GameScene",
+    "StartMenu",
+    "LoadLayer",
+    "SelectLayer",
+    "GameModeLayer",
+    "GameLayer",
+    "HudLayer",
+    "BGLayer",
+    "CCTips",
 }
 
 -- register CCObject types

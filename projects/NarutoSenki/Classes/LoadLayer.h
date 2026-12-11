@@ -24,7 +24,10 @@ public:
 
 	void preloadAudio();
 	void preloadIMG();
-	void playBGM(float dt);
+	// start_music.ogg is 4.6 s: the battle (and its "Battle Start" voice) begins after it
+	static constexpr float kStartJingleDelay = 0.3f;
+	static constexpr float kLoadingSeconds = 5.2f;
+	void playStartJingle(float dt);
 	void onLoadFinish(float dt);
 
 	CREATE_FUNC(LoadLayer);

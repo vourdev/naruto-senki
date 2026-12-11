@@ -66905,7 +66905,9 @@ static int tolua_Cocos2d_GameScene_create00(lua_State* tolua_S)
  {
   {
    GameScene* tolua_ret = (GameScene*)  GameScene::create();
-    tolua_pushusertype(tolua_S,(void*)tolua_ret,"GameScene");
+    int nID = (tolua_ret) ? (int)tolua_ret->m_uID : -1;
+    int* pLuaID = (tolua_ret) ? &tolua_ret->m_nLuaID : NULL;
+    toluafix_pushusertype_ccobject(tolua_S, nID, pLuaID, (void*)tolua_ret,"GameScene");
   }
  }
  return 1;
@@ -66961,7 +66963,9 @@ static int tolua_Cocos2d_StartMenu_create00(lua_State* tolua_S)
  {
   {
    StartMenu* tolua_ret = (StartMenu*)  StartMenu::create();
-    tolua_pushusertype(tolua_S,(void*)tolua_ret,"StartMenu");
+    int nID = (tolua_ret) ? (int)tolua_ret->m_uID : -1;
+    int* pLuaID = (tolua_ret) ? &tolua_ret->m_nLuaID : NULL;
+    toluafix_pushusertype_ccobject(tolua_S, nID, pLuaID, (void*)tolua_ret,"StartMenu");
   }
  }
  return 1;
@@ -67022,7 +67026,9 @@ static int tolua_Cocos2d_LoadLayer_create00(lua_State* tolua_S)
  {
   {
    LoadLayer* tolua_ret = (LoadLayer*)  LoadLayer::create();
-    tolua_pushusertype(tolua_S,(void*)tolua_ret,"LoadLayer");
+    int nID = (tolua_ret) ? (int)tolua_ret->m_uID : -1;
+    int* pLuaID = (tolua_ret) ? &tolua_ret->m_nLuaID : NULL;
+    toluafix_pushusertype_ccobject(tolua_S, nID, pLuaID, (void*)tolua_ret,"LoadLayer");
   }
  }
  return 1;
@@ -67086,7 +67092,9 @@ static int tolua_Cocos2d_LoadLayer_getGameLayer00(lua_State* tolua_S)
 #endif
   {
    GameLayer* tolua_ret = (GameLayer*)  self->getGameLayer();
-    tolua_pushusertype(tolua_S,(void*)tolua_ret,"GameLayer");
+    int nID = (tolua_ret) ? (int)tolua_ret->m_uID : -1;
+    int* pLuaID = (tolua_ret) ? &tolua_ret->m_nLuaID : NULL;
+    toluafix_pushusertype_ccobject(tolua_S, nID, pLuaID, (void*)tolua_ret,"GameLayer");
   }
  }
  return 1;
@@ -67151,7 +67159,9 @@ static int tolua_Cocos2d_LoadLayer_getBGLayer00(lua_State* tolua_S)
 #endif
   {
    BGLayer* tolua_ret = (BGLayer*)  self->getBGLayer();
-    tolua_pushusertype(tolua_S,(void*)tolua_ret,"BGLayer");
+    int nID = (tolua_ret) ? (int)tolua_ret->m_uID : -1;
+    int* pLuaID = (tolua_ret) ? &tolua_ret->m_nLuaID : NULL;
+    toluafix_pushusertype_ccobject(tolua_S, nID, pLuaID, (void*)tolua_ret,"BGLayer");
   }
  }
  return 1;
@@ -67216,7 +67226,9 @@ static int tolua_Cocos2d_LoadLayer_getHudLayer00(lua_State* tolua_S)
 #endif
   {
    HudLayer* tolua_ret = (HudLayer*)  self->getHudLayer();
-    tolua_pushusertype(tolua_S,(void*)tolua_ret,"HudLayer");
+    int nID = (tolua_ret) ? (int)tolua_ret->m_uID : -1;
+    int* pLuaID = (tolua_ret) ? &tolua_ret->m_nLuaID : NULL;
+    toluafix_pushusertype_ccobject(tolua_S, nID, pLuaID, (void*)tolua_ret,"HudLayer");
   }
  }
  return 1;
@@ -67323,9 +67335,9 @@ static int tolua_Cocos2d_LoadLayer_preloadIMG00(lua_State* tolua_S)
 }
 #endif //#ifndef TOLUA_DISABLE
 
-/* method: playBGM of class  LoadLayer */
-#ifndef TOLUA_DISABLE_tolua_Cocos2d_LoadLayer_playBGM00
-static int tolua_Cocos2d_LoadLayer_playBGM00(lua_State* tolua_S)
+/* method: playStartJingle of class  LoadLayer */
+#ifndef TOLUA_DISABLE_tolua_Cocos2d_LoadLayer_playStartJingle00
+static int tolua_Cocos2d_LoadLayer_playStartJingle00(lua_State* tolua_S)
 {
 #ifndef TOLUA_RELEASE
  tolua_Error tolua_err;
@@ -67341,16 +67353,16 @@ static int tolua_Cocos2d_LoadLayer_playBGM00(lua_State* tolua_S)
   LoadLayer* self = (LoadLayer*)  tolua_tousertype(tolua_S,1,0);
   float dt = ((float)  tolua_tonumber(tolua_S,2,0));
 #ifndef TOLUA_RELEASE
-  if (!self) tolua_error(tolua_S,"invalid 'self' in function 'playBGM'", NULL);
+  if (!self) tolua_error(tolua_S,"invalid 'self' in function 'playStartJingle'", NULL);
 #endif
   {
-   self->playBGM(dt);
+   self->playStartJingle(dt);
   }
  }
  return 0;
 #ifndef TOLUA_RELEASE
  tolua_lerror:
- tolua_error(tolua_S,"#ferror in function 'playBGM'.",&tolua_err);
+ tolua_error(tolua_S,"#ferror in function 'playStartJingle'.",&tolua_err);
  return 0;
 #endif
 }
@@ -67434,7 +67446,9 @@ static int tolua_Cocos2d_SelectLayer_create00(lua_State* tolua_S)
  {
   {
    SelectLayer* tolua_ret = (SelectLayer*)  SelectLayer::create();
-    tolua_pushusertype(tolua_S,(void*)tolua_ret,"SelectLayer");
+    int nID = (tolua_ret) ? (int)tolua_ret->m_uID : -1;
+    int* pLuaID = (tolua_ret) ? &tolua_ret->m_nLuaID : NULL;
+    toluafix_pushusertype_ccobject(tolua_S, nID, pLuaID, (void*)tolua_ret,"SelectLayer");
   }
  }
  return 1;
@@ -67722,7 +67736,9 @@ static int tolua_Cocos2d_GameModeLayer_create00(lua_State* tolua_S)
  {
   {
    GameModeLayer* tolua_ret = (GameModeLayer*)  GameModeLayer::create();
-    tolua_pushusertype(tolua_S,(void*)tolua_ret,"GameModeLayer");
+    int nID = (tolua_ret) ? (int)tolua_ret->m_uID : -1;
+    int* pLuaID = (tolua_ret) ? &tolua_ret->m_nLuaID : NULL;
+    toluafix_pushusertype_ccobject(tolua_S, nID, pLuaID, (void*)tolua_ret,"GameModeLayer");
   }
  }
  return 1;
@@ -68160,7 +68176,9 @@ static int tolua_Cocos2d_CCTips_create00(lua_State* tolua_S)
   const char* tips = ((const char*)  tolua_tostring(tolua_S,2,0));
   {
    CCTips* tolua_ret = (CCTips*)  CCTips::create(tips);
-    tolua_pushusertype(tolua_S,(void*)tolua_ret,"CCTips");
+    int nID = (tolua_ret) ? (int)tolua_ret->m_uID : -1;
+    int* pLuaID = (tolua_ret) ? &tolua_ret->m_nLuaID : NULL;
+    toluafix_pushusertype_ccobject(tolua_S, nID, pLuaID, (void*)tolua_ret,"CCTips");
   }
  }
  return 1;
@@ -68188,7 +68206,9 @@ static int tolua_Cocos2d_CCClippingNode_create00(lua_State* tolua_S)
  {
   {
    CCClippingNode* tolua_ret = (CCClippingNode*)  CCClippingNode::create();
-    tolua_pushusertype(tolua_S,(void*)tolua_ret,"CCClippingNode");
+    int nID = (tolua_ret) ? (int)tolua_ret->m_uID : -1;
+    int* pLuaID = (tolua_ret) ? &tolua_ret->m_nLuaID : NULL;
+    toluafix_pushusertype_ccobject(tolua_S, nID, pLuaID, (void*)tolua_ret,"CCClippingNode");
   }
  }
  return 1;
@@ -68216,7 +68236,9 @@ static int tolua_Cocos2d_CCClippingNode_create01(lua_State* tolua_S)
   CCNode* pStencil = ((CCNode*)  tolua_tousertype(tolua_S,2,0));
   {
    CCClippingNode* tolua_ret = (CCClippingNode*)  CCClippingNode::create(pStencil);
-    tolua_pushusertype(tolua_S,(void*)tolua_ret,"CCClippingNode");
+    int nID = (tolua_ret) ? (int)tolua_ret->m_uID : -1;
+    int* pLuaID = (tolua_ret) ? &tolua_ret->m_nLuaID : NULL;
+    toluafix_pushusertype_ccobject(tolua_S, nID, pLuaID, (void*)tolua_ret,"CCClippingNode");
   }
  }
  return 1;
@@ -72144,7 +72166,7 @@ TOLUA_API int tolua_Cocos2d_open (lua_State* tolua_S)
    tolua_function(tolua_S,"setHudLayer",tolua_Cocos2d_LoadLayer_setHudLayer00);
    tolua_function(tolua_S,"preloadAudio",tolua_Cocos2d_LoadLayer_preloadAudio00);
    tolua_function(tolua_S,"preloadIMG",tolua_Cocos2d_LoadLayer_preloadIMG00);
-   tolua_function(tolua_S,"playBGM",tolua_Cocos2d_LoadLayer_playBGM00);
+   tolua_function(tolua_S,"playStartJingle",tolua_Cocos2d_LoadLayer_playStartJingle00);
    tolua_function(tolua_S,"onLoadFinish",tolua_Cocos2d_LoadLayer_onLoadFinish00);
   tolua_endmodule(tolua_S);
   #ifdef __cplusplus

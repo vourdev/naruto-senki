@@ -90,6 +90,7 @@ void LoadLayer::preloadIMG()
 
 	KTools::prepareFileOGG("Effect");
 	KTools::prepareFileOGG("Ougis");
+	SimpleAudioEngine::sharedEngine()->preloadEffect(START_MUSIC);
 	SimpleAudioEngine::sharedEngine()->preloadEffect(BATTLE_START_SOUND);
 	SimpleAudioEngine::sharedEngine()->preloadEffect(BATTLE_START1_SOUND);
 
@@ -140,8 +141,11 @@ void LoadLayer::preloadIMG()
 	tomoe->runAction(RepeatForever::create(RotateBy::create(2.0f, -196)));
 	addChild(tomoe, 2);
 
-	scheduleOnce(schedule_selector(LoadLayer::playBGM), 1.0f);
-	scheduleOnce(schedule_selector(LoadLayer::onLoadFinish), 3.0f);
+	// NSWOS: the start jingle plays as the loading art appears (the fade reveals it after
+	// ~0.3 s), the loading screen has no music, and the battle starts after the jingle ends so
+	// it never covers the "Battle Start" voice.
+	scheduleOnce(schedule_selector(LoadLayer::playStartJingle), kStartJingleDelay);
+	scheduleOnce(schedule_selector(LoadLayer::onLoadFinish), kLoadingSeconds);
 }
 
 static void toggleAtlasShards(const string &heroName, const string &suffix, bool unload, const string &subFolder = "")
@@ -718,16 +722,11 @@ void LoadLayer::setLoadingAnimation(const char *player, int index)
 	addChild(loadingAvator);
 }
 
-// The start jingle plays when the stage is confirmed; this loop covers the loading screen
-// until GameLayer::checkBackgroundMusic starts the battle BGM.
-void LoadLayer::playBGM(float dt)
+void LoadLayer::playStartJingle(float dt)
 {
-	if (!nswos::options::isBgmEnabled())
-	{
-		SimpleAudioEngine::sharedEngine()->stopBackgroundMusic();
-		return;
-	}
-	SimpleAudioEngine::sharedEngine()->playBackgroundMusic(LOADING_MUSIC, true);
+	SimpleAudioEngine::sharedEngine()->stopBackgroundMusic();
+	if (nswos::options::isVoiceEnabled())
+		SimpleAudioEngine::sharedEngine()->playEffect(START_MUSIC);
 }
 
 void LoadLayer::preloadAudio()

@@ -54,7 +54,7 @@ public:
 
 	void preloadAudio();
 	void preloadIMG();
-	void playBGM(float dt);
+	void playStartJingle(float dt);
 	void onLoadFinish(float dt);
 };
 

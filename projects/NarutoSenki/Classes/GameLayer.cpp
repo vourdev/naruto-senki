@@ -1885,6 +1885,26 @@ string GameLayer::ougiCutInName(CharacterBase *sender) const
 	return ougisName;
 }
 
+// The CutIn clip of `ougisName`. 37 units shipped without Audio/Ougis/<Hero>_ougis.ogg, so their
+// CutIn (which pauses the battle) was silent: fall back to the base form's clip, the unit's own
+// ougi clip, then the shared ougi stinger. Every CutIn makes a sound.
+string GameLayer::ougiCutInSound(const string &ougisName)
+{
+	const string base = CharacterRegistry::getBaseCharacter(ougisName);
+	const string candidates[] = {
+		format("Audio/Ougis/{}_ougis.ogg", ougisName),
+		format("Audio/Ougis/{}_ougis.ogg", base),
+		format("Audio/{}/ougis.ogg", ougisName),
+		kOugiCutInFallbackSound,
+	};
+	for (const auto &path : candidates)
+	{
+		if (FileUtils::sharedFileUtils()->isFileExist(path.c_str()))
+			return path;
+	}
+	return "";
+}
+
 void GameLayer::setOugis(CharacterBase *sender)
 {
 	if (!sender || !_hudLayer || _hudLayer->ougisLayer)
@@ -1939,11 +1959,9 @@ void GameLayer::playOugiCutIn(CharacterBase *sender, const string &ougisName, Gr
 
 	if (nswos::options::isVoiceEnabled())
 	{
-		string ougisSfx = format("Audio/Ougis/{}_ougis.ogg", ougisName);
-		if (FileUtils::sharedFileUtils()->isFileExist(ougisSfx))
-		{
+		const string ougisSfx = ougiCutInSound(ougisName);
+		if (!ougisSfx.empty())
 			SimpleAudioEngine::sharedEngine()->playEffect(ougisSfx.c_str());
-		}
 	}
 
 	_hudLayer->setOugis(ougisName, group);
