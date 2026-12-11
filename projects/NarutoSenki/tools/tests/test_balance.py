@@ -112,17 +112,48 @@ class PowerCurveTest(unittest.TestCase):
 
     def test_no_hardcoded_stance_nattack(self):
         """Stance nAttack values come from XML (skill12 attackValue), not C++ literals
-        (absolute or additive, e.g. `getNAttackValue() + 460`, 2+ digits)."""
+        (absolute or additive, e.g. `getNAttackValue() + 460`, 2+ digits). Every Shinobi class is
+        scanned: one class can carry several units (Sasuke.hpp = ImmortalSasuke + SasukeRinnegan)."""
         import re
+        allow = {
+            # stock Lee/RockLee gates (frozen NOT_ON_CURVE kit): +30/+60 per gate, removed on resume
+            "Lee.hpp",
+        }
         hits = []
-        stance = set(balance.STANCE_NATTACK) | set(balance.BUFF_TRANSFORM_ATTACK)
         for hpp in sorted((TOOLS.parent / "Classes" / "Core" / "Shinobi").glob("*.hpp")):
-            if hpp.stem not in stance:
+            if hpp.name in allow:
                 continue
             for n, line in enumerate(hpp.read_text(encoding="utf-8").splitlines(), 1):
                 if re.search(r"setNAttackValue\([^;]*?(?<![\w.])\d{2,}", line):
                     hits.append(f"{hpp.name}:{n}")
         self.assertEqual(hits, [])
+
+    def test_stance_swing_beats_normal_attack(self):
+        """A stance swing replaces a normal nAttack swing: it hits at least STANCE_MIN_RATIO x the
+        level-1 nAttack swing (value x boxes) and at most STANCE_SWING_CAP."""
+        for hero in sorted(set(balance.STANCE_NATTACK) | set(balance.BUFF_TRANSFORM_ATTACK)):
+            if not balance._swing_action(hero):
+                continue  # NarutoRikudou: specials only, nAttack is not swapped
+            sw, normal = balance.swing_damage(hero), balance.normal_swing(hero)
+            with self.subTest(hero=hero, swing=sw, normal=normal):
+                self.assertGreaterEqual(sw, normal)
+                self.assertGreaterEqual(sw, balance.STANCE_MIN_RATIO * normal)
+                self.assertLessEqual(sw, balance.STANCE_SWING_CAP)
+
+    def test_stance_counts_surplus_over_normal_swings(self):
+        """Stance value = (stance swing - normal swing) x swings + specials, never the full swing."""
+        h = "ImmortalSasuke"
+        p, _ = balance._actions(balance._hero_root(h))["skill03"]
+        swings = balance.stance_swings(h, balance._num(p.get("attackRangeY")))
+        self.assertGreater(swings, 1)  # Susanoo is a timed stance (skill12 no longer ends it)
+        surplus = balance.swing_damage(h) - balance.normal_swing(h)
+        self.assertEqual(balance.stance_damage(h), int(surplus * swings + balance.stance_specials(h)))
+
+    def test_stance_ending_on_swing_counts_one_swing(self):
+        """A swing action with setActionResume ends the stance on that swing (Suigetsu, Jugo, Zetsu)."""
+        for h in ("Suigetsu", "Jugo", "Zetsu"):
+            with self.subTest(hero=h):
+                self.assertEqual(balance.stance_swings(h, 30), 1)
 
 if __name__ == "__main__":
     unittest.main()

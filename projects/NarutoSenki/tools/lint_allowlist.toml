@@ -48,7 +48,7 @@ reason = "Stock Lee/RockLee stance: CharacterBase::setBuff excludes them from th
 hero = "Suigetsu"
 code = "stance-duration"
 match = "skill03: setBuff 17"
-reason = "Stock water-form stance: CharacterBase::setBuff excludes Suigetsu from auto-resume and skill03 ends it with setActionResume."
+reason = "Stock water-form stance: CharacterBase::setBuff excludes Suigetsu from auto-resume; the water strike (skill12) ends it with setActionResume, so attackRangeY is not a timer."
 
 [[allow]]
 hero = "Sasori"

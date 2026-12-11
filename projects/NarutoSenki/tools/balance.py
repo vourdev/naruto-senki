@@ -169,7 +169,9 @@ SPAWN_FOLDERS = ("Kuchiyose", "Ninja", "Kugutsu", "Guardian")
 # `summon_bonus` action's attackValue). Damage = swings during the stance x both nAttacks.
 BEAST_MODE = {"OugaYatsume": {"skill": "skill03", "nattack": "skill09",
                               "summon_nattack": "skill12", "summon_bonus": "skill02"}}
-# Buff-transform forms (e.g. ShindenSasuke skill05 cBuff 18): damage = skill11 hits x swings during attackRangeY s.
+# Buff-transform ougis (skill05 cBuff, chakra-gated): damage = full skill12 swings during attackRangeY s
+# (not the surplus: an ougi is not a trade against normal attacks). Their swing still obeys
+# STANCE_MIN_RATIO and STANCE_SWING_CAP.
 # Heroes with a 4-button HUD (skill05 unused/hidden; skill03 carries their main special).
 FOUR_SKILL_HEROES = frozenset(["NagatoKid"])
 BUFF_TRANSFORM_ATTACK = {"Hamura": "skill12",
@@ -179,6 +181,9 @@ SWING_INTERVAL = 1.5
 # Stance skills (cBuff 17/18) whose class changeAction() swaps nAttack for skillSPC3Array (skill12,
 # SPC2 = skill11) and sets a new nAttack value for attackRangeY s. value_from: "xml" = the swing
 # action's attackValue (getSpcAttackValue3), "add" = nAttack attackValue + the swing action's attackValue.
+# A stance swing replaces a normal nAttack swing, so the skill is worth only the SURPLUS over the
+# normal swing at level 1: (stance swing - nAttack swing) x swings, plus the special casts. A swing
+# action that fires setActionResume ends the stance on its first swing (one swing, whatever attackRangeY).
 STANCE_NATTACK = {
     "ImmortalSasuke": {"skill": "skill03", "swing_action": "skill12", "value_from": "xml"},  # Sasuke.hpp
     "Suigetsu": {"skill": "skill03", "swing_action": "skill12", "value_from": "xml"},     # Suigetsu.hpp _waterAttack
@@ -197,6 +202,7 @@ STANCE_NATTACK = {
 # counted per cast). Default for every STANCE_NATTACK hero; override with a "specials" key.
 STANCE_SPECIALS = {"skill10": "skill01", "skill11": "skill02"}
 STANCE_SWING_CAP = 975    # 15% of SELECTABLE_MAX_HP per stance swing
+STANCE_MIN_RATIO = 1.2    # a stance swing hits >= 1.2x the level-1 nAttack swing it replaces
 SELECTABLE_MAX_HP = 6500  # stock tops out at 6500 (Naruto); transforms keep the HP of the base form
 TOLERANCE = 0.25          # within +-25% of the curve target
 UTILITY_FRAC = 0.35       # a skill dealing less than this share of its target is a buff/control skill
@@ -369,17 +375,43 @@ def stance_swing(hero, form_root=None):
     return value, _hits(sev)
 
 
-def stance_damage(hero, form_root=None):
-    """Damage of a STANCE_NATTACK stance skill: swings during attackRangeY s (one per SWING_INTERVAL)
-    x stance value x boxes (every setAttackBox of a melee swing is its own hit)."""
+def normal_swing(hero, form_root=None):
+    """One normal nAttack swing at level 1: nAttack attackValue x its attack boxes."""
+    root = form_root if form_root is not None else _hero_root(hero)
+    if root is None:
+        return 0.0
+    p, ev = _actions(root).get("nAttack", ({}, []))
+    return _num(p.get("attackValue")) * _hits(ev)
+
+
+def _swing_action(hero):
+    cfg = STANCE_NATTACK.get(hero)
+    if cfg is not None:
+        return cfg.get("swing_action")
+    return BUFF_TRANSFORM_ATTACK.get(hero)
+
+
+def stance_swings(hero, dur, form_root=None):
+    """Swings a stance lasting `dur` s gets: one per SWING_INTERVAL, or exactly one when the swing
+    action fires setActionResume (the class ends the stance on that swing)."""
+    root = form_root if form_root is not None else _hero_root(hero)
+    action = _swing_action(hero)
+    if root is not None and action:
+        _, ev = _actions(root).get(action, ({}, []))
+        if any(t == "setActionResume" for t, _ in ev):
+            return 1
+    return max(1, int(dur / SWING_INTERVAL))
+
+
+def stance_specials(hero, form_root=None):
+    """Damage of the special casts (STANCE_SPECIALS) during a STANCE_NATTACK stance."""
     cfg = STANCE_NATTACK.get(hero)
     root = form_root if form_root is not None else _hero_root(hero)
     if cfg is None or root is None:
-        return 0
+        return 0.0
     acts = _actions(root)
-    p, _ = acts.get(cfg["skill"], ({}, []))
-    dur = _num(p.get("attackRangeY"))
-    total = swing_damage(hero, root) * max(1, int(dur / SWING_INTERVAL))
+    dur = _num(acts.get(cfg["skill"], ({}, []))[0].get("attackRangeY"))
+    total = 0.0
     for special, replaced in cfg.get("specials", STANCE_SPECIALS).items():
         if special == cfg.get("swing_action") or special not in acts:
             continue
@@ -390,7 +422,29 @@ def stance_damage(hero, form_root=None):
         cd = float(int(_num(acts.get(replaced, ({}, []))[0].get("cd"))))
         casts = max(1, int(dur / cd)) if cd > 0 else 1
         total += _num(sp.get("attackValue")) * hits * casts
+    return total
+
+
+def stance_damage(hero, form_root=None):
+    """Value of a STANCE_NATTACK stance skill: the surplus of every stance swing over the normal
+    nAttack swing it replaces (level 1) x swings during attackRangeY s, plus the special casts."""
+    cfg = STANCE_NATTACK.get(hero)
+    root = form_root if form_root is not None else _hero_root(hero)
+    if cfg is None or root is None:
+        return 0
+    p, _ = _actions(root).get(cfg["skill"], ({}, []))
+    dur = _num(p.get("attackRangeY"))
+    total = stance_specials(hero, root)
+    if cfg.get("swing_action"):
+        surplus = max(0.0, swing_damage(hero, root) - normal_swing(hero, root))
+        total += surplus * stance_swings(hero, dur, root)
     return int(total)
+
+
+def is_stance_skill(hero, skill):
+    """A STANCE_NATTACK skill with a swing action is never a utility skill: its swings replace
+    normal attacks and must pay off on the curve."""
+    return STANCE_NATTACK.get(hero, {}).get("skill") == skill and swing_damage(hero) > 0
 
 
 def swing_damage(hero, form_root=None):
@@ -415,7 +469,7 @@ def hero_stats(hero):
         if k == "skill05" and hero in BUFF_TRANSFORM_ATTACK and p.get("attackType") == "cBuff":
             stay_s = _num(p.get("attackRangeY"))
             if stay_s > 0:
-                dmg += swing_damage(hero, root) * max(1, int(stay_s / SWING_INTERVAL))
+                dmg += swing_damage(hero, root) * stance_swings(hero, stay_s, root)
         if STANCE_NATTACK.get(hero, {}).get("skill") == k:
             dmg = max(dmg, stance_damage(hero, root))
         # The engine reads cd with uintValue() (CharacterBase::readData), so "14.5" plays as 14 s.
@@ -470,25 +524,72 @@ def check(hero):
     for k in (SKILLS[:4] if hero in FOUR_SKILL_HEROES else SKILLS):
         t = target(hero, k)
         e = effective(stats, k)
-        if e < UTILITY_FRAC * t:
+        if e < UTILITY_FRAC * t and not is_stance_skill(hero, k):
             continue  # buff / control / heal skill: its value is not damage
         if abs(e - t) > TOLERANCE * t:
             bad.append((k, round(e), round(t)))
     return bad
 
 
-def _set_attack_value(path, action, value):
+def _set_param(path, action, param, value):
     import re
     text = open(path, encoding="utf-8").read()
     i = text.index(f'name="{action}"')
     j = text.index("</action>", i)
     seg = text[i:j]
-    m = re.search(r'(<p type="attackValue">)\s*[0-9.]+\s*(</p>)', seg)
+    m = re.search(rf'(<p type="{param}">)\s*[0-9.]+\s*(</p>)', seg)
     if not m:
         return False
     seg = seg[:m.start()] + f"{m.group(1)}{int(round(value))}{m.group(2)}" + seg[m.end():]
     open(path, "w", encoding="utf-8").write(text[:i] + seg + text[j:])
     return True
+
+
+def _set_attack_value(path, action, value):
+    return _set_param(path, action, "attackValue", value)
+
+
+def swing_bounds(hero, form_root=None):
+    """(lowest, highest) allowed damage of one stance / buff-transform swing."""
+    return STANCE_MIN_RATIO * normal_swing(hero, form_root), float(STANCE_SWING_CAP)
+
+
+def _swing_value_for(hero, total, acts):
+    """attackValue of the swing action giving a swing closest to `total`, inside swing_bounds."""
+    import math
+    cfg = STANCE_NATTACK.get(hero) or {"swing_action": BUFF_TRANSFORM_ATTACK.get(hero), "value_from": "xml"}
+    boxes = _hits(acts[cfg["swing_action"]][1])
+    base = _num(acts["nAttack"][0].get("attackValue")) if cfg.get("value_from") == "add" else 0.0
+    lo, hi = swing_bounds(hero)
+    total = min(max(total, lo), hi)
+    v = round(total / boxes) - base
+    v = max(v, math.ceil(lo / boxes) - base)
+    return max(1.0, min(v, math.floor(hi / boxes) - base))
+
+
+def _fit_stance(hero, xml, skill, acts, raw_target, cast_dmg):
+    """Fit the stance of `skill` so its value reaches raw_target: STANCE_NATTACK skills count the
+    surplus over the normal swing, buff-transform ougis the full swing. When even the
+    weakest allowed swing gives too much, the stance is shortened (attackRangeY > 0, <= cd for
+    skills 1-3)."""
+    import math
+    cfg = STANCE_NATTACK.get(hero)
+    action = _swing_action(hero)
+    p, _ = acts[skill]
+    dur = _num(p.get("attackRangeY"))
+    swings = stance_swings(hero, dur)
+    # hero_stats: a stance skill is worth max(cast, stance); a buff-transform ougi cast + swings
+    normal = normal_swing(hero) if cfg is not None else 0.0
+    fixed = stance_specials(hero) if cfg is not None else cast_dmg
+    want = normal + max(0.0, raw_target - fixed) / swings
+    _set_attack_value(xml, action, _swing_value_for(hero, want, acts))
+    per_swing = swing_damage(hero) - normal
+    if per_swing <= 0 or swings == 1 or skill not in STOCK_CD:
+        return
+    if fixed + per_swing * swings > (1 + TOLERANCE * 0.5) * raw_target:
+        need = max(1, round((raw_target - fixed) / per_swing))
+        secs = min(math.ceil(need * SWING_INTERVAL), int(_num(p.get("cd"))) or dur)
+        _set_param(xml, skill, "attackRangeY", max(1, secs))
 
 
 def _fit_clone_time(hero, xml, skill, acts, raw_target):
@@ -532,7 +633,7 @@ def fit(hero):
         t, e = target(hero, k), effective(stats, k)
         # CC skills must land within 0.80-0.90 of the undiscounted target, so fit them tightly.
         band = 0.04 * base_target(hero, k) if cc_flags(hero, k) else TOLERANCE * t * 0.5
-        if e < UTILITY_FRAC * t or abs(e - t) <= band:
+        if (e < UTILITY_FRAC * t and not is_stance_skill(hero, k)) or abs(e - t) <= band:
             continue
         p, ev = acts[k]
         cd = stats[k]["cd"]
@@ -542,14 +643,14 @@ def fit(hero):
         summon_dmg = sum(summon_damage(x) for x in summons)
         own_dmg = _num(p.get("attackValue")) * hits
         fixed_dmg = extra_damage(hero, acts, k)   # clone / beast-mode damage: tuned by hand
-        swing_action = BUFF_TRANSFORM_ATTACK.get(hero) if k == "skill05" else None
-        if swing_action is None and STANCE_NATTACK.get(hero, {}).get("skill") == k \
-                and STANCE_NATTACK[hero].get("value_from") == "xml":
-            swing_action = STANCE_NATTACK[hero].get("swing_action")
-        if swing_action and swing_damage(hero) > 0 and stats[k]["dmg"] > 0:
-            # the stance / buff-transform swings carry this skill: scale the swing value (skill12)
-            v = _num(acts[swing_action][0].get("attackValue"))
-            _set_attack_value(xml, swing_action, max(1.0, v * raw_target / stats[k]["dmg"]))
+        buff_transform = k == "skill05" and hero in BUFF_TRANSFORM_ATTACK and p.get("attackType") == "cBuff"
+        stance = STANCE_NATTACK.get(hero, {}).get("skill") == k \
+            and STANCE_NATTACK[hero].get("swing_action") is not None
+        cast_dmg = own_dmg + summon_dmg + fixed_dmg
+        if (buff_transform or stance) and swing_damage(hero) > 0 \
+                and (buff_transform or stance_damage(hero) >= cast_dmg):
+            # the stance / buff-transform swings carry this skill: set the swing value (skill12)
+            _fit_stance(hero, xml, k, acts, raw_target, cast_dmg)
             changes.append((k, round(e), round(effective(hero_stats(hero), k))))
             continue
         if fixed_dmg and not hits:
@@ -577,6 +678,14 @@ def fit(hero):
                             if v:
                                 _set_attack_value(path, act, v * factor)
         changes.append((k, round(e), round(effective(hero_stats(hero), k))))
+    # every stance swing stays between STANCE_MIN_RATIO x the normal swing and the cap
+    if _swing_action(hero) and swing_damage(hero) > 0:
+        lo, hi = swing_bounds(hero)
+        sw = swing_damage(hero)
+        if not lo <= sw <= hi:
+            acts = _actions(_load(xml))
+            _set_attack_value(xml, _swing_action(hero), _swing_value_for(hero, sw, acts))
+            changes.append(("swing", round(sw), round(swing_damage(hero))))
     return changes
 
 
