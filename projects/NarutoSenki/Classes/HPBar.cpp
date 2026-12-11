@@ -1,6 +1,7 @@
 #include "Core/Hero.hpp"
 #include "HudLayer.h"
 #include "UI/NswosOptions.hpp"
+#include "Data/Bounty.hpp"
 
 namespace
 {
@@ -422,7 +423,31 @@ void HPBar::loseHP(float percent)
 					else
 						currentSlayer->addCoin(50);
 				}
+
+				// Bounty: a rich enemy hero (streak or purse) pays every hero of the killer's team.
+				if (!_delegate->isGuardian() && currentSlayer->isPlayerOrCom() && currentSlayer->isNotGuardian() &&
+					currentSlayer->getGroup() != _delegate->getGroup())
+				{
+					currentSlayer->setStreak(currentSlayer->getStreak() + 1);
+					const uint32_t bounty = computeBounty(_delegate->getStreak(), _delegate->getCoin());
+					if (bounty > 0)
+					{
+						for (auto ally : getGameLayer()->_CharacterArray)
+						{
+							if (!ally->isPlayerOrCom() || ally->getGroup() != currentSlayer->getGroup())
+								continue;
+							ally->addCoin(bounty);
+							if (ally->isPlayer())
+							{
+								getGameLayer()->setCoin(to_cstr(bounty));
+								_delegate->setCoinDisplay(bounty);
+							}
+						}
+					}
+				}
 			}
+
+			_delegate->setStreak(0);
 
 			for (auto otherSlayer : getGameLayer()->_CharacterArray)
 			{

@@ -141,6 +141,7 @@ public:
 			newChar->setEXP(c->getEXP());
 			newChar->setLV(c->getLV());
 			newChar->setKillNum(c->getKillNum());
+			newChar->setStreak(c->getStreak());
 			newChar->setWalkSpeed(224);
 			newChar->setGearArray(c->getGearArray());
 			newChar->changeHPbar();

@@ -118,6 +118,7 @@ public:
 			setCKR(0);
 			setCKR2(0);
 			setKillNum(0);
+			setStreak(0);
 		}
 		setHeight(tmpHeight);
 		setWalkSpeed(tmpSpeed);

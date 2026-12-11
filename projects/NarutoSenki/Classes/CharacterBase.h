@@ -72,6 +72,7 @@ public:
 	uint32_t			_deadNum;
 	uint32_t			_flogNum;
 	PROP_UInt(_killNum, KillNum);
+	PROP_UInt(_streak, Streak); // hero kills since last death (bounty)
 	PROP_UInt(_coin, Coin);
 
 
