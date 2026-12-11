@@ -30,7 +30,7 @@ Untuk mesin/CI: `--json`. Untuk melihat warning: tanpa `--errors-only`.
 | Perintah | Hasil |
 | :--- | :--- |
 | `./tools/narsen build --debug` | `proj.android-studio/app/build/outputs/apk/debug/narutosenki-debug.apk` (ada log `NARSEN_AI`) |
-| `./tools/narsen build --release` | `.../apk/release/narutosenki-release.apk`; log debug di-strip |
+| `./tools/narsen build --release` | `.../apk/release/NSWOS-REBORN.apk`; log debug di-strip |
 
 Build otomatis menjalankan `check` (errors only) dan `sync`. `--skip-check` hanya untuk keadaan
 darurat yang dijelaskan di commit message.
