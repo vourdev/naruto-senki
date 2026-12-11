@@ -128,3 +128,12 @@ task copyAssets(type: Copy, dependsOn: copLuaFiles) {
 
 clean.dependsOn cleanAssets
 preBuild.dependsOn copyAssets
+
+// Release APK is published as NSWOS-REBORN.apk (debug keeps the default module name).
+android.applicationVariants.all { variant ->
+    variant.outputs.all {
+        if (variant.buildType.name == 'release') {
+            outputFileName = "NSWOS-REBORN.apk"
+        }
+    }
+}
