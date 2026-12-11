@@ -24,8 +24,9 @@ nswos.COLORS = {
 local _sfxLastTime = {}
 local SFX_MAP = {
     click = 'Audio/Menu/select.ogg',
-    hover = 'Audio/Menu/page_music.ogg',
-    page = 'Audio/Menu/page_music.ogg',
+    -- NSWOS plays select.ogg for every arrow / page turn (page_music.ogg is never used)
+    hover = 'Audio/Menu/select.ogg',
+    page = 'Audio/Menu/select.ogg',
     mode = 'Audio/Menu/select2.ogg',
     skill = 'Audio/Menu/select3.ogg',
     confirm = 'Audio/Menu/confirm.ogg',

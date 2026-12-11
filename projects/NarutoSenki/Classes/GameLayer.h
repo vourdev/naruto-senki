@@ -316,6 +316,8 @@ private:
 	// Ougi CutIn + pause, shared by offline, the online host and joiners (OugiStart event)
 	string ougiCutInName(CharacterBase *sender) const;
 	void playOugiCutIn(CharacterBase *sender, const string &ougisName, Group group);
+	static constexpr const char *kOugiCutInFallbackSound = "Audio/Effect/ougis.ogg";
+	static string ougiCutInSound(const string &ougisName);
 
 	void flushOnlineInput(double now);
 	void applyOnlineHostInputs(double now);

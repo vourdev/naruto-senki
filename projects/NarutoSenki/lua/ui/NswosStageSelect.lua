@@ -187,12 +187,11 @@ function NswosStageSelect.create(opts)
         seal:setOpacity(0)
         layer:addChild(seal, 9)
         seal:runAction(CCSpawn:createWithTwoActions(CCFadeIn:create(0.15), CCEaseBackOut:create(CCScaleTo:create(0.25, base))))
-        nswos.playUiSfx('confirm_seal')
-        -- Start jingle on stage confirm (before the loading screen)
-        if save.isVoice() and ns.music.START_MUSIC then
-            audio.stopMusic()
-            audio.playSound(ns.music.START_MUSIC)
-        end
+        -- NSWOS loadingMusic(): music and sounds stop, confirm.ogg plays; the start jingle
+        -- follows when the loading screen appears (LoadLayer::playStartJingle)
+        audio.stopMusic()
+        audio.stopAllSounds()
+        nswos.playUiSfx('confirm')
         parent:performWithDelay(function()
             if opts.onConfirm then opts.onConfirm(mapId, layer) end
         end, 0.7)

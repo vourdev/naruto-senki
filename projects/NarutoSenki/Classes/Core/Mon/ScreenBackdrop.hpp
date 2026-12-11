@@ -29,12 +29,19 @@ public:
 
 	void onSpawn(CharacterBase *caster) override
 	{
+		// Backdrops are drawn only on the screen of the player who owns the skill. Elsewhere the Mon
+		// stays alive (hitboxes and timing unchanged) but invisible and never moves the towers.
+		const bool local = caster->isOwnedByLocalPlayer();
+		if (!local)
+		{
+			setVisible(false);
+		}
 		caster->addMonEntry(this);
 		pickReference();
 		follow(0);
 		attack(NAttack); // setDetonation at the end removes it
 		getGameLayer()->addChild(this, isForeground() ? 100 : kMapOrder + 2);
-		if (!isForeground())
+		if (local && !isForeground())
 		{
 			if (s_active++ == 0)
 				setTowersBehind(true);

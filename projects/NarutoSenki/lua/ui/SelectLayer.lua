@@ -25,6 +25,16 @@ function SelectLayer:init()
 
     self.pageNum = (ns.RosterPages and #ns.RosterPages) or 5
     self._isStartingGame = false
+    -- Per-screen state always starts clean (a reused Lua object once kept _isLeaving = true from
+    -- the previous select screen, so Back did nothing, and a dangling cursor broke init)
+    self._isLeaving = false
+    self._mapSelectLayer = nil
+    self._selectImg = nil
+    self._comHalfImage = nil
+    self._heroHalfImage = nil
+    self._heroName = nil
+    self._circleAnimating = false
+    self._swiping = false
     self._pickStack = {} -- confirmed select buttons in pick order (player, com1, com2, com3), for undo
 
     self._comLabel1 = nil
@@ -315,7 +325,7 @@ function SelectLayer:onSwipeTouch(event, x, y)
             target = target - 1
         end
         target = math.max(1, math.min(self.pageNum, target))
-        if target ~= self.currentPage then nswos.playUiSfx('page') end
+        -- a swipe turns the page silently (user E2E, Dec 2026); only arrows / tabs play a sound
         self:showPage(target, true)
     end
     return true

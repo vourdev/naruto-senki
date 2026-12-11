@@ -27,6 +27,7 @@
 #include "SmallSlug.hpp"
 #include "Gudodama.hpp"
 #include "ScreenBackdrop.hpp"
+#include "AmenotejikaraEye.hpp"
 #include "NarutoHokageFudonSRK.hpp"
 
 /**
@@ -42,6 +43,7 @@ public:
 		if (key == "Gudodama") return Gudodama::create();
 		if (key == "ScreenBackdrop") return ScreenBackdrop::create();
 		if (key == "ScreenOverlay") return ScreenOverlay::create();
+		if (key == "AmenotejikaraEye") return AmenotejikaraEye::create();
 		if (key == "NarutoHokageFudonSRK") return NarutoHokageFudonSRK::create();
 		if (key == "ShindenSusano") return ShindenSusano::create();
 		if (key == "SasukeSusano") return SasukeSusano::create();

@@ -1456,33 +1456,33 @@
  },
  "NarutoHokage_Skill01_17": {
   "offset": "{61.5,-54.5}",
-  "size": "{209,204}",
-  "sourceSize": "{286,265}"
+  "sourceSize": "{286,265}",
+  "size": "{209,204}"
  },
  "NarutoHokage_Skill01_18": {
   "offset": "{75,-63.5}",
-  "size": "{236,220}",
-  "sourceSize": "{286,265}"
+  "sourceSize": "{286,265}",
+  "size": "{236,220}"
  },
  "NarutoHokage_Skill01_19": {
   "offset": "{76.5,-63}",
-  "size": "{247,213}",
-  "sourceSize": "{286,265}"
+  "sourceSize": "{286,265}",
+  "size": "{247,213}"
  },
  "NarutoHokage_Skill01_20": {
   "offset": "{82,-63}",
-  "size": "{262,219}",
-  "sourceSize": "{286,265}"
+  "sourceSize": "{286,265}",
+  "size": "{262,219}"
  },
  "NarutoHokage_Skill01_21": {
   "offset": "{82,-60}",
-  "size": "{264,229}",
-  "sourceSize": "{286,265}"
+  "sourceSize": "{286,265}",
+  "size": "{264,229}"
  },
  "NarutoHokage_Skill01_22": {
   "offset": "{81,-59}",
-  "size": "{264,231}",
-  "sourceSize": "{286,265}"
+  "sourceSize": "{286,265}",
+  "size": "{264,231}"
  },
  "NarutoHokage_Skill01_23": {
   "offset": "{80.5,-77.5}",
@@ -1725,49 +1725,49 @@
   "sourceSize": "{364,368}"
  },
  "NarutoHokage_Skill04_02": {
-  "offset": "{25,-85}",
-  "size": "{366,370}",
-  "sourceSize": "{364,368}"
+  "offset": "{25,-140}",
+  "sourceSize": "{364,368}",
+  "size": "{364,258}"
  },
  "NarutoHokage_Skill04_03": {
-  "offset": "{25,-85}",
-  "size": "{366,370}",
-  "sourceSize": "{364,368}"
+  "offset": "{25,-140}",
+  "sourceSize": "{364,368}",
+  "size": "{364,258}"
  },
  "NarutoHokage_Skill04_04": {
-  "offset": "{25,-85}",
-  "size": "{366,370}",
-  "sourceSize": "{364,368}"
+  "offset": "{25,-140}",
+  "sourceSize": "{364,368}",
+  "size": "{364,258}"
  },
  "NarutoHokage_Skill04_05": {
-  "offset": "{25,-85}",
-  "size": "{366,370}",
-  "sourceSize": "{364,368}"
+  "offset": "{25,-140}",
+  "sourceSize": "{364,368}",
+  "size": "{364,258}"
  },
  "NarutoHokage_Skill04_06": {
-  "offset": "{25,-85}",
-  "size": "{366,370}",
-  "sourceSize": "{364,368}"
+  "offset": "{25,-140}",
+  "sourceSize": "{364,368}",
+  "size": "{364,258}"
  },
  "NarutoHokage_Skill04_07": {
-  "offset": "{25,-85}",
-  "size": "{366,370}",
-  "sourceSize": "{364,368}"
+  "offset": "{25,-140}",
+  "sourceSize": "{364,368}",
+  "size": "{364,258}"
  },
  "NarutoHokage_Skill04_08": {
-  "offset": "{25,-85}",
-  "size": "{366,370}",
-  "sourceSize": "{364,368}"
+  "offset": "{25,-140}",
+  "sourceSize": "{364,368}",
+  "size": "{364,258}"
  },
  "NarutoHokage_Skill04_09": {
-  "offset": "{25,-85}",
-  "size": "{366,370}",
-  "sourceSize": "{364,368}"
+  "offset": "{25,-140}",
+  "sourceSize": "{364,368}",
+  "size": "{364,258}"
  },
  "NarutoHokage_Skill04_10": {
   "offset": "{25,-115.5}",
-  "size": "{366,309}",
-  "sourceSize": "{364,368}"
+  "sourceSize": "{364,368}",
+  "size": "{364,307}"
  },
  "NarutoHokage_Skill04_11": {
   "offset": "{57,-270}",

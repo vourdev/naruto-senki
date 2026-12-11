@@ -7,7 +7,7 @@
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">0</p>
 			<p type="cd">0</p>
-			<p type="behaviour">Effect</p>
+			<p type="behaviour">AmenotejikaraEye</p>
 		</data>
 		<frame>
 			<f>SasukeRinnegan_Eye_01</f>
