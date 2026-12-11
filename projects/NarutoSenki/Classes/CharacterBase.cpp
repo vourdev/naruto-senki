@@ -3591,6 +3591,29 @@ CharacterBase *CharacterBase::getPersistentOwner()
 	return cur;
 }
 
+CharacterBase *CharacterBase::getControllingHero()
+{
+	CharacterBase *cur = getPersistentOwner();
+	for (int depth = 0; depth < 8 && cur; ++depth)
+	{
+		if (!(cur->isClone() || cur->isSummon() || cur->isKugutsu()))
+			break;
+		CharacterBase *master = cur->getMaster();
+		if (!master || master == cur)
+			break;
+		cur = master;
+	}
+	return cur;
+}
+
+bool CharacterBase::isOwnedByLocalPlayer()
+{
+	auto layer = getGameLayer();
+	if (!layer || !layer->currentPlayer)
+		return false;
+	return getControllingHero() == layer->currentPlayer;
+}
+
 void CharacterBase::clearDanglingRefs(CharacterBase *deadUnit)
 {
 	if (!deadUnit)

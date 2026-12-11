@@ -576,17 +576,17 @@
 		</data>
 		<frame>
 			<f>TobiramaRoninSamurai_Run_01</f>
-			<e type="setBullet">TobiramaRoninSamuraishui</e>
+			<e type="setMove">5</e>
 			<f>TobiramaRoninSamurai_Run_02</f>
-			<e type="setBullet">TobiramaRoninSamuraishui</e>
+			<e type="setMove">5</e>
 			<f>TobiramaRoninSamurai_Run_03</f>
-			<e type="setBullet">TobiramaRoninSamuraishui</e>
+			<e type="setMove">5</e>
 			<f>TobiramaRoninSamurai_Run_04</f>
-			<e type="setBullet">TobiramaRoninSamuraishui</e>
+			<e type="setMove">5</e>
 			<f>TobiramaRoninSamurai_Run_05</f>
-			<e type="setBullet">TobiramaRoninSamuraishui</e>
+			<e type="setMove">5</e>
 			<f>TobiramaRoninSamurai_Run_06</f>
-			<e type="setBullet">TobiramaRoninSamuraishui</e>
+			<e type="setMove">5</e>
 		</frame>
 	</action>
 </unit>

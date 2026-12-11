@@ -591,6 +591,11 @@ public:
 	// A transient Mon/Bullet can free itself (setDetonation 0) while its children are still alive,
 	// so it must never be stored as another entity's master/secMaster. Walk up to the real owner.
 	CharacterBase *getPersistentOwner();
+	// The hero that controls this unit: the persistent owner, climbed through clones, summons and
+	// kugutsu to their master (max 8 steps). Used to decide whose screen a skill visual belongs to.
+	CharacterBase *getControllingHero();
+	// True when getControllingHero() is this device's player (GameLayer::currentPlayer).
+	bool isOwnedByLocalPlayer();
 	// Null every raw pointer in the battle that still points at `deadUnit` (called from dealloc()).
 	static void clearDanglingRefs(CharacterBase *deadUnit);
 	// UI
