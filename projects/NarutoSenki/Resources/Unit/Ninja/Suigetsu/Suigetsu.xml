@@ -198,7 +198,7 @@
 			<p type="attackType">cBuff</p>
 			<p type="attackValue">200</p>
 			<p type="attackRangeX">8</p>
-			<p type="attackRangeY">30</p>
+			<p type="attackRangeY">48</p>
 			<p type="cd">30</p>
 		</data>
 		<frame>
