@@ -494,6 +494,7 @@
 			<p type="cd">10</p>
 		</data>
 		<frame>
+			<e type="setSound">Audio/NarutoRikudou/RikudouKick.ogg</e>
 			<f>NarutoRikudou_Skill10_01</f>
 			<f>NarutoRikudou_Skill10_02</f>
 			<f>NarutoRikudou_Skill10_03</f>
@@ -503,7 +504,6 @@
 			<f>NarutoRikudou_Skill10_07</f>
 			<f>NarutoRikudou_Skill10_08</f>
 			<f>NarutoRikudou_Skill10_09</f>
-			<e type="setSound">Audio/NarutoRikudou/RikudouKick.ogg</e>
 			<f>NarutoRikudou_Skill10_10</f>
 			<e type="setBullet">NarutoRikudouWhoosh</e>
 			<e type="setAttackBox">o_hit</e>

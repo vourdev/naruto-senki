@@ -184,7 +184,7 @@ class AmenotejikaraDurationTests(unittest.TestCase):
 
     def test_inversion_ends_on_timer_and_on_exit(self):
         src = read_eye()
-        self.assertRegex(src, r"kInversionSeconds\s*=\s*0\.65f")
+        self.assertRegex(src, r"kInversionSeconds\s*=\s*0\.45f")
         body = function_body(src, r"void onSpawn\(CharacterBase \*caster\) override")
         self.assertIn("scheduleOnce(schedule_selector(AmenotejikaraEye::endInversion), kInversionSeconds)", body)
         on_exit = function_body(src, r"void onExit\(\) override")

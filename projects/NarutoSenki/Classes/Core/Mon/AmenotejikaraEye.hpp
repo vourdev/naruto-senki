@@ -19,7 +19,7 @@ public:
 	CREATE_FUNC(AmenotejikaraEye);
 
 	static constexpr int kInvertOrder = 150; // above damage effects / ScreenOverlay (100); damage numbers (200) and skill effects (300) stay above
-	static constexpr float kInversionSeconds = 0.65f;
+	static constexpr float kInversionSeconds = 0.45f;
 
 	void onSpawn(CharacterBase *caster) override
 	{
