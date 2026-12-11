@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoRikudouSansyoRed</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">SansyoRed</p>
+		</data>
+		<frame>
+			<f>NarutoRikudou_Ledakan_Skill05_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NarutoRikudou_Ledakan_Skill05_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>NarutoRikudou_Ledakan_Skill05_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">250</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">40</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoRikudou_Ledakan_Skill05_01</f>
+			<f>NarutoRikudou_Ledakan_Skill05_02</f>
+			<f>NarutoRikudou_Ledakan_Skill05_03</f>
+			<f>NarutoRikudou_Ledakan_Skill05_04</f>
+			<f>NarutoRikudou_Ledakan_Skill05_05</f>
+			<f>NarutoRikudou_Ledakan_Skill05_06</f>
+			<f>NarutoRikudou_Ledakan_Skill05_07</f>
+			<f>NarutoRikudou_Ledakan_Skill05_08</f>
+			<f>NarutoRikudou_Ledakan_Skill05_09</f>
+			<f>NarutoRikudou_Ledakan_Skill05_10</f>
+			<f>NarutoRikudou_Ledakan_Skill05_11</f>
+			<f>NarutoRikudou_Ledakan_Skill05_12</f>
+			<f>NarutoRikudou_Ledakan_Skill05_13</f>
+			<f>NarutoRikudou_Ledakan_Skill05_14</f>
+			<f>NarutoRikudou_Ledakan_Skill05_15</f>
+			<f>NarutoRikudou_Ledakan_Skill05_16</f>
+			<f>NarutoRikudou_Ledakan_Skill05_17</f>
+			<f>NarutoRikudou_Ledakan_Skill05_18</f>
+			<e type="setSound">Audio/Effect/weishoupao.ogg</e>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoRikudou_Ledakan_Skill05_19</f>
+			<f>NarutoRikudou_Ledakan_Skill05_20</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoRikudou_Ledakan_Skill05_21</f>
+			<f>NarutoRikudou_Ledakan_Skill05_22</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoRikudou_Ledakan_Skill05_23</f>
+			<f>NarutoRikudou_Ledakan_Skill05_24</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>NarutoRikudou_Ledakan_Skill05_25</f>
+			<f>NarutoRikudou_Ledakan_Skill05_26</f>
+			<f>NarutoRikudou_Ledakan_Skill05_27</f>
+			<f>NarutoRikudou_Ledakan_Skill05_28</f>
+			<f>NarutoRikudou_Ledakan_Skill05_29</f>
+			<f>NarutoRikudou_Ledakan_Skill05_30</f>
+			<f>NarutoRikudou_Ledakan_Skill05_31</f>
+			<f>NarutoRikudou_Ledakan_Skill05_32</f>
+			<f>NarutoRikudou_Ledakan_Skill05_33</f>
+			<f>NarutoRikudou_Ledakan_Skill05_34</f>
+			<f>NarutoRikudou_Ledakan_Skill05_35</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

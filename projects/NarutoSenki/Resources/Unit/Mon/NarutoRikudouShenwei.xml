@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoRikudouShenwei</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Shenwei</p>
+		</data>
+		<frame>
+			<f>NarutoRikudou_Ledakan_Skill11_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NarutoRikudou_Ledakan_Skill11_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>NarutoRikudou_Ledakan_Skill11_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">660</p>
+			<p type="attackRangeX">196</p>
+			<p type="attackRangeY">128</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoRikudou_Ledakan_Skill11_01</f>
+			<e type="setSound">Audio/Effect/bom.ogg</e>
+			<f>NarutoRikudou_Ledakan_Skill11_02</f>
+			<f>NarutoRikudou_Ledakan_Skill11_03</f>
+			<f>NarutoRikudou_Ledakan_Skill11_04</f>
+			<f>NarutoRikudou_Ledakan_Skill11_05</f>
+			<e type="setSound">Audio/NarutoRikudou/RikudouS2.ogg</e>
+			<f>NarutoRikudou_Ledakan_Skill11_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoRikudou_Ledakan_Skill11_07</f>
+			<f>NarutoRikudou_Ledakan_Skill11_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoRikudou_Ledakan_Skill11_09</f>
+			<f>NarutoRikudou_Ledakan_Skill11_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoRikudou_Ledakan_Skill11_11</f>
+			<f>NarutoRikudou_Ledakan_Skill11_12</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoRikudou_Ledakan_Skill11_13</f>
+			<f>NarutoRikudou_Ledakan_Skill11_14</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoRikudou_Ledakan_Skill11_15</f>
+			<f>NarutoRikudou_Ledakan_Skill11_16</f>
+			<f>NarutoRikudou_Ledakan_Skill11_17</f>
+			<f>NarutoRikudou_Ledakan_Skill11_18</f>
+			<f>NarutoRikudou_Ledakan_Skill11_19</f>
+			<f>NarutoRikudou_Ledakan_Skill11_20</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

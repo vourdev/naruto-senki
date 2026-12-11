@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoRikudouDogs</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>NarutoRikudou_Bunshin_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NarutoRikudou_Bunshin_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">460</p>
+			<p type="attackRangeX">160</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoRikudou_Bunshin_01</f>
+			<f>NarutoRikudou_Bunshin_02</f>
+			<f>NarutoRikudou_Bunshin_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoRikudou_Bunshin_04</f>
+			<f>NarutoRikudou_Bunshin_05</f>
+			<f>NarutoRikudou_Bunshin_06</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoRikudou_Bunshin_07</f>
+			<f>NarutoRikudou_Bunshin_08</f>
+			<f>NarutoRikudou_Bunshin_09</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoRikudou_Bunshin_10</f>
+			<f>NarutoRikudou_Bunshin_11</f>
+			<f>NarutoRikudou_Bunshin_12</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>NarutoRikudou_Bunshin_13</f>
+			<f>NarutoRikudou_Bunshin_14</f>
+			<f>NarutoRikudou_Bunshin_15</f>
+			<f>NarutoRikudou_Bunshin_16</f>
+			<f>NarutoRikudou_Bunshin_17</f>
+			<f>NarutoRikudou_Bunshin_18</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoRikudouSansyoBlue</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">SansyoBlue</p>
+		</data>
+		<frame>
+			<f>NarutoRikudou_Kurama_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NarutoRikudou_Kurama_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>NarutoRikudou_Kurama_01</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">4000</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoRikudou_Kurama_01</f>
+			<f>NarutoRikudou_Kurama_02</f>
+			<f>NarutoRikudou_Kurama_03</f>
+			<f>NarutoRikudou_Kurama_04</f>
+			<f>NarutoRikudou_Kurama_05</f>
+			<f>NarutoRikudou_Kurama_06</f>
+			<f>NarutoRikudou_Kurama_07</f>
+			<f>NarutoRikudou_Kurama_08</f>
+			<f>NarutoRikudou_Kurama_09</f>
+			<f>NarutoRikudou_Kurama_10</f>
+			<f>NarutoRikudou_Kurama_11</f>
+			<f>NarutoRikudou_Kurama_12</f>
+			<f>NarutoRikudou_Kurama_13</f>
+			<f>NarutoRikudou_Kurama_14</f>
+			<f>NarutoRikudou_Kurama_15</f>
+			<f>NarutoRikudou_Kurama_16</f>
+			<f>NarutoRikudou_Kurama_17</f>
+			<e type="setMon">NarutoRikudouSansyoGreen</e>
+			<f>NarutoRikudou_Kurama_18</f>
+			<f>NarutoRikudou_Kurama_19</f>
+			<f>NarutoRikudou_Kurama_20</f>
+			<f>NarutoRikudou_Kurama_21</f>
+			<f>NarutoRikudou_Kurama_22</f>
+			<f>NarutoRikudou_Kurama_23</f>
+			<f>NarutoRikudou_Kurama_24</f>
+			<f>NarutoRikudou_Kurama_25</f>
+			<f>NarutoRikudou_Kurama_26</f>
+			<f>NarutoRikudou_Kurama_27</f>
+			<f>NarutoRikudou_Kurama_22</f>
+			<f>NarutoRikudou_Kurama_23</f>
+			<f>NarutoRikudou_Kurama_24</f>
+			<f>NarutoRikudou_Kurama_25</f>
+			<f>NarutoRikudou_Kurama_26</f>
+			<f>NarutoRikudou_Kurama_27</f>
+			<f>NarutoRikudou_Kurama_22</f>
+			<f>NarutoRikudou_Kurama_23</f>
+			<f>NarutoRikudou_Kurama_24</f>
+			<f>NarutoRikudou_Kurama_25</f>
+			<f>NarutoRikudou_Kurama_26</f>
+			<f>NarutoRikudou_Kurama_27</f>
+			<f>NarutoRikudou_Kurama_22</f>
+			<f>NarutoRikudou_Kurama_23</f>
+			<f>NarutoRikudou_Kurama_24</f>
+			<f>NarutoRikudou_Kurama_25</f>
+			<f>NarutoRikudou_Kurama_26</f>
+			<f>NarutoRikudou_Kurama_27</f>
+			<f>NarutoRikudou_Kurama_22</f>
+			<f>NarutoRikudou_Kurama_23</f>
+			<f>NarutoRikudou_Kurama_24</f>
+			<f>NarutoRikudou_Kurama_25</f>
+			<f>NarutoRikudou_Kurama_26</f>
+			<f>NarutoRikudou_Kurama_27</f>
+			<f>NarutoRikudou_Kurama_22</f>
+			<f>NarutoRikudou_Kurama_23</f>
+			<f>NarutoRikudou_Kurama_24</f>
+			<f>NarutoRikudou_Kurama_25</f>
+			<f>NarutoRikudou_Kurama_26</f>
+			<f>NarutoRikudou_Kurama_27</f>
+			<f>NarutoRikudou_Kurama_28</f>
+			<f>NarutoRikudou_Kurama_29</f>
+			<f>NarutoRikudou_Kurama_30</f>
+			<f>NarutoRikudou_Kurama_31</f>
+			<f>NarutoRikudou_Kurama_32</f>
+			<f>NarutoRikudou_Kurama_33</f>
+			<f>NarutoRikudou_Kurama_34</f>
+			<f>NarutoRikudou_Kurama_35</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
