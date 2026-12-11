@@ -423,12 +423,12 @@ def hero_stats(hero):
     return stats
 
 
-CC_DISCOUNT = 0.85        # a skill that stuns / launches / pulls is worth its control: 85% of the damage
-CC_FLAGS = ("kStun", "kLaunch", "kPull")
+CC_DISCOUNT = 0.85        # a skill that stuns / pulls is worth its control: 85% of the damage
+CC_FLAGS = ("kStun", "kPull")   # true lockdown; Launch alone does not qualify
 
 
 def cc_flags(hero, skill):
-    """Stun/Launch/Pull flags of a hero skill, read the same way tools/ai_profile.py generates
+    """Stun/Pull flags of a hero skill, read the same way tools/ai_profile.py generates
     AiProfiles.h. Utility skills (no damage) carry no discount."""
     import ai_profile as ap
     acts = ap.actions(ap.load("Ninja", hero))

@@ -96,7 +96,7 @@ class PowerCurveTest(unittest.TestCase):
                                      balance.stance_swing(hero))
 
     def test_cc_skills_discounted(self):
-        """Stun/Launch/Pull skills (AiProfiles flags) deal 0.80-0.90 of the undiscounted curve target."""
+        """Stun/Pull skills (AiProfiles flags) deal 0.80-0.90 of the undiscounted curve target."""
         for hero in balance.HEROES:
             st = balance.hero_stats(hero)
             slots = balance.SKILLS[:4] if hero in balance.FOUR_SKILL_HEROES else balance.SKILLS
