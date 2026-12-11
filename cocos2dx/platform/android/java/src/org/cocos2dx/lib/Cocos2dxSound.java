@@ -63,6 +63,10 @@ public class Cocos2dxSound {
 
 	private static final String TAG = "Cocos2dxSound";
 
+	// Sounds requested before SoundPool finished decoding them wait here. Cue clips
+	// (Audio/Menu/, Audio/Ougis/) are never dropped, even past this cap.
+	private static final int MAX_QUEUED_EFFECTS = 128;
+
 	// ===========================================================
 	// Fields
 	// ===========================================================
@@ -205,13 +209,37 @@ public class Cocos2dxSound {
 				streamID = this.doPlayEffect(normalizedPath, soundID.intValue(), pLoop);
 			} else {
 				// Queue non-blockingly so GLThread never stalls waiting on SoundPool decode
-				if (this.mEffecToPlayWhenLoadedArray.size() < 64) {
-					this.mEffecToPlayWhenLoadedArray.add(new SoundInfoForLoadedCompleted(normalizedPath, soundID.intValue(), pLoop));
-				}
+				this.enqueueWhenLoaded(normalizedPath, soundID.intValue(), pLoop);
 			}
 		}
 
 		return streamID;
+	}
+
+	// Caller holds mSoundLock.
+	private void enqueueWhenLoaded(final String pPath, final int soundID, final boolean pLoop) {
+		for (final SoundInfoForLoadedCompleted info : this.mEffecToPlayWhenLoadedArray) {
+			if (info.soundID == soundID) {
+				// Already waiting: play once when loaded; a loop request upgrades it.
+				info.isLoop = info.isLoop || pLoop;
+				return;
+			}
+		}
+		if (this.mEffecToPlayWhenLoadedArray.size() >= Cocos2dxSound.MAX_QUEUED_EFFECTS) {
+			if (!Cocos2dxSound.isCue(pPath)) {
+				Log.w(Cocos2dxSound.TAG, "NARSEN_WARN sound queue drop: " + pPath);
+				return;
+			}
+			for (int i = 0; i < this.mEffecToPlayWhenLoadedArray.size(); ++i) {
+				final SoundInfoForLoadedCompleted old = this.mEffecToPlayWhenLoadedArray.get(i);
+				if (!Cocos2dxSound.isCue(old.path)) {
+					this.mEffecToPlayWhenLoadedArray.remove(i);
+					Log.w(Cocos2dxSound.TAG, "NARSEN_WARN sound queue drop: " + old.path);
+					break;
+				}
+			}
+		}
+		this.mEffecToPlayWhenLoadedArray.add(new SoundInfoForLoadedCompleted(pPath, soundID, pLoop));
 	}
 
 	public void stopEffect(final int pStreamID) {
@@ -339,8 +367,12 @@ public class Cocos2dxSound {
 		return soundID;
 	}
 	
+	static boolean isCue(final String pPath) {
+		return pPath.contains(Cocos2dxSound.OUGIS_PATH_MARKER) || pPath.contains(Cocos2dxSound.MENU_PATH_MARKER);
+	}
+
 	static int priorityFor(final String pPath) {
-		if (pPath.contains(Cocos2dxSound.OUGIS_PATH_MARKER) || pPath.contains(Cocos2dxSound.MENU_PATH_MARKER)) {
+		if (Cocos2dxSound.isCue(pPath)) {
 			return Cocos2dxSound.PRIORITY_CUE;
 		}
 		if (pPath.contains(Cocos2dxSound.EFFECT_PATH_MARKER)) {

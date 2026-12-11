@@ -26,6 +26,25 @@ class AudioFixesTest(unittest.TestCase):
         loop = loop[: loop.index("soundID = this.createSoundIDFromAsset")]
         self.assertIn("pickEvictionCandidate()", loop)
 
+    def test_sound_queue_is_deep_dedupes_and_never_drops_cues(self):
+        src = SOUND_JAVA.read_text()
+        cap = int(re.search(r"MAX_QUEUED_EFFECTS\s*=\s*(\d+)", src).group(1))
+        self.assertGreaterEqual(cap, 128)
+        self.assertNotIn("mEffecToPlayWhenLoadedArray.size() < 64", src)
+        self.assertIn("static boolean isCue(final String", src)
+        prio = src[src.index("static int priorityFor"):]
+        prio = prio[: prio.index("private int doPlayEffect")]
+        self.assertIn("isCue(pPath)", prio)
+        play = src[src.index("public int playEffect"):src.index("public void stopEffect")]
+        self.assertIn("enqueueWhenLoaded(", play)
+        enq = src[src.index("private void enqueueWhenLoaded"):]
+        enq = enq[: enq.index("\n\t}\n")]
+        # dedupe by soundID, cues bypass the cap, drops are logged
+        self.assertIn("info.soundID == soundID", enq)
+        self.assertIn("isCue(", enq)
+        self.assertIn("MAX_QUEUED_EFFECTS", enq)
+        self.assertIn("NARSEN_WARN sound queue drop: ", enq)
+
     def test_loading_screen_follows_nswos(self):
         # NSWOS: confirm.ogg on START, start_music.ogg when the loading art appears, no loading
         # music, and the battle begins only after the 4.6 s jingle
