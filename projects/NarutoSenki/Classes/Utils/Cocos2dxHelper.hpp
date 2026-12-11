@@ -193,6 +193,8 @@ static inline void registerCustomHeroUISprites()
 	addSingleSprite("UI/Yamato_skill2_1.png", "Yamato_skill2_1.png");
 	addSingleSprite("UI/NagatoKid_skill1_1.png", "NagatoKid_skill1_1.png");
 	addSingleSprite("UI/NagatoKid_skill2_1.png", "NagatoKid_skill2_1.png");
+	addSingleSprite("UI/NarutoRikudou_skill1_1.png", "NarutoRikudou_skill1_1.png");
+	addSingleSprite("UI/NarutoRikudou_skill2_1.png", "NarutoRikudou_skill2_1.png");
 	addSingleSprite("UI/Hagoromo_skill6.png", "Hagoromo_skill6.png");
 	addSingleSprite("UI/Hagoromo_skill7.png", "Hagoromo_skill7.png");
 	for (int i = 1; i <= 5; ++i)
