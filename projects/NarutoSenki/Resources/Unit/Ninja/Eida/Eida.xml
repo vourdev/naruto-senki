@@ -161,7 +161,7 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">GroupBuff</p>
-			<p type="attackValue">275</p>
+			<p type="attackValue">234</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">20</p>
 			<p type="cd">1</p>

@@ -251,7 +251,7 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">206</p>
+			<p type="attackValue">175</p>
 			<p type="attackRangeX">30</p>
 			<p type="attackRangeY">25</p>
 			<p type="cd">1</p>
@@ -305,7 +305,7 @@
 	<action name="skill05">
 		<data>
 			<p type="attackType">NMF</p>
-			<p type="attackValue">282</p>
+			<p type="attackValue">239</p>
 			<p type="attackRangeX">30</p>
 			<p type="attackRangeY">30</p>
 			<p type="cd">1</p>

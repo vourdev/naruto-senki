@@ -193,7 +193,7 @@
 	<action name="skill03">
 		<data>
 			<p type="attackType">cBuff</p>
-			<p type="attackValue">343</p>
+			<p type="attackValue">291</p>
 			<p type="attackRangeX">48</p>
 			<p type="attackRangeY">15</p>
 			<p type="cd">20</p>
@@ -243,7 +243,7 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">157</p>
+			<p type="attackValue">134</p>
 			<p type="attackRangeX">64</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">1</p>
@@ -339,7 +339,7 @@
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">440</p>
+			<p type="attackValue">374</p>
 			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>

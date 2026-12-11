@@ -95,13 +95,32 @@ class PowerCurveTest(unittest.TestCase):
                 self.assertLessEqual(balance.swing_damage(hero), balance.STANCE_SWING_CAP,
                                      balance.stance_swing(hero))
 
+    def test_cc_skills_discounted(self):
+        """Stun/Launch/Pull skills (AiProfiles flags) deal 0.80-0.90 of the undiscounted curve target."""
+        for hero in balance.HEROES:
+            st = balance.hero_stats(hero)
+            slots = balance.SKILLS[:4] if hero in balance.FOUR_SKILL_HEROES else balance.SKILLS
+            for k in slots:
+                if not balance.cc_flags(hero, k):
+                    continue
+                e, t = balance.effective(st, k), balance.base_target(hero, k)
+                if e < balance.UTILITY_FRAC * balance.target(hero, k):
+                    continue
+                with self.subTest(hero=hero, skill=k, cc=balance.cc_flags(hero, k)):
+                    self.assertGreaterEqual(e, 0.80 * t, (round(e), round(t)))
+                    self.assertLessEqual(e, 0.90 * t, (round(e), round(t)))
+
     def test_no_hardcoded_stance_nattack(self):
-        """Stance nAttack values come from XML (skill12 attackValue), not C++ literals."""
+        """Stance nAttack values come from XML (skill12 attackValue), not C++ literals
+        (absolute or additive, e.g. `getNAttackValue() + 460`, 2+ digits)."""
         import re
         hits = []
+        stance = set(balance.STANCE_NATTACK) | set(balance.BUFF_TRANSFORM_ATTACK)
         for hpp in sorted((TOOLS.parent / "Classes" / "Core" / "Shinobi").glob("*.hpp")):
+            if hpp.stem not in stance:
+                continue
             for n, line in enumerate(hpp.read_text(encoding="utf-8").splitlines(), 1):
-                if re.search(r"setNAttackValue\(\d{3,}\)", line):
+                if re.search(r"setNAttackValue\([^;]*?(?<![\w.])\d{2,}", line):
                     hits.append(f"{hpp.name}:{n}")
         self.assertEqual(hits, [])
 

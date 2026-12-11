@@ -423,10 +423,32 @@ def hero_stats(hero):
     return stats
 
 
-def target(hero, skill):
+CC_DISCOUNT = 0.85        # a skill that stuns / launches / pulls is worth its control: 85% of the damage
+CC_FLAGS = ("kStun", "kLaunch", "kPull")
+
+
+def cc_flags(hero, skill):
+    """Stun/Launch/Pull flags of a hero skill, read the same way tools/ai_profile.py generates
+    AiProfiles.h. Utility skills (no damage) carry no discount."""
+    import ai_profile as ap
+    acts = ap.actions(ap.load("Ninja", hero))
+    if skill not in acts:
+        return ()
+    _, flags = ap.skill_profile(*acts[skill])
+    if flags & ap.FLAG_BIT["kUtility"]:
+        return ()
+    return tuple(f[1:] for f in CC_FLAGS if flags & ap.FLAG_BIT[f])
+
+
+def base_target(hero, skill):
     skills, o1, o2 = CURVES[HEROES[hero]]
     factor = {"skill04": o1, "skill05": o2}.get(skill, skills)
     return STOCK[skill] * factor
+
+
+def target(hero, skill):
+    t = base_target(hero, skill)
+    return t * CC_DISCOUNT if cc_flags(hero, skill) else t
 
 
 def effective(stats, skill):
@@ -508,7 +530,9 @@ def fit(hero):
     stats = hero_stats(hero)
     for k in SKILLS:
         t, e = target(hero, k), effective(stats, k)
-        if e < UTILITY_FRAC * t or abs(e - t) <= TOLERANCE * t * 0.5:
+        # CC skills must land within 0.80-0.90 of the undiscounted target, so fit them tightly.
+        band = 0.04 * base_target(hero, k) if cc_flags(hero, k) else TOLERANCE * t * 0.5
+        if e < UTILITY_FRAC * t or abs(e - t) <= band:
             continue
         p, ev = acts[k]
         cd = stats[k]["cd"]
@@ -518,6 +542,16 @@ def fit(hero):
         summon_dmg = sum(summon_damage(x) for x in summons)
         own_dmg = _num(p.get("attackValue")) * hits
         fixed_dmg = extra_damage(hero, acts, k)   # clone / beast-mode damage: tuned by hand
+        swing_action = BUFF_TRANSFORM_ATTACK.get(hero) if k == "skill05" else None
+        if swing_action is None and STANCE_NATTACK.get(hero, {}).get("skill") == k \
+                and STANCE_NATTACK[hero].get("value_from") == "xml":
+            swing_action = STANCE_NATTACK[hero].get("swing_action")
+        if swing_action and swing_damage(hero) > 0 and stats[k]["dmg"] > 0:
+            # the stance / buff-transform swings carry this skill: scale the swing value (skill12)
+            v = _num(acts[swing_action][0].get("attackValue"))
+            _set_attack_value(xml, swing_action, max(1.0, v * raw_target / stats[k]["dmg"]))
+            changes.append((k, round(e), round(effective(hero_stats(hero), k))))
+            continue
         if fixed_dmg and not hits:
             if _fit_clone_time(hero, xml, k, acts, raw_target):
                 changes.append((k, round(e), round(effective(hero_stats(hero), k))))
