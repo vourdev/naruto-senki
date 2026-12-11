@@ -1,21 +1,21 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <unit>
 	<action name="Idle">
 		<data>
-			<p type="attackType">NarutoRikudouFakeNaruto</p>
+			<p type="attackType">NarutoRikudouSteam</p>
 			<p type="attackValue">0</p>
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">11</p>
 			<p type="cd">224</p>
-			<p type="behaviour">Effect</p>
+			<p type="behaviour">Steam</p>
 		</data>
 		<frame>
-			<f>NarutoRikudou_FinSplash_01</f>
+			<f>NarutoRikudou_Biju_Ougis_01</f>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
-			<f>NarutoRikudou_FinSplash_01</f>
+			<f>NarutoRikudou_Biju_Ougis_01</f>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -37,29 +37,26 @@
 	</action>
 	<action name="Dead">
 		<frame>
-			<f>NarutoRikudou_FinSplash_01</f>
+			<f>NarutoRikudou_Biju_Ougis_01</f>
 		</frame>
 	</action>
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">0</p>
+			<p type="attackValue">860</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>NarutoRikudou_FinSplash_01</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoRikudou_FinSplash_02</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoRikudou_FinSplash_03</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoRikudou_FinSplash_04</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoRikudou_FinSplash_05</f>
-			<e type="setDelay">-2</e>
-			<f>NarutoRikudou_FinSplash_06</f>
+			<f>NarutoRikudou_Biju_Ougis_01</f>
+			<f>NarutoRikudou_Biju_Ougis_02</f>
+			<f>NarutoRikudou_Biju_Ougis_03</f>
+			<f>NarutoRikudou_Biju_Ougis_04</f>
+			<f>NarutoRikudou_Biju_Ougis_05</f>
+			<e type="setDelay">20</e>
+			<f>NarutoRikudou_Biju_Ougis_06</f>
+			<f>NarutoRikudou_Biju_Ougis_07</f>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

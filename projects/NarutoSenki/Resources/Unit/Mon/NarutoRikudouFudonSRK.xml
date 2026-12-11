@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoRikudouFudonSRK</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">57</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">480</p>
+			<p type="behaviour">NarutoHokageFudonSRK</p>
+		</data>
+		<frame>
+			<f>NarutoRikudou_Fudon_srk_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NarutoRikudou_Fudon_srk_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>NarutoRikudou_Fudon_srk_07</f>
+			<f>NarutoRikudou_Fudon_srk_08</f>
+			<f>NarutoRikudou_Fudon_srk_09</f>
+			<e type="setSound">Audio/Effect/fudon_effect.ogg</e>
+			<f>NarutoRikudou_Fudon_srk_10</f>
+			<e type="setAttackBox">ab_hit</e>
+			<f>NarutoRikudou_Fudon_srk_11</f>
+			<f>NarutoRikudou_Fudon_srk_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoRikudou_Fudon_srk_13</f>
+			<f>NarutoRikudou_Fudon_srk_14</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>NarutoRikudou_Fudon_srk_15</f>
+			<f>NarutoRikudou_Fudon_srk_16</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoRikudou_Fudon_srk_17</f>
+			<f>NarutoRikudou_Fudon_srk_18</f>
+			<e type="setAttackBox">b_hit</e>
+			<f>NarutoRikudou_Fudon_srk_19</f>
+			<f>NarutoRikudou_Fudon_srk_20</f>
+			<f>NarutoRikudou_Fudon_srk_21</f>
+			<f>NarutoRikudou_Fudon_srk_22</f>
+			<f>NarutoRikudou_Fudon_srk_23</f>
+			<f>NarutoRikudou_Fudon_srk_24</f>
+			<f>NarutoRikudou_Fudon_srk_25</f>
+			<f>NarutoRikudou_Fudon_srk_26</f>
+			<f>NarutoRikudou_Fudon_srk_27</f>
+			<f>NarutoRikudou_Fudon_srk_28</f>
+			<f>NarutoRikudou_Fudon_srk_29</f>
+			<f>NarutoRikudou_Fudon_srk_30</f>
+			<f>NarutoRikudou_Fudon_srk_31</f>
+			<f>NarutoRikudou_Fudon_srk_32</f>
+			<f>NarutoRikudou_Fudon_srk_33</f>
+			<f>NarutoRikudou_Fudon_srk_34</f>
+			<f>NarutoRikudou_Fudon_srk_35</f>
+			<f>NarutoRikudou_Fudon_srk_36</f>
+			<f>NarutoRikudou_Fudon_srk_37</f>
+			<f>NarutoRikudou_Fudon_srk_38</f>
+			<f>NarutoRikudou_Fudon_srk_39</f>
+			<f>NarutoRikudou_Fudon_srk_40</f>
+			<f>NarutoRikudou_Fudon_srk_41</f>
+			<f>NarutoRikudou_Fudon_srk_42</f>
+			<f>NarutoRikudou_Fudon_srk_43</f>
+			<f>NarutoRikudou_Fudon_srk_44</f>
+			<f>NarutoRikudou_Fudon_srk_45</f>
+			<f>NarutoRikudou_Fudon_srk_46</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">227</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoRikudou_Fudon_srk_01</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoRikudou_Fudon_srk_02</f>
+			<f>NarutoRikudou_Fudon_srk_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoRikudou_Fudon_srk_04</f>
+			<f>NarutoRikudou_Fudon_srk_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoRikudou_Fudon_srk_06</f>
+			<f>NarutoRikudou_Fudon_srk_01</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoRikudou_Fudon_srk_02</f>
+			<f>NarutoRikudou_Fudon_srk_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoRikudou_Fudon_srk_04</f>
+			<f>NarutoRikudou_Fudon_srk_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoRikudou_Fudon_srk_06</f>
+			<f>NarutoRikudou_Fudon_srk_01</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoRikudou_Fudon_srk_02</f>
+			<f>NarutoRikudou_Fudon_srk_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoRikudou_Fudon_srk_04</f>
+			<f>NarutoRikudou_Fudon_srk_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoRikudou_Fudon_srk_06</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

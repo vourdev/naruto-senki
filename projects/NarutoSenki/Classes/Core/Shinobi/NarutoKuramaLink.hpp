@@ -12,6 +12,12 @@
  * (skillSPC1-3). The basic attack launches the ball (Mon FinalNarutoGudodamaYa, Gudodama
  * behaviour) at the nearest enemy and ends the stance; when the time runs out the ball is
  * launched automatically if an enemy is in range, otherwise the stance just ends.
+ *
+ * NarutoRikudou skill03 (cBuff 17, "Naruto Rikudou" pack): staff slam + clone, then for
+ * attackRangeY seconds skill01/skill02 become the pack's skill10 (Gudodama throw + wind slash)
+ * and skill11 (chakra arm + Gudodama shuriken bomb), i.e. skillSPC1/skillSPC2. Their data
+ * (value/type/range) swaps with the animation and everything is restored when the buff ends,
+ * on death and on setID (transform).
  */
 class NarutoKuramaLink : public GenericShinobi
 {
@@ -30,6 +36,7 @@ public:
 		_inRikudouHold = false;
 		_triggeredRikudouHold = false;
 		CC_SAFE_RELEASE_NULL(_rikudouHoldAction);
+		_rikudouBuffed = false; // setID reloads skill1/skill2 actions and data from the new form's XML
 		GenericShinobi::setID(name, role, group);
 		// setID just loaded the form's XML nAttack; transforms restore the carried value afterwards.
 		if (name == HeroEnum::NarutoKuramaLink || _chainBaseNAttack == 0)
@@ -42,6 +49,11 @@ public:
 		{
 			unschedule(schedule_selector(CharacterBase::resumeAction));
 			cleanupKuramaMode();
+		}
+		if (_rikudouBuffed)
+		{
+			unschedule(schedule_selector(CharacterBase::resumeAction));
+			endRikudouStance();
 		}
 		_nAttackHoldTime = 0.0f;
 		_inRikudouHold = false;
@@ -63,6 +75,8 @@ public:
 	{
 		if (_inKuramaMode)
 			return false;
+		if (skill == 3 && _rikudouBuffed)
+			return false; // recasting would only restart the stance
 		return GenericShinobi::aiCanCast(skill);
 	}
 
@@ -157,6 +171,11 @@ public:
 			}
 			return;
 		}
+		if (getName() == HeroEnum::NarutoRikudou && _skillChangeBuffValue == 17)
+		{
+			beginRikudouStance();
+			return;
+		}
 		if (inGudodamaStance())
 		{
 			_gudodamaArmed = true;
@@ -174,6 +193,12 @@ public:
 	// skill12 ends with setActionResume: the ball has been thrown
 	void setActionResume() override
 	{
+		if (_rikudouBuffed)
+		{
+			unschedule(schedule_selector(CharacterBase::resumeAction));
+			endRikudouStance();
+			return;
+		}
 		if (getName() == HeroEnum::FinalNaruto)
 		{
 			unschedule(schedule_selector(CharacterBase::resumeAction));
@@ -210,6 +235,12 @@ public:
 			_nAttackHoldTime = 0.0f;
 			_triggeredRikudouHold = false;
 		}
+		if (_rikudouBuffed)
+		{
+			endRikudouStance();
+			CharacterBase::resumeAction(dt);
+			return;
+		}
 		if (inGudodamaStance() && _gudodamaArmed && _state != State::DEAD)
 		{
 			if (!(notFindHero(0) && notFindFlog(0) && notFindTower(0)) && _mainTarget && skillSPC3Array &&
@@ -229,6 +260,59 @@ public:
 	}
 
 private:
+	// skill01/skill02 -> skillSPC1/skillSPC2 (pack skill10/skill11), data included
+	void beginRikudouStance()
+	{
+		if (_rikudouBuffed)
+			return;
+		_rikudouBuffed = true;
+		if (skillSPC1Array)
+		{
+			_baseS1 = {getSAttackValue1(), _sAttackType1, _sAttackRangeX1, _sAttackRangeY1};
+			setSkill1Action(createAnimation(skillSPC1Array, 10, false, true));
+			setSAttackValue1(getSpcAttackValue1());
+			_sAttackType1 = _spcAttackType1;
+			_sAttackRangeX1 = _spcAttackRangeX1;
+			_sAttackRangeY1 = _spcAttackRangeY1;
+		}
+		if (skillSPC2Array)
+		{
+			_baseS2 = {getSAttackValue2(), _sAttackType2, _sAttackRangeX2, _sAttackRangeY2};
+			setSkill2Action(createAnimation(skillSPC2Array, 10, false, true));
+			setSAttackValue2(getSpcAttackValue2());
+			_sAttackType2 = _spcAttackType2;
+			_sAttackRangeX2 = _spcAttackRangeX2;
+			_sAttackRangeY2 = _spcAttackRangeY2;
+		}
+	}
+
+	void endRikudouStance()
+	{
+		_skillChangeBuffValue = 0;
+		if (!_rikudouBuffed)
+			return;
+		_rikudouBuffed = false;
+		setSkill1Action(createAnimation(skill1Array, 10, false, true));
+		setSkill2Action(createAnimation(skill2Array, 10, false, true));
+		if (!_baseS1.type.empty())
+		{
+			setSAttackValue1(_baseS1.value);
+			_sAttackType1 = _baseS1.type;
+			_sAttackRangeX1 = _baseS1.rangeX;
+			_sAttackRangeY1 = _baseS1.rangeY;
+		}
+		if (!_baseS2.type.empty())
+		{
+			setSAttackValue2(_baseS2.value);
+			_sAttackType2 = _baseS2.type;
+			_sAttackRangeX2 = _baseS2.rangeX;
+			_sAttackRangeY2 = _baseS2.rangeY;
+		}
+		_baseS1 = {};
+		_baseS2 = {};
+		removeActiveBuff("cBuff");
+	}
+
 	bool inGudodamaStance() { return getName() == HeroEnum::FinalNaruto && _skillChangeBuffValue == 17; }
 
 	void launchGudodama()
@@ -325,4 +409,15 @@ private:
 	float _nAttackHoldTime = 0.0f;
 	bool _inRikudouHold = false;
 	bool _triggeredRikudouHold = false;
+
+	struct SkillData
+	{
+		uint32_t value = 0;
+		string type;
+		int rangeX = 0;
+		int rangeY = 0;
+	};
+	bool _rikudouBuffed = false;
+	SkillData _baseS1;
+	SkillData _baseS2;
 };

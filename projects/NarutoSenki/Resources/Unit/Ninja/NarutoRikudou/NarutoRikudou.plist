@@ -4,304 +4,382 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>NarutoRikudou_FinS5_09</key>
+		<key>NarutoRikudou_Bunshin_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{958,1262},{495,388}}</string>
+			<string>{{1946,632},{96,96}}</string>
 			<key>offset</key>
-			<string>{19.5,-54}</string>
+			<string>{147,-51.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{35,53},{495,388}}</string>
+			<string>{{220,94},{96,96}}</string>
 			<key>sourceSize</key>
-			<string>{526,386}</string>
+			<string>{242,181}</string>
 		</dict>
-		<key>NarutoRikudou_FinS5_11</key>
+		<key>NarutoRikudou_Bunshin_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1013,1652},{494,384}}</string>
+			<string>{{1826,1896},{211,150}}</string>
 			<key>offset</key>
-			<string>{10,-56}</string>
+			<string>{68.5,-28.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{26,57},{494,384}}</string>
+			<string>{{84,44},{211,150}}</string>
 			<key>sourceSize</key>
-			<string>{526,386}</string>
+			<string>{242,181}</string>
 		</dict>
-		<key>NarutoRikudou_FinS5_12</key>
+		<key>NarutoRikudou_Bunshin_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1568,422},{478,380}}</string>
+			<string>{{1961,1},{84,94}}</string>
 			<key>offset</key>
-			<string>{15,-58}</string>
+			<string>{28,-62.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{39,61},{478,380}}</string>
+			<string>{{107,106},{84,94}}</string>
 			<key>sourceSize</key>
-			<string>{526,386}</string>
+			<string>{242,181}</string>
 		</dict>
-		<key>NarutoRikudou_FinS5_13</key>
+		<key>NarutoRikudou_Four_Tail_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1652},{495,388}}</string>
+			<string>{{1961,451},{85,57}}</string>
 			<key>offset</key>
-			<string>{19.5,-54}</string>
+			<string>{-70,-3}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{35,53},{495,388}}</string>
+			<string>{{-65,12},{85,57}}</string>
 			<key>sourceSize</key>
-			<string>{526,386}</string>
+			<string>{95,75}</string>
 		</dict>
-		<key>NarutoRikudou_FinS5_14</key>
+		<key>NarutoRikudou_Kurama_24</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1509,1649},{489,385}}</string>
+			<string>{{1106,1608},{371,426}}</string>
 			<key>offset</key>
-			<string>{17.5,-55.5}</string>
+			<string>{-92,-23.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{36,56},{489,385}}</string>
+			<string>{{-16,29},{371,426}}</string>
 			<key>sourceSize</key>
-			<string>{526,386}</string>
+			<string>{523,437}</string>
 		</dict>
-		<key>NarutoRikudou_FinS5_15</key>
+		<key>NarutoRikudou_Ledakan_Skill04_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1455,1263},{494,384}}</string>
+			<string>{{1,1609},{542,427}}</string>
 			<key>offset</key>
-			<string>{10,-56}</string>
+			<string>{10.5,-68.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{26,57},{494,384}}</string>
+			<string>{{18,69},{542,427}}</string>
 			<key>sourceSize</key>
-			<string>{526,386}</string>
+			<string>{557,428}</string>
 		</dict>
-		<key>NarutoRikudou_FinS5_17</key>
+		<key>NarutoRikudou_Ledakan_Skill04_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1279},{519,369}}</string>
+			<string>{{1480,1473},{553,421}}</string>
 			<key>offset</key>
-			<string>{-1.5,-63.5}</string>
+			<string>{10,-73.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,72},{519,369}}</string>
+			<string>{{12,77},{553,421}}</string>
 			<key>sourceSize</key>
-			<string>{526,386}</string>
+			<string>{557,428}</string>
 		</dict>
-		<key>NarutoRikudou_FinS5_18</key>
+		<key>NarutoRikudou_Ledakan_Skill04_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{498,1652},{513,370}}</string>
+			<string>{{1480,1046},{557,425}}</string>
 			<key>offset</key>
-			<string>{-3.5,-63}</string>
+			<string>{10,-72.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{3,71},{513,370}}</string>
+			<string>{{10,74},{557,425}}</string>
 			<key>sourceSize</key>
-			<string>{526,386}</string>
+			<string>{557,428}</string>
 		</dict>
-		<key>NarutoRikudou_FinS5_20</key>
+		<key>NarutoRikudou_Ledakan_Skill04_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{522,1279},{416,363}}</string>
+			<string>{{545,1608},{559,414}}</string>
 			<key>offset</key>
-			<string>{-7,-66.5}</string>
+			<string>{10,-78}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{48,78},{416,363}}</string>
+			<string>{{9,85},{559,414}}</string>
 			<key>sourceSize</key>
-			<string>{526,386}</string>
+			<string>{557,428}</string>
 		</dict>
-		<key>NarutoRikudou_FinTuji_10</key>
+		<key>NarutoRikudou_Ledakan_Skill04_16</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,862},{482,407}}</string>
+			<string>{{1479,1896},{345,151}}</string>
 			<key>offset</key>
-			<string>{-16.5,-82.5}</string>
+			<string>{12,-199.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{4,98},{482,407}}</string>
+			<string>{{118,338},{345,151}}</string>
 			<key>sourceSize</key>
-			<string>{523,438}</string>
+			<string>{557,428}</string>
 		</dict>
-		<key>NarutoRikudou_FinTuji_11</key>
+		<key>NarutoRikudou_Ledakan_Skill05_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{485,858},{471,419}}</string>
+			<string>{{1477,523},{467,521}}</string>
 			<key>offset</key>
-			<string>{-17,-76.5}</string>
+			<string>{-234.5,-6.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{9,86},{471,419}}</string>
+			<string>{{-219,37},{467,521}}</string>
 			<key>sourceSize</key>
-			<string>{523,438}</string>
+			<string>{498,582}</string>
 		</dict>
-		<key>NarutoRikudou_FinTuji_13</key>
+		<key>NarutoRikudou_Ledakan_Skill05_20</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1054,1},{524,418}}</string>
+			<string>{{1489,1},{470,515}}</string>
 			<key>offset</key>
-			<string>{-0.5,-79}</string>
+			<string>{-243,11.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,89},{524,418}}</string>
+			<string>{{-229,22},{470,515}}</string>
 			<key>sourceSize</key>
-			<string>{523,438}</string>
+			<string>{498,582}</string>
 		</dict>
-		<key>NarutoRikudou_FinTuji_14</key>
+		<key>NarutoRikudou_Ledakan_Skill05_21</key>
 		<dict>
 			<key>frame</key>
-			<string>{{528,1},{524,434}}</string>
+			<string>{{1000,1},{487,520}}</string>
 			<key>offset</key>
-			<string>{-0.5,-69}</string>
+			<string>{-241.5,1}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,71},{524,434}}</string>
+			<string>{{-236,30},{487,520}}</string>
 			<key>sourceSize</key>
-			<string>{523,438}</string>
+			<string>{498,582}</string>
 		</dict>
-		<key>NarutoRikudou_FinTuji_15</key>
+		<key>NarutoRikudou_Ledakan_Skill05_22</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1},{525,436}}</string>
+			<string>{{499,1070},{493,528}}</string>
 			<key>offset</key>
-			<string>{0,-68}</string>
+			<string>{-240.5,7}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,69},{525,436}}</string>
+			<string>{{-238,20},{493,528}}</string>
 			<key>sourceSize</key>
-			<string>{523,438}</string>
+			<string>{498,582}</string>
 		</dict>
-		<key>NarutoRikudou_FinTuji_16</key>
+		<key>NarutoRikudou_Ledakan_Skill05_23</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1025,841},{484,419}}</string>
+			<string>{{502,1},{496,530}}</string>
 			<key>offset</key>
-			<string>{-5.5,-78.5}</string>
+			<string>{-240,6}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{14,88},{484,419}}</string>
+			<string>{{-239,20},{496,530}}</string>
 			<key>sourceSize</key>
-			<string>{523,438}</string>
+			<string>{498,582}</string>
 		</dict>
-		<key>NarutoRikudou_FinTuji_17</key>
+		<key>NarutoRikudou_Ledakan_Skill05_24</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,439},{482,421}}</string>
+			<string>{{499,536},{497,532}}</string>
 			<key>offset</key>
-			<string>{6.5,-79.5}</string>
+			<string>{-240.5,6}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{27,88},{482,421}}</string>
+			<string>{{-240,19},{497,532}}</string>
 			<key>sourceSize</key>
-			<string>{523,438}</string>
+			<string>{498,582}</string>
 		</dict>
-		<key>NarutoRikudou_FinTuji_18</key>
+		<key>NarutoRikudou_Ledakan_Skill05_25</key>
 		<dict>
 			<key>frame</key>
-			<string>{{528,437},{495,419}}</string>
+			<string>{{1,1},{499,533}}</string>
 			<key>offset</key>
-			<string>{6,-78.5}</string>
+			<string>{-239.5,5.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{20,88},{495,419}}</string>
+			<string>{{-240,19},{499,533}}</string>
 			<key>sourceSize</key>
-			<string>{523,438}</string>
+			<string>{498,582}</string>
 		</dict>
-		<key>NarutoRikudou_FinTuji_19</key>
+		<key>NarutoRikudou_Ledakan_Skill05_26</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1054,421},{512,418}}</string>
+			<string>{{1,1073},{496,534}}</string>
 			<key>offset</key>
-			<string>{-2.5,-77}</string>
+			<string>{-241,4}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{3,87},{512,418}}</string>
+			<string>{{-240,20},{496,534}}</string>
 			<key>sourceSize</key>
-			<string>{523,438}</string>
+			<string>{498,582}</string>
 		</dict>
-		<key>NarutoRikudou_FinTuji_20</key>
+		<key>NarutoRikudou_Ledakan_Skill05_27</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1511,841},{482,420}}</string>
+			<string>{{1,536},{496,535}}</string>
 			<key>offset</key>
-			<string>{-9.5,-79}</string>
+			<string>{-242,3.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{11,88},{482,420}}</string>
+			<string>{{-241,20},{496,535}}</string>
 			<key>sourceSize</key>
-			<string>{523,438}</string>
+			<string>{498,582}</string>
 		</dict>
-		<key>NarutoRikudou_FinTuji_21</key>
+		<key>NarutoRikudou_Ledakan_Skill05_28</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1580,1},{451,419}}</string>
+			<string>{{994,1070},{484,536}}</string>
 			<key>offset</key>
-			<string>{-4,-77.5}</string>
+			<string>{-245,2}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{32,87},{451,419}}</string>
+			<string>{{-238,21},{484,536}}</string>
 			<key>sourceSize</key>
-			<string>{523,438}</string>
+			<string>{498,582}</string>
 		</dict>
-		<key>NarutoRikudou_Idle_04</key>
+		<key>NarutoRikudou_Ledakan_Skill05_29</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1951,1464},{90,102}}</string>
+			<string>{{998,533},{477,534}}</string>
 			<key>offset</key>
-			<string>{2.5,-5}</string>
+			<string>{-245.5,3}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,4},{90,102}}</string>
+			<string>{{-235,21},{477,534}}</string>
 			<key>sourceSize</key>
-			<string>{88,100}</string>
+			<string>{498,582}</string>
 		</dict>
-		<key>NarutoRikudou_Skill02_02</key>
+		<key>NarutoRikudou_NAttack_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1951,1263},{96,99}}</string>
+			<string>{{1961,97},{86,88}}</string>
 			<key>offset</key>
-			<string>{-6.5,-51.5}</string>
+			<string>{7,-35}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{115,96},{96,99}}</string>
+			<string>{{95,63},{86,88}}</string>
 			<key>sourceSize</key>
-			<string>{339,188}</string>
+			<string>{262,144}</string>
 		</dict>
-		<key>NarutoRikudou_Skill04_46</key>
+		<key>NarutoRikudou_NAttack_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1951,1364},{96,98}}</string>
+			<string>{{1961,363},{82,86}}</string>
 			<key>offset</key>
-			<string>{2.5,-5}</string>
+			<string>{5,-34}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{18,4},{96,98}}</string>
+			<string>{{95,63},{82,86}}</string>
 			<key>sourceSize</key>
-			<string>{126,96}</string>
+			<string>{262,144}</string>
+		</dict>
+		<key>NarutoRikudou_NAttack_23</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1946,826},{93,95}}</string>
+			<key>offset</key>
+			<string>{-10.5,-39.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{74,64},{93,95}}</string>
+			<key>sourceSize</key>
+			<string>{262,144}</string>
+		</dict>
+		<key>NarutoRikudou_NAttack_24</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1946,923},{93,95}}</string>
+			<key>offset</key>
+			<string>{-10.5,-39.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{74,64},{93,95}}</string>
+			<key>sourceSize</key>
+			<string>{262,144}</string>
+		</dict>
+		<key>NarutoRikudou_Skill02_24</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1946,518},{91,112}}</string>
+			<key>offset</key>
+			<string>{9.5,-56}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{58,107},{91,112}}</string>
+			<key>sourceSize</key>
+			<string>{187,214}</string>
+		</dict>
+		<key>NarutoRikudou_Skill05_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1946,730},{97,94}}</string>
+			<key>offset</key>
+			<string>{0,-61}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{78,108},{97,94}}</string>
+			<key>sourceSize</key>
+			<string>{254,188}</string>
+		</dict>
+		<key>NarutoRikudou_Skill10_06</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1961,187},{85,87}}</string>
+			<key>offset</key>
+			<string>{10,-108}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{130,211},{85,87}}</string>
+			<key>sourceSize</key>
+			<string>{324,293}</string>
+		</dict>
+		<key>NarutoRikudou_Skill11_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1961,276},{86,85}}</string>
+			<key>offset</key>
+			<string>{-5,-37.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{130,70},{86,85}}</string>
+			<key>sourceSize</key>
+			<string>{355,150}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -311,7 +389,7 @@
 		<key>realTextureFileName</key>
 		<string>NarutoRikudou.png</string>
 		<key>size</key>
-		<string>{2048,2042}</string>
+		<string>{2048,2048}</string>
 		<key>textureFileName</key>
 		<string>NarutoRikudou.png</string>
 	</dict>
