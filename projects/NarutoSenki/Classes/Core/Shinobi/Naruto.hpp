@@ -180,7 +180,7 @@ class Naruto : public Hero
 		_isOnlySkillLocked = true;
 
 		setTempAttackValue1(getNAttackValue());
-		setNAttackValue(960);
+		setNAttackValue(getSpcAttackValue3());
 
 		_nAttackRangeX = _spcAttackRangeX3;
 		_nAttackRangeY = _spcAttackRangeY3;
@@ -556,7 +556,7 @@ class Naruto : public Hero
 		if (getName() == HeroEnum::RikudoNaruto)
 		{
 			setTempAttackValue1(getNAttackValue());
-			setNAttackValue(560);
+			setNAttackValue(getSpcAttackValue3());
 		}
 
 		setWalkSpeed(320);

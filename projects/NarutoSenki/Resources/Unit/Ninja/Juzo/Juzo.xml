@@ -336,7 +336,7 @@
     <action name="skill12">
         <data>
             <p type="attackType">nAttack</p>
-            <p type="attackValue">10</p>
+            <p type="attackValue">480</p>
             <p type="attackRangeX">10</p>
             <p type="attackRangeY">48</p>
             <p type="cd">0</p>

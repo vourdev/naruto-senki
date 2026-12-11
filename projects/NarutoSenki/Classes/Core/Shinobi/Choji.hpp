@@ -149,7 +149,7 @@ class Choji : public Hero
 		_originNAttackType = _nAttackType;
 		_nAttackType = _spcAttackType3;
 
-		setNAttackValue(getNAttackValue() + 460);
+		setNAttackValue(getNAttackValue() + getSpcAttackValue3());
 		_nAttackRangeX = 32;
 		_nAttackRangeY = 48;
 		_isOnlySkillLocked = true;
@@ -165,7 +165,7 @@ class Choji : public Hero
 
 	void resumeAction(float dt) override
 	{
-		setNAttackValue(getNAttackValue() - 460);
+		setNAttackValue(getNAttackValue() - getSpcAttackValue3());
 		_nAttackRangeX = 16;
 		_nAttackRangeY = 48;
 		_nAttackType = _originNAttackType;
@@ -197,7 +197,7 @@ class Choji : public Hero
 	{
 		unschedule(schedule_selector(Choji::resumeAction));
 
-		setNAttackValue(getNAttackValue() - 460);
+		setNAttackValue(getNAttackValue() - getSpcAttackValue3());
 		_nAttackRangeX = 16;
 		_nAttackRangeY = 48;
 

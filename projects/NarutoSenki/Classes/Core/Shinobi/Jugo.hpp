@@ -137,7 +137,7 @@ class Jugo : public Hero
 	void changeAction() override
 	{
 		setTempAttackValue1(getNAttackValue());
-		setNAttackValue(980);
+		setNAttackValue(getSpcAttackValue3());
 
 		_isOnlySkillLocked = true;
 

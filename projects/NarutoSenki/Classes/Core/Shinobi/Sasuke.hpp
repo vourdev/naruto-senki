@@ -259,7 +259,7 @@ protected:
 
 			_isOnlySkillLocked = true;
 			setTempAttackValue1(getNAttackValue());
-			setNAttackValue(560);
+			setNAttackValue(getSpcAttackValue3());
 
 			_nAttackRangeX = _spcAttackRangeX3;
 			_nAttackRangeY = _spcAttackRangeY3;
@@ -488,7 +488,7 @@ protected:
 		_originSpeed = 224;
 		if (hasTempAttackValue1())
 		{
-			int gained = MAX(0, (int)getNAttackValue() - 1160);
+			int gained = MAX(0, (int)getNAttackValue() - (int)getSpcAttackValue3());
 			setNAttackValue(getTempAttackValue1() + gained);
 			setTempAttackValue1(0);
 		}
@@ -512,7 +512,7 @@ protected:
 			_originSpeed = 192;
 
 			setTempAttackValue1(getNAttackValue());
-			setNAttackValue(1160);
+			setNAttackValue(getSpcAttackValue3());
 
 			_nAttackRangeX = 156;
 			_nAttackRangeY = 64;

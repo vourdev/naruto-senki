@@ -47,7 +47,7 @@ class Juzo : public GenericShinobi
 			_originSpeed = 160;
 
 			setTempAttackValue1(getNAttackValue());
-			setNAttackValue(550);
+			setNAttackValue(getSpcAttackValue3());
 
 			_nAttackRangeX = 80;
 			_nAttackRangeY = 48;

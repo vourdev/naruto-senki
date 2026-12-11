@@ -178,18 +178,18 @@ BUFF_TRANSFORM_ATTACK = {"Hamura": "skill12",
 SWING_INTERVAL = 1.5
 # Stance skills (cBuff 17/18) whose class changeAction() swaps nAttack for skillSPC3Array (skill12,
 # SPC2 = skill11) and sets a new nAttack value for attackRangeY s. value_from: "xml" = the swing
-# action's attackValue (getSpcAttackValueN), "cpp" = `value` hardcoded in Classes/Core/Shinobi,
-# "add" = nAttack attackValue + `value`. Hardcoded values move to XML in Task 2.
+# action's attackValue (getSpcAttackValue3), "add" = nAttack attackValue + `value` when given (literal
+# still in C++), else + the swing action's attackValue.
 STANCE_NATTACK = {
-    "ImmortalSasuke": {"skill": "skill03", "swing_action": "skill12", "value_from": "cpp", "value": 1160},  # Sasuke.hpp
+    "ImmortalSasuke": {"skill": "skill03", "swing_action": "skill12", "value_from": "xml"},  # Sasuke.hpp
     "Suigetsu": {"skill": "skill03", "swing_action": "skill12", "value_from": "xml"},     # Suigetsu.hpp _waterAttack
-    # Zetsu.hpp (fallback 1960). skill03 attackRangeY is 0 in XML (counted as 1 swing); the cap test covers it.
+    # Zetsu.hpp. skill03 attackRangeY is 0 in XML (counted as 1 swing); the cap test covers it.
     "Zetsu": {"skill": "skill03", "swing_action": "skill12", "value_from": "xml"},
-    "Jugo": {"skill": "skill03", "swing_action": "skill12", "value_from": "cpp", "value": 980},   # Jugo.hpp
-    "Juzo": {"skill": "skill05", "swing_action": "skill12", "value_from": "cpp", "value": 550},   # Juzo.hpp
-    "Naruto": {"skill": "skill05", "swing_action": "skill12", "value_from": "cpp", "value": 960},  # changeAction_Naruto
-    "RikudoNaruto": {"skill": "skill05", "swing_action": "skill12", "value_from": "cpp", "value": 560},
-    "Choji": {"skill": "skill05", "swing_action": "skill12", "value_from": "add", "value": 460},   # Choji.hpp
+    "Jugo": {"skill": "skill03", "swing_action": "skill12", "value_from": "xml"},   # Jugo.hpp
+    "Juzo": {"skill": "skill05", "swing_action": "skill12", "value_from": "xml"},   # Juzo.hpp
+    "Naruto": {"skill": "skill05", "swing_action": "skill12", "value_from": "xml"},  # changeAction_Naruto
+    "RikudoNaruto": {"skill": "skill05", "swing_action": "skill12", "value_from": "xml"},  # changeAction_RikudoNaruto
+    "Choji": {"skill": "skill05", "swing_action": "skill12", "value_from": "add"},   # Choji.hpp: nAttack + skill12
     # NarutoKuramaLink.hpp beginRikudouStance: S1/S2 play skill10/skill11 during the stance (no nAttack swap).
     "NarutoRikudou": {"skill": "skill03", "swing_action": None},
     "Tsunade": {"skill": "skill05", "swing_action": "skill12", "value_from": "add", "value": 250},  # Tsunade.hpp
@@ -364,10 +364,9 @@ def stance_swing(hero, form_root=None):
         return 0.0, 0
     sp, sev = acts.get(cfg["swing_action"], ({}, []))
     src = cfg["value_from"]
-    if src == "cpp":
-        value = float(cfg["value"])
-    elif src == "add":
-        value = _num(acts.get("nAttack", ({}, []))[0].get("attackValue")) + cfg["value"]
+    if src == "add":
+        bonus = cfg["value"] if "value" in cfg else _num(sp.get("attackValue"))
+        value = _num(acts.get("nAttack", ({}, []))[0].get("attackValue")) + bonus
     else:
         value = _num(sp.get("attackValue"))
     return value, _hits(sev)
