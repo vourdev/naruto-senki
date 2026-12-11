@@ -1,0 +1,11 @@
+Audio/UzumakiAshina/Slash1.ogg
+Audio/UzumakiAshina/Ashina_skill2.ogg
+Audio/UzumakiAshina/Ashina_skill2_2.ogg
+Audio/UzumakiAshina/Ashina_skill3.ogg
+Audio/UzumakiAshina/weishoupao.ogg
+Audio/UzumakiAshina/Suzou_effect.ogg
+Audio/UzumakiAshina/Slash2.ogg
+Audio/Effect/combo2.ogg
+Audio/Effect/combo3.ogg
+Audio/Effect/poof.ogg
+Audio/Effect/blade.ogg

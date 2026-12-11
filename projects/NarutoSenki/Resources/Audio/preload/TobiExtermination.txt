@@ -1,0 +1,12 @@
+Audio/Ougis/TobiExtermination_ougis.ogg
+Audio/Effect/ougis.ogg
+Audio/TobiExtermination/kamui.ogg
+Audio/TobiExtermination/ioyu_190_6.ogg
+Audio/TobiExtermination/Tobi_dead.ogg
+Audio/TobiExtermination/NATTACK.ogg
+Audio/TobiExtermination/S1.ogg
+Audio/TobiExtermination/S2.ogg
+Audio/TobiExtermination/S3.ogg
+Audio/TobiExtermination/S4.ogg
+Audio/TobiExtermination/S5.ogg
+Audio/Intro/TobiExtermination.ogg

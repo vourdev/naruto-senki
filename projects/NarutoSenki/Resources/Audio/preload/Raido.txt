@@ -1,0 +1,16 @@
+Audio/Effect/ougis.ogg
+Audio/Raido/Raido-2.ogg
+Audio/Raido/Raido-1.ogg
+Audio/Aoba/Aoba_skill2-1.ogg
+Audio/Effect/damage_o.ogg
+Audio/Effect/combo1.ogg
+Audio/Effect/kong.ogg
+Audio/Effect/slash1.ogg
+Audio/Effect/blade_damage11.ogg
+Audio/Effect/srng1.ogg
+Audio/Effect/srng.ogg
+Audio/Effect/goukamesshitsu.ogg
+Audio/Effect/ping.ogg
+Audio/Effect/dash_eff.ogg
+Audio/Effect/Samuraishodo.ogg
+Audio/Intro/Raido.ogg

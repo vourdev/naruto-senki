@@ -1,0 +1,17 @@
+Audio/Ougis/Choji_ougis.ogg
+Audio/Effect/ougis.ogg
+Audio/Choji/Choji_hurt.ogg
+Audio/Choji/Choji_dead.ogg
+Audio/Choji/Choji_combo.ogg
+Audio/Choji/Choji_skill1.ogg
+Audio/Choji/Choji_skill2.ogg
+Audio/Choji/Choji_skill3.ogg
+Audio/Choji/Choji_skill4.ogg
+Audio/Choji/Choji_skill10.ogg
+Audio/Effect/combo1.ogg
+Audio/Effect/combo2.ogg
+Audio/Effect/combo3.ogg
+Audio/Effect/damage_l.ogg
+Audio/Effect/damage_h.ogg
+Audio/Effect/damage_k.ogg
+Audio/Intro/Choji.ogg

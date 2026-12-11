@@ -1,0 +1,16 @@
+Audio/Ougis/Ao_ougis.ogg
+Audio/Effect/ougis.ogg
+Audio/Ao/Ao-01.ogg
+Audio/Ao/Ao-02.ogg
+Audio/Ao/Ao-03.ogg
+Audio/Ao/Ao-04.ogg
+Audio/Ao/Ao-05.ogg
+Audio/Effect/combo1.ogg
+Audio/Effect/combo2.ogg
+Audio/Effect/baiyan.ogg
+Audio/Effect/bom.ogg
+Audio/Effect/damage_o2.ogg
+Audio/Effect/damage_haken.ogg
+Audio/Effect/water_effect.ogg
+Audio/Effect/susano1.ogg
+Audio/Intro/Ao.ogg

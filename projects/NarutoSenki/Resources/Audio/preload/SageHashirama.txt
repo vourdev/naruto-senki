@@ -1,0 +1,15 @@
+Audio/Ougis/SageHashirama_ougis.ogg
+Audio/Hashirama/hurt.ogg
+Audio/Hashirama/dead.ogg
+Audio/Hashirama/sage_skill1.ogg
+Audio/Hashirama/sage_skill1_2.ogg
+Audio/Hashirama/myojinmon.ogg
+Audio/Hashirama/myojinmon1.ogg
+Audio/Hashirama/sage_skill2.ogg
+Audio/Hashirama/sage_skill3.ogg
+Audio/Hashirama/sage_skill4.ogg
+Audio/Hashirama/sage_skill4_1.ogg
+Audio/Hashirama/sage_skill4_2.ogg
+Audio/Hashirama/sage_skill5.ogg
+Audio/Effect/damage_l.ogg
+Audio/Effect/damage_o.ogg

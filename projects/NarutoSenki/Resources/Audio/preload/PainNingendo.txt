@@ -1,0 +1,17 @@
+Audio/Ougis/PainNingendo_ougis.ogg
+Audio/PainNingendo/combo1.ogg
+Audio/PainNingendo/combo3.ogg
+Audio/PainNingendo/combo2.ogg
+Audio/PainNingendo/NingenSkill1.ogg
+Audio/PainNingendo/NingenSkill1Fx.ogg
+Audio/PainNingendo/NingenSkill2Voice.ogg
+Audio/PainNingendo/NingenSkill2Hit.ogg
+Audio/PainNingendo/Effect1.ogg
+Audio/PainNingendo/NingenSkill2Gakido.ogg
+Audio/PainNingendo/poof.ogg
+Audio/PainNingendo/NingenSkill3.ogg
+Audio/PainNingendo/SummonSFX.ogg
+Audio/PainNingendo/NingenSkill4.ogg
+Audio/PainNingendo/NingenSkill5.ogg
+Audio/Effect/combo1.ogg
+Audio/Intro/PainNingendo.ogg

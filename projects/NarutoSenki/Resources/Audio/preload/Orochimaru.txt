@@ -1,0 +1,17 @@
+Audio/Ougis/Orochimaru_ougis.ogg
+Audio/Effect/ougis.ogg
+Audio/Orochimaru/Orochimaru_hurt.ogg
+Audio/Orochimaru/Orochimaru_dead.ogg
+Audio/Orochimaru/Orochimaru_combo.ogg
+Audio/Orochimaru/Orochimaru_skill1.ogg
+Audio/Orochimaru/Orochimaru_skill2.ogg
+Audio/Orochimaru/Orochimaru_skill3.ogg
+Audio/Orochimaru/Orochimaru_skill3_1.ogg
+Audio/Orochimaru/Orochimaru_skill4.ogg
+Audio/Orochimaru/Orochimaru_skill5.ogg
+Audio/Orochimaru/Orochimaru_skill5_1.ogg
+Audio/Effect/combo1.ogg
+Audio/Effect/combo2.ogg
+Audio/Effect/damage_l.ogg
+Audio/Effect/poof.ogg
+Audio/Intro/Orochimaru.ogg

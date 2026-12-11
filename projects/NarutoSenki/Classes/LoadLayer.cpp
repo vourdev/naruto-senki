@@ -6,6 +6,8 @@
 #include "UI/NswosOptions.hpp"
 #include "Utils/FormSheets.hpp"
 #include "Enums/Audio.hpp"
+#include <algorithm>
+#include <set>
 
 LoadLayer::LoadLayer()
 {
@@ -94,6 +96,7 @@ void LoadLayer::preloadIMG()
 	SimpleAudioEngine::sharedEngine()->preloadEffect(BATTLE_START_SOUND);
 	SimpleAudioEngine::sharedEngine()->preloadEffect(BATTLE_START1_SOUND);
 	SimpleAudioEngine::sharedEngine()->preloadEffect(KILL1_SOUND);
+	preloadMatchAudio(loadVector);
 
 	// Loading screen (reference SelectLayer:onTips): a random cinematic tips image
 	// zooms in from 1.365 to 0.465 (full screen), an English tip at the bottom, the Tomoe
@@ -147,6 +150,48 @@ void LoadLayer::preloadIMG()
 	// it never covers the "Battle Start" voice.
 	scheduleOnce(schedule_selector(LoadLayer::playStartJingle), kStartJingleDelay);
 	scheduleOnce(schedule_selector(LoadLayer::onLoadFinish), kLoadingSeconds);
+}
+
+void LoadLayer::preloadMatchAudio(const std::vector<std::string> &heroes)
+{
+	auto *audio = SimpleAudioEngine::sharedEngine();
+	for (const char *kill : {"kill2_1", "kill2_2", "kill2_3", "kill2_4", "kill3_1", "kill3_2", "kill3_3", "kill3_4", "kill4"})
+		audio->preloadEffect(format("Audio/Menu/{}.ogg", kill).c_str());
+	if (heroes.empty())
+		return;
+
+	auto *fu = FileUtils::sharedFileUtils();
+	const size_t perHero = std::max<size_t>(1, kMatchAudioBudget / heroes.size());
+	std::set<std::string> done;
+	for (const auto &hero : heroes)
+	{
+		const auto path = format("Audio/preload/{}.txt", hero);
+		unsigned long size = 0;
+		unsigned char *data = fu->isFileExist(path) ? fu->getFileData(path.c_str(), "r", &size) : nullptr;
+		if (!data)
+		{
+			Diagnostics::logMissingAudio(hero.c_str(), path.c_str());
+			continue;
+		}
+		const std::string text(reinterpret_cast<const char *>(data), size);
+		delete[] data;
+		size_t taken = 0, pos = 0;
+		while (pos < text.size() && taken < perHero)
+		{
+			size_t end = text.find('\n', pos);
+			if (end == std::string::npos)
+				end = text.size();
+			std::string clip = text.substr(pos, end - pos);
+			pos = end + 1;
+			if (!clip.empty() && clip.back() == '\r')
+				clip.pop_back();
+			if (clip.empty())
+				continue;
+			++taken;
+			if (done.insert(clip).second)
+				audio->preloadEffect(clip.c_str());
+		}
+	}
 }
 
 static void toggleAtlasShards(const string &heroName, const string &suffix, bool unload, const string &subFolder = "")

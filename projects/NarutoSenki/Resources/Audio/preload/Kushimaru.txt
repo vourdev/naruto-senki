@@ -1,0 +1,16 @@
+Audio/Ougis/Kushimaru_ougis.ogg
+Audio/Effect/ougis.ogg
+Audio/Kushimaru/Kushimaru_skill1.ogg
+Audio/Kushimaru/nbr_effect.ogg
+Audio/Kushimaru/Kushimaru_skill2.ogg
+Audio/Kushimaru/Kushimaru_skill5_1.ogg
+Audio/Kushimaru/Kushimaru_skill4.ogg
+Audio/Kushimaru/Kushimaru_skill5_2.ogg
+Audio/Effect/damage_o.ogg
+Audio/Effect/poof.ogg
+Audio/Effect/combo1.ogg
+Audio/Effect/swng.ogg
+Audio/Effect/slash1.ogg
+Audio/Effect/suiryudan.ogg
+Audio/Effect/kong.ogg
+Audio/Intro/Kushimaru.ogg

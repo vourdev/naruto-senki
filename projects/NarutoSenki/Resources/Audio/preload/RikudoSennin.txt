@@ -1,0 +1,14 @@
+Audio/Shikamaru/Shikamaru_hurt.ogg
+Audio/Shikamaru/Shikamaru_dead.ogg
+Audio/RikudoSennin/Sleb.ogg
+Audio/RikudoSennin/Ptiwwwww.ogg
+Audio/RikudoSennin/Jeder.ogg
+Audio/RikudoSennin/Duar.ogg
+Audio/RikudoSennin/Slebew.ogg
+Audio/RikudoSennin/Aer.ogg
+Audio/RikudoSennin/Jutsu.ogg
+Audio/RikudoSennin/Nyot.ogg
+Audio/RikudoSennin/Ngueenng.ogg
+Audio/RikudoSennin/Meledug.ogg
+Audio/Effect/combo1.ogg
+Audio/Effect/blade_damage.ogg

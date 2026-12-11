@@ -1,0 +1,15 @@
+Audio/Ougis/Ibiki_ougis.ogg
+Audio/Effect/ougis.ogg
+Audio/Ibiki/NAttack.ogg
+Audio/Ibiki/Skill01.ogg
+Audio/Ibiki/Skill02.ogg
+Audio/Ibiki/Skill03.ogg
+Audio/Ibiki/Skill04.ogg
+Audio/Ibiki/Skill04_chainEffect.ogg
+Audio/Ibiki/Skill05_01.ogg
+Audio/Ibiki/Skill05_02.ogg
+Audio/Effect/damage_o.ogg
+Audio/Effect/poof.ogg
+Audio/Effect/combo1.ogg
+Audio/Effect/combo2.ogg
+Audio/Intro/Ibiki.ogg

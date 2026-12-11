@@ -1,0 +1,16 @@
+Audio/Ougis/Tenten_ougis.ogg
+Audio/Effect/ougis.ogg
+Audio/Tenten/Tenten_Hurt.ogg
+Audio/Tenten/Tenten_Death.ogg
+Audio/Tenten/Tenten_b_1.ogg
+Audio/Tenten/Tenten_s1_1.ogg
+Audio/Tenten/Tenten_s1_2.ogg
+Audio/Tenten/Tenten_s2_1.ogg
+Audio/Tenten/Tenten_s2_2.ogg
+Audio/Tenten/Tenten_s2_3.ogg
+Audio/Tenten/Tenten_s3_1.ogg
+Audio/Tenten/Tenten_s3_2.ogg
+Audio/Tenten/Tenten_s4_1.ogg
+Audio/Tenten/Tenten_s5_1.ogg
+Audio/Effect/combo1.ogg
+Audio/Intro/Tenten.ogg

@@ -1,0 +1,11 @@
+Audio/Akatsuchi/Combo1.ogg
+Audio/Akatsuchi/Combo2.ogg
+Audio/Akatsuchi/Combo3.ogg
+Audio/Akatsuchi/Skill01.ogg
+Audio/Akatsuchi/Skill02.ogg
+Audio/Akatsuchi/Skill03.ogg
+Audio/Akatsuchi/Skill03_1.ogg
+Audio/Akatsuchi/Skill04.ogg
+Audio/Akatsuchi/Skill05.ogg
+Audio/Akatsuchi/Skill05_1.ogg
+Audio/Akatsuchi/Skill05_2.ogg

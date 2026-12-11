@@ -1,0 +1,17 @@
+Audio/Ougis/Konan_ougis.ogg
+Audio/Effect/ougis.ogg
+Audio/Konan/hurt.ogg
+Audio/Konan/dead.ogg
+Audio/Konan/nattack.ogg
+Audio/Konan/skill1.ogg
+Audio/Konan/skill2.ogg
+Audio/Konan/skill3.ogg
+Audio/Konan/wind.ogg
+Audio/Konan/skill4.ogg
+Audio/Konan/shoot.ogg
+Audio/Effect/combo2.ogg
+Audio/Effect/break_sound.ogg
+Audio/Effect/bom.ogg
+Audio/Effect/break_sound2.ogg
+Audio/Effect/break_sound3.ogg
+Audio/Intro/Konan.ogg

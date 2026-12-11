@@ -1,0 +1,16 @@
+Audio/NagatoKid/hurt.ogg
+Audio/NagatoKid/dead.ogg
+Audio/NagatoKid/N1.ogg
+Audio/NagatoKid/N2.ogg
+Audio/NagatoKid/N3.ogg
+Audio/NagatoKid/Futon.ogg
+Audio/NagatoKid/windeffect.ogg
+Audio/NagatoKid/Suiton.ogg
+Audio/NagatoKid/Suiton2.ogg
+Audio/NagatoKid/Element.ogg
+Audio/NagatoKid/RinneUlt.ogg
+Audio/NagatoKid/RDamage.ogg
+Audio/NagatoKid/Repuso.ogg
+Audio/NagatoKid/Repuso2.ogg
+Audio/NagatoKid/Katon.ogg
+Audio/Intro/NagatoKid.ogg

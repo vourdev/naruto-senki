@@ -1,0 +1,8 @@
+Audio/Ougis/JinpachiMunashi_ougis.ogg
+Audio/JinpachiMunashi/Nattack1.ogg
+Audio/JinpachiMunashi/BomKertas.ogg
+Audio/JinpachiMunashi/JinpaciSkill2.ogg
+Audio/JinpachiMunashi/Effect1.ogg
+Audio/JinpachiMunashi/JinpaciSkill3.ogg
+Audio/JinpachiMunashi/JinpaciSkill5.ogg
+Audio/Intro/JinpachiMunashi.ogg

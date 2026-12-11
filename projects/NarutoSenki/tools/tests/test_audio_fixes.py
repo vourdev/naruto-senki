@@ -1,8 +1,12 @@
 import re
 import shutil
 import subprocess
+import sys
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import compress_hero_audio as cha  # noqa: E402
 
 PROJECT = Path(__file__).resolve().parents[2]
 REPO = PROJECT.parents[1]
@@ -97,6 +101,98 @@ class AudioFixesTest(unittest.TestCase):
     def test_stage_select_preloads_start_music(self):
         src = STAGE_SELECT.read_text()
         self.assertIn("audio.preloadSound(ns.music.START_MUSIC)", src)
+
+
+class MatchAudioPreloadTest(unittest.TestCase):
+    """Hero voices / ougi clips were decoded lazily on first use (late or lost): LoadLayer now preloads
+    each match hero's sound closure from Audio/preload/<Hero>.txt."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.manifests = cha.render_manifests()
+
+    def test_manifests_are_up_to_date(self):
+        on_disk = {p.name: p.read_text(encoding="utf-8") for p in cha.PRELOAD_DIR.glob("*.txt")}
+        self.assertEqual(on_disk, self.manifests,
+                         "Audio/preload is stale; run python3 tools/compress_hero_audio.py --manifest")
+
+    def test_every_roster_hero_has_a_manifest(self):
+        import narsen_lint as L
+        roster = {h for h in L.select_heroes_lua() if h != "None"} | set(L.transform_map().values())
+        self.assertEqual(sorted(h for h in roster if f"{h}.txt" not in self.manifests), [])
+
+    def test_manifest_paths_exist_case_exact_and_are_ogg(self):
+        res = PROJECT / "Resources"
+        for name, text in self.manifests.items():
+            for rel in text.splitlines():
+                self.assertTrue(rel.startswith("Audio/"), (name, rel))
+                path = res / rel
+                self.assertTrue(path.exists(), (name, rel))
+                self.assertIn(path.name, {p.name for p in path.parent.iterdir()}, (name, rel))
+                if rel.endswith(".ogg"):
+                    self.assertEqual(path.read_bytes()[:4], b"OggS", (name, rel))
+
+    def test_forms_and_ougi_ride_with_base_hero(self):
+        naruto = self.manifests["NarutoKuramaLink.txt"].splitlines()
+        self.assertTrue(any(r.startswith("Audio/FinalNaruto/") or "FinalNaruto" in r for r in naruto))
+        self.assertTrue(any("NarutoRikudou" in r for r in naruto))
+        self.assertTrue(any(r.startswith("Audio/Ougis/") for r in naruto))
+
+    def test_full_match_fits_sound_pool(self):
+        header = (PROJECT / "Classes" / "LoadLayer.h").read_text()
+        budget = int(re.search(r"kMatchAudioBudget = (\d+)", header).group(1))
+        self.assertEqual(budget, cha.MATCH_AUDIO_BUDGET)
+        # 8 largest manifests, each preloaded up to its share of the budget, plus the menu cues
+        lists = sorted((t.splitlines() for t in self.manifests.values()), key=len, reverse=True)[:8]
+        union = set().union(*(set(lst[: budget // 8]) for lst in lists))
+        menu = list((PROJECT / "Resources" / "Audio" / "Menu").glob("kill*.ogg")) + ["battle_start", "battle_start1",
+                                                                                     "start_music"]
+        cap = int(re.search(r"MAX_LOADED_SOUNDS\s*=\s*(\d+)", SOUND_JAVA.read_text()).group(1))
+        self.assertLessEqual(len(union) + len(menu), cap - 32, "leave room for lazily loaded hits")
+
+    def test_manifest_lists_ougi_cues_first(self):
+        for name, text in self.manifests.items():
+            tiers = [cha._tier(r) for r in text.splitlines()]
+            self.assertEqual(tiers, sorted(tiers), name)
+
+    def test_no_large_battle_clips(self):
+        self.assertEqual([str(p) for p in cha.large_clips()], [])
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg not installed")
+    def test_preloaded_clips_are_audible(self):
+        from concurrent.futures import ThreadPoolExecutor
+        clips = sorted({r for t in self.manifests.values() for r in t.splitlines()})
+
+        def peak(rel):
+            out = subprocess.run(["ffmpeg", "-nostats", "-i", str(PROJECT / "Resources" / rel), "-af",
+                                  "volumedetect", "-f", "null", "-"], capture_output=True, text=True,
+                                 errors="replace").stderr
+            m = re.search(r"max_volume: (-?[\d.]+) dB", out)
+            return rel, float(m.group(1)) if m else 0.0
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            quiet = [(rel, p) for rel, p in pool.map(peak, clips) if p < -10.0]
+        self.assertEqual(quiet, [])
+
+    def test_load_layer_preloads_match_audio(self):
+        src = LOAD_LAYER.read_text()
+        self.assertIn("void LoadLayer::preloadMatchAudio(const std::vector<std::string> &heroes)", src)
+        body = src[src.index("void LoadLayer::preloadMatchAudio("):]
+        body = body[: body.index("\n}\n")]
+        self.assertIn('"Audio/preload/{}.txt"', body)
+        self.assertIn("preloadEffect(", body)
+        self.assertIn("Diagnostics::logMissingAudio", body)
+        img = src[src.index("void LoadLayer::preloadIMG()"):src.index("void LoadLayer::perloadCharIMG")]
+        self.assertIn("preloadMatchAudio(loadVector)", img)
+        self.assertIn("preloadMatchAudio", (PROJECT / "Classes" / "LoadLayer.h").read_text())
+
+    def test_eviction_spares_cues_and_queued_sounds(self):
+        src = SOUND_JAVA.read_text()
+        body = src[src.index("private String pickEvictionCandidate()"):]
+        body = body[: body.index("\n\t}\n")]
+        self.assertIn("isCue(", body)
+        self.assertIn("isQueued(", body)
+        self.assertIn("NARSEN_WARN", body)
 
 
 if __name__ == "__main__":

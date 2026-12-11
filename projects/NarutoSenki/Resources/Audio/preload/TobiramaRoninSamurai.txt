@@ -1,0 +1,16 @@
+Audio/Ougis/TobiramaRoninSamurai_ougis.ogg
+Audio/Effect/ougis.ogg
+Audio/TobiramaRoninSamurai/Tobirama_hurt.ogg
+Audio/TobiramaRoninSamurai/Tobirama_dead.ogg
+Audio/TobiramaRoninSamurai/NAttack.ogg
+Audio/TobiramaRoninSamurai/Sk1.ogg
+Audio/TobiramaRoninSamurai/Sk2_0.ogg
+Audio/TobiramaRoninSamurai/Sk2_1.ogg
+Audio/TobiramaRoninSamurai/Sk3_0.ogg
+Audio/TobiramaRoninSamurai/Sk3_1.ogg
+Audio/TobiramaRoninSamurai/souzou.ogg
+Audio/TobiramaRoninSamurai/Sk4.ogg
+Audio/TobiramaRoninSamurai/sound.ogg
+Audio/TobiramaRoninSamurai/skill4_1.ogg
+Audio/TobiramaRoninSamurai/6.ogg
+Audio/Intro/TobiramaRoninSamurai.ogg

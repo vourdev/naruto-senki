@@ -1,0 +1,15 @@
+Audio/Ougis/Gaara_ougis.ogg
+Audio/Effect/ougis.ogg
+Audio/Gaara/Gaara_hurt.ogg
+Audio/Gaara/Gaara_dead.ogg
+Audio/Gaara/Gaara_combo.ogg
+Audio/Gaara/Gaara_skill0.ogg
+Audio/Gaara/Gaara_skill0_1.ogg
+Audio/Gaara/Gaara_skill2.ogg
+Audio/Gaara/Gaara_skill3.ogg
+Audio/Gaara/Gaara_skill5.ogg
+Audio/Gaara/Gaara_skill1.ogg
+Audio/Effect/combo1.ogg
+Audio/Effect/damage_i.ogg
+Audio/Effect/stick_damage.ogg
+Audio/Intro/Gaara.ogg

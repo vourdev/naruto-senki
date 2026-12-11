@@ -1,0 +1,35 @@
+Audio/Ougis/Yagura_ougis.ogg
+Audio/Effect/ougis.ogg
+Audio/Yagura/Y hurt2.mp3
+Audio/Yagura/Die3.ogg
+Audio/Yagura/Nn.ogg
+Audio/Yagura/Nn0.ogg
+Audio/Yagura/Y suiton.mp3
+Audio/Yagura/Y02.mp3
+Audio/Yagura/Y woria.mp3
+Audio/Yagura/Y sangureto.mp3
+Audio/Yagura/Y hea.mp3
+Audio/Yagura/Sanbi.mp3
+Audio/Effect/step1.mp3
+Audio/Effect/combo1.ogg
+Audio/Effect/combo4.ogg
+Audio/Effect/damage_c.ogg
+Audio/Effect/Water.mp3
+Audio/Effect/water.ogg
+Audio/Effect/wind3.ogg
+Audio/Effect/fly.ogg
+Audio/Effect/Kayu.ogg
+Audio/Effect/Gelembung1.ogg
+Audio/Effect/kiplosion.ogg
+Audio/Effect/Biju mode.mp3
+Audio/Effect/blade_damage.ogg
+Audio/Effect/mase_charge.ogg
+Audio/Effect/BEAM.ogg
+Audio/Effect/MonZombi.ogg
+Audio/Effect/hao_dash.ogg
+Audio/Effect/break_sound2.ogg
+Audio/Effect/log_roll.ogg
+Audio/Effect/charge2.ogg
+Audio/Effect/fire.ogg
+Audio/Effect/damage_h.ogg
+Audio/Intro/Yagura.ogg

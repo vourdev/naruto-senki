@@ -1,0 +1,17 @@
+Audio/Ougis/PainShurado_ougis.ogg
+Audio/PainShurado/Walk.ogg
+Audio/PainShurado/Shurado_Skill_1.ogg
+Audio/PainShurado/Shurado_ES1.ogg
+Audio/PainShurado/Shurado_ES2.ogg
+Audio/PainShurado/Shurado_ES2_1.ogg
+Audio/PainShurado/Shurado_ES3.ogg
+Audio/PainShurado/Shurado_ES3_1.ogg
+Audio/PainShurado/Shurado_ES4.ogg
+Audio/PainShurado/Shurado_ES4_1.ogg
+Audio/PainShurado/Pain_Tendo_Eff.ogg
+Audio/PainShurado/Pain_Tendo.ogg
+Audio/PainShurado/Pain_Tendo_EffSlash.ogg
+Audio/PainShurado/Lee.ogg
+Audio/Effect/combo1.ogg
+Audio/Effect/goukakyu.ogg
+Audio/Intro/PainShurado.ogg

@@ -1,0 +1,14 @@
+Audio/Ougis/Chojuro_ougis.ogg
+Audio/Chojuro/Chojuro_Atk.ogg
+Audio/Chojuro/Chojuro_Skill01.ogg
+Audio/Chojuro/Chojuro_Skill03.ogg
+Audio/Chojuro/Chojuro_Skill04.ogg
+Audio/Chojuro/Chojuro_Skill05_01.ogg
+Audio/Chojuro/Chojuro_Skill05_02.ogg
+Audio/Effect/damage_o.ogg
+Audio/Effect/poof.ogg
+Audio/Effect/combo1.ogg
+Audio/Effect/baiyan.ogg
+Audio/Effect/blade.ogg
+Audio/Effect/blade_damage.ogg
+Audio/Intro/Chojuro.ogg

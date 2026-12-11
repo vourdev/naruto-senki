@@ -1,0 +1,14 @@
+Audio/Ougis/Kimimaro_ougis.ogg
+Audio/Effect/ougis.ogg
+Audio/Kimimaro/Kimimaro_hurt.ogg
+Audio/Kimimaro/Kimimaro_dead.ogg
+Audio/Kimimaro/Kimimaro_combo.ogg
+Audio/Kimimaro/Kimimaro_skill1.ogg
+Audio/Kimimaro/Kimimaro_skill2.ogg
+Audio/Kimimaro/Kimimaro_skill3.ogg
+Audio/Kimimaro/Kimimaro_skill4_1.ogg
+Audio/Kimimaro/Kimimaro_skill4_2.ogg
+Audio/Kimimaro/Kimimaro_skill5.ogg
+Audio/Effect/kong.ogg
+Audio/Effect/blade_damage2.ogg
+Audio/Intro/Kimimaro.ogg

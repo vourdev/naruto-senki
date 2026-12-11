@@ -1,0 +1,15 @@
+Audio/MenmaUnmasked/ougis.ogg
+Audio/Effect/ougis.ogg
+Audio/MenmaUnmasked/N1.ogg
+Audio/MenmaUnmasked/N2.ogg
+Audio/MenmaUnmasked/N3.ogg
+Audio/MenmaUnmasked/N4.ogg
+Audio/MenmaUnmasked/N5.ogg
+Audio/MenmaUnmasked/1.ogg
+Audio/MenmaUnmasked/2.ogg
+Audio/MenmaUnmasked/3.ogg
+Audio/MenmaUnmasked/4.ogg
+Audio/MenmaUnmasked/5.ogg
+Audio/MenmaUnmasked/5_1.ogg
+Audio/Effect/futon_effect.ogg
+Audio/Effect/damage_h.ogg

@@ -152,10 +152,13 @@ public class Cocos2dxSound {
 		}
 	}
 
-	// Evict an intro voice before any battle clip (hero skill voice, Effect, Ougis, Menu).
-	// mPathSoundIDMap is access-ordered, so iteration order is least-recently-used first.
+	// Evict an intro voice first, then the least-recently-used battle clip that is neither a cue
+	// (Audio/Ougis, Audio/Menu) nor waiting in the play queue. Only when every loaded sound is one
+	// of those is the eldest evicted anyway (logged). mPathSoundIDMap is access-ordered (LRU first).
+	// Caller holds mSoundLock.
 	private String pickEvictionCandidate() {
 		String eldest = null;
+		String spare = null;
 		for (final String key : this.mPathSoundIDMap.keySet()) {
 			if (eldest == null) {
 				eldest = key;
@@ -163,8 +166,23 @@ public class Cocos2dxSound {
 			if (key.contains(Cocos2dxSound.INTRO_PATH_MARKER)) {
 				return key;
 			}
+			if (spare == null && !Cocos2dxSound.isCue(key) && !this.isQueued(key)) {
+				spare = key;
+			}
 		}
-		return eldest;
+		if (spare == null && eldest != null) {
+			Log.w(Cocos2dxSound.TAG, "NARSEN_WARN sound cache full, forced eviction: " + eldest);
+		}
+		return spare != null ? spare : eldest;
+	}
+
+	private boolean isQueued(final String pPath) {
+		for (final SoundInfoForLoadedCompleted info : this.mEffecToPlayWhenLoadedArray) {
+			if (pPath.equals(info.path)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public void unloadEffect(final String pPath) {

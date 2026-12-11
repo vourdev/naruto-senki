@@ -1,0 +1,16 @@
+Audio/Effect/ougis.ogg
+Audio/Motoi/Dth.ogg
+Audio/Motoi/Skill01.ogg
+Audio/Motoi/Skil02FX.ogg
+Audio/Motoi/Skill03.ogg
+Audio/Motoi/Dum.ogg
+Audio/Motoi/Skill04.ogg
+Audio/Motoi/Skil04FX.ogg
+Audio/Motoi/Skill05.ogg
+Audio/Kakashi/leiqie.ogg
+Audio/Kakashi/leiqie2.ogg
+Audio/Effect/damage_o.ogg
+Audio/Effect/combo1.ogg
+Audio/Effect/combo2.ogg
+Audio/Effect/combo3.ogg
+Audio/Intro/Motoi.ogg

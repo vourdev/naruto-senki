@@ -1,0 +1,17 @@
+Audio/Effect/ougis.ogg
+Audio/Mizuki/Mizuki_NAttack.ogg
+Audio/Mizuki/Mizuki_Skill01.ogg
+Audio/Mizuki/Mizuki_Skill02.ogg
+Audio/Mizuki/Effect/slash1.ogg
+Audio/Mizuki/Effect/Doryudan.ogg
+Audio/Mizuki/Mizuki_Skill04-1.ogg
+Audio/Mizuki/Mizuki_Skill04-2.ogg
+Audio/Mizuki/Mizuki_Skill05.ogg
+Audio/Effect/damage_o.ogg
+Audio/Effect/poof.ogg
+Audio/Effect/combo1.ogg
+Audio/Effect/combo2.ogg
+Audio/Effect/combo3.ogg
+Audio/Effect/rush.ogg
+Audio/Effect/damage_o2.ogg
+Audio/Intro/Mizuki.ogg

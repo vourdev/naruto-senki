@@ -1,0 +1,14 @@
+Audio/Effect/ougis.ogg
+Audio/Mangetsu/combo.ogg
+Audio/Mangetsu/orochimaru_combo.ogg
+Audio/Mangetsu/weapon.ogg
+Audio/Mangetsu/orochimaru_skill01.ogg
+Audio/Mangetsu/puncher.ogg
+Audio/Mangetsu/orochimaru_skill02.ogg
+Audio/Mangetsu/Bom.ogg
+Audio/Mangetsu/listrik.ogg
+Audio/Mangetsu/orochimaru_skill04.ogg
+Audio/Mangetsu/slash.ogg
+Audio/Mangetsu/slashwtr.ogg
+Audio/Mangetsu/orochimaru_skill05.ogg
+Audio/Intro/Mangetsu.ogg

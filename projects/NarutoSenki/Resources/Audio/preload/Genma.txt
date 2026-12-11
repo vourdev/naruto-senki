@@ -1,0 +1,17 @@
+Audio/Ougis/Genma_ougis.ogg
+Audio/Genma/Ef3.ogg
+Audio/Genma/ora.ogg
+Audio/Genma/haa.ogg
+Audio/Genma/sk02.ogg
+Audio/Genma/pof.ogg
+Audio/Genma/seyep.ogg
+Audio/Genma/S4.ogg
+Audio/Genma/hiksoh.ogg
+Audio/Genma/hiraishin_effect2.ogg
+Audio/Genma/sk05dash.mp3
+Audio/Genma/orra.ogg
+Audio/Genma/break.mp3
+Audio/Genma/yoshsamada.ogg
+Audio/Effect/blades.ogg
+Audio/Effect/bom.ogg
+Audio/Intro/Genma.ogg

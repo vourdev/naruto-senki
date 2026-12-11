@@ -1,0 +1,16 @@
+Audio/Rin/ougis.ogg
+Audio/Rin/combo1.ogg
+Audio/Rin/combo2.ogg
+Audio/Rin/Rin_Skill01.ogg
+Audio/Rin/Effect01_1.ogg
+Audio/Rin/Effect01_2.ogg
+Audio/Rin/Rin_Skill02.ogg
+Audio/Rin/Effect02_1.ogg
+Audio/Rin/Effect02_2.ogg
+Audio/Rin/Rin_Skill03.ogg
+Audio/Rin/Effect03_1.ogg
+Audio/Rin/Effect03_2.ogg
+Audio/Rin/Rin_Skill04.ogg
+Audio/Rin/Effect04_1.ogg
+Audio/Rin/Effect04_2.ogg
+Audio/Intro/Rin.ogg

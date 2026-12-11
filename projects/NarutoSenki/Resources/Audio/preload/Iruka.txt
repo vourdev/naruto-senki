@@ -1,0 +1,12 @@
+Audio/Iruka/Iruka_NAttack_01.ogg
+Audio/Iruka/Iruka_NAttack_02.ogg
+Audio/Iruka/Iruka_NAttack_03.ogg
+Audio/Iruka/Iruka_Skill01_01.ogg
+Audio/Iruka/Iruka_Skill02_01.ogg
+Audio/Iruka/Iruka_Skill03_01.ogg
+Audio/Iruka/Iruka_Skill04_01.ogg
+Audio/Iruka/Iruka_Skill04_02.ogg
+Audio/Iruka/Iruka_Skill05_01.ogg
+Audio/Iruka/Iruka_Skill05_02.ogg
+Audio/Iruka/Iruka_Skill05_03.ogg
+Audio/Intro/Iruka.ogg
