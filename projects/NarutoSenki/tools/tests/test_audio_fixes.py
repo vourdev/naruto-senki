@@ -1,4 +1,6 @@
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -46,6 +48,32 @@ class AudioFixesTest(unittest.TestCase):
         self.assertNotIn("Audio/Menu/page_music.ogg", theme)
         lua = (PROJECT / "lua" / "ui" / "nswos.lua").read_text()
         self.assertNotIn("Audio/Menu/page_music.ogg", lua)
+
+    def test_single_kill_plays_sound(self):
+        # a lone kill banner (no streak) used to be silent
+        clip = PROJECT / "Resources" / "Audio" / "Menu" / "kill1.ogg"
+        self.assertEqual(clip.read_bytes()[:4], b"OggS")
+        audio_hpp = (PROJECT / "Classes" / "Enums" / "Audio.hpp").read_text()
+        self.assertIn('#define KILL1_SOUND _soundPerfix "kill1.ogg"', audio_hpp)
+        hud = (PROJECT / "Classes" / "HudLayer.cpp").read_text()
+        helper = hud[hud.index("static void playSingleKillSound"):hud.index("void HudLayer::setReport(")]
+        self.assertIn("kRoleTower", helper)
+        self.assertIn("isVoiceEnabled()", helper)
+        self.assertIn("playEffect(KILL1_SOUND)", helper)
+        report = hud[hud.index("void HudLayer::setReport("):hud.index("void HudLayer::setBuffDisplay")]
+        # immediate banner and queued non-streak banner both play it; streak path does not
+        self.assertEqual(report.count("playSingleKillSound("), 2)
+        cache = report[report.index("void HudLayer::setReportCache"):]
+        self.assertLess(cache.index("if (num2 >= 1)"), cache.index("else\n\t\t\t{\n\t\t\t\tplaySingleKillSound"))
+        self.assertIn("preloadEffect(KILL1_SOUND)", LOAD_LAYER.read_text())
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg not installed")
+    def test_single_kill_clip_is_audible(self):
+        clip = PROJECT / "Resources" / "Audio" / "Menu" / "kill1.ogg"
+        out = subprocess.run(["ffmpeg", "-nostats", "-i", str(clip), "-af", "volumedetect", "-f", "null", "-"],
+                             capture_output=True, text=True).stderr
+        peak = float(re.search(r"max_volume: (-?[\d.]+) dB", out).group(1))
+        self.assertGreaterEqual(peak, -10.0)
 
     def test_stage_select_preloads_start_music(self):
         src = STAGE_SELECT.read_text()

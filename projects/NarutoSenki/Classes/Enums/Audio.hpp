@@ -20,6 +20,7 @@
 #define MENU_INTRO _soundPerfix "intro.ogg"
 #define BATTLE_START_SOUND _soundPerfix "battle_start.ogg"
 #define BATTLE_START1_SOUND _soundPerfix "battle_start1.ogg"
+#define KILL1_SOUND _soundPerfix "kill1.ogg"
 
 /* MUSIC FILES */
 #define _musicPerfix "Audio/Music/"

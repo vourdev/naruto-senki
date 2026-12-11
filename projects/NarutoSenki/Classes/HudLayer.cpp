@@ -1158,6 +1158,15 @@ bool HudLayer::offCoin(const char *value)
 	}
 }
 
+// Single-kill cue. Streak banners (createSPCReport) carry their own voice; a lone kill used to be
+// silent. Towers never play it.
+static void playSingleKillSound(const string &dead)
+{
+	if (dead == kRoleTower || !nswos::options::isVoiceEnabled())
+		return;
+	SimpleAudioEngine::sharedEngine()->playEffect(KILL1_SOUND);
+}
+
 void HudLayer::setReport(const string &slayer, const string &dead, uint32_t killNum)
 {
 	bool isDisplay = _reportListArray.empty();
@@ -1179,6 +1188,7 @@ void HudLayer::setReport(const string &slayer, const string &dead, uint32_t kill
 		}
 		auto banner = static_cast<HasSlainTemplate *>(createReport(slayer, dead));
 		reportSprite = banner;
+		playSingleKillSound(dead);
 		if (banner)
 		{
 			addChild(banner, 500);
@@ -1273,6 +1283,10 @@ void HudLayer::setReportCache()
 
 					schedule(schedule_selector(HudLayer::updateSPCReprot), 0.2f);
 				}
+			}
+			else
+			{
+				playSingleKillSound(data.dead);
 			}
 		}
 

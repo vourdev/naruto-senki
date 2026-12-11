@@ -212,6 +212,7 @@
 	<path src="Menu">Audio\Menu\exit.ogg</path>
 	<path src="Menu">Audio\Menu\intro.ogg</path>
 	<path src="Menu">Audio\Menu\intro2.ogg</path>
+	<path src="Menu">Audio\Menu\kill1.ogg</path>
 	<path src="Menu">Audio\Menu\kill2_1.ogg</path>
 	<path src="Menu">Audio\Menu\kill2_2.ogg</path>
 	<path src="Menu">Audio\Menu\kill2_3.ogg</path>
