@@ -494,7 +494,6 @@
 			<p type="cd">10</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Effect/fudon_effect.ogg</e>
 			<f>NarutoRikudou_Skill10_01</f>
 			<f>NarutoRikudou_Skill10_02</f>
 			<f>NarutoRikudou_Skill10_03</f>
