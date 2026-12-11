@@ -31,4 +31,4 @@ TEST(bounty_kill_report_round_trip)
 	CHECK_EQ(out.extra, std::string("Sasuke"));
 }
 
-TEST(bounty_protocol_version_bumped) { CHECK(kProtocolVersion >= 8); }
+TEST(bounty_protocol_version_bumped) { CHECK_EQ(kProtocolVersion, 8); }

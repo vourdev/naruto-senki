@@ -163,9 +163,33 @@ class MatchAudioPreloadTest(unittest.TestCase):
         self.assertIn("unloadEffect(", unload[: unload.index("\n}\n")])
         all_chars = src[src.index("void LoadLayer::unloadAllCharsIMG"):]
         self.assertIn("unloadMatchAudio();", all_chars[: all_chars.index("\n}\n")])
-        self.assertIn("LoadLayer::preloadMatchAudio({newHeroName})", (PROJECT / "Classes" / "GameLayer.cpp").read_text())
-        self.assertIn("LoadLayer::preloadMatchAudio({newCharName})",
+        self.assertIn("LoadLayer::swapMatchAudio(oldName, newHeroName, remaining)",
+                      (PROJECT / "Classes" / "GameLayer.cpp").read_text())
+        self.assertIn("LoadLayer::swapMatchAudio(c->getName(), newCharName, remaining)",
                       (PROJECT / "Classes" / "GameMode" / "Impl" / "RandomDeathmatch.hpp").read_text())
+
+    def test_swap_releases_outgoing_hero_clips(self):
+        """A mid-match swap frees the outgoing hero's budget share: clips are tracked per hero, the
+        ones no other hero holds are unloaded (unless the hero or its form is still in the match),
+        then the incoming hero is preloaded. unloadMatchAudio forgets the per-hero table."""
+        src = LOAD_LAYER.read_text()
+        pre = src[src.index("void LoadLayer::preloadMatchAudio("):]
+        pre = pre[: pre.index("\n}\n")]
+        self.assertIn("s_heroClips[hero].insert(clip)", pre)
+        rel = src[src.index("void LoadLayer::releaseMatchHeroAudio("):]
+        rel = rel[: rel.index("\n}\n")]
+        self.assertIn("heroStillInMatch(key, remaining)", rel)
+        self.assertIn("CharacterRegistry::getBaseCharacter(outgoing)", rel)
+        self.assertIn("held.second.count(clip)", rel)
+        self.assertIn("unloadEffect(clip.c_str())", rel)
+        self.assertIn("s_matchClips.erase(clip)", rel)
+        self.assertNotIn("kill", rel)  # Menu cues are never in s_heroClips and never released
+        swap = src[src.index("void LoadLayer::swapMatchAudio("):]
+        swap = swap[: swap.index("\n}\n")]
+        self.assertLess(swap.index("releaseMatchHeroAudio(outgoing, remaining)"),
+                        swap.index("preloadMatchAudio({incoming})"))
+        unload = src[src.index("void LoadLayer::unloadMatchAudio()"):]
+        self.assertIn("s_heroClips.clear()", unload[: unload.index("\n}\n")])
 
     def test_manifest_lists_ougi_cues_first(self):
         for name, text in self.manifests.items():

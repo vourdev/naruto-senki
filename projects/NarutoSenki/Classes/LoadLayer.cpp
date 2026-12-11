@@ -6,7 +6,9 @@
 #include "UI/NswosOptions.hpp"
 #include "Utils/FormSheets.hpp"
 #include "Enums/Audio.hpp"
+#include "Data/CharacterRegistry.h"
 #include <algorithm>
+#include <map>
 #include <set>
 
 LoadLayer::LoadLayer()
@@ -154,6 +156,9 @@ void LoadLayer::preloadIMG()
 
 // Manifest clips preloaded for the current match; released by unloadMatchAudio at match end.
 static std::set<std::string> s_matchClips;
+// Clips each preloaded hero holds (loaded for it or already loaded by another hero): a mid-match
+// swap releases the outgoing hero's clips no other hero holds, so the budget room comes back.
+static std::map<std::string, std::set<std::string>> s_heroClips;
 
 void LoadLayer::preloadMatchAudio(const std::vector<std::string> &heroes)
 {
@@ -196,8 +201,49 @@ void LoadLayer::preloadMatchAudio(const std::vector<std::string> &heroes)
 				audio->preloadEffect(clip.c_str());
 				++added;
 			}
+			if (s_matchClips.count(clip))
+				s_heroClips[hero].insert(clip);
 		}
 	}
+}
+
+static bool heroStillInMatch(const std::string &key, const std::vector<std::string> &remaining)
+{
+	for (const auto &name : remaining)
+		if (name == key || CharacterRegistry::getBaseCharacter(name) == key)
+			return true;
+	return false;
+}
+
+void LoadLayer::releaseMatchHeroAudio(const std::string &outgoing, const std::vector<std::string> &remaining)
+{
+	auto *audio = SimpleAudioEngine::sharedEngine();
+	// a transformed hero swaps out under its form name; its manifest was loaded under the base name
+	for (const std::string key : {outgoing, std::string(CharacterRegistry::getBaseCharacter(outgoing))})
+	{
+		auto it = s_heroClips.find(key);
+		if (it == s_heroClips.end() || heroStillInMatch(key, remaining))
+			continue;
+		const std::set<std::string> clips = std::move(it->second);
+		s_heroClips.erase(it);
+		for (const auto &clip : clips)
+		{
+			const bool shared = std::any_of(s_heroClips.begin(), s_heroClips.end(),
+											[&clip](const auto &held) { return held.second.count(clip) > 0; });
+			if (shared)
+				continue;
+			audio->unloadEffect(clip.c_str());
+			s_matchClips.erase(clip);
+		}
+	}
+}
+
+void LoadLayer::swapMatchAudio(const std::string &outgoing, const std::string &incoming,
+							   const std::vector<std::string> &remaining)
+{
+	if (outgoing != incoming)
+		releaseMatchHeroAudio(outgoing, remaining);
+	preloadMatchAudio({incoming});
 }
 
 void LoadLayer::unloadMatchAudio()
@@ -207,6 +253,7 @@ void LoadLayer::unloadMatchAudio()
 	for (const auto &clip : s_matchClips)
 		audio->unloadEffect(clip.c_str());
 	s_matchClips.clear();
+	s_heroClips.clear();
 }
 
 static void toggleAtlasShards(const string &heroName, const string &suffix, bool unload, const string &subFolder = "")

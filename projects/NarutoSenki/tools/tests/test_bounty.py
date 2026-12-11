@@ -37,7 +37,8 @@ class BountyTest(unittest.TestCase):
         window = src[branch:call]
         self.assertIn("!_delegate->isGuardian()", window)
         self.assertIn("isNotGuardian()", window)
-        self.assertIn("setStreak(0)", src[call:call + 6000])
+        # the victim's streak resets after the bounty block (once paid), not before it
+        self.assertGreater(src.index("_delegate->setStreak(0);", call), src.index("if (bountyKill)", call))
 
     def test_streak_copied_on_deathmatch_swap(self):
         rd = (PROJECT / "Classes" / "GameMode" / "Impl" / "RandomDeathmatch.hpp").read_text()

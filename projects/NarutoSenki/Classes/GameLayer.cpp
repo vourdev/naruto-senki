@@ -2177,7 +2177,11 @@ bool GameLayer::switchTrainingComHero(const string &newHeroName)
 	oldCom->removeFromParentAndCleanup(true);
 
 	LoadLayer::perloadCharIMG(newHeroName);
-	LoadLayer::preloadMatchAudio({newHeroName});
+	std::vector<std::string> remaining;
+	for (auto *unit : _CharacterArray)
+		if (unit)
+			remaining.push_back(unit->getName());
+	LoadLayer::swapMatchAudio(oldName, newHeroName, remaining);
 	const Vec2 spawnPt(kTrainingArenaCenterX + 74.0f, 80.0f);
 	Hero *newCom = addHero(newHeroName, Role::Com, Group::Akatsuki, spawnPt, charId);
 	if (!newCom)
@@ -3985,7 +3989,7 @@ bool GameLayer::processOnlineBattleEvents()
 		{
 			if (_hudLayer && !ev.name.empty() && !ev.extra.empty())
 			{
-				// Label only: the host already paid the bounty and coins reach clients via UnitSnap (hs.coin).
+				// Label only: the host already paid the bounty and coins reach clients via HeroSnap (hs.coin).
 				_hudLayer->setReport(ev.name, ev.extra, ev.arg2, ev.bounty);
 			}
 		}

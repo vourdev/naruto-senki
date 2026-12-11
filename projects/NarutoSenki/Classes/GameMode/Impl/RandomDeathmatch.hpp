@@ -124,7 +124,11 @@ public:
 
 				// load new char assets
 				LoadLayer::perloadCharIMG(newCharName);
-				LoadLayer::preloadMatchAudio({newCharName});
+				std::vector<std::string> remaining;
+				for (auto *unit : getGameLayer()->_CharacterArray)
+					if (unit)
+						remaining.push_back(unit->getName());
+				LoadLayer::swapMatchAudio(c->getName(), newCharName, remaining);
 				// Unload old character assets if not used by the other player or AI
 				auto oldCharName = c->getName();
 				if (std::find(heroVector.begin(), heroVector.end(), oldCharName) == heroVector.end())
