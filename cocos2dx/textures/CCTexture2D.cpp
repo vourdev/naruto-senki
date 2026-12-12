@@ -735,7 +735,10 @@ bool CCTexture2D::initWithPVRFile(const char* file)
         m_uPixelsWide = pvr->getWidth();
         m_uPixelsHigh = pvr->getHeight();
         m_tContentSize = CCSizeMake((float)m_uPixelsWide, (float)m_uPixelsHigh);
-        m_bHasPremultipliedAlpha = PVRHaveAlphaPremultiplied_;
+        // PVRv3 carries premultiplied alpha in its header flags (CCTexturePVR sets force=true);
+        // v2 files keep using the global default.
+        m_bHasPremultipliedAlpha = pvr->isForcePremultipliedAlpha() ? pvr->hasPremultipliedAlpha()
+                                                                    : PVRHaveAlphaPremultiplied_;
         m_ePixelFormat = pvr->getFormat();
         m_bHasMipmaps = pvr->getNumberOfMipmaps() > 1;       
 

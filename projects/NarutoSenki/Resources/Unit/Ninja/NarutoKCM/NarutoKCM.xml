@@ -149,7 +149,7 @@
 			<f>NarutoKCM_NAttack_41</f>
 			<e type="setMove">25</e>
 			<e type="setBullet">NarutoKCMhiraishin</e>
-			<e type="setSound">Audio/NarutoKCM/2.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/tajuu2.ogg</e>
 			<f>NarutoKCM_NAttack_42</f>
 			<e type="setCharge">300</e>
 			<f>NarutoKCM_NAttack_43</f>
@@ -178,7 +178,7 @@
 			<e type="setSound">Audio/Effect/futon_effect.ogg</e>
 			<f>NarutoKCM_Skill01_02</f>
 			<f>NarutoKCM_Skill01_03</f>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/comet.ogg</e>
 			<f>NarutoKCM_Skill01_04</f>
 			<f>NarutoKCM_Skill01_05</f>
 			<f>NarutoKCM_Skill01_06</f>
@@ -221,13 +221,12 @@
 			<e type="setAttackBox">c_hit</e>
 			<f>NarutoKCM_Skill01_22</f>
 			<e type="setSound">Audio/NarutoKCM/rasen3.ogg</e>
-			<e type="setMon">NarutoKCMJiuwei</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>NarutoKCM_Skill01_23</f>
+			<f>NarutoKCM_Skill01_22</f>
 			<e type="setDelay">12</e>
 			<e type="setSound">Audio/NarutoKCM/damage_o3.ogg</e>
 			<e type="setAttackBox">l_hit</e>
-			<f>NarutoKCM_Skill01_24</f>
+			<f>NarutoKCM_Skill01_29</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>NarutoKCM_Skill01_29</f>
 			<e type="setAttackBox">f2_hit</e>
@@ -265,11 +264,11 @@
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setTransport</e>
 			<f>NarutoKCM_Skill02_01</f>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/odama_rendan.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/odama_rendan.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/odama_rendan.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/odama_rendan.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/flash.ogg</e>
 			<e type="setMove">-40</e>
 			<f>NarutoKCM_Skill02_02</f>
 			<f>NarutoKCM_Skill02_03</f>
@@ -313,7 +312,6 @@
 			<e type="setSound">Audio/Effect/damage_i.ogg</e>
 			<e type="setAttackBox">c_hit</e>
 			<f>NarutoKCM_Skill02_21</f>
-			<e type="setMon">NarutoKCMJiuwei</e>
 			<e type="setSound">Audio/NarutoKCM/rasen3.ogg</e>
 			<e type="setAttackBox">f_hit</e>
 			<f>NarutoKCM_Skill02_22</f>
@@ -354,7 +352,7 @@
 			<f>NarutoKCM_Skill03_01</f>
 			<e type="setSound">Audio/Effect/futon_effect.ogg</e>
 			<f>NarutoKCM_Skill03_02</f>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/odama_rasengan.ogg</e>
 			<e type="setSound">Audio/Effect/damage_rasen.ogg</e>
 			<e type="setAttackBox">o2_hit</e>
 			<f>NarutoKCM_Skill03_03</f>
@@ -378,7 +376,6 @@
 			<e type="setSound">Audio/Effect/futon_effect.ogg</e>
 			<f>NarutoKCM_Skill03_10</f>
 			<e type="setSound">Audio/NarutoKCM/rasen3.ogg</e>
-			<e type="setMon">NarutoKCMJiuwei</e>
 			<e type="setSound">Audio/NarutoKCM/damage_o3.ogg</e>
 			<e type="setAttackBox">f2_hit</e>
 			<f>NarutoKCM_Skill03_10</f>
@@ -412,7 +409,7 @@
 			<f>NarutoKCM_Skill04_04</f>
 			<e type="setAttackBox">s_hit</e>
 			<f>NarutoKCM_Skill04_05</f>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/rasen_kyugan.ogg</e>
 			<e type="setAttackBox">s_hit</e>
 			<f>NarutoKCM_Skill04_06</f>
 			<e type="setAttackBox">s_hit</e>
@@ -455,7 +452,6 @@
 			<f>NarutoKCM_Skill04_22</f>
 			<e type="setSound">Audio/NarutoKCM/damage_o3.ogg</e>
 			<e type="setSound">Audio/NarutoKCM/rasen3.ogg</e>
-			<e type="setMon">NarutoKCMJiuwei</e>
 			<e type="setAttackBox">c_hit</e>
 			<f>NarutoKCM_Skill04_23</f>
 			<e type="setDelay">15</e>
@@ -479,7 +475,7 @@
 		</data>
 		<frame>
 			<f>NarutoKCM_Skill05_01</f>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/tajuu.ogg</e>
 			<f>NarutoKCM_Skill05_02</f>
 			<f>NarutoKCM_Skill05_03</f>
 			<e type="setCommand">setInvincible</e>
@@ -492,38 +488,38 @@
 			<f>NarutoKCM_Skill05_09</f>
 			<e type="setSound">Audio/NarutoKCM/naruto_skill4.ogg</e>
 			<f>NarutoKCM_Skill05_10</f>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/flash.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKCM_Skill05_11</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKCM_Skill05_12</f>
 			<f>NarutoKCM_Skill05_13</f>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/flash.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKCM_Skill05_14</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKCM_Skill05_15</f>
 			<f>NarutoKCM_Skill05_16</f>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/flash.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKCM_Skill05_17</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKCM_Skill05_18</f>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/flash.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKCM_Skill05_19</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKCM_Skill05_20</f>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/flash.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKCM_Skill05_21</f>
 			<e type="setAttackBox">ac_hit</e>
 			<e type="setSound">Audio/NarutoKCM/naruto_skill4_1.ogg</e>
 			<f>NarutoKCM_Skill05_22</f>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/flash.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKCM_Skill05_23</f>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/flash.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKCM_Skill05_24</f>
 			<f>NarutoKCM_Skill05_25</f>
@@ -536,7 +532,7 @@
 			<f>NarutoKCM_Skill05_28</f>
 			<f>NarutoKCM_Skill05_28</f>
 			<f>NarutoKCM_Skill05_28</f>
-			<e type="setSound">Audio/NarutoKCM/2.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/tajuu2.ogg</e>
 			<f>NarutoKCM_Skill05_29</f>
 			<e type="setSound">Audio/NarutoKCM/hiraishin_effect3.ogg</e>
 			<e type="setAttackBox">f_hit</e>
@@ -564,7 +560,7 @@
 			<f>NarutoKCM_Skill05_39</f>
 			<f>NarutoKCM_Skill05_40</f>
 			<e type="setAttackBox">s_hit</e>
-			<f>NarutoKCM_Skill05_41</f>
+			<f>NarutoKCM_Skill05_42</f>
 			<e type="setAttackBox">f_hit</e>
 			<f>NarutoKCM_Skill05_42</f>
 			<e type="setSound">Audio/Effect/weishoupao.ogg</e>
@@ -580,20 +576,19 @@
 			<e type="setAttackBox">ac_hit</e>
 			<f>NarutoKCM_Skill05_48</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>NarutoKCM_Skill01_24</f>
+			<f>NarutoKCM_Skill05_48</f>
 			<e type="setSound">Audio/NarutoKCM/hiraishin_effect3.ogg</e>
 			<e type="setSound">Audio/Effect/rasen.ogg</e>
-			<f>NarutoKCM_Skill01_25</f>
+			<f>NarutoKCM_Skill05_48</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>NarutoKCM_Skill01_25</f>
-			<f>NarutoKCM_Skill01_25</f>
+			<f>NarutoKCM_Skill05_48</f>
+			<f>NarutoKCM_Skill05_48</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>NarutoKCM_Skill01_25</f>
+			<f>NarutoKCM_Skill05_48</f>
 			<e type="setSound">Audio/NarutoKCM/damage_o3.ogg</e>
 			<e type="setSound">Audio/NarutoKCM/rasen3.ogg</e>
-			<e type="setMon">NarutoKCMJiuwei</e>
 			<e type="setCommand">reInvincible</e>
-			<f>NarutoKCM_Skill01_25</f>
+			<f>NarutoKCM_Skill05_48</f>
 		</frame>
 	</action>
 </unit>

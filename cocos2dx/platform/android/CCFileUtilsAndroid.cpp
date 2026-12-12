@@ -92,6 +92,14 @@ bool CCFileUtilsAndroid::isFileExist(const std::string& strFilePath)
             fclose(fp);
         }
     }
+    // NARSEN: PNGs ship as <name>.pvr.ccz (converted at sync); a "<name>.png" query means that file.
+    if (!bFound && strFilePath.size() > 4)
+    {
+        std::string ext = strFilePath.substr(strFilePath.size() - 4);
+        for (size_t i = 0; i < ext.size(); ++i) ext[i] = (char)tolower(ext[i]);
+        if (ext == ".png")
+            bFound = isFileExist(strFilePath.substr(0, strFilePath.size() - 4) + ".pvr.ccz");
+    }
     return bFound;
 }
 

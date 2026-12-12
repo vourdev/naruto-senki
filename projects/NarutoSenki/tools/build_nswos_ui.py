@@ -599,6 +599,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Haku": 0.50,
         "NarutoHokage": 0.62,
         "NarutoSage": 0.50,
+        "NarutoKCM": 0.90,
         "UzumakiAshina": 0.50,
         "ObitoZetsu": 0.48,
         "Kawaki": 0.50,
@@ -665,6 +666,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "ShinjuRyu": {"target_h": 870},
         "JinpachiMunashi": {"target_h": 810, "off_x": -10, "fade_bottom": 55},
         "TobiramaRoninSamurai": {"target_h": 845},
+        "NarutoKCM": {"crop_top": 125, "off_x": -90, "fade_bottom": 50},
     }
     # Official HeroHalf art zoomed about its bbox (scale, top y on the 1226x886 canvas): the figure is
     # small next to the Madara SoT once the detail card crops the canvas to x 163..1063.
@@ -695,6 +697,8 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                 if user_res is not None:
                     uhalf, uface = user_res
                     src = Path(tmp) / f"{hero}_sel.png"
+                    zoom = H.DIAMOND_TUNE.get(hero, 1.0)
+                    uface = (uface[0], uface[1], uface[2] / zoom, uface[3])
                     H.diamond_glass(H.framed_face("SelectButton", uhalf, uface)).save(src)
                 else:
                     half = H.bs_frame(f"{hero}_half", ("Select",))
@@ -748,10 +752,13 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                 im = Image.open(half_src).convert("RGBA")
                 if im.getbbox():
                     im = im.crop(im.getbbox())
+                layout = HALF_LAYOUT.get(unit, {})
+                if layout.get("crop_top"):
+                    # drop aura/flames above the hair so the head lands on the SoT head line
+                    im = im.crop((0, layout["crop_top"], im.width, im.height))
                 if unit in HALF_CROP_BOTTOM_FRAC:
                     keep_h = max(1, round(im.height * HALF_CROP_BOTTOM_FRAC[unit]))
                     im = im.crop((0, 0, im.width, keep_h))
-                layout = HALF_LAYOUT.get(unit, {})
                 target_h = layout.get("target_h", 795)
                 k = min(target_h / im.height, 1140 / im.width)
                 nw, nh_px = max(1, round(im.width * k)), max(1, round(im.height * k))

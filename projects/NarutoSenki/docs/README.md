@@ -20,6 +20,8 @@ dan **bagaimana mengerjakan tugas umum** tanpa harus membaca seluruh repo lebih 
 ## Orientasi 5 menit
 
 - **Engine:** cocos2d-x **2.2** (C++), UI/menu memakai Lua lewat tolua. Jangan memakai API cocos2d-x 3.
+- **Roster:** **144 slot** di **6 halaman** (`lua/class/basic.lua`, 24 per halaman, tanpa slot kosong)
+  ditambah skin & form transform; `check --all` memvalidasi **172 unit**.
 - **Gameplay C++:** `Classes/` — layer/aktor utama di root, unit dan perilaku di `Classes/Core/`.
 - **Data karakter:** `Resources/Unit/<Jenis>/<Hero>/<Hero>.xml` (hero = `Ninja/`), sprite di `*.plist` + `*.png`.
 - **Tampilan:** `Resources/UI/NSWOS/**` (portret, diamond, ikon, frame) dan `lua/ui/**` (layar).
@@ -31,7 +33,7 @@ dan **bagaimana mengerjakan tugas umum** tanpa harus membaca seluruh repo lebih 
 Semua dijalankan dari folder project (`NarutoSenki-Blacksoul/projects/NarutoSenki`):
 
 ```bash
-./tools/narsen check --all          # integritas 170 unit: XML, frame, audio, registrasi, UI
+./tools/narsen check --all          # integritas 172 unit: XML, frame, audio, registrasi, UI
 python3 -m unittest discover -s tools/tests
 ./tools/narsen build --debug        # atau --release (wajib saat merge ke main)
 ```

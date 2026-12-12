@@ -454,6 +454,14 @@ def _slain_circle_mask(sz: int = 144) -> Image.Image:
     return mask.resize((sz, sz), Image.Resampling.LANCZOS)
 
 
+# Per-hero zoom multiplier for user-art select diamonds (framed_face): < 1 shows more of the
+# head when the calibrated face is larger than the official Naruto/Madara diamonds.
+DIAMOND_TUNE = {
+    "NarutoSage": 0.75,
+    "NarutoKCM": 0.75,
+}
+
+
 # Per-hero (zoom multiplier, dx, dy) on top of the official slain framing, for art whose
 # calibrated face size/position differs from the ImmortalSasuke/Madara badges.
 SLAIN_TUNE = {
@@ -475,6 +483,8 @@ SLAIN_TUNE = {
     "Asuma": (0.94, 0, 0), "ShindenSasuke": (0.88, 0, 0), "KabutoSageMode": (0.86, 0, 2),
     "Hiruko": (0.88, 0, 2), "ShinjuRyu": (0.72, 0, 4),
     "JinpachiMunashi": (0.85, 0, 2),
+    "NarutoSage": (0.75, 0, 0),
+    "NarutoKCM": (0.75, 0, 0),
 }
 
 

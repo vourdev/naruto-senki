@@ -1,5 +1,7 @@
 Audio/Ougis/NarutoSage_ougis.ogg
 Audio/Effect/ougis.ogg
+Audio/NarutoSage/NarutoSage_hurt.ogg
+Audio/NarutoSage/NarutoSage_dead.ogg
 Audio/NarutoSage/o_02.ogg
 Audio/NarutoSage/o_03.ogg
 Audio/NarutoSage/kagebunshin.ogg
@@ -21,4 +23,3 @@ Audio/NarutoSage/Argghh.ogg
 Audio/NarutoSage/EffSkill08.ogg
 Audio/NarutoSage/Bijudama.ogg
 Audio/NarutoSage/BreakSound01.ogg
-Audio/Effect/combo1.ogg
