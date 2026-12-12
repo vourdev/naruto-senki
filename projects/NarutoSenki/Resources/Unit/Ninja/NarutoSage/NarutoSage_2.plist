@@ -7,7 +7,7 @@
 		<key>NarutoSage_KnockDown_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{690,634},{60,53}}</string>
+			<string>{{624,634},{60,53}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -43,23 +43,23 @@
 			<key>sourceSize</key>
 			<string>{75,28}</string>
 		</dict>
-		<key>NarutoSage_KnockDown_05</key>
+		<key>NarutoSage_KnockDown_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1713,1478},{64,53}}</string>
+			<string>{{746,634},{50,50}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{64,53}}</string>
+			<string>{{-1,-1},{50,50}}</string>
 			<key>sourceSize</key>
-			<string>{62,51}</string>
+			<string>{48,48}</string>
 		</dict>
 		<key>NarutoSage_NAttack_019</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1712,1811},{56,75}}</string>
+			<string>{{1713,1403},{56,75}}</string>
 			<key>offset</key>
 			<string>{-3.5,-39.5}</string>
 			<key>rotated</key>
@@ -133,19 +133,6 @@
 			<string>{{164,190},{210,272}}</string>
 			<key>sourceSize</key>
 			<string>{450,335}</string>
-		</dict>
-		<key>NarutoSage_Skill02_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1713,1324},{63,73}}</string>
-			<key>offset</key>
-			<string>{-21,-104}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{88,208},{63,73}}</string>
-			<key>sourceSize</key>
-			<string>{280,281}</string>
 		</dict>
 		<key>NarutoSage_Skill03_011</key>
 		<dict>
@@ -329,6 +316,19 @@
 			<key>sourceSize</key>
 			<string>{1000,429}</string>
 		</dict>
+		<key>NarutoSage_Skill04_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1712,1811},{55,73}}</string>
+			<key>offset</key>
+			<string>{-1.5,-5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{12,17},{55,73}}</string>
+			<key>sourceSize</key>
+			<string>{82,97}</string>
+		</dict>
 		<key>NarutoSage_Skill04_043</key>
 		<dict>
 			<key>frame</key>
@@ -384,7 +384,7 @@
 		<key>NarutoSage_Skill04_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1713,1399},{59,77}}</string>
+			<string>{{1713,1324},{59,77}}</string>
 			<key>offset</key>
 			<string>{1.5,-4}</string>
 			<key>rotated</key>
@@ -394,18 +394,18 @@
 			<key>sourceSize</key>
 			<string>{82,97}</string>
 		</dict>
-		<key>NarutoSage_Skill04_06</key>
+		<key>NarutoSage_Skill05_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{556,634},{64,53}}</string>
+			<string>{{686,634},{58,52}}</string>
 			<key>offset</key>
-			<string>{-2,-19}</string>
+			<string>{5.5,-69}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{7,41},{64,53}}</string>
+			<string>{{186,136},{58,52}}</string>
 			<key>sourceSize</key>
-			<string>{82,97}</string>
+			<string>{419,186}</string>
 		</dict>
 		<key>NarutoSage_Skill05_010</key>
 		<dict>
@@ -514,7 +514,7 @@
 		<key>NarutoSage_Walk_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{752,634},{62,51}}</string>
+			<string>{{1713,1480},{62,51}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -527,7 +527,7 @@
 		<key>NarutoSage_Walk_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{622,634},{66,51}}</string>
+			<string>{{556,634},{66,51}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
