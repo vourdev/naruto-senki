@@ -9,7 +9,7 @@ Satu AI melayani COM dan AUTO: AUTO menandai `currentPlayer->_isAI = true` dan m
 Resources/Unit/Ninja/<Hero>/<Hero>.xml  (skill01..05: setBullet/setMon/setAttackBox/setBuff/...)
         │  python3 tools/ai_profile.py   (generated, jangan edit manual)
         ▼
-Classes/Data/AiProfiles.h               (170 unit; reach + flag per skill 1–5, per form)
+Classes/Data/AiProfiles.h               (172 unit; reach + flag per skill 1–5, per form)
         │
         ▼
 Classes/Core/Shinobi/GenericShinobi.hpp (aiEngageHero → aiTryRanged/Skill/Melee/Ougi/Support/GapCloser)
