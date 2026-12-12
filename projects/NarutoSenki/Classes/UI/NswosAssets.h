@@ -1147,7 +1147,7 @@ static constexpr Entry kEntries[] = {
 	{"title/mugen", 0.836111f},
 	{"title/start", 1.000000f},
 	{"title/start_blur", 1.000000f},
-	{"title/studio", 0.511337f},
+	{"title/studio", 0.511029f},
 	{"training/panel_bg", 1.000000f},
 };
 } // namespace NswosAssets

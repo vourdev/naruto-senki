@@ -1135,7 +1135,7 @@ NswosAssets = { K = 0.909091, ratio = {
     ['title/mugen'] = 0.836111,
     ['title/start'] = 1.000000,
     ['title/start_blur'] = 1.000000,
-    ['title/studio'] = 0.511337,
+    ['title/studio'] = 0.511029,
     ['training/panel_bg'] = 1.000000,
 } }
 NswosAssets.frames = {'confirm_bg', 'confirm_title', 'surrender_text', 'btm_text', 'yes_btn1', 'yes_btn2', 'no_btn1', 'no_btn2', 'result_title'}
