@@ -599,6 +599,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Haku": 0.50,
         "NarutoHokage": 0.62,
         "NarutoSage": 0.50,
+        "NarutoKCM": 0.50,
         "UzumakiAshina": 0.50,
         "ObitoZetsu": 0.48,
         "Kawaki": 0.50,
