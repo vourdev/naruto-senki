@@ -32,7 +32,7 @@
 			<e type="setMove">32</e>
 			<f>NarutoSage_Hurt_01</f>
 			<f>NarutoSage_Hurt_02</f>
-			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setSound">Audio/NarutoSage/NarutoSage_hurt.ogg</e>
 		</frame>
 	</action>
 	<action name="AirHurt">
@@ -62,7 +62,7 @@
 			<f>NarutoSage_KnockDown_01</f>
 			<f>NarutoSage_KnockDown_02</f>
 			<f>NarutoSage_KnockDown_03</f>
-			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setSound">Audio/NarutoSage/NarutoSage_dead.ogg</e>
 		</frame>
 	</action>
 	<action name="nAttack">

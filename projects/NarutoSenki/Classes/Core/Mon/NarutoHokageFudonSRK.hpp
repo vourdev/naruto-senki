@@ -42,7 +42,9 @@ public:
 		{
 			runAction(spinAct);
 		}
-		setSound(spawnSound());
+		const char *throwSfx = spawnSound();
+		if (throwSfx && *throwSfx)
+			setSound(throwSfx);
 		schedule(schedule_selector(NarutoHokageFudonSRK::stepFlight), 0.0f);
 	}
 

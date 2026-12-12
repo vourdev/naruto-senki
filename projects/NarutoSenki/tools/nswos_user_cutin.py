@@ -125,7 +125,7 @@ CUTIN_SRC_OVERRIDE = {
     "Itachi": (195.0, 120.0, 2.05, "Itachi_EdoCutIn.png"),
     "MinatoHokage": (481.0, 240.0, 3.1, "MinatoHokage_EdoCutIn.png"),
     "MinatoEdoKcm": (483.0, 300.0, 5.2, "MinatoEdoKcm_CutInSrc2.png"),  # KCM art (user, Dec 2026)
-    "NarutoKCM": (365.0, 402.0, 5.0, "src/NarutoKCM_rasengan.png"),  # user art (Dec 2026), Rasengan pose
+    "NarutoKCM": (344.0, 390.0, 5.0, "src/NarutoKCM_rasengan.png"),  # user art (Dec 2026), Rasengan pose
     "Tenten": (245.0, 165.0, 2.68, str(PROJECT_ROOT / "Resources" / "UI" / "NSWOS" / "hero" / "half" / "Tenten.png")),
 }
 

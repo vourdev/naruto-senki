@@ -29,6 +29,7 @@
 #include "ScreenBackdrop.hpp"
 #include "AmenotejikaraEye.hpp"
 #include "NarutoHokageFudonSRK.hpp"
+#include "NarutoSageFudonSRK.hpp"
 
 /**
  * MonProvider — resolves a Monster subclass by unit file name or <p type="behaviour">.
@@ -45,6 +46,7 @@ public:
 		if (key == "ScreenOverlay") return ScreenOverlay::create();
 		if (key == "AmenotejikaraEye") return AmenotejikaraEye::create();
 		if (key == "NarutoHokageFudonSRK") return NarutoHokageFudonSRK::create();
+		if (key == "NarutoSageFudonSRK") return NarutoSageFudonSRK::create();
 		if (key == "ShindenSusano") return ShindenSusano::create();
 		if (key == "SasukeSusano") return SasukeSusano::create();
 		if (key == SkillEnum::Kage) return Kage::create();

@@ -51,7 +51,7 @@
 		<frame>
 			<e type="setMove">-10</e>
 			<f>NarutoKCM_Hiraishin_01</f>
-			<e type="setSound">Audio/NarutoKCM/sound.ogg</e>
+			<e type="setSound">Audio/NarutoKCM/flash.ogg</e>
 			<e type="setMove">-10</e>
 			<f>NarutoKCM_Hiraishin_02</f>
 			<e type="setMove">-10</e>
