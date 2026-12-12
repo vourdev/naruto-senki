@@ -34,8 +34,13 @@ class NarutoSageRasenshurikenTest(unittest.TestCase):
 class NarutoKcmTest(unittest.TestCase):
     xml = (RES / "Unit/Ninja/NarutoKCM/NarutoKCM.xml").read_text(encoding="utf-8")
 
-    def test_skill01_has_no_white_flash_backdrop(self):
-        self.assertNotIn("NarutoKCMJiuwei", action(self.xml, "skill01"))
+    def test_skills_have_no_white_flash_backdrop(self):
+        white_flash_frames = tuple(f"NarutoKCM_Skill01_{i}" for i in range(23, 29)) + ("NarutoKCM_Skill05_41",)
+        for slot in ("skill01", "skill02", "skill03", "skill04", "skill05"):
+            blk = action(self.xml, slot)
+            self.assertNotIn("NarutoKCMJiuwei", blk, slot)
+            for frame in white_flash_frames:
+                self.assertNotIn(frame, blk, f"{slot}:{frame}")
 
     def test_each_skill_voice_is_its_own_clip(self):
         # The package's CJK-named voices all collapsed into Audio/NarutoKCM/sound.ogg on import.
