@@ -47,6 +47,11 @@ def cmd_sync(args) -> int:
 
     copied_files = 0
     total_bytes = 0
+    # Every Resources PNG ships as <name>.pvr.ccz (PVR v3 RGBA8888, premultiplied; tools/pvr_ccz.py).
+    # The engine maps "<name>.png" requests to it (CCFileUtils::fullPathForFilename), so sources,
+    # plists, Lua and C++ keep using ".png". NARSEN_KEEP_PNG=1 ships plain PNGs instead.
+    convert_png = os.environ.get("NARSEN_KEEP_PNG") != "1"
+    pvr_jobs = []
 
     # Sync Resources
     for src_path in RESOURCES_DIR.rglob("*"):
@@ -54,10 +59,27 @@ def cmd_sync(args) -> int:
             rel = src_path.relative_to(RESOURCES_DIR)
             dst_path = ASSETS_DIR / rel
             dst_path.parent.mkdir(parents=True, exist_ok=True)
+            if convert_png and src_path.suffix.lower() == ".png":
+                pvr_path = dst_path.with_name(dst_path.name[:-4] + ".pvr.ccz")
+                if dst_path.exists():
+                    dst_path.unlink()
+                if not pvr_path.exists() or src_path.stat().st_mtime > pvr_path.stat().st_mtime:
+                    pvr_jobs.append((src_path, pvr_path))
+                continue
             if not dst_path.exists() or src_path.stat().st_mtime > dst_path.stat().st_mtime:
                 shutil.copy2(src_path, dst_path)
                 copied_files += 1
                 total_bytes += src_path.stat().st_size
+    if pvr_jobs:
+        import pvr_ccz
+        print(f"[NARSEN] Converting {len(pvr_jobs)} PNG -> .pvr.ccz ...")
+        failed = [(src, res) for src, res in pvr_ccz.convert_many(pvr_jobs) if isinstance(res, str)]
+        for src, res in failed:
+            print(f"[NARSEN_ERR] pvr.ccz conversion failed: {src}: {res}")
+        if failed:
+            return 1
+        copied_files += len(pvr_jobs)
+        total_bytes += sum(src.stat().st_size for src, _ in pvr_jobs)
 
     # Sync lua
     dst_lua = ASSETS_DIR / "lua"
@@ -87,6 +109,12 @@ def cmd_sync(args) -> int:
             src_path = LUA_DIR / Path(*rel.parts[1:])
         else:
             src_path = RESOURCES_DIR / rel
+            if not src_path.exists() and dst_path.name.endswith(".pvr.ccz"):
+                png_src = src_path.with_name(src_path.name[:-len(".pvr.ccz")] + ".png")
+                if png_src.exists() and convert_png:
+                    src_path = png_src
+            elif dst_path.suffix.lower() == ".png" and convert_png:
+                src_path = Path("/nonexistent")  # PNG shipped as .pvr.ccz: drop stale plain copies
         if not src_path.exists():
             dst_path.unlink()
             removed_files += 1

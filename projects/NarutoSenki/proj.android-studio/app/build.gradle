@@ -116,14 +116,11 @@ task cleanAssets(type: Delete) {
     delete 'assets'
 }
 
-task copLuaFiles(type: Copy) {
-    from '../../lua'
-    into 'assets/lua'
-}
-
-task copyAssets(type: Copy, dependsOn: copLuaFiles) {
-    from '../../Resources'
-    into 'assets'
+// Assets come from `narsen sync` (tools/narsen.py): Resources + lua mirrored into app/assets with
+// every PNG converted to <name>.pvr.ccz. A plain Copy here would put the PNGs back next to them.
+task copyAssets(type: Exec) {
+    workingDir projectDir
+    commandLine 'python3', '../../tools/narsen.py', 'sync'
 }
 
 clean.dependsOn cleanAssets

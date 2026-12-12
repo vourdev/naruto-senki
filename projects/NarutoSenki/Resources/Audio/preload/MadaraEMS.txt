@@ -33,7 +33,6 @@ Audio/MadaraUchiha/SU5.ogg
 Audio/MadaraUchiha/SU4.ogg
 Audio/MadaraUchiha/SUS4.ogg
 Audio/MadaraUchiha/SUS4F.ogg
-Audio/MadaraUchiha/TEN.ogg
 Audio/MadaraUchiha/J1.ogg
 Audio/MadaraUchiha/K1.ogg
 Audio/MadaraUchiha/K2.ogg

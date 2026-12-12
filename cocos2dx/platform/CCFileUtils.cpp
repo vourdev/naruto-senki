@@ -601,6 +601,38 @@ std::string CCFileUtils::fullPathForFilename(const char* pszFileName)
     CCAssert(pszFileName != NULL, "CCFileUtils: Invalid path");
     
     std::string strFileName = pszFileName;
+
+    // NARSEN: the Android build converts every Resources PNG to <name>.pvr.ccz at sync time
+    // (tools/narsen.py). Callers keep asking for "<name>.png"; resolve to the PVR when it exists.
+    // Desktop/dev builds have no .pvr.ccz next to the PNG and fall through unchanged.
+    const size_t nameLen = strFileName.size();
+    if (nameLen > 4)
+    {
+        std::string ext = strFileName.substr(nameLen - 4);
+        for (size_t i = 0; i < ext.size(); ++i) ext[i] = (char)tolower(ext[i]);
+        if (ext == ".png")
+        {
+            const std::string pvrName = strFileName.substr(0, nameLen - 4) + ".pvr.ccz";
+            if (isAbsolutePath(strFileName))
+            {
+                if (isFileExist(pvrName))
+                    return pvrName;
+            }
+            else
+            {
+                std::map<std::string, std::string>::iterator hit = m_fullPathCache.find(pszFileName);
+                if (hit != m_fullPathCache.end())
+                    return hit->second;
+                const std::string pvrPath = fullPathForFilename(pvrName.c_str());
+                if (pvrPath != pvrName)
+                {
+                    m_fullPathCache.insert(std::pair<std::string, std::string>(pszFileName, pvrPath));
+                    return pvrPath;
+                }
+            }
+        }
+    }
+
     if (isAbsolutePath(pszFileName))
     {
         //CCLOG("Return absolute path( %s ) directly.", pszFileName);
