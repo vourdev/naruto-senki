@@ -1,722 +1,728 @@
 {
-  "Anko": [
-    127.0,
-    150.0,
-    1.88,
-    "heroes"
-  ],
-  "Ao": [
-    147.0,
-    131.1,
-    1.87,
-    "heroes"
-  ],
-  "Asuma": [
-    352.0,
-    212.0,
-    3.85,
-    "heroes"
-  ],
-  "Chiyo": [
-    149.0,
-    83.0,
-    1.26,
-    "heroes"
-  ],
-  "Chojuro": [
-    299.0,
-    168.4,
-    3.022,
-    "heroes"
-  ],
-  "Dankato": [
-    257.2,
-    214.8,
-    3.486,
-    "heroes"
-  ],
-  "Danzo": [
-    552.0,
-    207.0,
-    3.7,
-    "heroes"
-  ],
-  "DanzoAwakened": [
-    385.0,
-    200.0,
-    3.65,
-    "heroes"
-  ],
-  "Darui": [
-    565.0,
-    345.0,
-    5.6,
-    "heroes"
-  ],
-  "Fu": [
-    416.0,
-    254.0,
-    4.1,
-    "heroes"
-  ],
-  "Fugaku": [
-    216.0,
-    116.0,
-    2.75,
-    "heroes"
-  ],
-  "Gengetsu": [
-    246.0,
-    148.0,
-    3.35,
-    "heroes"
-  ],
-  "Genma": [
-    248.0,
-    187.6,
-    2.826,
-    "heroes"
-  ],
-  "Hamura": [
-    523.0,
-    207.0,
-    3.65,
-    "face_refs"
-  ],
-  "Haku": [
-    310.0,
-    105.0,
-    1.45,
-    "heroes"
-  ],
-  "Hashirama": [
-    485.0,
-    206.0,
-    4.15,
-    "heroes"
-  ],
-  "Hayate": [
-    201.0,
-    150.4,
-    3.022,
-    "heroes"
-  ],
-  "Hidan": [
-    672.0,
-    245.0,
-    3.85,
-    "heroes"
-  ],
-  "HimawariTBV": [
-    1120.0,
-    520.0,
-    8.9,
-    "heroes"
-  ],
-  "Ibiki": [
-    147.0,
-    77.6,
-    1.326,
-    "heroes"
-  ],
-  "Iruka": [
-    164.0,
-    99.3,
-    1.075,
-    "heroes"
-  ],
-  "Isshiki": [
-    240.0,
-    115.0,
-    1.8,
-    "heroes"
-  ],
-  "Jiraiya": [
-    226.0,
-    175.5,
-    1.723,
-    "heroes"
-  ],
-  "Jirobo": [
-    275.0,
-    110.7,
-    2.522,
-    "heroes"
-  ],
-  "Jugo": [
-    308.0,
-    232.0,
-    4.3,
-    "face_refs"
-  ],
-  "Juzo": [
-    548.0,
-    167.5,
-    4.63,
-    "heroes"
-  ],
-  "KabutoSageMode": [
-    247.0,
-    240.0,
-    3.4,
-    "heroes"
-  ],
-  "KashinKoji": [
-    197.0,
-    88.0,
-    2.35,
-    "heroes"
-  ],
-  "Kawaki": [
-    299.0,
-    200.0,
-    3.03,
-    "heroes"
-  ],
-  "KawakiAdult": [
-    592.0,
-    298.0,
-    3.75,
-    "heroes"
-  ],
-  "Kidomaru": [
-    248.0,
-    214.0,
-    2.38,
-    "heroes"
-  ],
-  "Kimimaro": [
-    178.0,
-    96.0,
-    1.85,
-    "heroes"
-  ],
-  "KinkakuGinkaku": [
-    320.0,
-    124.0,
-    1.8,
-    "heroes"
-  ],
-  "Kisame": [
-    424.5,
-    274.0,
-    4.15,
-    "heroes"
-  ],
-  "Konan": [
-    358.0,
-    210.0,
-    3.5,
-    "heroes"
-  ],
-  "KonohamaruAdult": [
-    506.0,
-    268.0,
-    4.75,
-    "heroes"
-  ],
-  "Kurenai": [
-    242.0,
-    92.0,
-    1.45,
-    "heroes"
-  ],
-  "Kushimaru": [
-    412.3,
-    415.5,
-    3.2,
-    "heroes"
-  ],
-  "MG": [
-    428.0,
-    265.0,
-    1.82,
-    "heroes"
-  ],
-  "Mangetsu": [
-    300.0,
-    211.9,
-    3.96,
-    "heroes"
-  ],
-  "Matsuri": [
-    610.0,
-    286.0,
-    4.55,
-    "heroes"
-  ],
-  "Menma": [
-    443.0,
-    282.0,
-    4.35,
-    "heroes"
-  ],
-  "MinatoEdoKcm": [
-    447.0,
-    378.0,
-    6.4,
-    "face_refs"
-  ],
-  "MinatoHokage": [
-    171.0,
-    201.0,
-    2.33,
-    "face_refs"
-  ],
-  "Mitsuki": [
-    446.0,
-    218.0,
-    4.0,
-    "heroes"
-  ],
-  "Momoshiki": [
-    493.5,
-    285.0,
-    3.95,
-    "heroes"
-  ],
-  "MomoshikiImmortal": [
-    618.5,
-    296.0,
-    3.96,
-    "heroes"
-  ],
-  "Nagato": [
-    294.0,
-    144.0,
-    1.95,
-    "heroes"
-  ],
-  "NarutoBaryon": [
-    753.0,
-    240.0,
-    2.85,
-    "heroes"
-  ],
-  "NarutoHokage": [
-    398.0,
-    120.0,
-    1.7,
-    "heroes"
-  ],
-  "ObitoZetsu": [
-    504.0,
-    116.0,
-    2.53,
-    "heroes"
-  ],
-  "Omoi": [
-    183.5,
-    169.3,
-    2.083,
-    "heroes"
-  ],
-  "Orochimaru": [
-    328.0,
-    204.0,
-    3.45,
-    "heroes"
-  ],
-  "OugaYatsume": [
-    331.0,
-    235.0,
-    4.0,
-    "heroes"
-  ],
-  "Pain": [
-    232.0,
-    148.0,
-    2.65,
-    "face_refs"
-  ],
-  "PainChikusudo": [
-    222.0,
-    109.0,
-    1.65,
-    "heroes"
-  ],
-  "PainNingendo": [
-    250.0,
-    82.0,
-    1.7,
-    "heroes"
-  ],
-  "NagatoKid": [
-    445.0,
-    250.0,
-    3.9,
-    "heroes"
-  ],
-  "PainShurado": [
-    273.0,
-    75.0,
-    1.78,
-    "heroes"
-  ],
-  "RikudoSennin": [
-    496.0,
-    278.0,
-    4.0,
-    "heroes"
-  ],
-  "RockLee": [
-    445.0,
-    134.0,
-    2.35,
-    "heroes"
-  ],
-  "SageHashirama": [
-    300.0,
-    110.0,
-    1.75,
-    "heroes"
-  ],
-  "SageJiraiya": [
-    425.3,
-    287.8,
-    2.68,
-    "heroes"
-  ],
-  "SageNaruto": [
-    258.0,
-    148.0,
-    2.25,
-    "heroes"
-  ],
-  "Sakon&Ukon": [
-    138.0,
-    232.0,
-    2.9,
-    "face_refs"
-  ],
-  "SasukeRinnegan": [
-    675.0,
-    398.0,
-    4.8,
-    "heroes"
-  ],
-  "ShindenSasuke": [
-    203.0,
-    68.0,
-    1.72,
-    "heroes"
-  ],
-  "Shisui": [
-    112.8,
-    76.7,
-    1.278,
-    "heroes"
-  ],
-  "Suigetsu": [
-    190.0,
-    224.0,
-    2.2,
-    "heroes"
-  ],
-  "Tayuya": [
-    152.0,
-    133.6,
-    2.413,
-    "heroes"
-  ],
-  "Toneri": [
-    414.0,
-    154.0,
-    2.25,
-    "heroes"
-  ],
-  "Torune": [
-    305.0,
-    190.4,
-    3.283,
-    "heroes"
-  ],
-  "UzumakiAshina": [
-    270.0,
-    143.0,
-    2.15,
-    "heroes"
-  ],
-  "UzumakiMito": [
-    489.0,
-    362.0,
-    4.4,
-    "heroes"
-  ],
-  "Hanzo": [
-    742.0,
-    152.0,
-    3.75,
-    "heroes"
-  ],
-  "Kushina": [
-    122.0,
-    66.0,
-    1.25,
-    "heroes"
-  ],
-  "Pakura": [
-    210.0,
-    200.0,
-    3.0,
-    "heroes"
-  ],
-  "Sarada": [
-    247.0,
-    200.0,
-    3.0,
-    "heroes"
-  ],
-  "Yamato": [
-    345.0,
-    240.0,
-    4.1,
-    "heroes"
-  ],
-  "Zabuza": [
-    444.0,
-    224.0,
-    3.8,
-    "heroes"
-  ],
-  "Zetsu": [
-    90.0,
-    160.0,
-    1.1,
-    "heroes"
-  ],
-  "Deepa": [
-    377.0,
-    112.0,
-    1.92,
-    "heroes"
-  ],
-  "Inojin": [
-    279.0,
-    149.0,
-    2.5,
-    "heroes"
-  ],
-  "Jura": [
-    355.0,
-    137.0,
-    2.25,
-    "heroes"
-  ],
-  "Shibai": [
-    344.0,
-    348.0,
-    3.45,
-    "heroes"
-  ],
-  "Tsubaki": [
-    292.0,
-    296.0,
-    2.05,
-    "heroes"
-  ],
-  "Urashiki": [
-    370.0,
-    150.0,
-    2.6,
-    "heroes"
-  ],
-  "BorutoTBV": [
-    1250.0,
-    300.0,
-    3.85,
-    "heroes"
-  ],
-  "Boruto": [
-    410.0,
-    262.0,
-    4.3,
-    "heroes"
-  ],
-  "Borushiki": [
-    420.0,
-    268.0,
-    4.35,
-    "heroes"
-  ],
-  "Code": [
-    432.0,
-    165.0,
-    2.55,
-    "heroes"
-  ],
-  "Muu": [
-    277.0,
-    140.0,
-    2.25,
-    "heroes"
-  ],
-  "MetalLee": [
-    219.0,
-    212.0,
-    3.4,
-    "heroes"
-  ],
-  "Akatsuchi": [
-    174.0,
-    62.0,
-    1.88,
-    "heroes"
-  ],
-  "SumireKakei": [
-    278.0,
-    123.0,
-    2.9,
-    "heroes"
-  ],
-  "Cee": [
-    216.0,
-    114.0,
-    2.2,
-    "heroes"
-  ],
-  "Mizuki": [
-    285.5,
-    139.2,
-    1.772,
-    "heroes"
-  ],
-  "Aoba": [
-    556.0,
-    115.0,
-    2.25,
-    "face_refs"
-  ],
-  "Raido": [
-    326.0,
-    233.9,
-    3.152,
-    "heroes"
-  ],
-  "Motoi": [
-    224.0,
-    201.3,
-    2.91,
-    "heroes"
-  ],
-  "PainRoninSamurai": [
-    496.0,
-    184.0,
-    3.65,
-    "heroes"
-  ],
-  "Raikage3": [
-    322.0,
-    101.0,
-    1.8,
-    "heroes"
-  ],
-  "Rasa": [
-    279.0,
-    153.0,
-    1.92,
-    "heroes"
-  ],
-  "Rin": [
-    159.0,
-    148.0,
-    2.9,
-    "heroes"
-  ],
-  "PainBreakArmor": [
-    266.0,
-    248.0,
-    4.1,
-    "heroes"
-  ],
-  "TobiExtermination": [
-    352.0,
-    240.0,
-    4.85,
-    "heroes"
-  ],
-  "Hizashi": [
-    352.0,
-    94.0,
-    2.35,
-    "heroes"
-  ],
-  "SaradaAdult": [
-    300.0,
-    140.0,
-    2.25,
-    "heroes"
-  ],
-  "MitsukiTBV": [
-    146.5,
-    74.0,
-    1.82,
-    "heroes"
-  ],
-  "Delta": [
-    346.0,
-    149.0,
-    3.45,
-    "heroes"
-  ],
-  "Eida": [
-    307.0,
-    96.0,
-    2.25,
-    "heroes"
-  ],
-  "Mamushi": [
-    195.0,
-    68.0,
-    1.9,
-    "heroes"
-  ],
-  "Namida": [
-    246.0,
-    114.0,
-    2.2,
-    "heroes"
-  ],
-  "Hiruko": [
-    286.0,
-    175.0,
-    2.75,
-    "heroes"
-  ],
-  "ShinjuRyu": [
-    523.0,
-    196.0,
-    4.2,
-    "heroes"
-  ],
-  "JinpachiMunashi": [
-    325.0,
-    195.0,
-    2.65,
-    "heroes"
-  ],
-  "MenmaUnmasked": [
-    225.0,
-    218.0,
-    3.85,
-    "heroes"
-  ],
-  "LeeBruceLee": [
-    225.0,
-    182.0,
-    3.7,
-    "heroes"
-  ],
-  "RockLeeBruceLee": [
-    225.0,
-    182.0,
-    3.7,
-    "heroes"
-  ],
-  "TobiramaRoninSamurai": [
-    325.0,
-    235.0,
-    2.45,
-    "heroes"
-  ]
+ "Akatsuchi": [
+  174.0,
+  62.0,
+  1.88,
+  "heroes"
+ ],
+ "Anko": [
+  127.0,
+  150.0,
+  1.88,
+  "heroes"
+ ],
+ "Ao": [
+  147.0,
+  131.1,
+  1.87,
+  "heroes"
+ ],
+ "Aoba": [
+  556.0,
+  115.0,
+  2.25,
+  "face_refs"
+ ],
+ "Asuma": [
+  352.0,
+  212.0,
+  3.85,
+  "heroes"
+ ],
+ "Borushiki": [
+  420.0,
+  268.0,
+  4.35,
+  "heroes"
+ ],
+ "Boruto": [
+  410.0,
+  262.0,
+  4.3,
+  "heroes"
+ ],
+ "BorutoTBV": [
+  1250.0,
+  300.0,
+  3.85,
+  "heroes"
+ ],
+ "Cee": [
+  216.0,
+  114.0,
+  2.2,
+  "heroes"
+ ],
+ "Chiyo": [
+  149.0,
+  83.0,
+  1.26,
+  "heroes"
+ ],
+ "Chojuro": [
+  299.0,
+  168.4,
+  3.022,
+  "heroes"
+ ],
+ "Code": [
+  432.0,
+  165.0,
+  2.55,
+  "heroes"
+ ],
+ "Dankato": [
+  257.2,
+  214.8,
+  3.486,
+  "heroes"
+ ],
+ "Danzo": [
+  552.0,
+  207.0,
+  3.7,
+  "heroes"
+ ],
+ "DanzoAwakened": [
+  385.0,
+  200.0,
+  3.65,
+  "heroes"
+ ],
+ "Darui": [
+  565.0,
+  345.0,
+  5.6,
+  "heroes"
+ ],
+ "Deepa": [
+  377.0,
+  112.0,
+  1.92,
+  "heroes"
+ ],
+ "Delta": [
+  346.0,
+  149.0,
+  3.45,
+  "heroes"
+ ],
+ "Eida": [
+  307.0,
+  96.0,
+  2.25,
+  "heroes"
+ ],
+ "Fu": [
+  416.0,
+  254.0,
+  4.1,
+  "heroes"
+ ],
+ "Fugaku": [
+  216.0,
+  116.0,
+  2.75,
+  "heroes"
+ ],
+ "Gengetsu": [
+  246.0,
+  148.0,
+  3.35,
+  "heroes"
+ ],
+ "Genma": [
+  248.0,
+  187.6,
+  2.826,
+  "heroes"
+ ],
+ "Haku": [
+  310.0,
+  105.0,
+  1.45,
+  "heroes"
+ ],
+ "Hamura": [
+  523.0,
+  207.0,
+  3.65,
+  "face_refs"
+ ],
+ "Hanzo": [
+  742.0,
+  152.0,
+  3.75,
+  "heroes"
+ ],
+ "Hashirama": [
+  485.0,
+  206.0,
+  4.15,
+  "heroes"
+ ],
+ "Hayate": [
+  201.0,
+  150.4,
+  3.022,
+  "heroes"
+ ],
+ "Hidan": [
+  672.0,
+  245.0,
+  3.85,
+  "heroes"
+ ],
+ "HimawariTBV": [
+  1120.0,
+  520.0,
+  8.9,
+  "heroes"
+ ],
+ "Hiruko": [
+  286.0,
+  175.0,
+  2.75,
+  "heroes"
+ ],
+ "Hizashi": [
+  352.0,
+  94.0,
+  2.35,
+  "heroes"
+ ],
+ "Ibiki": [
+  147.0,
+  77.6,
+  1.326,
+  "heroes"
+ ],
+ "Inojin": [
+  279.0,
+  149.0,
+  2.5,
+  "heroes"
+ ],
+ "Iruka": [
+  164.0,
+  99.3,
+  1.075,
+  "heroes"
+ ],
+ "Isshiki": [
+  240.0,
+  115.0,
+  1.8,
+  "heroes"
+ ],
+ "JinpachiMunashi": [
+  325.0,
+  195.0,
+  2.65,
+  "heroes"
+ ],
+ "Jiraiya": [
+  226.0,
+  175.5,
+  1.723,
+  "heroes"
+ ],
+ "Jirobo": [
+  275.0,
+  110.7,
+  2.522,
+  "heroes"
+ ],
+ "Jugo": [
+  308.0,
+  232.0,
+  4.3,
+  "face_refs"
+ ],
+ "Jura": [
+  355.0,
+  137.0,
+  2.25,
+  "heroes"
+ ],
+ "Juzo": [
+  548.0,
+  167.5,
+  4.63,
+  "heroes"
+ ],
+ "KabutoSageMode": [
+  247.0,
+  240.0,
+  3.4,
+  "heroes"
+ ],
+ "KashinKoji": [
+  197.0,
+  88.0,
+  2.35,
+  "heroes"
+ ],
+ "Kawaki": [
+  299.0,
+  200.0,
+  3.03,
+  "heroes"
+ ],
+ "KawakiAdult": [
+  592.0,
+  298.0,
+  3.75,
+  "heroes"
+ ],
+ "Kidomaru": [
+  248.0,
+  214.0,
+  2.38,
+  "heroes"
+ ],
+ "Kimimaro": [
+  178.0,
+  96.0,
+  1.85,
+  "heroes"
+ ],
+ "KinkakuGinkaku": [
+  320.0,
+  124.0,
+  1.8,
+  "heroes"
+ ],
+ "Kisame": [
+  424.5,
+  274.0,
+  4.15,
+  "heroes"
+ ],
+ "Konan": [
+  358.0,
+  210.0,
+  3.5,
+  "heroes"
+ ],
+ "KonohamaruAdult": [
+  506.0,
+  268.0,
+  4.75,
+  "heroes"
+ ],
+ "Kurenai": [
+  242.0,
+  92.0,
+  1.45,
+  "heroes"
+ ],
+ "Kushimaru": [
+  412.3,
+  415.5,
+  3.2,
+  "heroes"
+ ],
+ "Kushina": [
+  122.0,
+  66.0,
+  1.25,
+  "heroes"
+ ],
+ "LeeBruceLee": [
+  225.0,
+  182.0,
+  3.7,
+  "heroes"
+ ],
+ "MG": [
+  428.0,
+  265.0,
+  1.82,
+  "heroes"
+ ],
+ "Mamushi": [
+  195.0,
+  68.0,
+  1.9,
+  "heroes"
+ ],
+ "Mangetsu": [
+  300.0,
+  211.9,
+  3.96,
+  "heroes"
+ ],
+ "Matsuri": [
+  610.0,
+  286.0,
+  4.55,
+  "heroes"
+ ],
+ "Menma": [
+  443.0,
+  282.0,
+  4.35,
+  "heroes"
+ ],
+ "MenmaUnmasked": [
+  225.0,
+  218.0,
+  3.85,
+  "heroes"
+ ],
+ "MetalLee": [
+  219.0,
+  212.0,
+  3.4,
+  "heroes"
+ ],
+ "MinatoEdoKcm": [
+  447.0,
+  378.0,
+  6.4,
+  "face_refs"
+ ],
+ "MinatoHokage": [
+  171.0,
+  201.0,
+  2.33,
+  "face_refs"
+ ],
+ "Mitsuki": [
+  446.0,
+  218.0,
+  4.0,
+  "heroes"
+ ],
+ "MitsukiTBV": [
+  146.5,
+  74.0,
+  1.82,
+  "heroes"
+ ],
+ "Mizuki": [
+  285.5,
+  139.2,
+  1.772,
+  "heroes"
+ ],
+ "Momoshiki": [
+  493.5,
+  285.0,
+  3.95,
+  "heroes"
+ ],
+ "MomoshikiImmortal": [
+  618.5,
+  296.0,
+  3.96,
+  "heroes"
+ ],
+ "Motoi": [
+  224.0,
+  201.3,
+  2.91,
+  "heroes"
+ ],
+ "Muu": [
+  277.0,
+  140.0,
+  2.25,
+  "heroes"
+ ],
+ "Nagato": [
+  294.0,
+  144.0,
+  1.95,
+  "heroes"
+ ],
+ "NagatoKid": [
+  445.0,
+  250.0,
+  3.9,
+  "heroes"
+ ],
+ "Namida": [
+  246.0,
+  114.0,
+  2.2,
+  "heroes"
+ ],
+ "NarutoBaryon": [
+  753.0,
+  240.0,
+  2.85,
+  "heroes"
+ ],
+ "NarutoHokage": [
+  398.0,
+  120.0,
+  1.7,
+  "heroes"
+ ],
+ "NarutoSage": [
+  258.0,
+  148.0,
+  2.25,
+  "heroes"
+ ],
+ "ObitoZetsu": [
+  504.0,
+  116.0,
+  2.53,
+  "heroes"
+ ],
+ "Omoi": [
+  183.5,
+  169.3,
+  2.083,
+  "heroes"
+ ],
+ "Orochimaru": [
+  328.0,
+  204.0,
+  3.45,
+  "heroes"
+ ],
+ "OugaYatsume": [
+  331.0,
+  235.0,
+  4.0,
+  "heroes"
+ ],
+ "Pain": [
+  232.0,
+  148.0,
+  2.65,
+  "face_refs"
+ ],
+ "PainBreakArmor": [
+  266.0,
+  248.0,
+  4.1,
+  "heroes"
+ ],
+ "PainChikusudo": [
+  222.0,
+  109.0,
+  1.65,
+  "heroes"
+ ],
+ "PainNingendo": [
+  250.0,
+  82.0,
+  1.7,
+  "heroes"
+ ],
+ "PainRoninSamurai": [
+  496.0,
+  184.0,
+  3.65,
+  "heroes"
+ ],
+ "PainShurado": [
+  273.0,
+  75.0,
+  1.78,
+  "heroes"
+ ],
+ "Pakura": [
+  210.0,
+  200.0,
+  3.0,
+  "heroes"
+ ],
+ "Raido": [
+  326.0,
+  233.9,
+  3.152,
+  "heroes"
+ ],
+ "Raikage3": [
+  322.0,
+  101.0,
+  1.8,
+  "heroes"
+ ],
+ "Rasa": [
+  279.0,
+  153.0,
+  1.92,
+  "heroes"
+ ],
+ "RikudoSennin": [
+  496.0,
+  278.0,
+  4.0,
+  "heroes"
+ ],
+ "Rin": [
+  159.0,
+  148.0,
+  2.9,
+  "heroes"
+ ],
+ "RockLee": [
+  445.0,
+  134.0,
+  2.35,
+  "heroes"
+ ],
+ "RockLeeBruceLee": [
+  225.0,
+  182.0,
+  3.7,
+  "heroes"
+ ],
+ "SageHashirama": [
+  300.0,
+  110.0,
+  1.75,
+  "heroes"
+ ],
+ "SageJiraiya": [
+  425.3,
+  287.8,
+  2.68,
+  "heroes"
+ ],
+ "SageNaruto": [
+  258.0,
+  148.0,
+  2.25,
+  "heroes"
+ ],
+ "Sakon&Ukon": [
+  138.0,
+  232.0,
+  2.9,
+  "face_refs"
+ ],
+ "Sarada": [
+  247.0,
+  200.0,
+  3.0,
+  "heroes"
+ ],
+ "SaradaAdult": [
+  300.0,
+  140.0,
+  2.25,
+  "heroes"
+ ],
+ "SasukeRinnegan": [
+  675.0,
+  398.0,
+  4.8,
+  "heroes"
+ ],
+ "Shibai": [
+  344.0,
+  348.0,
+  3.45,
+  "heroes"
+ ],
+ "ShindenSasuke": [
+  203.0,
+  68.0,
+  1.72,
+  "heroes"
+ ],
+ "ShinjuRyu": [
+  523.0,
+  196.0,
+  4.2,
+  "heroes"
+ ],
+ "Shisui": [
+  112.8,
+  76.7,
+  1.278,
+  "heroes"
+ ],
+ "Suigetsu": [
+  190.0,
+  224.0,
+  2.2,
+  "heroes"
+ ],
+ "SumireKakei": [
+  278.0,
+  123.0,
+  2.9,
+  "heroes"
+ ],
+ "Tayuya": [
+  152.0,
+  133.6,
+  2.413,
+  "heroes"
+ ],
+ "TobiExtermination": [
+  352.0,
+  240.0,
+  4.85,
+  "heroes"
+ ],
+ "TobiramaRoninSamurai": [
+  325.0,
+  235.0,
+  2.45,
+  "heroes"
+ ],
+ "Toneri": [
+  414.0,
+  154.0,
+  2.25,
+  "heroes"
+ ],
+ "Torune": [
+  305.0,
+  190.4,
+  3.283,
+  "heroes"
+ ],
+ "Tsubaki": [
+  292.0,
+  296.0,
+  2.05,
+  "heroes"
+ ],
+ "Urashiki": [
+  370.0,
+  150.0,
+  2.6,
+  "heroes"
+ ],
+ "UzumakiAshina": [
+  270.0,
+  143.0,
+  2.15,
+  "heroes"
+ ],
+ "UzumakiMito": [
+  489.0,
+  362.0,
+  4.4,
+  "heroes"
+ ],
+ "Yamato": [
+  345.0,
+  240.0,
+  4.1,
+  "heroes"
+ ],
+ "Zabuza": [
+  444.0,
+  224.0,
+  3.8,
+  "heroes"
+ ],
+ "Zetsu": [
+  90.0,
+  160.0,
+  1.1,
+  "heroes"
+ ]
 }

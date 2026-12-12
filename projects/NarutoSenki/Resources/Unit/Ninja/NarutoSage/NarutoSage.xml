@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoSage</p>
+			<p type="attackValue">5500</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">74</p>
+			<p type="cd">224</p>
+		</data>
+		<frame>
+			<f>NarutoSage_Idle_01</f>
+			<f>NarutoSage_Idle_02</f>
+			<f>NarutoSage_Idle_03</f>
+			<f>NarutoSage_Idle_04</f>
+			<f>NarutoSage_Idle_05</f>
+			<f>NarutoSage_Idle_06</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NarutoSage_Walk_01</f>
+			<f>NarutoSage_Walk_02</f>
+			<f>NarutoSage_Walk_03</f>
+			<f>NarutoSage_Walk_04</f>
+			<f>NarutoSage_Walk_05</f>
+			<f>NarutoSage_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>NarutoSage_Hurt_01</f>
+			<f>NarutoSage_Hurt_02</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>NarutoSage_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>NarutoSage_KnockDown_01</f>
+			<f>NarutoSage_KnockDown_02</f>
+			<f>NarutoSage_KnockDown_03</f>
+			<e type="setDelay">60</e>
+			<f>NarutoSage_KnockDown_04</f>
+			<f>NarutoSage_KnockDown_05</f>
+			<f>NarutoSage_KnockDown_06</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>NarutoSage_Float_01</f>
+			<f>NarutoSage_Float_02</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>NarutoSage_KnockDown_01</f>
+			<f>NarutoSage_KnockDown_02</f>
+			<f>NarutoSage_KnockDown_03</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">120</p>
+			<p type="attackRangeX">50</p>
+			<p type="attackRangeY">26</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoSage_NAttack_01</f>
+			<f>NarutoSage_NAttack_02</f>
+			<e type="setSound">Audio/NarutoSage/o_02.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoSage_NAttack_03</f>
+			<f>NarutoSage_NAttack_04</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoSage_NAttack_05</f>
+			<f>NarutoSage_NAttack_06</f>
+			<f>NarutoSage_NAttack_07</f>
+			<e type="setSound">Audio/NarutoSage/o_02.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoSage_NAttack_08</f>
+			<f>NarutoSage_NAttack_09</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoSage_NAttack_010</f>
+			<f>NarutoSage_NAttack_011</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoSage_NAttack_012</f>
+			<f>NarutoSage_NAttack_013</f>
+			<f>NarutoSage_NAttack_014</f>
+			<e type="setSound">Audio/NarutoSage/o_03.ogg</e>
+			<e type="setAttackBox">l_hit</e>
+			<f>NarutoSage_NAttack_015</f>
+			<f>NarutoSage_NAttack_016</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoSage_NAttack_017</f>
+			<f>NarutoSage_NAttack_018</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>NarutoSage_NAttack_019</f>
+			<f>NarutoSage_NAttack_020</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">87</p>
+			<p type="attackRangeX">102</p>
+			<p type="attackRangeY">62</p>
+			<p type="cd">8</p>
+		</data>
+		<frame>
+			<f>NarutoSage_Skill01_01</f>
+			<e type="setSound">Audio/NarutoSage/kagebunshin.ogg</e>
+			<f>NarutoSage_Skill01_02</f>
+kagebunshin
+<f>NarutoSage_Skill01_03</f>
+			<f>NarutoSage_Skill01_04</f>
+			<e type="setSound">Audio/NarutoSage/skill2_Naruto_s4_sfx_01.ogg</e>
+			<f>NarutoSage_Skill01_05</f>
+			<f>NarutoSage_Skill01_06</f>
+			<f>NarutoSage_Skill01_07</f>
+			<f>NarutoSage_Skill01_08</f>
+			<f>NarutoSage_Skill01_09</f>
+			<f>NarutoSage_Skill01_010</f>
+			<e type="setSound">Audio/NarutoSage/Rasen.ogg</e>
+			<f>NarutoSage_Skill01_011</f>
+			<f>NarutoSage_Skill01_012</f>
+			<f>NarutoSage_Skill01_013</f>
+			<e type="setBullet">NarutoSageJiuwei</e>
+			<f>NarutoSage_Skill01_014</f>
+			<e type="setAttackBox">o2_hit</e>
+			<e type="setChargeB">90</e>
+			<f>NarutoSage_Skill01_015</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setChargeB">90</e>
+			<f>NarutoSage_Skill01_016</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoSage_Skill01_017</f>
+			<e type="setSound">Audio/NarutoSage/Rasen1.ogg</e>
+			<e type="setSound">Audio/NarutoSage/SageNaruto_skill1.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_018</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_021</f>
+			<e type="setSound">Audio/NarutoSage/Rasen2.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>NarutoSage_Skill01_022</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_023</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_024</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_025</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_026</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_027</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_028</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_029</f>
+			<f>NarutoSage_Skill01_030</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">470</p>
+			<p type="attackRangeX">92</p>
+			<p type="attackRangeY">92</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>NarutoSage_Skill02_2_01</f>
+			<e type="setSound">Audio/NarutoSage/skill2_Naruto_s4_sfx_01.ogg</e>
+			<f>NarutoSage_Skill02_2_02</f>
+			<f>NarutoSage_Skill02_2_03</f>
+			<f>NarutoSage_Skill02_2_04</f>
+			<e type="setSound">Audio/NarutoSage/SageNaruto_skill3_1.ogg</e>
+			<f>NarutoSage_Skill02_2_05</f>
+			<f>NarutoSage_Skill02_2_06</f>
+			<f>NarutoSage_Skill02_2_07</f>
+			<f>NarutoSage_Skill02_2_08</f>
+			<f>NarutoSage_Skill02_2_09</f>
+			<e type="setSound">Audio/NarutoSage/SageNaruto_skill3.ogg</e>
+			<f>NarutoSage_Skill02_2_010</f>
+			<f>NarutoSage_Skill02_2_011</f>
+			<f>NarutoSage_Skill02_2_012</f>
+			<f>NarutoSage_Skill02_2_013</f>
+			<f>NarutoSage_Skill02_2_014</f>
+			<f>NarutoSage_Skill02_2_015</f>
+			<f>NarutoSage_Skill02_2_016</f>
+			<f>NarutoSage_Skill02_2_017</f>
+			<e type="setMon">NarutoSageFudonSRK</e>
+			<f>NarutoSage_Skill02_2_018</f>
+			<f>NarutoSage_Skill02_2_019</f>
+			<f>NarutoSage_Skill02_2_020</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">128</p>
+			<p type="attackRangeX">150</p>
+			<p type="attackRangeY">150</p>
+			<p type="cd">16</p>
+		</data>
+		<frame>
+			<f>NarutoSage_Skill03_01</f>
+			<e type="setSound">Audio/NarutoSage/angry.ogg</e>
+			<f>NarutoSage_Skill03_02</f>
+			<f>NarutoSage_Skill03_03</f>
+			<f>NarutoSage_Skill03_04</f>
+			<f>NarutoSage_Skill03_05</f>
+			<f>NarutoSage_Skill03_06</f>
+			<f>NarutoSage_Skill03_07</f>
+			<f>NarutoSage_Skill03_08</f>
+			<f>NarutoSage_Skill03_09</f>
+			<f>NarutoSage_Skill03_010</f>
+			<f>NarutoSage_Skill03_011</f>
+			<f>NarutoSage_Skill03_012</f>
+			<f>NarutoSage_Skill03_013</f>
+			<f>NarutoSage_Skill03_014</f>
+			<f>NarutoSage_Skill03_015</f>
+			<f>NarutoSage_Skill03_016</f>
+			<f>NarutoSage_Skill03_017</f>
+			<f>NarutoSage_Skill02_01</f>
+			<f>NarutoSage_Skill02_02</f>
+			<e type="setSound">Audio/NarutoSage/o_02.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill02_03</f>
+			<f>NarutoSage_Skill02_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill02_05</f>
+			<f>NarutoSage_Skill02_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill02_07</f>
+			<f>NarutoSage_Skill02_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill02_09</f>
+			<f>NarutoSage_Skill02_010</f>
+			<f>NarutoSage_Skill02_011</f>
+			<e type="setSound">Audio/NarutoSage/o_02.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>NarutoSage_Skill02_012</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill02_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill02_014</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill02_015</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill02_016</f>
+			<f>NarutoSage_Skill02_017</f>
+			<f>NarutoSage_Skill02_018</f>
+			<e type="setSound">Audio/NarutoSage/o_03.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoSage_Skill02_019</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>NarutoSage_Skill02_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill02_021</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill02_022</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill02_023</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill02_024</f>
+			<f>NarutoSage_Skill02_025</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">106</p>
+			<p type="attackRangeX">108</p>
+			<p type="attackRangeY">62</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>NarutoSage_Skill01_2_01</f>
+			<e type="setSound">Audio/NarutoSage/poof1.ogg</e>
+			<f>NarutoSage_Skill01_2_02</f>
+			<f>NarutoSage_Skill01_2_03</f>
+			<f>NarutoSage_Skill01_2_04</f>
+			<f>NarutoSage_Skill01_2_05</f>
+			<e type="setSound">Audio/NarutoSage/SageNaruto_skill1.ogg</e>
+			<f>NarutoSage_Skill01_2_06</f>
+			<e type="setSound">Audio/NarutoSage/skill2_Naruto_s4_sfx_01.ogg</e>
+			<e type="setAttackBox">o2_hit</e>
+			<f>NarutoSage_Skill01_2_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_2_08</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoSage_Skill01_2_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_2_010</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_2_011</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_2_012</f>
+			<f>NarutoSage_Skill01_2_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_2_014</f>
+			<f>NarutoSage_Skill01_2_015</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_2_016</f>
+			<f>NarutoSage_Skill01_2_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_2_018</f>
+			<f>NarutoSage_Skill01_2_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill01_2_020</f>
+			<f>NarutoSage_Skill01_2_021</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/NarutoSage/Rasen2.ogg</e>
+			<f>NarutoSage_Skill01_2_022</f>
+			<f>NarutoSage_Skill01_2_023</f>
+			<f>NarutoSage_Skill01_2_024</f>
+			<f>NarutoSage_Skill01_2_025</f>
+			<f>NarutoSage_Skill01_2_026</f>
+			<f>NarutoSage_Skill01_2_027</f>
+			<f>NarutoSage_Skill01_2_028</f>
+			<f>NarutoSage_Skill04_01</f>
+			<f>NarutoSage_Skill04_02</f>
+			<f>NarutoSage_Skill04_03</f>
+			<f>NarutoSage_Skill04_04</f>
+			<f>NarutoSage_Skill04_05</f>
+			<f>NarutoSage_Skill04_06</f>
+			<f>NarutoSage_Skill04_07</f>
+			<e type="setSound">Audio/NarutoSage/poof.ogg</e>
+			<f>NarutoSage_Skill04_08</f>
+			<f>NarutoSage_Skill04_09</f>
+			<f>NarutoSage_Skill04_010</f>
+			<f>NarutoSage_Skill04_011</f>
+			<f>NarutoSage_Skill04_012</f>
+			<f>NarutoSage_Skill04_013</f>
+			<f>NarutoSage_Skill04_014</f>
+			<f>NarutoSage_Skill04_015</f>
+			<f>NarutoSage_Skill04_016</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/NarutoSage/break_sound2.ogg</e>
+			<f>NarutoSage_Skill04_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_018</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_021</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_022</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_023</f>
+			<f>NarutoSage_Skill04_024</f>
+			<f>NarutoSage_Skill04_025</f>
+			<f>NarutoSage_Skill04_026</f>
+			<f>NarutoSage_Skill04_027</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/NarutoSage/slash_04.ogg</e>
+			<f>NarutoSage_Skill04_028</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_029</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_030</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_031</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_032</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_033</f>
+			<f>NarutoSage_Skill04_034</f>
+			<f>NarutoSage_Skill04_035</f>
+			<f>NarutoSage_Skill04_036</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/NarutoSage/slash_04.ogg</e>
+			<f>NarutoSage_Skill04_037</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_038</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_039</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_040</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_041</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_042</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill04_043</f>
+			<e type="setSound">Audio/NarutoSage/poof.ogg</e>
+			<f>NarutoSage_Skill04_044</f>
+			<f>NarutoSage_Skill04_045</f>
+			<f>NarutoSage_Skill04_046</f>
+			<f>NarutoSage_Skill04_047</f>
+			<f>NarutoSage_Skill04_048</f>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">176</p>
+			<p type="attackRangeX">120</p>
+			<p type="attackRangeY">105</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setCommand">setInvincible</e>
+			<f>NarutoSage_Skill05_01</f>
+			<f>NarutoSage_Skill05_02</f>
+			<f>NarutoSage_Skill05_03</f>
+			<f>NarutoSage_Skill05_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/NarutoSage/susanoSword.ogg</e>
+			<f>NarutoSage_Skill05_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_09</f>
+			<f>NarutoSage_Skill05_010</f>
+			<f>NarutoSage_Skill05_011</f>
+			<f>NarutoSage_Skill05_012</f>
+			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/NarutoSage/susanoSword.ogg</e>
+			<f>NarutoSage_Skill05_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_014</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_015</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_016</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_017</f>
+			<f>NarutoSage_Skill05_018</f>
+			<e type="setSound">Audio/NarutoSage/Argghh.ogg</e>
+			<f>NarutoSage_Skill05_019</f>
+			<f>NarutoSage_Skill05_020</f>
+			<f>NarutoSage_Skill05_021</f>
+			<f>NarutoSage_Skill05_022</f>
+			<f>NarutoSage_Skill05_023</f>
+			<f>NarutoSage_Skill05_024</f>
+			<f>NarutoSage_Skill05_025</f>
+			<f>NarutoSage_Skill05_026</f>
+			<e type="setSound">Audio/NarutoSage/EffSkill08.ogg</e>
+			<f>NarutoSage_Skill05_027</f>
+			<f>NarutoSage_Skill05_028</f>
+			<f>NarutoSage_Skill05_029</f>
+			<f>NarutoSage_Skill05_030</f>
+			<f>NarutoSage_Skill05_031</f>
+			<e type="setOugis">10</e>
+			<f>NarutoSage_Skill05_032</f>
+			<f>NarutoSage_Skill05_033</f>
+			<f>NarutoSage_Skill05_034</f>
+			<f>NarutoSage_Skill05_035</f>
+			<f>NarutoSage_Skill05_036</f>
+			<e type="setSound">Audio/NarutoSage/Bijudama.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoSage_Skill05_037</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_038</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>NarutoSage_Skill05_039</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_040</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setSound">Audio/NarutoSage/BreakSound01.ogg</e>
+			<f>NarutoSage_Skill05_041</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_042</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_043</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_044</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_045</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_046</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_047</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_048</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_049</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_050</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_051</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_052</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_053</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_054</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_055</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_056</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_057</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_058</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_059</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_060</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_061</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_062</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_063</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_064</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_065</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_Skill05_066</f>
+			<f>NarutoSage_Skill05_067</f>
+			<f>NarutoSage_Skill05_068</f>
+			<f>NarutoSage_Skill05_069</f>
+			<f>NarutoSage_Skill05_070</f>
+			<f>NarutoSage_Skill05_071</f>
+			<f>NarutoSage_Skill05_072</f>
+			<f>NarutoSage_Skill05_073</f>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

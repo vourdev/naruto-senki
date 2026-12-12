@@ -598,6 +598,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Sarada": 0.93,
         "Haku": 0.50,
         "NarutoHokage": 0.62,
+        "NarutoSage": 0.50,
         "UzumakiAshina": 0.50,
         "ObitoZetsu": 0.48,
         "Kawaki": 0.50,
@@ -787,7 +788,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                 sm.save(out_sm, optimize=True)
                 ratios[f"result/small/{unit}"] = 1.0
         # HUD heads and 144x144 HasSlain circle portraits across all reachable units + form aliases
-        extra_forms = ("ETMadara", "MG", "HokageMinato", "SasukeImmortal", "NarutoSage", "NarutoRikudo", "JiraiyaSage")
+        extra_forms = ("ETMadara", "MG", "HokageMinato", "SasukeImmortal", "NarutoRikudo", "JiraiyaSage")
         head_targets = list(dict.fromkeys([*H.reachable_all_units(), *extra_forms]))
         for unit in head_targets:
             if only_heroes is not None and unit not in only_heroes:

@@ -8,7 +8,6 @@ HeroDisplayConfig = HeroDisplayConfig or {}
 -- Form / alias mapping -> canonical base character key
 HeroDisplayConfig.BaseAlias = {
     SageNaruto       = 'Naruto',
-    NarutoSage       = 'Naruto',
     RikudoNaruto     = 'Naruto',
     NarutoRikudo     = 'Naruto',
     NarutoHarem      = 'Naruto',
@@ -52,6 +51,8 @@ HeroDisplayConfig.BaseAlias = {
 HeroDisplayConfig.Entries = {
     -- Page 1: Konoha
     NarutoKuramaLink = { kanji = '九尾鸣人',   name = 'UZUMAKI NARUTO' },
+    NarutoSage     = { kanji = '九尾鸣人',   name = 'UZUMAKI NARUTO' },
+    NarutoKCM      = { kanji = '九尾鸣人',   name = 'UZUMAKI NARUTO' },
     Naruto         = { kanji = '漩涡鸣人',   name = 'UZUMAKI NARUTO' },
     Sakura         = { kanji = '春野樱',     name = 'HARUNO SAKURA' },
     Sai            = { kanji = '佐井',       name = 'SAI' },

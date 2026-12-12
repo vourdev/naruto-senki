@@ -4094,7 +4094,6 @@ void CharacterBase::setMon(const string &monFile)
 	else if (monName == "SuiRyuDan" ||
 			 monName == "DotonPillar" ||
 			 monName == "Yataikuzu" ||
-			 monName == "MadaraYataikuzu" ||
 			 monName == "Yominuma" ||
 			 monName == "Sanbao" ||
 			 monName == "Tsukuyomi" ||

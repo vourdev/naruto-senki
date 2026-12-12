@@ -19,7 +19,6 @@ public:
 
 		// Handle aliases/clones not explicitly listed in CharacterRegistry::getBaseCharacter
 		static const std::unordered_map<std::string, const char *> kExtraAliases = {
-			{"NarutoSage", "Naruto"},
 			{"NarutoRikudo", "Naruto"},
 			{"NarutoHarem", "Naruto"},
 			{"NarutoClone", "Naruto"},

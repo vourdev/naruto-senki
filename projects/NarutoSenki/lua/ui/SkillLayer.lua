@@ -4,8 +4,7 @@
 local transformList = {
     ['NarutoKuramaLink'] = 'FinalNaruto',
     ['FinalNaruto'] = 'NarutoRikudou',
-    ['Naruto'] = 'NarutoSage',
-    ['NarutoSage'] = 'NarutoRikudo',
+    ['Naruto'] = 'SageNaruto',
     ['SageNaruto'] = 'NarutoRikudo',
     ['Jiraiya'] = 'SageJiraiya',
     ['SasukeImmortal'] = 'SasukeRinnegan',
@@ -190,7 +189,6 @@ function SkillLayer:initInterface()
             self._heroFull = nil
         end
         local HALF_ALIAS = {
-            NarutoSage = 'SageNaruto',
             NarutoRikudo = 'NarutoRikudou',
             JiraiyaSage = 'SageJiraiya',
             SasukeImmortal = 'ImmortalSasuke',

@@ -263,7 +263,7 @@ HEAD_SCALE = 1.5           # canvas px per avatar px
 # forms without any UI art of their own use the head of their base character
 FORM_BASE = {"SageNaruto": "Naruto", "RikudoNaruto": "Naruto", "SageJiraiya": "Jiraiya",
              "RockLee": "Lee", "DanzoAwakened": "Danzo", "HokageMinato": "MinatoHokage",
-             "SasukeImmortal": "ImmortalSasuke", "NarutoSage": "SageNaruto",
+             "SasukeImmortal": "ImmortalSasuke",
              "NarutoRikudo": "RikudoNaruto", "JiraiyaSage": "SageJiraiya",
              "SakonUkon": "Sakon&Ukon"}
 
@@ -434,7 +434,6 @@ def reachable_all_units() -> list[str]:
 SLAIN_ALIAS_MAP = {
     "HokageMinato": "MinatoHokage",
     "SasukeImmortal": "ImmortalSasuke",
-    "NarutoSage": "SageNaruto",
     "NarutoRikudo": "RikudoNaruto",
     "JiraiyaSage": "SageJiraiya",
 }

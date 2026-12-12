@@ -1870,10 +1870,6 @@ string GameLayer::ougiCutInName(CharacterBase *sender) const
 		// legacy fallback: units without their own ougi clip use SasukeImmortal's
 		ougisName = HeroEnum::SasukeImmortal;
 	}
-	else if (ougisName == HeroEnum::SageNaruto)
-	{
-		ougisName = HeroEnum::NarutoSage;
-	}
 	else if (ougisName == HeroEnum::RikudoNaruto)
 	{
 		ougisName = HeroEnum::NarutoRikudo;

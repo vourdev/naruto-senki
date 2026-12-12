@@ -4,577 +4,421 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>MadaraUchiha_AirHurt_01.png</key>
+		<key>MadaraUchiha_KnockDown_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{845,614},{44,72}}</string>
+			<string>{{1278,2009},{87,33}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{44,72}}</string>
+			<string>{{-1,-1},{87,33}}</string>
 			<key>sourceSize</key>
-			<string>{44,72}</string>
+			<string>{85,31}</string>
 		</dict>
-		<key>MadaraUchiha_Float_01.png</key>
+		<key>MadaraUchiha_Limbo_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{891,614},{44,72}}</string>
+			<string>{{1976,1673},{71,89}}</string>
+			<key>offset</key>
+			<string>{6,-54.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{66,106},{71,89}}</string>
+			<key>sourceSize</key>
+			<string>{192,192}</string>
+		</dict>
+		<key>MadaraUchiha_Limbo_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{0,0}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{44,72}}</string>
+			<string>{{0,0},{0,0}}</string>
 			<key>sourceSize</key>
-			<string>{44,72}</string>
+			<string>{192,192}</string>
 		</dict>
-		<key>MadaraUchiha_Float_02.png</key>
+		<key>MadaraUchiha_NAttack_010</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1376,614},{57,64}}</string>
+			<string>{{645,461},{109,111}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-1.5,-79.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{57,64}}</string>
+			<string>{{62,141},{109,111}}</string>
 			<key>sourceSize</key>
-			<string>{57,64}</string>
+			<string>{236,234}</string>
 		</dict>
-		<key>MadaraUchiha_Float_03.png</key>
+		<key>MadaraUchiha_NAttack_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1620,614},{72,44}}</string>
+			<string>{{1240,1233},{151,126}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{33.5,-76}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{72,44}}</string>
+			<string>{{76,130},{151,126}}</string>
 			<key>sourceSize</key>
-			<string>{72,44}</string>
+			<string>{236,234}</string>
 		</dict>
-		<key>MadaraUchiha_Hurt_01.png</key>
+		<key>MadaraUchiha_NAttack_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{793,614},{50,74}}</string>
+			<string>{{1812,1809},{190,143}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{14,-64.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{50,74}}</string>
+			<string>{{37,110},{190,143}}</string>
 			<key>sourceSize</key>
-			<string>{50,74}</string>
+			<string>{236,234}</string>
 		</dict>
-		<key>MadaraUchiha_Hurt_02.png</key>
+		<key>MadaraUchiha_NAttack_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{704,614},{47,77}}</string>
+			<string>{{1768,1673},{206,134}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{19,-71}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{47,77}}</string>
+			<string>{{34,121},{206,134}}</string>
 			<key>sourceSize</key>
-			<string>{47,77}</string>
+			<string>{236,234}</string>
 		</dict>
-		<key>MadaraUchiha_Idle_01.png</key>
+		<key>MadaraUchiha_NAttack_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{668,614},{34,86}}</string>
+			<string>{{645,574},{99,111}}</string>
 			<key>offset</key>
-			<string>{-2.5,0}</string>
+			<string>{6.5,-80.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{34,86}}</string>
+			<string>{{75,142},{99,111}}</string>
 			<key>sourceSize</key>
-			<string>{34,86}</string>
+			<string>{236,234}</string>
 		</dict>
-		<key>MadaraUchiha_KnockDown_01.png</key>
+		<key>MadaraUchiha_Skill01_010</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1487,614},{75,54}}</string>
+			<string>{{1812,1954},{198,85}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{-2.5,-123.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{75,54}}</string>
+			<string>{{48,231},{198,85}}</string>
 			<key>sourceSize</key>
-			<string>{75,54}</string>
+			<string>{300,300}</string>
 		</dict>
-		<key>MadaraUchiha_KnockDown_02.png</key>
+		<key>MadaraUchiha_Skill01_017</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1694,614},{72,44}}</string>
+			<string>{{645,823},{100,94}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{11.5,-103}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{72,44}}</string>
+			<string>{{112,206},{100,94}}</string>
 			<key>sourceSize</key>
-			<string>{72,44}</string>
+			<string>{300,300}</string>
 		</dict>
-		<key>MadaraUchiha_KnockDown_03.png</key>
+		<key>MadaraUchiha_Skill01_021</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1768,614},{90,35}}</string>
+			<string>{{2004,1764},{40,78}}</string>
 			<key>offset</key>
-			<string>{0,-14}</string>
+			<string>{-1.5,-112}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{90,35}}</string>
+			<string>{{128,223},{40,78}}</string>
 			<key>sourceSize</key>
-			<string>{90,35}</string>
+			<string>{300,300}</string>
 		</dict>
-		<key>MadaraUchiha_KnockDown_04.png</key>
+		<key>MadaraUchiha_Skill01_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1564,614},{54,54}}</string>
+			<string>{{1240,1083},{134,148}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{21.5,-155}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{54,54}}</string>
+			<string>{{104,231},{134,148}}</string>
 			<key>sourceSize</key>
-			<string>{54,54}</string>
+			<string>{300,300}</string>
 		</dict>
-		<key>MadaraUchiha_KnockDown_05.png</key>
+		<key>MadaraUchiha_Skill01_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1435,614},{50,62}}</string>
+			<string>{{1240,933},{153,148}}</string>
 			<key>offset</key>
-			<string>{0,0}</string>
+			<string>{20,-155}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,0},{50,62}}</string>
+			<string>{{94,231},{153,148}}</string>
 			<key>sourceSize</key>
-			<string>{50,62}</string>
+			<string>{300,300}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_01.png</key>
+		<key>MadaraUchiha_Skill01_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{753,614},{38,76}}</string>
+			<string>{{1,1996},{118,46}}</string>
 			<key>offset</key>
-			<string>{0,-83.5}</string>
+			<string>{-34.5,-132}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{133,97},{38,76}}</string>
+			<string>{{56,259},{118,46}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{300,300}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_02.png</key>
+		<key>MadaraUchiha_Skill03_014</key>
 		<dict>
 			<key>frame</key>
-			<string>{{937,614},{78,70}}</string>
+			<string>{{765,1},{762,432}}</string>
 			<key>offset</key>
-			<string>{16,-86.5}</string>
+			<string>{76.5,-173}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{129,103},{78,70}}</string>
+			<string>{{88,229},{762,432}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{784,544}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_03.png</key>
+		<key>MadaraUchiha_Skill03_015</key>
 		<dict>
 			<key>frame</key>
-			<string>{{464,614},{202,92}}</string>
+			<string>{{1,1},{762,458}}</string>
 			<key>offset</key>
-			<string>{56,-75.5}</string>
+			<string>{76.5,-162}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{107,81},{202,92}}</string>
+			<string>{{88,205},{762,458}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{784,544}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_04.png</key>
+		<key>MadaraUchiha_Skill03_016</key>
 		<dict>
 			<key>frame</key>
-			<string>{{240,614},{222,100}}</string>
+			<string>{{645,1385},{552,473}}</string>
 			<key>offset</key>
-			<string>{66,-71.5}</string>
+			<string>{197.5,-131.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{107,73},{222,100}}</string>
+			<string>{{314,167},{552,473}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{784,544}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_05.png</key>
+		<key>MadaraUchiha_Skill03_017</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,614},{236,107}}</string>
+			<string>{{1278,1837},{532,170}}</string>
 			<key>offset</key>
-			<string>{73,-68}</string>
+			<string>{187.5,-236}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{107,66},{236,107}}</string>
+			<string>{{314,423},{532,170}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{784,544}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_06.png</key>
+		<key>MadaraUchiha_Skill03_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1592,445},{245,111}}</string>
+			<string>{{645,687},{81,134}}</string>
 			<key>offset</key>
-			<string>{77.5,-67}</string>
+			<string>{2,-227}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{107,63},{245,111}}</string>
+			<string>{{354,432},{81,134}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{784,544}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_07.png</key>
+		<key>MadaraUchiha_Skill03_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1166,445},{239,118}}</string>
+			<string>{{1768,1509},{253,162}}</string>
 			<key>offset</key>
-			<string>{75.5,-67.5}</string>
+			<string>{-69,-233}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{108,60},{239,118}}</string>
+			<string>{{196,424},{253,162}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{784,544}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_08.png</key>
+		<key>MadaraUchiha_Skill03_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{928,445},{236,120}}</string>
+			<string>{{1768,1339},{245,168}}</string>
 			<key>offset</key>
-			<string>{74,-67.5}</string>
+			<string>{-65,-241}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{108,59},{236,120}}</string>
+			<string>{{204,429},{245,168}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{784,544}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_09.png</key>
+		<key>MadaraUchiha_Skill04_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{723,445},{203,122}}</string>
+			<string>{{765,435},{642,496}}</string>
 			<key>offset</key>
-			<string>{78.5,-67.5}</string>
+			<string>{7.5,-154}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{129,58},{203,122}}</string>
+			<string>{{6,173},{642,496}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{640,534}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_10.png</key>
+		<key>MadaraUchiha_Skill05_014</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1407,445},{183,112}}</string>
+			<string>{{1529,1},{500,417}}</string>
 			<key>offset</key>
-			<string>{69.5,-74.5}</string>
+			<string>{223,-82.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{130,70},{183,112}}</string>
+			<string>{{293,98},{500,417}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{640,448}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_11.png</key>
+		<key>MadaraUchiha_Skill05_015</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1709,238},{213,169}}</string>
+			<string>{{1409,887},{616,450}}</string>
 			<key>offset</key>
-			<string>{1.5,-74}</string>
+			<string>{277,-69}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{47,41},{213,169}}</string>
+			<string>{{289,68},{616,450}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{640,448}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_12.png</key>
+		<key>MadaraUchiha_Skill05_017</key>
 		<dict>
 			<key>frame</key>
-			<string>{{2,445},{226,167}}</string>
+			<string>{{1199,1385},{567,450}}</string>
 			<key>offset</key>
-			<string>{-5,-74}</string>
+			<string>{255.5,-69}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{34,42},{226,167}}</string>
+			<string>{{292,68},{567,450}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{640,448}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_13.png</key>
+		<key>MadaraUchiha_Skill05_018</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1463,238},{244,178}}</string>
+			<string>{{645,933},{593,450}}</string>
 			<key>offset</key>
-			<string>{-14,-78.5}</string>
+			<string>{242.5,-69}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{16,41},{244,178}}</string>
+			<string>{{266,68},{593,450}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{640,448}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_14.png</key>
+		<key>MadaraUchiha_Skill05_020</key>
 		<dict>
 			<key>frame</key>
-			<string>{{875,238},{255,195}}</string>
+			<string>{{1409,435},{630,450}}</string>
 			<key>offset</key>
-			<string>{-19.5,-80}</string>
+			<string>{258,-69}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{5,34},{255,195}}</string>
+			<string>{{263,68},{630,450}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{640,448}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_15.png</key>
+		<key>MadaraUchiha_Skill05_021</key>
 		<dict>
 			<key>frame</key>
-			<string>{{361,238},{247,204}}</string>
+			<string>{{1,461},{642,450}}</string>
 			<key>offset</key>
-			<string>{-16.5,-81.5}</string>
+			<string>{264,-69}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{12,31},{247,204}}</string>
+			<string>{{263,68},{642,450}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{640,448}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_16.png</key>
+		<key>MadaraUchiha_Skill05_022</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1575,2},{244,211}}</string>
+			<string>{{1,913},{642,450}}</string>
 			<key>offset</key>
-			<string>{-15,-82}</string>
+			<string>{264,-69}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{15,28},{244,211}}</string>
+			<string>{{263,68},{642,450}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{640,448}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_17.png</key>
+		<key>MadaraUchiha_Skill05_023</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1350,2},{223,215}}</string>
+			<string>{{1,1365},{642,450}}</string>
 			<key>offset</key>
-			<string>{-10.5,-82}</string>
+			<string>{264,-69}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{30,26},{223,215}}</string>
+			<string>{{263,68},{642,450}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{640,448}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_18.png</key>
+		<key>MadaraUchiha_Skill05_027</key>
 		<dict>
 			<key>frame</key>
-			<string>{{610,238},{263,196}}</string>
+			<string>{{642,1860},{634,177}}</string>
 			<key>offset</key>
-			<string>{31.5,-93.5}</string>
+			<string>{264,-205.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{52,47},{263,196}}</string>
+			<string>{{267,341},{634,177}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
+			<string>{640,448}</string>
 		</dict>
-		<key>MadaraUchiha_NAttack_19.png</key>
+		<key>MadaraUchiha_Skill05_028</key>
 		<dict>
 			<key>frame</key>
-			<string>{{230,445},{288,157}}</string>
+			<string>{{1,1817},{639,177}}</string>
 			<key>offset</key>
-			<string>{43,-68}</string>
+			<string>{262.5,-205.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{51,41},{288,157}}</string>
+			<string>{{263,341},{639,177}}</string>
 			<key>sourceSize</key>
-			<string>{367,243}</string>
-		</dict>
-		<key>MadaraUchiha_NAttack_20.png</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1132,238},{329,184}}</string>
-			<key>offset</key>
-			<string>{40.5,-66.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{28,26},{329,184}}</string>
-			<key>sourceSize</key>
-			<string>{367,243}</string>
-		</dict>
-		<key>MadaraUchiha_NAttack_21.png</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2,238},{357,205}}</string>
-			<key>offset</key>
-			<string>{36.5,-66}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{10,15},{357,205}}</string>
-			<key>sourceSize</key>
-			<string>{367,243}</string>
-		</dict>
-		<key>MadaraUchiha_NAttack_22.png</key>
-		<dict>
-			<key>frame</key>
-			<string>{{987,2},{361,218}}</string>
-			<key>offset</key>
-			<string>{28.5,-65.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,8},{361,218}}</string>
-			<key>sourceSize</key>
-			<string>{367,243}</string>
-		</dict>
-		<key>MadaraUchiha_NAttack_23.png</key>
-		<dict>
-			<key>frame</key>
-			<string>{{634,2},{351,225}}</string>
-			<key>offset</key>
-			<string>{30.5,-66}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{7,5},{351,225}}</string>
-			<key>sourceSize</key>
-			<string>{367,243}</string>
-		</dict>
-		<key>MadaraUchiha_NAttack_24.png</key>
-		<dict>
-			<key>frame</key>
-			<string>{{299,2},{333,230}}</string>
-			<key>offset</key>
-			<string>{24.5,-65.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{10,2},{333,230}}</string>
-			<key>sourceSize</key>
-			<string>{367,243}</string>
-		</dict>
-		<key>MadaraUchiha_NAttack_25.png</key>
-		<dict>
-			<key>frame</key>
-			<string>{{2,2},{295,234}}</string>
-			<key>offset</key>
-			<string>{20.5,-65.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{25,0},{295,234}}</string>
-			<key>sourceSize</key>
-			<string>{367,243}</string>
-		</dict>
-		<key>MadaraUchiha_NAttack_26.png</key>
-		<dict>
-			<key>frame</key>
-			<string>{{520,445},{201,152}}</string>
-			<key>offset</key>
-			<string>{-4.5,-45.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{47,21},{201,152}}</string>
-			<key>sourceSize</key>
-			<string>{367,243}</string>
-		</dict>
-		<key>MadaraUchiha_Walk_01.png</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1313,614},{61,64}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{61,64}}</string>
-			<key>sourceSize</key>
-			<string>{61,64}</string>
-		</dict>
-		<key>MadaraUchiha_Walk_02.png</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1017,614},{56,67}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{56,67}}</string>
-			<key>sourceSize</key>
-			<string>{56,67}</string>
-		</dict>
-		<key>MadaraUchiha_Walk_03.png</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1205,614},{52,65}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{52,65}}</string>
-			<key>sourceSize</key>
-			<string>{52,65}</string>
-		</dict>
-		<key>MadaraUchiha_Walk_04.png</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1075,614},{62,66}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{62,66}}</string>
-			<key>sourceSize</key>
-			<string>{62,66}</string>
-		</dict>
-		<key>MadaraUchiha_Walk_05.png</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1139,614},{64,65}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{64,65}}</string>
-			<key>sourceSize</key>
-			<string>{64,65}</string>
-		</dict>
-		<key>MadaraUchiha_Walk_06.png</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1259,614},{52,65}}</string>
-			<key>offset</key>
-			<string>{0,0}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,0},{52,65}}</string>
-			<key>sourceSize</key>
-			<string>{52,65}</string>
+			<string>{640,448}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -584,7 +428,7 @@
 		<key>realTextureFileName</key>
 		<string>MadaraUchiha.png</string>
 		<key>size</key>
-		<string>{1924,724}</string>
+		<string>{2048,2044}</string>
 		<key>textureFileName</key>
 		<string>MadaraUchiha.png</string>
 	</dict>

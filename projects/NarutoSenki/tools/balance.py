@@ -38,6 +38,8 @@ CURVES = {
 HEROES = {
     # Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
     "NarutoKuramaLink": "three_form_base", "FinalNaruto": "three_form_mid", "NarutoRikudou": "three_form_final",
+    # Skins of the Naruto card: alternate one-form kits.
+    "NarutoSage": "one_form", "NarutoKCM": "one_form",
     # one form: strong early, weak late
     "Kurenai": "one_form", "Anko": "one_form", "Ay": "one_form",
     "Kabuto": "two_form_base", "KabutoSageMode": "two_form_final",       # Kabuto -> KabutoSageMode

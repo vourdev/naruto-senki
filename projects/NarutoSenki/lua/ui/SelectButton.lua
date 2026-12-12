@@ -91,6 +91,8 @@ end
 local INTRO_FOLDER_ALIAS = {
     NarutoKuramaLink = 'BijuuNaruto',
     NarutoRikudou = 'RikudoNaruto',
+    NarutoSage = 'BijuuNaruto',
+    NarutoKCM = 'BijuuNaruto',
     ImmortalSasuke = 'Sasuke',
     ShindenSasuke = 'Sasuke',
     MadaraUchiha = 'Madara',

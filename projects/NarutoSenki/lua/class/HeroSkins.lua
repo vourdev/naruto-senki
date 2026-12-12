@@ -10,6 +10,11 @@ HeroSkins.ByBase = {
         { id = 'Lee',         label = 'DEFAULT' },
         { id = 'LeeBruceLee', label = 'BRUCE LEE' },
     },
+    NarutoKuramaLink = {
+        { id = 'NarutoKuramaLink', label = 'DEFAULT' },
+        { id = 'NarutoSage',       label = 'SAGE MODE' },
+        { id = 'NarutoKCM',        label = 'KURAMA KCM' },
+    },
 }
 
 local function resolveBase(heroId)

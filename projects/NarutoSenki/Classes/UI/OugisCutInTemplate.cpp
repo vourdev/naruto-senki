@@ -26,7 +26,6 @@ std::string OugisCutInTemplate::resolveNswosAlias(const std::string &heroName)
 	static const std::unordered_map<std::string, const char *> kAliases = {
 		{"YugitoEdo", "Yugito"},
 		{"HanJinchuriki", "Han"},
-		{"NarutoSage", "SageNaruto"},
 		{"SageNaruto", "SageNaruto"},
 		{"NarutoRikudo", "NarutoRikudou"},
 		{"SasukeImmortal", "ImmortalSasuke"},

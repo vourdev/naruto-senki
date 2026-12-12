@@ -133,7 +133,6 @@ private:
 					   thiz->getName() == SkillEnum::Sabaku ||
 					   thiz->getName() == SkillEnum::Yataikuzu ||
 					   thiz->getName() == "JiraiyaYataikuzu" ||
-					   thiz->getName() == SkillEnum::MadaraYataikuzu ||
 					   thiz->getName() == HeroEnum::Lee ||
 					   thiz->getName() == HeroEnum::RockLee)
 				   {

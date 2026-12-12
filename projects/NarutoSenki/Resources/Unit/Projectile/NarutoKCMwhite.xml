@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoKCMwhite</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">49</p>
+			<p type="attackRangeY">47</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>NarutoKCM_NAttack_01</f>
+			<f>NarutoKCM_NAttack_02</f>
+			<f>NarutoKCM_NAttack_03</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+
+      </frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">-10</e>
+			<f>NarutoKCM_NAttack_01</f>
+			<e type="setMove">-10</e>
+			<f>NarutoKCM_NAttack_01</f>
+			<e type="setMove">-10</e>
+			<f>NarutoKCM_NAttack_01</f>
+			<e type="setMove">-10</e>
+			<f>NarutoKCM_NAttack_02</f>
+			<e type="setMove">-10</e>
+			<f>NarutoKCM_NAttack_03</f>
+			<e type="setMove">-10</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

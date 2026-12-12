@@ -79,6 +79,9 @@ public:
 	{
 		if (name == HeroEnum::FinalNaruto || name == HeroEnum::NarutoRikudou)
 			return HeroEnum::NarutoKuramaLink;
+		// Skins of the Naruto card: same base hero, different kit/sprite.
+		if (name == HeroEnum::NarutoSage || name == HeroEnum::NarutoKCM)
+			return HeroEnum::NarutoKuramaLink;
 		if (name == HeroEnum::SageNaruto || name == HeroEnum::RikudoNaruto)
 			return HeroEnum::Naruto;
 		if (name == HeroEnum::SageJiraiya)
@@ -297,6 +300,8 @@ public:
 			{"NarutoKuramaLink", true},
 			{"FinalNaruto", false},
 			{"NarutoRikudou", false},
+			{"NarutoSage", false}, // skin of NarutoKuramaLink
+			{"NarutoKCM", false},  // skin of NarutoKuramaLink
 			{"PainBreakArmor", false},
 			{"TobiExtermination", true},
 			{"Hizashi", true},

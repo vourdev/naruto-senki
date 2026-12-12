@@ -61,7 +61,7 @@ function tools.registerCustomHeroUISprites()
                     'Hamura', 'Momoshiki', 'MomoshikiImmortal', 'NarutoHokage', 'NarutoBaryon', 'Borushiki', 'KonohamaruAdult', 'Kawaki', 'KawakiAdult', 'Mitsuki', 'OugaYatsume', 'Matsuri', 'KillerBee',
                     'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
                     'ImmortalSasuke', 'ShindenSasuke',
-                    'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'HanJinchuriki', 'RoshiEdo',
+                    'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'NarutoSage', 'NarutoKCM', 'HanJinchuriki', 'RoshiEdo',
                     'Nagato', 'PainChikusudo', 'PainNingendo', 'NagatoKid', 'PainShurado',
                     'Fugaku', 'Gengetsu', 'KinkakuGinkaku', 'KashinKoji',
                     'RikudoSennin', 'UzumakiAshina', 'UzumakiMito',

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">NarutoSageFudonSRK</p>
+			<p type="attackValue">120</p>
+			<p type="attackRangeX">57</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>NarutoSage_RS_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>NarutoSage_RS_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>NarutoSage_RS_07</f>
+			<e type="setSound">Audio/NarutoSage/skill2_Naruto_s4_sfx_02.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_010</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_011</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_012</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_014</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_015</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_016</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_018</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_021</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_022</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_023</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_024</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_025</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_026</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_027</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_028</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_029</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_030</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_031</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_032</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_033</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_034</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_035</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_036</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>NarutoSage_RS_037</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">300</p>
+			<p type="attackRangeX">108</p>
+			<p type="attackRangeY">100</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<e type="setMove">16</e>
+			<f>NarutoSage_RS_01</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setMove">16</e>
+			<f>NarutoSage_RS_02</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setMove">16</e>
+			<f>NarutoSage_RS_03</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setMove">16</e>
+			<f>NarutoSage_RS_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setMove">16</e>
+			<f>NarutoSage_RS_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setMove">16</e>
+			<f>NarutoSage_RS_06</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

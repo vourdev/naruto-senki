@@ -76,6 +76,5 @@ namespace SkillEnum
 	mk_const(WaterBullet);
 	mk_const(Wave);
 	mk_const(Yataikuzu);
-	mk_const(MadaraYataikuzu);
 	mk_const(Yominuma);
 } // namespace SkillEnum

@@ -139,7 +139,6 @@ UI_ATLASES = ["UI/HUD.plist"]
 NSWOS_CUTIN_ALIASES = {
     "YugitoEdo": "Yugito",
     "HanJinchuriki": "Han",
-    "NarutoSage": "SageNaruto",
     "NarutoRikudo": "NarutoRikudou",
     "SasukeImmortal": "ImmortalSasuke",
     "JiraiyaSage": "SageJiraiya",

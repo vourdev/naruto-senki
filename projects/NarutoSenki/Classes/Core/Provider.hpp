@@ -28,6 +28,8 @@
 #include "Shinobi/Nagato.hpp"
 #include "Shinobi/Naruto.hpp"
 #include "Shinobi/NarutoKuramaLink.hpp"
+#include "Shinobi/NarutoSage.hpp"
+#include "Shinobi/NarutoKCM.hpp"
 #include "Shinobi/Neji.hpp"
 #include "Shinobi/Orochimaru.hpp"
 #include "Shinobi/Pain.hpp"
@@ -234,7 +236,7 @@ public:
 		else if (name == "MinatoHokage" || name == "HokageMinato" || name == "MinatoEdoKcm") ptr = new MinatoHokage();
 		is_or("Naruto", "NarutoHarem") 		is_role(Role::Clone) ptr = new NarutoClone();		else ptr = new Naruto();
 		is_or("RikudoNaruto", "NarutoRikudo") is_role(Role::Clone) ptr = new RikudoNarutoClone(); else ptr = new Naruto();
-		is_or("SageNaruto", "NarutoSage") 	is_role(Role::Clone) ptr = new SageNarutoClone();	else ptr = new Naruto();
+		is("SageNaruto") 				is_role(Role::Clone) ptr = new SageNarutoClone();	else ptr = new Naruto();
 		else if (name == "NarutoKuramaLink" || name == "FinalNaruto" || name == "NarutoRikudou") ptr = new NarutoKuramaLink();
 		is("Neji") 							ptr = new Neji();
 		is("Orochimaru") 					ptr = new Orochimaru();
@@ -379,6 +381,8 @@ public:
 		is("OugaYatsumeDog")				ptr = new OugaYatsumeDog();
 		is("SumireKakeiNue")				ptr = new SumireKakeiNue();
 		is("Matsuri")						ptr = new Matsuri();
+		is("NarutoSage")					ptr = new NarutoSage();
+		is("NarutoKCM")						ptr = new NarutoKCM();
 		is("HimawariTBV")					ptr = new HimawariTBV();
 		is("KillerBee")						ptr = new KillerBee();
 		else if (name == "NarutoHokage" || name == "NarutoBaryon") ptr = new NarutoHokage();

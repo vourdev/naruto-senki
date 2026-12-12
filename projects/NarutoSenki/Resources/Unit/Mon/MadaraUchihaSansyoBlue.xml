@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">MadaraUchihaSansyoBlue</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">57</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+			<p type="behaviour">SansyoBlue</p>
+		</data>
+		<frame>
+			<f>MadaraUchiha_Mokuton_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>MadaraUchiha_Mokuton_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>MadaraUchiha_Mokuton_011</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">60</p>
+			<p type="attackRangeX">90</p>
+			<p type="attackRangeY">90</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>MadaraUchiha_Mokuton_01</f>
+			<f>MadaraUchiha_Mokuton_02</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>MadaraUchiha_Mokuton_03</f>
+			<f>MadaraUchiha_Mokuton_04</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>MadaraUchiha_Mokuton_05</f>
+			<f>MadaraUchiha_Mokuton_06</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>MadaraUchiha_Mokuton_07</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>MadaraUchiha_Mokuton_08</f>
+			<f>MadaraUchiha_Mokuton_09</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>MadaraUchiha_Mokuton_010</f>
+			<f>MadaraUchiha_Mokuton_011</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>MadaraUchiha_Mokuton_012</f>
+			<f>MadaraUchiha_Mokuton_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>MadaraUchiha_Mokuton_014</f>
+			<f>MadaraUchiha_Mokuton_015</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>MadaraUchiha_Mokuton_016</f>
+			<f>MadaraUchiha_Mokuton_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>MadaraUchiha_Mokuton_018</f>
+			<f>MadaraUchiha_Mokuton_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>MadaraUchiha_Mokuton_020</f>
+			<f>MadaraUchiha_Mokuton_021</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>MadaraUchiha_Mokuton_022</f>
+			<f>MadaraUchiha_Mokuton_023</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>MadaraUchiha_Mokuton_024</f>
+			<f>MadaraUchiha_Mokuton_025</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>MadaraUchiha_Mokuton_026</f>
+			<f>MadaraUchiha_Mokuton_027</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>MadaraUchiha_Mokuton_028</f>
+			<f>MadaraUchiha_Mokuton_029</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>MadaraUchiha_Mokuton_030</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>MadaraUchiha_Mokuton_031</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>MadaraUchiha_Mokuton_032</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>MadaraUchiha_Mokuton_033</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>MadaraUchiha_Mokuton_034</f>
+			<e type="setAttackBox">n_hit</e>
+			<f>MadaraUchiha_Mokuton_035</f>
+			<e type="setDetonation">10</e>
+		</frame>
+	</action>
+</unit>
